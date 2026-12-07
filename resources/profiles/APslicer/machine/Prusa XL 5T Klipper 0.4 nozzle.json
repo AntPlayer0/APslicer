@@ -1,0 +1,210 @@
+{
+	"type": "machine",
+	"name": "Prusa XL 5T Klipper 0.4 nozzle",
+	"inherits": "fdm_apslicer_common",
+	"from": "system",
+	"setting_id": "QxsXIh7B8v4IFvKk",
+	"instantiation": "true",
+	"extruder_colour": [
+		"#018001"
+	],
+	"extruder_offset": [
+		"0x0"
+	],
+	"machine_max_acceleration_e": [
+		"2500",
+		"2500",
+		"2500",
+		"2500",
+		"2500",
+		"2500"
+	],
+	"machine_max_acceleration_extruding": [
+		"4000",
+		"4000",
+		"4000",
+		"4000",
+		"4000",
+		"4000"
+	],
+	"machine_max_acceleration_retracting": [
+		"1200",
+		"1200",
+		"1200",
+		"1200",
+		"1200",
+		"1200"
+	],
+	"machine_max_acceleration_travel": [
+		"5000",
+		"5000",
+		"5000",
+		"5000",
+		"5000",
+		"5000"
+	],
+	"machine_max_acceleration_x": [
+		"7000",
+		"7000",
+		"7000",
+		"7000",
+		"7000",
+		"7000"
+	],
+	"machine_max_acceleration_y": [
+		"7000",
+		"7000",
+		"7000",
+		"7000",
+		"7000",
+		"7000"
+	],
+	"machine_max_acceleration_z": [
+		"200",
+		"200",
+		"200",
+		"200",
+		"200",
+		"200"
+	],
+	"machine_max_speed_e": [
+		"100",
+		"100",
+		"100",
+		"100",
+		"100",
+		"100"
+	],
+	"machine_max_speed_x": [
+		"400",
+		"400",
+		"400",
+		"400",
+		"400",
+		"400"
+	],
+	"machine_max_speed_y": [
+		"400",
+		"400",
+		"400",
+		"400",
+		"400",
+		"400"
+	],
+	"machine_max_speed_z": [
+		"12",
+		"12",
+		"12",
+		"12",
+		"12",
+		"12"
+	],
+	"machine_max_jerk_e": [
+		"10",
+		"10",
+		"10",
+		"10",
+		"10",
+		"10"
+	],
+	"machine_max_jerk_x": [
+		"8",
+		"8",
+		"8",
+		"8",
+		"8",
+		"8"
+	],
+	"machine_max_jerk_y": [
+		"8",
+		"8",
+		"8",
+		"8",
+		"8",
+		"8"
+	],
+	"machine_max_jerk_z": [
+		"2",
+		"2",
+		"2",
+		"2",
+		"2",
+		"2"
+	],
+	"machine_min_extruding_rate": [
+		"0",
+		"0"
+	],
+	"machine_min_travel_rate": [
+		"0",
+		"0"
+	],
+	"max_layer_height": [
+		"0.3"
+	],
+	"min_layer_height": [
+		"0.08"
+	],
+	"printable_height": "360",
+	"extruder_clearance_radius": "67",
+	"extruder_clearance_height_to_rod": "21",
+	"extruder_clearance_height_to_lid": "21",
+	"nozzle_diameter": [
+		"0.4"
+	],
+	"printer_technology": "FFF",
+	"printer_variant": "0.4",
+	"retraction_minimum_travel": ["1.5", "1.5", "1.5"],
+	"retract_before_wipe": ["80%", "80%", "80%"],
+	"retract_when_changing_layer": ["1", "1", "1"],
+	"retraction_length": ["0.8", "0.8", "0.8"],
+	"retract_length_toolchange": [
+		"2",
+		"2",
+		"2"
+	],
+	"z_hop": [
+		"0.4",
+		"0.4",
+		"0.4"
+	],
+	"retract_restart_extra": [
+		"0",
+		"0",
+		"0"
+	],
+	"retract_restart_extra_toolchange": [
+		"0",
+		"0",
+		"0"
+	],
+	"retraction_speed": ["35", "35", "35"],
+	"deretraction_speed": ["25", "25", "25"],
+	"single_extruder_multi_material": "0",
+	"change_filament_gcode": "; Change Tool[previous_extruder] -> Tool[next_extruder] (layer [layer_num])\n{\nlocal max_speed_toolchange = 350.0;\nlocal wait_for_extruder_temp = true;\nposition[2] = position[2] + 2.0;\n\nlocal speed_toolchange = max_speed_toolchange;\nif travel_speed < max_speed_toolchange then\n      speed_toolchange = travel_speed;\nendif\n\"G1 F\" + (speed_toolchange * 60) + \"\n\";\nif wait_for_extruder_temp and not((layer_num < 0) and (next_extruder == initial_tool)) then\n      \"P0 S1 L2 D0\n\";\n      \"; \" + layer_num + \"\n\";\n      if layer_num == 0 then\n            \"M109 S\" + first_layer_temperature[next_extruder] + \" T\" + next_extruder + \"\n\";\n      else\n            \"M109 S\" + temperature[next_extruder] + \" T\" + next_extruder + \"\n\";\n      endif\nendif\n\"T\" + next_extruder + \" S1 L0 D0\n\";\n}",
+	"before_layer_change_gcode": ";BEFORE_LAYER_CHANGE\nG92 E0.0\n;[layer_z]\n",
+	"layer_change_gcode": ";AFTER_LAYER_CHANGE\n;[layer_z]",
+	"wipe": ["1", "1", "1"],
+	"bed_exclude_area": [
+		"0x0"
+	],
+	"printable_area": [
+		"0x0",
+		"360x0",
+		"360x360",
+		"0x360"
+	],
+	"retract_lift_below": ["1.5", "1.5", "1.5"],
+	"z_hop_types": ["Auto Lift", "Auto Lift", "Auto Lift"],
+	"printer_notes": "APslicer - source : OrcaSlicer + Klipper. Variante Klipper du profil officiel. Vérifie la 1re couche et la rétraction avant une longue impression.",
+	"scan_first_layer": "0",
+	"auxiliary_fan": "0",
+	"purge_in_prime_tower": "0",
+	"printer_model": "Prusa XL 5T Klipper",
+	"gcode_flavor": "klipper",
+	"machine_start_gcode": "; Démarrage Klipper (APslicer) : marche sans macro. Si tu as une macro PRINT_START, mets-la ici à la place.\nG90\nM83\nM140 S[bed_temperature_initial_layer_single]\nM104 S150\nG28\n; BED_MESH_CALIBRATE ; enlève le « ; » au début pour palper le plateau à chaque impression\nM190 S[bed_temperature_initial_layer_single]\nM109 S[nozzle_temperature_initial_layer]\nG92 E0\nG1 Z2.0 F3000\nG1 X5 Y20 Z0.3 F5000\nG1 X5 Y100 E10 F1500 ; ligne de purge\nG1 X5.4 Y100 F5000\nG1 X5.4 Y20 E10 F1500\nG92 E0\nG1 Z2.0 F3000",
+	"machine_end_gcode": "; Fin Klipper (APslicer). Si tu as une macro PRINT_END, mets-la ici à la place.\nG91\nG1 E-2 F2700\nG1 Z10 F3000\nG90\nM104 S0\nM140 S0\nM106 S0\nM84",
+	"use_relative_e_distances": "1",
+	"printer_structure": "corexy",
+	"default_print_profile": "0.20mm Standard @APslicer"
+}

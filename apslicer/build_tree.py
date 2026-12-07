@@ -20,7 +20,7 @@ VENDOR = 'APslicer'
 import datetime as _dt
 _now = _dt.datetime.utcnow()
 VERSION = f'01.{_now:%y%m}.{_now:%d}.{_now:%H%M}'   # augmente à chaque fabrication : les utilisateurs reçoivent la mise à jour
-FORKS = {'Creality Print': 'crealityprint', 'ElegooSlicer': 'elegoo', 'Anycubic Slicer Next': 'anycubic',
+FORKS = {'OrcaSlicer': 'orca', 'Creality Print': 'crealityprint', 'ElegooSlicer': 'elegoo', 'Anycubic Slicer Next': 'anycubic',
          'QIDI Studio': 'qidi', 'Snapmaker Orca': 'snapmaker', 'Bambu Studio': 'bambu'}
 ORDER = ['Creality Print', 'ElegooSlicer', 'Anycubic Slicer Next', 'QIDI Studio', 'Snapmaker Orca', 'Bambu Studio',
          'PrusaSlicer', 'SuperSlicer', 'Cura', 'MatterControl', 'Kiri:Moto', 'Recherche web', 'Marlin', 'Klipper']
@@ -68,10 +68,10 @@ def from_fork(p):
     if len(area) < 3: return None
     for g in ('machine_start_gcode', 'machine_end_gcode', 'change_filament_gcode', 'layer_change_gcode',
               'before_layer_change_gcode', 'machine_pause_gcode', 'time_lapse_gcode', 'template_custom_gcode'):
-        if g in cfg and not bp.gcode_ok(cfg[g]):
+        if g in cfg and (not isinstance(cfg[g], str) or not bp.gcode_ok(cfg[g])):
             cfg.pop(g)
     noz = cfg.get('nozzle_diameter', ['0.4'])
-    noz = float(noz[0] if isinstance(noz, list) else noz)
+    noz = float(str(noz[0] if isinstance(noz, list) else noz).split(',')[0])
     fl = cfg.get('gcode_flavor', 'marlin2')
     return dict(cfg=cfg, area=area, height=float(cfg.get('printable_height', 250) if not isinstance(cfg.get('printable_height'), list) else cfg['printable_height'][0]),
                 nozzle=noz, flavor=fl if fl in bp.FLAVOR_ORCA else 'marlin2',
@@ -129,6 +129,48 @@ def from_firmware(p):
     area = bp.circle(min(w, d) / 2) if delta else ['0x0', '%gx0' % w, '%gx%g' % (w, d), '0x%g' % d]
     return dict(area=area, height=h, nozzle=0.4, flavor=p['flavor'], start=None, end=None, relative='1',
                 retract=None, retract_speed=None, zhop=None, delta=delta)
+
+KLIPPER_START = '''; Démarrage Klipper (APslicer) : marche sans macro. Si tu as une macro PRINT_START, mets-la ici à la place.
+G90
+M83
+M140 S[bed_temperature_initial_layer_single]
+M104 S150
+G28
+; BED_MESH_CALIBRATE ; enlève le « ; » au début pour palper le plateau à chaque impression
+M190 S[bed_temperature_initial_layer_single]
+M109 S[nozzle_temperature_initial_layer]
+G92 E0
+G1 Z2.0 F3000
+G1 X5 Y20 Z0.3 F5000
+G1 X5 Y100 E10 F1500 ; ligne de purge
+G1 X5.4 Y100 F5000
+G1 X5.4 Y20 E10 F1500
+G92 E0
+G1 Z2.0 F3000'''
+KLIPPER_START_DELTA = '''; Démarrage Klipper delta (APslicer)
+G90
+M83
+M140 S[bed_temperature_initial_layer_single]
+G28
+M190 S[bed_temperature_initial_layer_single]
+M109 S[nozzle_temperature_initial_layer]
+G92 E0
+G1 Z5 F3000'''
+KLIPPER_END = '''; Fin Klipper (APslicer). Si tu as une macro PRINT_END, mets-la ici à la place.
+G91
+G1 E-2 F2700
+G1 Z10 F3000
+G90
+M104 S0
+M140 S0
+M106 S0
+M84'''
+
+def klipper_variant(info):
+    k = dict(info); k['cfg'] = {kk: vv for kk, vv in info.get('cfg', {}).items()
+                                if kk not in ('machine_start_gcode', 'machine_end_gcode', 'gcode_flavor', 'machine_pause_gcode')}
+    k.update(flavor='klipper', start=KLIPPER_START_DELTA if info.get('delta') else KLIPPER_START, end=KLIPPER_END, relative='1')
+    return k
 
 # ---------- Creality CR-X / CR-X Pro faits à la main ----------
 CRX_START = """; {nom} - démarrage (APslicer)
@@ -189,10 +231,18 @@ def main():
         try: orca_names.add(json.load(open(f, encoding='utf-8'))['name'])
         except Exception: pass
 
-    printers, statut, used = [], {}, set()
+    printers, statut, used, klip = [], {}, set(), []
     for c in cat:
         if c['dans_orca']:
-            statut[c['key']] = ('orca', ''); continue
+            statut[c['key']] = ('orca', '')
+            if c['firmware'] == 'Marlin':
+                op = next((p for p in groups[c['key']] if p['source'] == 'OrcaSlicer'), None)
+                info = from_fork(op) if op else None
+                if info:
+                    info['structure'] = c['structure_code'] or info['cfg'].get('printer_structure', '')
+                    klip.append(dict(name=bp.safe_name(c['modele']) + ' Klipper', brand=c['marque'], info=klipper_variant(info),
+                                     src='OrcaSlicer + Klipper', cat=c, note='Variante Klipper du profil officiel.'))
+            continue
         ps = sorted(groups[c['key']], key=lambda p: ORDER.index(p['source']) if p['source'] in ORDER else 99)
         info, src, why = None, '', ''
         if c['modele'] in ('Creality CR-X Pro', 'Creality CR-X'):
@@ -231,6 +281,14 @@ def main():
                              note=f"G-code {'d origine' if info.get('start') else 'générique (simple et sûr)'}."))
         statut[c['key']] = ('ant', src)
 
+    for pr in list(printers):
+        if pr['info'].get('flavor') in ('marlin', 'marlin2', 'reprap', 'repetier') :
+            klip.append(dict(name=pr['name'] + ' Klipper', brand=pr['brand'], info=klipper_variant(pr['info']), src=pr['src'] + ' + Klipper',
+                             cat=pr['cat'], note=pr['note'] + ' Variante Klipper.'))
+    names = {p['name'] for p in printers} | orca_names
+    for k in klip:
+        if k['name'] in names or f"{k['name']} 0.4 nozzle" in orca_names: continue
+        names.add(k['name']); printers.append(k)
     if os.path.exists(OUT): shutil.rmtree(OUT)
     tree = os.path.join(OUT, 'tree'); vd = os.path.join(tree, VENDOR)
     for sub in ('machine', 'process'): os.makedirs(os.path.join(vd, sub))
