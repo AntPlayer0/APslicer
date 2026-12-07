@@ -2,7 +2,7 @@
 # Télécharge (ou met à jour) les profils libres de tous les slicers utilisés par AntSlicer.
 set -uo pipefail
 S="${ANT_SRC:?ANT_SRC manquant}"
-mkdir -p "$S"; cd "$S"
+mkdir -p "$S"; cd "$S" || exit 1
 clone() { # dossier dépôt [chemins...]
   local d=$1 r=$2; shift 2
   rm -rf "$d"
