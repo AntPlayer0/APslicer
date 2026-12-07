@@ -1,9 +1,9 @@
 {
 	"type": "machine",
-	"name": "Creality CR-X 2 couleurs 0.4 nozzle",
+	"name": "Creality CR-X double extrudeur 0.4 nozzle",
 	"inherits": "fdm_apslicer_common",
 	"from": "system",
-	"setting_id": "gQaqlCBiUGa23HmK",
+	"setting_id": "7Jk9lWFm6v90YfEl",
 	"instantiation": "true",
 	"machine_max_acceleration_x": [
 		"500",
@@ -48,7 +48,7 @@
 		"#FF6A1A"
 	],
 	"change_filament_gcode": "",
-	"printer_model": "Creality CR-X 2 couleurs",
+	"printer_model": "Creality CR-X double extrudeur",
 	"printer_variant": "0.4",
 	"nozzle_diameter": [
 		"0.4"
@@ -71,7 +71,7 @@
 	"min_layer_height": [
 		"0.08"
 	],
-	"printer_notes": "APslicer - source : APslicer (fait main). Profil fait main. Mode 2 couleurs : expérimental, à tester sur une petite pièce. Vérifie la 1re couche et la rétraction avant une longue impression.",
+	"printer_notes": "APslicer - source : APslicer (fait main). Profil fait main. Mode double extrudeur (2 filaments, 1 buse) : expérimental, à tester sur une petite pièce. Vérifie la 1re couche et la rétraction avant une longue impression.",
 	"retraction_length": [
 		"5",
 		"5",

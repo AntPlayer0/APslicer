@@ -198,9 +198,9 @@ def main():
         if c['modele'] in ('Creality CR-X Pro', 'Creality CR-X'):
             pro = c['modele'].endswith('Pro')
             for deux in (False, True):
-                nom = c['modele'] + (' 2 couleurs' if deux else '')
+                nom = c['modele'] + (' double extrudeur' if deux else '')
                 printers.append(dict(name=nom, brand='Creality', info=crx(c['modele'], pro, deux), src='APslicer (fait main)',
-                                     cat=c, note='Profil fait main. ' + ('Mode 2 couleurs : expérimental, à tester sur une petite pièce.' if deux else '')))
+                                     cat=c, note='Profil fait main. ' + ('Mode double extrudeur (2 filaments, 1 buse) : expérimental, à tester sur une petite pièce.' if deux else '')))
             statut[c['key']] = ('ant', 'fait main, 1 et 2 couleurs'); continue
         if any('makerbot' in (p.get('flavor') or '').lower() or 'x3g' in (p.get('flavor') or '').lower() for p in ps):
             statut[c['key']] = ('non', 'format x3g (MakerBot) : pas de G-code standard'); continue

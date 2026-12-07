@@ -1,6 +1,6 @@
 {
 	"name": "APslicer",
-	"version": "01.2612.07.2108",
+	"version": "01.2612.07.2122",
 	"force_update": "0",
 	"description": "APslicer : imprimantes absentes d'OrcaSlicer (anciennes, grand format, nouveautés)",
 	"machine_model_list": [
@@ -405,6 +405,10 @@
 			"sub_path": "machine/BIBO2 Touch.json"
 		},
 		{
+			"name": "BIQU B1 Klipper",
+			"sub_path": "machine/BIQU B1 Klipper.json"
+		},
+		{
 			"name": "BIQU B1 SE",
 			"sub_path": "machine/BIQU B1 SE.json"
 		},
@@ -753,16 +757,16 @@
 			"sub_path": "machine/Creality CR-X.json"
 		},
 		{
-			"name": "Creality CR-X 2 couleurs",
-			"sub_path": "machine/Creality CR-X 2 couleurs.json"
-		},
-		{
 			"name": "Creality CR-X Pro",
 			"sub_path": "machine/Creality CR-X Pro.json"
 		},
 		{
-			"name": "Creality CR-X Pro 2 couleurs",
-			"sub_path": "machine/Creality CR-X Pro 2 couleurs.json"
+			"name": "Creality CR-X Pro double extrudeur",
+			"sub_path": "machine/Creality CR-X Pro double extrudeur.json"
+		},
+		{
+			"name": "Creality CR-X double extrudeur",
+			"sub_path": "machine/Creality CR-X double extrudeur.json"
 		},
 		{
 			"name": "Creality Cr5pro Ht",
@@ -4133,6 +4137,26 @@
 			"sub_path": "machine/Volumic Stream30Ultra SC2.json"
 		},
 		{
+			"name": "Voron 0.2",
+			"sub_path": "machine/Voron 0.2.json"
+		},
+		{
+			"name": "Voron Legacy",
+			"sub_path": "machine/Voron Legacy.json"
+		},
+		{
+			"name": "Voron Micron",
+			"sub_path": "machine/Voron Micron.json"
+		},
+		{
+			"name": "Voron Micron+",
+			"sub_path": "machine/Voron Micron+.json"
+		},
+		{
+			"name": "Voron Phoenix prototype",
+			"sub_path": "machine/Voron Phoenix prototype.json"
+		},
+		{
 			"name": "Voron Zero 120mm3",
 			"sub_path": "machine/Voron Zero 120mm3.json"
 		},
@@ -4962,6 +4986,10 @@
 			"sub_path": "machine/BIBO2 Touch 0.4 nozzle.json"
 		},
 		{
+			"name": "BIQU B1 Klipper 0.4 nozzle",
+			"sub_path": "machine/BIQU B1 Klipper 0.4 nozzle.json"
+		},
+		{
 			"name": "BIQU B1 SE 0.4 nozzle",
 			"sub_path": "machine/BIQU B1 SE 0.4 nozzle.json"
 		},
@@ -5394,16 +5422,16 @@
 			"sub_path": "machine/Creality CR-X 0.4 nozzle.json"
 		},
 		{
-			"name": "Creality CR-X 2 couleurs 0.4 nozzle",
-			"sub_path": "machine/Creality CR-X 2 couleurs 0.4 nozzle.json"
-		},
-		{
 			"name": "Creality CR-X Pro 0.4 nozzle",
 			"sub_path": "machine/Creality CR-X Pro 0.4 nozzle.json"
 		},
 		{
-			"name": "Creality CR-X Pro 2 couleurs 0.4 nozzle",
-			"sub_path": "machine/Creality CR-X Pro 2 couleurs 0.4 nozzle.json"
+			"name": "Creality CR-X Pro double extrudeur 0.4 nozzle",
+			"sub_path": "machine/Creality CR-X Pro double extrudeur 0.4 nozzle.json"
+		},
+		{
+			"name": "Creality CR-X double extrudeur 0.4 nozzle",
+			"sub_path": "machine/Creality CR-X double extrudeur 0.4 nozzle.json"
 		},
 		{
 			"name": "Creality Cr5pro Ht 0.4 nozzle",
@@ -8964,6 +8992,26 @@
 		{
 			"name": "Volumic Stream30Ultra SC2 0.4 nozzle",
 			"sub_path": "machine/Volumic Stream30Ultra SC2 0.4 nozzle.json"
+		},
+		{
+			"name": "Voron 0.2 0.4 nozzle",
+			"sub_path": "machine/Voron 0.2 0.4 nozzle.json"
+		},
+		{
+			"name": "Voron Legacy 0.4 nozzle",
+			"sub_path": "machine/Voron Legacy 0.4 nozzle.json"
+		},
+		{
+			"name": "Voron Micron 0.4 nozzle",
+			"sub_path": "machine/Voron Micron 0.4 nozzle.json"
+		},
+		{
+			"name": "Voron Micron+ 0.4 nozzle",
+			"sub_path": "machine/Voron Micron+ 0.4 nozzle.json"
+		},
+		{
+			"name": "Voron Phoenix prototype 0.4 nozzle",
+			"sub_path": "machine/Voron Phoenix prototype 0.4 nozzle.json"
 		},
 		{
 			"name": "Voron Zero 120mm3 0.4 nozzle",
