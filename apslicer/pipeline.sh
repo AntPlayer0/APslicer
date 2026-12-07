@@ -13,6 +13,7 @@ grep -ohE 'this->add\("[a-z0-9_]+"|add_nullable\("[a-z0-9_]+"' "$O/src/libslic3r
 { grep -ohE 'new_def\("[a-z0-9_]+"' "$O/src/libslic3r/PrintConfig.cpp"
   grep -ohE '\.set\("[a-z0-9_]+"|set_key_value\("[a-z0-9_]+"|\("[a-z0-9_]+", new ConfigOption' "$O"/src/libslic3r/GCode.cpp "$O"/src/libslic3r/Print.cpp "$O"/src/libslic3r/GCode/*.cpp 2>/dev/null
 } | grep -oE '"[a-z0-9_]+"' | tr -d '"' | sort -u > "$HERE/orca_ph.txt"
+python3 "$HERE/orca_options.py" "$O" "$HERE/orca_options.json"
 # 2) liste des imprimantes + profils APslicer
 cd "$HERE"
 python3 extract.py && python3 merge.py && python3 build_tree.py

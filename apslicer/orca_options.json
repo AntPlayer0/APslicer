@@ -1,0 +1,582 @@
+{
+ "printer": [
+  "adaptive_bed_mesh_margin",
+  "auxiliary_fan",
+  "bbl_use_printhost",
+  "bed_custom_model",
+  "bed_custom_texture",
+  "bed_exclude_area",
+  "bed_exclude_volume_mode",
+  "bed_exclude_volumes",
+  "bed_mesh_max",
+  "bed_mesh_min",
+  "bed_mesh_probe_distance",
+  "bed_temperature_formula",
+  "before_layer_change_gcode",
+  "belt_frame_tilt_angle",
+  "belt_frame_tilt_decouple",
+  "belt_printer",
+  "belt_printer_infinite_y",
+  "belt_slice_rotation",
+  "belt_slice_rotation_angle",
+  "belt_support_floor_offset",
+  "best_object_pos",
+  "build_plate_tilt_x",
+  "build_plate_tilt_y",
+  "change_extrusion_role_gcode",
+  "change_filament_gcode",
+  "cooling_filter_enabled",
+  "cooling_tube_length",
+  "cooling_tube_retraction",
+  "default_bed_type",
+  "default_filament_profile",
+  "default_nozzle_volume_type",
+  "default_print_profile",
+  "deretract_speed_extruder_change",
+  "deretraction_speed",
+  "disable_m73",
+  "emit_machine_limits_to_gcode",
+  "enable_belt_purge_tower",
+  "enable_filament_ramming",
+  "enable_long_retraction_when_cut",
+  "enable_power_loss_recovery",
+  "enable_pre_heating",
+  "extra_loading_move",
+  "extruder_bed_exclude_volumes",
+  "extruder_clearance_dist_to_rod",
+  "extruder_clearance_height_to_lid",
+  "extruder_clearance_height_to_rod",
+  "extruder_clearance_radius",
+  "extruder_colour",
+  "extruder_max_nozzle_count",
+  "extruder_offset",
+  "extruder_printable_area",
+  "extruder_printable_height",
+  "extruder_type",
+  "extruder_variant_list",
+  "fan_direction",
+  "fan_kickstart",
+  "fan_speedup_overhangs",
+  "fan_speedup_time",
+  "farthest_point_timelapse",
+  "file_start_gcode",
+  "flashforge_serial_number",
+  "gcode_flavor",
+  "gcode_remap_x",
+  "gcode_remap_y",
+  "gcode_remap_z",
+  "gcode_skip_config_block",
+  "grab_length",
+  "group_algo_with_time",
+  "head_wrap_detect_zone",
+  "high_current_on_filament_swap",
+  "host_type",
+  "hotend_cooling_rate",
+  "hotend_heating_rate",
+  "imex_carriage_margin",
+  "imex_firmware_managed_zones",
+  "imex_gantry_count",
+  "imex_mode_active_tools",
+  "imex_mode_gcodes",
+  "imex_mode_names",
+  "imex_nozzle_clearance_x",
+  "imex_nozzle_clearance_y",
+  "imex_tool_layout",
+  "imex_tools_per_gantry",
+  "imex_viz_theme",
+  "inherits",
+  "input_shaping_damp_x",
+  "input_shaping_damp_y",
+  "input_shaping_emit",
+  "input_shaping_freq_x",
+  "input_shaping_freq_y",
+  "input_shaping_type",
+  "is_imex",
+  "layer_change_gcode",
+  "long_retractions_when_cut",
+  "machine_bed_mass_Y",
+  "machine_end_gcode",
+  "machine_hotend_change_time",
+  "machine_load_filament_time",
+  "machine_max_acceleration_e",
+  "machine_max_acceleration_extruding",
+  "machine_max_acceleration_retracting",
+  "machine_max_acceleration_travel",
+  "machine_max_acceleration_x",
+  "machine_max_acceleration_y",
+  "machine_max_acceleration_z",
+  "machine_max_force_Y",
+  "machine_max_jerk_e",
+  "machine_max_jerk_x",
+  "machine_max_jerk_y",
+  "machine_max_jerk_z",
+  "machine_max_junction_deviation",
+  "machine_max_printed_mass",
+  "machine_max_speed_e",
+  "machine_max_speed_x",
+  "machine_max_speed_y",
+  "machine_max_speed_z",
+  "machine_min_extruding_rate",
+  "machine_min_travel_rate",
+  "machine_pause_gcode",
+  "machine_prepare_compensation_time",
+  "machine_start_gcode",
+  "machine_tool_change_time",
+  "machine_unload_filament_time",
+  "manual_filament_change",
+  "master_extruder_id",
+  "max_layer_height",
+  "max_resonance_avoidance_speed",
+  "min_layer_height",
+  "min_resonance_avoidance_speed",
+  "nozzle_diameter",
+  "nozzle_flush_dataset",
+  "nozzle_height",
+  "nozzle_hrc",
+  "nozzle_type",
+  "nozzle_volume",
+  "parallel_printheads_bed_exclude_areas",
+  "parallel_printheads_count",
+  "parking_pos_retraction",
+  "part_cooling_fan_min_pwm",
+  "pellet_modded_printer",
+  "physical_extruder_map",
+  "preferred_orientation",
+  "print_host",
+  "print_host_webui",
+  "printable_area",
+  "printable_height",
+  "printer_agent",
+  "printer_asset_plugins",
+  "printer_extruder_id",
+  "printer_extruder_variant",
+  "printer_model",
+  "printer_notes",
+  "printer_plugin_config_overrides",
+  "printer_plugins",
+  "printer_structure",
+  "printer_technology",
+  "printer_variant",
+  "printhost_apikey",
+  "printhost_authorization_type",
+  "printhost_cafile",
+  "printhost_password",
+  "printhost_port",
+  "printhost_ssl_ignore_revoke",
+  "printhost_user",
+  "printing_by_object_gcode",
+  "purge_in_prime_tower",
+  "resonance_avoidance",
+  "retract_after_wipe",
+  "retract_before_wipe",
+  "retract_length_toolchange",
+  "retract_lift_above",
+  "retract_lift_below",
+  "retract_lift_enforce",
+  "retract_restart_extra",
+  "retract_restart_extra_toolchange",
+  "retract_when_changing_layer",
+  "retraction_distances_when_cut",
+  "retraction_length",
+  "retraction_minimum_travel",
+  "retraction_speed",
+  "scan_first_layer",
+  "single_extruder_multi_material",
+  "support_air_filtration",
+  "support_chamber_temp_control",
+  "support_cooling_filter",
+  "support_fast_purge_mode",
+  "support_multi_bed_types",
+  "support_object_skip_flush",
+  "support_parallel_printheads",
+  "template_custom_gcode",
+  "thumbnails",
+  "thumbnails_format",
+  "time_cost",
+  "time_lapse_gcode",
+  "tool_change_on_wipe_tower",
+  "travel_slope",
+  "upward_compatible_machine",
+  "use_3mf",
+  "use_firmware_retraction",
+  "use_relative_e_distances",
+  "wait_for_temp_on_wipe_tower",
+  "wipe",
+  "wipe_distance",
+  "wipe_tower_type",
+  "wrapping_detection_gcode",
+  "wrapping_detection_layers",
+  "wrapping_exclude_area",
+  "z_hop",
+  "z_hop_types",
+  "z_offset"
+ ],
+ "enums": {
+  "printer_technology": [
+   "FFF",
+   "SLA"
+  ],
+  "printhost_authorization_type": [
+   "key",
+   "user"
+  ],
+  "first_layer_sequence_choice": [
+   "Auto",
+   "Customize"
+  ],
+  "other_layers_sequence_choice": [
+   "Auto",
+   "Customize"
+  ],
+  "gap_fill_target": [
+   "everywhere",
+   "nowhere",
+   "topbottom"
+  ],
+  "print_sequence": [
+   "by layer",
+   "by object"
+  ],
+  "print_order": [
+   "as_obj_list",
+   "best_of",
+   "default",
+   "snake"
+  ],
+  "enable_extra_bridge_layer": [
+   "apply_to_all",
+   "disabled",
+   "external_bridge_only",
+   "internal_bridge_only"
+  ],
+  "dont_filter_internal_bridges": [
+   "disabled",
+   "limited",
+   "nofilter"
+  ],
+  "ensure_vertical_shell_thickness": [
+   "ensure_all",
+   "ensure_critical_only",
+   "ensure_moderate",
+   "none"
+  ],
+  "top_surface_pattern": [
+   "alignedrectilinear",
+   "archimedeanchords",
+   "concentric",
+   "hilbertcurve",
+   "monotonic",
+   "monotonicline",
+   "octagramspiral",
+   "rectilinear",
+   "spiralinset"
+  ],
+  "top_surface_expansion_direction": [
+   "inward",
+   "inward_and_outward",
+   "outward"
+  ],
+  "top_surface_fill_order": [
+   "default",
+   "inward",
+   "outward"
+  ],
+  "wall_sequence": [
+   "inner wall/outer wall",
+   "inner-outer-inner wall",
+   "outer wall/inner wall"
+  ],
+  "wall_direction": [
+   "ccw",
+   "cw"
+  ],
+  "filament_map_mode": [
+   "Auto For Flush",
+   "Auto For Match",
+   "Default",
+   "Manual",
+   "Nozzle Manual"
+  ],
+  "bed_temperature_formula": [
+   "by_first_filament",
+   "by_highest_temp"
+  ],
+  "sparse_infill_strategy": [
+   "crossing",
+   "default",
+   "non_crossing"
+  ],
+  "adaptive_infill_mode": [
+   "disabled",
+   "distance_warp",
+   "lobes",
+   "normal_x",
+   "normal_y",
+   "normal_z",
+   "smooth_blend",
+   "stepped_shells"
+  ],
+  "adaptive_infill_gradient": [
+   "exponential",
+   "linear",
+   "quadratic"
+  ],
+  "sparse_infill_pattern": [
+   "3dhoneycomb",
+   "adaptivecubic",
+   "alignedrectilinear",
+   "archimedeanchords",
+   "concentric",
+   "crosshatch",
+   "crosszag",
+   "cubic",
+   "grid",
+   "gyroid",
+   "hilbertcurve",
+   "honeycomb",
+   "lateral-honeycomb",
+   "lateral-lattice",
+   "lightning",
+   "line",
+   "lockedzag",
+   "octagramspiral",
+   "quartercubic",
+   "rectilinear",
+   "supportcubic",
+   "tpmsd",
+   "tpmsfk",
+   "tri-hexagon",
+   "triangles",
+   "zigzag"
+  ],
+  "fuzzy_skin": [
+   "all",
+   "allwalls",
+   "disabled_fuzzy",
+   "external",
+   "hole",
+   "none"
+  ],
+  "fuzzy_skin_mode": [
+   "combined",
+   "displacement",
+   "extrusion"
+  ],
+  "fuzzy_skin_noise_type": [
+   "billow",
+   "classic",
+   "perlin",
+   "ridgedmulti",
+   "ripple",
+   "voronoi"
+  ],
+  "enable_arc_fitting": [
+   "disabled",
+   "enabled",
+   "sparse_infill"
+  ],
+  "enable_power_loss_recovery": [
+   "disable",
+   "enable",
+   "printer_configuration"
+  ],
+  "nozzle_type": [
+   "brass",
+   "hardened_steel",
+   "stainless_steel",
+   "tungsten_carbide",
+   "undefine"
+  ],
+  "printer_structure": [
+   "corexy",
+   "delta",
+   "hbot",
+   "i3",
+   "undefine"
+  ],
+  "fan_direction": [
+   "both",
+   "left",
+   "right",
+   "undefine"
+  ],
+  "gcode_flavor": [
+   "klipper",
+   "mach3",
+   "machinekit",
+   "makerware",
+   "marlin",
+   "marlin2",
+   "no-extrusion",
+   "repetier",
+   "reprap",
+   "reprapfirmware",
+   "sailfish",
+   "smoothie",
+   "teacup"
+  ],
+  "ironing_type": [
+   "no ironing",
+   "solid",
+   "top",
+   "topmost"
+  ],
+  "ironing_pattern": [
+   "concentric",
+   "rectilinear"
+  ],
+  "host_type": [
+   "3dprinteros",
+   "astrobox",
+   "crealityprint",
+   "duet",
+   "elegoolink",
+   "esp3d",
+   "flashair",
+   "flashforge",
+   "mks",
+   "moonraker",
+   "obico",
+   "octoprint",
+   "prusaconnect",
+   "prusalink",
+   "repetier",
+   "simplyprint",
+   "ultimaker"
+  ],
+  "z_hop_types": [
+   "Auto Lift",
+   "Normal Lift",
+   "Slope Lift",
+   "Spiral Lift"
+  ],
+  "retract_lift_enforce": [
+   "All Surfaces",
+   "Bottom Only",
+   "Top Only",
+   "Top and Bottom"
+  ],
+  "extruder_type": [
+   "Bowden",
+   "Direct Drive"
+  ],
+  "extruder_nozzle_volume_type": [
+   "E3D High Flow",
+   "Extra High Flow",
+   "High Flow",
+   "Standard",
+   "TPU High Flow"
+  ],
+  "seam_position": [
+   "aligned",
+   "aligned_back",
+   "back",
+   "nearest",
+   "random"
+  ],
+  "seam_slope_type": [
+   "all",
+   "external",
+   "none"
+  ],
+  "draft_shield": [
+   "disabled",
+   "enabled"
+  ],
+  "skirt_type": [
+   "combined",
+   "perobject"
+  ],
+  "imex_tool_layout": [
+   "front-left",
+   "front-right",
+   "rear-left",
+   "rear-right"
+  ],
+  "imex_viz_theme": [
+   "deuteranopia",
+   "high_contrast",
+   "standard",
+   "tritanopia"
+  ],
+  "slicing_mode": [
+   "close_holes",
+   "even_odd",
+   "regular"
+  ],
+  "support_type": [
+   "normal(auto)",
+   "normal(manual)",
+   "tree(auto)",
+   "tree(manual)"
+  ],
+  "support_base_pattern": [
+   "default",
+   "hollow",
+   "honeycomb",
+   "lightning",
+   "rectilinear",
+   "rectilinear-grid"
+  ],
+  "support_interface_pattern": [
+   "auto",
+   "concentric",
+   "grid",
+   "rectilinear",
+   "rectilinear_interlaced",
+   "spiralinset"
+  ],
+  "support_style": [
+   "default",
+   "grid",
+   "organic",
+   "snug",
+   "tree_hybrid",
+   "tree_slim",
+   "tree_strong"
+  ],
+  "support_ironing_pattern": [
+   "concentric",
+   "rectilinear"
+  ],
+  "center_of_surface_pattern": [
+   "each_assembly",
+   "each_model",
+   "each_surface"
+  ],
+  "prime_volume_mode": [
+   "Default",
+   "Fast",
+   "Saving"
+  ],
+  "thumbnails_format": [
+   "BTT_TFT",
+   "COLPIC",
+   "JPG",
+   "PNG",
+   "QOI"
+  ],
+  "wall_generator": [
+   "arachne",
+   "classic"
+  ],
+  "display_orientation": [
+   "landscape",
+   "portrait"
+  ],
+  "support_pillar_connection_mode": [
+   "cross",
+   "dynamic",
+   "zigzag"
+  ],
+  "material_print_speed": [
+   "fast",
+   "slow"
+  ],
+  "config_compatibility": [
+   "disable",
+   "enable",
+   "enable_silent"
+  ]
+ }
+}

@@ -37,6 +37,27 @@ for f in glob.glob(f'{SRC}/orca/resources/profiles/*/machine/**/*.json', recursi
     try: ORCA_KEYS |= set(json.load(open(f, encoding='utf-8')).keys())
     except Exception: pass
 
+# ---------- réglages imprimante qu'OrcaSlicer accepte, et valeurs permises des listes à choix ----------
+# (orca_options.json est produit par orca_options.py à partir du code d'OrcaSlicer)
+_opt = json.load(open(f'{B}/orca_options.json', encoding='utf-8')) if os.path.exists(f'{B}/orca_options.json') else {}
+PRINTER_OPTS = set(_opt.get('printer', []))
+ENUMS = {k: set(v) for k, v in _opt.get('enums', {}).items()}
+for f in glob.glob(f'{SRC}/orca/resources/profiles/*/machine/**/*.json', recursive=True):
+    try:
+        for k, v in json.load(open(f, encoding='utf-8')).items():   # valeurs déjà utilisées par Orca : acceptées
+            if k in ENUMS: ENUMS[k].update(v if isinstance(v, list) else [v])
+    except Exception: pass
+
+def nettoie_machine(d):
+    """Retire ce qu'OrcaSlicer refuserait : réglage inconnu pour une imprimante, ou valeur hors liste."""
+    for k in list(d):
+        if k in IDENT or k in ('printer_notes',): continue
+        if PRINTER_OPTS and k not in PRINTER_OPTS: d.pop(k); continue
+        if k in ENUMS:
+            vals = d[k] if isinstance(d[k], list) else [d[k]]
+            if any(str(x) not in ENUMS[k] for x in vals): d.pop(k)
+    return d
+
 # ---------- presets des slicers dérivés d'OrcaSlicer ----------
 _fork_cache = {}
 def fork_presets(source, vendor_dir):
@@ -57,7 +78,10 @@ def from_fork(p):
             d = pres.get(n)
             if not d or depth > 20: return {}
             r = dict(res(d['inherits'], depth + 1)) if d.get('inherits') else {}
-            r.update(d); return r
+            # « include » : morceaux de G-code partagés (Bambu…) posés sur le parent, sous les clés du preset
+            for inc in d.get('include') or []:
+                r.update({k: v for k, v in res(inc, depth + 1).items() if k not in IDENT and k != 'include'})
+            r.update(d); r.pop('include', None); return r
         insts = [res(n) for n, d in pres.items() if d.get('type') == 'machine' and str(d.get('instantiation', 'true')) == 'true'
                  and res(n).get('printer_model') == p['model']]
         if insts: break
@@ -337,6 +361,7 @@ def main():
                  0.8: '0.40mm Standard @APslicer 0.8', 1.0: '0.50mm Standard @APslicer 1.0'}.get(round(n, 1), '0.20mm Standard @APslicer')
             d['default_print_profile'] = q
             pfn = re.sub(r'[\\/:*?"<>|]', '_', pname)
+            nettoie_machine(d)
             json.dump(d, open(f'{vd}/machine/{pfn}.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=4)
             machines.append((pname, f'machine/{pfn}.json'))
             nozzle_groups[round(n, 1) if round(n, 1) in (0.6, 0.8, 1.0) else 0.4].append(pname)

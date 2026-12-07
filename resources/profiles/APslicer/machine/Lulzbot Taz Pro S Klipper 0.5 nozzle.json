@@ -229,7 +229,6 @@
 	"scan_first_layer": "0",
 	"support_chamber_temp_control": "0",
 	"support_air_filtration": "0",
-	"extruders_count": "1",
 	"printer_model": "Lulzbot Taz Pro S Klipper",
 	"gcode_flavor": "klipper",
 	"machine_start_gcode": "; Démarrage Klipper (APslicer) : marche sans macro. Si tu as une macro PRINT_START, mets-la ici à la place.\nG90\nM83\nM140 S[bed_temperature_initial_layer_single]\nM104 S150\nG28\n; BED_MESH_CALIBRATE ; enlève le « ; » au début pour palper le plateau à chaque impression\nM190 S[bed_temperature_initial_layer_single]\nM109 S[nozzle_temperature_initial_layer]\nG92 E0\nG1 Z2.0 F3000\nG1 X5 Y20 Z0.3 F5000\nG1 X5 Y100 E10 F1500 ; ligne de purge\nG1 X5.4 Y100 F5000\nG1 X5.4 Y20 E10 F1500\nG92 E0\nG1 Z2.0 F3000",
