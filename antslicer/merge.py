@@ -124,7 +124,7 @@ def main():
             if any(k in groups and k != key for k in pk):
                 groups[next(k for k in pk if k in groups and k != key)].extend(ps); del groups[key]
     for key, ps in groups.items():
-        order = {k: i for i, k in enumerate(['OrcaSlicer', 'Bambu Studio', 'Creality Print', 'ElegooSlicer', 'Anycubic Slicer Next', 'QIDI Studio', 'Snapmaker Orca', 'PrusaSlicer', 'SuperSlicer', 'Cura', 'MatterControl', 'Kiri:Moto', 'Recherche web'])}
+        order = {k: i for i, k in enumerate(['OrcaSlicer', 'Bambu Studio', 'Creality Print', 'ElegooSlicer', 'Anycubic Slicer Next', 'QIDI Studio', 'Snapmaker Orca', 'PrusaSlicer', 'SuperSlicer', 'Cura', 'MatterControl', 'Kiri:Moto', 'Marlin', 'Klipper', 'Recherche web'])}
         ps.sort(key=lambda p: order[p['source']])
         best = ps[0]
         dims = next((p for p in ps if p.get('width')), best)

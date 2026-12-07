@@ -1,6 +1,6 @@
 {
 	"name": "AntSlicer",
-	"version": "01.00.00.00",
+	"version": "01.2612.07.2102",
 	"force_update": "0",
 	"description": "AntSlicer : imprimantes absentes d'OrcaSlicer (anciennes, grand format, nouveautés)",
 	"machine_model_list": [
@@ -69,12 +69,20 @@
 			"sub_path": "machine/3D Stuffmaker i3 Plus+.json"
 		},
 		{
+			"name": "3DFabXYZ Migbot",
+			"sub_path": "machine/3DFabXYZ Migbot.json"
+		},
+		{
 			"name": "3DI D300",
 			"sub_path": "machine/3DI D300.json"
 		},
 		{
 			"name": "3DMaker Starter",
 			"sub_path": "machine/3DMaker Starter.json"
+		},
+		{
+			"name": "3DMatik XL",
+			"sub_path": "machine/3DMatik XL.json"
 		},
 		{
 			"name": "3DTech Semi-Professional",
@@ -89,6 +97,14 @@
 			"sub_path": "machine/3ntr Sequoia.json"
 		},
 		{
+			"name": "ADIMLab Gantry v1",
+			"sub_path": "machine/ADIMLab Gantry v1.json"
+		},
+		{
+			"name": "ADIMLab Gantry v2",
+			"sub_path": "machine/ADIMLab Gantry v2.json"
+		},
+		{
 			"name": "Abax PRi3",
 			"sub_path": "machine/Abax PRi3.json"
 		},
@@ -99,6 +115,10 @@
 		{
 			"name": "Abax Titan",
 			"sub_path": "machine/Abax Titan.json"
+		},
+		{
+			"name": "Adimlab",
+			"sub_path": "machine/Adimlab.json"
 		},
 		{
 			"name": "Adventurer 3",
@@ -153,8 +173,20 @@
 			"sub_path": "machine/Alfawise U20.json"
 		},
 		{
+			"name": "Alfawise U20-bltouch",
+			"sub_path": "machine/Alfawise U20-bltouch.json"
+		},
+		{
 			"name": "Alfawise U30",
 			"sub_path": "machine/Alfawise U30.json"
+		},
+		{
+			"name": "AliExpress CL-260",
+			"sub_path": "machine/AliExpress CL-260.json"
+		},
+		{
+			"name": "AliExpress UM2pExt",
+			"sub_path": "machine/AliExpress UM2pExt.json"
 		},
 		{
 			"name": "Alya",
@@ -173,6 +205,10 @@
 			"sub_path": "machine/Anet A2 Plus.json"
 		},
 		{
+			"name": "Anet A4",
+			"sub_path": "machine/Anet A4.json"
+		},
+		{
 			"name": "Anet A6",
 			"sub_path": "machine/Anet A6.json"
 		},
@@ -183,6 +219,10 @@
 		{
 			"name": "Anet A8 Plus",
 			"sub_path": "machine/Anet A8 Plus.json"
+		},
+		{
+			"name": "Anet A9",
+			"sub_path": "machine/Anet A9.json"
 		},
 		{
 			"name": "Anet E10",
@@ -209,12 +249,28 @@
 			"sub_path": "machine/Anet ET4 X.json"
 		},
 		{
+			"name": "Anet ET4+",
+			"sub_path": "machine/Anet ET4+.json"
+		},
+		{
 			"name": "Anet ET5",
 			"sub_path": "machine/Anet ET5.json"
 		},
 		{
 			"name": "Anet ET5 X",
 			"sub_path": "machine/Anet ET5 X.json"
+		},
+		{
+			"name": "Anet ET5-Pro",
+			"sub_path": "machine/Anet ET5-Pro.json"
+		},
+		{
+			"name": "AnyCubic Mega Zero 2.0",
+			"sub_path": "machine/AnyCubic Mega Zero 2.0.json"
+		},
+		{
+			"name": "AnyCubic i3",
+			"sub_path": "machine/AnyCubic i3.json"
 		},
 		{
 			"name": "Anycubic 4Max",
@@ -239,6 +295,10 @@
 		{
 			"name": "Anycubic Kossel Linear Plus",
 			"sub_path": "machine/Anycubic Kossel Linear Plus.json"
+		},
+		{
+			"name": "Anycubic Kossel Plus",
+			"sub_path": "machine/Anycubic Kossel Plus.json"
 		},
 		{
 			"name": "Anycubic Kossel Pulley",
@@ -337,8 +397,24 @@
 			"sub_path": "machine/BFB.json"
 		},
 		{
+			"name": "BIBO TouchX",
+			"sub_path": "machine/BIBO TouchX.json"
+		},
+		{
 			"name": "BIBO2 Touch",
 			"sub_path": "machine/BIBO2 Touch.json"
+		},
+		{
+			"name": "BIQU B1 SE",
+			"sub_path": "machine/BIQU B1 SE.json"
+		},
+		{
+			"name": "BIQU B1 SE Plus",
+			"sub_path": "machine/BIQU B1 SE Plus.json"
+		},
+		{
+			"name": "BIQU Thunder Standard",
+			"sub_path": "machine/BIQU Thunder Standard.json"
 		},
 		{
 			"name": "BLV MGN Cube 300",
@@ -347,6 +423,10 @@
 		{
 			"name": "BLV MGN Cube 350",
 			"sub_path": "machine/BLV MGN Cube 350.json"
+		},
+		{
+			"name": "BQ Hephestos",
+			"sub_path": "machine/BQ Hephestos.json"
 		},
 		{
 			"name": "BQ Hephestos 2",
@@ -477,8 +557,16 @@
 			"sub_path": "machine/Builder Premium Small.json"
 		},
 		{
+			"name": "CTC A13",
+			"sub_path": "machine/CTC A13.json"
+		},
+		{
 			"name": "CTC Bizer",
 			"sub_path": "machine/CTC Bizer.json"
+		},
+		{
+			"name": "CTC i3 2560 Rev A",
+			"sub_path": "machine/CTC i3 2560 Rev A.json"
 		},
 		{
 			"name": "Cambrian Max E175",
@@ -577,6 +665,18 @@
 			"sub_path": "machine/Cocoon Create Touch.json"
 		},
 		{
+			"name": "Copymaster3D 300",
+			"sub_path": "machine/Copymaster3D 300.json"
+		},
+		{
+			"name": "Copymaster3D 400",
+			"sub_path": "machine/Copymaster3D 400.json"
+		},
+		{
+			"name": "Copymaster3D 500",
+			"sub_path": "machine/Copymaster3D 500.json"
+		},
+		{
 			"name": "CraftUnique CraftBot +",
 			"sub_path": "machine/CraftUnique CraftBot +.json"
 		},
@@ -665,6 +765,10 @@
 			"sub_path": "machine/Creality CR-X Pro 2 couleurs.json"
 		},
 		{
+			"name": "Creality Cr5pro Ht",
+			"sub_path": "machine/Creality Cr5pro Ht.json"
+		},
+		{
 			"name": "Creality Ender-2",
 			"sub_path": "machine/Creality Ender-2.json"
 		},
@@ -691,6 +795,10 @@
 		{
 			"name": "Creality Ender-7",
 			"sub_path": "machine/Creality Ender-7.json"
+		},
+		{
+			"name": "Creality Ender2pro Hc32",
+			"sub_path": "machine/Creality Ender2pro Hc32.json"
 		},
 		{
 			"name": "Creality GS-01",
@@ -877,6 +985,10 @@
 			"sub_path": "machine/Dagoma Sigma Pro 500Z Dual.json"
 		},
 		{
+			"name": "Daycom 3DP-100",
+			"sub_path": "machine/Daycom 3DP-100.json"
+		},
+		{
 			"name": "Deezmaker Bukito",
 			"sub_path": "machine/Deezmaker Bukito.json"
 		},
@@ -985,6 +1097,10 @@
 			"sub_path": "machine/E2D i311.json"
 		},
 		{
+			"name": "E3D BigBox Dual",
+			"sub_path": "machine/E3D BigBox Dual.json"
+		},
+		{
 			"name": "ELEGOO Base Printer",
 			"sub_path": "machine/ELEGOO Base Printer.json"
 		},
@@ -997,8 +1113,16 @@
 			"sub_path": "machine/ENTINA TINA2S.json"
 		},
 		{
+			"name": "EXP3D Imprimante multifonction",
+			"sub_path": "machine/EXP3D Imprimante multifonction.json"
+		},
+		{
 			"name": "EasyArts Ares",
 			"sub_path": "machine/EasyArts Ares.json"
+		},
+		{
+			"name": "EasyThreeD ET4000PLUS",
+			"sub_path": "machine/EasyThreeD ET4000PLUS.json"
 		},
 		{
 			"name": "Eazao M500",
@@ -1033,8 +1157,20 @@
 			"sub_path": "machine/Eryone Thinker DirectDrive.json"
 		},
 		{
+			"name": "Eryone Thinker SE",
+			"sub_path": "machine/Eryone Thinker SE.json"
+		},
+		{
 			"name": "Eryone Thinker Series",
 			"sub_path": "machine/Eryone Thinker Series.json"
+		},
+		{
+			"name": "Eryone Thinker Series V2",
+			"sub_path": "machine/Eryone Thinker Series V2.json"
+		},
+		{
+			"name": "Eryone Thinker V2",
+			"sub_path": "machine/Eryone Thinker V2.json"
 		},
 		{
 			"name": "Erzay3D",
@@ -1093,8 +1229,16 @@
 			"sub_path": "machine/Farm 2CE.json"
 		},
 		{
+			"name": "Felix DUAL",
+			"sub_path": "machine/Felix DUAL.json"
+		},
+		{
 			"name": "Felix Pro 2 Dual",
 			"sub_path": "machine/Felix Pro 2 Dual.json"
+		},
+		{
+			"name": "Felix Single",
+			"sub_path": "machine/Felix Single.json"
 		},
 		{
 			"name": "Felix Tec 4 Dual",
@@ -1103,6 +1247,10 @@
 		{
 			"name": "FlashForge Creator",
 			"sub_path": "machine/FlashForge Creator.json"
+		},
+		{
+			"name": "FlashForge Creator 2X",
+			"sub_path": "machine/FlashForge Creator 2X.json"
 		},
 		{
 			"name": "FlashForge Creator Dual",
@@ -1115,6 +1263,10 @@
 		{
 			"name": "FlashForge Creator X Dual",
 			"sub_path": "machine/FlashForge Creator X Dual.json"
+		},
+		{
+			"name": "FlashForge CreatorPro",
+			"sub_path": "machine/FlashForge CreatorPro.json"
 		},
 		{
 			"name": "FlashForge Finder",
@@ -1145,6 +1297,30 @@
 			"sub_path": "machine/Flying Bear Ghost 5.json"
 		},
 		{
+			"name": "FlyingBear P902",
+			"sub_path": "machine/FlyingBear P902.json"
+		},
+		{
+			"name": "FlyingBear P905H",
+			"sub_path": "machine/FlyingBear P905H.json"
+		},
+		{
+			"name": "FlyingBearGhost_v3",
+			"sub_path": "machine/FlyingBearGhost_v3.json"
+		},
+		{
+			"name": "Fokoos Odin5 F3",
+			"sub_path": "machine/Fokoos Odin5 F3.json"
+		},
+		{
+			"name": "FolgerTech FT-5 R2",
+			"sub_path": "machine/FolgerTech FT-5 R2.json"
+		},
+		{
+			"name": "Formbot Raptor",
+			"sub_path": "machine/Formbot Raptor.json"
+		},
+		{
 			"name": "Formbot Troodon 2.0",
 			"sub_path": "machine/Formbot Troodon 2.0.json"
 		},
@@ -1165,16 +1341,40 @@
 			"sub_path": "machine/Galaxy 600.json"
 		},
 		{
+			"name": "Geeetech 301",
+			"sub_path": "machine/Geeetech 301.json"
+		},
+		{
 			"name": "Geeetech A10",
 			"sub_path": "machine/Geeetech A10.json"
+		},
+		{
+			"name": "Geeetech A10D",
+			"sub_path": "machine/Geeetech A10D.json"
+		},
+		{
+			"name": "Geeetech A10t A20t",
+			"sub_path": "machine/Geeetech A10t A20t.json"
 		},
 		{
 			"name": "Geeetech A30",
 			"sub_path": "machine/Geeetech A30.json"
 		},
 		{
+			"name": "Geeetech D200",
+			"sub_path": "machine/Geeetech D200.json"
+		},
+		{
+			"name": "Geeetech Duplicator5",
+			"sub_path": "machine/Geeetech Duplicator5.json"
+		},
+		{
 			"name": "Geeetech E180",
 			"sub_path": "machine/Geeetech E180.json"
+		},
+		{
+			"name": "Geeetech GT2560",
+			"sub_path": "machine/Geeetech GT2560.json"
 		},
 		{
 			"name": "Geeetech GiantArmD200",
@@ -1193,8 +1393,16 @@
 			"sub_path": "machine/Geeetech I3 ProW.json"
 		},
 		{
+			"name": "Geeetech I3_Pro_X-GT2560",
+			"sub_path": "machine/Geeetech I3_Pro_X-GT2560.json"
+		},
+		{
 			"name": "Geeetech M1S",
 			"sub_path": "machine/Geeetech M1S.json"
+		},
+		{
+			"name": "Geeetech M201",
+			"sub_path": "machine/Geeetech M201.json"
 		},
 		{
 			"name": "Geeetech Me Creator",
@@ -1211,6 +1419,10 @@
 		{
 			"name": "Geeetech Mizar_S legacy",
 			"sub_path": "machine/Geeetech Mizar_S legacy.json"
+		},
+		{
+			"name": "Geeetech PI3A PRO",
+			"sub_path": "machine/Geeetech PI3A PRO.json"
 		},
 		{
 			"name": "Geeetech Thunder Pro",
@@ -1381,6 +1593,14 @@
 			"sub_path": "machine/Hello Bee Prusa.json"
 		},
 		{
+			"name": "Hictop 3DP-17",
+			"sub_path": "machine/Hictop 3DP-17.json"
+		},
+		{
+			"name": "Hiprecy Leo",
+			"sub_path": "machine/Hiprecy Leo.json"
+		},
+		{
 			"name": "Hyper K",
 			"sub_path": "machine/Hyper K.json"
 		},
@@ -1473,12 +1693,24 @@
 			"sub_path": "machine/Infinity3D DEV-350.json"
 		},
 		{
+			"name": "Infitary i3-M508",
+			"sub_path": "machine/Infitary i3-M508.json"
+		},
+		{
 			"name": "Innovo Inventor",
 			"sub_path": "machine/Innovo Inventor.json"
 		},
 		{
+			"name": "Intamsys FunmatHT 4988",
+			"sub_path": "machine/Intamsys FunmatHT 4988.json"
+		},
+		{
 			"name": "JGAurora A1",
 			"sub_path": "machine/JGAurora A1.json"
+		},
+		{
+			"name": "JGAurora A3",
+			"sub_path": "machine/JGAurora A3.json"
 		},
 		{
 			"name": "JGAurora A3S",
@@ -1489,12 +1721,20 @@
 			"sub_path": "machine/JGAurora A5  A5S.json"
 		},
 		{
+			"name": "JGAurora A5S",
+			"sub_path": "machine/JGAurora A5S.json"
+		},
+		{
 			"name": "JGAurora A6",
 			"sub_path": "machine/JGAurora A6.json"
 		},
 		{
 			"name": "JGAurora JGMaker Magic",
 			"sub_path": "machine/JGAurora JGMaker Magic.json"
+		},
+		{
+			"name": "JGAurora Magic",
+			"sub_path": "machine/JGAurora Magic.json"
 		},
 		{
 			"name": "JGAurora Z-603S",
@@ -1551,6 +1791,10 @@
 		{
 			"name": "Kingroon KP3S Pro",
 			"sub_path": "machine/Kingroon KP3S Pro.json"
+		},
+		{
+			"name": "Kingroon KP5L-DIY",
+			"sub_path": "machine/Kingroon KP5L-DIY.json"
 		},
 		{
 			"name": "Koonovo Elf",
@@ -1615,6 +1859,10 @@
 		{
 			"name": "LNL3D Printer",
 			"sub_path": "machine/LNL3D Printer.json"
+		},
+		{
+			"name": "Labists ET4",
+			"sub_path": "machine/Labists ET4.json"
 		},
 		{
 			"name": "Leapfrog Bolt Pro",
@@ -1709,6 +1957,10 @@
 			"sub_path": "machine/Lulzbot Mini 2  SL  0.25 mm Micro.json"
 		},
 		{
+			"name": "Lulzbot Mini2",
+			"sub_path": "machine/Lulzbot Mini2.json"
+		},
+		{
 			"name": "Lulzbot TAZ",
 			"sub_path": "machine/Lulzbot TAZ.json"
 		},
@@ -1723,6 +1975,10 @@
 		{
 			"name": "Lulzbot TAZ Pro Dual Extruder",
 			"sub_path": "machine/Lulzbot TAZ Pro Dual Extruder.json"
+		},
+		{
+			"name": "Lulzbot Taz6 Dual V3",
+			"sub_path": "machine/Lulzbot Taz6 Dual V3.json"
 		},
 		{
 			"name": "M3 - Independent Dual Rev.0 Duplication Mode",
@@ -1749,6 +2005,10 @@
 			"sub_path": "machine/M3D Micro with iMe Firmware.json"
 		},
 		{
+			"name": "MBot Cube",
+			"sub_path": "machine/MBot Cube.json"
+		},
+		{
 			"name": "MBot3D Grid 4",
 			"sub_path": "machine/MBot3D Grid 4.json"
 		},
@@ -1763,6 +2023,10 @@
 		{
 			"name": "MP Mini Delta V2",
 			"sub_path": "machine/MP Mini Delta V2.json"
+		},
+		{
+			"name": "MZ3D 360",
+			"sub_path": "machine/MZ3D 360.json"
 		},
 		{
 			"name": "Make3D Pratham X",
@@ -1793,10 +2057,6 @@
 			"sub_path": "machine/Maker Pegasus.json"
 		},
 		{
-			"name": "Maker Prusa Tairona i3",
-			"sub_path": "machine/Maker Prusa Tairona i3.json"
-		},
-		{
 			"name": "MakerBot Replicator 2",
 			"sub_path": "machine/MakerBot Replicator 2.json"
 		},
@@ -1809,8 +2069,16 @@
 			"sub_path": "machine/MakerBot Replicator 5th Gen.json"
 		},
 		{
+			"name": "MakerBot Replicator Dual",
+			"sub_path": "machine/MakerBot Replicator Dual.json"
+		},
+		{
 			"name": "MakerBot Replicator Mini",
 			"sub_path": "machine/MakerBot Replicator Mini.json"
+		},
+		{
+			"name": "MakerBot Replicator Single",
+			"sub_path": "machine/MakerBot Replicator Single.json"
 		},
 		{
 			"name": "MakerBot Replicator Z18",
@@ -1833,12 +2101,20 @@
 			"sub_path": "machine/MakerBot Sketch Sprint.json"
 		},
 		{
+			"name": "MakerFarm Pegasus 12",
+			"sub_path": "machine/MakerFarm Pegasus 12.json"
+		},
+		{
 			"name": "MakerGear M2",
 			"sub_path": "machine/MakerGear M2.json"
 		},
 		{
 			"name": "MakerGear M2 Dual",
 			"sub_path": "machine/MakerGear M2 Dual.json"
+		},
+		{
+			"name": "MakerGear M2 Rev H",
+			"sub_path": "machine/MakerGear M2 Rev H.json"
 		},
 		{
 			"name": "MakerGear M2V4 Hotend",
@@ -1851,6 +2127,10 @@
 		{
 			"name": "MakerGear M3 Dual",
 			"sub_path": "machine/MakerGear M3 Dual.json"
+		},
+		{
+			"name": "MakerTech3D Proforge2sDual",
+			"sub_path": "machine/MakerTech3D Proforge2sDual.json"
 		},
 		{
 			"name": "Makers Tool Works Fusematic",
@@ -1871,6 +2151,10 @@
 		{
 			"name": "Makers Tool Works MiniMax",
 			"sub_path": "machine/Makers Tool Works MiniMax.json"
+		},
+		{
+			"name": "Malyan M150",
+			"sub_path": "machine/Malyan M150.json"
 		},
 		{
 			"name": "Malyan M180",
@@ -1903,6 +2187,14 @@
 		{
 			"name": "Micro",
 			"sub_path": "machine/Micro.json"
+		},
+		{
+			"name": "Micromake C1",
+			"sub_path": "machine/Micromake C1.json"
+		},
+		{
+			"name": "Micromake D1",
+			"sub_path": "machine/Micromake D1.json"
 		},
 		{
 			"name": "Mingda 1000Pro",
@@ -1965,6 +2257,10 @@
 			"sub_path": "machine/Modix Base Printer.json"
 		},
 		{
+			"name": "Modix Big60",
+			"sub_path": "machine/Modix Big60.json"
+		},
+		{
 			"name": "Modix V3 BIG-120X",
 			"sub_path": "machine/Modix V3 BIG-120X.json"
 		},
@@ -2025,8 +2321,16 @@
 			"sub_path": "machine/Monoprice Maker Select v2.json"
 		},
 		{
+			"name": "Monoprice Mini Delta",
+			"sub_path": "machine/Monoprice Mini Delta.json"
+		},
+		{
 			"name": "Monoprice Select Mini V1",
 			"sub_path": "machine/Monoprice Select Mini V1.json"
+		},
+		{
+			"name": "Monoprice Select Mini V2",
+			"sub_path": "machine/Monoprice Select Mini V2.json"
 		},
 		{
 			"name": "Monoprice Select Mini V2 E3D",
@@ -2035,6 +2339,10 @@
 		{
 			"name": "Monoprice Ultimate",
 			"sub_path": "machine/Monoprice Ultimate.json"
+		},
+		{
+			"name": "Mtw Create",
+			"sub_path": "machine/Mtw Create.json"
 		},
 		{
 			"name": "Multicomp Pro MCPI-200",
@@ -2047,6 +2355,10 @@
 		{
 			"name": "Nwa3D A5",
 			"sub_path": "machine/Nwa3D A5.json"
+		},
+		{
+			"name": "ORD Bot Hadron",
+			"sub_path": "machine/ORD Bot Hadron.json"
 		},
 		{
 			"name": "ORD Solutions RoVa3D Dual",
@@ -2241,6 +2553,10 @@
 			"sub_path": "machine/Printrbot Play Heated Bed.json"
 		},
 		{
+			"name": "Printrbot PrintrboardG2",
+			"sub_path": "machine/Printrbot PrintrboardG2.json"
+		},
+		{
 			"name": "Printrbot Simple",
 			"sub_path": "machine/Printrbot Simple.json"
 		},
@@ -2255,6 +2571,14 @@
 		{
 			"name": "Printrbot Simple Metal Extended",
 			"sub_path": "machine/Printrbot Simple Metal Extended.json"
+		},
+		{
+			"name": "Printrbot Simple Metal RevD",
+			"sub_path": "machine/Printrbot Simple Metal RevD.json"
+		},
+		{
+			"name": "Printrbot Simple_Metal_RevF6",
+			"sub_path": "machine/Printrbot Simple_Metal_RevF6.json"
 		},
 		{
 			"name": "Prusa CORE One  One+  One+ Gen 2",
@@ -2279,6 +2603,18 @@
 		{
 			"name": "Prusa CORE One L INDX - 8T",
 			"sub_path": "machine/Prusa CORE One L INDX - 8T.json"
+		},
+		{
+			"name": "Prusa MK3",
+			"sub_path": "machine/Prusa MK3.json"
+		},
+		{
+			"name": "Prusa MK3S-BigTreeTech-BTT002",
+			"sub_path": "machine/Prusa MK3S-BigTreeTech-BTT002.json"
+		},
+		{
+			"name": "Prusa Mini Plus",
+			"sub_path": "machine/Prusa Mini Plus.json"
 		},
 		{
 			"name": "Prusa Research Mini",
@@ -2797,6 +3133,10 @@
 			"sub_path": "machine/Punchtec Connect XL.json"
 		},
 		{
+			"name": "Qidi 1",
+			"sub_path": "machine/Qidi 1.json"
+		},
+		{
 			"name": "Qidi Q3D",
 			"sub_path": "machine/Qidi Q3D.json"
 		},
@@ -2807,6 +3147,10 @@
 		{
 			"name": "ROBO 3D R1  R1 +Plus",
 			"sub_path": "machine/ROBO 3D R1  R1 +Plus.json"
+		},
+		{
+			"name": "Raiscube A8r",
+			"sub_path": "machine/Raiscube A8r.json"
 		},
 		{
 			"name": "Raise3D N2",
@@ -2835,6 +3179,10 @@
 		{
 			"name": "Raise3D T700",
 			"sub_path": "machine/Raise3D T700.json"
+		},
+		{
+			"name": "RapideLite RL200",
+			"sub_path": "machine/RapideLite RL200.json"
 		},
 		{
 			"name": "RatRig V-Core-3.1 300mm",
@@ -2887,6 +3235,10 @@
 		{
 			"name": "Renkforce RF100 XL",
 			"sub_path": "machine/Renkforce RF100 XL.json"
+		},
+		{
+			"name": "RepRapPro Huxley",
+			"sub_path": "machine/RepRapPro Huxley.json"
 		},
 		{
 			"name": "Revolution 3D Printers INF3D-AF1-DE",
@@ -2945,8 +3297,28 @@
 			"sub_path": "machine/Robo 3D R1.json"
 		},
 		{
+			"name": "Robo3D R1+",
+			"sub_path": "machine/Robo3D R1+.json"
+		},
+		{
+			"name": "Robo3d R2",
+			"sub_path": "machine/Robo3d R2.json"
+		},
+		{
+			"name": "Rolohaun Rook MK1",
+			"sub_path": "machine/Rolohaun Rook MK1.json"
+		},
+		{
 			"name": "Rolohaun Rook MK1 LDO",
 			"sub_path": "machine/Rolohaun Rook MK1 LDO.json"
+		},
+		{
+			"name": "SCARA MP_SCARA",
+			"sub_path": "machine/SCARA MP_SCARA.json"
+		},
+		{
+			"name": "SCARA Morgan",
+			"sub_path": "machine/SCARA Morgan.json"
 		},
 		{
 			"name": "SPARKX i8",
@@ -3035,6 +3407,10 @@
 		{
 			"name": "Signal XXXL",
 			"sub_path": "machine/Signal XXXL.json"
+		},
+		{
+			"name": "Simax Mi-M200",
+			"sub_path": "machine/Simax Mi-M200.json"
 		},
 		{
 			"name": "Sindoh 3DWOX 1",
@@ -3161,6 +3537,14 @@
 			"sub_path": "machine/Stereotech Start.json"
 		},
 		{
+			"name": "Sunlu S8",
+			"sub_path": "machine/Sunlu S8.json"
+		},
+		{
+			"name": "Sunlu T3",
+			"sub_path": "machine/Sunlu T3.json"
+		},
+		{
 			"name": "SyndaverAxi",
 			"sub_path": "machine/SyndaverAxi.json"
 		},
@@ -3185,6 +3569,18 @@
 			"sub_path": "machine/Tevo Black Widow.json"
 		},
 		{
+			"name": "Tevo Flash",
+			"sub_path": "machine/Tevo Flash.json"
+		},
+		{
+			"name": "Tevo Michelangelo",
+			"sub_path": "machine/Tevo Michelangelo.json"
+		},
+		{
+			"name": "Tevo Nereus",
+			"sub_path": "machine/Tevo Nereus.json"
+		},
+		{
 			"name": "Tevo Tarantula",
 			"sub_path": "machine/Tevo Tarantula.json"
 		},
@@ -3199,6 +3595,10 @@
 		{
 			"name": "Tina2 Basic",
 			"sub_path": "machine/Tina2 Basic.json"
+		},
+		{
+			"name": "Tinkerine Ditto Pro",
+			"sub_path": "machine/Tinkerine Ditto Pro.json"
 		},
 		{
 			"name": "TinyBoy E10J10L10M10",
@@ -3269,20 +3669,56 @@
 			"sub_path": "machine/Trimaker Nebula Plus.json"
 		},
 		{
+			"name": "Tronxy Crux1",
+			"sub_path": "machine/Tronxy Crux1.json"
+		},
+		{
 			"name": "Tronxy D01",
 			"sub_path": "machine/Tronxy D01.json"
 		},
 		{
-			"name": "Tronxy X5SAX5STPro2E 400mm",
-			"sub_path": "machine/Tronxy X5SAX5STPro2E 400mm.json"
+			"name": "Tronxy P802e",
+			"sub_path": "machine/Tronxy P802e.json"
 		},
 		{
-			"name": "Tronxy X5SAX5STPro2E 500mm",
-			"sub_path": "machine/Tronxy X5SAX5STPro2E 500mm.json"
+			"name": "Tronxy P802m",
+			"sub_path": "machine/Tronxy P802m.json"
+		},
+		{
+			"name": "Tronxy X1",
+			"sub_path": "machine/Tronxy X1.json"
+		},
+		{
+			"name": "Tronxy X3A",
+			"sub_path": "machine/Tronxy X3A.json"
+		},
+		{
+			"name": "Tronxy X5S",
+			"sub_path": "machine/Tronxy X5S.json"
+		},
+		{
+			"name": "Tronxy X5S-2E",
+			"sub_path": "machine/Tronxy X5S-2E.json"
+		},
+		{
+			"name": "Tronxy X5SA Pro",
+			"sub_path": "machine/Tronxy X5SA Pro.json"
+		},
+		{
+			"name": "Tronxy X5SA-2E",
+			"sub_path": "machine/Tronxy X5SA-2E.json"
 		},
 		{
 			"name": "Tronxy X5SAX5STPro2ED01 Plus",
 			"sub_path": "machine/Tronxy X5SAX5STPro2ED01 Plus.json"
+		},
+		{
+			"name": "Tronxy X5sa V6",
+			"sub_path": "machine/Tronxy X5sa V6.json"
+		},
+		{
+			"name": "Tronxy X8",
+			"sub_path": "machine/Tronxy X8.json"
 		},
 		{
 			"name": "Tronxy XY-2",
@@ -3301,6 +3737,14 @@
 			"sub_path": "machine/Tronxy XY-3Pro.json"
 		},
 		{
+			"name": "Tronxy XY100",
+			"sub_path": "machine/Tronxy XY100.json"
+		},
+		{
+			"name": "Turnigy Fabrikator",
+			"sub_path": "machine/Turnigy Fabrikator.json"
+		},
+		{
 			"name": "Two Trees Bluer",
 			"sub_path": "machine/Two Trees Bluer.json"
 		},
@@ -3309,12 +3753,28 @@
 			"sub_path": "machine/Two Trees Bluer Plus.json"
 		},
 		{
+			"name": "Two Trees SP-5_V3",
+			"sub_path": "machine/Two Trees SP-5_V3.json"
+		},
+		{
 			"name": "Two Trees Sapphire Plus",
 			"sub_path": "machine/Two Trees Sapphire Plus.json"
 		},
 		{
 			"name": "Two Trees Sapphire Pro",
 			"sub_path": "machine/Two Trees Sapphire Pro.json"
+		},
+		{
+			"name": "TwoTrees Sapphire Plus Sp 5 V1",
+			"sub_path": "machine/TwoTrees Sapphire Plus Sp 5 V1.json"
+		},
+		{
+			"name": "TwoTrees Sapphire Plus Sp 5 V1.1",
+			"sub_path": "machine/TwoTrees Sapphire Plus Sp 5 V1.1.json"
+		},
+		{
+			"name": "TwoTrees Sapphire Pro Sp 3",
+			"sub_path": "machine/TwoTrees Sapphire Pro Sp 3.json"
 		},
 		{
 			"name": "Type A Machines Series 1 Plywood",
@@ -3417,8 +3877,20 @@
 			"sub_path": "machine/Ultimaker Original.json"
 		},
 		{
+			"name": "Ultimaker Original 1.5.7",
+			"sub_path": "machine/Ultimaker Original 1.5.7.json"
+		},
+		{
 			"name": "Ultimaker Original Dual Extrusion",
 			"sub_path": "machine/Ultimaker Original Dual Extrusion.json"
+		},
+		{
+			"name": "Ultimaker Original Plus 2.1.1",
+			"sub_path": "machine/Ultimaker Original Plus 2.1.1.json"
+		},
+		{
+			"name": "Ultimaker Original Plus DXU",
+			"sub_path": "machine/Ultimaker Original Plus DXU.json"
 		},
 		{
 			"name": "Ultimaker Original+",
@@ -3593,6 +4065,18 @@
 			"sub_path": "machine/Velleman K8200.json"
 		},
 		{
+			"name": "Velleman K8200 Upgraded",
+			"sub_path": "machine/Velleman K8200 Upgraded.json"
+		},
+		{
+			"name": "Velleman K8400",
+			"sub_path": "machine/Velleman K8400.json"
+		},
+		{
+			"name": "Velleman K8800",
+			"sub_path": "machine/Velleman K8800.json"
+		},
+		{
 			"name": "Vertex Delta K8800",
 			"sub_path": "machine/Vertex Delta K8800.json"
 		},
@@ -3689,6 +4173,10 @@
 			"sub_path": "machine/Voron2 StealthChanger 350.json"
 		},
 		{
+			"name": "Voxelab Aquila",
+			"sub_path": "machine/Voxelab Aquila.json"
+		},
+		{
 			"name": "Vulcan",
 			"sub_path": "machine/Vulcan.json"
 		},
@@ -3707,6 +4195,10 @@
 		{
 			"name": "WASP 3MT HDP",
 			"sub_path": "machine/WASP 3MT HDP.json"
+		},
+		{
+			"name": "WASP PowerWASP",
+			"sub_path": "machine/WASP PowerWASP.json"
 		},
 		{
 			"name": "WEEDO F150S",
@@ -3777,8 +4269,20 @@
 			"sub_path": "machine/Wanhao Duplicator 9.json"
 		},
 		{
+			"name": "Wanhao Duplicator I3 Plus Mark2",
+			"sub_path": "machine/Wanhao Duplicator I3 Plus Mark2.json"
+		},
+		{
+			"name": "Wanhao Duplicator I3 V2.1",
+			"sub_path": "machine/Wanhao Duplicator I3 V2.1.json"
+		},
+		{
 			"name": "Wanhao Duplicator i3",
 			"sub_path": "machine/Wanhao Duplicator i3.json"
+		},
+		{
+			"name": "Wanhao Duplicator i3 2.1",
+			"sub_path": "machine/Wanhao Duplicator i3 2.1.json"
 		},
 		{
 			"name": "Wanhao Duplicator i3 Mini",
@@ -3791,6 +4295,10 @@
 		{
 			"name": "Weedo X40",
 			"sub_path": "machine/Weedo X40.json"
+		},
+		{
+			"name": "Weistek wt150",
+			"sub_path": "machine/Weistek wt150.json"
 		},
 		{
 			"name": "Winbo DragonL4",
@@ -3889,6 +4397,14 @@
 			"sub_path": "machine/Zone3d Printer.json"
 		},
 		{
+			"name": "Zonestar P802M",
+			"sub_path": "machine/Zonestar P802M.json"
+		},
+		{
+			"name": "Zonestar P802QR2",
+			"sub_path": "machine/Zonestar P802QR2.json"
+		},
+		{
 			"name": "Zonestar Z5",
 			"sub_path": "machine/Zonestar Z5.json"
 		},
@@ -3907,6 +4423,14 @@
 		{
 			"name": "Zonestar Z9",
 			"sub_path": "machine/Zonestar Z9.json"
+		},
+		{
+			"name": "Zortrax M200",
+			"sub_path": "machine/Zortrax M200.json"
+		},
+		{
+			"name": "Zortrax M300",
+			"sub_path": "machine/Zortrax M300.json"
 		},
 		{
 			"name": "gCreate gMax",
@@ -3957,6 +4481,10 @@
 			"sub_path": "machine/taz lulzbot 747.json"
 		},
 		{
+			"name": "tvrrug Round2",
+			"sub_path": "machine/tvrrug Round2.json"
+		},
+		{
 			"name": "uBuild-3D Mr Bot 280",
 			"sub_path": "machine/uBuild-3D Mr Bot 280.json"
 		}
@@ -3967,12 +4495,24 @@
 			"sub_path": "process/fdm_process_antslicer_common.json"
 		},
 		{
+			"name": "0.08mm Extra Fine @AntSlicer",
+			"sub_path": "process/0.08mm Extra Fine @AntSlicer.json"
+		},
+		{
 			"name": "0.12mm Fine @AntSlicer",
 			"sub_path": "process/0.12mm Fine @AntSlicer.json"
 		},
 		{
+			"name": "0.16mm Optimal @AntSlicer",
+			"sub_path": "process/0.16mm Optimal @AntSlicer.json"
+		},
+		{
 			"name": "0.20mm Standard @AntSlicer",
 			"sub_path": "process/0.20mm Standard @AntSlicer.json"
+		},
+		{
+			"name": "0.24mm Draft @AntSlicer",
+			"sub_path": "process/0.24mm Draft @AntSlicer.json"
 		},
 		{
 			"name": "0.28mm Extra Draft @AntSlicer",
@@ -4074,12 +4614,20 @@
 			"sub_path": "machine/3D Stuffmaker i3 Plus+ 0.7 nozzle.json"
 		},
 		{
+			"name": "3DFabXYZ Migbot 0.4 nozzle",
+			"sub_path": "machine/3DFabXYZ Migbot 0.4 nozzle.json"
+		},
+		{
 			"name": "3DI D300 0.4 nozzle",
 			"sub_path": "machine/3DI D300 0.4 nozzle.json"
 		},
 		{
 			"name": "3DMaker Starter 0.4 nozzle",
 			"sub_path": "machine/3DMaker Starter 0.4 nozzle.json"
+		},
+		{
+			"name": "3DMatik XL 0.4 nozzle",
+			"sub_path": "machine/3DMatik XL 0.4 nozzle.json"
 		},
 		{
 			"name": "3DTech Semi-Professional 0.4 nozzle",
@@ -4106,6 +4654,14 @@
 			"sub_path": "machine/3ntr Sequoia 1 nozzle.json"
 		},
 		{
+			"name": "ADIMLab Gantry v1 0.4 nozzle",
+			"sub_path": "machine/ADIMLab Gantry v1 0.4 nozzle.json"
+		},
+		{
+			"name": "ADIMLab Gantry v2 0.4 nozzle",
+			"sub_path": "machine/ADIMLab Gantry v2 0.4 nozzle.json"
+		},
+		{
 			"name": "Abax PRi3 0.4 nozzle",
 			"sub_path": "machine/Abax PRi3 0.4 nozzle.json"
 		},
@@ -4116,6 +4672,10 @@
 		{
 			"name": "Abax Titan 0.4 nozzle",
 			"sub_path": "machine/Abax Titan 0.4 nozzle.json"
+		},
+		{
+			"name": "Adimlab 0.4 nozzle",
+			"sub_path": "machine/Adimlab 0.4 nozzle.json"
 		},
 		{
 			"name": "Adventurer 3 0.4 nozzle",
@@ -4170,8 +4730,20 @@
 			"sub_path": "machine/Alfawise U20 0.4 nozzle.json"
 		},
 		{
+			"name": "Alfawise U20-bltouch 0.4 nozzle",
+			"sub_path": "machine/Alfawise U20-bltouch 0.4 nozzle.json"
+		},
+		{
 			"name": "Alfawise U30 0.4 nozzle",
 			"sub_path": "machine/Alfawise U30 0.4 nozzle.json"
+		},
+		{
+			"name": "AliExpress CL-260 0.4 nozzle",
+			"sub_path": "machine/AliExpress CL-260 0.4 nozzle.json"
+		},
+		{
+			"name": "AliExpress UM2pExt 0.4 nozzle",
+			"sub_path": "machine/AliExpress UM2pExt 0.4 nozzle.json"
 		},
 		{
 			"name": "Alya 0.4 nozzle",
@@ -4190,6 +4762,10 @@
 			"sub_path": "machine/Anet A2 Plus 0.4 nozzle.json"
 		},
 		{
+			"name": "Anet A4 0.4 nozzle",
+			"sub_path": "machine/Anet A4 0.4 nozzle.json"
+		},
+		{
 			"name": "Anet A6 0.4 nozzle",
 			"sub_path": "machine/Anet A6 0.4 nozzle.json"
 		},
@@ -4200,6 +4776,10 @@
 		{
 			"name": "Anet A8 Plus 0.4 nozzle",
 			"sub_path": "machine/Anet A8 Plus 0.4 nozzle.json"
+		},
+		{
+			"name": "Anet A9 0.4 nozzle",
+			"sub_path": "machine/Anet A9 0.4 nozzle.json"
 		},
 		{
 			"name": "Anet E10 0.4 nozzle",
@@ -4226,12 +4806,28 @@
 			"sub_path": "machine/Anet ET4 X 0.4 nozzle.json"
 		},
 		{
+			"name": "Anet ET4+ 0.4 nozzle",
+			"sub_path": "machine/Anet ET4+ 0.4 nozzle.json"
+		},
+		{
 			"name": "Anet ET5 0.4 nozzle",
 			"sub_path": "machine/Anet ET5 0.4 nozzle.json"
 		},
 		{
 			"name": "Anet ET5 X 0.4 nozzle",
 			"sub_path": "machine/Anet ET5 X 0.4 nozzle.json"
+		},
+		{
+			"name": "Anet ET5-Pro 0.4 nozzle",
+			"sub_path": "machine/Anet ET5-Pro 0.4 nozzle.json"
+		},
+		{
+			"name": "AnyCubic Mega Zero 2.0 0.4 nozzle",
+			"sub_path": "machine/AnyCubic Mega Zero 2.0 0.4 nozzle.json"
+		},
+		{
+			"name": "AnyCubic i3 0.4 nozzle",
+			"sub_path": "machine/AnyCubic i3 0.4 nozzle.json"
 		},
 		{
 			"name": "Anycubic 4Max 0.4 nozzle",
@@ -4256,6 +4852,10 @@
 		{
 			"name": "Anycubic Kossel Linear Plus 0.4 nozzle",
 			"sub_path": "machine/Anycubic Kossel Linear Plus 0.4 nozzle.json"
+		},
+		{
+			"name": "Anycubic Kossel Plus 0.4 nozzle",
+			"sub_path": "machine/Anycubic Kossel Plus 0.4 nozzle.json"
 		},
 		{
 			"name": "Anycubic Kossel Pulley 0.4 nozzle",
@@ -4354,8 +4954,24 @@
 			"sub_path": "machine/BFB 0.4 nozzle.json"
 		},
 		{
+			"name": "BIBO TouchX 0.4 nozzle",
+			"sub_path": "machine/BIBO TouchX 0.4 nozzle.json"
+		},
+		{
 			"name": "BIBO2 Touch 0.4 nozzle",
 			"sub_path": "machine/BIBO2 Touch 0.4 nozzle.json"
+		},
+		{
+			"name": "BIQU B1 SE 0.4 nozzle",
+			"sub_path": "machine/BIQU B1 SE 0.4 nozzle.json"
+		},
+		{
+			"name": "BIQU B1 SE Plus 0.4 nozzle",
+			"sub_path": "machine/BIQU B1 SE Plus 0.4 nozzle.json"
+		},
+		{
+			"name": "BIQU Thunder Standard 0.4 nozzle",
+			"sub_path": "machine/BIQU Thunder Standard 0.4 nozzle.json"
 		},
 		{
 			"name": "BLV MGN Cube 300 0.4 nozzle",
@@ -4364,6 +4980,10 @@
 		{
 			"name": "BLV MGN Cube 350 0.4 nozzle",
 			"sub_path": "machine/BLV MGN Cube 350 0.4 nozzle.json"
+		},
+		{
+			"name": "BQ Hephestos 0.4 nozzle",
+			"sub_path": "machine/BQ Hephestos 0.4 nozzle.json"
 		},
 		{
 			"name": "BQ Hephestos 2 0.4 nozzle",
@@ -4578,8 +5198,16 @@
 			"sub_path": "machine/Builder Premium Small 0.4 nozzle.json"
 		},
 		{
+			"name": "CTC A13 0.4 nozzle",
+			"sub_path": "machine/CTC A13 0.4 nozzle.json"
+		},
+		{
 			"name": "CTC Bizer 0.4 nozzle",
 			"sub_path": "machine/CTC Bizer 0.4 nozzle.json"
+		},
+		{
+			"name": "CTC i3 2560 Rev A 0.4 nozzle",
+			"sub_path": "machine/CTC i3 2560 Rev A 0.4 nozzle.json"
 		},
 		{
 			"name": "Cambrian Max E175 0.4 nozzle",
@@ -4678,6 +5306,18 @@
 			"sub_path": "machine/Cocoon Create Touch 0.4 nozzle.json"
 		},
 		{
+			"name": "Copymaster3D 300 0.4 nozzle",
+			"sub_path": "machine/Copymaster3D 300 0.4 nozzle.json"
+		},
+		{
+			"name": "Copymaster3D 400 0.4 nozzle",
+			"sub_path": "machine/Copymaster3D 400 0.4 nozzle.json"
+		},
+		{
+			"name": "Copymaster3D 500 0.4 nozzle",
+			"sub_path": "machine/Copymaster3D 500 0.4 nozzle.json"
+		},
+		{
 			"name": "CraftUnique CraftBot + 0.4 nozzle",
 			"sub_path": "machine/CraftUnique CraftBot + 0.4 nozzle.json"
 		},
@@ -4766,6 +5406,10 @@
 			"sub_path": "machine/Creality CR-X Pro 2 couleurs 0.4 nozzle.json"
 		},
 		{
+			"name": "Creality Cr5pro Ht 0.4 nozzle",
+			"sub_path": "machine/Creality Cr5pro Ht 0.4 nozzle.json"
+		},
+		{
 			"name": "Creality Ender-2 0.4 nozzle",
 			"sub_path": "machine/Creality Ender-2 0.4 nozzle.json"
 		},
@@ -4792,6 +5436,10 @@
 		{
 			"name": "Creality Ender-7 0.4 nozzle",
 			"sub_path": "machine/Creality Ender-7 0.4 nozzle.json"
+		},
+		{
+			"name": "Creality Ender2pro Hc32 0.4 nozzle",
+			"sub_path": "machine/Creality Ender2pro Hc32 0.4 nozzle.json"
 		},
 		{
 			"name": "Creality GS-01 0.4 nozzle",
@@ -5002,6 +5650,10 @@
 			"sub_path": "machine/Dagoma Sigma Pro 500Z Dual 0.4 nozzle.json"
 		},
 		{
+			"name": "Daycom 3DP-100 0.4 nozzle",
+			"sub_path": "machine/Daycom 3DP-100 0.4 nozzle.json"
+		},
+		{
 			"name": "Deezmaker Bukito 0.5 nozzle",
 			"sub_path": "machine/Deezmaker Bukito 0.5 nozzle.json"
 		},
@@ -5110,6 +5762,10 @@
 			"sub_path": "machine/E2D i311 0.4 nozzle.json"
 		},
 		{
+			"name": "E3D BigBox Dual 0.4 nozzle",
+			"sub_path": "machine/E3D BigBox Dual 0.4 nozzle.json"
+		},
+		{
 			"name": "ELEGOO Base Printer 0.4 nozzle",
 			"sub_path": "machine/ELEGOO Base Printer 0.4 nozzle.json"
 		},
@@ -5122,8 +5778,16 @@
 			"sub_path": "machine/ENTINA TINA2S 0.4 nozzle.json"
 		},
 		{
+			"name": "EXP3D Imprimante multifonction 0.4 nozzle",
+			"sub_path": "machine/EXP3D Imprimante multifonction 0.4 nozzle.json"
+		},
+		{
 			"name": "EasyArts Ares 0.4 nozzle",
 			"sub_path": "machine/EasyArts Ares 0.4 nozzle.json"
+		},
+		{
+			"name": "EasyThreeD ET4000PLUS 0.4 nozzle",
+			"sub_path": "machine/EasyThreeD ET4000PLUS 0.4 nozzle.json"
 		},
 		{
 			"name": "Eazao M500 0.4 nozzle",
@@ -5158,8 +5822,20 @@
 			"sub_path": "machine/Eryone Thinker DirectDrive 0.4 nozzle.json"
 		},
 		{
+			"name": "Eryone Thinker SE 0.4 nozzle",
+			"sub_path": "machine/Eryone Thinker SE 0.4 nozzle.json"
+		},
+		{
 			"name": "Eryone Thinker Series 0.4 nozzle",
 			"sub_path": "machine/Eryone Thinker Series 0.4 nozzle.json"
+		},
+		{
+			"name": "Eryone Thinker Series V2 0.4 nozzle",
+			"sub_path": "machine/Eryone Thinker Series V2 0.4 nozzle.json"
+		},
+		{
+			"name": "Eryone Thinker V2 0.4 nozzle",
+			"sub_path": "machine/Eryone Thinker V2 0.4 nozzle.json"
 		},
 		{
 			"name": "Erzay3D 0.4 nozzle",
@@ -5218,8 +5894,16 @@
 			"sub_path": "machine/Farm 2CE 0.4 nozzle.json"
 		},
 		{
+			"name": "Felix DUAL 0.4 nozzle",
+			"sub_path": "machine/Felix DUAL 0.4 nozzle.json"
+		},
+		{
 			"name": "Felix Pro 2 Dual 0.4 nozzle",
 			"sub_path": "machine/Felix Pro 2 Dual 0.4 nozzle.json"
+		},
+		{
+			"name": "Felix Single 0.4 nozzle",
+			"sub_path": "machine/Felix Single 0.4 nozzle.json"
 		},
 		{
 			"name": "Felix Tec 4 Dual 0.4 nozzle",
@@ -5228,6 +5912,10 @@
 		{
 			"name": "FlashForge Creator 0.4 nozzle",
 			"sub_path": "machine/FlashForge Creator 0.4 nozzle.json"
+		},
+		{
+			"name": "FlashForge Creator 2X 0.4 nozzle",
+			"sub_path": "machine/FlashForge Creator 2X 0.4 nozzle.json"
 		},
 		{
 			"name": "FlashForge Creator Dual 0.4 nozzle",
@@ -5240,6 +5928,10 @@
 		{
 			"name": "FlashForge Creator X Dual 0.4 nozzle",
 			"sub_path": "machine/FlashForge Creator X Dual 0.4 nozzle.json"
+		},
+		{
+			"name": "FlashForge CreatorPro 0.4 nozzle",
+			"sub_path": "machine/FlashForge CreatorPro 0.4 nozzle.json"
 		},
 		{
 			"name": "FlashForge Finder 0.4 nozzle",
@@ -5270,6 +5962,30 @@
 			"sub_path": "machine/Flying Bear Ghost 5 0.4 nozzle.json"
 		},
 		{
+			"name": "FlyingBear P902 0.4 nozzle",
+			"sub_path": "machine/FlyingBear P902 0.4 nozzle.json"
+		},
+		{
+			"name": "FlyingBear P905H 0.4 nozzle",
+			"sub_path": "machine/FlyingBear P905H 0.4 nozzle.json"
+		},
+		{
+			"name": "FlyingBearGhost_v3 0.4 nozzle",
+			"sub_path": "machine/FlyingBearGhost_v3 0.4 nozzle.json"
+		},
+		{
+			"name": "Fokoos Odin5 F3 0.4 nozzle",
+			"sub_path": "machine/Fokoos Odin5 F3 0.4 nozzle.json"
+		},
+		{
+			"name": "FolgerTech FT-5 R2 0.4 nozzle",
+			"sub_path": "machine/FolgerTech FT-5 R2 0.4 nozzle.json"
+		},
+		{
+			"name": "Formbot Raptor 0.4 nozzle",
+			"sub_path": "machine/Formbot Raptor 0.4 nozzle.json"
+		},
+		{
 			"name": "Formbot Troodon 2.0 0.4 nozzle",
 			"sub_path": "machine/Formbot Troodon 2.0 0.4 nozzle.json"
 		},
@@ -5290,16 +6006,40 @@
 			"sub_path": "machine/Galaxy 600 0.4 nozzle.json"
 		},
 		{
+			"name": "Geeetech 301 0.4 nozzle",
+			"sub_path": "machine/Geeetech 301 0.4 nozzle.json"
+		},
+		{
 			"name": "Geeetech A10 0.4 nozzle",
 			"sub_path": "machine/Geeetech A10 0.4 nozzle.json"
+		},
+		{
+			"name": "Geeetech A10D 0.4 nozzle",
+			"sub_path": "machine/Geeetech A10D 0.4 nozzle.json"
+		},
+		{
+			"name": "Geeetech A10t A20t 0.4 nozzle",
+			"sub_path": "machine/Geeetech A10t A20t 0.4 nozzle.json"
 		},
 		{
 			"name": "Geeetech A30 0.4 nozzle",
 			"sub_path": "machine/Geeetech A30 0.4 nozzle.json"
 		},
 		{
+			"name": "Geeetech D200 0.4 nozzle",
+			"sub_path": "machine/Geeetech D200 0.4 nozzle.json"
+		},
+		{
+			"name": "Geeetech Duplicator5 0.4 nozzle",
+			"sub_path": "machine/Geeetech Duplicator5 0.4 nozzle.json"
+		},
+		{
 			"name": "Geeetech E180 0.4 nozzle",
 			"sub_path": "machine/Geeetech E180 0.4 nozzle.json"
+		},
+		{
+			"name": "Geeetech GT2560 0.4 nozzle",
+			"sub_path": "machine/Geeetech GT2560 0.4 nozzle.json"
 		},
 		{
 			"name": "Geeetech GiantArmD200 0.4 nozzle",
@@ -5318,8 +6058,16 @@
 			"sub_path": "machine/Geeetech I3 ProW 0.4 nozzle.json"
 		},
 		{
+			"name": "Geeetech I3_Pro_X-GT2560 0.4 nozzle",
+			"sub_path": "machine/Geeetech I3_Pro_X-GT2560 0.4 nozzle.json"
+		},
+		{
 			"name": "Geeetech M1S 0.4 nozzle",
 			"sub_path": "machine/Geeetech M1S 0.4 nozzle.json"
+		},
+		{
+			"name": "Geeetech M201 0.4 nozzle",
+			"sub_path": "machine/Geeetech M201 0.4 nozzle.json"
 		},
 		{
 			"name": "Geeetech Me Creator 0.4 nozzle",
@@ -5336,6 +6084,10 @@
 		{
 			"name": "Geeetech Mizar_S legacy 0.4 nozzle",
 			"sub_path": "machine/Geeetech Mizar_S legacy 0.4 nozzle.json"
+		},
+		{
+			"name": "Geeetech PI3A PRO 0.4 nozzle",
+			"sub_path": "machine/Geeetech PI3A PRO 0.4 nozzle.json"
 		},
 		{
 			"name": "Geeetech Thunder Pro 0.4 nozzle",
@@ -5518,6 +6270,14 @@
 			"sub_path": "machine/Hello Bee Prusa 0.4 nozzle.json"
 		},
 		{
+			"name": "Hictop 3DP-17 0.4 nozzle",
+			"sub_path": "machine/Hictop 3DP-17 0.4 nozzle.json"
+		},
+		{
+			"name": "Hiprecy Leo 0.4 nozzle",
+			"sub_path": "machine/Hiprecy Leo 0.4 nozzle.json"
+		},
+		{
 			"name": "Hyper K 0.4 nozzle",
 			"sub_path": "machine/Hyper K 0.4 nozzle.json"
 		},
@@ -5610,12 +6370,24 @@
 			"sub_path": "machine/Infinity3D DEV-350 0.4 nozzle.json"
 		},
 		{
+			"name": "Infitary i3-M508 0.4 nozzle",
+			"sub_path": "machine/Infitary i3-M508 0.4 nozzle.json"
+		},
+		{
 			"name": "Innovo Inventor 0.4 nozzle",
 			"sub_path": "machine/Innovo Inventor 0.4 nozzle.json"
 		},
 		{
+			"name": "Intamsys FunmatHT 4988 0.4 nozzle",
+			"sub_path": "machine/Intamsys FunmatHT 4988 0.4 nozzle.json"
+		},
+		{
 			"name": "JGAurora A1 0.4 nozzle",
 			"sub_path": "machine/JGAurora A1 0.4 nozzle.json"
+		},
+		{
+			"name": "JGAurora A3 0.4 nozzle",
+			"sub_path": "machine/JGAurora A3 0.4 nozzle.json"
 		},
 		{
 			"name": "JGAurora A3S 0.4 nozzle",
@@ -5626,12 +6398,20 @@
 			"sub_path": "machine/JGAurora A5  A5S 0.4 nozzle.json"
 		},
 		{
+			"name": "JGAurora A5S 0.4 nozzle",
+			"sub_path": "machine/JGAurora A5S 0.4 nozzle.json"
+		},
+		{
 			"name": "JGAurora A6 0.4 nozzle",
 			"sub_path": "machine/JGAurora A6 0.4 nozzle.json"
 		},
 		{
 			"name": "JGAurora JGMaker Magic 0.4 nozzle",
 			"sub_path": "machine/JGAurora JGMaker Magic 0.4 nozzle.json"
+		},
+		{
+			"name": "JGAurora Magic 0.4 nozzle",
+			"sub_path": "machine/JGAurora Magic 0.4 nozzle.json"
 		},
 		{
 			"name": "JGAurora Z-603S 0.4 nozzle",
@@ -5688,6 +6468,10 @@
 		{
 			"name": "Kingroon KP3S Pro 0.4 nozzle",
 			"sub_path": "machine/Kingroon KP3S Pro 0.4 nozzle.json"
+		},
+		{
+			"name": "Kingroon KP5L-DIY 0.4 nozzle",
+			"sub_path": "machine/Kingroon KP5L-DIY 0.4 nozzle.json"
 		},
 		{
 			"name": "Koonovo Elf 0.4 nozzle",
@@ -5752,6 +6536,10 @@
 		{
 			"name": "LNL3D Printer 0.4 nozzle",
 			"sub_path": "machine/LNL3D Printer 0.4 nozzle.json"
+		},
+		{
+			"name": "Labists ET4 0.4 nozzle",
+			"sub_path": "machine/Labists ET4 0.4 nozzle.json"
 		},
 		{
 			"name": "Leapfrog Bolt Pro 0.4 nozzle",
@@ -5846,6 +6634,10 @@
 			"sub_path": "machine/Lulzbot Mini 2  SL  0.25 mm Micro 0.4 nozzle.json"
 		},
 		{
+			"name": "Lulzbot Mini2 0.4 nozzle",
+			"sub_path": "machine/Lulzbot Mini2 0.4 nozzle.json"
+		},
+		{
 			"name": "Lulzbot TAZ 0.35 nozzle",
 			"sub_path": "machine/Lulzbot TAZ 0.35 nozzle.json"
 		},
@@ -5860,6 +6652,10 @@
 		{
 			"name": "Lulzbot TAZ Pro Dual Extruder 0.4 nozzle",
 			"sub_path": "machine/Lulzbot TAZ Pro Dual Extruder 0.4 nozzle.json"
+		},
+		{
+			"name": "Lulzbot Taz6 Dual V3 0.4 nozzle",
+			"sub_path": "machine/Lulzbot Taz6 Dual V3 0.4 nozzle.json"
 		},
 		{
 			"name": "M3 - Independent Dual Rev.0 Duplication Mode 0.35 nozzle",
@@ -5886,6 +6682,10 @@
 			"sub_path": "machine/M3D Micro with iMe Firmware 0.4 nozzle.json"
 		},
 		{
+			"name": "MBot Cube 0.4 nozzle",
+			"sub_path": "machine/MBot Cube 0.4 nozzle.json"
+		},
+		{
 			"name": "MBot3D Grid 4 0.4 nozzle",
 			"sub_path": "machine/MBot3D Grid 4 0.4 nozzle.json"
 		},
@@ -5900,6 +6700,10 @@
 		{
 			"name": "MP Mini Delta V2 0.4 nozzle",
 			"sub_path": "machine/MP Mini Delta V2 0.4 nozzle.json"
+		},
+		{
+			"name": "MZ3D 360 0.4 nozzle",
+			"sub_path": "machine/MZ3D 360 0.4 nozzle.json"
 		},
 		{
 			"name": "Make3D Pratham X 0.4 nozzle",
@@ -5942,10 +6746,6 @@
 			"sub_path": "machine/Maker Pegasus 0.4 nozzle.json"
 		},
 		{
-			"name": "Maker Prusa Tairona i3 0.4 nozzle",
-			"sub_path": "machine/Maker Prusa Tairona i3 0.4 nozzle.json"
-		},
-		{
 			"name": "MakerBot Replicator 2 0.4 nozzle",
 			"sub_path": "machine/MakerBot Replicator 2 0.4 nozzle.json"
 		},
@@ -5958,8 +6758,16 @@
 			"sub_path": "machine/MakerBot Replicator 5th Gen 0.4 nozzle.json"
 		},
 		{
+			"name": "MakerBot Replicator Dual 0.4 nozzle",
+			"sub_path": "machine/MakerBot Replicator Dual 0.4 nozzle.json"
+		},
+		{
 			"name": "MakerBot Replicator Mini 0.4 nozzle",
 			"sub_path": "machine/MakerBot Replicator Mini 0.4 nozzle.json"
+		},
+		{
+			"name": "MakerBot Replicator Single 0.4 nozzle",
+			"sub_path": "machine/MakerBot Replicator Single 0.4 nozzle.json"
 		},
 		{
 			"name": "MakerBot Replicator Z18 0.4 nozzle",
@@ -5982,12 +6790,20 @@
 			"sub_path": "machine/MakerBot Sketch Sprint 0.4 nozzle.json"
 		},
 		{
+			"name": "MakerFarm Pegasus 12 0.4 nozzle",
+			"sub_path": "machine/MakerFarm Pegasus 12 0.4 nozzle.json"
+		},
+		{
 			"name": "MakerGear M2 0.4 nozzle",
 			"sub_path": "machine/MakerGear M2 0.4 nozzle.json"
 		},
 		{
 			"name": "MakerGear M2 Dual 0.35 nozzle",
 			"sub_path": "machine/MakerGear M2 Dual 0.35 nozzle.json"
+		},
+		{
+			"name": "MakerGear M2 Rev H 0.4 nozzle",
+			"sub_path": "machine/MakerGear M2 Rev H 0.4 nozzle.json"
 		},
 		{
 			"name": "MakerGear M2V4 Hotend 0.35 nozzle",
@@ -6000,6 +6816,10 @@
 		{
 			"name": "MakerGear M3 Dual 0.35 nozzle",
 			"sub_path": "machine/MakerGear M3 Dual 0.35 nozzle.json"
+		},
+		{
+			"name": "MakerTech3D Proforge2sDual 0.4 nozzle",
+			"sub_path": "machine/MakerTech3D Proforge2sDual 0.4 nozzle.json"
 		},
 		{
 			"name": "Makers Tool Works Fusematic 0.4 nozzle",
@@ -6020,6 +6840,10 @@
 		{
 			"name": "Makers Tool Works MiniMax 0.4 nozzle",
 			"sub_path": "machine/Makers Tool Works MiniMax 0.4 nozzle.json"
+		},
+		{
+			"name": "Malyan M150 0.4 nozzle",
+			"sub_path": "machine/Malyan M150 0.4 nozzle.json"
 		},
 		{
 			"name": "Malyan M180 0.4 nozzle",
@@ -6052,6 +6876,14 @@
 		{
 			"name": "Micro 0.4 nozzle",
 			"sub_path": "machine/Micro 0.4 nozzle.json"
+		},
+		{
+			"name": "Micromake C1 0.4 nozzle",
+			"sub_path": "machine/Micromake C1 0.4 nozzle.json"
+		},
+		{
+			"name": "Micromake D1 0.4 nozzle",
+			"sub_path": "machine/Micromake D1 0.4 nozzle.json"
 		},
 		{
 			"name": "Mingda 1000Pro 0.4 nozzle",
@@ -6148,6 +6980,10 @@
 		{
 			"name": "Modix Base Printer 0.4 nozzle",
 			"sub_path": "machine/Modix Base Printer 0.4 nozzle.json"
+		},
+		{
+			"name": "Modix Big60 0.4 nozzle",
+			"sub_path": "machine/Modix Big60 0.4 nozzle.json"
 		},
 		{
 			"name": "Modix V3 BIG-120X 0.4 nozzle",
@@ -6282,8 +7118,16 @@
 			"sub_path": "machine/Monoprice Maker Select v2 0.4 nozzle.json"
 		},
 		{
+			"name": "Monoprice Mini Delta 0.4 nozzle",
+			"sub_path": "machine/Monoprice Mini Delta 0.4 nozzle.json"
+		},
+		{
 			"name": "Monoprice Select Mini V1 0.4 nozzle",
 			"sub_path": "machine/Monoprice Select Mini V1 0.4 nozzle.json"
+		},
+		{
+			"name": "Monoprice Select Mini V2 0.4 nozzle",
+			"sub_path": "machine/Monoprice Select Mini V2 0.4 nozzle.json"
 		},
 		{
 			"name": "Monoprice Select Mini V2 E3D 0.4 nozzle",
@@ -6292,6 +7136,10 @@
 		{
 			"name": "Monoprice Ultimate 0.4 nozzle",
 			"sub_path": "machine/Monoprice Ultimate 0.4 nozzle.json"
+		},
+		{
+			"name": "Mtw Create 0.4 nozzle",
+			"sub_path": "machine/Mtw Create 0.4 nozzle.json"
 		},
 		{
 			"name": "Multicomp Pro MCPI-200 0.4 nozzle",
@@ -6304,6 +7152,10 @@
 		{
 			"name": "Nwa3D A5 0.4 nozzle",
 			"sub_path": "machine/Nwa3D A5 0.4 nozzle.json"
+		},
+		{
+			"name": "ORD Bot Hadron 0.4 nozzle",
+			"sub_path": "machine/ORD Bot Hadron 0.4 nozzle.json"
 		},
 		{
 			"name": "ORD Solutions RoVa3D Dual 0.5 nozzle",
@@ -6498,6 +7350,10 @@
 			"sub_path": "machine/Printrbot Play Heated Bed 0.4 nozzle.json"
 		},
 		{
+			"name": "Printrbot PrintrboardG2 0.4 nozzle",
+			"sub_path": "machine/Printrbot PrintrboardG2 0.4 nozzle.json"
+		},
+		{
 			"name": "Printrbot Simple 0.4 nozzle",
 			"sub_path": "machine/Printrbot Simple 0.4 nozzle.json"
 		},
@@ -6512,6 +7368,14 @@
 		{
 			"name": "Printrbot Simple Metal Extended 0.4 nozzle",
 			"sub_path": "machine/Printrbot Simple Metal Extended 0.4 nozzle.json"
+		},
+		{
+			"name": "Printrbot Simple Metal RevD 0.4 nozzle",
+			"sub_path": "machine/Printrbot Simple Metal RevD 0.4 nozzle.json"
+		},
+		{
+			"name": "Printrbot Simple_Metal_RevF6 0.4 nozzle",
+			"sub_path": "machine/Printrbot Simple_Metal_RevF6 0.4 nozzle.json"
 		},
 		{
 			"name": "Prusa CORE One  One+  One+ Gen 2 0.4 nozzle",
@@ -6536,6 +7400,18 @@
 		{
 			"name": "Prusa CORE One L INDX - 8T 0.4 nozzle",
 			"sub_path": "machine/Prusa CORE One L INDX - 8T 0.4 nozzle.json"
+		},
+		{
+			"name": "Prusa MK3 0.4 nozzle",
+			"sub_path": "machine/Prusa MK3 0.4 nozzle.json"
+		},
+		{
+			"name": "Prusa MK3S-BigTreeTech-BTT002 0.4 nozzle",
+			"sub_path": "machine/Prusa MK3S-BigTreeTech-BTT002 0.4 nozzle.json"
+		},
+		{
+			"name": "Prusa Mini Plus 0.4 nozzle",
+			"sub_path": "machine/Prusa Mini Plus 0.4 nozzle.json"
 		},
 		{
 			"name": "Prusa Research Mini 0.4 nozzle",
@@ -7054,6 +7930,10 @@
 			"sub_path": "machine/Punchtec Connect XL 0.4 nozzle.json"
 		},
 		{
+			"name": "Qidi 1 0.4 nozzle",
+			"sub_path": "machine/Qidi 1 0.4 nozzle.json"
+		},
+		{
 			"name": "Qidi Q3D 0.4 nozzle",
 			"sub_path": "machine/Qidi Q3D 0.4 nozzle.json"
 		},
@@ -7064,6 +7944,10 @@
 		{
 			"name": "ROBO 3D R1  R1 +Plus 0.4 nozzle",
 			"sub_path": "machine/ROBO 3D R1  R1 +Plus 0.4 nozzle.json"
+		},
+		{
+			"name": "Raiscube A8r 0.4 nozzle",
+			"sub_path": "machine/Raiscube A8r 0.4 nozzle.json"
 		},
 		{
 			"name": "Raise3D N2 0.4 nozzle",
@@ -7104,6 +7988,10 @@
 		{
 			"name": "Raise3D T700 1 nozzle",
 			"sub_path": "machine/Raise3D T700 1 nozzle.json"
+		},
+		{
+			"name": "RapideLite RL200 0.4 nozzle",
+			"sub_path": "machine/RapideLite RL200 0.4 nozzle.json"
 		},
 		{
 			"name": "RatRig V-Core-3.1 300mm 0.4 nozzle",
@@ -7156,6 +8044,10 @@
 		{
 			"name": "Renkforce RF100 XL 0.4 nozzle",
 			"sub_path": "machine/Renkforce RF100 XL 0.4 nozzle.json"
+		},
+		{
+			"name": "RepRapPro Huxley 0.4 nozzle",
+			"sub_path": "machine/RepRapPro Huxley 0.4 nozzle.json"
 		},
 		{
 			"name": "Revolution 3D Printers INF3D-AF1-DE 0.35 nozzle",
@@ -7214,8 +8106,28 @@
 			"sub_path": "machine/Robo 3D R1 0.4 nozzle.json"
 		},
 		{
+			"name": "Robo3D R1+ 0.4 nozzle",
+			"sub_path": "machine/Robo3D R1+ 0.4 nozzle.json"
+		},
+		{
+			"name": "Robo3d R2 0.4 nozzle",
+			"sub_path": "machine/Robo3d R2 0.4 nozzle.json"
+		},
+		{
+			"name": "Rolohaun Rook MK1 0.4 nozzle",
+			"sub_path": "machine/Rolohaun Rook MK1 0.4 nozzle.json"
+		},
+		{
 			"name": "Rolohaun Rook MK1 LDO 0.4 nozzle",
 			"sub_path": "machine/Rolohaun Rook MK1 LDO 0.4 nozzle.json"
+		},
+		{
+			"name": "SCARA MP_SCARA 0.4 nozzle",
+			"sub_path": "machine/SCARA MP_SCARA 0.4 nozzle.json"
+		},
+		{
+			"name": "SCARA Morgan 0.4 nozzle",
+			"sub_path": "machine/SCARA Morgan 0.4 nozzle.json"
 		},
 		{
 			"name": "SPARKX i8 0.4 nozzle",
@@ -7304,6 +8216,10 @@
 		{
 			"name": "Signal XXXL 0.4 nozzle",
 			"sub_path": "machine/Signal XXXL 0.4 nozzle.json"
+		},
+		{
+			"name": "Simax Mi-M200 0.4 nozzle",
+			"sub_path": "machine/Simax Mi-M200 0.4 nozzle.json"
 		},
 		{
 			"name": "Sindoh 3DWOX 1 0.4 nozzle",
@@ -7430,6 +8346,14 @@
 			"sub_path": "machine/Stereotech Start 0.4 nozzle.json"
 		},
 		{
+			"name": "Sunlu S8 0.4 nozzle",
+			"sub_path": "machine/Sunlu S8 0.4 nozzle.json"
+		},
+		{
+			"name": "Sunlu T3 0.4 nozzle",
+			"sub_path": "machine/Sunlu T3 0.4 nozzle.json"
+		},
+		{
 			"name": "SyndaverAxi 0.4 nozzle",
 			"sub_path": "machine/SyndaverAxi 0.4 nozzle.json"
 		},
@@ -7454,6 +8378,18 @@
 			"sub_path": "machine/Tevo Black Widow 0.4 nozzle.json"
 		},
 		{
+			"name": "Tevo Flash 0.4 nozzle",
+			"sub_path": "machine/Tevo Flash 0.4 nozzle.json"
+		},
+		{
+			"name": "Tevo Michelangelo 0.4 nozzle",
+			"sub_path": "machine/Tevo Michelangelo 0.4 nozzle.json"
+		},
+		{
+			"name": "Tevo Nereus 0.4 nozzle",
+			"sub_path": "machine/Tevo Nereus 0.4 nozzle.json"
+		},
+		{
 			"name": "Tevo Tarantula 0.4 nozzle",
 			"sub_path": "machine/Tevo Tarantula 0.4 nozzle.json"
 		},
@@ -7468,6 +8404,10 @@
 		{
 			"name": "Tina2 Basic 0.4 nozzle",
 			"sub_path": "machine/Tina2 Basic 0.4 nozzle.json"
+		},
+		{
+			"name": "Tinkerine Ditto Pro 0.4 nozzle",
+			"sub_path": "machine/Tinkerine Ditto Pro 0.4 nozzle.json"
 		},
 		{
 			"name": "TinyBoy E10J10L10M10 0.4 nozzle",
@@ -7562,20 +8502,56 @@
 			"sub_path": "machine/Trimaker Nebula Plus 0.4 nozzle.json"
 		},
 		{
+			"name": "Tronxy Crux1 0.4 nozzle",
+			"sub_path": "machine/Tronxy Crux1 0.4 nozzle.json"
+		},
+		{
 			"name": "Tronxy D01 0.4 nozzle",
 			"sub_path": "machine/Tronxy D01 0.4 nozzle.json"
 		},
 		{
-			"name": "Tronxy X5SAX5STPro2E 400mm 0.4 nozzle",
-			"sub_path": "machine/Tronxy X5SAX5STPro2E 400mm 0.4 nozzle.json"
+			"name": "Tronxy P802e 0.4 nozzle",
+			"sub_path": "machine/Tronxy P802e 0.4 nozzle.json"
 		},
 		{
-			"name": "Tronxy X5SAX5STPro2E 500mm 0.4 nozzle",
-			"sub_path": "machine/Tronxy X5SAX5STPro2E 500mm 0.4 nozzle.json"
+			"name": "Tronxy P802m 0.4 nozzle",
+			"sub_path": "machine/Tronxy P802m 0.4 nozzle.json"
+		},
+		{
+			"name": "Tronxy X1 0.4 nozzle",
+			"sub_path": "machine/Tronxy X1 0.4 nozzle.json"
+		},
+		{
+			"name": "Tronxy X3A 0.4 nozzle",
+			"sub_path": "machine/Tronxy X3A 0.4 nozzle.json"
+		},
+		{
+			"name": "Tronxy X5S 0.4 nozzle",
+			"sub_path": "machine/Tronxy X5S 0.4 nozzle.json"
+		},
+		{
+			"name": "Tronxy X5S-2E 0.4 nozzle",
+			"sub_path": "machine/Tronxy X5S-2E 0.4 nozzle.json"
+		},
+		{
+			"name": "Tronxy X5SA Pro 0.4 nozzle",
+			"sub_path": "machine/Tronxy X5SA Pro 0.4 nozzle.json"
+		},
+		{
+			"name": "Tronxy X5SA-2E 0.4 nozzle",
+			"sub_path": "machine/Tronxy X5SA-2E 0.4 nozzle.json"
 		},
 		{
 			"name": "Tronxy X5SAX5STPro2ED01 Plus 0.4 nozzle",
 			"sub_path": "machine/Tronxy X5SAX5STPro2ED01 Plus 0.4 nozzle.json"
+		},
+		{
+			"name": "Tronxy X5sa V6 0.4 nozzle",
+			"sub_path": "machine/Tronxy X5sa V6 0.4 nozzle.json"
+		},
+		{
+			"name": "Tronxy X8 0.4 nozzle",
+			"sub_path": "machine/Tronxy X8 0.4 nozzle.json"
 		},
 		{
 			"name": "Tronxy XY-2 0.4 nozzle",
@@ -7594,6 +8570,14 @@
 			"sub_path": "machine/Tronxy XY-3Pro 0.4 nozzle.json"
 		},
 		{
+			"name": "Tronxy XY100 0.4 nozzle",
+			"sub_path": "machine/Tronxy XY100 0.4 nozzle.json"
+		},
+		{
+			"name": "Turnigy Fabrikator 0.4 nozzle",
+			"sub_path": "machine/Turnigy Fabrikator 0.4 nozzle.json"
+		},
+		{
 			"name": "Two Trees Bluer 0.4 nozzle",
 			"sub_path": "machine/Two Trees Bluer 0.4 nozzle.json"
 		},
@@ -7602,12 +8586,28 @@
 			"sub_path": "machine/Two Trees Bluer Plus 0.4 nozzle.json"
 		},
 		{
+			"name": "Two Trees SP-5_V3 0.4 nozzle",
+			"sub_path": "machine/Two Trees SP-5_V3 0.4 nozzle.json"
+		},
+		{
 			"name": "Two Trees Sapphire Plus 0.4 nozzle",
 			"sub_path": "machine/Two Trees Sapphire Plus 0.4 nozzle.json"
 		},
 		{
 			"name": "Two Trees Sapphire Pro 0.4 nozzle",
 			"sub_path": "machine/Two Trees Sapphire Pro 0.4 nozzle.json"
+		},
+		{
+			"name": "TwoTrees Sapphire Plus Sp 5 V1 0.4 nozzle",
+			"sub_path": "machine/TwoTrees Sapphire Plus Sp 5 V1 0.4 nozzle.json"
+		},
+		{
+			"name": "TwoTrees Sapphire Plus Sp 5 V1.1 0.4 nozzle",
+			"sub_path": "machine/TwoTrees Sapphire Plus Sp 5 V1.1 0.4 nozzle.json"
+		},
+		{
+			"name": "TwoTrees Sapphire Pro Sp 3 0.4 nozzle",
+			"sub_path": "machine/TwoTrees Sapphire Pro Sp 3 0.4 nozzle.json"
 		},
 		{
 			"name": "Type A Machines Series 1 Plywood 0.35 nozzle",
@@ -7710,8 +8710,20 @@
 			"sub_path": "machine/Ultimaker Original 0.4 nozzle.json"
 		},
 		{
+			"name": "Ultimaker Original 1.5.7 0.4 nozzle",
+			"sub_path": "machine/Ultimaker Original 1.5.7 0.4 nozzle.json"
+		},
+		{
 			"name": "Ultimaker Original Dual Extrusion 0.4 nozzle",
 			"sub_path": "machine/Ultimaker Original Dual Extrusion 0.4 nozzle.json"
+		},
+		{
+			"name": "Ultimaker Original Plus 2.1.1 0.4 nozzle",
+			"sub_path": "machine/Ultimaker Original Plus 2.1.1 0.4 nozzle.json"
+		},
+		{
+			"name": "Ultimaker Original Plus DXU 0.4 nozzle",
+			"sub_path": "machine/Ultimaker Original Plus DXU 0.4 nozzle.json"
 		},
 		{
 			"name": "Ultimaker Original+ 0.4 nozzle",
@@ -7886,6 +8898,18 @@
 			"sub_path": "machine/Velleman K8200 0.5 nozzle.json"
 		},
 		{
+			"name": "Velleman K8200 Upgraded 0.4 nozzle",
+			"sub_path": "machine/Velleman K8200 Upgraded 0.4 nozzle.json"
+		},
+		{
+			"name": "Velleman K8400 0.4 nozzle",
+			"sub_path": "machine/Velleman K8400 0.4 nozzle.json"
+		},
+		{
+			"name": "Velleman K8800 0.4 nozzle",
+			"sub_path": "machine/Velleman K8800 0.4 nozzle.json"
+		},
+		{
 			"name": "Vertex Delta K8800 0.4 nozzle",
 			"sub_path": "machine/Vertex Delta K8800 0.4 nozzle.json"
 		},
@@ -7982,6 +9006,10 @@
 			"sub_path": "machine/Voron2 StealthChanger 350 0.4 nozzle.json"
 		},
 		{
+			"name": "Voxelab Aquila 0.4 nozzle",
+			"sub_path": "machine/Voxelab Aquila 0.4 nozzle.json"
+		},
+		{
 			"name": "Vulcan 0.4 nozzle",
 			"sub_path": "machine/Vulcan 0.4 nozzle.json"
 		},
@@ -8012,6 +9040,10 @@
 		{
 			"name": "WASP 3MT HDP 1 nozzle",
 			"sub_path": "machine/WASP 3MT HDP 1 nozzle.json"
+		},
+		{
+			"name": "WASP PowerWASP 0.4 nozzle",
+			"sub_path": "machine/WASP PowerWASP 0.4 nozzle.json"
 		},
 		{
 			"name": "WEEDO F150S 0.4 nozzle",
@@ -8082,8 +9114,20 @@
 			"sub_path": "machine/Wanhao Duplicator 9 0.4 nozzle.json"
 		},
 		{
+			"name": "Wanhao Duplicator I3 Plus Mark2 0.4 nozzle",
+			"sub_path": "machine/Wanhao Duplicator I3 Plus Mark2 0.4 nozzle.json"
+		},
+		{
+			"name": "Wanhao Duplicator I3 V2.1 0.4 nozzle",
+			"sub_path": "machine/Wanhao Duplicator I3 V2.1 0.4 nozzle.json"
+		},
+		{
 			"name": "Wanhao Duplicator i3 0.4 nozzle",
 			"sub_path": "machine/Wanhao Duplicator i3 0.4 nozzle.json"
+		},
+		{
+			"name": "Wanhao Duplicator i3 2.1 0.4 nozzle",
+			"sub_path": "machine/Wanhao Duplicator i3 2.1 0.4 nozzle.json"
 		},
 		{
 			"name": "Wanhao Duplicator i3 Mini 0.4 nozzle",
@@ -8096,6 +9140,10 @@
 		{
 			"name": "Weedo X40 0.4 nozzle",
 			"sub_path": "machine/Weedo X40 0.4 nozzle.json"
+		},
+		{
+			"name": "Weistek wt150 0.4 nozzle",
+			"sub_path": "machine/Weistek wt150 0.4 nozzle.json"
 		},
 		{
 			"name": "Winbo DragonL4 0.4 nozzle",
@@ -8206,6 +9254,14 @@
 			"sub_path": "machine/Zone3d Printer 0.4 nozzle.json"
 		},
 		{
+			"name": "Zonestar P802M 0.4 nozzle",
+			"sub_path": "machine/Zonestar P802M 0.4 nozzle.json"
+		},
+		{
+			"name": "Zonestar P802QR2 0.4 nozzle",
+			"sub_path": "machine/Zonestar P802QR2 0.4 nozzle.json"
+		},
+		{
 			"name": "Zonestar Z5 0.4 nozzle",
 			"sub_path": "machine/Zonestar Z5 0.4 nozzle.json"
 		},
@@ -8224,6 +9280,14 @@
 		{
 			"name": "Zonestar Z9 0.4 nozzle",
 			"sub_path": "machine/Zonestar Z9 0.4 nozzle.json"
+		},
+		{
+			"name": "Zortrax M200 0.4 nozzle",
+			"sub_path": "machine/Zortrax M200 0.4 nozzle.json"
+		},
+		{
+			"name": "Zortrax M300 0.4 nozzle",
+			"sub_path": "machine/Zortrax M300 0.4 nozzle.json"
 		},
 		{
 			"name": "gCreate gMax 0.5 nozzle",
@@ -8284,6 +9348,10 @@
 		{
 			"name": "taz lulzbot 747 0.4 nozzle",
 			"sub_path": "machine/taz lulzbot 747 0.4 nozzle.json"
+		},
+		{
+			"name": "tvrrug Round2 0.4 nozzle",
+			"sub_path": "machine/tvrrug Round2 0.4 nozzle.json"
 		},
 		{
 			"name": "uBuild-3D Mr Bot 280 0.4 nozzle",

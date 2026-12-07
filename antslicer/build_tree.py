@@ -17,11 +17,13 @@ SRC = os.environ.get('ANT_SRC', '/home/claude/src')
 B = os.environ.get('ANT_WORK', os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(B, 'v2')
 VENDOR = 'AntSlicer'
-VERSION = '01.00.00.00'
+import datetime as _dt
+_now = _dt.datetime.utcnow()
+VERSION = f'01.{_now:%y%m}.{_now:%d}.{_now:%H%M}'   # augmente à chaque fabrication : les utilisateurs reçoivent la mise à jour
 FORKS = {'Creality Print': 'crealityprint', 'ElegooSlicer': 'elegoo', 'Anycubic Slicer Next': 'anycubic',
          'QIDI Studio': 'qidi', 'Snapmaker Orca': 'snapmaker', 'Bambu Studio': 'bambu'}
 ORDER = ['Creality Print', 'ElegooSlicer', 'Anycubic Slicer Next', 'QIDI Studio', 'Snapmaker Orca', 'Bambu Studio',
-         'PrusaSlicer', 'SuperSlicer', 'Cura', 'MatterControl', 'Kiri:Moto', 'Recherche web']
+         'PrusaSlicer', 'SuperSlicer', 'Cura', 'MatterControl', 'Kiri:Moto', 'Recherche web', 'Marlin', 'Klipper']
 IDENT = {'type', 'name', 'inherits', 'from', 'setting_id', 'instantiation', 'printer_model', 'printer_settings_id',
          'default_print_profile', 'default_filament_profile', 'bed_model', 'bed_texture', 'bed_custom_texture',
          'bed_custom_model', 'thumbnails', 'upward_compatible_machine', 'renamed_from', 'description',
@@ -121,6 +123,13 @@ def from_manual(p):
     return dict(area=area, height=h, nozzle=0.4, flavor=fl, start=None, end=None, relative='1',
                 retract=None, retract_speed=None, zhop=None, delta=delta)
 
+def from_firmware(p):
+    w, d, h = p['width'], p['depth'], p['height']
+    delta = p.get('structure') == 'delta'
+    area = bp.circle(min(w, d) / 2) if delta else ['0x0', '%gx0' % w, '%gx%g' % (w, d), '0x%g' % d]
+    return dict(area=area, height=h, nozzle=0.4, flavor=p['flavor'], start=None, end=None, relative='1',
+                retract=None, retract_speed=None, zhop=None, delta=delta)
+
 # ---------- Creality CR-X / CR-X Pro faits à la main ----------
 CRX_START = """; {nom} - démarrage (AntSlicer)
 G90
@@ -202,6 +211,7 @@ def main():
             elif p['source'] == 'MatterControl': info = from_mc(p)
             elif p['source'] == 'Kiri:Moto': info = from_kiri(p)
             elif p['source'] == 'Recherche web': info = from_manual(p)
+            elif p['source'] in ('Marlin', 'Klipper'): info = from_firmware(p)
             if info: src = p['source']; break
         if not info:
             if any(p.get('belt') for p in ps): why = 'imprimante à tapis : pas encore gérée'
@@ -274,7 +284,8 @@ def main():
             nozzle_groups[round(n, 1) if round(n, 1) in (0.6, 0.8, 1.0) else 0.4].append(pname)
 
     procs = []
-    qual = {0.4: [('0.12mm Fine @AntSlicer', 0.12), ('0.20mm Standard @AntSlicer', 0.20), ('0.28mm Extra Draft @AntSlicer', 0.28)],
+    qual = {0.4: [('0.08mm Extra Fine @AntSlicer', 0.08), ('0.12mm Fine @AntSlicer', 0.12), ('0.16mm Optimal @AntSlicer', 0.16),
+                  ('0.20mm Standard @AntSlicer', 0.20), ('0.24mm Draft @AntSlicer', 0.24), ('0.28mm Extra Draft @AntSlicer', 0.28)],
             0.6: [('0.30mm Standard @AntSlicer 0.6', 0.30)], 0.8: [('0.40mm Standard @AntSlicer 0.8', 0.40)],
             1.0: [('0.50mm Standard @AntSlicer 1.0', 0.50)]}
     for nz, lst in qual.items():

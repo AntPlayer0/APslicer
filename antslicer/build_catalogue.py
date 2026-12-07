@@ -7,7 +7,7 @@ DATE = sys.argv[2] if len(sys.argv) > 2 else ''
 os.makedirs(OUT, exist_ok=True)
 cat = json.load(open(f'{B}/catalogue.json', encoding='utf-8')); st = json.load(open(f'{B}/statut.json', encoding='utf-8'))
 SL = {'OrcaSlicer': 'O', 'Bambu Studio': 'B', 'Creality Print': 'C', 'ElegooSlicer': 'E', 'Anycubic Slicer Next': 'A', 'QIDI Studio': 'Q',
-      'Snapmaker Orca': 'N', 'PrusaSlicer': 'P', 'SuperSlicer': 'S', 'Cura': 'U', 'MatterControl': 'M', 'Kiri:Moto': 'K', 'Recherche web': 'W'}
+      'Snapmaker Orca': 'N', 'PrusaSlicer': 'P', 'SuperSlicer': 'S', 'Cura': 'U', 'MatterControl': 'M', 'Kiri:Moto': 'K', 'Recherche web': 'W', 'Marlin': 'L', 'Klipper': 'R'}
 TM = {'Mini (≤ 15 cm)': 'mini', 'Standard (≤ 26 cm)': 'std', 'Grande (≤ 40 cm)': 'big', 'Très grande (> 40 cm)': 'xl', 'Inconnue': '?'}
 rows = []
 with open(f'{OUT}/Liste_imprimantes_3D.csv', 'w', encoding='utf-8-sig', newline='') as fcsv:

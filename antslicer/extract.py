@@ -210,6 +210,74 @@ def manuelle():
                         flavor=r['firmware'], nozzles='0.4', tech='FFF', genre=r['genre'], origine=r['origine'], note=r['note']))
     return res
 
+
+# ---------------- FIRMWARES (Marlin et Klipper : configurations d'exemple officielles) ----------------
+def _num(x):
+    try: return float(re.sub(r'[^0-9.\-]', '', x))
+    except ValueError: return None
+
+def marlin():
+    res, seen = [], set()
+    base = os.path.join(SRC, 'marlin/config/examples')
+    for f in sorted(glob.glob(base + '/**/Configuration.h', recursive=True)):
+        parts = os.path.relpath(f, base).split(os.sep)[:-1]
+        if len(parts) < 2: continue
+        brand, model = parts[0], parts[1]
+        if brand.lower() in ('bigtreetech', 'fysetc', 'mks', 'stm32', 'reprapworld', 'ultimachine', 'cnc', 'linear_axes',
+                             'foamcutter', 'azteeg', 'gtm32', 'opulo', 'tpara', 'delta', 'hms434', 'einstart-s', 'tinymachines'): continue
+        key = (brand, model)
+        if key in seen: continue
+        txt = open(f, encoding='utf-8', errors='ignore').read()
+        act = {}
+        for m in re.finditer(r'^\s*#define\s+(\w+)(?:[ \t]+(.+?))?\s*(?://.*)?$', txt, re.M):
+            act[m.group(1)] = (m.group(2) or '').strip()
+        delta = 'DELTA' in act
+        if delta:
+            r = _num(act.get('DELTA_PRINTABLE_RADIUS', '') or '')
+            w = d = 2 * r if r else None
+            h = _num(act.get('DELTA_HEIGHT', '') or act.get('Z_MAX_POS', '') or '')
+        else:
+            w, d, h = (_num(act.get(k, '') or '') for k in ('X_BED_SIZE', 'Y_BED_SIZE', 'Z_MAX_POS'))
+        if not w or not d or not h or w < 50 or h < 30 or h > 3000: continue
+        seen.add(key)
+        name = model if model.lower().startswith(brand.lower()) else f'{brand} {model}'
+        st = 'delta' if delta else 'corexy' if ('COREXY' in act or 'COREYX' in act) else ''
+        res.append(dict(source='Marlin', vendor=brand, model=name, family='', width=w, depth=d, height=h,
+                        structure=st, flavor='marlin2', nozzles='0.4', tech='FFF', fw=True))
+    return res
+
+def klipper():
+    res = []
+    for f in sorted(glob.glob(os.path.join(SRC, 'klipper/config/printer-*.cfg'))):
+        txt = open(f, encoding='utf-8', errors='ignore').read()
+        base = os.path.basename(f)[8:-4]
+        base = re.sub(r'-(19|20)\d\d$', '', base)
+        words = base.split('-')
+        brand = {'anycubic': 'Anycubic', 'creality': 'Creality', 'tronxy': 'Tronxy', 'twotrees': 'TwoTrees',
+                 'flashforge': 'Flashforge', 'elegoo': 'Elegoo', 'sovol': 'Sovol', 'artillery': 'Artillery',
+                 'biqu': 'BIQU', 'prusa': 'Prusa', 'monoprice': 'Monoprice', 'wanhao': 'Wanhao', 'anet': 'Anet',
+                 'qidi': 'Qidi', 'voxelab': 'Voxelab', 'kingroon': 'Kingroon', 'longer': 'LONGER',
+                 'flsun': 'FLSun', 'geeetech': 'Geeetech', 'sunlu': 'SUNLU', 'eryone': 'Eryone'}.get(words[0], words[0].capitalize())
+        name = brand + ' ' + ' '.join(w.upper() if len(w) <= 3 and any(ch.isdigit() for ch in w) else w.capitalize() for w in words[1:])
+        def sect(s):
+            mm = re.search(r'^\[' + s + r'\](.*?)(?=^\[|\Z)', txt, re.M | re.S)
+            return mm.group(1) if mm else ''
+        def val(sec, k):
+            mm = re.search(r'^' + k + r'\s*[:=]\s*([\-0-9.]+)', sec, re.M)
+            return float(mm.group(1)) if mm else None
+        pr = sect('printer'); kin = (re.search(r'^kinematics\s*[:=]\s*(\w+)', pr, re.M) or [None, ''])[1]
+        if kin == 'delta':
+            r = val(pr, 'print_radius') or val(pr, 'delta_radius')
+            w = d = 2 * r if r else None
+            h = val(sect('stepper_a'), 'position_endstop') or val(sect('stepper_a'), 'position_max')
+        else:
+            w, d, h = val(sect('stepper_x'), 'position_max'), val(sect('stepper_y'), 'position_max'), val(sect('stepper_z'), 'position_max')
+        if not w or not d or not h or w < 50 or h < 30 or h > 3000: continue
+        res.append(dict(source='Klipper', vendor=brand, model=name, family='', width=w, depth=d, height=h,
+                        structure={'corexy': 'corexy', 'delta': 'delta', 'cartesian': 'i3'}.get(kin, ''),
+                        flavor='klipper', nozzles='0.4', tech='FFF', fw=True))
+    return res
+
 SOURCES = [
     lambda: orca(),
     lambda: orca(os.path.join(SRC, 'crealityprint/resources/profiles'), 'Creality Print'),
@@ -224,6 +292,8 @@ SOURCES = [
     lambda: cura(),
     lambda: mattercontrol(),
     lambda: kiri(),
+    lambda: marlin(),
+    lambda: klipper(),
     lambda: manuelle(),
 ]
 

@@ -132,7 +132,7 @@ const fws=[...new Set(rows.map(r=>r.f))].sort();
 $('fw').innerHTML='<option value="">Tous les firmwares</option>'+fws.map(f=>`<option>${esc(f)}</option>`).join('');
 $('types').innerHTML=Object.keys(TYPES).map(k=>`<button type="button" data-k="${k}" aria-pressed="false">${esc(TYPES[k][0])}</button>`).join('');
 $('prof').innerHTML=PROF.map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="false">${l}</button>`).join('');
-const SRC={O:'Orca',B:'Bambu Studio',C:'Creality Print',E:'Elegoo',A:'Anycubic',Q:'QIDI',N:'Snapmaker',P:'Prusa',S:'SuperSlicer',U:'Cura',M:'MatterControl',K:'Kiri:Moto',W:'Recherche web'};
+const SRC={O:'Orca',B:'Bambu Studio',C:'Creality Print',E:'Elegoo',A:'Anycubic',Q:'QIDI',N:'Snapmaker',P:'Prusa',S:'SuperSlicer',U:'Cura',M:'MatterControl',K:'Kiri:Moto',W:'Recherche web',L:'Marlin',R:'Klipper'};
 function render(){
   const q=norm(st.q);
   const f=rows.filter(r=>(!q||r.k.includes(q))&&(!st.b||r.b===st.b)&&(!st.s||(st.s==='giga'?Math.max(r.w,r.d,r.h)>=1000:r.s===st.s))&&(!st.f||r.f===st.f)&&(!st.t.size||st.t.has(r.t))&&(!st.p.size||st.p.has(r.p)));
