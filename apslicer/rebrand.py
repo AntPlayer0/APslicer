@@ -48,6 +48,17 @@ patch('CMakeLists.txt', [('SET(mo_file "${L10N_DIR}/${po_dir}/OrcaSlicer.mo")', 
 patch('scripts/run_gettext.sh', [(re.compile(r'/(OrcaSlicer|AntSlicer)\.mo"'), '/APslicer.mo"')])
 patch('scripts/run_gettext.bat', [(re.compile(r'/(OrcaSlicer|AntSlicer)\.mo"'), '/APslicer.mo"')])
 
+# 3b) paquet Linux (AppImage) : les fichiers d'icône et de description gardent leur nom d'origine
+#     (OrcaSlicer_192px.png, com.orcaslicer.OrcaSlicer.metainfo.xml) et le fichier produit garde le nom
+#     attendu par le workflow (OrcaSlicer_Linux_V…) ; seul le nom affiché dans le menu devient APslicer.
+patch('src/dev-utils/platform/unix/build_appimage.sh.in', [
+    ('APP_IMAGE="@SLIC3R_APP_KEY@_Linux_V', 'APP_IMAGE="OrcaSlicer_Linux_V'),
+    ('resources/images/@SLIC3R_APP_KEY@_192px.png', 'resources/images/OrcaSlicer_192px.png'),
+    ('scripts/flatpak/com.orcaslicer.@SLIC3R_APP_KEY@.metainfo.xml', 'scripts/flatpak/com.orcaslicer.OrcaSlicer.metainfo.xml')])
+patch('src/dev-utils/platform/unix/build_linux_image.sh.in', [
+    ('mv package_appimage/"@SLIC3R_APP_KEY@_Linux_V@SoftFever_VERSION@.AppImage" "@SLIC3R_APP_KEY@_Linux_V@SoftFever_VERSION@.AppImage"',
+     'mv package_appimage/"OrcaSlicer_Linux_V@SoftFever_VERSION@.AppImage" "OrcaSlicer_Linux_V@SoftFever_VERSION@.AppImage"')])
+
 # 4) couleur principale : vert d'eau -> orange APslicer
 COL = [('#009688', ORANGE_HEX), ('#009687', ORANGE_HEX),
        (re.compile(r'\b0,\s*150,\s*136\b'), ORANGE_RGB)]
