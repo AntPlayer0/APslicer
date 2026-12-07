@@ -1,0 +1,51 @@
+{
+    "type": "filament",
+    "name": "FABtotum PLA @base",
+    "inherits": "fdm_filament_pla",
+    "from": "system",
+    "filament_id": "OFPB3XUO",
+    "instantiation": "false",
+    "filament_vendor": [
+        "FABtotum"
+    ],
+    "filament_type": [
+        "PLA"
+    ],
+    "nozzle_temperature": [
+        "200"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "200"
+    ],
+    "nozzle_temperature_range_low": [
+        "185"
+    ],
+    "nozzle_temperature_range_high": [
+        "215"
+    ],
+    "hot_plate_temp": [
+        "40"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "40"
+    ],
+    "textured_plate_temp": [
+        "40"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "40"
+    ],
+    "eng_plate_temp": [
+        "40"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "40"
+    ],
+    "filament_density": [
+        "1.24"
+    ],
+    "default_filament_colour": [
+        "#FFC924"
+    ],
+    "description": "AntSlicer - réglages repris de Cura."
+}

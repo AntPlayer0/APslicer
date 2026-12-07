@@ -1,0 +1,63 @@
+{
+    "type": "filament",
+    "name": "Cubicon PC @base",
+    "inherits": "fdm_filament_pc",
+    "from": "system",
+    "filament_id": "OFEj7sca",
+    "instantiation": "false",
+    "filament_vendor": [
+        "Cubicon"
+    ],
+    "filament_type": [
+        "PC"
+    ],
+    "nozzle_temperature": [
+        "250"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "245"
+    ],
+    "nozzle_temperature_range_low": [
+        "240"
+    ],
+    "nozzle_temperature_range_high": [
+        "280"
+    ],
+    "hot_plate_temp": [
+        "110"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "110"
+    ],
+    "textured_plate_temp": [
+        "110"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "110"
+    ],
+    "eng_plate_temp": [
+        "110"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "110"
+    ],
+    "filament_density": [
+        "1.04"
+    ],
+    "filament_cost": [
+        "20"
+    ],
+    "filament_flow_ratio": [
+        "0.94"
+    ],
+    "filament_max_volumetric_speed": [
+        "4"
+    ],
+    "fan_max_speed": [
+        "25"
+    ],
+    "close_fan_the_first_x_layers": [
+        "5"
+    ],
+    "description": "AntSlicer - réglages repris de OrcaSlicer (fabricants)."
+}

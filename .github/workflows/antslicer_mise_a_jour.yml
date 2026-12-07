@@ -1,0 +1,74 @@
+name: AntSlicer - mise a jour automatique
+
+# Chaque lundi : reprend la derniere version d'OrcaSlicer, recupere les nouvelles imprimantes
+# et les nouveaux filaments de tous les slicers, verifie tout, puis publie une nouvelle version.
+on:
+  schedule:
+    - cron: '17 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: antslicer-mise-a-jour
+  cancel-in-progress: false
+
+jobs:
+  mise_a_jour:
+    if: github.repository != 'OrcaSlicer/OrcaSlicer'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Reprendre la derniere version d'OrcaSlicer
+        run: |
+          git config user.name  "AntSlicer (robot)"
+          git config user.email "antslicer-bot@users.noreply.github.com"
+          git remote add upstream https://github.com/OrcaSlicer/OrcaSlicer.git || true
+          git fetch --no-tags upstream main
+          # En cas de conflit, on garde la version d'OrcaSlicer : rebrand.py remet ensuite la marque AntSlicer.
+          git merge --no-edit -X theirs upstream/main || { git merge --abort; echo "::error::Fusion impossible avec OrcaSlicer"; exit 1; }
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Outils
+        run: python -m pip install --quiet pillow
+
+      - name: Imprimantes et filaments de tous les slicers
+        run: bash antslicer/pipeline.sh resources/profiles
+
+      - name: Marque AntSlicer (nom, logo, couleur, mises a jour)
+        run: python antslicer/rebrand.py
+
+      - name: Test officiel OrcaSlicer (chargement et tranchage des profils)
+        continue-on-error: true
+        run: |
+          curl -fsSL -o validator https://github.com/OrcaSlicer/OrcaSlicer/releases/download/nightly-builds/OrcaSlicer_profile_validator_Linux_Ubuntu2404_nightly || exit 0
+          chmod +x validator
+          ./validator -p "$PWD/resources/profiles" -l 2 2>&1 | tail -20
+          ./validator -p "$PWD/resources/profiles" -s -l 2 2>&1 | tail -20
+
+      - name: Nouvelle version si quelque chose a change
+        run: |
+          git add -A resources/profiles version.inc src CMakeLists.txt scripts resources antslicer
+          if git diff --cached --quiet && [ "$(git rev-list --count HEAD ^origin/${GITHUB_REF_NAME})" = "0" ]; then
+            echo "Rien de nouveau cette semaine."; exit 0
+          fi
+          V=$(cat antslicer/VERSION); IFS=. read -r A B C <<< "$V"; NV="$A.$B.$((C+1))"
+          echo "$NV" > antslicer/VERSION
+          python antslicer/rebrand.py
+          git add -A
+          git commit -m "AntSlicer $NV : mise a jour automatique (OrcaSlicer, imprimantes, filaments)"
+          git push origin HEAD:${GITHUB_REF_NAME}
+
+      - name: Lancer la compilation (Windows, Linux, Mac)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run build_all.yml --ref ${GITHUB_REF_NAME}

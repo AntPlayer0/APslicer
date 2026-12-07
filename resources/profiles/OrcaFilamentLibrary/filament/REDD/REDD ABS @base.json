@@ -1,0 +1,51 @@
+{
+    "type": "filament",
+    "name": "REDD ABS @base",
+    "inherits": "fdm_filament_abs",
+    "from": "system",
+    "filament_id": "OFEW56Ju",
+    "instantiation": "false",
+    "filament_vendor": [
+        "REDD"
+    ],
+    "filament_type": [
+        "ABS"
+    ],
+    "nozzle_temperature": [
+        "240"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "240"
+    ],
+    "nozzle_temperature_range_low": [
+        "225"
+    ],
+    "nozzle_temperature_range_high": [
+        "255"
+    ],
+    "hot_plate_temp": [
+        "110"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "110"
+    ],
+    "textured_plate_temp": [
+        "110"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "110"
+    ],
+    "eng_plate_temp": [
+        "110"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "110"
+    ],
+    "filament_density": [
+        "1.24"
+    ],
+    "default_filament_colour": [
+        "#FFC924"
+    ],
+    "description": "AntSlicer - réglages repris de Cura."
+}

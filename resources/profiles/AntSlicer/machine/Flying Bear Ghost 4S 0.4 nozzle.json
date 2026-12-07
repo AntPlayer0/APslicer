@@ -1,0 +1,38 @@
+{
+    "type": "machine",
+    "name": "Flying Bear Ghost 4S 0.4 nozzle",
+    "inherits": "fdm_antslicer_common",
+    "from": "system",
+    "setting_id": "pHIBv9Ir5OYMFm0b",
+    "instantiation": "true",
+    "printer_model": "Flying Bear Ghost 4S",
+    "printer_variant": "0.4",
+    "nozzle_diameter": [
+        "0.4"
+    ],
+    "printable_area": [
+        "0x0",
+        "255x0",
+        "255x210",
+        "0x210"
+    ],
+    "printable_height": "200",
+    "gcode_flavor": "marlin",
+    "machine_start_gcode": "M220 S100 ;reset feedrate\nM221 S100 ;reset flowrate\nG90 ;use absolute coordinates\nM82 ;absolute extrusion mode\nG28 ;home\nG1 Z2 F1500 ;raise z\nG92 E0 ;reset extruder\n\nG1 X75 Y5 F5000 ;start position\nG1 Z0.28 F1500 ;lower z\nG1 E4 F500 ;prime the filament\nG1 X180 E10 F500 ;1st line\nG1 Y5.4 F5000\nG1 X75 E20 F500 ;2nd line\nG1 Z2 F1500 ;raise z\nG92 E0 ;reset extruder",
+    "machine_end_gcode": "G91 ;use relative coordinates\nG1 E-4 F1500 ;retract the filament\nG1 X5 Y5 Z0.2 F5000 ;wipe\nG1 Z5 F1500 ;raise z\nG90 ;use absolute coordinates\nG1 X10 Y210 F5000 ;park print head\n\nM107 ;turn off fan\nM104 S0 ;turn off hotend\nM140 S0 ;turn off heatbed\nM84 ;disable motors",
+    "use_relative_e_distances": "0",
+    "printer_structure": "undefine",
+    "max_layer_height": [
+        "0.3"
+    ],
+    "min_layer_height": [
+        "0.08"
+    ],
+    "printer_notes": "AntSlicer - source : Cura. G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
+    "retraction_length": [
+        "2",
+        "2",
+        "2"
+    ],
+    "default_print_profile": "0.20mm Standard @AntSlicer"
+}

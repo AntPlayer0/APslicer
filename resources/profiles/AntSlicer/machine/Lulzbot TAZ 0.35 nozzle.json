@@ -1,0 +1,38 @@
+{
+    "type": "machine",
+    "name": "Lulzbot TAZ 0.35 nozzle",
+    "inherits": "fdm_antslicer_common",
+    "from": "system",
+    "setting_id": "DqAd80582wbPATqi",
+    "instantiation": "true",
+    "printer_model": "Lulzbot TAZ",
+    "printer_variant": "0.35",
+    "nozzle_diameter": [
+        "0.35"
+    ],
+    "printable_area": [
+        "0x0",
+        "298x0",
+        "298x275",
+        "0x275"
+    ],
+    "printable_height": "250",
+    "gcode_flavor": "reprap",
+    "machine_start_gcode": "G28 ; home all axes\nG1 Z5 F5000 ; lift nozzle",
+    "machine_end_gcode": "M104 S0 ; turn off temperature\nG1 X10 Y200\nM84     ; disable motors",
+    "use_relative_e_distances": "0",
+    "printer_structure": "undefine",
+    "max_layer_height": [
+        "0.26"
+    ],
+    "min_layer_height": [
+        "0.07"
+    ],
+    "printer_notes": "AntSlicer - source : MatterControl. G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
+    "retraction_length": [
+        "3",
+        "3",
+        "3"
+    ],
+    "default_print_profile": "0.20mm Standard @AntSlicer"
+}

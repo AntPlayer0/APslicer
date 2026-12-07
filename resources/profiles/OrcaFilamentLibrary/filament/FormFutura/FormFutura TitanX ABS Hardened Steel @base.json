@@ -1,0 +1,66 @@
+{
+    "type": "filament",
+    "name": "FormFutura TitanX ABS Hardened Steel @base",
+    "inherits": "fdm_filament_abs",
+    "from": "system",
+    "filament_id": "OFyay9Go",
+    "instantiation": "false",
+    "filament_vendor": [
+        "FormFutura"
+    ],
+    "filament_type": [
+        "ABS"
+    ],
+    "nozzle_temperature": [
+        "250"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "250"
+    ],
+    "nozzle_temperature_range_low": [
+        "240"
+    ],
+    "nozzle_temperature_range_high": [
+        "270"
+    ],
+    "hot_plate_temp": [
+        "85"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "85"
+    ],
+    "textured_plate_temp": [
+        "85"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "85"
+    ],
+    "eng_plate_temp": [
+        "85"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "85"
+    ],
+    "filament_density": [
+        "1.1"
+    ],
+    "filament_cost": [
+        "20"
+    ],
+    "filament_flow_ratio": [
+        "0.97"
+    ],
+    "filament_max_volumetric_speed": [
+        "12"
+    ],
+    "fan_min_speed": [
+        "40"
+    ],
+    "fan_max_speed": [
+        "40"
+    ],
+    "close_fan_the_first_x_layers": [
+        "3"
+    ],
+    "description": "AntSlicer - réglages repris de OrcaSlicer (fabricants)."
+}

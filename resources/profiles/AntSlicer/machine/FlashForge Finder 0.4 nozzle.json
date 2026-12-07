@@ -1,0 +1,38 @@
+{
+    "type": "machine",
+    "name": "FlashForge Finder 0.4 nozzle",
+    "inherits": "fdm_antslicer_common",
+    "from": "system",
+    "setting_id": "00d7PergFE3F9Yvx",
+    "instantiation": "true",
+    "printer_model": "FlashForge Finder",
+    "printer_variant": "0.4",
+    "nozzle_diameter": [
+        "0.4"
+    ],
+    "printable_area": [
+        "-70x-70",
+        "70x-70",
+        "70x70",
+        "-70x70"
+    ],
+    "printable_height": "140",
+    "gcode_flavor": "reprap",
+    "machine_start_gcode": "M118 X16.34 Y16.84 Z36.00 T0\nM140 S0\nM104 S[temperature] T0\nM104 S0 T1\nM107\nG90\nG28\nG92 Z0\nM132 X Y Z A B\nG1 Z50.00 F400\nG161 X Y F3300\nM6 T0\nM907 X100 Y100 Z40 A80 B20\nM108 T0",
+    "machine_end_gcode": "M104 S0 T0\nG162 Z\nG28 X Y\nM132 X Y Z A B\nG91\nM18",
+    "use_relative_e_distances": "0",
+    "printer_structure": "undefine",
+    "max_layer_height": [
+        "0.3"
+    ],
+    "min_layer_height": [
+        "0.08"
+    ],
+    "printer_notes": "AntSlicer - source : MatterControl. G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
+    "retraction_length": [
+        "3",
+        "3",
+        "3"
+    ],
+    "default_print_profile": "0.20mm Standard @AntSlicer"
+}

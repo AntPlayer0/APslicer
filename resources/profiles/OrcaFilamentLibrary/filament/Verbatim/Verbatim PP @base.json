@@ -1,0 +1,69 @@
+{
+    "type": "filament",
+    "name": "Verbatim PP @base",
+    "inherits": "fdm_filament_pp",
+    "from": "system",
+    "filament_id": "OFHCcvgS",
+    "instantiation": "false",
+    "filament_vendor": [
+        "Verbatim"
+    ],
+    "filament_type": [
+        "PP"
+    ],
+    "nozzle_temperature": [
+        "220"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "220"
+    ],
+    "nozzle_temperature_range_low": [
+        "205"
+    ],
+    "nozzle_temperature_range_high": [
+        "235"
+    ],
+    "hot_plate_temp": [
+        "100"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "100"
+    ],
+    "textured_plate_temp": [
+        "100"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "100"
+    ],
+    "eng_plate_temp": [
+        "100"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "100"
+    ],
+    "filament_density": [
+        "0.89"
+    ],
+    "filament_cost": [
+        "72"
+    ],
+    "filament_flow_ratio": [
+        "1"
+    ],
+    "filament_max_volumetric_speed": [
+        "5"
+    ],
+    "fan_min_speed": [
+        "100"
+    ],
+    "fan_max_speed": [
+        "100"
+    ],
+    "close_fan_the_first_x_layers": [
+        "2"
+    ],
+    "default_filament_colour": [
+        "#DEE0E6"
+    ],
+    "description": "AntSlicer - réglages repris de PrusaSlicer."
+}

@@ -1,0 +1,69 @@
+{
+    "type": "filament",
+    "name": "Spectrum ASA @base",
+    "inherits": "fdm_filament_asa",
+    "from": "system",
+    "filament_id": "OFBDKJb0",
+    "instantiation": "false",
+    "filament_vendor": [
+        "Spectrum"
+    ],
+    "filament_type": [
+        "ASA"
+    ],
+    "nozzle_temperature": [
+        "230"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "230"
+    ],
+    "nozzle_temperature_range_low": [
+        "215"
+    ],
+    "nozzle_temperature_range_high": [
+        "245"
+    ],
+    "hot_plate_temp": [
+        "55"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "55"
+    ],
+    "textured_plate_temp": [
+        "55"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "55"
+    ],
+    "eng_plate_temp": [
+        "55"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "55"
+    ],
+    "filament_density": [
+        "1.07"
+    ],
+    "filament_cost": [
+        "29.86"
+    ],
+    "filament_flow_ratio": [
+        "1"
+    ],
+    "filament_max_volumetric_speed": [
+        "8"
+    ],
+    "fan_min_speed": [
+        "30"
+    ],
+    "fan_max_speed": [
+        "50"
+    ],
+    "close_fan_the_first_x_layers": [
+        "3"
+    ],
+    "default_filament_colour": [
+        "#EC626F"
+    ],
+    "description": "AntSlicer - réglages repris de PrusaSlicer."
+}

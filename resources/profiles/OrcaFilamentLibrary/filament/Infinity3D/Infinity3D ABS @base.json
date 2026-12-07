@@ -1,0 +1,63 @@
+{
+    "type": "filament",
+    "name": "Infinity3D ABS @base",
+    "inherits": "fdm_filament_abs",
+    "from": "system",
+    "filament_id": "OFg1pf66",
+    "instantiation": "false",
+    "filament_vendor": [
+        "Infinity3D"
+    ],
+    "filament_type": [
+        "ABS"
+    ],
+    "nozzle_temperature": [
+        "240"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "240"
+    ],
+    "nozzle_temperature_range_low": [
+        "225"
+    ],
+    "nozzle_temperature_range_high": [
+        "255"
+    ],
+    "hot_plate_temp": [
+        "90"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "90"
+    ],
+    "textured_plate_temp": [
+        "90"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "90"
+    ],
+    "eng_plate_temp": [
+        "90"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "90"
+    ],
+    "filament_density": [
+        "1.04"
+    ],
+    "filament_cost": [
+        "20"
+    ],
+    "filament_flow_ratio": [
+        "1"
+    ],
+    "filament_max_volumetric_speed": [
+        "11"
+    ],
+    "close_fan_the_first_x_layers": [
+        "3"
+    ],
+    "default_filament_colour": [
+        "#42BDD8"
+    ],
+    "description": "AntSlicer - réglages repris de PrusaSlicer."
+}

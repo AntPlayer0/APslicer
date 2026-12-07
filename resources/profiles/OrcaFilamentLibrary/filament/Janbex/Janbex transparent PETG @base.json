@@ -1,0 +1,63 @@
+{
+    "type": "filament",
+    "name": "Janbex transparent PETG @base",
+    "inherits": "fdm_filament_pet",
+    "from": "system",
+    "filament_id": "OFlzLOPf",
+    "instantiation": "false",
+    "filament_vendor": [
+        "Janbex"
+    ],
+    "filament_type": [
+        "PETG"
+    ],
+    "nozzle_temperature": [
+        "210"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "215"
+    ],
+    "nozzle_temperature_range_low": [
+        "195"
+    ],
+    "nozzle_temperature_range_high": [
+        "230"
+    ],
+    "hot_plate_temp": [
+        "90"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "90"
+    ],
+    "textured_plate_temp": [
+        "90"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "90"
+    ],
+    "eng_plate_temp": [
+        "90"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "90"
+    ],
+    "filament_density": [
+        "1.27"
+    ],
+    "filament_cost": [
+        "31.99"
+    ],
+    "filament_max_volumetric_speed": [
+        "8"
+    ],
+    "fan_min_speed": [
+        "100"
+    ],
+    "fan_max_speed": [
+        "50"
+    ],
+    "default_filament_colour": [
+        "#FF8000"
+    ],
+    "description": "AntSlicer - réglages repris de PrusaSlicer."
+}

@@ -1,0 +1,69 @@
+{
+    "type": "filament",
+    "name": "RatRig PunkFil PETG VC3 @base",
+    "inherits": "fdm_filament_pet",
+    "from": "system",
+    "filament_id": "OFEFtSfb",
+    "instantiation": "false",
+    "filament_vendor": [
+        "RatRig"
+    ],
+    "filament_type": [
+        "PETG"
+    ],
+    "nozzle_temperature": [
+        "235"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "235"
+    ],
+    "nozzle_temperature_range_low": [
+        "220"
+    ],
+    "nozzle_temperature_range_high": [
+        "250"
+    ],
+    "hot_plate_temp": [
+        "80"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "80"
+    ],
+    "textured_plate_temp": [
+        "80"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "80"
+    ],
+    "eng_plate_temp": [
+        "80"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "80"
+    ],
+    "filament_density": [
+        "1.27"
+    ],
+    "filament_cost": [
+        "24.5"
+    ],
+    "filament_flow_ratio": [
+        "0.93"
+    ],
+    "filament_max_volumetric_speed": [
+        "40"
+    ],
+    "fan_min_speed": [
+        "40"
+    ],
+    "fan_max_speed": [
+        "80"
+    ],
+    "close_fan_the_first_x_layers": [
+        "3"
+    ],
+    "default_filament_colour": [
+        "#CEFF00"
+    ],
+    "description": "AntSlicer - réglages repris de PrusaSlicer."
+}

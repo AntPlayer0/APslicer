@@ -1,0 +1,69 @@
+{
+    "type": "filament",
+    "name": "Fillamentum CPE @base",
+    "inherits": "fdm_filament_pet",
+    "from": "system",
+    "filament_id": "OF9PU9vW",
+    "instantiation": "false",
+    "filament_vendor": [
+        "Fillamentum"
+    ],
+    "filament_type": [
+        "PETG"
+    ],
+    "nozzle_temperature": [
+        "270"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "275"
+    ],
+    "nozzle_temperature_range_low": [
+        "255"
+    ],
+    "nozzle_temperature_range_high": [
+        "290"
+    ],
+    "hot_plate_temp": [
+        "90"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "90"
+    ],
+    "textured_plate_temp": [
+        "90"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "90"
+    ],
+    "eng_plate_temp": [
+        "90"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "90"
+    ],
+    "filament_density": [
+        "1.25"
+    ],
+    "filament_cost": [
+        "46.65"
+    ],
+    "filament_flow_ratio": [
+        "1"
+    ],
+    "filament_max_volumetric_speed": [
+        "8"
+    ],
+    "fan_min_speed": [
+        "30"
+    ],
+    "fan_max_speed": [
+        "50"
+    ],
+    "close_fan_the_first_x_layers": [
+        "3"
+    ],
+    "default_filament_colour": [
+        "#FF8000"
+    ],
+    "description": "AntSlicer - réglages repris de PrusaSlicer."
+}

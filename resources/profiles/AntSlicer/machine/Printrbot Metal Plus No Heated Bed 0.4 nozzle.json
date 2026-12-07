@@ -1,0 +1,38 @@
+{
+    "type": "machine",
+    "name": "Printrbot Metal Plus No Heated Bed 0.4 nozzle",
+    "inherits": "fdm_antslicer_common",
+    "from": "system",
+    "setting_id": "uGmBIW10Tjb0qmfC",
+    "instantiation": "true",
+    "printer_model": "Printrbot Metal Plus No Heated Bed",
+    "printer_variant": "0.4",
+    "nozzle_diameter": [
+        "0.4"
+    ],
+    "printable_area": [
+        "0x0",
+        "254x0",
+        "254x254",
+        "0x254"
+    ],
+    "printable_height": "254",
+    "gcode_flavor": "reprap",
+    "machine_start_gcode": "G28 ; home all axes\nG1 Z5 F5000 ; lift nozzle\nM109 S[temperature] ; set the extruder temp and wait\nG28 Z0 ; Home Z again in case there was filament on nozzle\nM565 Z0\nG29 ; probe the bed",
+    "machine_end_gcode": "M104 S0 ; turn off temperature\nG1 X10 Y200\nM84     ; disable motors",
+    "use_relative_e_distances": "0",
+    "printer_structure": "undefine",
+    "max_layer_height": [
+        "0.3"
+    ],
+    "min_layer_height": [
+        "0.08"
+    ],
+    "printer_notes": "AntSlicer - source : MatterControl. G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
+    "retraction_length": [
+        "1",
+        "1",
+        "1"
+    ],
+    "default_print_profile": "0.20mm Standard @AntSlicer"
+}

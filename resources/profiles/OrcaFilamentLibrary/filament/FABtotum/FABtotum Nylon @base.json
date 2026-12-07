@@ -1,0 +1,51 @@
+{
+    "type": "filament",
+    "name": "FABtotum Nylon @base",
+    "inherits": "fdm_filament_pa",
+    "from": "system",
+    "filament_id": "OFwT5jBq",
+    "instantiation": "false",
+    "filament_vendor": [
+        "FABtotum"
+    ],
+    "filament_type": [
+        "PA"
+    ],
+    "nozzle_temperature": [
+        "240"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "240"
+    ],
+    "nozzle_temperature_range_low": [
+        "225"
+    ],
+    "nozzle_temperature_range_high": [
+        "255"
+    ],
+    "hot_plate_temp": [
+        "90"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "90"
+    ],
+    "textured_plate_temp": [
+        "90"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "90"
+    ],
+    "eng_plate_temp": [
+        "90"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "90"
+    ],
+    "filament_density": [
+        "1.14"
+    ],
+    "default_filament_colour": [
+        "#3DF266"
+    ],
+    "description": "AntSlicer - réglages repris de Cura."
+}

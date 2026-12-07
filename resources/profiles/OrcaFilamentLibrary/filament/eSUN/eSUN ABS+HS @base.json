@@ -1,0 +1,66 @@
+{
+    "type": "filament",
+    "name": "eSUN ABS+HS @base",
+    "inherits": "fdm_filament_abs",
+    "from": "system",
+    "filament_id": "OFwwHLUp",
+    "instantiation": "false",
+    "filament_vendor": [
+        "eSUN"
+    ],
+    "filament_type": [
+        "ABS"
+    ],
+    "nozzle_temperature": [
+        "260"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "260"
+    ],
+    "nozzle_temperature_range_low": [
+        "190"
+    ],
+    "nozzle_temperature_range_high": [
+        "270"
+    ],
+    "hot_plate_temp": [
+        "100"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "100"
+    ],
+    "textured_plate_temp": [
+        "100"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "100"
+    ],
+    "eng_plate_temp": [
+        "100"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "100"
+    ],
+    "filament_density": [
+        "1.24"
+    ],
+    "filament_cost": [
+        "20"
+    ],
+    "filament_flow_ratio": [
+        "0.95"
+    ],
+    "filament_max_volumetric_speed": [
+        "20"
+    ],
+    "fan_min_speed": [
+        "10"
+    ],
+    "fan_max_speed": [
+        "60"
+    ],
+    "close_fan_the_first_x_layers": [
+        "1"
+    ],
+    "description": "AntSlicer - réglages repris de Creality Print."
+}

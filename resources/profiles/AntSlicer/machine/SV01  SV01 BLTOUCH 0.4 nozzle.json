@@ -1,0 +1,48 @@
+{
+    "type": "machine",
+    "name": "SV01  SV01 BLTOUCH 0.4 nozzle",
+    "inherits": "fdm_antslicer_common",
+    "from": "system",
+    "setting_id": "MRc8Ha6febm3lO0D",
+    "instantiation": "true",
+    "printer_model": "SV01  SV01 BLTOUCH",
+    "printer_variant": "0.4",
+    "nozzle_diameter": [
+        "0.4"
+    ],
+    "printable_area": [
+        "0x0",
+        "280x0",
+        "280x240",
+        "0x240"
+    ],
+    "printable_height": "300",
+    "gcode_flavor": "marlin2",
+    "machine_start_gcode": "G28 ; home all\nM104 S[first_layer_temperature] ; set extruder temp\nM140 S[first_layer_bed_temperature] ; set bed temp\nM190 S[first_layer_bed_temperature] ; wait for bed temp\nM109 S[first_layer_temperature] ; wait for extruder temp\nG92 E0 ; Reset Extruder\nG1 Z2.0 F3000 ; \nG1 X5.1 Y10 Z0.3 F5000.0 ; Move to start position\nG1 X5.1 Y200 Z0.3 F1500.0 E15 ; Draw the first line\nG1 X5.4 Y200 Z0.3 F5000.0 ; Move to side a little\nG1 X5.4 Y10 Z0.3 F1500.0 E30 ; Draw the second line\nG92 E0 ; Reset Extruder\nG1 Z1.0 F3000 ;",
+    "machine_end_gcode": "G1 X5 Y200  F1000 ; \nM104 S0 ; kill extruder temperature\nM140 S0 ; kill bed temperature\nM107; kill fan\nM84 ; disable motors\nM300; beep\n",
+    "use_relative_e_distances": "0",
+    "printer_structure": "i3",
+    "max_layer_height": [
+        "0.3"
+    ],
+    "min_layer_height": [
+        "0.08"
+    ],
+    "printer_notes": "AntSlicer - source : PrusaSlicer. G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
+    "retraction_length": [
+        "2",
+        "2",
+        "2"
+    ],
+    "retraction_speed": [
+        "40",
+        "40",
+        "40"
+    ],
+    "z_hop": [
+        "0",
+        "0",
+        "0"
+    ],
+    "default_print_profile": "0.20mm Standard @AntSlicer"
+}

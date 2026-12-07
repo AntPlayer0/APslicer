@@ -1,0 +1,51 @@
+{
+    "type": "filament",
+    "name": "Goofoo PEEK @base",
+    "inherits": "fdm_filament_common",
+    "from": "system",
+    "filament_id": "OFJzfKWB",
+    "instantiation": "false",
+    "filament_vendor": [
+        "Goofoo"
+    ],
+    "filament_type": [
+        "PEEK"
+    ],
+    "nozzle_temperature": [
+        "420"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "420"
+    ],
+    "nozzle_temperature_range_low": [
+        "405"
+    ],
+    "nozzle_temperature_range_high": [
+        "435"
+    ],
+    "hot_plate_temp": [
+        "120"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "120"
+    ],
+    "textured_plate_temp": [
+        "120"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "120"
+    ],
+    "eng_plate_temp": [
+        "120"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "120"
+    ],
+    "filament_density": [
+        "1.1"
+    ],
+    "default_filament_colour": [
+        "#EE51F8"
+    ],
+    "description": "AntSlicer - réglages repris de Cura."
+}

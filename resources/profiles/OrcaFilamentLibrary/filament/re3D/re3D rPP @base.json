@@ -1,0 +1,60 @@
+{
+    "type": "filament",
+    "name": "re3D rPP @base",
+    "inherits": "fdm_filament_pp",
+    "from": "system",
+    "filament_id": "OFfHGM1D",
+    "instantiation": "false",
+    "filament_vendor": [
+        "re3D"
+    ],
+    "filament_type": [
+        "PP"
+    ],
+    "nozzle_temperature": [
+        "190"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "190"
+    ],
+    "nozzle_temperature_range_low": [
+        "180"
+    ],
+    "nozzle_temperature_range_high": [
+        "280"
+    ],
+    "hot_plate_temp": [
+        "110"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "110"
+    ],
+    "textured_plate_temp": [
+        "110"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "110"
+    ],
+    "eng_plate_temp": [
+        "110"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "110"
+    ],
+    "filament_density": [
+        "0.675"
+    ],
+    "filament_flow_ratio": [
+        "1.1"
+    ],
+    "filament_max_volumetric_speed": [
+        "40"
+    ],
+    "close_fan_the_first_x_layers": [
+        "2"
+    ],
+    "default_filament_colour": [
+        "#FFFFFF"
+    ],
+    "description": "AntSlicer - réglages repris de OrcaSlicer (fabricants)."
+}

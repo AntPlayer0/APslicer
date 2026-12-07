@@ -1,0 +1,66 @@
+{
+    "type": "filament",
+    "name": "Eolas Prints TPU 93A @base",
+    "inherits": "fdm_filament_tpu",
+    "from": "system",
+    "filament_id": "OFXKfET4",
+    "instantiation": "false",
+    "filament_vendor": [
+        "Eolas Prints"
+    ],
+    "filament_type": [
+        "FLEX"
+    ],
+    "nozzle_temperature": [
+        "235"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "240"
+    ],
+    "nozzle_temperature_range_low": [
+        "220"
+    ],
+    "nozzle_temperature_range_high": [
+        "255"
+    ],
+    "hot_plate_temp": [
+        "30"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "30"
+    ],
+    "textured_plate_temp": [
+        "30"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "30"
+    ],
+    "eng_plate_temp": [
+        "30"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "30"
+    ],
+    "filament_density": [
+        "1.21"
+    ],
+    "filament_cost": [
+        "34.99"
+    ],
+    "filament_flow_ratio": [
+        "1.16"
+    ],
+    "fan_min_speed": [
+        "70"
+    ],
+    "fan_max_speed": [
+        "90"
+    ],
+    "close_fan_the_first_x_layers": [
+        "3"
+    ],
+    "default_filament_colour": [
+        "#4D9398"
+    ],
+    "description": "AntSlicer - réglages repris de PrusaSlicer."
+}

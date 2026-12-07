@@ -1,0 +1,38 @@
+{
+    "type": "machine",
+    "name": "Tosingraf Cover Engraving 0.2 nozzle",
+    "inherits": "fdm_antslicer_common",
+    "from": "system",
+    "setting_id": "f4JwiyiuPW1Rnsct",
+    "instantiation": "true",
+    "printer_model": "Tosingraf Cover Engraving",
+    "printer_variant": "0.2",
+    "nozzle_diameter": [
+        "0.2"
+    ],
+    "printable_area": [
+        "0x0",
+        "250x0",
+        "250x200",
+        "0x200"
+    ],
+    "printable_height": "200",
+    "gcode_flavor": "reprap",
+    "machine_start_gcode": "M190 S50\nM109 S210\nG21\nG90\nM82\nM107\nG28 X0 Y0\nG28 Z0\nG1 Z45.0 F300\nG92 E0\nG197\nM117\n",
+    "machine_end_gcode": "M104 S0 ; turn off temperature\nM140 S0 ; turn off Heatbed\nG1 Z2 ; move the head up\nG1 Y170 F4000 ; move print to front\nM84     ; disable motors",
+    "use_relative_e_distances": "0",
+    "printer_structure": "undefine",
+    "max_layer_height": [
+        "0.15"
+    ],
+    "min_layer_height": [
+        "0.04"
+    ],
+    "printer_notes": "AntSlicer - source : MatterControl. G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
+    "retraction_length": [
+        "0.0001",
+        "0.0001",
+        "0.0001"
+    ],
+    "default_print_profile": "0.20mm Standard @AntSlicer"
+}

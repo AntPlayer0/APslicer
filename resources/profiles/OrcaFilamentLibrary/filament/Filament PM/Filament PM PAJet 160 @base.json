@@ -1,0 +1,69 @@
+{
+    "type": "filament",
+    "name": "Filament PM PAJet 160 @base",
+    "inherits": "fdm_filament_pa",
+    "from": "system",
+    "filament_id": "OFAA1qpb",
+    "instantiation": "false",
+    "filament_vendor": [
+        "Filament PM"
+    ],
+    "filament_type": [
+        "PA"
+    ],
+    "nozzle_temperature": [
+        "245"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "245"
+    ],
+    "nozzle_temperature_range_low": [
+        "230"
+    ],
+    "nozzle_temperature_range_high": [
+        "260"
+    ],
+    "hot_plate_temp": [
+        "100"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "100"
+    ],
+    "textured_plate_temp": [
+        "100"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "100"
+    ],
+    "eng_plate_temp": [
+        "100"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "100"
+    ],
+    "filament_density": [
+        "1.04"
+    ],
+    "filament_cost": [
+        "79.08"
+    ],
+    "filament_flow_ratio": [
+        "0.9"
+    ],
+    "filament_max_volumetric_speed": [
+        "15"
+    ],
+    "fan_min_speed": [
+        "20"
+    ],
+    "fan_max_speed": [
+        "50"
+    ],
+    "close_fan_the_first_x_layers": [
+        "3"
+    ],
+    "default_filament_colour": [
+        "#EC626F"
+    ],
+    "description": "AntSlicer - réglages repris de PrusaSlicer."
+}

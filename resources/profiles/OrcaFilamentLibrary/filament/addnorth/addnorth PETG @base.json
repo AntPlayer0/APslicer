@@ -1,0 +1,69 @@
+{
+    "type": "filament",
+    "name": "addnorth PETG @base",
+    "inherits": "fdm_filament_pet",
+    "from": "system",
+    "filament_id": "OFmH25WQ",
+    "instantiation": "false",
+    "filament_vendor": [
+        "addnorth"
+    ],
+    "filament_type": [
+        "PETG"
+    ],
+    "nozzle_temperature": [
+        "250"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "240"
+    ],
+    "nozzle_temperature_range_low": [
+        "225"
+    ],
+    "nozzle_temperature_range_high": [
+        "265"
+    ],
+    "hot_plate_temp": [
+        "80"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "85"
+    ],
+    "textured_plate_temp": [
+        "80"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "85"
+    ],
+    "eng_plate_temp": [
+        "80"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "85"
+    ],
+    "filament_density": [
+        "1.27"
+    ],
+    "filament_cost": [
+        "29.99"
+    ],
+    "filament_flow_ratio": [
+        "1"
+    ],
+    "filament_max_volumetric_speed": [
+        "8"
+    ],
+    "fan_min_speed": [
+        "15"
+    ],
+    "fan_max_speed": [
+        "40"
+    ],
+    "close_fan_the_first_x_layers": [
+        "3"
+    ],
+    "default_filament_colour": [
+        "#FF8000"
+    ],
+    "description": "AntSlicer - réglages repris de PrusaSlicer."
+}

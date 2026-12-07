@@ -1,0 +1,51 @@
+{
+    "type": "filament",
+    "name": "Jabil TPE SEBS 1300 95A @base",
+    "inherits": "fdm_filament_tpu",
+    "from": "system",
+    "filament_id": "OFLnRN1M",
+    "instantiation": "false",
+    "filament_vendor": [
+        "Jabil"
+    ],
+    "filament_type": [
+        "TPU"
+    ],
+    "nozzle_temperature": [
+        "260"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "260"
+    ],
+    "nozzle_temperature_range_low": [
+        "245"
+    ],
+    "nozzle_temperature_range_high": [
+        "275"
+    ],
+    "hot_plate_temp": [
+        "40"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "40"
+    ],
+    "textured_plate_temp": [
+        "40"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "40"
+    ],
+    "eng_plate_temp": [
+        "40"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "40"
+    ],
+    "filament_density": [
+        "1.24"
+    ],
+    "default_filament_colour": [
+        "#0E0E10"
+    ],
+    "description": "AntSlicer - réglages repris de Cura."
+}

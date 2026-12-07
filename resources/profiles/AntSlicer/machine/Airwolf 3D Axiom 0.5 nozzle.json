@@ -1,0 +1,38 @@
+{
+    "type": "machine",
+    "name": "Airwolf 3D Axiom 0.5 nozzle",
+    "inherits": "fdm_antslicer_common",
+    "from": "system",
+    "setting_id": "jbD1McrjAxbgLXhz",
+    "instantiation": "true",
+    "printer_model": "Airwolf 3D Axiom",
+    "printer_variant": "0.5",
+    "nozzle_diameter": [
+        "0.5"
+    ],
+    "printable_area": [
+        "0x0",
+        "310x0",
+        "310x200",
+        "0x200"
+    ],
+    "printable_height": "250",
+    "gcode_flavor": "reprap",
+    "machine_start_gcode": "M42 P6 S255\nG21\nG90\nM82\nM107\nG92 E0\nG1 E10 F80\nG1 E-5 F80\nG28 F200\nG1 Z0  F1200\nG1 X20 Y228 F7000\nG1 Z-2  F1200\nG1 X138 Y226 F2000\nG1 X40 Y228 F2000\nG1 X138 Y226 F2000\nG1 X40 Y228 F2000\nG1 Z0 F1200\nG28 X0 Y0\nM204 S300\nM203 Z4\nG29\nM204 S3500\nM203 Z20\nG1 Z5\nG1 E10 F100\nG92 E0\nM400\nG4 S1",
+    "machine_end_gcode": "G28 X0 Y0 F8000\nG1 Z260 F1000\nM84\nM42 P6 S0",
+    "use_relative_e_distances": "0",
+    "printer_structure": "undefine",
+    "max_layer_height": [
+        "0.38"
+    ],
+    "min_layer_height": [
+        "0.1"
+    ],
+    "printer_notes": "AntSlicer - source : MatterControl. G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
+    "retraction_length": [
+        "7",
+        "7",
+        "7"
+    ],
+    "default_print_profile": "0.20mm Standard @AntSlicer"
+}

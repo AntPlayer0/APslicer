@@ -1,0 +1,38 @@
+{
+    "type": "machine",
+    "name": "3D Stuffmaker Evolution 0.55 nozzle",
+    "inherits": "fdm_antslicer_common",
+    "from": "system",
+    "setting_id": "GZLmGAXANR0ImisL",
+    "instantiation": "true",
+    "printer_model": "3D Stuffmaker Evolution",
+    "printer_variant": "0.55",
+    "nozzle_diameter": [
+        "0.55"
+    ],
+    "printable_area": [
+        "5x15",
+        "235x15",
+        "235x245",
+        "5x245"
+    ],
+    "printable_height": "200",
+    "gcode_flavor": "reprap",
+    "machine_start_gcode": "M92 X 31.6900 Y31.5515 Z1283 E70.770\nM205 X40\nG28 ; home all axes\nG91\nM109 S208 B250 F0.5\nG1 E30 F100 ;  Extrude primer filament\nG90",
+    "machine_end_gcode": "M104 S0 ; turn off temperature\nG91 ;  Set distance mode to relative value mode\nG1 Z5 F5000 ; lift nozzle\nG1 E-15 F500 ; Retract Extruder\nG90;\nG28 X0  ; home X axis\nG1 Y225 F3000; bring plate to front\nM84;",
+    "use_relative_e_distances": "0",
+    "printer_structure": "undefine",
+    "max_layer_height": [
+        "0.41"
+    ],
+    "min_layer_height": [
+        "0.11"
+    ],
+    "printer_notes": "AntSlicer - source : MatterControl. G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
+    "retraction_length": [
+        "1",
+        "1",
+        "1"
+    ],
+    "default_print_profile": "0.30mm Standard @AntSlicer 0.6"
+}

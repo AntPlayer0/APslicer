@@ -1,0 +1,66 @@
+{
+    "type": "filament",
+    "name": "Bambu Lab ASA-Aero @base",
+    "inherits": "fdm_filament_asa",
+    "from": "system",
+    "filament_id": "OFbqQ9vY",
+    "instantiation": "false",
+    "filament_vendor": [
+        "Bambu Lab"
+    ],
+    "filament_type": [
+        "ASA-AERO"
+    ],
+    "nozzle_temperature": [
+        "270"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "270"
+    ],
+    "nozzle_temperature_range_low": [
+        "240"
+    ],
+    "nozzle_temperature_range_high": [
+        "280"
+    ],
+    "hot_plate_temp": [
+        "90"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "90"
+    ],
+    "textured_plate_temp": [
+        "90"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "90"
+    ],
+    "eng_plate_temp": [
+        "90"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "90"
+    ],
+    "filament_density": [
+        "0.99"
+    ],
+    "filament_cost": [
+        "46.99"
+    ],
+    "filament_flow_ratio": [
+        "0.52"
+    ],
+    "filament_max_volumetric_speed": [
+        "12"
+    ],
+    "fan_min_speed": [
+        "30"
+    ],
+    "fan_max_speed": [
+        "50"
+    ],
+    "close_fan_the_first_x_layers": [
+        "3"
+    ],
+    "description": "AntSlicer - réglages repris de OrcaSlicer (fabricants)."
+}

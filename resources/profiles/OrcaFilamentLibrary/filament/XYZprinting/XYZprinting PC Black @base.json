@@ -1,0 +1,51 @@
+{
+    "type": "filament",
+    "name": "XYZprinting PC Black @base",
+    "inherits": "fdm_filament_pc",
+    "from": "system",
+    "filament_id": "OFC5Azv3",
+    "instantiation": "false",
+    "filament_vendor": [
+        "XYZprinting"
+    ],
+    "filament_type": [
+        "PC"
+    ],
+    "nozzle_temperature": [
+        "250"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "250"
+    ],
+    "nozzle_temperature_range_low": [
+        "235"
+    ],
+    "nozzle_temperature_range_high": [
+        "265"
+    ],
+    "hot_plate_temp": [
+        "90"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "90"
+    ],
+    "textured_plate_temp": [
+        "90"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "90"
+    ],
+    "eng_plate_temp": [
+        "90"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "90"
+    ],
+    "filament_density": [
+        "1.19"
+    ],
+    "default_filament_colour": [
+        "#0E0E10"
+    ],
+    "description": "AntSlicer - réglages repris de Cura."
+}

@@ -1,0 +1,51 @@
+{
+    "type": "filament",
+    "name": "FDplast PLA Olive @base",
+    "inherits": "fdm_filament_pla",
+    "from": "system",
+    "filament_id": "OFeX0YSM",
+    "instantiation": "false",
+    "filament_vendor": [
+        "FDplast"
+    ],
+    "filament_type": [
+        "PLA"
+    ],
+    "nozzle_temperature": [
+        "215"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "215"
+    ],
+    "nozzle_temperature_range_low": [
+        "200"
+    ],
+    "nozzle_temperature_range_high": [
+        "230"
+    ],
+    "hot_plate_temp": [
+        "65"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "65"
+    ],
+    "textured_plate_temp": [
+        "65"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "65"
+    ],
+    "eng_plate_temp": [
+        "65"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "65"
+    ],
+    "filament_density": [
+        "1.24"
+    ],
+    "default_filament_colour": [
+        "#808000"
+    ],
+    "description": "AntSlicer - réglages repris de Cura."
+}

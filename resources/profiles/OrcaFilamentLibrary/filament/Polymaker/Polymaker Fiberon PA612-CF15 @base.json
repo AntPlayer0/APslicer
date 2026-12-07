@@ -1,0 +1,60 @@
+{
+    "type": "filament",
+    "name": "Polymaker Fiberon PA612-CF15 @base",
+    "inherits": "fdm_filament_pa",
+    "from": "system",
+    "filament_id": "OFlbA1MV",
+    "instantiation": "false",
+    "filament_vendor": [
+        "Polymaker"
+    ],
+    "filament_type": [
+        "PA-CF"
+    ],
+    "nozzle_temperature": [
+        "280"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "280"
+    ],
+    "nozzle_temperature_range_low": [
+        "240"
+    ],
+    "nozzle_temperature_range_high": [
+        "290"
+    ],
+    "hot_plate_temp": [
+        "60"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "60"
+    ],
+    "textured_plate_temp": [
+        "60"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "60"
+    ],
+    "eng_plate_temp": [
+        "60"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "60"
+    ],
+    "filament_density": [
+        "1.24"
+    ],
+    "filament_flow_ratio": [
+        "0.93"
+    ],
+    "filament_max_volumetric_speed": [
+        "24"
+    ],
+    "fan_max_speed": [
+        "50"
+    ],
+    "close_fan_the_first_x_layers": [
+        "1"
+    ],
+    "description": "AntSlicer - réglages repris de Creality Print."
+}

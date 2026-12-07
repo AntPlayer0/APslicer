@@ -1,0 +1,63 @@
+{
+    "type": "filament",
+    "name": "Polymaker PolyFlex TPU95 @base",
+    "inherits": "fdm_filament_tpu",
+    "from": "system",
+    "filament_id": "OFqeNzpt",
+    "instantiation": "false",
+    "filament_vendor": [
+        "Polymaker"
+    ],
+    "filament_type": [
+        "FLEX"
+    ],
+    "nozzle_temperature": [
+        "217"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "215"
+    ],
+    "nozzle_temperature_range_low": [
+        "200"
+    ],
+    "nozzle_temperature_range_high": [
+        "232"
+    ],
+    "hot_plate_temp": [
+        "45"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "55"
+    ],
+    "textured_plate_temp": [
+        "45"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "55"
+    ],
+    "eng_plate_temp": [
+        "45"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "55"
+    ],
+    "filament_density": [
+        "1.22"
+    ],
+    "filament_flow_ratio": [
+        "1.04"
+    ],
+    "fan_min_speed": [
+        "25"
+    ],
+    "fan_max_speed": [
+        "50"
+    ],
+    "close_fan_the_first_x_layers": [
+        "5"
+    ],
+    "default_filament_colour": [
+        "#FD7D2F"
+    ],
+    "description": "AntSlicer - réglages repris de PrusaSlicer."
+}

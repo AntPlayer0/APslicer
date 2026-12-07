@@ -1,0 +1,38 @@
+{
+    "type": "machine",
+    "name": "Type A Machines Series 1 Plywood 0.35 nozzle",
+    "inherits": "fdm_antslicer_common",
+    "from": "system",
+    "setting_id": "mcWzUNRqe5UVaNnS",
+    "instantiation": "true",
+    "printer_model": "Type A Machines Series 1 Plywood",
+    "printer_variant": "0.35",
+    "nozzle_diameter": [
+        "0.35"
+    ],
+    "printable_area": [
+        "0x0",
+        "260x0",
+        "260x230",
+        "0x230"
+    ],
+    "printable_height": "228",
+    "gcode_flavor": "reprap",
+    "machine_start_gcode": "M301 P24.72 I0.88 D231.1\nG28\nG1 X120 Y115 Z15 F10000\nG92 E0\nG1 Y5 Z15 F5000\nG1 F100 E50\nG92 E0\nG1 X50 Z0.3 F10000",
+    "machine_end_gcode": "G1 Y230 F10000\nM104 S0 ; turn off temperature\nM84     ; disable motors",
+    "use_relative_e_distances": "0",
+    "printer_structure": "undefine",
+    "max_layer_height": [
+        "0.26"
+    ],
+    "min_layer_height": [
+        "0.07"
+    ],
+    "printer_notes": "AntSlicer - source : MatterControl. G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
+    "retraction_length": [
+        "3",
+        "3",
+        "3"
+    ],
+    "default_print_profile": "0.20mm Standard @AntSlicer"
+}

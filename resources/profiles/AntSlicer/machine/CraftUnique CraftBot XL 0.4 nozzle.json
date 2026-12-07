@@ -1,0 +1,38 @@
+{
+    "type": "machine",
+    "name": "CraftUnique CraftBot XL 0.4 nozzle",
+    "inherits": "fdm_antslicer_common",
+    "from": "system",
+    "setting_id": "8uQXmLd4pTDDduXn",
+    "instantiation": "true",
+    "printer_model": "CraftUnique CraftBot XL",
+    "printer_variant": "0.4",
+    "nozzle_diameter": [
+        "0.4"
+    ],
+    "printable_area": [
+        "0x0",
+        "300x0",
+        "300x200",
+        "0x200"
+    ],
+    "printable_height": "440",
+    "gcode_flavor": "reprap",
+    "machine_start_gcode": "G28 X0 Y0\nG28 Z0\nG0 Z10 F1800",
+    "machine_end_gcode": "M104 S0 ; turn off temperature\nM140 S0\nG91\nG0 Z15 F2000\nG90\nG28 X0 Y0\nG0 Y200 F2000\nM84     ; disable motors",
+    "use_relative_e_distances": "0",
+    "printer_structure": "corexy",
+    "max_layer_height": [
+        "0.3"
+    ],
+    "min_layer_height": [
+        "0.08"
+    ],
+    "printer_notes": "AntSlicer - source : MatterControl. G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
+    "retraction_length": [
+        "1",
+        "1",
+        "1"
+    ],
+    "default_print_profile": "0.20mm Standard @AntSlicer"
+}

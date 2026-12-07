@@ -1,0 +1,63 @@
+{
+    "type": "filament",
+    "name": "Prusament PP Carbon Fiber @base",
+    "inherits": "fdm_filament_pp",
+    "from": "system",
+    "filament_id": "OFVEotxp",
+    "instantiation": "false",
+    "filament_vendor": [
+        "Prusament"
+    ],
+    "filament_type": [
+        "PP"
+    ],
+    "nozzle_temperature": [
+        "270"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "270"
+    ],
+    "nozzle_temperature_range_low": [
+        "255"
+    ],
+    "nozzle_temperature_range_high": [
+        "285"
+    ],
+    "hot_plate_temp": [
+        "85"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "95"
+    ],
+    "textured_plate_temp": [
+        "85"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "95"
+    ],
+    "eng_plate_temp": [
+        "85"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "95"
+    ],
+    "filament_density": [
+        "0.91"
+    ],
+    "filament_cost": [
+        "121.2"
+    ],
+    "filament_flow_ratio": [
+        "1.09"
+    ],
+    "filament_max_volumetric_speed": [
+        "4"
+    ],
+    "close_fan_the_first_x_layers": [
+        "3"
+    ],
+    "default_filament_colour": [
+        "#BBBBBB"
+    ],
+    "description": "AntSlicer - réglages repris de PrusaSlicer."
+}

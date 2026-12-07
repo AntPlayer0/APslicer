@@ -1,0 +1,69 @@
+{
+    "type": "filament",
+    "name": "Fillamentum DeltiQ - ABS - ExtraFill (Fillamentum) @base",
+    "inherits": "fdm_filament_abs",
+    "from": "system",
+    "filament_id": "OFsRvnVP",
+    "instantiation": "false",
+    "filament_vendor": [
+        "Fillamentum"
+    ],
+    "filament_type": [
+        "ABS"
+    ],
+    "nozzle_temperature": [
+        "255"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "255"
+    ],
+    "nozzle_temperature_range_low": [
+        "240"
+    ],
+    "nozzle_temperature_range_high": [
+        "270"
+    ],
+    "hot_plate_temp": [
+        "100"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "100"
+    ],
+    "textured_plate_temp": [
+        "100"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "100"
+    ],
+    "eng_plate_temp": [
+        "100"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "100"
+    ],
+    "filament_density": [
+        "1.04"
+    ],
+    "filament_cost": [
+        "639"
+    ],
+    "filament_flow_ratio": [
+        "1"
+    ],
+    "filament_max_volumetric_speed": [
+        "8"
+    ],
+    "fan_min_speed": [
+        "5"
+    ],
+    "fan_max_speed": [
+        "15"
+    ],
+    "close_fan_the_first_x_layers": [
+        "3"
+    ],
+    "default_filament_colour": [
+        "#FF0000"
+    ],
+    "description": "AntSlicer - réglages repris de SuperSlicer."
+}

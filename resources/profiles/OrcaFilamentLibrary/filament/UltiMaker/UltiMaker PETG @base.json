@@ -1,0 +1,51 @@
+{
+    "type": "filament",
+    "name": "UltiMaker PETG @base",
+    "inherits": "fdm_filament_pet",
+    "from": "system",
+    "filament_id": "OFA8Rd2r",
+    "instantiation": "false",
+    "filament_vendor": [
+        "UltiMaker"
+    ],
+    "filament_type": [
+        "PETG"
+    ],
+    "nozzle_temperature": [
+        "215"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "215"
+    ],
+    "nozzle_temperature_range_low": [
+        "200"
+    ],
+    "nozzle_temperature_range_high": [
+        "230"
+    ],
+    "hot_plate_temp": [
+        "70"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "70"
+    ],
+    "textured_plate_temp": [
+        "70"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "70"
+    ],
+    "eng_plate_temp": [
+        "70"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "70"
+    ],
+    "filament_density": [
+        "1.27"
+    ],
+    "default_filament_colour": [
+        "#F3A112"
+    ],
+    "description": "AntSlicer - réglages repris de Cura."
+}

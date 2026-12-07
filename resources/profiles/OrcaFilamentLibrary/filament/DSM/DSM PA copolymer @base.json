@@ -1,0 +1,51 @@
+{
+    "type": "filament",
+    "name": "DSM PA copolymer @base",
+    "inherits": "fdm_filament_pa",
+    "from": "system",
+    "filament_id": "OFNZ7Aj3",
+    "instantiation": "false",
+    "filament_vendor": [
+        "DSM"
+    ],
+    "filament_type": [
+        "PA"
+    ],
+    "nozzle_temperature": [
+        "255"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "255"
+    ],
+    "nozzle_temperature_range_low": [
+        "240"
+    ],
+    "nozzle_temperature_range_high": [
+        "270"
+    ],
+    "hot_plate_temp": [
+        "75"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "75"
+    ],
+    "textured_plate_temp": [
+        "75"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "75"
+    ],
+    "eng_plate_temp": [
+        "75"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "75"
+    ],
+    "filament_density": [
+        "1.1"
+    ],
+    "default_filament_colour": [
+        "#F395F9"
+    ],
+    "description": "AntSlicer - réglages repris de Cura."
+}

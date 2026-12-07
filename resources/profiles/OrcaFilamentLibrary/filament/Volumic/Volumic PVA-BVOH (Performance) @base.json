@@ -1,0 +1,69 @@
+{
+    "type": "filament",
+    "name": "Volumic PVA-BVOH (Performance) @base",
+    "inherits": "fdm_filament_pva",
+    "from": "system",
+    "filament_id": "OFRkjhxK",
+    "instantiation": "false",
+    "filament_vendor": [
+        "Volumic"
+    ],
+    "filament_type": [
+        "PVA"
+    ],
+    "nozzle_temperature": [
+        "220"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "220"
+    ],
+    "nozzle_temperature_range_low": [
+        "205"
+    ],
+    "nozzle_temperature_range_high": [
+        "235"
+    ],
+    "hot_plate_temp": [
+        "60"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "60"
+    ],
+    "textured_plate_temp": [
+        "60"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "60"
+    ],
+    "eng_plate_temp": [
+        "60"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "60"
+    ],
+    "filament_density": [
+        "1.24"
+    ],
+    "filament_cost": [
+        "37.5"
+    ],
+    "filament_flow_ratio": [
+        "1"
+    ],
+    "filament_max_volumetric_speed": [
+        "20"
+    ],
+    "fan_min_speed": [
+        "40"
+    ],
+    "fan_max_speed": [
+        "80"
+    ],
+    "close_fan_the_first_x_layers": [
+        "1"
+    ],
+    "filament_soluble": [
+        "1"
+    ],
+    "description": "AntSlicer - réglages repris de OrcaSlicer (fabricants)."
+}

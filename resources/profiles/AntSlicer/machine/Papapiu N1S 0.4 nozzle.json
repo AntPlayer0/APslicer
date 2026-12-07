@@ -1,0 +1,48 @@
+{
+    "type": "machine",
+    "name": "Papapiu N1S 0.4 nozzle",
+    "inherits": "fdm_antslicer_common",
+    "from": "system",
+    "setting_id": "xeUYjMFfjrN6IeGw",
+    "instantiation": "true",
+    "printer_model": "Papapiu N1S",
+    "printer_variant": "0.4",
+    "nozzle_diameter": [
+        "0.4"
+    ],
+    "printable_area": [
+        "0x0",
+        "299x0",
+        "299x300",
+        "0x300"
+    ],
+    "printable_height": "360",
+    "gcode_flavor": "marlin",
+    "machine_start_gcode": "M104 S0\nM140 S0\nPRINT_START BED={first_layer_bed_temperature[0]} EXTRUDER={first_layer_temperature[0]}",
+    "machine_end_gcode": "PRINT_END",
+    "use_relative_e_distances": "1",
+    "printer_structure": "undefine",
+    "max_layer_height": [
+        "0.3"
+    ],
+    "min_layer_height": [
+        "0.08"
+    ],
+    "printer_notes": "AntSlicer - source : PrusaSlicer. G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
+    "retraction_length": [
+        "1",
+        "1",
+        "1"
+    ],
+    "retraction_speed": [
+        "40",
+        "40",
+        "40"
+    ],
+    "z_hop": [
+        "0",
+        "0",
+        "0"
+    ],
+    "default_print_profile": "0.20mm Standard @AntSlicer"
+}

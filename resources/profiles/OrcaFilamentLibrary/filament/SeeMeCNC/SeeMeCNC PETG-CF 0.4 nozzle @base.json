@@ -1,0 +1,66 @@
+{
+    "type": "filament",
+    "name": "SeeMeCNC PETG-CF 0.4 nozzle @base",
+    "inherits": "fdm_filament_pet",
+    "from": "system",
+    "filament_id": "OFjwd2s3",
+    "instantiation": "false",
+    "filament_vendor": [
+        "SeeMeCNC"
+    ],
+    "filament_type": [
+        "PETG-CF"
+    ],
+    "nozzle_temperature": [
+        "235"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "235"
+    ],
+    "nozzle_temperature_range_low": [
+        "225"
+    ],
+    "nozzle_temperature_range_high": [
+        "255"
+    ],
+    "hot_plate_temp": [
+        "70"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "70"
+    ],
+    "textured_plate_temp": [
+        "70"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "70"
+    ],
+    "eng_plate_temp": [
+        "70"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "70"
+    ],
+    "filament_density": [
+        "1.32"
+    ],
+    "filament_cost": [
+        "30"
+    ],
+    "filament_flow_ratio": [
+        "1"
+    ],
+    "filament_max_volumetric_speed": [
+        "7"
+    ],
+    "fan_min_speed": [
+        "35"
+    ],
+    "fan_max_speed": [
+        "50"
+    ],
+    "close_fan_the_first_x_layers": [
+        "3"
+    ],
+    "description": "AntSlicer - réglages repris de ElegooSlicer."
+}

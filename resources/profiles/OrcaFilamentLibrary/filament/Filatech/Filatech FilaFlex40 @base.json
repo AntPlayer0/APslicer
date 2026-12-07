@@ -1,0 +1,69 @@
+{
+    "type": "filament",
+    "name": "Filatech FilaFlex40 @base",
+    "inherits": "fdm_filament_tpu",
+    "from": "system",
+    "filament_id": "OFEHmcjI",
+    "instantiation": "false",
+    "filament_vendor": [
+        "Filatech"
+    ],
+    "filament_type": [
+        "FLEX"
+    ],
+    "nozzle_temperature": [
+        "230"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "230"
+    ],
+    "nozzle_temperature_range_low": [
+        "215"
+    ],
+    "nozzle_temperature_range_high": [
+        "245"
+    ],
+    "hot_plate_temp": [
+        "50"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "50"
+    ],
+    "textured_plate_temp": [
+        "50"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "50"
+    ],
+    "eng_plate_temp": [
+        "50"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "50"
+    ],
+    "filament_density": [
+        "1.22"
+    ],
+    "filament_cost": [
+        "84.68"
+    ],
+    "filament_flow_ratio": [
+        "1.1"
+    ],
+    "filament_max_volumetric_speed": [
+        "2.5"
+    ],
+    "fan_min_speed": [
+        "50"
+    ],
+    "fan_max_speed": [
+        "50"
+    ],
+    "close_fan_the_first_x_layers": [
+        "4"
+    ],
+    "default_filament_colour": [
+        "#008000"
+    ],
+    "description": "AntSlicer - réglages repris de SuperSlicer."
+}

@@ -1,0 +1,51 @@
+{
+    "type": "filament",
+    "name": "Velleman PET @base",
+    "inherits": "fdm_filament_pet",
+    "from": "system",
+    "filament_id": "OFH6D0oz",
+    "instantiation": "false",
+    "filament_vendor": [
+        "Velleman"
+    ],
+    "filament_type": [
+        "PET"
+    ],
+    "nozzle_temperature": [
+        "255"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "255"
+    ],
+    "nozzle_temperature_range_low": [
+        "240"
+    ],
+    "nozzle_temperature_range_high": [
+        "270"
+    ],
+    "hot_plate_temp": [
+        "0"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "0"
+    ],
+    "textured_plate_temp": [
+        "0"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "0"
+    ],
+    "eng_plate_temp": [
+        "0"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "0"
+    ],
+    "filament_density": [
+        "1.24"
+    ],
+    "default_filament_colour": [
+        "#FFC924"
+    ],
+    "description": "AntSlicer - réglages repris de Cura."
+}

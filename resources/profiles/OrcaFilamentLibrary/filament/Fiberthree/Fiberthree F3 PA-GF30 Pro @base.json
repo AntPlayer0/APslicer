@@ -1,0 +1,69 @@
+{
+    "type": "filament",
+    "name": "Fiberthree F3 PA-GF30 Pro @base",
+    "inherits": "fdm_filament_pa",
+    "from": "system",
+    "filament_id": "OFoJEy8Y",
+    "instantiation": "false",
+    "filament_vendor": [
+        "Fiberthree"
+    ],
+    "filament_type": [
+        "PA"
+    ],
+    "nozzle_temperature": [
+        "285"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "275"
+    ],
+    "nozzle_temperature_range_low": [
+        "260"
+    ],
+    "nozzle_temperature_range_high": [
+        "300"
+    ],
+    "hot_plate_temp": [
+        "90"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "90"
+    ],
+    "textured_plate_temp": [
+        "90"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "90"
+    ],
+    "eng_plate_temp": [
+        "90"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "90"
+    ],
+    "filament_density": [
+        "1.35"
+    ],
+    "filament_cost": [
+        "208.01"
+    ],
+    "filament_flow_ratio": [
+        "1.03"
+    ],
+    "filament_max_volumetric_speed": [
+        "6"
+    ],
+    "fan_min_speed": [
+        "15"
+    ],
+    "fan_max_speed": [
+        "15"
+    ],
+    "close_fan_the_first_x_layers": [
+        "4"
+    ],
+    "default_filament_colour": [
+        "#BBBBBB"
+    ],
+    "description": "AntSlicer - réglages repris de PrusaSlicer."
+}

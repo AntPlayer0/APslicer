@@ -1,0 +1,38 @@
+{
+    "type": "machine",
+    "name": "mycusini 2.0 1 nozzle",
+    "inherits": "fdm_antslicer_common",
+    "from": "system",
+    "setting_id": "THNRgKpU74CB4JDj",
+    "instantiation": "true",
+    "printer_model": "mycusini 2.0",
+    "printer_variant": "1",
+    "nozzle_diameter": [
+        "1"
+    ],
+    "printable_area": [
+        "5x2.5",
+        "105x2.5",
+        "105x112.5",
+        "5x112.5"
+    ],
+    "printable_height": "45",
+    "gcode_flavor": "marlin2",
+    "machine_start_gcode": "G1 F2400 E-0.3 ;Retract\nG0 F2400 X100 Y55 Z20.7 ;Full coordinates to prevent ramming down\nG0 F2400 X100 Y40 Z0.5 ;Start purge line\nG0 F570 X100 Y10 Z0.5 E0.025 ;Purge slightly more, should make a line only a few mm long",
+    "machine_end_gcode": "M83 ;Relative mode to retract\nG1 F2400 E-0.1 ;Retract\nM84 ;Back to absolute mode after retract\nG0 F2400 X90 Y55 Z45 ;Park",
+    "use_relative_e_distances": "1",
+    "printer_structure": "undefine",
+    "max_layer_height": [
+        "0.75"
+    ],
+    "min_layer_height": [
+        "0.2"
+    ],
+    "printer_notes": "AntSlicer - source : PrusaSlicer. G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
+    "retraction_length": [
+        "0.1",
+        "0.1",
+        "0.1"
+    ],
+    "default_print_profile": "0.50mm Standard @AntSlicer 1.0"
+}

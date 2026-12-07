@@ -1,0 +1,51 @@
+{
+    "type": "filament",
+    "name": "Goofoo TPE @base",
+    "inherits": "fdm_filament_tpu",
+    "from": "system",
+    "filament_id": "OFG54uFC",
+    "instantiation": "false",
+    "filament_vendor": [
+        "Goofoo"
+    ],
+    "filament_type": [
+        "TPU"
+    ],
+    "nozzle_temperature": [
+        "220"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "220"
+    ],
+    "nozzle_temperature_range_low": [
+        "205"
+    ],
+    "nozzle_temperature_range_high": [
+        "235"
+    ],
+    "hot_plate_temp": [
+        "50"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "50"
+    ],
+    "textured_plate_temp": [
+        "50"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "50"
+    ],
+    "eng_plate_temp": [
+        "50"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "50"
+    ],
+    "filament_density": [
+        "1.1"
+    ],
+    "default_filament_colour": [
+        "#EE51F8"
+    ],
+    "description": "AntSlicer - réglages repris de Cura."
+}

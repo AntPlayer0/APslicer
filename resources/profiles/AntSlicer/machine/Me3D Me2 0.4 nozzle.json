@@ -1,0 +1,38 @@
+{
+    "type": "machine",
+    "name": "Me3D Me2 0.4 nozzle",
+    "inherits": "fdm_antslicer_common",
+    "from": "system",
+    "setting_id": "sfjTQjMXFy9vs6HP",
+    "instantiation": "true",
+    "printer_model": "Me3D Me2",
+    "printer_variant": "0.4",
+    "nozzle_diameter": [
+        "0.4"
+    ],
+    "printable_area": [
+        "0x0",
+        "200x0",
+        "200x220",
+        "0x220"
+    ],
+    "printable_height": "180",
+    "gcode_flavor": "reprap",
+    "machine_start_gcode": "M501\nM104 S[first_layer_temperature] ; Start heater and continue g-code\nG90;\nG92 E0; zero the extruded length\nG28\nG29\nG1 X0 Y0 F4000\nM109 S[first_layer_temperature];\nG1 F100 E10; extrude feed stock to prime hotend barrel and purge\nG92 E0; zero the extruded length\nG1 Z[z_offset] F1000;\n\n; Create purge line\nG91; Relative motion \nG1 Z0.3;\nG1 X3 Y40 F1000; Change this value to move the position of the line on the bed\nG1 Y120 E20;\nG1 X-1;\nG1 Y-100 E16.5;\nG1 Y-20 E2;\nG1 X5 F4000;\n\nG90;\nG92 E0; zero the extruded length again\nM117 Printing",
+    "machine_end_gcode": "G91; Set to Relative position\nG1 Z3 E-3; move z axis up\nG28  ; home axis\nG1 F250 E-16; Retract filament from barrel\nG92 E0; zero the extruded length\nG90; Set to Absolute position\nM104 S0 ; turn off temperature\nM140 S0 ; turn off heated bed\nM106 S0 ; Turn off fan\nM18;\nM117 All Done!!!",
+    "use_relative_e_distances": "0",
+    "printer_structure": "undefine",
+    "max_layer_height": [
+        "0.3"
+    ],
+    "min_layer_height": [
+        "0.08"
+    ],
+    "printer_notes": "AntSlicer - source : MatterControl. G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
+    "retraction_length": [
+        "3",
+        "3",
+        "3"
+    ],
+    "default_print_profile": "0.20mm Standard @AntSlicer"
+}

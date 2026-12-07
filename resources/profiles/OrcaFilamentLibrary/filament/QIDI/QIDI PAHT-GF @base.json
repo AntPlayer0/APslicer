@@ -1,0 +1,66 @@
+{
+    "type": "filament",
+    "name": "QIDI PAHT-GF @base",
+    "inherits": "fdm_filament_paht",
+    "from": "system",
+    "filament_id": "OFo15hcT",
+    "instantiation": "false",
+    "filament_vendor": [
+        "QIDI"
+    ],
+    "filament_type": [
+        "PAHT-GF"
+    ],
+    "nozzle_temperature": [
+        "310"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "310"
+    ],
+    "nozzle_temperature_range_low": [
+        "260"
+    ],
+    "nozzle_temperature_range_high": [
+        "350"
+    ],
+    "hot_plate_temp": [
+        "80"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "80"
+    ],
+    "textured_plate_temp": [
+        "80"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "80"
+    ],
+    "eng_plate_temp": [
+        "80"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "80"
+    ],
+    "filament_density": [
+        "1.2"
+    ],
+    "filament_cost": [
+        "20"
+    ],
+    "filament_flow_ratio": [
+        "0.96"
+    ],
+    "filament_max_volumetric_speed": [
+        "14"
+    ],
+    "fan_min_speed": [
+        "20"
+    ],
+    "fan_max_speed": [
+        "20"
+    ],
+    "close_fan_the_first_x_layers": [
+        "3"
+    ],
+    "description": "AntSlicer - réglages repris de OrcaSlicer (fabricants)."
+}

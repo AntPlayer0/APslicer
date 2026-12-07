@@ -1,0 +1,60 @@
+{
+    "type": "filament",
+    "name": "Tectonic-3D KRATIR PA6.66 CF @base",
+    "inherits": "fdm_filament_pa",
+    "from": "system",
+    "filament_id": "OFl8icvC",
+    "instantiation": "false",
+    "filament_vendor": [
+        "Tectonic-3D"
+    ],
+    "filament_type": [
+        "PA"
+    ],
+    "nozzle_temperature": [
+        "265"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "265"
+    ],
+    "nozzle_temperature_range_low": [
+        "250"
+    ],
+    "nozzle_temperature_range_high": [
+        "280"
+    ],
+    "hot_plate_temp": [
+        "100"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "100"
+    ],
+    "textured_plate_temp": [
+        "100"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "100"
+    ],
+    "eng_plate_temp": [
+        "100"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "100"
+    ],
+    "filament_density": [
+        "1.17"
+    ],
+    "filament_flow_ratio": [
+        "1"
+    ],
+    "filament_max_volumetric_speed": [
+        "10"
+    ],
+    "close_fan_the_first_x_layers": [
+        "6"
+    ],
+    "default_filament_colour": [
+        "#BBBBBB"
+    ],
+    "description": "AntSlicer - réglages repris de PrusaSlicer."
+}

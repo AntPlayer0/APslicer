@@ -1,0 +1,48 @@
+{
+    "type": "machine",
+    "name": "VORON Switchwire Mobius 0.4 nozzle",
+    "inherits": "fdm_antslicer_common",
+    "from": "system",
+    "setting_id": "st6hXNqHAcIxmO1V",
+    "instantiation": "true",
+    "printer_model": "VORON Switchwire Mobius",
+    "printer_variant": "0.4",
+    "nozzle_diameter": [
+        "0.4"
+    ],
+    "printable_area": [
+        "0x0",
+        "250x0",
+        "250x210",
+        "0x210"
+    ],
+    "printable_height": "240",
+    "gcode_flavor": "klipper",
+    "machine_start_gcode": "print_start EXTRUDER=[first_layer_temperature[initial_tool]] BED=[first_layer_bed_temperature]",
+    "machine_end_gcode": "print_end    ;end script from macro",
+    "use_relative_e_distances": "1",
+    "printer_structure": "undefine",
+    "max_layer_height": [
+        "0.3"
+    ],
+    "min_layer_height": [
+        "0.08"
+    ],
+    "printer_notes": "AntSlicer - source : PrusaSlicer. G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
+    "retraction_length": [
+        "5.8",
+        "5.8",
+        "5.8"
+    ],
+    "retraction_speed": [
+        "35",
+        "35",
+        "35"
+    ],
+    "z_hop": [
+        "0.4",
+        "0.4",
+        "0.4"
+    ],
+    "default_print_profile": "0.20mm Standard @AntSlicer"
+}

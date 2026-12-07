@@ -1,0 +1,48 @@
+{
+    "type": "machine",
+    "name": "CaribouDuet 220 0.4 nozzle",
+    "inherits": "fdm_antslicer_common",
+    "from": "system",
+    "setting_id": "xLvxDDMv7OH1pMw5",
+    "instantiation": "true",
+    "printer_model": "CaribouDuet 220",
+    "printer_variant": "0.4",
+    "nozzle_diameter": [
+        "0.4"
+    ],
+    "printable_area": [
+        "0x0",
+        "250x0",
+        "250x210",
+        "0x210"
+    ],
+    "printable_height": "217",
+    "gcode_flavor": "reprapfirmware",
+    "machine_start_gcode": "G28 W ; home all without mesh bed level\nG90 ; use absolute coordinates\nM83 ; extruder relative mode\nG0 X60 Y-3 Z80 ; move extruder above bed, keep extruder in front for cleaning and checking\nM104 S160 T0; pre-heat extruder to 160C\nM140 S[first_layer_bed_temperature] ; set bed temp\nM190 S[first_layer_bed_temperature] ; wait for bed temp\nG29 ; mesh bed leveling using defined mesh grid\nG0 X0 Y-3 Z0.6 ; go outside print area\nM104 S[first_layer_temperature] ; set extruder temp\nM109 S[first_layer_temperature] ; wait for extruder temp\nM98 P\"0:/sys/primeLine.g\"; execute primeline macro\nG92 E0.0M572 D0 S0.07 ; set pressure advance",
+    "machine_end_gcode": "G4 ; wait\nM104 S0 ; turn off temperature\nM140 S0 ; turn off heatbed\nM107 ; turn off fan\n{if max_layer_z < max_print_height}G1 Z{z_offset+min(max_layer_z+30, max_print_height)}{endif} ; Move print head up\nG1 X0 Y200 F3000 ; home X axis\nM84 ; disable motors",
+    "use_relative_e_distances": "1",
+    "printer_structure": "undefine",
+    "max_layer_height": [
+        "0.3"
+    ],
+    "min_layer_height": [
+        "0.08"
+    ],
+    "printer_notes": "AntSlicer - source : PrusaSlicer. G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
+    "retraction_length": [
+        "0.4",
+        "0.4",
+        "0.4"
+    ],
+    "retraction_speed": [
+        "25",
+        "25",
+        "25"
+    ],
+    "z_hop": [
+        "0.4",
+        "0.4",
+        "0.4"
+    ],
+    "default_print_profile": "0.20mm Standard @AntSlicer"
+}

@@ -1,0 +1,69 @@
+{
+    "type": "filament",
+    "name": "HartSmart Products Layer Line Engineering PLA @base",
+    "inherits": "fdm_filament_pla",
+    "from": "system",
+    "filament_id": "OF1iFA1u",
+    "instantiation": "false",
+    "filament_vendor": [
+        "HartSmart Products"
+    ],
+    "filament_type": [
+        "PLA"
+    ],
+    "nozzle_temperature": [
+        "215"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "210"
+    ],
+    "nozzle_temperature_range_low": [
+        "195"
+    ],
+    "nozzle_temperature_range_high": [
+        "230"
+    ],
+    "hot_plate_temp": [
+        "60"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "60"
+    ],
+    "textured_plate_temp": [
+        "60"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "60"
+    ],
+    "eng_plate_temp": [
+        "60"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "60"
+    ],
+    "filament_density": [
+        "1.22"
+    ],
+    "filament_cost": [
+        "34.99"
+    ],
+    "filament_flow_ratio": [
+        "0.94"
+    ],
+    "filament_max_volumetric_speed": [
+        "15"
+    ],
+    "fan_min_speed": [
+        "70"
+    ],
+    "fan_max_speed": [
+        "70"
+    ],
+    "close_fan_the_first_x_layers": [
+        "2"
+    ],
+    "default_filament_colour": [
+        "#FF3232"
+    ],
+    "description": "AntSlicer - réglages repris de PrusaSlicer."
+}

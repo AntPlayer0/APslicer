@@ -1,0 +1,69 @@
+{
+    "type": "filament",
+    "name": "Fillamentum Timberfill @base",
+    "inherits": "fdm_filament_pla",
+    "from": "system",
+    "filament_id": "OFaLnUdA",
+    "instantiation": "false",
+    "filament_vendor": [
+        "Fillamentum"
+    ],
+    "filament_type": [
+        "PLA"
+    ],
+    "nozzle_temperature": [
+        "190"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "190"
+    ],
+    "nozzle_temperature_range_low": [
+        "175"
+    ],
+    "nozzle_temperature_range_high": [
+        "205"
+    ],
+    "hot_plate_temp": [
+        "60"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "60"
+    ],
+    "textured_plate_temp": [
+        "60"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "60"
+    ],
+    "eng_plate_temp": [
+        "60"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "60"
+    ],
+    "filament_density": [
+        "1.15"
+    ],
+    "filament_cost": [
+        "68"
+    ],
+    "filament_flow_ratio": [
+        "1.1"
+    ],
+    "filament_max_volumetric_speed": [
+        "10"
+    ],
+    "fan_min_speed": [
+        "100"
+    ],
+    "fan_max_speed": [
+        "100"
+    ],
+    "close_fan_the_first_x_layers": [
+        "1"
+    ],
+    "default_filament_colour": [
+        "#804040"
+    ],
+    "description": "AntSlicer - réglages repris de PrusaSlicer."
+}

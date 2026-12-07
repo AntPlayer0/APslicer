@@ -1,0 +1,66 @@
+{
+    "type": "filament",
+    "name": "BASF Forward AM Ultrafuse rPET @base",
+    "inherits": "fdm_filament_pet",
+    "from": "system",
+    "filament_id": "OFajkBTm",
+    "instantiation": "false",
+    "filament_vendor": [
+        "BASF Forward AM"
+    ],
+    "filament_type": [
+        "PET"
+    ],
+    "nozzle_temperature": [
+        "235"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "235"
+    ],
+    "nozzle_temperature_range_low": [
+        "220"
+    ],
+    "nozzle_temperature_range_high": [
+        "250"
+    ],
+    "hot_plate_temp": [
+        "75"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "80"
+    ],
+    "textured_plate_temp": [
+        "75"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "80"
+    ],
+    "eng_plate_temp": [
+        "75"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "80"
+    ],
+    "filament_density": [
+        "1.27"
+    ],
+    "filament_flow_ratio": [
+        "1"
+    ],
+    "filament_max_volumetric_speed": [
+        "8"
+    ],
+    "fan_min_speed": [
+        "50"
+    ],
+    "fan_max_speed": [
+        "100"
+    ],
+    "close_fan_the_first_x_layers": [
+        "1"
+    ],
+    "default_filament_colour": [
+        "#9DC5FF"
+    ],
+    "description": "AntSlicer - réglages repris de PrusaSlicer."
+}

@@ -1,0 +1,69 @@
+{
+    "type": "filament",
+    "name": "Polymaker Fiberon PPS-GF @base",
+    "inherits": "fdm_filament_pps",
+    "from": "system",
+    "filament_id": "OFrFQSug",
+    "instantiation": "false",
+    "filament_vendor": [
+        "Polymaker"
+    ],
+    "filament_type": [
+        "PPS"
+    ],
+    "nozzle_temperature": [
+        "320"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "320"
+    ],
+    "nozzle_temperature_range_low": [
+        "305"
+    ],
+    "nozzle_temperature_range_high": [
+        "335"
+    ],
+    "hot_plate_temp": [
+        "110"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "110"
+    ],
+    "textured_plate_temp": [
+        "110"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "110"
+    ],
+    "eng_plate_temp": [
+        "110"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "110"
+    ],
+    "filament_density": [
+        "1.36"
+    ],
+    "filament_cost": [
+        "124.99"
+    ],
+    "filament_flow_ratio": [
+        "1"
+    ],
+    "filament_max_volumetric_speed": [
+        "6"
+    ],
+    "fan_min_speed": [
+        "10"
+    ],
+    "fan_max_speed": [
+        "20"
+    ],
+    "close_fan_the_first_x_layers": [
+        "4"
+    ],
+    "default_filament_colour": [
+        "#BBBBBB"
+    ],
+    "description": "AntSlicer - réglages repris de PrusaSlicer."
+}

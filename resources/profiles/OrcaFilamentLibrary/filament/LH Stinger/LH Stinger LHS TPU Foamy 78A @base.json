@@ -1,0 +1,66 @@
+{
+    "type": "filament",
+    "name": "LH Stinger LHS TPU Foamy 78A @base",
+    "inherits": "fdm_filament_tpu",
+    "from": "system",
+    "filament_id": "OFwYYqfW",
+    "instantiation": "false",
+    "filament_vendor": [
+        "LH Stinger"
+    ],
+    "filament_type": [
+        "TPU"
+    ],
+    "nozzle_temperature": [
+        "265"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "260"
+    ],
+    "nozzle_temperature_range_low": [
+        "240"
+    ],
+    "nozzle_temperature_range_high": [
+        "280"
+    ],
+    "hot_plate_temp": [
+        "25"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "25"
+    ],
+    "textured_plate_temp": [
+        "25"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "25"
+    ],
+    "eng_plate_temp": [
+        "25"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "25"
+    ],
+    "filament_density": [
+        "1.02"
+    ],
+    "filament_cost": [
+        "20"
+    ],
+    "filament_flow_ratio": [
+        "0.85"
+    ],
+    "filament_max_volumetric_speed": [
+        "4"
+    ],
+    "fan_min_speed": [
+        "60"
+    ],
+    "fan_max_speed": [
+        "60"
+    ],
+    "close_fan_the_first_x_layers": [
+        "1"
+    ],
+    "description": "AntSlicer - réglages repris de OrcaSlicer (fabricants)."
+}

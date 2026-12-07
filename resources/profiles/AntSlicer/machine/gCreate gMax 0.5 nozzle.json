@@ -1,0 +1,38 @@
+{
+    "type": "machine",
+    "name": "gCreate gMax 0.5 nozzle",
+    "inherits": "fdm_antslicer_common",
+    "from": "system",
+    "setting_id": "haW46qHlpPc1XUNh",
+    "instantiation": "true",
+    "printer_model": "gCreate gMax",
+    "printer_variant": "0.5",
+    "nozzle_diameter": [
+        "0.5"
+    ],
+    "printable_area": [
+        "0x0",
+        "410x0",
+        "410x410",
+        "0x410"
+    ],
+    "printable_height": "533",
+    "gcode_flavor": "reprap",
+    "machine_start_gcode": "G28 ; home all axes\nM218 T1 X45.2 Y0.15; Set 2nd extruder offset. This method is better than setting in in the extruder tab since it can be updated easily later\nM201 X600 Y600; Set X and Y acceleration values\nM204 S600; Set default acceleration\nG1 Z5 F5000; Raise nozzle",
+    "machine_end_gcode": "M104 S0 ; turn off temperature\nG28 X0  ; home X axis\nM84     ; disable motors",
+    "use_relative_e_distances": "0",
+    "printer_structure": "undefine",
+    "max_layer_height": [
+        "0.38"
+    ],
+    "min_layer_height": [
+        "0.1"
+    ],
+    "printer_notes": "AntSlicer - source : MatterControl. G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
+    "retraction_length": [
+        "1",
+        "1",
+        "1"
+    ],
+    "default_print_profile": "0.20mm Standard @AntSlicer"
+}

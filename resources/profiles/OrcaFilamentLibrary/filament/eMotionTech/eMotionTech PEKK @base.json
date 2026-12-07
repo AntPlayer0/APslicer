@@ -1,0 +1,51 @@
+{
+    "type": "filament",
+    "name": "eMotionTech PEKK @base",
+    "inherits": "fdm_filament_common",
+    "from": "system",
+    "filament_id": "OFoBibRT",
+    "instantiation": "false",
+    "filament_vendor": [
+        "eMotionTech"
+    ],
+    "filament_type": [
+        "PEKK"
+    ],
+    "nozzle_temperature": [
+        "360"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "360"
+    ],
+    "nozzle_temperature_range_low": [
+        "345"
+    ],
+    "nozzle_temperature_range_high": [
+        "375"
+    ],
+    "hot_plate_temp": [
+        "140"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "140"
+    ],
+    "textured_plate_temp": [
+        "140"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "140"
+    ],
+    "eng_plate_temp": [
+        "140"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "140"
+    ],
+    "filament_density": [
+        "1.29"
+    ],
+    "default_filament_colour": [
+        "#FFAF33"
+    ],
+    "description": "AntSlicer - réglages repris de Cura."
+}

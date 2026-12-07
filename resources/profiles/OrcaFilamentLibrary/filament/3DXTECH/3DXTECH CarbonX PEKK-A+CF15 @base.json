@@ -1,0 +1,63 @@
+{
+    "type": "filament",
+    "name": "3DXTECH CarbonX PEKK-A+CF15 @base",
+    "inherits": "fdm_filament_common",
+    "from": "system",
+    "filament_id": "OFzlsvLl",
+    "instantiation": "false",
+    "filament_vendor": [
+        "3DXTECH"
+    ],
+    "filament_type": [
+        "PEKK"
+    ],
+    "nozzle_temperature": [
+        "390"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "390"
+    ],
+    "nozzle_temperature_range_low": [
+        "375"
+    ],
+    "nozzle_temperature_range_high": [
+        "405"
+    ],
+    "hot_plate_temp": [
+        "120"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "120"
+    ],
+    "textured_plate_temp": [
+        "120"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "120"
+    ],
+    "eng_plate_temp": [
+        "120"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "120"
+    ],
+    "filament_density": [
+        "1.39"
+    ],
+    "filament_cost": [
+        "124.99"
+    ],
+    "filament_flow_ratio": [
+        "0.95"
+    ],
+    "filament_max_volumetric_speed": [
+        "6.5"
+    ],
+    "close_fan_the_first_x_layers": [
+        "4"
+    ],
+    "default_filament_colour": [
+        "#BBBBBB"
+    ],
+    "description": "AntSlicer - réglages repris de PrusaSlicer."
+}

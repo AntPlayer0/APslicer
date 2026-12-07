@@ -1,0 +1,69 @@
+{
+    "type": "filament",
+    "name": "Eolas Prints INGEO 870 @base",
+    "inherits": "fdm_filament_pla",
+    "from": "system",
+    "filament_id": "OFY2QAWY",
+    "instantiation": "false",
+    "filament_vendor": [
+        "Eolas Prints"
+    ],
+    "filament_type": [
+        "PLA"
+    ],
+    "nozzle_temperature": [
+        "215"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "220"
+    ],
+    "nozzle_temperature_range_low": [
+        "200"
+    ],
+    "nozzle_temperature_range_high": [
+        "235"
+    ],
+    "hot_plate_temp": [
+        "65"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "68"
+    ],
+    "textured_plate_temp": [
+        "65"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "68"
+    ],
+    "eng_plate_temp": [
+        "65"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "68"
+    ],
+    "filament_density": [
+        "1.24"
+    ],
+    "filament_cost": [
+        "25.9"
+    ],
+    "filament_flow_ratio": [
+        "1"
+    ],
+    "filament_max_volumetric_speed": [
+        "15"
+    ],
+    "fan_min_speed": [
+        "100"
+    ],
+    "fan_max_speed": [
+        "100"
+    ],
+    "close_fan_the_first_x_layers": [
+        "1"
+    ],
+    "default_filament_colour": [
+        "#4D9398"
+    ],
+    "description": "AntSlicer - réglages repris de PrusaSlicer."
+}
