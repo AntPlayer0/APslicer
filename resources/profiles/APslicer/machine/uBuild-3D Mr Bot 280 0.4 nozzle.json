@@ -1,0 +1,38 @@
+{
+    "type": "machine",
+    "name": "uBuild-3D Mr Bot 280 0.4 nozzle",
+    "inherits": "fdm_apslicer_common",
+    "from": "system",
+    "setting_id": "b8WCynR4o67nEq9f",
+    "instantiation": "true",
+    "printer_model": "uBuild-3D Mr Bot 280",
+    "printer_variant": "0.4",
+    "nozzle_diameter": [
+        "0.4"
+    ],
+    "printable_area": [
+        "0x0",
+        "275x0",
+        "275x275",
+        "0x275"
+    ],
+    "printable_height": "275",
+    "gcode_flavor": "marlin",
+    "machine_start_gcode": "G21 ; set units to millimeters\nG90 ; use absolute positioning\nM82 ; absolute extrusion mode\nM140 S[bed_temperature_initial_layer_single] ; set bed temp\nM104 S[nozzle_temperature_initial_layer] ; set extruder temp\nG28 ; home X, Y and Z\nG29 ; probe sequence (for auto-leveling)\nG1 Z15 F600 ; go to Z15 position\nG1 X0 Y-20 F10000 ; go to X0 Y-20 position\nM190 S[bed_temperature_initial_layer_single] ; wait for bed temp\nM109 S[nozzle_temperature_initial_layer] ; wait for extruder temp\nG92 E0 ; reset extruder distance position\nG1 E25 F100 ; extrude 25mm of material\nG92 E0 ; reset extruder distance position\nM117 Printing...",
+    "machine_end_gcode": "M400 ; wait for moves to finish\nG92 Z0 E0 ; reset Z position\nG1 E-2 F9000 ; retract material\nG1 Z2 ; get extruder out of the way\nM104 S0 ; turn off extruder\nG1 Y285 F3000 ; present finished print\nM140 S0 ; turn off bed\nM84 ; disable motors\nM117 Print complete",
+    "use_relative_e_distances": "0",
+    "printer_structure": "undefine",
+    "max_layer_height": [
+        "0.3"
+    ],
+    "min_layer_height": [
+        "0.08"
+    ],
+    "printer_notes": "APslicer - source : Cura. G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
+    "retraction_length": [
+        "2",
+        "2",
+        "2"
+    ],
+    "default_print_profile": "0.20mm Standard @APslicer"
+}

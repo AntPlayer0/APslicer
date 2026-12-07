@@ -1,0 +1,38 @@
+{
+    "type": "machine",
+    "name": "FlashForge Creator Dual 0.4 nozzle",
+    "inherits": "fdm_apslicer_common",
+    "from": "system",
+    "setting_id": "Yd0lJB6CTF4udgXD",
+    "instantiation": "true",
+    "printer_model": "FlashForge Creator Dual",
+    "printer_variant": "0.4",
+    "nozzle_diameter": [
+        "0.4"
+    ],
+    "printable_area": [
+        "2.5x5",
+        "227.5x5",
+        "227.5x150",
+        "2.5x150"
+    ],
+    "printable_height": "200",
+    "gcode_flavor": "reprap",
+    "machine_start_gcode": "G28 ; home all axes\nG0 Z5 F5000 ;set warming position\nM1200 MatterControl; Build Start Notification for Makerbot\n",
+    "machine_end_gcode": "M104 S0 ; turn off temperature\nM140 S0 ; turn off bed temperature\nG28 X0 Y0\nM84     ; disable motors\nM1201 ;Build End Norification MakerBot",
+    "use_relative_e_distances": "0",
+    "printer_structure": "undefine",
+    "max_layer_height": [
+        "0.3"
+    ],
+    "min_layer_height": [
+        "0.08"
+    ],
+    "printer_notes": "APslicer - source : MatterControl. G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
+    "retraction_length": [
+        "0",
+        "0",
+        "0"
+    ],
+    "default_print_profile": "0.20mm Standard @APslicer"
+}

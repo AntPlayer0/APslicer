@@ -1,0 +1,38 @@
+{
+    "type": "machine",
+    "name": "BeamUp L 0.4 nozzle",
+    "inherits": "fdm_apslicer_common",
+    "from": "system",
+    "setting_id": "85XNMJcIdYvVcmwG",
+    "instantiation": "true",
+    "printer_model": "BeamUp L",
+    "printer_variant": "0.4",
+    "nozzle_diameter": [
+        "0.4"
+    ],
+    "printable_area": [
+        "0x0",
+        "320x0",
+        "320x320",
+        "0x320"
+    ],
+    "printable_height": "300",
+    "gcode_flavor": "marlin",
+    "machine_start_gcode": "G28 ; home\nG29 ; level\nM80 ; led\nG1 Z15.0 F6000\nT0\nG92 E0.0000\nG1 E-1.4500 F1800\nG1 X50 Y0 Z0.300 F6000\nM300 S3000 P300\nG1 E1.0000 F1800\nG92 E0.0000\nG1 X250 Y0 E15 F662",
+    "machine_end_gcode": "G28 ; home\nM104 S0 ; turn off\n M140 S0 ; turn off\nM84 ; disable motors\nM107 ; fan off",
+    "use_relative_e_distances": "0",
+    "printer_structure": "undefine",
+    "max_layer_height": [
+        "0.3"
+    ],
+    "min_layer_height": [
+        "0.08"
+    ],
+    "printer_notes": "APslicer - source : Cura. G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
+    "retraction_length": [
+        "2",
+        "2",
+        "2"
+    ],
+    "default_print_profile": "0.20mm Standard @APslicer"
+}

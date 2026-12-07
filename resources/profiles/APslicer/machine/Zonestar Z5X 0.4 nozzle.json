@@ -1,0 +1,48 @@
+{
+    "type": "machine",
+    "name": "Zonestar Z5X 0.4 nozzle",
+    "inherits": "fdm_apslicer_common",
+    "from": "system",
+    "setting_id": "ALMRBxu8i8PSkn43",
+    "instantiation": "true",
+    "printer_model": "Zonestar Z5X",
+    "printer_variant": "0.4",
+    "nozzle_diameter": [
+        "0.4"
+    ],
+    "printable_area": [
+        "0x0",
+        "310x0",
+        "310x310",
+        "0x310"
+    ],
+    "printable_height": "400",
+    "gcode_flavor": "marlin2",
+    "machine_start_gcode": "M104 S[first_layer_temperature] ; set extruder temp\nM140 S[first_layer_bed_temperature] ; set bed temp\nM190 S[first_layer_bed_temperature] ; wait for bed temp\nM109 S[first_layer_temperature] ; wait for extruder temp\nG28 ; home all axes\nG1 Z5 F3000; lift nozzle\nG1 X5 Y5 F1500 ; move to prime\nG1 Z0.2 F3000 ; get ready to prime\nG92 E0 ; reset extrusion distance\nG1 Y200 E15 F600 ; prime nozzle\nG1 Y50 F5000 ; quick wipe\nG92 E0",
+    "machine_end_gcode": "G28 X\nM106 S0 ; turn off FAN\nM104 S0 ; turn off extruder\nM140 S0 ; turn off bed\nM84 ; disable motors",
+    "use_relative_e_distances": "0",
+    "printer_structure": "undefine",
+    "max_layer_height": [
+        "0.3"
+    ],
+    "min_layer_height": [
+        "0.08"
+    ],
+    "printer_notes": "APslicer - source : PrusaSlicer. G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
+    "retraction_length": [
+        "6.5",
+        "6.5",
+        "6.5"
+    ],
+    "retraction_speed": [
+        "40",
+        "40",
+        "40"
+    ],
+    "z_hop": [
+        "0",
+        "0",
+        "0"
+    ],
+    "default_print_profile": "0.20mm Standard @APslicer"
+}

@@ -1,0 +1,38 @@
+{
+    "type": "machine",
+    "name": "Hello Bee Prusa 0.4 nozzle",
+    "inherits": "fdm_apslicer_common",
+    "from": "system",
+    "setting_id": "Hm5aC9BTZ23dJCPP",
+    "instantiation": "true",
+    "printer_model": "Hello Bee Prusa",
+    "printer_variant": "0.4",
+    "nozzle_diameter": [
+        "0.4"
+    ],
+    "printable_area": [
+        "0x0",
+        "185x0",
+        "185x200",
+        "0x200"
+    ],
+    "printable_height": "190",
+    "gcode_flavor": "marlin",
+    "machine_start_gcode": "; -- START GCODE --\nG21                     ;set units to millimetres\nG90                     ;set to absolute positioning\nM107                    ;set fan speed to zero (turned off)\nG28 X0 Y0               ;move to the X/Y origin (Home)\nG28 Z0                  ;move to the Z origin (Home)\nG92 E0                  ;zero the extruded length\nG1 F3600                ;set feedrate to 60 mm/sec\nM420 S1 \n; -- end of START GCODE --",
+    "machine_end_gcode": "; -- END GCODE --\nM104 S0                 ;set extruder temperature to zero (turned off)\nM140 S0                 ;set bed temperature to zero (turned off)\nG28 X0 Y0               ;move to the X/Y origin (Home)\nM84                     ;turn off steppers\n; -- end of END GCODE --",
+    "use_relative_e_distances": "0",
+    "printer_structure": "i3",
+    "max_layer_height": [
+        "0.3"
+    ],
+    "min_layer_height": [
+        "0.08"
+    ],
+    "printer_notes": "APslicer - source : Cura. G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
+    "retraction_length": [
+        "2",
+        "2",
+        "2"
+    ],
+    "default_print_profile": "0.20mm Standard @APslicer"
+}

@@ -1,0 +1,38 @@
+{
+    "type": "machine",
+    "name": "XYZprinting da Vinci Jr. Pro X+ 0.4 nozzle",
+    "inherits": "fdm_apslicer_common",
+    "from": "system",
+    "setting_id": "3O7q1hsCzjpAUnPx",
+    "instantiation": "true",
+    "printer_model": "XYZprinting da Vinci Jr. Pro X+",
+    "printer_variant": "0.4",
+    "nozzle_diameter": [
+        "0.4"
+    ],
+    "printable_area": [
+        "0x0",
+        "175x0",
+        "175x175",
+        "0x175"
+    ],
+    "printable_height": "175",
+    "gcode_flavor": "marlin",
+    "machine_start_gcode": "G28 ; home all axes\nG1 Z15 F5000 ; lift nozzle\nG92 E0\nG1 F200 E3\n",
+    "machine_end_gcode": "M104 S0 ; turn off temperature\nM105 S0;  \nG28 X0  ; home X axis\nM84     ; disable motors\n",
+    "use_relative_e_distances": "0",
+    "printer_structure": "undefine",
+    "max_layer_height": [
+        "0.3"
+    ],
+    "min_layer_height": [
+        "0.08"
+    ],
+    "printer_notes": "APslicer - source : Cura. G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
+    "retraction_length": [
+        "2",
+        "2",
+        "2"
+    ],
+    "default_print_profile": "0.20mm Standard @APslicer"
+}

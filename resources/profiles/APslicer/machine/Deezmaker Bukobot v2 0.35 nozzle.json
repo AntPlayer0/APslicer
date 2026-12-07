@@ -1,0 +1,38 @@
+{
+    "type": "machine",
+    "name": "Deezmaker Bukobot v2 0.35 nozzle",
+    "inherits": "fdm_apslicer_common",
+    "from": "system",
+    "setting_id": "LKKiJZ4QAS9SKNr0",
+    "instantiation": "true",
+    "printer_model": "Deezmaker Bukobot v2",
+    "printer_variant": "0.35",
+    "nozzle_diameter": [
+        "0.35"
+    ],
+    "printable_area": [
+        "0x0",
+        "200x0",
+        "200x200",
+        "0x200"
+    ],
+    "printable_height": "200",
+    "gcode_flavor": "reprap",
+    "machine_start_gcode": "G28 ; home all axes",
+    "machine_end_gcode": "M104 S0 ; turn off temperature\nM140 S0 ; turn off temperature\nG28 X0  ; home X axis\nM84     ; disable motors",
+    "use_relative_e_distances": "0",
+    "printer_structure": "undefine",
+    "max_layer_height": [
+        "0.26"
+    ],
+    "min_layer_height": [
+        "0.07"
+    ],
+    "printer_notes": "APslicer - source : MatterControl. G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
+    "retraction_length": [
+        "1.8",
+        "1.8",
+        "1.8"
+    ],
+    "default_print_profile": "0.20mm Standard @APslicer"
+}

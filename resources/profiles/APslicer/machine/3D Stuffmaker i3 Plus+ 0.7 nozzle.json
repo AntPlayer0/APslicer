@@ -1,0 +1,38 @@
+{
+    "type": "machine",
+    "name": "3D Stuffmaker i3 Plus+ 0.7 nozzle",
+    "inherits": "fdm_apslicer_common",
+    "from": "system",
+    "setting_id": "HT3TMhQRwhcZiYNp",
+    "instantiation": "true",
+    "printer_model": "3D Stuffmaker i3 Plus+",
+    "printer_variant": "0.7",
+    "nozzle_diameter": [
+        "0.7"
+    ],
+    "printable_area": [
+        "-5x-5",
+        "205x-5",
+        "205x205",
+        "-5x205"
+    ],
+    "printable_height": "200",
+    "gcode_flavor": "reprap",
+    "machine_start_gcode": "G28 X0 Y0 ; home all axes\nM109 S[temperature]\nG28 Y0 Z0\nG91\n\n",
+    "machine_end_gcode": "M104 S0 ; turn off temperature\nG28 X0  ; home X axis\nM84     ; disable motors",
+    "use_relative_e_distances": "0",
+    "printer_structure": "i3",
+    "max_layer_height": [
+        "0.52"
+    ],
+    "min_layer_height": [
+        "0.14"
+    ],
+    "printer_notes": "APslicer - source : MatterControl. G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
+    "retraction_length": [
+        "1",
+        "1",
+        "1"
+    ],
+    "default_print_profile": "0.20mm Standard @APslicer"
+}

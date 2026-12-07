@@ -1,0 +1,38 @@
+{
+    "type": "machine",
+    "name": "3D Stuffmaker Mega i3 0.7 nozzle",
+    "inherits": "fdm_apslicer_common",
+    "from": "system",
+    "setting_id": "wHwuZTtXJRzs0A9m",
+    "instantiation": "true",
+    "printer_model": "3D Stuffmaker Mega i3",
+    "printer_variant": "0.7",
+    "nozzle_diameter": [
+        "0.7"
+    ],
+    "printable_area": [
+        "-5x-5",
+        "305x-5",
+        "305x305",
+        "-5x305"
+    ],
+    "printable_height": "260",
+    "gcode_flavor": "reprap",
+    "machine_start_gcode": "G28 X0 Y0 ; home all axes\nM109 S[temperature]\nG28 Y0 Z0\nG91",
+    "machine_end_gcode": "M104 S0 ; turn off temperature\nG91 ;  Set distance mode to relative value mode\nG1 Z5 F5000 ; lift nozzle\nG1 E-10 F500 ; Retract Extruder\nG90;\nG28 X0  ; home X axis\nG1 Y225 F3000; bring plate to front\nM84;",
+    "use_relative_e_distances": "0",
+    "printer_structure": "i3",
+    "max_layer_height": [
+        "0.52"
+    ],
+    "min_layer_height": [
+        "0.14"
+    ],
+    "printer_notes": "APslicer - source : MatterControl. G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
+    "retraction_length": [
+        "1",
+        "1",
+        "1"
+    ],
+    "default_print_profile": "0.20mm Standard @APslicer"
+}

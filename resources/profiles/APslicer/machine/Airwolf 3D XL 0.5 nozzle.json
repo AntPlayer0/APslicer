@@ -1,0 +1,38 @@
+{
+    "type": "machine",
+    "name": "Airwolf 3D XL 0.5 nozzle",
+    "inherits": "fdm_apslicer_common",
+    "from": "system",
+    "setting_id": "RlvrqtHxztnlqnMf",
+    "instantiation": "true",
+    "printer_model": "Airwolf 3D XL",
+    "printer_variant": "0.5",
+    "nozzle_diameter": [
+        "0.5"
+    ],
+    "printable_area": [
+        "-0.5x0",
+        "294.5x0",
+        "294.5x230",
+        "-0.5x230"
+    ],
+    "printable_height": "178",
+    "gcode_flavor": "reprap",
+    "machine_start_gcode": "G28 ; home all axes\nG0 Z10 F1800",
+    "machine_end_gcode": "M104 S0 ; turn off temperature\nM140 S0\nG28 X0  ; home X axis\nM84     ; disable motors",
+    "use_relative_e_distances": "0",
+    "printer_structure": "corexy",
+    "max_layer_height": [
+        "0.38"
+    ],
+    "min_layer_height": [
+        "0.1"
+    ],
+    "printer_notes": "APslicer - source : MatterControl. G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
+    "retraction_length": [
+        "2",
+        "2",
+        "2"
+    ],
+    "default_print_profile": "0.20mm Standard @APslicer"
+}

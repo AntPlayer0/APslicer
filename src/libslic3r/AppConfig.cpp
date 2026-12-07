@@ -59,8 +59,8 @@ using namespace nlohmann;
 
 namespace Slic3r {
 
-static const std::string VERSION_CHECK_URL = "https://api.github.com/repos/AntPlayer0/AntSlicer/releases";
-static const std::string PROFILE_UPDATE_URL = "https://raw.githubusercontent.com/AntPlayer0/AntSlicer/main/antslicer/profile_update.json";
+static const std::string VERSION_CHECK_URL = "https://api.github.com/repos/AntPlayer0/APslicer/releases";
+static const std::string PROFILE_UPDATE_URL = "https://raw.githubusercontent.com/AntPlayer0/APslicer/main/apslicer/profile_update.json";
 
 constexpr const char* CONFIG_ORCA_UPDATER_URL = "orca_updater_url";
 

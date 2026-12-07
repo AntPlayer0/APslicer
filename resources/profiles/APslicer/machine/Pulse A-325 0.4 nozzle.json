@@ -1,0 +1,38 @@
+{
+    "type": "machine",
+    "name": "Pulse A-325 0.4 nozzle",
+    "inherits": "fdm_apslicer_common",
+    "from": "system",
+    "setting_id": "vSljLxxMynQFZnWL",
+    "instantiation": "true",
+    "printer_model": "Pulse A-325",
+    "printer_variant": "0.4",
+    "nozzle_diameter": [
+        "0.4"
+    ],
+    "printable_area": [
+        "0x0",
+        "250x0",
+        "250x220",
+        "0x220"
+    ],
+    "printable_height": "180",
+    "gcode_flavor": "reprap",
+    "machine_start_gcode": "G28 ; home all axes",
+    "machine_end_gcode": "M104 S0 ; turn off temperature\nG28 Z0\nG28\nM84     ; disable motors",
+    "use_relative_e_distances": "0",
+    "printer_structure": "undefine",
+    "max_layer_height": [
+        "0.3"
+    ],
+    "min_layer_height": [
+        "0.08"
+    ],
+    "printer_notes": "APslicer - source : MatterControl. G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
+    "retraction_length": [
+        "3",
+        "3",
+        "3"
+    ],
+    "default_print_profile": "0.20mm Standard @APslicer"
+}

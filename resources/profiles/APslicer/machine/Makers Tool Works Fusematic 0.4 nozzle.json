@@ -1,0 +1,38 @@
+{
+    "type": "machine",
+    "name": "Makers Tool Works Fusematic 0.4 nozzle",
+    "inherits": "fdm_apslicer_common",
+    "from": "system",
+    "setting_id": "mw2HSRlKARSZBSo3",
+    "instantiation": "true",
+    "printer_model": "Makers Tool Works Fusematic",
+    "printer_variant": "0.4",
+    "nozzle_diameter": [
+        "0.4"
+    ],
+    "printable_area": [
+        "0x0",
+        "200x0",
+        "200x225",
+        "0x225"
+    ],
+    "printable_height": "200",
+    "gcode_flavor": "reprap",
+    "machine_start_gcode": "G28 ; home all axes\n",
+    "machine_end_gcode": "M104 S0 ; turn off temperature\nM140 S0 ; turn off bed temperature\nG91 ; set to relative positioning\nG1 Z5 F5000 ; lift nozzle\nG90 ; set to absolute positioning\nG28 X0  ; home X axis\nM84     ; disable motors",
+    "use_relative_e_distances": "0",
+    "printer_structure": "undefine",
+    "max_layer_height": [
+        "0.3"
+    ],
+    "min_layer_height": [
+        "0.08"
+    ],
+    "printer_notes": "APslicer - source : MatterControl. G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
+    "retraction_length": [
+        "4.8",
+        "4.8",
+        "4.8"
+    ],
+    "default_print_profile": "0.20mm Standard @APslicer"
+}

@@ -1,0 +1,38 @@
+{
+    "type": "machine",
+    "name": "Cubicon Style Plus-A15 0.4 nozzle",
+    "inherits": "fdm_apslicer_common",
+    "from": "system",
+    "setting_id": "xpX1thdCMI1Pl4Lk",
+    "instantiation": "true",
+    "printer_model": "Cubicon Style Plus-A15",
+    "printer_variant": "0.4",
+    "nozzle_diameter": [
+        "0.4"
+    ],
+    "printable_area": [
+        "0x0",
+        "150x0",
+        "150x150",
+        "0x150"
+    ],
+    "printable_height": "150",
+    "gcode_flavor": "repetier",
+    "machine_start_gcode": "M911 Style Plus-A15\nM201 X400 Y400\nM202 X400 Y400\nG28 ; Home\n;Prime the extruder\nG92 E0\nG1 F200 E3\nG92 E0",
+    "machine_end_gcode": "M104 S0\nM140 S0\nM904\nM117 Print completed! \nM84",
+    "use_relative_e_distances": "0",
+    "printer_structure": "i3",
+    "max_layer_height": [
+        "0.3"
+    ],
+    "min_layer_height": [
+        "0.08"
+    ],
+    "printer_notes": "APslicer - source : Cura. G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
+    "retraction_length": [
+        "2",
+        "2",
+        "2"
+    ],
+    "default_print_profile": "0.20mm Standard @APslicer"
+}

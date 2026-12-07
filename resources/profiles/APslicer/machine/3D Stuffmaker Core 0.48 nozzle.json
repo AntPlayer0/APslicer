@@ -1,0 +1,38 @@
+{
+    "type": "machine",
+    "name": "3D Stuffmaker Core 0.48 nozzle",
+    "inherits": "fdm_apslicer_common",
+    "from": "system",
+    "setting_id": "YYRWGguuknQTfQvc",
+    "instantiation": "true",
+    "printer_model": "3D Stuffmaker Core",
+    "printer_variant": "0.48",
+    "nozzle_diameter": [
+        "0.48"
+    ],
+    "printable_area": [
+        "2.5x2.5",
+        "217.5x2.5",
+        "217.5x217.5",
+        "2.5x217.5"
+    ],
+    "printable_height": "205",
+    "gcode_flavor": "reprap",
+    "machine_start_gcode": "M42 P5 S128\nG28 X0 Y0 ; home all axes\nM106 S160\nG28 X0 Y0 Z0\nG91\nG1 Z5 F3000\nT0\nG1 E35 F100 ;  Extrude primer filament\nT1\nG1 E35 F100\nT0\nG1 Z5 F3000",
+    "machine_end_gcode": "M104 T0 S0 ; turn off temperature\nM104 T1 S0 ; turn off temperature\nG91 ;  Set distance mode to relative value mode\nG1 Z5 F5000 ; lift nozzle\nT0\nG1 E-40 F800 ; Retract Extruder\nT1\nG1 E-40 F800\nG90;\nG1 X210 Y10 F2000;\nM84;",
+    "use_relative_e_distances": "0",
+    "printer_structure": "undefine",
+    "max_layer_height": [
+        "0.36"
+    ],
+    "min_layer_height": [
+        "0.1"
+    ],
+    "printer_notes": "APslicer - source : MatterControl. G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
+    "retraction_length": [
+        "1",
+        "1",
+        "1"
+    ],
+    "default_print_profile": "0.20mm Standard @APslicer"
+}

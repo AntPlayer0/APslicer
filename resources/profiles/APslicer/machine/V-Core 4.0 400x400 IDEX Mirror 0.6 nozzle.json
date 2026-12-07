@@ -1,0 +1,48 @@
+{
+    "type": "machine",
+    "name": "V-Core 4.0 400x400 IDEX Mirror 0.6 nozzle",
+    "inherits": "fdm_apslicer_common",
+    "from": "system",
+    "setting_id": "YQBejQWgz7rkndWf",
+    "instantiation": "true",
+    "printer_model": "V-Core 4.0 400x400 IDEX Mirror",
+    "printer_variant": "0.6",
+    "nozzle_diameter": [
+        "0.6"
+    ],
+    "printable_area": [
+        "0x0",
+        "172.5x0",
+        "172.5x400",
+        "0x400"
+    ],
+    "printable_height": "400",
+    "gcode_flavor": "klipper",
+    "machine_start_gcode": "MAYBE_HOME\nIDEX_MIRROR\nSTART_PRINT EXTRUDER_TEMP={first_layer_temperature[0]},{first_layer_temperature[1]} EXTRUDER_OTHER_LAYER_TEMP={temperature[0]},{temperature[1]} BED_TEMP=[first_layer_bed_temperature] INITIAL_TOOL={initial_tool} TOTAL_LAYER_COUNT={total_layer_count} X0={first_layer_print_min[0]} Y0={first_layer_print_min[1]} X1={first_layer_print_max[0]} Y1={first_layer_print_max[1]}",
+    "machine_end_gcode": "SET_GCODE_OFFSET X=0 MOVE=0\nEND_PRINT\n",
+    "use_relative_e_distances": "1",
+    "printer_structure": "corexy",
+    "max_layer_height": [
+        "0.45"
+    ],
+    "min_layer_height": [
+        "0.12"
+    ],
+    "printer_notes": "APslicer - source : PrusaSlicer. G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
+    "retraction_length": [
+        "0.8",
+        "0.8",
+        "0.8"
+    ],
+    "retraction_speed": [
+        "120",
+        "120",
+        "120"
+    ],
+    "z_hop": [
+        "0.6",
+        "0.6",
+        "0.6"
+    ],
+    "default_print_profile": "0.30mm Standard @APslicer 0.6"
+}

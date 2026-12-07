@@ -1,0 +1,38 @@
+{
+    "type": "machine",
+    "name": "Solidoodle 4 0.4 nozzle",
+    "inherits": "fdm_apslicer_common",
+    "from": "system",
+    "setting_id": "zMJi1luzqldeidZP",
+    "instantiation": "true",
+    "printer_model": "Solidoodle 4",
+    "printer_variant": "0.4",
+    "nozzle_diameter": [
+        "0.4"
+    ],
+    "printable_area": [
+        "0x0",
+        "203.2x0",
+        "203.2x203.2",
+        "0x203.2"
+    ],
+    "printable_height": "203",
+    "gcode_flavor": "reprap",
+    "machine_start_gcode": "G28 ; home all axes\nG1 Z5 F5000 ; lift nozzle",
+    "machine_end_gcode": "M104 S0 ; turn off temperature\nG1 X10 Y200\nM84     ; disable motors",
+    "use_relative_e_distances": "0",
+    "printer_structure": "undefine",
+    "max_layer_height": [
+        "0.3"
+    ],
+    "min_layer_height": [
+        "0.08"
+    ],
+    "printer_notes": "APslicer - source : MatterControl. G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
+    "retraction_length": [
+        "3",
+        "3",
+        "3"
+    ],
+    "default_print_profile": "0.20mm Standard @APslicer"
+}
