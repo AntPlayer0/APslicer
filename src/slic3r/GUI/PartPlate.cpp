@@ -2608,7 +2608,9 @@ void PartPlate::render_icons(bool bottom, bool only_name, int hover_id)
                     render_icon_texture(m_plate_filament_map_icon.model, m_partplate_list->m_plate_set_filament_map_texture);
             }
 
-			if (hover_id == 6) {
+			if (wxGetApp().app_config->get("apslicer_show_plate_name") != "1") {} // APslicer : nom du plateau caché
+
+			else if (hover_id == 6) {
                 render_icon_texture(m_plate_name_edit_icon.model, m_partplate_list->m_plate_name_edit_hovered_texture);
                 set_hover_tooltip(_u8L("Edit current plate name"));
 			}
@@ -2704,7 +2706,8 @@ void PartPlate::render_icons(bool bottom, bool only_name, int hover_id)
                 render_icon_texture(m_plate_idx_icon, m_partplate_list->m_idx_textures[m_plate_index]);
             }
         }
-		render_plate_name_texture();
+		if (wxGetApp().app_config->get("apslicer_show_plate_name") == "1") // APslicer : nom du plateau en option
+		    render_plate_name_texture();
 
         glsafe(::glDisable(GL_BLEND));
 
@@ -4299,7 +4302,7 @@ void PartPlate::generate_plate_name_texture()
     auto l = Label::sysFont(size, true);
     wxFont* font = &l;
 
-	wxColour foreground(0xf2, 0x75, 0x4e, 0xff);
+	wxColour foreground = ::aptheme::accent(); // APslicer couleur
 	if (!m_name_texture.generate_from_text_string(text.ToUTF8().data(), *font, *wxBLACK, foreground)) {
 		BOOST_LOG_TRIVIAL(error) << "PartPlate::generate_plate_name_texture(): generate_from_text_string() failed";
 		return;
@@ -6278,7 +6281,7 @@ void PartPlateList::generate_icon_textures()
 			else
 				file_name = std::to_string(i+1);
 
-			wxColour foreground(0xf2, 0x75, 0x4e, 0xff);
+			wxColour foreground = ::aptheme::accent(); // APslicer couleur
 			if (!m_idx_textures[i].generate_from_text_string(file_name, *font, *wxBLACK, foreground)) {
 				BOOST_LOG_TRIVIAL(error) << __FUNCTION__ << boost::format(":load file %1% failed") % file_name;
 			}

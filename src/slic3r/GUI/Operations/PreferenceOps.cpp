@@ -182,6 +182,11 @@ std::vector<Preference> build_table()
     t.choice("apslicer_split_floating", L("Split an object with floating parts"),
              {{"ask", L("Ask each time")}, {"keep", L("Keep the parts at their height")}, {"drop", L("Drop the parts on the plate")}},
              {L("What to do when an object split to objects has parts above the plate.")});
+    t.checkbox("apslicer_show_plate_name", L("Show the plate name"), {L("Show the name of each plate above it, with the button to rename it.")});
+    // APslicer popups : réponse retenue au lieu d une fenêtre à chaque fois
+    t.choice("apslicer_split_floating", L("Split an object with floating parts"),
+             {{"ask", L("Ask each time")}, {"keep", L("Keep the parts at their height")}, {"drop", L("Drop the parts on the plate")}},
+             {L("What to do when an object split to objects has parts above the plate.")});
     t.checkbox("enable_multi_machine", L("Multi device management"),
                {L("With this option enabled, you can send a task to multiple devices at the same time and manage multiple devices.")})
         .note = L("(Requires restart)");

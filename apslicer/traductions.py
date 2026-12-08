@@ -69,6 +69,8 @@ def traite(po_path, anglais):
 
 # Phrases ajoutées par APslicer (msgid anglais -> traduction française)
 AJOUTS_FR = {
+    'Show the plate name': 'Afficher le nom du plateau',
+    'Show the name of each plate above it, with the button to rename it.': 'Affiche le nom de chaque plateau au-dessus de lui, avec le bouton pour le renommer.',
     'Preferences': 'Paramètres',
     'Open Preferences': 'Ouvrir les Paramètres',
     'Choose where to save the backup of your settings': 'Choisis où enregistrer la sauvegarde de tes réglages',

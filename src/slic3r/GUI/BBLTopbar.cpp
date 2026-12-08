@@ -1,4 +1,6 @@
 #include "BBLTopbar.hpp"
+#include <boost/filesystem/path.hpp>
+#include "libslic3r/Utils.hpp"
 #include "slic3r/GUI/APslicerTheme.hpp"
 #include "wx/artprov.h"
 #include "wx/aui/framemanager.h"
@@ -74,14 +76,37 @@ CenteredTitle::CenteredTitle(wxWindow* parent)
         int textHeight = fm.ascent + fm.descent;
 
         wxRect   rect       = GetClientRect();
-        wxString ellipsized = wxControl::Ellipsize(m_title, dc, wxELLIPSIZE_END, wxMax(0, rect.GetWidth() - FromDIP(8)));
+        // APslicer : logo et nom au milieu de la barre, puis le nom du fichier
+        static wxBitmap logo;
+        const int logo_size = FromDIP(18);
+        if (!logo.IsOk() || logo.GetHeight() != logo_size) {
+            wxImage img(wxString::FromUTF8((boost::filesystem::path(Slic3r::resources_dir()) / "images" / "OrcaSlicer_128px.png").string()), wxBITMAP_TYPE_PNG);
+            if (img.IsOk())
+                logo = wxBitmap(img.Rescale(logo_size, logo_size, wxIMAGE_QUALITY_HIGH));
+        }
+        wxFont bold = dc.GetFont();
+        bold.SetWeight(wxFONTWEIGHT_BOLD);
+        const wxString brand = "APslicer";
+        const wxString sep   = m_title.empty() ? wxString() : wxString(L"  \u00B7  ");
+        dc.SetFont(bold);
+        const int brand_w = dc.GetTextExtent(brand).GetWidth();
+        dc.SetFont(GetFont());
+        const int logo_w   = logo.IsOk() ? logo_size + FromDIP(6) : 0;
+        const int avail    = wxMax(0, rect.GetWidth() - FromDIP(8) - logo_w - brand_w - dc.GetTextExtent(sep).GetWidth());
+        wxString ellipsized = wxControl::Ellipsize(m_title, dc, wxELLIPSIZE_END, avail);
+        const int total_w  = logo_w + brand_w + dc.GetTextExtent(sep + ellipsized).GetWidth();
 
         int y = rect.y + (rect.height - textHeight) / 2 + 1;
-        int x = rect.x + ((ellipsized != m_title)                      // is ellipsized
-            ? FromDIP(4)                                               // align to left when clipped
-            : (rect.width - dc.GetTextExtent(m_title).GetWidth()) / 2); // centered when has available space
-
-        dc.DrawText(ellipsized, x, y);
+        int x = rect.x + wxMax(FromDIP(4), (rect.width - total_w) / 2);
+        if (logo.IsOk()) {
+            dc.DrawBitmap(logo, x, rect.y + (rect.height - logo_size) / 2, true);
+            x += logo_w;
+        }
+        dc.SetFont(bold);
+        dc.DrawText(brand, x, y);
+        x += brand_w;
+        dc.SetFont(GetFont());
+        dc.DrawText(sep + ellipsized, x, y);
     });
 
     // repaint for Ellipsize

@@ -310,7 +310,7 @@ def plateau_apslicer():
     tex.alpha_composite(logo, (x0, y0))
     d.text((x0 + 104 + 24, y0 + 18), texte, font=police, fill=(200, 200, 200, 255))
     return tex
-tex = plateau_apslicer()
+tex = Image.new('RGBA', (64, 64), (0, 0, 0, 0))  # plateau générique sans logo (le logo est dans la barre du haut)
 for dossier in ('resources/profiles/Custom', 'resources/profiles/APslicer'):
     if os.path.isdir(os.path.join(ROOT, dossier)):
         tex.save(os.path.join(ROOT, dossier, 'apslicer_bed_texture.png'), optimize=True)
@@ -357,6 +357,69 @@ patch('tests/slic3rutils/test_plugin_install.cpp', [('ContainsSubstring("OrcaSli
 patch('src/slic3r/GUI/BitmapCache.cpp', [
     (re.compile(r'(\n(\s*)replaces\["\\"#E8590C\\""\] = std::string\("\\""\) \+ ::aptheme::shade\((\d)\) \+ "\\"";\n)(?!\s*replaces\[":#E8590C"\])'),
      r'\1\2replaces[":#E8590C"] = std::string(":") + ::aptheme::shade(\3);\n')])
+
+# 4i) plateau : nom du plateau caché par défaut (option dans Paramètres), couleurs du nom, du numéro et des messages
+patch('src/slic3r/GUI/PartPlate.cpp', [
+    ('wxColour foreground(0xf2, 0x75, 0x4e, 0xff);', 'wxColour foreground = ::aptheme::accent(); // APslicer couleur'),
+    (re.compile(r'(?<!nom du plateau en option)\n([ \t]+)render_plate_name_texture\(\);\n'),
+     r'\n\1if (wxGetApp().app_config->get("apslicer_show_plate_name") == "1") // APslicer : nom du plateau en option\n\1    render_plate_name_texture();\n'),
+    (re.compile(r'(\n(\s*)if \(hover_id == 6\) \{\n\s*render_icon_texture\(m_plate_name_edit_icon\.model, m_partplate_list->m_plate_name_edit_hovered_texture\);\n\s*set_hover_tooltip\(_u8L\("Edit current plate name"\)\);\n\s*\}\n\s*else\n\s*render_icon_texture\(m_plate_name_edit_icon\.model, m_partplate_list->m_plate_name_edit_texture\);\n)'),
+     lambda m: m.group(1) if 'apslicer_show_plate_name' in m.group(0) else
+        '\n' + m.group(2) + 'if (wxGetApp().app_config->get("apslicer_show_plate_name") != "1") {} // APslicer : nom du plateau caché\n' + m.group(2) + 'else' + m.group(1).replace('\n' + m.group(2) + 'if (hover_id == 6)', ' if (hover_id == 6)', 1)),
+])
+patch('src/slic3r/GUI/NotificationManager.cpp', [
+    ('m_NormalColor = ImVec4(0, 0.588, 0.533, 1);', 'm_NormalColor = ImVec4(::aptheme::rf(), ::aptheme::gf(), ::aptheme::bf(), 1); // APslicer couleur'),
+    ('m_HyperTextColorHover = m_is_dark ? ImVec4(38.f / 255.f, 166.f / 255.f, 154.f / 255.f, 1) : ImVec4(0.f, 129.f / 255.f, 114.f / 255.f, 1);',
+     'm_HyperTextColorHover = ImGuiWrapper::COL_ORCA_HOVER; // APslicer couleur'),
+    (re.compile(r'\A(?![\s\S]*APslicerTheme\.hpp)'), '#include "slic3r/GUI/APslicerTheme.hpp"\n')])
+patch('src/slic3r/GUI/Operations/PreferenceOps.cpp', [
+    (re.compile(r'\A(?![\s\S]*apslicer_show_plate_name)([\s\S]*?\n)(    // APslicer popups : réponse retenue au lieu d une fenêtre à chaque fois\n)'),
+     r'\1    t.checkbox("apslicer_show_plate_name", L("Show the plate name"), {L("Show the name of each plate above it, with the button to rename it.")});\n\2')])
+
+# 4j) barre du haut : logo + « APslicer » au milieu, puis le nom du fichier
+TITRE_OLD = """        wxRect   rect       = GetClientRect();
+        wxString ellipsized = wxControl::Ellipsize(m_title, dc, wxELLIPSIZE_END, wxMax(0, rect.GetWidth() - FromDIP(8)));
+
+        int y = rect.y + (rect.height - textHeight) / 2 + 1;
+        int x = rect.x + ((ellipsized != m_title)                      // is ellipsized
+            ? FromDIP(4)                                               // align to left when clipped
+            : (rect.width - dc.GetTextExtent(m_title).GetWidth()) / 2); // centered when has available space
+
+        dc.DrawText(ellipsized, x, y);"""
+TITRE_NEW = """        wxRect   rect       = GetClientRect();
+        // APslicer : logo et nom au milieu de la barre, puis le nom du fichier
+        static wxBitmap logo;
+        const int logo_size = FromDIP(18);
+        if (!logo.IsOk() || logo.GetHeight() != logo_size) {
+            wxImage img(wxString::FromUTF8((boost::filesystem::path(Slic3r::resources_dir()) / "images" / "OrcaSlicer_128px.png").string()), wxBITMAP_TYPE_PNG);
+            if (img.IsOk())
+                logo = wxBitmap(img.Rescale(logo_size, logo_size, wxIMAGE_QUALITY_HIGH));
+        }
+        wxFont bold = dc.GetFont();
+        bold.SetWeight(wxFONTWEIGHT_BOLD);
+        const wxString brand = "APslicer";
+        const wxString sep   = m_title.empty() ? wxString() : wxString(L"  \\u00B7  ");
+        dc.SetFont(bold);
+        const int brand_w = dc.GetTextExtent(brand).GetWidth();
+        dc.SetFont(GetFont());
+        const int logo_w   = logo.IsOk() ? logo_size + FromDIP(6) : 0;
+        const int avail    = wxMax(0, rect.GetWidth() - FromDIP(8) - logo_w - brand_w - dc.GetTextExtent(sep).GetWidth());
+        wxString ellipsized = wxControl::Ellipsize(m_title, dc, wxELLIPSIZE_END, avail);
+        const int total_w  = logo_w + brand_w + dc.GetTextExtent(sep + ellipsized).GetWidth();
+
+        int y = rect.y + (rect.height - textHeight) / 2 + 1;
+        int x = rect.x + wxMax(FromDIP(4), (rect.width - total_w) / 2);
+        if (logo.IsOk()) {
+            dc.DrawBitmap(logo, x, rect.y + (rect.height - logo_size) / 2, true);
+            x += logo_w;
+        }
+        dc.SetFont(bold);
+        dc.DrawText(brand, x, y);
+        x += brand_w;
+        dc.SetFont(GetFont());
+        dc.DrawText(sep + ellipsized, x, y);"""
+patch('src/slic3r/GUI/BBLTopbar.cpp', [(TITRE_OLD, TITRE_NEW),
+    (re.compile(r'\A(?![\s\S]*boost/filesystem/path\.hpp)([\s\S]*?#include "BBLTopbar\.hpp"\n)'), r'\1#include <boost/filesystem/path.hpp>\n#include "libslic3r/Utils.hpp"\n')])
 
 # 5) logo
 img = Image.open(os.path.join(BR, 'logo_1024.png')).convert('RGBA')
