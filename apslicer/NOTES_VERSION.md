@@ -10,6 +10,14 @@ APslicer est un logiciel gratuit qui transforme tes modèles 3D (STL, 3MF, OBJ�
 - **Des qualités prêtes à l'emploi** : 0.08, 0.12, 0.16, 0.20, 0.24 et 0.28 mm.
 - **Des mises à jour automatiques** : les nouvelles imprimantes et les nouveaux réglages arrivent tout seuls.
 
+**Nouveau dans la 1.1.0 :**
+- **Ta couleur** : choisis la couleur principale du logiciel dans Paramètres (code #RRGGBB), en mode clair ou sombre.
+- **Mise à jour en un clic** : le logiciel se télécharge, s'installe et redémarre tout seul.
+- **Sauvegarde de tes réglages** : Fichier > Exporter > Sauvegarder mes réglages, et Fichier > Importer > Restaurer mes réglages. La sauvegarde est proposée avant chaque mise à jour.
+- **Images et plateaux d'origine** pour des centaines d'imprimantes en plus (source indiquée en petit sur chaque image).
+- **Moins de fenêtres qui s'ouvrent toutes seules** : ta réponse peut être retenue dans les Paramètres.
+- Le nom et le logo APslicer partout, y compris sur le plateau.
+
 ### Quel fichier télécharger ?
 
 | Ton ordinateur | Fichier à prendre |
@@ -34,5 +42,3 @@ Avant une longue impression, vérifie toujours la première couche et la rétrac
 
 Le catalogue complet des imprimantes se trouve dans le dossier `apslicer/catalogue` du projet.
 
----
-Signature Windows : free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org) (demande en cours). Règles : [CODE_SIGNING_POLICY.md](https://github.com/AntPlayer0/APslicer/blob/main/CODE_SIGNING_POLICY.md)

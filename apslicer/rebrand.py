@@ -350,6 +350,8 @@ patch('src/slic3r/GUI/I18N.hpp', [
 patch('tests/slic3rutils/test_operations.cpp', [
     ('std::set<std::string> expected = {"enable_multi_machine", SETTING_OPENGL_AA_SAMPLES, SETTING_USE_ENCRYPTED_TOKEN_FILE};',
      'std::set<std::string> expected = {"enable_multi_machine", SETTING_OPENGL_AA_SAMPLES, SETTING_USE_ENCRYPTED_TOKEN_FILE, "apslicer_accent"};')])
+# les textes affichés disent APslicer (apnom dans I18N.hpp)
+patch('tests/slic3rutils/test_plugin_install.cpp', [('ContainsSubstring("OrcaSlicer\'s tools")', 'ContainsSubstring("APslicer\'s tools")')])
 
 # 5) logo
 img = Image.open(os.path.join(BR, 'logo_1024.png')).convert('RGBA')
