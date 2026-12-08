@@ -57,7 +57,7 @@ jobs:
           gh run download $RUN_ID -R ${{ github.repository }} -D art || true
           find art -maxdepth 1 -mindepth 1 -type d | while read d; do
             n=$(basename "$d" | sed 's/OrcaSlicer/APslicer/g')
-            case "$n" in *profile_validator*|PDB|*system_cache*|*sweep*|*debug*|*Debug*|*test*|*fingerprint*) continue;; esac
+            case "$n" in *profile_validator*|*profile-validator*|PDB|*system_cache*|*sweep*|*debug*|*Debug*|*test*|*fingerprint*) continue;; esac
             (cd "$d" && zip -qr "../../out/$n.zip" .)
           done
           ls -la out
