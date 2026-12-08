@@ -37,4 +37,5 @@ jobs:
           git add apslicer/photos resources/profiles/APslicer
           if git diff --cached --quiet; then echo "Rien de nouveau"; exit 0; fi
           git commit -m "APslicer : photos libres de Wikimedia Commons"
-          git push
+          for i in 1 2 3; do git pull --rebase -q origin main && git push && exit 0; sleep 10; done
+          exit 1
