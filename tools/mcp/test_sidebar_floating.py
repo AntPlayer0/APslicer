@@ -56,7 +56,7 @@ def float_sidebar(datadir):
     entries = layout.split("|")
     found = any(entry.startswith("name=sidebar;") for entry in entries)
     config["app"]["window_layout"] = "|".join(floating(e) if e.startswith("name=sidebar;") else e for e in entries)
-    with open(os.path.join(datadir, "OrcaSlicer.conf"), "w", encoding="utf-8") as f:
+    with open(os.path.join(datadir, "APslicer.conf"), "w", encoding="utf-8") as f:
         json.dump(config, f, indent=4)
     return found
 

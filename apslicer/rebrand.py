@@ -68,6 +68,13 @@ patch('src/libslic3r/Config.cpp', [
 patch('src/slic3r/plugin/PluginAuditManager.cpp', [
     (re.compile(r'(SLIC3R_APP_KEY "\.conf",\n)(?!\s*"OrcaSlicer\.conf")'), r'\1        "OrcaSlicer.conf",\n')])
 
+# 3d) outils de test (MCP) : la configuration de l'app s'appelle APslicer.conf, dans le dossier APslicer
+for f in sorted(glob.glob(os.path.join(ROOT, 'tools/mcp/**/*.py'), recursive=True)):
+    patch(os.path.relpath(f, ROOT), [('"OrcaSlicer.conf"', '"APslicer.conf"'),
+              ('return os.path.join(base, "OrcaSlicer")', 'return os.path.join(base, "APslicer")'),
+              ('os.path.join(home, "OrcaSlicer"))', 'os.path.join(home, "APslicer"))'),
+              ('"Application Support", "OrcaSlicer"))', '"Application Support", "APslicer"))')], required=False)
+
 # 4) couleur principale : vert d'eau -> orange APslicer
 COL = [('#009688', ORANGE_HEX), ('#009687', ORANGE_HEX),
        (re.compile(r'\b0,\s*150,\s*136\b'), ORANGE_RGB)]

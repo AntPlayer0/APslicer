@@ -85,9 +85,9 @@ def check_default_datadir():
     home = scratch("orca-attach-home-")
     no_portable = binary_in(scratch("orca-attach-installed-"))
     if sys.platform == "win32":
-        cases = [({"APPDATA": home}, os.path.join(home, "OrcaSlicer"))]
+        cases = [({"APPDATA": home}, os.path.join(home, "APslicer"))]
     elif sys.platform == "darwin":
-        cases = [({"HOME": home}, os.path.join(home, "Library", "Application Support", "OrcaSlicer"))]
+        cases = [({"HOME": home}, os.path.join(home, "Library", "Application Support", "APslicer"))]
     else:
         xdg = os.path.join(home, "xdg")
         cases = [({"XDG_CONFIG_HOME": xdg, "HOME": home}, os.path.join(xdg, "OrcaSlicer")),
@@ -303,7 +303,7 @@ def check_seed_datadir():
     ok("seed_datadir() seeds the default printer")
 
     reused = scratch("orca-seed-reused-")
-    orca_mcp.write_conf(os.path.join(reused, "OrcaSlicer.conf"), {"app": {"use_encrypted_token_file": False}})
+    orca_mcp.write_conf(os.path.join(reused, "APslicer.conf"), {"app": {"use_encrypted_token_file": False}})
     kept = orca_mcp.seed_datadir(reused, orca_mcp.DEFAULT_PRINTER)
     conf = read_conf(reused)
     assert conf == {"app": {"use_encrypted_token_file": False}}, conf
@@ -348,7 +348,7 @@ def check_launch_baseline():
 
     calls.clear()
     reused = scratch("orca-launch-reused-")
-    orca_mcp.write_conf(os.path.join(reused, "OrcaSlicer.conf"), {"app": {}})
+    orca_mcp.write_conf(os.path.join(reused, "APslicer.conf"), {"app": {}})
     baseline = launched(reused)
     assert not os.path.exists(baseline), os.listdir(reused)
     assert "preferences_get" not in calls, calls
