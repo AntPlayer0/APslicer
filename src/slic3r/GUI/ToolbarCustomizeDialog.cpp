@@ -1,4 +1,5 @@
 #include "ToolbarCustomizeDialog.hpp"
+#include "slic3r/GUI/APslicerTheme.hpp"
 
 #include "GLCanvas3D.hpp"
 #include "GUI.hpp"
@@ -806,7 +807,7 @@ private:
             wxPaintDC dc(row);
             if (key != m_hovered)
                 return;
-            dc.SetPen(wxPen(StateColor::darkModeColorFor(wxColour("#E8590C")), FromDIP(1)));
+            dc.SetPen(wxPen(StateColor::darkModeColorFor(::aptheme::accent()), FromDIP(1)));
             dc.SetBrush(*wxTRANSPARENT_BRUSH);
             dc.DrawRectangle(row->GetClientRect());
         });

@@ -1,4 +1,5 @@
 #include "RecordingDialog.hpp"
+#include "slic3r/GUI/APslicerTheme.hpp"
 
 #include "GUI.hpp"
 #include "GUI_App.hpp"
@@ -85,7 +86,7 @@ private:
         const std::unique_ptr<wxGraphicsContext> gc(wxGraphicsContext::Create(dc));
         if (!gc)
             return;
-        const wxColour teal("#E8590C");
+        const wxColour teal(::aptheme::accent_cstr());
         const wxColour grey = StateColor::darkModeColorFor(wxColour("#B4B4B4"));
         const wxSize   size = GetClientSize();
         const double   x = size.x / 2., y = FromDIP(11), r = FromDIP(6);

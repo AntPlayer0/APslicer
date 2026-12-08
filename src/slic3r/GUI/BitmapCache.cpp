@@ -1,3 +1,4 @@
+#include "slic3r/GUI/APslicerTheme.hpp"
 #include "BitmapCache.hpp"
 
 #include "libslic3r/Utils.hpp"
@@ -340,7 +341,8 @@ wxBitmap* BitmapCache::load_svg(const std::string &bitmap_name, unsigned target_
 
     // map of color replaces
     std::map<std::string, std::string> replaces;
-    replaces["\"#0x00AE42\""] = "\"#E8590C\"";
+    replaces["\"#0x00AE42\""] = std::string("\"") + ::aptheme::shade(0) + "\"";
+    replaces["\"#E8590C\""] = std::string("\"") + ::aptheme::shade(0) + "\"";
     replaces["\"#00FF00\""] = "\"#52c7b8\"";
     if (dark_mode) {
         replaces["\"#262E30\""] = "\"#EFEFF0\"";
@@ -351,7 +353,7 @@ wxBitmap* BitmapCache::load_svg(const std::string &bitmap_name, unsigned target_
         replaces["\"#6B6B6B\""] = "\"#818182\"";
         replaces["\"#909090\""] = "\"#FFFFFF\"";
         replaces["\"#00FF00\""] = "\"#FF0000\"";
-        replaces["\"#E8590C\""] = "\"#00675b\"";
+        replaces["\"#E8590C\""] = std::string("\"") + ::aptheme::shade(1) + "\"";
         replaces["\"#F1F1F1\""] = "\"#36363B\"";
         replaces["#DBDBDB"] = "#4A4A51"; // ORCA border color
         replaces["#F0F0F1"] = "#333337"; // ORCA disabled background color
@@ -361,7 +363,7 @@ wxBitmap* BitmapCache::load_svg(const std::string &bitmap_name, unsigned target_
     }
 
     if (strstr(bitmap_name.c_str(), "toggle_on") != NULL && dark_mode) // ORCA only replace color of toggle button
-        replaces["#E8590C"] = "#00675b";
+        replaces["#E8590C"] = ::aptheme::shade(1);
 
     if (!new_color.empty())
         replaces["\"#E8590C\""] = "\"" + new_color + "\"";

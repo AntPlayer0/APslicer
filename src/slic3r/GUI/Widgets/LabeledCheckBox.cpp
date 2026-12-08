@@ -1,4 +1,5 @@
 #include "LabeledCheckBox.hpp"
+#include "slic3r/GUI/APslicerTheme.hpp"
 
 #include "CheckBox.hpp"
 #include "Label.hpp"
@@ -208,7 +209,7 @@ void LabeledCheckBox::TakeFocus()
 void LabeledCheckBox::ShowFocus(bool focused)
 {
     if (!IsBeingDeleted())
-        m_text_box->SetBorderColor(focused ? wxColour("#E8590C") : GetBackgroundColour());
+        m_text_box->SetBorderColor(focused ? ::aptheme::accent() : GetBackgroundColour());
 }
 
 void LabeledCheckBox::UpdateLabelColor()

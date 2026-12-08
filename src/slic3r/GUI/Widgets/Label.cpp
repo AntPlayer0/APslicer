@@ -1,4 +1,5 @@
 #include "libslic3r/Utils.hpp"
+#include "slic3r/GUI/APslicerTheme.hpp"
 #include "Label.hpp"
 #include "StaticBox.hpp"
 #include <wx/font.h>
@@ -347,7 +348,7 @@ void Label::SetWindowStyleFlag(long style)
     wxStaticText::SetWindowStyleFlag(style);
     if (style & LB_HYPERLINK) {
         this->m_color = GetForegroundColour();
-        static wxColor clr_url("#E8590C");
+        static wxColor clr_url(::aptheme::accent_cstr());
         SetFont(this->m_font.Underlined());
         SetForegroundColour(clr_url);
         SetCursor(wxCURSOR_HAND);

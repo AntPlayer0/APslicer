@@ -146,6 +146,12 @@ std::vector<Preference> build_table()
     dark_mode.fallback    = "0"; // stored as 1 or 0
     dark_mode.own_row     = true;
 #endif
+    // APslicer couleur : couleur principale de l interface (src/slic3r/GUI/APslicerTheme.hpp)
+    Preference& accent = t.text("apslicer_accent", L("Main colour (#RRGGBB)"),
+        {L("Colour of the buttons, highlights and icons, for example #E8590C (orange), #7C3AED (purple) or #16A34A (green). Leave empty for the default colour.")});
+    accent.own_row = true;
+    accent.note = L("(Requires restart)");
+    accent.restart_needed = true;
     t.checkbox("single_instance", L("Allow only one OrcaSlicer instance"),
 #if __APPLE__
                {L("On OSX there is always only one instance of app running by default. However it is allowed to run multiple instances "

@@ -1,4 +1,5 @@
 #include "CreatePresetsDialog.hpp"
+#include "slic3r/GUI/APslicerTheme.hpp"
 #include <algorithm>
 #include <any>
 #include <boost/algorithm/string/trim.hpp>
@@ -92,7 +93,7 @@
 #define STATIC_TEXT_COLOUR wxColour("#363636")
 #define PRINTER_LIST_COLOUR wxColour("#EEEEEE")
 #define FILAMENT_OPTION_COLOUR wxColour("#D9D9D9")
-#define SELECT_ALL_OPTION_COLOUR wxColour("#E8590C")
+#define SELECT_ALL_OPTION_COLOUR ::aptheme::accent()
 #define DEFAULT_PROMPT_TEXT_COLOUR wxColour("#ACACAC")
 
 using json = nlohmann::json;

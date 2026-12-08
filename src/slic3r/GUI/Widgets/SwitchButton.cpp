@@ -1,4 +1,5 @@
 #include "SwitchButton.hpp"
+#include "slic3r/GUI/APslicerTheme.hpp"
 #include "Button.hpp"
 #include "Label.hpp"
 #include "StaticBox.hpp"
@@ -252,18 +253,18 @@ ModeSwitchButton::ModeSwitchButton(wxWindow* parent, wxWindowID id)
     border_color = StateColor(
         std::make_pair(wxColour("#D9D9D9"), (int) StateColor::Disabled),
         std::make_pair(wxColour("#D9D9D9"), (int) StateColor::Hovered | ~StateColor::Focused),
-        std::make_pair(wxColour("#26A69A"), (int) StateColor::Focused),
+        std::make_pair(wxColour(::aptheme::shade(3)), (int) StateColor::Focused),
         std::make_pair(wxColour("#D9D9D9"), (int) StateColor::Normal)
     );
     track_background = StateColor(
-        std::make_pair(wxColour("#E8590C"), (int) StateColor::Disabled),
-        std::make_pair(wxColour("#E8590C"), (int) StateColor::Normal)
+        std::make_pair(::aptheme::accent(), (int) StateColor::Disabled),
+        std::make_pair(::aptheme::accent(), (int) StateColor::Normal)
     );
     track_border = StateColor(
         std::make_pair(wxColour("#D9D9D9"), (int) StateColor::Disabled),
-        std::make_pair(wxColour("#E8590C"), (int) StateColor::Hovered | ~StateColor::Focused),
-        std::make_pair(wxColour("#26A69A"), (int) StateColor::Focused),
-        std::make_pair(wxColour("#E8590C"), (int) StateColor::Normal)
+        std::make_pair(::aptheme::accent(), (int) StateColor::Hovered | ~StateColor::Focused),
+        std::make_pair(wxColour(::aptheme::shade(3)), (int) StateColor::Focused),
+        std::make_pair(::aptheme::accent(), (int) StateColor::Normal)
     );
     dot_active = StateColor(
         std::make_pair(wxColour("#FFFEFE"), (int) StateColor::Disabled),
@@ -575,7 +576,7 @@ void SwitchBoard::doRender(wxDC &dc)
 
 	/*left*/
     if (switch_left) {
-        is_enable ? dc.SetBrush(wxBrush(wxColour(232, 89, 12))) : dc.SetBrush(disable_color);
+        is_enable ? dc.SetBrush(wxBrush(::aptheme::accent())) : dc.SetBrush(disable_color);
         dc.DrawRoundedRectangle(0, 0, GetSize().x / 2, GetSize().y, 8);
 	}
 
@@ -593,7 +594,7 @@ void SwitchBoard::doRender(wxDC &dc)
 
 	/*right*/
     if (switch_right) {
-        if (is_enable) {dc.SetBrush(wxBrush(wxColour(232, 89, 12)));
+        if (is_enable) {dc.SetBrush(wxBrush(::aptheme::accent()));
         } else {dc.SetBrush(disable_color);}
         dc.DrawRoundedRectangle(GetSize().x / 2, 0, GetSize().x / 2, GetSize().y, 8);
 	}

@@ -1,4 +1,5 @@
 #include "APslicerUpdate.hpp"
+#include "slic3r/GUI/APslicerTheme.hpp"
 #include "CloudProvider.hpp"
 #include "ExportPresetBundleDialog.hpp"
 #include "ICloudServiceAgent.hpp"
@@ -496,7 +497,7 @@ public:
         m_bg_color = StateColor::darkModeColorFor(wxColour("#FFFFFF"));
         m_fg_color = StateColor::darkModeColorFor(wxColour("#6B6A6A"));
         m_progress_bg_color = StateColor::darkModeColorFor(wxColour("#DFDFDF"));
-        m_progress_fg_color = StateColor::darkModeColorFor(wxColour("#E8590C"));
+        m_progress_fg_color = StateColor::darkModeColorFor(::aptheme::accent());
         m_progress_h = FromDIP(6);
         bool dark_mode = m_fg_color != wxColour("#6B6A6A");
         wxSize sz  = m_window->GetClientSize();
@@ -3589,6 +3590,15 @@ bool GUI_App::on_init_inner()
 #endif // __WXMSW__
 
         preset_updater = new PresetUpdater();
+        // APslicer couleur : couleur principale choisie dans les Préférences (Apparence)
+        ::aptheme::set_accent(app_config->get("apslicer_accent").empty() ? std::string(::aptheme::default_hex()) : app_config->get("apslicer_accent"));
+        {
+            auto iv = [](const char* h) { wxColour c(h); return ImVec4(c.Red() / 255.f, c.Green() / 255.f, c.Blue() / 255.f, 1.f); };
+            ImGuiWrapper::COL_ORCA = iv(::aptheme::shade(0));
+            ImGuiWrapper::COL_ORCA_DARK = iv(::aptheme::shade(1));
+            ImGuiWrapper::COL_ORCA_HOVER = iv(::aptheme::shade(3));
+            ImGuiWrapper::COL_ORCA_HOVER_DARK = iv(::aptheme::shade(2));
+        }
         Bind(EVT_SLIC3R_VERSION_ONLINE, [this](const wxCommandEvent& evt) {
             if (this->plater_ != nullptr) {
                 // this->plater_->get_notification_manager()->push_notification(NotificationType::NewAppAvailable);

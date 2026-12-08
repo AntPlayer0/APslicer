@@ -1,4 +1,5 @@
 #include "IMSlider.hpp"
+#include "slic3r/GUI/APslicerTheme.hpp"
 #include "slic3r/GUI/SyntheticInput.hpp"
 #include "GUI_App.hpp"
 #include "GUI.hpp"
@@ -68,7 +69,7 @@ static const ImU32 BACKGROUND_COLOR_DARK  = IM_COL32(65, 65, 71, 255);
 static const ImU32 BACKGROUND_COLOR_LIGHT = IM_COL32(255, 255, 255, 255);
 static const ImU32 GROOVE_COLOR_DARK      = IM_COL32(45, 45, 49, 255);
 static const ImU32 GROOVE_COLOR_LIGHT     = IM_COL32(206, 206, 206, 255);
-static const ImU32 BRAND_COLOR            = IM_COL32(232, 89, 12, 255);
+static const ImU32 BRAND_COLOR            = IM_COL32(int(::aptheme::rf() * 255), int(::aptheme::gf() * 255), int(::aptheme::bf() * 255), 255);
 
 static int m_tick_value = -1;
 static ImVec4 m_tick_rect;

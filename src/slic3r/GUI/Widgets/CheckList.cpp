@@ -1,4 +1,5 @@
 #include "CheckList.hpp"
+#include "slic3r/GUI/APslicerTheme.hpp"
 
 #include "slic3r/GUI/I18N.hpp"
 #include "slic3r/GUI/SyntheticInput.hpp"
@@ -53,7 +54,7 @@ CheckList::CheckList(
     fb_sizer = new wxBoxSizer(wxHORIZONTAL);
     auto create_btn = [this] (wxString title, bool select){
         auto btn = new wxStaticText(f_bar, wxID_ANY, title);
-        btn->SetForegroundColour("#E8590C");
+        btn->SetForegroundColour(::aptheme::accent_cstr());
         btn->SetCursor(wxCURSOR_HAND);
         btn->SetFont(Label::Body_13);
         btn->Bind(wxEVT_LEFT_DOWN, [this, select](wxMouseEvent &e) {SelectAll(select);});

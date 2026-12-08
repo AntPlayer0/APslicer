@@ -1,4 +1,5 @@
 #include "MultiNozzleSync.hpp"
+#include "slic3r/GUI/APslicerTheme.hpp"
 
 #include "../GUI.hpp"
 #include "../GUI_App.hpp"
@@ -588,7 +589,7 @@ void HotEndTable::MarkRelatedItems(const NozzleOption& option)
     );
 
     const static StateColor bd_green(
-        std::pair<wxColour, int>(wxColour("#E8590C"), StateColor::Normal)
+        std::pair<wxColour, int>(::aptheme::accent(), StateColor::Normal)
     );
     auto filtered_nozzles = FilterHotEnds(option);
     for (auto nozzle_id : filtered_nozzles) {
@@ -988,9 +989,9 @@ Slic3r::GUI::MultiNozzleSyncDialog::MultiNozzleSyncDialog(wxWindow* parent,std::
 
     StateColor btn_bg_green(
         std::pair<wxColour, int>(wxColour(144, 144, 144), StateColor::Disabled),
-        std::pair<wxColour, int>(wxColour(0, 137, 123), StateColor::Pressed),
-        std::pair<wxColour, int>(wxColour(38, 166, 154), StateColor::Hovered),
-        std::pair<wxColour, int>(wxColour(232, 89, 12), StateColor::Normal)
+        std::pair<wxColour, int>(::aptheme::colour(2), StateColor::Pressed),
+        std::pair<wxColour, int>(::aptheme::colour(3), StateColor::Hovered),
+        std::pair<wxColour, int>(::aptheme::accent(), StateColor::Normal)
     );
 
     StateColor btn_text_green(

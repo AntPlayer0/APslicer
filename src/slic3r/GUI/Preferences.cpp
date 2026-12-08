@@ -1,4 +1,5 @@
 #include "Preferences.hpp"
+#include "slic3r/GUI/APslicerTheme.hpp"
 #include "ToolbarCustomizeDialog.hpp"
 #include "slic3r/plugin/host/PluginPages.hpp"
 #include "CloudProvider.hpp"
@@ -305,7 +306,7 @@ private:
         dc.SetBackground(wxBrush(GetParent() ? GetParent()->GetBackgroundColour() : *wxWHITE));
         dc.Clear();
  
-        wxColour textCol = StateColor::darkModeColorFor(m_hovered ? "#26A69A" : "#363636");
+        wxColour textCol = StateColor::darkModeColorFor(m_hovered ? ::aptheme::shade(3) : "#363636");
  
         dc.SetTextForeground(textCol);
         dc.SetFont(m_font);
@@ -1437,7 +1438,7 @@ void PreferencesDialog::update_mcp_status(const std::string &note)
     else
         m_mcp_status_timer.Stop();
 
-    const wxColour dot = serving                       ? wxColour("#26A69A") :
+    const wxColour dot = serving                       ? wxColour(::aptheme::shade(3)) :
                          held                          ? wxColour("#6B6B6B") :
                          !shown_note.empty() || enabled ? wxColour("#FF6F00") :
                                                           wxColour("#6B6B6B");
@@ -2264,6 +2265,8 @@ wxBoxSizer* PreferencesDialog::create_own_row(wxFlexGridSizer* g_sizer, const Op
         return create_item_mcp_port(label, tooltip);
     if (p.key == "backup_switch")
         return create_item_backup(label, tooltip);
+    if (p.key == "apslicer_accent") // APslicer couleur
+        return create_item_input(label, "", tooltip, p.key, [](wxString) {});
     if (p.key == "max_recent_count")
         return create_item_input(label, "", tooltip, p.key, [key = p.key](wxString) { Ops::apply_preference(key); });
     if (p.key == "download_path")

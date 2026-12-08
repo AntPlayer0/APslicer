@@ -67,8 +67,31 @@ def traite(po_path, anglais):
     return change
 
 
+# Phrases ajoutées par APslicer (msgid anglais -> traduction française)
+AJOUTS_FR = {
+    'Main colour (#RRGGBB)': 'Couleur principale (#RRGGBB)',
+    'Colour of the buttons, highlights and icons, for example #E8590C (orange), #7C3AED (purple) or #16A34A (green). Leave empty for the default colour.':
+        'Couleur des boutons, des surlignages et des icônes, par exemple #E8590C (orange), #7C3AED (violet) ou #16A34A (vert). Laisse vide pour la couleur d\'origine.',
+}
+
+
+def ajoute_fr(racine):
+    po_path = os.path.join(racine, 'localization/i18n/fr/OrcaSlicer_fr.po')
+    if not os.path.exists(po_path): return 0
+    po = polib.pofile(po_path, wrapwidth=0)
+    n = 0
+    for msgid, msgstr in AJOUTS_FR.items():
+        e = po.find(msgid)
+        if e is None:
+            po.append(polib.POEntry(msgid=msgid, msgstr=msgstr, tcomment='AI Translated')); n += 1
+        elif e.msgstr != msgstr:
+            e.msgstr = msgstr; n += 1
+    if n: po.save(po_path)
+    return n
+
+
 def main(racine):
-    total = 0
+    total = ajoute_fr(racine)
     for po_path in sorted(glob.glob(os.path.join(racine, 'localization/i18n/*/*.po'))):
         langue = os.path.basename(os.path.dirname(po_path))
         total += traite(po_path, anglais=(langue == 'en'))

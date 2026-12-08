@@ -140,6 +140,81 @@ for pat in ('src/**/*.cpp', 'src/**/*.hpp', 'src/**/*.h', 'resources/web/**/*.cs
     for f in glob.glob(os.path.join(ROOT, pat), recursive=True):
         patch(os.path.relpath(f, ROOT), COL, required=False)
 
+# 4b) couleur principale AU CHOIX : chaque teinte d'accent passe par src/slic3r/GUI/APslicerTheme.hpp
+#     (aussi les restes de vert d'eau d'OrcaSlicer : survols, boutons appuyés, mode sombre, vue 3D).
+patch('src/libslic3r/Color.hpp', [
+    (re.compile(r'(namespace Slic3r \{\n)(?!// APslicer)'),
+     r'\1// APslicer : couleur principale réglable (src/slic3r/GUI/APslicerTheme.hpp)\n'
+     r'inline float* apslicer_accent_rgb() { static float c[3] = {232.f / 255.f, 89.f / 255.f, 12.f / 255.f}; return c; }\n'),
+    (re.compile(r'static const ColorRGB ORCA\(\)\s*\{ return \{0\.0f, 150\.f / 255\.0f, 136\.0f / 255\}; \}'),
+     'static const ColorRGB ORCA()\t\t{ return {apslicer_accent_rgb()[0], apslicer_accent_rgb()[1], apslicer_accent_rgb()[2]}; }'),
+    (re.compile(r'static const ColorRGBA ORCA\(\)\s*\{ return \{0\.0f, 150\.f / 255\.0f, 136\.0f / 255, 1\.0f\}; \}'),
+     'static const ColorRGBA ORCA()        { return {apslicer_accent_rgb()[0], apslicer_accent_rgb()[1], apslicer_accent_rgb()[2], 1.0f}; }')])
+TEINTES = [
+    ('wxColour("#E8590C")', '::aptheme::accent()'),
+    ('wxColour(232, 89, 12)', '::aptheme::accent()'),
+    ('wxColour(0, 137, 123)', '::aptheme::colour(2)'),
+    ('wxColour(38, 166, 154)', '::aptheme::colour(3)'),
+    (re.compile(r'(?<![\\\w])"#E8590C"'), '::aptheme::accent_cstr()'),
+    (re.compile(r'(?<![\\\w])"#00675[bB]"'), '::aptheme::shade(1)'),
+    (re.compile(r'(?<![\\\w])"#26A69A"'), '::aptheme::shade(3)'),
+    (re.compile(r'ImVec4\(0\.00f, 0\.59f, 0\.53f, '), 'ImVec4(::aptheme::rf(), ::aptheme::gf(), ::aptheme::bf(), '),
+    (re.compile(r'(IM_COL32|ImColor)\(232, 89, 12, '), r'\1(int(::aptheme::rf() * 255), int(::aptheme::gf() * 255), int(::aptheme::bf() * 255), '),
+]
+SAUF = {'src/slic3r/GUI/APslicerTheme.hpp', 'src/slic3r/GUI/APslicerUpdate.hpp', 'src/slic3r/GUI/BitmapCache.cpp'}
+for pat in ('src/slic3r/**/*.cpp', 'src/slic3r/**/*.hpp', 'src/slic3r/**/*.h'):
+    for f in glob.glob(os.path.join(ROOT, pat), recursive=True):
+        rel = os.path.relpath(f, ROOT).replace(os.sep, '/')
+        if rel in SAUF: continue
+        txt = open(f, encoding='utf-8', errors='surrogateescape').read()
+        new = txt
+        for a, b in TEINTES:
+            new = a.sub(b, new) if hasattr(a, 'sub') else new.replace(a, b)
+        if new != txt:
+            if '#include "slic3r/GUI/APslicerTheme.hpp"' not in new:
+                # après le premier #include (ou #pragma once pour un en-tête)
+                m = re.search(r'^#include [<"][^>"]+[>"][^\n]*\n', new, re.M)
+                pos = m.end() if m else 0
+                new = new[:pos] + '#include "slic3r/GUI/APslicerTheme.hpp"\n' + new[pos:]
+            open(f, 'w', encoding='utf-8', errors='surrogateescape').write(new)
+            changes.append(rel)
+# icônes SVG : les fichiers gardent l'orange d'origine, remplacé au chargement par la couleur choisie
+patch('src/slic3r/GUI/BitmapCache.cpp', [
+    (re.compile(r'\A(?![\s\S]*APslicerTheme\.hpp)'), '#include "slic3r/GUI/APslicerTheme.hpp"\n'),
+    ('replaces["\\"#0x00AE42\\""] = "\\"#E8590C\\"";', 'replaces["\\"#0x00AE42\\""] = std::string("\\"") + ::aptheme::shade(0) + "\\"";\n    replaces["\\"#E8590C\\""] = std::string("\\"") + ::aptheme::shade(0) + "\\"";'),
+    ('replaces["\\"#E8590C\\""] = "\\"#00675b\\"";', 'replaces["\\"#E8590C\\""] = std::string("\\"") + ::aptheme::shade(1) + "\\"";'),
+    ('replaces["#E8590C"] = "#00675b";', 'replaces["#E8590C"] = ::aptheme::shade(1);')])
+# la couleur choisie est lue au démarrage
+patch('src/slic3r/GUI/GUI_App.cpp', [
+    (re.compile(r'\A(?![\s\S]*#include "slic3r/GUI/APslicerTheme\.hpp")'), '#include "slic3r/GUI/APslicerTheme.hpp"\n'),
+    (re.compile(r'(\n([ \t]*)preset_updater = new PresetUpdater\(\);\n)(?![ \t]*// APslicer couleur)'),
+     r'\1\2// APslicer couleur : couleur principale choisie dans les Préférences (Apparence)\n'
+     r'\2::aptheme::set_accent(app_config->get("apslicer_accent").empty() ? std::string(::aptheme::default_hex()) : app_config->get("apslicer_accent"));\n'
+     r'\2{\n'
+     r'\2    auto iv = [](const char* h) { wxColour c(h); return ImVec4(c.Red() / 255.f, c.Green() / 255.f, c.Blue() / 255.f, 1.f); };\n'
+     r'\2    ImGuiWrapper::COL_ORCA = iv(::aptheme::shade(0));\n'
+     r'\2    ImGuiWrapper::COL_ORCA_DARK = iv(::aptheme::shade(1));\n'
+     r'\2    ImGuiWrapper::COL_ORCA_HOVER = iv(::aptheme::shade(3));\n'
+     r'\2    ImGuiWrapper::COL_ORCA_HOVER_DARK = iv(::aptheme::shade(2));\n'
+     r'\2}\n')])
+patch('src/slic3r/GUI/ImGuiWrapper.hpp', [(re.compile(r'static const ImVec4 (COL_ORCA|COL_ORCA_DARK|COL_ORCA_HOVER|COL_ORCA_HOVER_DARK);'), r'static ImVec4 \1;')])
+patch('src/slic3r/GUI/ImGuiWrapper.cpp', [(re.compile(r'^const ImVec4 ImGuiWrapper::(COL_ORCA|COL_ORCA_DARK|COL_ORCA_HOVER|COL_ORCA_HOVER_DARK)\b', re.M), r'ImVec4 ImGuiWrapper::\1')])
+
+# 4c) Préférences > Apparence : champ « couleur principale » (code #RRGGBB)
+patch('src/slic3r/GUI/Operations/PreferenceOps.cpp', [
+    (re.compile(r'(    dark_mode\.own_row     = true;\n#endif\n)(?!    // APslicer couleur)'),
+     r'\1    // APslicer couleur : couleur principale de l interface (src/slic3r/GUI/APslicerTheme.hpp)\n'
+     r'    Preference& accent = t.text("apslicer_accent", L("Main colour (#RRGGBB)"),\n'
+     r'        {L("Colour of the buttons, highlights and icons, for example #E8590C (orange), #7C3AED (purple) or #16A34A (green). Leave empty for the default colour.")});\n'
+     r'    accent.own_row = true;\n'
+     r'    accent.note = L("(Requires restart)");\n'
+     r'    accent.restart_needed = true;\n')])
+patch('src/slic3r/GUI/Preferences.cpp', [
+    (re.compile(r'\A(?![\s\S]*apslicer_accent)([\s\S]*?\n)(    if \(p\.key == "max_recent_count"\)\n)'),
+     r'\1    if (p.key == "apslicer_accent") // APslicer couleur\n'
+     r'        return create_item_input(label, "", tooltip, p.key, [](wxString) {});\n'
+     r'\2')])
+
 # 5) logo
 img = Image.open(os.path.join(BR, 'logo_1024.png')).convert('RGBA')
 imgdir = os.path.join(ROOT, 'resources/images')

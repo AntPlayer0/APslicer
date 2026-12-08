@@ -1,4 +1,5 @@
 #include "libslic3r/Point.hpp"
+#include "slic3r/GUI/APslicerTheme.hpp"
 
 #include "GLToolbar.hpp"
 
@@ -1911,7 +1912,7 @@ void GLToolbar::render_group_list(int group, float left, float top, const GLCanv
 void render_group_dots(float icon_left, float y, float icon_size, bool open, bool dark)
 {
     const float r      = std::max(1.5f, 0.04f * icon_size);
-    const ImU32 colour = open ? IM_COL32(232, 89, 12, 255) : dark ? IM_COL32(220, 220, 220, 255) : IM_COL32(80, 80, 80, 255);
+    const ImU32 colour = open ? IM_COL32(int(::aptheme::rf() * 255), int(::aptheme::gf() * 255), int(::aptheme::bf() * 255), 255) : dark ? IM_COL32(220, 220, 220, 255) : IM_COL32(80, 80, 80, 255);
     for (int dot = -1; dot <= 1; ++dot)
         ImGui::GetBackgroundDrawList()->AddCircleFilled(ImVec2(icon_left + 0.5f * icon_size + static_cast<float>(dot) * 3.0f * r, y), r,
                                                         colour);

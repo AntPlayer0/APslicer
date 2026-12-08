@@ -1,4 +1,5 @@
 #include "FilamentPickerDialog.hpp"
+#include "slic3r/GUI/APslicerTheme.hpp"
 #include "ColorPickerDialog.hpp"
 #include "libslic3r/Color.hpp"
 #include <optional>
@@ -722,7 +723,7 @@ void FilamentPickerDialog::OnButtonPaint(wxPaintEvent& event)
     }
 
     // Draw the green border
-    dc.SetPen(wxPen(wxColour("#E8590C"), 2));  // Green pen, 2px thick
+    dc.SetPen(wxPen(::aptheme::accent(), 2));  // Green pen, 2px thick
     dc.SetBrush(*wxTRANSPARENT_BRUSH);
     dc.DrawRectangle(1, 1, COLOR_BTN_SIZE.GetWidth() - 1, COLOR_BTN_SIZE.GetHeight() - 1);
 }

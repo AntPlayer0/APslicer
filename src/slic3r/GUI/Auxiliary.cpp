@@ -1,4 +1,5 @@
 #include "Tab.hpp"
+#include "slic3r/GUI/APslicerTheme.hpp"
 #include "Auxiliary.hpp"
 #include "libslic3r/Utils.hpp"
 #include "libslic3r/Model.hpp"
@@ -886,9 +887,9 @@ void AuxiliaryPanel::init_bitmap()
 void AuxiliaryPanel::init_tabpanel()
 {
     StateColor btn_bg_green(std::pair<wxColour, int>(wxColour(206, 206, 206), StateColor::Disabled),
-                            std::pair<wxColour, int>(wxColour(0, 137, 123), StateColor::Pressed),
-                            std::pair<wxColour, int>(wxColour(38, 166, 154), StateColor::Hovered),
-                            std::pair<wxColour, int>(wxColour(232, 89, 12), StateColor::Normal));
+                            std::pair<wxColour, int>(::aptheme::colour(2), StateColor::Pressed),
+                            std::pair<wxColour, int>(::aptheme::colour(3), StateColor::Hovered),
+                            std::pair<wxColour, int>(::aptheme::accent(), StateColor::Normal));
     auto back_btn = new Button(this, _L("Return"), "assemble_return", wxBORDER_NONE | wxBU_LEFT | wxBU_EXACTFIT);
     back_btn->SetSize(wxSize(FromDIP(220), FromDIP(18)));
     back_btn->SetBackgroundColor(btn_bg_green);

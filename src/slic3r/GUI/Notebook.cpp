@@ -1,4 +1,5 @@
 #include "Notebook.hpp"
+#include "slic3r/GUI/APslicerTheme.hpp"
 
 //#ifdef _WIN32
 
@@ -133,7 +134,7 @@ void ButtonsListCtrl::SetSelection(int sel)
     if (m_selection == sel && sel >= 0 && sel < static_cast<int>(m_pageButtons.size()))
         return;
     // BBS: change button color
-    wxColour selected_btn_bg("#E8590C");    // Gradient #E8590C
+    wxColour selected_btn_bg(::aptheme::accent_cstr());    // Gradient #E8590C
     if (m_selection >= 0 && m_selection < static_cast<int>(m_pageButtons.size())) {
         StateColor bg_color = StateColor(
         std::pair{wxColour(107, 107, 107), (int) StateColor::Hovered},
@@ -154,8 +155,8 @@ void ButtonsListCtrl::SetSelection(int sel)
     m_selection = sel;
 
     StateColor bg_color = StateColor(
-        std::pair{wxColour(232, 89, 12), (int) StateColor::Hovered},
-        std::pair{wxColour(232, 89, 12), (int) StateColor::Normal});
+        std::pair{::aptheme::accent(), (int) StateColor::Hovered},
+        std::pair{::aptheme::accent(), (int) StateColor::Normal});
     m_pageButtons[m_selection]->SetBackgroundColor(bg_color);
 
     StateColor text_color = StateColor(

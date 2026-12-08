@@ -1,4 +1,5 @@
 #include "wx/clipbrd.h"
+#include "slic3r/GUI/APslicerTheme.hpp"
 #include "wx/display.h"
 
 #include "I18N.hpp"
@@ -3000,7 +3001,7 @@ void ObjectTablePanel::load_data()
     m_object_grid->SetDefaultCellBackgroundColour(StateColor::darkModeColorFor(*wxWHITE));
     m_object_grid->SetSelectionBackground(StateColor::darkModeColorFor(wxColour("#BFE1DE"))); // its not fully working since background of control's covers cell 
 
-    m_object_grid->SetCellHighlightColour(StateColor::darkModeColorFor(wxColour("#E8590C")));
+    m_object_grid->SetCellHighlightColour(StateColor::darkModeColorFor(::aptheme::accent()));
     m_object_grid->SetCellHighlightPenWidth(FromDIP(1));
     m_object_grid->SetCellHighlightROPenWidth(FromDIP(1)); // Highlight for read-only cells
 

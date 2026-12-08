@@ -1,4 +1,5 @@
 #include "SelectMachinePop.hpp"
+#include "slic3r/GUI/APslicerTheme.hpp"
 #include "I18N.hpp"
 
 #include "libslic3r/Utils.hpp"
@@ -926,9 +927,9 @@ EditDevNameDialog::EditDevNameDialog(Plater *plater /*= nullptr*/)
 
 
     m_button_confirm = new Button(this, _L("Confirm"));
-    StateColor btn_bg_green(std::pair<wxColour, int>(wxColour(0, 137, 123), StateColor::Pressed), std::pair<wxColour, int>(wxColour(232, 89, 12), StateColor::Normal));
+    StateColor btn_bg_green(std::pair<wxColour, int>(::aptheme::colour(2), StateColor::Pressed), std::pair<wxColour, int>(::aptheme::accent(), StateColor::Normal));
     m_button_confirm->SetBackgroundColor(btn_bg_green);
-    m_button_confirm->SetBorderColor(wxColour(232, 89, 12));
+    m_button_confirm->SetBorderColor(::aptheme::accent());
     m_button_confirm->SetTextColor(wxColour(255, 255, 255));
     m_button_confirm->SetSize(wxSize(FromDIP(72), FromDIP(24)));
     m_button_confirm->SetMinSize(wxSize(FromDIP(72), FromDIP(24)));
