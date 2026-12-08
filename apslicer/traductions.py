@@ -69,6 +69,23 @@ def traite(po_path, anglais):
 
 # Phrases ajoutées par APslicer (msgid anglais -> traduction française)
 AJOUTS_FR = {
+    'Preferences': 'Paramètres',
+    'Open Preferences': 'Ouvrir les Paramètres',
+    'Choose where to save the backup of your settings': 'Choisis où enregistrer la sauvegarde de tes réglages',
+    'The backup could not be written in this folder.': "La sauvegarde n'a pas pu être écrite dans ce dossier.",
+    'Back up my settings': 'Sauvegarder mes réglages',
+    'Your settings are saved in:\n%1%': 'Tes réglages sont enregistrés ici :\n%1%',
+    'Do you want to save a backup of your printers, filaments, profiles and settings before updating? If something goes wrong, you can restore them with File > Import > Restore my settings.':
+        "Veux-tu sauvegarder tes imprimantes, filaments, profils et réglages avant la mise à jour ? En cas de problème, tu pourras tout remettre avec Fichier > Importer > Restaurer mes réglages.",
+    'Back up': 'Sauvegarder',
+    'Update without backup': 'Mettre à jour sans sauvegarde',
+    'Choose a backup of your settings': 'Choisis une sauvegarde de tes réglages',
+    'Your current printers, filaments, profiles and settings will be replaced by the backup. Continue?': 'Tes imprimantes, filaments, profils et réglages actuels vont être remplacés par la sauvegarde. Continuer ?',
+    'Restore my settings': 'Restaurer mes réglages',
+    'The backup could not be restored.': "La sauvegarde n'a pas pu être restaurée.",
+    'Your settings are restored. APslicer will now close: start it again to use them.': 'Tes réglages sont restaurés. APslicer va se fermer : relance-le pour les utiliser.',
+    'Restore printers, filaments, profiles and settings from a backup': 'Remettre les imprimantes, filaments, profils et réglages depuis une sauvegarde',
+    'Save printers, filaments, profiles and settings in one file': 'Enregistrer les imprimantes, filaments, profils et réglages dans un seul fichier',
     'Split an object with floating parts': 'Séparer un objet aux parties flottantes',
     'Ask each time': 'Demander à chaque fois',
     'Keep the parts at their height': 'Garder les parties à leur hauteur',

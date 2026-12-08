@@ -230,6 +230,24 @@ patch('src/slic3r/GUI/Plater.cpp', [
      r'                    split_auto_drop = false;\n'
      r'            }\2')])
 
+# 4e) Sauvegarde / restauration des réglages (src/slic3r/GUI/APslicerBackup.hpp)
+patch('src/slic3r/GUI/GUI_App.cpp', [
+    (re.compile(r'(#include "APslicerUpdate\.hpp"\n)(?!#include "APslicerBackup\.hpp")'), r'\1#include "APslicerBackup.hpp"\n'),
+    (re.compile(r'\A(?![\s\S]*backup_before_update)([\s\S]*?)if \(!is_running_in_msix\(\) && apslicer::start_update\('), r'\1if (!apslicer::backup_before_update(this->mainframe))\n                            break;\n                        if (!is_running_in_msix() && apslicer::start_update(')])
+patch('src/slic3r/GUI/MainFrame.cpp', [
+    (re.compile(r'(#include <wx/wupdlock\.h>\n)(?!#include "APslicerBackup\.hpp")'), r'\1#include "APslicerBackup.hpp"\n'),
+    (re.compile(r'\A(?![\s\S]*restore_dialog)([\s\S]*?\n)(        append_submenu\(fileMenu, import_menu, wxID_ANY, _L\("Import"\), ""\);\n)'),
+     r'\1        // APslicer : remettre une sauvegarde de tous les réglages\n'
+     r'        append_menu_item(import_menu, wxID_ANY, _L("Restore my settings") + dots, _L("Restore printers, filaments, profiles and settings from a backup"),\n'
+     r'            [this](wxCommandEvent&) { apslicer::restore_dialog(this); }, "menu_import", nullptr,\n'
+     r'            [](){return true; }, this);\n\n'
+     r'\2'),
+    (re.compile(r'(        wxMenu\* export_menu = new wxMenu\(\);\n)(?!        // APslicer sauvegarde)'),
+     r'\1        // APslicer sauvegarde : tous les réglages dans un seul fichier\n'
+     r'        append_menu_item(export_menu, wxID_ANY, _L("Back up my settings") + dots, _L("Save printers, filaments, profiles and settings in one file"),\n'
+     r'            [this](wxCommandEvent&) { apslicer::backup_dialog(this); }, "menu_export_config", nullptr,\n'
+     r'            [](){return true; }, this);\n')])
+
 # 5) logo
 img = Image.open(os.path.join(BR, 'logo_1024.png')).convert('RGBA')
 imgdir = os.path.join(ROOT, 'resources/images')

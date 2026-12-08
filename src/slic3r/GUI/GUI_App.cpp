@@ -1,4 +1,5 @@
 #include "APslicerUpdate.hpp"
+#include "APslicerBackup.hpp"
 #include "slic3r/GUI/APslicerTheme.hpp"
 #include "CloudProvider.hpp"
 #include "ExportPresetBundleDialog.hpp"
@@ -3637,6 +3638,8 @@ bool GUI_App::on_init_inner()
                     case wxID_YES:
                         // Store builds get updates from the Microsoft Store, not the GitHub release page.
                         // APslicer : télécharge et installe la nouvelle version, puis ferme le logiciel
+                        if (!apslicer::backup_before_update(this->mainframe))
+                            break;
                         if (!is_running_in_msix() && apslicer::start_update(apslicer::asset_url()))
                             this->mainframe->Close(false);
                         else

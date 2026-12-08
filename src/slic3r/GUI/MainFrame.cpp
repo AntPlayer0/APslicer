@@ -172,6 +172,7 @@
 #include <wx/display.h>
 #include <wx/window.h>
 #include <wx/wupdlock.h>
+#include "APslicerBackup.hpp"
 
 
 using json = nlohmann::json;
@@ -3313,10 +3314,19 @@ void MainFrame::init_menubar_as_editor()
             [this](wxCommandEvent&) { load_config_file(); }, "menu_import", nullptr,
             [](){return true; }, this);
 
+        // APslicer : remettre une sauvegarde de tous les réglages
+        append_menu_item(import_menu, wxID_ANY, _L("Restore my settings") + dots, _L("Restore printers, filaments, profiles and settings from a backup"),
+            [this](wxCommandEvent&) { apslicer::restore_dialog(this); }, "menu_import", nullptr,
+            [](){return true; }, this);
+
         append_submenu(fileMenu, import_menu, wxID_ANY, _L("Import"), "");
 
 
         wxMenu* export_menu = new wxMenu();
+        // APslicer sauvegarde : tous les réglages dans un seul fichier
+        append_menu_item(export_menu, wxID_ANY, _L("Back up my settings") + dots, _L("Save printers, filaments, profiles and settings in one file"),
+            [this](wxCommandEvent&) { apslicer::backup_dialog(this); }, "menu_export_config", nullptr,
+            [](){return true; }, this);
         // BBS export as STL
         append_menu_item(export_menu, wxID_ANY, _L("Export all objects as one STL") + dots, _L("Export all objects as one STL"),
             [this](wxCommandEvent&) { if (m_plater) m_plater->export_stl(); }, "menu_export_stl", nullptr,
