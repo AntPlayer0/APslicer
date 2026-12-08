@@ -364,6 +364,37 @@ def main():
     json.dump(mcommon, open(f'{vd}/machine/fdm_apslicer_common.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=4)
     json.dump(pcommon, open(f'{vd}/process/fdm_process_apslicer_common.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=4)
 
+    # Photos et plateaux d'origine : ceux que les fabricants publient eux-mêmes dans leurs slicers
+    # open source (OrcaSlicer, Creality Print, Elegoo, Anycubic, Qidi, Snapmaker, Prusa).
+    looks = {}
+    for src in ['orca', 'crealityprint', 'elegoo', 'anycubic', 'qidi', 'snapmaker', 'bambu']:
+        for mf in glob.glob(f'{SRC}/{src}/resources/profiles/*/machine/**/*.json', recursive=True):
+            try: m = json.load(open(mf, encoding='utf-8'))
+            except Exception: continue
+            if m.get('type') != 'machine_model' or not m.get('name'): continue
+            vdir = os.path.dirname(mf.split('/machine/')[0] + '/machine/')
+            vdir = os.path.dirname(vdir)
+            brand = merge.brand_of(os.path.basename(vdir))
+            k = merge.model_key(brand, m['name'])
+            if k in looks: continue
+            cover = os.path.join(vdir, m['name'] + '_cover.png')
+            look = {'cover': cover if os.path.exists(cover) else None}
+            for key in ('bed_model', 'bed_texture'):
+                f = m.get(key) or ''
+                look[key] = os.path.join(vdir, f) if f and os.path.exists(os.path.join(vdir, f)) else None
+            if any(look.values()): looks[k] = look
+    def habille(model, brand, name):
+        """Copie la photo et le plateau d'origine du modèle, s'ils existent."""
+        look = looks.get(merge.model_key(brand, re.sub(r' Klipper$', '', name)))
+        if not look: return False
+        if look['cover']: shutil.copy(look['cover'], os.path.join(vd, name.replace('/', '_') + '_cover.png'))
+        for key in ('bed_model', 'bed_texture'):
+            if look[key]:
+                dest = 'bed_' + re.sub(r'[^A-Za-z0-9._-]', '_', brand + '_' + os.path.basename(look[key]))
+                shutil.copy(look[key], os.path.join(vd, dest)); model[key] = dest
+        return bool(look['cover'])
+    nb_photos = 0
+
     nozzle_groups = defaultdict(list)
     models, machines = [], []
     for pr in printers:
@@ -373,6 +404,7 @@ def main():
         model = {'type': 'machine_model', 'name': name, 'nozzle_diameter': ';'.join('%g' % n for n in nozzles),
                  'machine_tech': 'FFF', 'family': pr['brand'], 'bed_model': '', 'bed_texture': 'orcaslicer_bed_texture.svg',
                  'hotend_model': '', 'default_materials': 'Generic PLA @System;Generic PETG @System;Generic ABS @System;Generic ASA @System;Generic TPU @System'}
+        nb_photos += habille(model, pr['brand'], name)
         fn = re.sub(r'[\\/:*?"<>|]', '_', name)
         json.dump(model, open(f'{vd}/machine/{fn}.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=4)
         models.append((name, f'machine/{fn}.json'))
@@ -435,7 +467,7 @@ def main():
     json.dump({k: list(v) for k, v in statut.items()}, open(f'{B}/statut.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     json.dump([dict(name=p['name'], brand=p['brand'], src=p['src']) for p in printers], open(f'{B}/v2_printers.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     from collections import Counter
-    print(len(models), 'modèles,', len(machines), 'variantes de buse,', len(procs), 'qualités;',
+    print(len(models), 'modèles,', nb_photos, 'photos d origine,', len(machines), 'variantes de buse,', len(procs), 'qualités;',
           Counter(v[0] for v in statut.values()), Counter(v[1] for v in statut.values() if v[0] == 'non'))
 
 if __name__ == '__main__':
