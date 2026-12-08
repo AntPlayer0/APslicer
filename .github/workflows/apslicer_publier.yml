@@ -15,14 +15,31 @@ permissions:
 
 jobs:
   publier:
-    if: github.event.workflow_run.conclusion == 'success' && github.repository != 'OrcaSlicer/OrcaSlicer'
+    # Le Mac peut manquer (GitHub n'a pas toujours de machine Mac libre) : on publie quand même
+    # si tout le reste (Windows, Linux, tests) a réussi.
+    if: contains(fromJSON('["success","failure","cancelled"]'), github.event.workflow_run.conclusion) && github.repository != 'OrcaSlicer/OrcaSlicer'
     runs-on: ubuntu-24.04
     steps:
+      - name: Verifier que tout a reussi sauf peut-etre le Mac
+        id: verif
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          rates=$(gh api --paginate "repos/${{ github.repository }}/actions/runs/${{ github.event.workflow_run.id }}/jobs?per_page=100" \
+            --jq '.jobs[] | select(.conclusion != "success" and .conclusion != "skipped") | select(.name | test("macos|macOS|Mac"; "i") | not) | .name')
+          if [ -n "$rates" ]; then
+            echo "Pas de publication, ces etapes ont echoue :"; echo "$rates"; echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: actions/checkout@v5
+        if: steps.verif.outputs.ok == 'true'
         with:
           ref: ${{ github.event.workflow_run.head_sha }}
 
       - name: Recuperer les fichiers compiles
+        if: steps.verif.outputs.ok == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -30,12 +47,13 @@ jobs:
           gh run download ${{ github.event.workflow_run.id }} -D art || true
           find art -maxdepth 1 -mindepth 1 -type d | while read d; do
             n=$(basename "$d" | sed 's/OrcaSlicer/APslicer/g')
-            case "$n" in *profile_validator*|*debug*|*Debug*|*test*|*fingerprint*) continue;; esac
+            case "$n" in *profile_validator*|PDB|*system_cache*|*sweep*|*debug*|*Debug*|*test*|*fingerprint*) continue;; esac
             (cd "$d" && zip -qr "../../out/$n.zip" .)
           done
           ls -la out
 
       - name: Publier
+        if: steps.verif.outputs.ok == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
