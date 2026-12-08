@@ -68,7 +68,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           V=$(cat apslicer/VERSION)
-          if gh release view "v$V" >/dev/null 2>&1; then echo "v$V deja publiee"; exit 0; fi
+          # Si la version existe déjà (créée à la main sur GitHub), on y ajoute les fichiers.
+          if gh release view "v$V" >/dev/null 2>&1; then
+            gh release upload "v$V" out/* --clobber; exit 0
+          fi
           git tag "v$V" "${{ steps.verif.outputs.sha }}" && git push origin "v$V" || echo "etiquette v$V : deja la ou refusee"
           gh release create "v$V" out/* --verify-tag --title "APslicer $V" \
             --notes "APslicer $V : base OrcaSlicer a jour, nouvelles imprimantes et nouveaux filaments. Voir le catalogue dans apslicer/catalogue."
