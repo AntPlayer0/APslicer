@@ -84,10 +84,10 @@ patch('tools/mcp/test_install_printers.py', [
 
 # 3f) CI : afficher dans le journal les vérifications ratées des tests MCP (les fichiers joints ne sont pas toujours lisibles)
 patch('.github/workflows/mcp_sweep.yml', [
-    (re.compile(r'(\n      # A failed run keeps each failed test\'s folder)(?![\s\S]*Show the failed checks)'),
-     '\n      - name: Show the failed checks\n        if: ${{ failure() }}\n        shell: bash\n        run: |\n'
+    (re.compile(r'\A(?![\s\S]*Show the failed checks)([\s\S]*?)(\n      # A failed run keeps each failed test\'s folder)'),
+     '\\1\n      - name: Show the failed checks\n        if: ${{ failure() }}\n        shell: bash\n        run: |\n'
      '          find "$RUNNER_TEMP/mcp-sweep" -name test.log -print0 2>/dev/null | while IFS= read -r -d "" f; do\n'
-     '            echo "== $f"; grep -vE "^ok " "$f" | tail -40; done\n\\1')], required=False)
+     '            echo "== $f"; grep -vE "^ok " "$f" | tail -40; done\n\\2')], required=False)
 
 # 3g) mise à jour en un clic (code dans src/slic3r/GUI/APslicerUpdate.hpp)
 patch('src/slic3r/GUI/GUI_App.cpp', [
