@@ -91,6 +91,7 @@ inline bool start_update(const std::string& url)
          "  Expand-Archive $zip $out -Force\n"
          "  $src = (Get-ChildItem $out -Recurse -Filter (Split-Path $Exe -Leaf) | Select-Object -First 1).DirectoryName\n"
          "  if (-not $src) { throw 'fichier du logiciel introuvable dans le telechargement' }\n"
+         "  Remove-Item (Join-Path $src 'data_dir') -Recurse -Force -ErrorAction SilentlyContinue # garder les reglages\n"
          "  Write-Host 'Fermeture d''APslicer...'\n"
          "  Wait-Process -Id $AppPid -Timeout 120 -ErrorAction SilentlyContinue\n"
          "  Write-Host 'Installation...'\n"

@@ -112,6 +112,26 @@ patch('src/slic3r/GUI/GUI_App.cpp', [
                         else
                             wxLaunchDefaultBrowser(version_info.url);''')])
 
+# 3h) Windows : le programme s'appelle APslicer.exe (Windows affiche ce nom, par exemple dans l'avertissement SmartScreen)
+for f in ('src/slic3r/Utils/Process.cpp', 'scripts/msix/build_msix.ps1', 'scripts/msix/AppxManifest.xml',
+          'build_win.bat', 'scripts/test_build_win.ps1'):
+    patch(f, [('orca-slicer.exe', 'APslicer.exe')], required=False)
+patch('src/CMakeLists.txt', [('OUTPUT_NAME "orca-slicer"\n        WIN32_EXECUTABLE', 'OUTPUT_NAME "APslicer"\n        WIN32_EXECUTABLE')])
+patch('src/slic3r/Utils/BBLNetworkPlugin.cpp', [
+    ('std::size_t found = file_name_string.find("orca-slicer.exe");\n    if (found == (file_name_string.size() - 16)) {',
+     'std::size_t found = file_name_string.find("APslicer.exe");\n    if (found == (file_name_string.size() - 12)) {'),
+    ('lib_path = file_name_string.replace(found, 16, lib_path);', 'lib_path = file_name_string.replace(found, 12, lib_path);')], required=False)
+patch('src/dev-utils/platform/msw/OrcaSlicer.rc.in', [
+    ('VALUE "CompanyName", "SoftFever"', 'VALUE "CompanyName", "AntPlayer"'),
+    ('VALUE "OriginalFilename", "orca-slicer.exe"', 'VALUE "OriginalFilename", "APslicer.exe"')])
+patch('CMakeLists.txt', [
+    ('"Orca Slicer is an open source slicer for FDM printers"', '"APslicer : le slicer qui connait toutes les imprimantes 3D"'),
+    ('set (CPACK_PACKAGE_HOMEPAGE_URL "https://github.com/OrcaSlicer/OrcaSlicer")', 'set (CPACK_PACKAGE_HOMEPAGE_URL "https://github.com/AntPlayer0/APslicer")'),
+    ('set (CPACK_NSIS_INSTALLED_ICON_NAME "orca-slicer.exe")', 'set (CPACK_NSIS_INSTALLED_ICON_NAME "APslicer.exe")'),
+    ('set (CPACK_PACKAGE_INSTALL_REGISTRY_KEY "OrcaSlicer")', 'set (CPACK_PACKAGE_INSTALL_REGISTRY_KEY "APslicer")'),
+    ('set(CPACK_PACKAGE_EXECUTABLES "orca-slicer;OrcaSlicer")', 'set(CPACK_PACKAGE_EXECUTABLES "APslicer;APslicer")'),
+    ('set(CPACK_CREATE_DESKTOP_LINKS "orca-slicer")', 'set(CPACK_CREATE_DESKTOP_LINKS "APslicer")')])
+
 # 4) couleur principale : vert d'eau -> orange APslicer
 COL = [('#009688', ORANGE_HEX), ('#009687', ORANGE_HEX),
        (re.compile(r'\b0,\s*150,\s*136\b'), ORANGE_RGB)]
@@ -148,4 +168,13 @@ for f in glob.glob(os.path.join(imgdir, '*.svg')):
     dark = 'dark' in b
     open(f, 'w', encoding='utf-8').write(wordmark(dark) if wide else logo_svg)
     changes.append(os.path.relpath(f, ROOT))
+# 8b) page d'accueil : textes écrits en dur
+patch('resources/web/homepage/index.html', [('<span class="AccountSecondary">Orca Cloud</span>', '<span class="AccountSecondary">Cloud</span>'),
+                                            ('<div>OrcaCloud</div>', '<div>Cloud</div>')], required=False)
+
+# 9) textes de l'interface : « Orca » remplacé par « APslicer » dans toutes les langues
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import traductions
+traductions.main(ROOT)
+
 print(f'APslicer : {len(set(changes))} fichier(s) adapté(s), version {ant_ver}')

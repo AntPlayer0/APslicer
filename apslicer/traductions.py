@@ -1,0 +1,79 @@
+#!/usr/bin/env python3
+"""APslicer : le nom « Orca » ne doit apparaître nulle part dans l'interface.
+
+Le texte affiché passe par les catalogues de traduction (localization/i18n/<langue>/*.po).
+Pour chaque phrase qui parle d'Orca (OrcaSlicer, Orca Slicer, Orca Cloud…), on écrit une
+traduction où le nom est remplacé ; en anglais, la « traduction » est la phrase anglaise
+corrigée. Les msgid (phrases d'origine dans le code) ne changent pas : les traductions
+existantes restent valides et la mise à jour depuis OrcaSlicer continue de marcher.
+
+usage : traductions.py <racine du dépôt>      (appelé par rebrand.py)
+"""
+import glob, os, re, sys
+
+import polib
+
+# Du plus précis au plus général. « Orca Cloud » est le service en ligne d'OrcaSlicer :
+# on l'appelle simplement « Cloud » plutôt que de le présenter comme un service APslicer.
+REMPLACEMENTS = [
+    (re.compile(r'(?<![A-Za-z])Orca[ -]?Slicer', re.I), 'APslicer'),   # aussi « OrcaSlicerrel », « OrcaSlicer가 »…
+    (re.compile(r'(?<![A-Za-z])Orca ?Cloud'), 'Cloud'),
+    (re.compile(r'(?<![A-Za-z])OrcaSliced'), 'APslicer'),
+    (re.compile(r'(?<![A-Za-z])Orca YOLO'), 'YOLO'),
+    # « Orca » seul, y compris collé à un suffixe ou à du chinois/japonais/coréen,
+    # mais pas OrcaFilamentLibrary, OrcaArena, orca_xxx ou un nom de fichier.
+    (re.compile(r'(?<![A-Za-z])Orca(?![-_ ]?(Filament|Arena)|_|\.\w)'), 'APslicer'),
+]
+# Ce qui doit rester tel quel : adresses, fichiers, identifiants techniques.
+GARDER = re.compile(r'(https?://\S+|[\w.-]+\.(json|ini|exe|dll|3mf|zip|conf)\b|orca[-_][a-z_]+|\{[^}]*\}|%\S)')
+
+
+def nettoie(texte):
+    """Remplace le nom dans le texte, sans toucher aux adresses, fichiers et variables."""
+    morceaux, pos, out = list(GARDER.finditer(texte)), 0, []
+    for m in morceaux + [None]:
+        fin = m.start() if m else len(texte)
+        bout = texte[pos:fin]
+        for motif, nouveau in REMPLACEMENTS:
+            bout = motif.sub(nouveau, bout)
+        out.append(bout)
+        if m:
+            out.append(m.group(0)); pos = m.end()
+    return ''.join(out)
+
+
+def traite(po_path, anglais):
+    po = polib.pofile(po_path, wrapwidth=0)
+    change = 0
+    for e in po:
+        if e.obsolete or 'Orca' not in (e.msgid + e.msgid_plural + e.msgstr + ''.join(e.msgstr_plural.values())):
+            continue
+        if e.msgid_plural:
+            for i in list(e.msgstr_plural) or [0, 1]:
+                src = e.msgstr_plural.get(i) or (e.msgid if i == 0 else e.msgid_plural)
+                nouveau = nettoie(src)
+                if nouveau != e.msgstr_plural.get(i):
+                    e.msgstr_plural[i] = nouveau; change += 1
+        else:
+            # Phrase non traduite (ou anglais) : on part de l'anglais, sinon de la traduction.
+            src = e.msgstr if (e.msgstr and not anglais) else e.msgid
+            nouveau = nettoie(src)
+            if nouveau != e.msgstr and (nouveau != e.msgid or e.msgstr):
+                e.msgstr = nouveau; change += 1
+        if 'fuzzy' in e.flags and change:
+            pass  # une entrée floue reste floue : on ne la rend pas visible
+    if change:
+        po.save(po_path)
+    return change
+
+
+def main(racine):
+    total = 0
+    for po_path in sorted(glob.glob(os.path.join(racine, 'localization/i18n/*/*.po'))):
+        langue = os.path.basename(os.path.dirname(po_path))
+        total += traite(po_path, anglais=(langue == 'en'))
+    print(f'traductions : {total} phrase(s) sans le nom Orca')
+
+
+if __name__ == '__main__':
+    main(sys.argv[1] if len(sys.argv) > 1 else '.')
