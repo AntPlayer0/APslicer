@@ -73,5 +73,4 @@ jobs:
             gh release upload "v$V" out/* --clobber; exit 0
           fi
           git tag "v$V" "${{ steps.verif.outputs.sha }}" && git push origin "v$V" || echo "etiquette v$V : deja la ou refusee"
-          gh release create "v$V" out/* --verify-tag --title "APslicer $V" \
-            --notes "APslicer $V : base OrcaSlicer a jour, nouvelles imprimantes et nouveaux filaments. Voir le catalogue dans apslicer/catalogue."
+          gh release create "v$V" out/* --verify-tag --title "APslicer $V" --notes-file apslicer/NOTES_VERSION.md
