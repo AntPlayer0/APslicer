@@ -1,0 +1,33 @@
+name: "Il manque mon imprimante"
+description: "Signale une imprimante 3D absente d'APslicer"
+title: "[Imprimante manquante] "
+labels: ["imprimante manquante"]
+body:
+  - type: input
+    id: marque
+    attributes:
+      label: Marque
+      placeholder: "ex. Creality"
+    validations:
+      required: true
+  - type: input
+    id: modele
+    attributes:
+      label: Modèle
+      placeholder: "ex. CR-X Pro"
+    validations:
+      required: true
+  - type: input
+    id: volume
+    attributes:
+      label: Volume d'impression (X × Y × Z en mm), si tu le connais
+      placeholder: "ex. 300 × 300 × 400"
+  - type: dropdown
+    id: firmware
+    attributes:
+      label: Firmware
+      options: ["Je ne sais pas", "Marlin", "Klipper", "RepRapFirmware (Duet)", "Autre"]
+  - type: input
+    id: lien
+    attributes:
+      label: Lien vers la page du fabricant (facultatif)
