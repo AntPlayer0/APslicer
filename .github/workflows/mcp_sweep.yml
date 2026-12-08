@@ -93,6 +93,13 @@ jobs:
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Show the failed checks
+        if: ${{ failure() }}
+        shell: bash
+        run: |
+          find "$RUNNER_TEMP/mcp-sweep" -name test.log -print0 2>/dev/null | while IFS= read -r -d "" f; do
+            echo "== $f"; grep -vE "^ok " "$f" | tail -40; done
+
       # A failed run keeps each failed test's folder (test.log and a copy of the
       # app's log), the data folders of the jobs it failed on, and results.jsonl.
       - name: Upload the failed runs

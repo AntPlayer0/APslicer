@@ -82,6 +82,13 @@ patch('tools/mcp/test_install_printers.py', [
     ('x1c = next((item for item in listed["items"] if item["vendor"] == "BBL" and item["model"] == X1C), None)',
      'x1c = model(orca, "BBL", X1C)')], required=False)
 
+# 3f) CI : afficher dans le journal les vérifications ratées des tests MCP (les fichiers joints ne sont pas toujours lisibles)
+patch('.github/workflows/mcp_sweep.yml', [
+    (re.compile(r'(\n      # A failed run keeps each failed test\'s folder)(?![\s\S]*Show the failed checks)'),
+     '\n      - name: Show the failed checks\n        if: ${{ failure() }}\n        shell: bash\n        run: |\n'
+     '          find "$RUNNER_TEMP/mcp-sweep" -name test.log -print0 2>/dev/null | while IFS= read -r -d "" f; do\n'
+     '            echo "== $f"; grep -vE "^ok " "$f" | tail -40; done\n\\1')], required=False)
+
 # 4) couleur principale : vert d'eau -> orange APslicer
 COL = [('#009688', ORANGE_HEX), ('#009687', ORANGE_HEX),
        (re.compile(r'\b0,\s*150,\s*136\b'), ORANGE_RGB)]

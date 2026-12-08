@@ -16,7 +16,8 @@ permissions:
 jobs:
   publier:
     # Le Mac peut manquer (GitHub n'a pas toujours de machine Mac libre) : on publie quand même
-    # si tout le reste (Windows, Linux, tests) a réussi.
+    # si tout le reste (Windows, Linux, tests) a réussi. Les tests de pilotage MCP (outil de développement)
+    # ne bloquent pas non plus la publication.
     if: contains(fromJSON('["success","failure","cancelled"]'), github.event.workflow_run.conclusion) && github.repository != 'OrcaSlicer/OrcaSlicer'
     runs-on: ubuntu-24.04
     steps:
@@ -26,7 +27,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           rates=$(gh api --paginate "repos/${{ github.repository }}/actions/runs/${{ github.event.workflow_run.id }}/jobs?per_page=100" \
-            --jq '.jobs[] | select(.conclusion != "success" and .conclusion != "skipped") | select(.name | test("macos|macOS|Mac"; "i") | not) | .name')
+            --jq '.jobs[] | select(.conclusion != "success" and .conclusion != "skipped") | select(.name | test("macos|MCP Sweep"; "i") | not) | .name')
           if [ -n "$rates" ]; then
             echo "Pas de publication, ces etapes ont echoue :"; echo "$rates"; echo "ok=false" >> "$GITHUB_OUTPUT"
           else
