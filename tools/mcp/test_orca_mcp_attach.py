@@ -90,8 +90,8 @@ def check_default_datadir():
         cases = [({"HOME": home}, os.path.join(home, "Library", "Application Support", "APslicer"))]
     else:
         xdg = os.path.join(home, "xdg")
-        cases = [({"XDG_CONFIG_HOME": xdg, "HOME": home}, os.path.join(xdg, "OrcaSlicer")),
-                 ({"XDG_CONFIG_HOME": "", "HOME": home}, os.path.join(home, ".config", "OrcaSlicer"))]
+        cases = [({"XDG_CONFIG_HOME": xdg, "HOME": home}, os.path.join(xdg, "APslicer")),
+                 ({"XDG_CONFIG_HOME": "", "HOME": home}, os.path.join(home, ".config", "APslicer"))]
     for env, expected in cases:
         with mock.patch.dict(os.environ, env):
             for exe in (None, no_portable):

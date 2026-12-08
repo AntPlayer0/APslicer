@@ -36,9 +36,7 @@ BASE_PROCESS = {q: {k: v for k, v in load_custom('process', n).items() if k not 
 
 # --- noms connus d'OrcaSlicer, pour vérifier le G-code ---
 KNOWN = set(open(f'{B}/orca_keys.txt').read().split()) | set(open(f'{B}/orca_ph.txt').read().split())
-for f in glob.glob(f'{SRC}/orca/resources/profiles/*/**/*.json', recursive=True):
-    try: KNOWN |= set(json.load(open(f, encoding='utf-8')).keys())
-    except Exception: pass
+# (pas les clés des profils d'Orca : certains contiennent des variables d'autres slicers qu'Orca ignore)
 KNOWN |= {'if', 'elsif', 'else', 'endif', 'and', 'or', 'not', 'min', 'max', 'int', 'round', 'digits', 'zdigits',
           'is_nil', 'true', 'false', 'interpolate_table', 'one_of', 'local', 'global', 'size', 'empty', 'regex',
           'current_extruder', 'initial_extruder', 'initial_tool', 'layer_num', 'layer_z', 'max_layer_z',

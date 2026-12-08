@@ -73,7 +73,14 @@ for f in sorted(glob.glob(os.path.join(ROOT, 'tools/mcp/**/*.py'), recursive=Tru
     patch(os.path.relpath(f, ROOT), [('"OrcaSlicer.conf"', '"APslicer.conf"'),
               ('return os.path.join(base, "OrcaSlicer")', 'return os.path.join(base, "APslicer")'),
               ('os.path.join(home, "OrcaSlicer"))', 'os.path.join(home, "APslicer"))'),
-              ('"Application Support", "OrcaSlicer"))', '"Application Support", "APslicer"))')], required=False)
+              ('"Application Support", "OrcaSlicer"))', '"Application Support", "APslicer"))'),
+              ('os.path.join(xdg, "OrcaSlicer"))', 'os.path.join(xdg, "APslicer"))'),
+              ('os.path.join(home, ".config", "OrcaSlicer"))', 'os.path.join(home, ".config", "APslicer"))')], required=False)
+
+# 3e) test MCP : avec les 2 000 modèles d'APslicer, la X1 Carbon n'est plus dans les 500 premiers de la liste
+patch('tools/mcp/test_install_printers.py', [
+    ('x1c = next((item for item in listed["items"] if item["vendor"] == "BBL" and item["model"] == X1C), None)',
+     'x1c = model(orca, "BBL", X1C)')], required=False)
 
 # 4) couleur principale : vert d'eau -> orange APslicer
 COL = [('#009688', ORANGE_HEX), ('#009687', ORANGE_HEX),
