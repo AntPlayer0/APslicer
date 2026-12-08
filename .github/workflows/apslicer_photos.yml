@@ -7,9 +7,9 @@ on:
     inputs:
       max:
         description: "Nombre maximum d'imprimantes a chercher"
-        default: "2000"
+        default: "180"
   schedule:
-    - cron: "41 4 * * 3"
+    - cron: "41 4 * * *"
 
 permissions:
   contents: write
@@ -28,8 +28,14 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m pip install --quiet pillow
+      - name: Images des profils de slicers libres (PrusaSlicer)
+        run: |
+          git clone -q --depth 1 https://github.com/prusa3d/PrusaSlicer-settings-non-prusa-fff.git "$RUNNER_TEMP/non-prusa"
+          git clone -q --depth 1 --filter=blob:none --sparse --branch version_2.9.2 https://github.com/prusa3d/PrusaSlicer.git "$RUNNER_TEMP/prusaslicer"
+          git -C "$RUNNER_TEMP/prusaslicer" sparse-checkout set resources/profiles
+          python apslicer/photos_slicers.py resources/profiles "$RUNNER_TEMP/non-prusa" "$RUNNER_TEMP/prusaslicer/resources/profiles"
       - name: Chercher les photos
-        run: python apslicer/photos_wikimedia.py resources/profiles "${{ inputs.max || '2000' }}"
+        run: python apslicer/photos_wikimedia.py resources/profiles "${{ inputs.max || '180' }}"
       - name: Enregistrer
         run: |
           git config user.name "APslicer"
