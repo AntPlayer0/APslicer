@@ -69,6 +69,11 @@ def traite(po_path, anglais):
 
 # Phrases ajoutées par APslicer (msgid anglais -> traduction française)
 AJOUTS_FR = {
+    'Split an object with floating parts': 'Séparer un objet aux parties flottantes',
+    'Ask each time': 'Demander à chaque fois',
+    'Keep the parts at their height': 'Garder les parties à leur hauteur',
+    'Drop the parts on the plate': 'Poser les parties sur le plateau',
+    'What to do when an object split to objects has parts above the plate.': 'Que faire quand un objet séparé en objets a des parties au-dessus du plateau.',
     'Main colour (#RRGGBB)': 'Couleur principale (#RRGGBB)',
     'Colour of the buttons, highlights and icons, for example #E8590C (orange), #7C3AED (purple) or #16A34A (green). Leave empty for the default colour.':
         'Couleur des boutons, des surlignages et des icônes, par exemple #E8590C (orange), #7C3AED (violet) ou #16A34A (vert). Laisse vide pour la couleur d\'origine.',

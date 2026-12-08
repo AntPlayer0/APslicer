@@ -11534,6 +11534,10 @@ Plater::SplitResult Plater::priv::split_object(int obj_idx, bool auto_drop /* = 
             if (keep_z) {
                 if (*keep_z)
                     split_auto_drop = false;
+            } else if (const std::string pref = wxGetApp().app_config->get("apslicer_split_floating"); pref == "keep" || pref == "drop") {
+                // APslicer popups : la réponse choisie dans les Préférences
+                if (pref == "keep")
+                    split_auto_drop = false;
             } else if (!ask) {
                 return SplitResult::Unanswered;
             } else {

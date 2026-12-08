@@ -215,6 +215,21 @@ patch('src/slic3r/GUI/Preferences.cpp', [
      r'        return create_item_input(label, "", tooltip, p.key, [](wxString) {});\n'
      r'\2')])
 
+# 4d) Moins de fenêtres : réponse retenue pour « Séparer un objet aux parties flottantes »
+patch('src/slic3r/GUI/Operations/PreferenceOps.cpp', [
+    (re.compile(r'(    //// GENERAL > Features\n    t\.section\(kGeneral, L\("Features"\)\);\n)(?!    // APslicer popups)'),
+     r'\1    // APslicer popups : réponse retenue au lieu d une fenêtre à chaque fois\n'
+     r'    t.choice("apslicer_split_floating", L("Split an object with floating parts"),\n'
+     r'             {{"ask", L("Ask each time")}, {"keep", L("Keep the parts at their height")}, {"drop", L("Drop the parts on the plate")}},\n'
+     r'             {L("What to do when an object split to objects has parts above the plate.")});\n')])
+patch('src/slic3r/GUI/Plater.cpp', [
+    (re.compile(r'(                if \(\*keep_z\)\n                    split_auto_drop = false;\n            \})( else if \(!ask\) \{)'),
+     r'\1 else if (const std::string pref = wxGetApp().app_config->get("apslicer_split_floating"); pref == "keep" || pref == "drop") {\n'
+     r'                // APslicer popups : la réponse choisie dans les Préférences\n'
+     r'                if (pref == "keep")\n'
+     r'                    split_auto_drop = false;\n'
+     r'            }\2')])
+
 # 5) logo
 img = Image.open(os.path.join(BR, 'logo_1024.png')).convert('RGBA')
 imgdir = os.path.join(ROOT, 'resources/images')
