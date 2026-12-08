@@ -353,7 +353,7 @@ def main():
     if os.path.exists(OUT): shutil.rmtree(OUT)
     tree = os.path.join(OUT, 'tree'); vd = os.path.join(tree, VENDOR)
     for sub in ('machine', 'process'): os.makedirs(os.path.join(vd, sub))
-    shutil.copy(f'{SRC}/orca/resources/profiles/Custom/orcaslicer_bed_texture.svg', vd)
+    shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'resources/profiles/Custom/apslicer_bed_texture.png'), vd)
 
     # bases communes (copiées des profils « Custom » d'OrcaSlicer)
     mcommon = json.load(open(f'{SRC}/orca/resources/profiles/Custom/machine/fdm_machine_common.json', encoding='utf-8'))
@@ -412,7 +412,7 @@ def main():
         big = max(bp.num(x.split('x')[0], 0) for x in info['area']) - min(bp.num(x.split('x')[0], 0) for x in info['area']) > 600
         nozzles = [info['nozzle']] + ([0.6, 0.8, 1.0] if big and info['nozzle'] == 0.4 else [])
         model = {'type': 'machine_model', 'name': name, 'nozzle_diameter': ';'.join('%g' % n for n in nozzles),
-                 'machine_tech': 'FFF', 'family': pr['brand'], 'bed_model': '', 'bed_texture': 'orcaslicer_bed_texture.svg',
+                 'machine_tech': 'FFF', 'family': pr['brand'], 'bed_model': '', 'bed_texture': 'apslicer_bed_texture.png',
                  'hotend_model': '', 'default_materials': 'Generic PLA @System;Generic PETG @System;Generic ABS @System;Generic ASA @System;Generic TPU @System'}
         nb_photos += habille(model, pr['brand'], name)
         if not model['bed_model']:

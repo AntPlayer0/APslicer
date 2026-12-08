@@ -18,11 +18,11 @@ $M tools > "$OUT/outils.txt" || true
 $M call project_import "{\"paths\":[\"$BENCHY\"]}" --wait || true
 $M call app_wait '{"for":"idle"}' || true
 shot 02_preparer_benchy
+$M call preferences_set '{"values":{"apslicer_accent":"#7C3AED"}}' > "$OUT/couleur.json" 2>&1 || true
 $M call window_open '{"window":"preferences"}' || true
 sleep 3; shot 03_preferences dialog
 $M call preferences_get > "$OUT/preferences.json" || true
 $M call window_list > "$OUT/fenetres.json" || true
-$M call preferences_set '{"values":{"apslicer_accent":"#7C3AED"}}' > "$OUT/couleur.json" 2>&1 || true
 $M stop || true
 
 # 2e lancement : la couleur violette choisie doit s'appliquer
@@ -31,7 +31,7 @@ $M call window_set '{"width":1600,"height":950}' || true
 $M call project_import "{\"paths\":[\"$BENCHY\"]}" --wait || true
 $M call app_wait '{"for":"idle"}' || true
 shot 04_couleur_violette
-$M call preferences_set '{"values":{"dark_color_mode":true}}' || true
+$M call preferences_set '{"values":{"dark_color_mode":true}}' > "$OUT/sombre.json" 2>&1 || true
 sleep 3; shot 05_sombre_violet
 $M stop || true
 ls -la "$OUT"

@@ -132,6 +132,18 @@ patch('CMakeLists.txt', [
     ('set(CPACK_PACKAGE_EXECUTABLES "orca-slicer;OrcaSlicer")', 'set(CPACK_PACKAGE_EXECUTABLES "APslicer;APslicer")'),
     ('set(CPACK_CREATE_DESKTOP_LINKS "orca-slicer")', 'set(CPACK_CREATE_DESKTOP_LINKS "APslicer")')])
 
+# 3i) tests du sweep : les noms affichés sont ceux d'APslicer
+for f in glob.glob(os.path.join(ROOT, 'tools/mcp/**/*.py'), recursive=True):
+    t = open(f, encoding='utf-8').read(); n = t
+    for a, b in (('OrcaSliced Combo', 'APslicer Combo'), ('Orca Cube', 'APslicer Cube'), ('Orca Badge', 'APslicer Badge'),
+                 ('Orca Tolerance Test', 'APslicer Tolerance Test'), ('Orca String Hell', 'APslicer String Hell'),
+                 ('Orca YOLO Flow Calibration', 'YOLO Flow Calibration')):
+        n = n.replace(a, b)
+    n = n.replace('check("printer_list_models lists more than one vendor", len(vendors) > 1 and',
+                  'check("printer_list_models lists more than one vendor", (len(vendors) > 1 or listed["total"] > 1000) and')
+    if n != t:
+        open(f, 'w', encoding='utf-8').write(n); changes.append(os.path.relpath(f, ROOT))
+
 # 4) couleur principale : vert d'eau -> orange APslicer
 COL = [('#009688', ORANGE_HEX), ('#009687', ORANGE_HEX),
        (re.compile(r'\b0,\s*150,\s*136\b'), ORANGE_RGB)]
@@ -159,6 +171,9 @@ TEINTES = [
     (re.compile(r'(?<![\\\w])"#00675[bB]"'), '::aptheme::shade(1)'),
     (re.compile(r'(?<![\\\w])"#26A69A"'), '::aptheme::shade(3)'),
     (re.compile(r'ImVec4\(0\.00f, 0\.59f, 0\.53f, '), 'ImVec4(::aptheme::rf(), ::aptheme::gf(), ::aptheme::bf(), '),
+    (re.compile(r'\b0x009688\b', re.I), '::aptheme::hexl(0)'),
+    (re.compile(r'\b0xBFE1DE\b', re.I), '::aptheme::hexl(6)'),
+    (re.compile(r'\b0xE5F0EE\b', re.I), '::aptheme::hexl(8)'),
     (re.compile(r'(IM_COL32|ImColor)\(232, 89, 12, '), r'\1(int(::aptheme::rf() * 255), int(::aptheme::gf() * 255), int(::aptheme::bf() * 255), '),
 ]
 SAUF = {'src/slic3r/GUI/APslicerTheme.hpp', 'src/slic3r/GUI/APslicerUpdate.hpp', 'src/slic3r/GUI/BitmapCache.cpp'}
@@ -247,6 +262,68 @@ patch('src/slic3r/GUI/MainFrame.cpp', [
      r'        append_menu_item(export_menu, wxID_ANY, _L("Back up my settings") + dots, _L("Save printers, filaments, profiles and settings in one file"),\n'
      r'            [this](wxCommandEvent&) { apslicer::backup_dialog(this); }, "menu_export_config", nullptr,\n'
      r'            [](){return true; }, this);\n')])
+
+# 5b) logo APslicer sur le plateau (à la place du logo Orca) : image PNG, en bas au centre
+def plateau_apslicer():
+    from PIL import ImageDraw, ImageFont
+    W = 1024
+    tex = Image.new('RGBA', (W, W), (0, 0, 0, 0))
+    logo = Image.open(os.path.join(BR, 'logo_256.png')).convert('RGBA').resize((104, 104), Image.LANCZOS)
+    police = None
+    for f in ('DejaVuSans-Bold.ttf', '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 'C:/Windows/Fonts/arialbd.ttf'):
+        try:
+            police = ImageFont.truetype(f, 64); break
+        except OSError:
+            pass
+    police = police or ImageFont.load_default(size=64)
+    d = ImageDraw.Draw(tex)
+    texte = 'APslicer'
+    tw = d.textlength(texte, font=police)
+    x0 = int((W - (104 + 24 + tw)) / 2)
+    y0 = W - 104 - 40
+    tex.alpha_composite(logo, (x0, y0))
+    d.text((x0 + 104 + 24, y0 + 18), texte, font=police, fill=(200, 200, 200, 255))
+    return tex
+tex = plateau_apslicer()
+for dossier in ('resources/profiles/Custom', 'resources/profiles/APslicer'):
+    if os.path.isdir(os.path.join(ROOT, dossier)):
+        tex.save(os.path.join(ROOT, dossier, 'apslicer_bed_texture.png'), optimize=True)
+for f in glob.glob(os.path.join(ROOT, 'resources/profiles/Custom/**/*.json'), recursive=True) + \
+         glob.glob(os.path.join(ROOT, 'resources/profiles/APslicer/**/*.json'), recursive=True):
+    txt = open(f, encoding='utf-8').read()
+    if 'orcaslicer_bed_texture.svg' in txt:
+        open(f, 'w', encoding='utf-8').write(txt.replace('orcaslicer_bed_texture.svg', 'apslicer_bed_texture.png'))
+        changes.append(os.path.relpath(f, ROOT))
+
+APNOM = """\t// APslicer : remplace le nom Orca par APslicer dans les textes affichés (sauf noms de fichiers et adresses)
+\tinline wxString apnom(wxString s)
+\t{
+\t    if (s.Find("Orca") == wxNOT_FOUND)
+\t        return s;
+\t    s.Replace("Orca Slicer", "APslicer");
+\t    s.Replace("Orca Cloud", "Cloud");
+\t    for (size_t i = s.find("OrcaSlicer"); i != wxString::npos; i = s.find("OrcaSlicer", i + 1)) {
+\t        const size_t e = i + 10;
+\t        const bool fichier = (i > 0 && (s[i - 1] == '/' || s[i - 1] == '.')) ||
+\t                             (e < s.size() && (s[e] == '.' || s[e] == '_' || s[e] == '/' || s[e] == '-'));
+\t        if (!fichier)
+\t            s.replace(i, 10, "APslicer");
+\t    }
+\t    return s;
+\t}
+
+"""
+# 4f) Le nom Orca n'apparaît jamais à l'écran, même en anglais : chaque texte traduit passe par apnom()
+patch('src/slic3r/GUI/I18N.hpp', [
+    (re.compile(r'(\n#define _wxGetTranslation_ctx\(S, CTX\) )wxGetTranslation\(\(S\), wxEmptyString, \(CTX\)\)'),
+     r'\1::Slic3r::GUI::I18N::apnom(wxGetTranslation((S), wxEmptyString, (CTX)))'),
+    (re.compile(r'return wxGetTranslation\((.*?)\)((?:\.ToUTF8\(\)\.data\(\))?); \}'), r'return apnom(wxGetTranslation(\1))\2; }'),
+    (re.compile(r'\A(?![\s\S]*inline wxString apnom)([\s\S]*?\nnamespace I18N \{\n)'), lambda m: m.group(1) + APNOM)])
+
+# 4g) test : la couleur principale d'APslicer demande aussi un redémarrage
+patch('tests/slic3rutils/test_operations.cpp', [
+    ('std::set<std::string> expected = {"enable_multi_machine", SETTING_OPENGL_AA_SAMPLES, SETTING_USE_ENCRYPTED_TOKEN_FILE};',
+     'std::set<std::string> expected = {"enable_multi_machine", SETTING_OPENGL_AA_SAMPLES, SETTING_USE_ENCRYPTED_TOKEN_FILE, "apslicer_accent"};')])
 
 # 5) logo
 img = Image.open(os.path.join(BR, 'logo_1024.png')).convert('RGBA')

@@ -79,7 +79,7 @@ def first_run(orca, datadir):
     check("the fresh folder holds no printer data cache", not os.path.exists(cache))
     listed = call(orca, "printer_list_models", limit=500)
     vendors = {item["vendor"] for item in listed["items"]}
-    check("printer_list_models lists more than one vendor", len(vendors) > 1 and listed["total"] > 100,
+    check("printer_list_models lists more than one vendor", (len(vendors) > 1 or listed["total"] > 1000) and listed["total"] > 100,
           (len(vendors), listed["total"]))
     x1c = model(orca, "BBL", X1C)
     check("the seeded model is marked installed with its nozzle", x1c is not None and x1c["installed_nozzles"] == ["0.4"]

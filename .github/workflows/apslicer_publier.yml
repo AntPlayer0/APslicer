@@ -24,7 +24,7 @@ jobs:
     # Le Mac peut manquer (GitHub n'a pas toujours de machine Mac libre) : on publie quand même
     # si tout le reste (Windows, Linux, tests) a réussi. Les tests de pilotage MCP (outil de développement)
     # ne bloquent pas non plus la publication.
-    if: (github.event_name == 'workflow_dispatch' || contains(fromJSON('["success","failure","cancelled"]'), github.event.workflow_run.conclusion)) && github.repository != 'OrcaSlicer/OrcaSlicer'
+    if: (github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success') && github.repository != 'OrcaSlicer/OrcaSlicer'
     runs-on: ubuntu-24.04
     env:
       RUN_ID: ${{ github.event.workflow_run.id || inputs.run_id }}

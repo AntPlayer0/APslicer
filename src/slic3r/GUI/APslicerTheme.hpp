@@ -69,6 +69,13 @@ inline const char* shade(int i)
 inline const char* accent_cstr() { return shade(0); }
 inline wxColour     accent() { return wxColour(shade(0)); }
 inline wxColour     colour(int i) { return wxColour(shade(i)); }
+// Couleur i au format 0xRRGGBB (pour StateColor et les couleurs écrites en nombre)
+inline unsigned long hexl(int i)
+{
+    unsigned r = 0, g = 0, b = 0;
+    std::sscanf(shade(i) + 1, "%02x%02x%02x", &r, &g, &b);
+    return (r << 16) | (g << 8) | b;
+}
 inline float        rf() { return palette().r / 255.f; }
 inline float        gf() { return palette().g / 255.f; }
 inline float        bf() { return palette().b / 255.f; }
