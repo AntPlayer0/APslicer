@@ -402,6 +402,8 @@ def main():
                 shutil.copy(look[key], os.path.join(vd, dest)); model[key] = dest
         return bool(look['cover'])
     nb_photos = 0
+    fpl = os.path.join(B, 'plateaux', 'plateaux.json')
+    plateaux_libres = json.load(open(fpl, encoding='utf-8')) if os.path.exists(fpl) else {}
 
     nozzle_groups = defaultdict(list)
     models, machines = [], []
@@ -413,6 +415,12 @@ def main():
                  'machine_tech': 'FFF', 'family': pr['brand'], 'bed_model': '', 'bed_texture': 'orcaslicer_bed_texture.svg',
                  'hotend_model': '', 'default_materials': 'Generic PLA @System;Generic PETG @System;Generic ABS @System;Generic ASA @System;Generic TPU @System'}
         nb_photos += habille(model, pr['brand'], name)
+        if not model['bed_model']:
+            # sinon : plateau d'origine repris des profils de PrusaSlicer (photos_slicers.py)
+            pk = re.sub(r'[^a-z0-9]+', '_', ' '.join(re.split(r'[^a-z0-9+]+', unicodedata.normalize('NFKD', re.sub(r' Klipper$', '', name)).encode('ascii', 'ignore').decode().lower()))).strip('_')
+            for cle_json, fichier in plateaux_libres.get(pk, {}).items():
+                if os.path.exists(os.path.join(B, 'plateaux', fichier)):
+                    shutil.copy(os.path.join(B, 'plateaux', fichier), os.path.join(vd, fichier)); model[cle_json] = fichier
         fn = re.sub(r'[\\/:*?"<>|]', '_', name)
         json.dump(model, open(f'{vd}/machine/{fn}.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=4)
         models.append((name, f'machine/{fn}.json'))
