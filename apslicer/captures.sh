@@ -8,7 +8,9 @@ D="$RUNNER_TEMP/datadir"; mkdir -p "$D"
 BENCHY="$PWD/resources/handy_models/3DBenchy.drc"
 shot() { $M screenshot "$OUT/$1.png" --target "${2:-main}" || echo "capture $1 ratée"; }
 
+T0=$(date +%s)
 $M launch --xvfb --bin "$BIN" --datadir "$D" -- || { cat "$D/mcp-launch.log" | tail -50; exit 1; }
+echo "démarrage : $(( $(date +%s) - T0 )) s" > "$OUT/demarrage.txt"
 $M call window_set '{"width":1600,"height":950}' || true
 $M call app_wait '{"for":"idle"}' || true
 shot 01_preparer_vide
