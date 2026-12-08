@@ -56,7 +56,7 @@ def model_key(brand, model):
     m = clean(model.replace('+', ' plus'))
     for b in sorted({clean(brand), clean(brand).replace('lab', ''), 'creality', 'bambulab', 'bambu', 'prusa', 'qidi',
               'anycubic', 'sovol', 'elegoo', 'voron', 'ratrig', 'flsun', 'artillery', 'geeetech', 'anet',
-              'flashforge', 'ultimaker', 'ankermake', 'anker', 'twotrees', 'biqu', 'tronxy', 'kingroon'}, key=len, reverse=True):
+              'flashforge', 'ultimaker', 'ankermake', 'anker', 'twotrees', 'biqu', 'tronxy', 'kingroon'}, key=lambda b: (-len(b), b)):  # ordre fixe
         if b and m.startswith(b): m = m[len(b):]
     m = m.replace('plus', '+')
     m = re.sub(r'(\d)mm', r'\1', m)

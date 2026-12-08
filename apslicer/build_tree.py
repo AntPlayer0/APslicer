@@ -42,6 +42,7 @@ for f in glob.glob(f'{SRC}/orca/resources/profiles/*/machine/**/*.json', recursi
 _opt = json.load(open(f'{B}/orca_options.json', encoding='utf-8')) if os.path.exists(f'{B}/orca_options.json') else {}
 PRINTER_OPTS = set(_opt.get('printer', []))
 ENUMS = {k: set(v) for k, v in _opt.get('enums', {}).items()}
+PER_EXTRUDER = set(_opt.get('per_extruder', []))
 for f in glob.glob(f'{SRC}/orca/resources/profiles/*/machine/**/*.json', recursive=True):
     try:
         for k, v in json.load(open(f, encoding='utf-8')).items():   # valeurs déjà utilisées par Orca : acceptées
@@ -55,7 +56,17 @@ def nettoie_machine(d):
         if PRINTER_OPTS and k not in PRINTER_OPTS: d.pop(k); continue
         if k in ENUMS:
             vals = d[k] if isinstance(d[k], list) else [d[k]]
-            if any(str(x) not in ENUMS[k] for x in vals): d.pop(k)
+            if any(str(x) not in ENUMS[k] for x in vals): d.pop(k); continue
+    # réglages « un par buse » : autant de valeurs que de buses, sinon OrcaSlicer peut planter
+    nd = d.get('nozzle_diameter')
+    n = len(nd) if isinstance(nd, list) else 1
+    for k in list(d):
+        v = d[k]
+        if k in PER_EXTRUDER and isinstance(v, list) and len(v) != n:
+            if len(v) > n: d[k] = v[:n]
+            else: d.pop(k)
+    if any('x' not in str(o) for o in (d.get('extruder_offset') or [])) and isinstance(d.get('extruder_offset'), list):
+        d.pop('extruder_offset')
     return d
 
 # ---------- presets des slicers dérivés d'OrcaSlicer ----------
@@ -190,6 +201,16 @@ M140 S0
 M106 S0
 M84'''
 
+def klipper_ok(info, marque):
+    """Pas de variante Klipper pour Bambu Lab (firmware fermé) ni pour les machines à plusieurs buses ou têtes."""
+    if 'bambu' in (marque or '').lower(): return False
+    cfg = info.get('cfg', {})
+    for k in ('nozzle_diameter', 'physical_extruder_map', 'extruder_type', 'nozzle_volume', 'extruder_variant_list'):
+        v = cfg.get(k, info.get(k))
+        n = len(v) if isinstance(v, list) else len(str(v).split(',')) if v else 0
+        if n > 1: return False
+    return True
+
 def klipper_variant(info):
     k = dict(info); k['cfg'] = {kk: vv for kk, vv in info.get('cfg', {}).items()
                                 if kk not in ('machine_start_gcode', 'machine_end_gcode', 'gcode_flavor', 'machine_pause_gcode')}
@@ -262,7 +283,7 @@ def main():
             if c['firmware'] == 'Marlin':
                 op = next((p for p in groups[c['key']] if p['source'] == 'OrcaSlicer'), None)
                 info = from_fork(op) if op else None
-                if info:
+                if info and klipper_ok(info, c['marque']):
                     info['structure'] = c['structure_code'] or info['cfg'].get('printer_structure', '')
                     klip.append(dict(name=bp.safe_name(c['modele']) + ' Klipper', brand=c['marque'], info=klipper_variant(info),
                                      src='OrcaSlicer + Klipper', cat=c, note='Variante Klipper du profil officiel.'))
@@ -306,7 +327,7 @@ def main():
         statut[c['key']] = ('ant', src)
 
     for pr in list(printers):
-        if pr['info'].get('flavor') in ('marlin', 'marlin2', 'reprap', 'repetier') :
+        if pr['info'].get('flavor') in ('marlin', 'marlin2', 'reprap', 'repetier') and klipper_ok(pr['info'], pr['brand']):
             klip.append(dict(name=pr['name'] + ' Klipper', brand=pr['brand'], info=klipper_variant(pr['info']), src=pr['src'] + ' + Klipper',
                              cat=pr['cat'], note=pr['note'] + ' Variante Klipper.'))
     names = {p['name'] for p in printers} | orca_names

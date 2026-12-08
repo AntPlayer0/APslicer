@@ -14,7 +14,8 @@ for nom in ('s_Preset_printer_options', 's_Preset_machine_limits_options'):
 
 cfg = open(f'{src}/src/libslic3r/PrintConfig.cpp', encoding='utf-8').read()
 m = re.search(r'm_extruder_option_keys\s*=\s*\{(.*?)\};', cfg, re.S)   # réglages par buse (nozzle_options)
-if m: printer |= set(re.findall(r'"([a-zA-Z0-9_]+)"', m.group(1)))
+per_extruder = sorted(set(re.findall(r'"([a-zA-Z0-9_]+)"', m.group(1)))) if m else []
+printer |= set(per_extruder)
 enums = {}
 blocs = re.split(r'\bdef\s*=\s*this->add(?:_nullable)?\(', cfg)
 for b in blocs[1:]:
@@ -25,5 +26,5 @@ for b in blocs[1:]:
 
 if len(printer) < 50:
     sys.exit('orca_options : liste des réglages imprimante introuvable dans Preset.cpp')
-json.dump({'printer': sorted(printer), 'enums': enums}, open(out, 'w', encoding='utf-8'), indent=1)
+json.dump({'printer': sorted(printer), 'per_extruder': per_extruder, 'enums': enums}, open(out, 'w', encoding='utf-8'), indent=1)
 print(f'orca_options : {len(printer)} réglages imprimante, {len(enums)} listes à choix')
