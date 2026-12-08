@@ -1,6 +1,6 @@
 {
 	"name": "APslicer",
-	"version": "01.2612.08.0103",
+	"version": "01.2612.08.0118",
 	"force_update": "0",
 	"description": "APslicer : imprimantes absentes d'OrcaSlicer (anciennes, grand format, nouveautés)",
 	"machine_model_list": [
@@ -237,32 +237,16 @@
 			"sub_path": "machine/Adventurer 3.json"
 		},
 		{
-			"name": "Adventurer 3 Klipper",
-			"sub_path": "machine/Adventurer 3 Klipper.json"
-		},
-		{
 			"name": "Adventurer 3C",
 			"sub_path": "machine/Adventurer 3C.json"
-		},
-		{
-			"name": "Adventurer 3C Klipper",
-			"sub_path": "machine/Adventurer 3C Klipper.json"
 		},
 		{
 			"name": "Adventurer 4",
 			"sub_path": "machine/Adventurer 4.json"
 		},
 		{
-			"name": "Adventurer 4 Klipper",
-			"sub_path": "machine/Adventurer 4 Klipper.json"
-		},
-		{
 			"name": "Adventurer 4 Lite",
 			"sub_path": "machine/Adventurer 4 Lite.json"
-		},
-		{
-			"name": "Adventurer 4 Lite Klipper",
-			"sub_path": "machine/Adventurer 4 Lite Klipper.json"
 		},
 		{
 			"name": "Airwolf 3D Axiom",
@@ -585,10 +569,6 @@
 			"sub_path": "machine/Anycubic Kobra 3 v2 ACE PRO.json"
 		},
 		{
-			"name": "Anycubic Kobra 3 v2 ACE PRO Klipper",
-			"sub_path": "machine/Anycubic Kobra 3 v2 ACE PRO Klipper.json"
-		},
-		{
 			"name": "Anycubic Kobra Go",
 			"sub_path": "machine/Anycubic Kobra Go.json"
 		},
@@ -735,10 +715,6 @@
 		{
 			"name": "Artillery Genius Klipper",
 			"sub_path": "machine/Artillery Genius Klipper.json"
-		},
-		{
-			"name": "Artillery Genius Pro Klipper",
-			"sub_path": "machine/Artillery Genius Pro Klipper.json"
 		},
 		{
 			"name": "Artillery Hornet Klipper",
@@ -939,10 +915,6 @@
 		{
 			"name": "BQ Prusa i3 Hephestos XL",
 			"sub_path": "machine/BQ Prusa i3 Hephestos XL.json"
-		},
-		{
-			"name": "BQ Prusa i3 Hephestos XL Klipper",
-			"sub_path": "machine/BQ Prusa i3 Hephestos XL Klipper.json"
 		},
 		{
 			"name": "BQ Witbox",
@@ -1453,14 +1425,6 @@
 			"sub_path": "machine/Creality CR-10 S5 Klipper.json"
 		},
 		{
-			"name": "Creality CR-10 Smart Klipper",
-			"sub_path": "machine/Creality CR-10 Smart Klipper.json"
-		},
-		{
-			"name": "Creality CR-10 Smart Pro Klipper",
-			"sub_path": "machine/Creality CR-10 Smart Pro Klipper.json"
-		},
-		{
 			"name": "Creality CR-10 V2 Klipper",
 			"sub_path": "machine/Creality CR-10 V2 Klipper.json"
 		},
@@ -1649,10 +1613,6 @@
 			"sub_path": "machine/Creality Ender-3 V3 Neo.json"
 		},
 		{
-			"name": "Creality Ender-3 V3 SE Klipper",
-			"sub_path": "machine/Creality Ender-3 V3 SE Klipper.json"
-		},
-		{
 			"name": "Creality Ender-4",
 			"sub_path": "machine/Creality Ender-4.json"
 		},
@@ -1729,28 +1689,8 @@
 			"sub_path": "machine/Creality K1C 2025_CFS-C.json"
 		},
 		{
-			"name": "Creality Sermoon D3 Klipper",
-			"sub_path": "machine/Creality Sermoon D3 Klipper.json"
-		},
-		{
-			"name": "Creality Sermoon D3 Pro Klipper",
-			"sub_path": "machine/Creality Sermoon D3 Pro Klipper.json"
-		},
-		{
-			"name": "Creality Sermoon V1 Klipper",
-			"sub_path": "machine/Creality Sermoon V1 Klipper.json"
-		},
-		{
-			"name": "Creality Sermoon V1 Pro Klipper",
-			"sub_path": "machine/Creality Sermoon V1 Pro Klipper.json"
-		},
-		{
 			"name": "Creality Sermoon-D1",
 			"sub_path": "machine/Creality Sermoon-D1.json"
-		},
-		{
-			"name": "Creality Sermoon-D1 Klipper",
-			"sub_path": "machine/Creality Sermoon-D1 Klipper.json"
 		},
 		{
 			"name": "Creality Sonic_Ender-3 S1",
@@ -1861,56 +1801,28 @@
 			"sub_path": "machine/Cubicon Dual Pro-A30.json"
 		},
 		{
-			"name": "Cubicon Dual Pro-A30 Klipper",
-			"sub_path": "machine/Cubicon Dual Pro-A30 Klipper.json"
-		},
-		{
 			"name": "Cubicon Single",
 			"sub_path": "machine/Cubicon Single.json"
-		},
-		{
-			"name": "Cubicon Single Klipper",
-			"sub_path": "machine/Cubicon Single Klipper.json"
 		},
 		{
 			"name": "Cubicon Single Plus",
 			"sub_path": "machine/Cubicon Single Plus.json"
 		},
 		{
-			"name": "Cubicon Single Plus Klipper",
-			"sub_path": "machine/Cubicon Single Plus Klipper.json"
-		},
-		{
 			"name": "Cubicon Style",
 			"sub_path": "machine/Cubicon Style.json"
-		},
-		{
-			"name": "Cubicon Style Klipper",
-			"sub_path": "machine/Cubicon Style Klipper.json"
 		},
 		{
 			"name": "Cubicon Style Neo-A22",
 			"sub_path": "machine/Cubicon Style Neo-A22.json"
 		},
 		{
-			"name": "Cubicon Style Neo-A22 Klipper",
-			"sub_path": "machine/Cubicon Style Neo-A22 Klipper.json"
-		},
-		{
 			"name": "Cubicon Style Neo-A31",
 			"sub_path": "machine/Cubicon Style Neo-A31.json"
 		},
 		{
-			"name": "Cubicon Style Neo-A31 Klipper",
-			"sub_path": "machine/Cubicon Style Neo-A31 Klipper.json"
-		},
-		{
 			"name": "Cubicon Style Plus-A15",
 			"sub_path": "machine/Cubicon Style Plus-A15.json"
-		},
-		{
-			"name": "Cubicon Style Plus-A15 Klipper",
-			"sub_path": "machine/Cubicon Style Plus-A15 Klipper.json"
 		},
 		{
 			"name": "D12 230 PRO M2 DIRECT Klipper",
@@ -2265,22 +2177,6 @@
 			"sub_path": "machine/Dreamer NX.json"
 		},
 		{
-			"name": "Dreamer NX Klipper",
-			"sub_path": "machine/Dreamer NX Klipper.json"
-		},
-		{
-			"name": "Dremel 3D20 Klipper",
-			"sub_path": "machine/Dremel 3D20 Klipper.json"
-		},
-		{
-			"name": "Dremel 3D40 Klipper",
-			"sub_path": "machine/Dremel 3D40 Klipper.json"
-		},
-		{
-			"name": "Dremel 3D45 Klipper",
-			"sub_path": "machine/Dremel 3D45 Klipper.json"
-		},
-		{
 			"name": "E2D i310",
 			"sub_path": "machine/E2D i310.json"
 		},
@@ -2365,40 +2261,20 @@
 			"sub_path": "machine/Eazao M500.json"
 		},
 		{
-			"name": "Eazao M500 Klipper",
-			"sub_path": "machine/Eazao M500 Klipper.json"
-		},
-		{
 			"name": "Eazao M600",
 			"sub_path": "machine/Eazao M600.json"
-		},
-		{
-			"name": "Eazao M600 Klipper",
-			"sub_path": "machine/Eazao M600 Klipper.json"
 		},
 		{
 			"name": "Eazao M700",
 			"sub_path": "machine/Eazao M700.json"
 		},
 		{
-			"name": "Eazao M700 Klipper",
-			"sub_path": "machine/Eazao M700 Klipper.json"
-		},
-		{
 			"name": "Eazao Potter",
 			"sub_path": "machine/Eazao Potter.json"
 		},
 		{
-			"name": "Eazao Potter Klipper",
-			"sub_path": "machine/Eazao Potter Klipper.json"
-		},
-		{
 			"name": "Eazao Zero",
 			"sub_path": "machine/Eazao Zero.json"
-		},
-		{
-			"name": "Eazao Zero Klipper",
-			"sub_path": "machine/Eazao Zero Klipper.json"
 		},
 		{
 			"name": "Elegoo Centauri X Ultra",
@@ -2645,72 +2521,28 @@
 			"sub_path": "machine/FlashForge Creator 2X.json"
 		},
 		{
-			"name": "FlashForge Creator 2X Klipper",
-			"sub_path": "machine/FlashForge Creator 2X Klipper.json"
-		},
-		{
 			"name": "FlashForge Creator Dual",
 			"sub_path": "machine/FlashForge Creator Dual.json"
-		},
-		{
-			"name": "FlashForge Creator Dual Klipper",
-			"sub_path": "machine/FlashForge Creator Dual Klipper.json"
-		},
-		{
-			"name": "FlashForge Creator Klipper",
-			"sub_path": "machine/FlashForge Creator Klipper.json"
 		},
 		{
 			"name": "FlashForge Creator Pro Dual",
 			"sub_path": "machine/FlashForge Creator Pro Dual.json"
 		},
 		{
-			"name": "FlashForge Creator Pro Dual Klipper",
-			"sub_path": "machine/FlashForge Creator Pro Dual Klipper.json"
-		},
-		{
 			"name": "FlashForge Creator X Dual",
 			"sub_path": "machine/FlashForge Creator X Dual.json"
-		},
-		{
-			"name": "FlashForge Creator X Dual Klipper",
-			"sub_path": "machine/FlashForge Creator X Dual Klipper.json"
 		},
 		{
 			"name": "FlashForge CreatorPro",
 			"sub_path": "machine/FlashForge CreatorPro.json"
 		},
 		{
-			"name": "FlashForge CreatorPro Klipper",
-			"sub_path": "machine/FlashForge CreatorPro Klipper.json"
-		},
-		{
 			"name": "FlashForge Finder",
 			"sub_path": "machine/FlashForge Finder.json"
 		},
 		{
-			"name": "FlashForge Finder Klipper",
-			"sub_path": "machine/FlashForge Finder Klipper.json"
-		},
-		{
-			"name": "Flashforge Adventurer 4 Series Klipper",
-			"sub_path": "machine/Flashforge Adventurer 4 Series Klipper.json"
-		},
-		{
-			"name": "Flashforge Artemis Klipper",
-			"sub_path": "machine/Flashforge Artemis Klipper.json"
-		},
-		{
-			"name": "Flashforge Guider 2s Klipper",
-			"sub_path": "machine/Flashforge Guider 2s Klipper.json"
-		},
-		{
 			"name": "Flashforge Guider II",
 			"sub_path": "machine/Flashforge Guider II.json"
-		},
-		{
-			"name": "Flashforge Guider II Klipper",
-			"sub_path": "machine/Flashforge Guider II Klipper.json"
 		},
 		{
 			"name": "Flsun QQ",
@@ -4361,88 +4193,44 @@
 			"sub_path": "machine/MakerBot Replicator 2.json"
 		},
 		{
-			"name": "MakerBot Replicator 2 Klipper",
-			"sub_path": "machine/MakerBot Replicator 2 Klipper.json"
-		},
-		{
 			"name": "MakerBot Replicator 2X",
 			"sub_path": "machine/MakerBot Replicator 2X.json"
-		},
-		{
-			"name": "MakerBot Replicator 2X Klipper",
-			"sub_path": "machine/MakerBot Replicator 2X Klipper.json"
 		},
 		{
 			"name": "MakerBot Replicator 5th Gen",
 			"sub_path": "machine/MakerBot Replicator 5th Gen.json"
 		},
 		{
-			"name": "MakerBot Replicator 5th Gen Klipper",
-			"sub_path": "machine/MakerBot Replicator 5th Gen Klipper.json"
-		},
-		{
 			"name": "MakerBot Replicator Dual",
 			"sub_path": "machine/MakerBot Replicator Dual.json"
-		},
-		{
-			"name": "MakerBot Replicator Dual Klipper",
-			"sub_path": "machine/MakerBot Replicator Dual Klipper.json"
 		},
 		{
 			"name": "MakerBot Replicator Mini",
 			"sub_path": "machine/MakerBot Replicator Mini.json"
 		},
 		{
-			"name": "MakerBot Replicator Mini Klipper",
-			"sub_path": "machine/MakerBot Replicator Mini Klipper.json"
-		},
-		{
 			"name": "MakerBot Replicator Single",
 			"sub_path": "machine/MakerBot Replicator Single.json"
-		},
-		{
-			"name": "MakerBot Replicator Single Klipper",
-			"sub_path": "machine/MakerBot Replicator Single Klipper.json"
 		},
 		{
 			"name": "MakerBot Replicator Z18",
 			"sub_path": "machine/MakerBot Replicator Z18.json"
 		},
 		{
-			"name": "MakerBot Replicator Z18 Klipper",
-			"sub_path": "machine/MakerBot Replicator Z18 Klipper.json"
-		},
-		{
 			"name": "MakerBot Replicator+",
 			"sub_path": "machine/MakerBot Replicator+.json"
-		},
-		{
-			"name": "MakerBot Replicator+ Klipper",
-			"sub_path": "machine/MakerBot Replicator+ Klipper.json"
 		},
 		{
 			"name": "MakerBot Sketch",
 			"sub_path": "machine/MakerBot Sketch.json"
 		},
 		{
-			"name": "MakerBot Sketch Klipper",
-			"sub_path": "machine/MakerBot Sketch Klipper.json"
-		},
-		{
 			"name": "MakerBot Sketch Large",
 			"sub_path": "machine/MakerBot Sketch Large.json"
 		},
 		{
-			"name": "MakerBot Sketch Large Klipper",
-			"sub_path": "machine/MakerBot Sketch Large Klipper.json"
-		},
-		{
 			"name": "MakerBot Sketch Sprint",
 			"sub_path": "machine/MakerBot Sketch Sprint.json"
-		},
-		{
-			"name": "MakerBot Sketch Sprint Klipper",
-			"sub_path": "machine/MakerBot Sketch Sprint Klipper.json"
 		},
 		{
 			"name": "MakerFarm Pegasus 12",
@@ -4981,60 +4769,28 @@
 			"sub_path": "machine/Original Prusa MINI  MINI+ Input Shaper.json"
 		},
 		{
-			"name": "Original Prusa MINI  MINI+ Input Shaper Klipper",
-			"sub_path": "machine/Original Prusa MINI  MINI+ Input Shaper Klipper.json"
-		},
-		{
-			"name": "Original Prusa MINI  MINI+ Klipper",
-			"sub_path": "machine/Original Prusa MINI  MINI+ Klipper.json"
-		},
-		{
 			"name": "Original Prusa MK3.5  MK3.5S",
 			"sub_path": "machine/Original Prusa MK3.5  MK3.5S.json"
-		},
-		{
-			"name": "Original Prusa MK3.5  MK3.5S Klipper",
-			"sub_path": "machine/Original Prusa MK3.5  MK3.5S Klipper.json"
 		},
 		{
 			"name": "Original Prusa MK3.5  MK3.5S MMU3",
 			"sub_path": "machine/Original Prusa MK3.5  MK3.5S MMU3.json"
 		},
 		{
-			"name": "Original Prusa MK3.5  MK3.5S MMU3 Klipper",
-			"sub_path": "machine/Original Prusa MK3.5  MK3.5S MMU3 Klipper.json"
-		},
-		{
 			"name": "Original Prusa MK3.9 Input Shaper",
 			"sub_path": "machine/Original Prusa MK3.9 Input Shaper.json"
-		},
-		{
-			"name": "Original Prusa MK3.9 Input Shaper Klipper",
-			"sub_path": "machine/Original Prusa MK3.9 Input Shaper Klipper.json"
 		},
 		{
 			"name": "Original Prusa MK3.9 MMU3",
 			"sub_path": "machine/Original Prusa MK3.9 MMU3.json"
 		},
 		{
-			"name": "Original Prusa MK3.9 MMU3 Klipper",
-			"sub_path": "machine/Original Prusa MK3.9 MMU3 Klipper.json"
-		},
-		{
 			"name": "Original Prusa MK3.9S",
 			"sub_path": "machine/Original Prusa MK3.9S.json"
 		},
 		{
-			"name": "Original Prusa MK3.9S Klipper",
-			"sub_path": "machine/Original Prusa MK3.9S Klipper.json"
-		},
-		{
 			"name": "Original Prusa MK3.9S MMU3",
 			"sub_path": "machine/Original Prusa MK3.9S MMU3.json"
-		},
-		{
-			"name": "Original Prusa MK3.9S MMU3 Klipper",
-			"sub_path": "machine/Original Prusa MK3.9S MMU3 Klipper.json"
 		},
 		{
 			"name": "Original Prusa MK4",
@@ -5045,36 +4801,16 @@
 			"sub_path": "machine/Original Prusa MK4 Input Shaper.json"
 		},
 		{
-			"name": "Original Prusa MK4 Input Shaper Klipper",
-			"sub_path": "machine/Original Prusa MK4 Input Shaper Klipper.json"
-		},
-		{
-			"name": "Original Prusa MK4 Klipper",
-			"sub_path": "machine/Original Prusa MK4 Klipper.json"
-		},
-		{
 			"name": "Original Prusa MK4 MMU3",
 			"sub_path": "machine/Original Prusa MK4 MMU3.json"
-		},
-		{
-			"name": "Original Prusa MK4 MMU3 Klipper",
-			"sub_path": "machine/Original Prusa MK4 MMU3 Klipper.json"
 		},
 		{
 			"name": "Original Prusa MK4S",
 			"sub_path": "machine/Original Prusa MK4S.json"
 		},
 		{
-			"name": "Original Prusa MK4S Klipper",
-			"sub_path": "machine/Original Prusa MK4S Klipper.json"
-		},
-		{
 			"name": "Original Prusa MK4S MMU3",
 			"sub_path": "machine/Original Prusa MK4S MMU3.json"
-		},
-		{
-			"name": "Original Prusa MK4S MMU3 Klipper",
-			"sub_path": "machine/Original Prusa MK4S MMU3 Klipper.json"
 		},
 		{
 			"name": "Original Prusa XL",
@@ -5089,14 +4825,6 @@
 			"sub_path": "machine/Original Prusa XL - 2T Input Shaper.json"
 		},
 		{
-			"name": "Original Prusa XL - 2T Input Shaper Klipper",
-			"sub_path": "machine/Original Prusa XL - 2T Input Shaper Klipper.json"
-		},
-		{
-			"name": "Original Prusa XL - 2T Klipper",
-			"sub_path": "machine/Original Prusa XL - 2T Klipper.json"
-		},
-		{
 			"name": "Original Prusa XL - 5T",
 			"sub_path": "machine/Original Prusa XL - 5T.json"
 		},
@@ -5105,24 +4833,8 @@
 			"sub_path": "machine/Original Prusa XL - 5T Input Shaper.json"
 		},
 		{
-			"name": "Original Prusa XL - 5T Input Shaper Klipper",
-			"sub_path": "machine/Original Prusa XL - 5T Input Shaper Klipper.json"
-		},
-		{
-			"name": "Original Prusa XL - 5T Klipper",
-			"sub_path": "machine/Original Prusa XL - 5T Klipper.json"
-		},
-		{
 			"name": "Original Prusa XL Input Shaper",
 			"sub_path": "machine/Original Prusa XL Input Shaper.json"
-		},
-		{
-			"name": "Original Prusa XL Input Shaper Klipper",
-			"sub_path": "machine/Original Prusa XL Input Shaper Klipper.json"
-		},
-		{
-			"name": "Original Prusa XL Klipper",
-			"sub_path": "machine/Original Prusa XL Klipper.json"
 		},
 		{
 			"name": "Original Prusa i3 MK2.5",
@@ -5137,10 +4849,6 @@
 			"sub_path": "machine/Original Prusa i3 MK2.5 MMU2.json"
 		},
 		{
-			"name": "Original Prusa i3 MK2.5 MMU2 Klipper",
-			"sub_path": "machine/Original Prusa i3 MK2.5 MMU2 Klipper.json"
-		},
-		{
 			"name": "Original Prusa i3 MK2.5S",
 			"sub_path": "machine/Original Prusa i3 MK2.5S.json"
 		},
@@ -5151,10 +4859,6 @@
 		{
 			"name": "Original Prusa i3 MK2.5S MMU2S",
 			"sub_path": "machine/Original Prusa i3 MK2.5S MMU2S.json"
-		},
-		{
-			"name": "Original Prusa i3 MK2.5S MMU2S Klipper",
-			"sub_path": "machine/Original Prusa i3 MK2.5S MMU2S Klipper.json"
 		},
 		{
 			"name": "Original Prusa i3 MK2S",
@@ -5169,10 +4873,6 @@
 			"sub_path": "machine/Original Prusa i3 MK2S MMU1.json"
 		},
 		{
-			"name": "Original Prusa i3 MK2S MMU1 Klipper",
-			"sub_path": "machine/Original Prusa i3 MK2S MMU1 Klipper.json"
-		},
-		{
 			"name": "Original Prusa i3 MK3",
 			"sub_path": "machine/Original Prusa i3 MK3.json"
 		},
@@ -5183,10 +4883,6 @@
 		{
 			"name": "Original Prusa i3 MK3 MMU2",
 			"sub_path": "machine/Original Prusa i3 MK3 MMU2.json"
-		},
-		{
-			"name": "Original Prusa i3 MK3 MMU2 Klipper",
-			"sub_path": "machine/Original Prusa i3 MK3 MMU2 Klipper.json"
 		},
 		{
 			"name": "Original Prusa i3 MK3S  MK3S+",
@@ -5201,16 +4897,8 @@
 			"sub_path": "machine/Original Prusa i3 MK3S  MK3S+ MMU2S.json"
 		},
 		{
-			"name": "Original Prusa i3 MK3S  MK3S+ MMU2S Klipper",
-			"sub_path": "machine/Original Prusa i3 MK3S  MK3S+ MMU2S Klipper.json"
-		},
-		{
 			"name": "Original Prusa i3 MK3S  MK3S+ MMU3",
 			"sub_path": "machine/Original Prusa i3 MK3S  MK3S+ MMU3.json"
-		},
-		{
-			"name": "Original Prusa i3 MK3S  MK3S+ MMU3 Klipper",
-			"sub_path": "machine/Original Prusa i3 MK3S  MK3S+ MMU3 Klipper.json"
 		},
 		{
 			"name": "PBR 3D Gen-I",
@@ -5393,76 +5081,24 @@
 			"sub_path": "machine/Prusa CORE One  One+  One+ Gen 2.json"
 		},
 		{
-			"name": "Prusa CORE One  One+  One+ Gen 2 Klipper",
-			"sub_path": "machine/Prusa CORE One  One+  One+ Gen 2 Klipper.json"
-		},
-		{
 			"name": "Prusa CORE One  One+  One+ Gen 2 MMU3",
 			"sub_path": "machine/Prusa CORE One  One+  One+ Gen 2 MMU3.json"
-		},
-		{
-			"name": "Prusa CORE One  One+  One+ Gen 2 MMU3 Klipper",
-			"sub_path": "machine/Prusa CORE One  One+  One+ Gen 2 MMU3 Klipper.json"
-		},
-		{
-			"name": "Prusa CORE One HF Klipper",
-			"sub_path": "machine/Prusa CORE One HF Klipper.json"
-		},
-		{
-			"name": "Prusa CORE One Klipper",
-			"sub_path": "machine/Prusa CORE One Klipper.json"
 		},
 		{
 			"name": "Prusa CORE One L  L+",
 			"sub_path": "machine/Prusa CORE One L  L+.json"
 		},
 		{
-			"name": "Prusa CORE One L  L+ Klipper",
-			"sub_path": "machine/Prusa CORE One L  L+ Klipper.json"
-		},
-		{
 			"name": "Prusa CORE One L  L+ MMU3",
 			"sub_path": "machine/Prusa CORE One L  L+ MMU3.json"
-		},
-		{
-			"name": "Prusa CORE One L  L+ MMU3 Klipper",
-			"sub_path": "machine/Prusa CORE One L  L+ MMU3 Klipper.json"
-		},
-		{
-			"name": "Prusa CORE One L HF Klipper",
-			"sub_path": "machine/Prusa CORE One L HF Klipper.json"
 		},
 		{
 			"name": "Prusa CORE One L INDX - 4T",
 			"sub_path": "machine/Prusa CORE One L INDX - 4T.json"
 		},
 		{
-			"name": "Prusa CORE One L INDX - 4T Klipper",
-			"sub_path": "machine/Prusa CORE One L INDX - 4T Klipper.json"
-		},
-		{
 			"name": "Prusa CORE One L INDX - 8T",
 			"sub_path": "machine/Prusa CORE One L INDX - 8T.json"
-		},
-		{
-			"name": "Prusa CORE One L INDX - 8T Klipper",
-			"sub_path": "machine/Prusa CORE One L INDX - 8T Klipper.json"
-		},
-		{
-			"name": "Prusa CORE One L Klipper",
-			"sub_path": "machine/Prusa CORE One L Klipper.json"
-		},
-		{
-			"name": "Prusa CORE One MMU3 Klipper",
-			"sub_path": "machine/Prusa CORE One MMU3 Klipper.json"
-		},
-		{
-			"name": "Prusa MINI IS Klipper",
-			"sub_path": "machine/Prusa MINI IS Klipper.json"
-		},
-		{
-			"name": "Prusa MINI Klipper",
-			"sub_path": "machine/Prusa MINI Klipper.json"
 		},
 		{
 			"name": "Prusa MK3",
@@ -5471,10 +5107,6 @@
 		{
 			"name": "Prusa MK3 Klipper",
 			"sub_path": "machine/Prusa MK3 Klipper.json"
-		},
-		{
-			"name": "Prusa MK3.5 Klipper",
-			"sub_path": "machine/Prusa MK3.5 Klipper.json"
 		},
 		{
 			"name": "Prusa MK3S Klipper",
@@ -5489,44 +5121,12 @@
 			"sub_path": "machine/Prusa MK3S-BigTreeTech-BTT002 Klipper.json"
 		},
 		{
-			"name": "Prusa MK4 Klipper",
-			"sub_path": "machine/Prusa MK4 Klipper.json"
-		},
-		{
-			"name": "Prusa MK4 MMU3 HF Klipper",
-			"sub_path": "machine/Prusa MK4 MMU3 HF Klipper.json"
-		},
-		{
-			"name": "Prusa MK4 MMU3 Klipper",
-			"sub_path": "machine/Prusa MK4 MMU3 Klipper.json"
-		},
-		{
-			"name": "Prusa MK4S HF Klipper",
-			"sub_path": "machine/Prusa MK4S HF Klipper.json"
-		},
-		{
-			"name": "Prusa MK4S Klipper",
-			"sub_path": "machine/Prusa MK4S Klipper.json"
-		},
-		{
-			"name": "Prusa MK4S MMU3 HF Klipper",
-			"sub_path": "machine/Prusa MK4S MMU3 HF Klipper.json"
-		},
-		{
-			"name": "Prusa MK4S MMU3 Klipper",
-			"sub_path": "machine/Prusa MK4S MMU3 Klipper.json"
-		},
-		{
 			"name": "Prusa Mini Plus",
 			"sub_path": "machine/Prusa Mini Plus.json"
 		},
 		{
 			"name": "Prusa Research Mini",
 			"sub_path": "machine/Prusa Research Mini.json"
-		},
-		{
-			"name": "Prusa Research Mini Klipper",
-			"sub_path": "machine/Prusa Research Mini Klipper.json"
 		},
 		{
 			"name": "Prusa Research i3 MK2",
@@ -5553,10 +5153,6 @@
 			"sub_path": "machine/Prusa Signature Oak Klipper.json"
 		},
 		{
-			"name": "Prusa XL Klipper",
-			"sub_path": "machine/Prusa XL Klipper.json"
-		},
-		{
 			"name": "Prusa XL+",
 			"sub_path": "machine/Prusa XL+.json"
 		},
@@ -5565,20 +5161,8 @@
 			"sub_path": "machine/Prusa XL+ 2T.json"
 		},
 		{
-			"name": "Prusa XL+ 2T Klipper",
-			"sub_path": "machine/Prusa XL+ 2T Klipper.json"
-		},
-		{
 			"name": "Prusa XL+ 5T",
 			"sub_path": "machine/Prusa XL+ 5T.json"
-		},
-		{
-			"name": "Prusa XL+ 5T Klipper",
-			"sub_path": "machine/Prusa XL+ 5T Klipper.json"
-		},
-		{
-			"name": "Prusa XL+ Klipper",
-			"sub_path": "machine/Prusa XL+ Klipper.json"
 		},
 		{
 			"name": "Prusa i3",
@@ -5615,10 +5199,6 @@
 		{
 			"name": "Prusa i3 xl",
 			"sub_path": "machine/Prusa i3 xl.json"
-		},
-		{
-			"name": "Prusa i3 xl Klipper",
-			"sub_path": "machine/Prusa i3 xl Klipper.json"
 		},
 		{
 			"name": "Prusawire",
@@ -6609,52 +6189,24 @@
 			"sub_path": "machine/Raise3D N2 Dual.json"
 		},
 		{
-			"name": "Raise3D N2 Dual Klipper",
-			"sub_path": "machine/Raise3D N2 Dual Klipper.json"
-		},
-		{
-			"name": "Raise3D N2 Klipper",
-			"sub_path": "machine/Raise3D N2 Klipper.json"
-		},
-		{
 			"name": "Raise3D N2 Plus Dual",
 			"sub_path": "machine/Raise3D N2 Plus Dual.json"
-		},
-		{
-			"name": "Raise3D N2 Plus Dual Klipper",
-			"sub_path": "machine/Raise3D N2 Plus Dual Klipper.json"
 		},
 		{
 			"name": "Raise3D N2 Plus Single",
 			"sub_path": "machine/Raise3D N2 Plus Single.json"
 		},
 		{
-			"name": "Raise3D N2 Plus Single Klipper",
-			"sub_path": "machine/Raise3D N2 Plus Single Klipper.json"
-		},
-		{
 			"name": "Raise3D N2 Single",
 			"sub_path": "machine/Raise3D N2 Single.json"
-		},
-		{
-			"name": "Raise3D N2 Single Klipper",
-			"sub_path": "machine/Raise3D N2 Single Klipper.json"
 		},
 		{
 			"name": "Raise3D T450",
 			"sub_path": "machine/Raise3D T450.json"
 		},
 		{
-			"name": "Raise3D T450 Klipper",
-			"sub_path": "machine/Raise3D T450 Klipper.json"
-		},
-		{
 			"name": "Raise3D T700",
 			"sub_path": "machine/Raise3D T700.json"
-		},
-		{
-			"name": "Raise3D T700 Klipper",
-			"sub_path": "machine/Raise3D T700 Klipper.json"
 		},
 		{
 			"name": "RapideLite RL200",
@@ -7109,10 +6661,6 @@
 			"sub_path": "machine/Sindoh 3DWOX 1.json"
 		},
 		{
-			"name": "Sindoh 3DWOX 1 Klipper",
-			"sub_path": "machine/Sindoh 3DWOX 1 Klipper.json"
-		},
-		{
 			"name": "Skriware 2",
 			"sub_path": "machine/Skriware 2.json"
 		},
@@ -7145,28 +6693,12 @@
 			"sub_path": "machine/Snapmaker 2 A150 Dual Extruder.json"
 		},
 		{
-			"name": "Snapmaker 2 A150 Dual Extruder Klipper",
-			"sub_path": "machine/Snapmaker 2 A150 Dual Extruder Klipper.json"
-		},
-		{
-			"name": "Snapmaker 2 A150 Klipper",
-			"sub_path": "machine/Snapmaker 2 A150 Klipper.json"
-		},
-		{
 			"name": "Snapmaker 2 A250",
 			"sub_path": "machine/Snapmaker 2 A250.json"
 		},
 		{
 			"name": "Snapmaker 2 A250 Dual Extruder",
 			"sub_path": "machine/Snapmaker 2 A250 Dual Extruder.json"
-		},
-		{
-			"name": "Snapmaker 2 A250 Dual Extruder Klipper",
-			"sub_path": "machine/Snapmaker 2 A250 Dual Extruder Klipper.json"
-		},
-		{
-			"name": "Snapmaker 2 A250 Klipper",
-			"sub_path": "machine/Snapmaker 2 A250 Klipper.json"
 		},
 		{
 			"name": "Snapmaker 2 A350",
@@ -7177,52 +6709,8 @@
 			"sub_path": "machine/Snapmaker 2 A350 Dual Extruder.json"
 		},
 		{
-			"name": "Snapmaker 2 A350 Dual Extruder Klipper",
-			"sub_path": "machine/Snapmaker 2 A350 Dual Extruder Klipper.json"
-		},
-		{
-			"name": "Snapmaker 2 A350 Klipper",
-			"sub_path": "machine/Snapmaker 2 A350 Klipper.json"
-		},
-		{
-			"name": "Snapmaker A250 BKit Klipper",
-			"sub_path": "machine/Snapmaker A250 BKit Klipper.json"
-		},
-		{
-			"name": "Snapmaker A250 Klipper",
-			"sub_path": "machine/Snapmaker A250 Klipper.json"
-		},
-		{
-			"name": "Snapmaker A250 QS+B Kit Klipper",
-			"sub_path": "machine/Snapmaker A250 QS+B Kit Klipper.json"
-		},
-		{
-			"name": "Snapmaker A250 QSKit Klipper",
-			"sub_path": "machine/Snapmaker A250 QSKit Klipper.json"
-		},
-		{
-			"name": "Snapmaker A350 BKit Klipper",
-			"sub_path": "machine/Snapmaker A350 BKit Klipper.json"
-		},
-		{
-			"name": "Snapmaker A350 Klipper",
-			"sub_path": "machine/Snapmaker A350 Klipper.json"
-		},
-		{
-			"name": "Snapmaker A350 QS+B Kit Klipper",
-			"sub_path": "machine/Snapmaker A350 QS+B Kit Klipper.json"
-		},
-		{
-			"name": "Snapmaker A350 QSKit Klipper",
-			"sub_path": "machine/Snapmaker A350 QSKit Klipper.json"
-		},
-		{
 			"name": "Snapmaker Original",
 			"sub_path": "machine/Snapmaker Original.json"
-		},
-		{
-			"name": "Snapmaker Original Klipper",
-			"sub_path": "machine/Snapmaker Original Klipper.json"
 		},
 		{
 			"name": "Solidoodle 2",
@@ -7363,10 +6851,6 @@
 		{
 			"name": "Sovol SV06 Plus Klipper",
 			"sub_path": "machine/Sovol SV06 Plus Klipper.json"
-		},
-		{
-			"name": "Sovol SV07 Klipper",
-			"sub_path": "machine/Sovol SV07 Klipper.json"
 		},
 		{
 			"name": "Sovol-SV01 Legacy",
@@ -7929,76 +7413,36 @@
 			"sub_path": "machine/UltiMaker Factor 4.json"
 		},
 		{
-			"name": "UltiMaker Factor 4 Klipper",
-			"sub_path": "machine/UltiMaker Factor 4 Klipper.json"
-		},
-		{
 			"name": "UltiMaker Factor 4+",
 			"sub_path": "machine/UltiMaker Factor 4+.json"
-		},
-		{
-			"name": "UltiMaker Factor 4+ Klipper",
-			"sub_path": "machine/UltiMaker Factor 4+ Klipper.json"
 		},
 		{
 			"name": "UltiMaker Method",
 			"sub_path": "machine/UltiMaker Method.json"
 		},
 		{
-			"name": "UltiMaker Method Klipper",
-			"sub_path": "machine/UltiMaker Method Klipper.json"
-		},
-		{
 			"name": "UltiMaker Method X",
 			"sub_path": "machine/UltiMaker Method X.json"
-		},
-		{
-			"name": "UltiMaker Method X Klipper",
-			"sub_path": "machine/UltiMaker Method X Klipper.json"
 		},
 		{
 			"name": "UltiMaker Method XL",
 			"sub_path": "machine/UltiMaker Method XL.json"
 		},
 		{
-			"name": "UltiMaker Method XL Klipper",
-			"sub_path": "machine/UltiMaker Method XL Klipper.json"
-		},
-		{
 			"name": "UltiMaker S3",
 			"sub_path": "machine/UltiMaker S3.json"
-		},
-		{
-			"name": "UltiMaker S3 Klipper",
-			"sub_path": "machine/UltiMaker S3 Klipper.json"
-		},
-		{
-			"name": "UltiMaker S5 Klipper",
-			"sub_path": "machine/UltiMaker S5 Klipper.json"
 		},
 		{
 			"name": "UltiMaker S6",
 			"sub_path": "machine/UltiMaker S6.json"
 		},
 		{
-			"name": "UltiMaker S6 Klipper",
-			"sub_path": "machine/UltiMaker S6 Klipper.json"
-		},
-		{
 			"name": "UltiMaker S7",
 			"sub_path": "machine/UltiMaker S7.json"
 		},
 		{
-			"name": "UltiMaker S7 Klipper",
-			"sub_path": "machine/UltiMaker S7 Klipper.json"
-		},
-		{
 			"name": "UltiMaker S8",
 			"sub_path": "machine/UltiMaker S8.json"
-		},
-		{
-			"name": "UltiMaker S8 Klipper",
-			"sub_path": "machine/UltiMaker S8 Klipper.json"
 		},
 		{
 			"name": "Ultimaker 2 Extended",
@@ -8037,24 +7481,12 @@
 			"sub_path": "machine/Ultimaker 2+ Connect.json"
 		},
 		{
-			"name": "Ultimaker 2+ Connect Klipper",
-			"sub_path": "machine/Ultimaker 2+ Connect Klipper.json"
-		},
-		{
 			"name": "Ultimaker 3",
 			"sub_path": "machine/Ultimaker 3.json"
 		},
 		{
 			"name": "Ultimaker 3 Extended",
 			"sub_path": "machine/Ultimaker 3 Extended.json"
-		},
-		{
-			"name": "Ultimaker 3 Extended Klipper",
-			"sub_path": "machine/Ultimaker 3 Extended Klipper.json"
-		},
-		{
-			"name": "Ultimaker 3 Klipper",
-			"sub_path": "machine/Ultimaker 3 Klipper.json"
 		},
 		{
 			"name": "Ultimaker Original",
@@ -8107,10 +7539,6 @@
 		{
 			"name": "Ultimaker S-line",
 			"sub_path": "machine/Ultimaker S-line.json"
-		},
-		{
-			"name": "Ultimaker S-line Klipper",
-			"sub_path": "machine/Ultimaker S-line Klipper.json"
 		},
 		{
 			"name": "Ultimaker Ultimaker2",
@@ -8249,10 +7677,6 @@
 			"sub_path": "machine/VERTEX L MMU2S.json"
 		},
 		{
-			"name": "VERTEX L MMU2S Klipper",
-			"sub_path": "machine/VERTEX L MMU2S Klipper.json"
-		},
-		{
 			"name": "VERTEX XL",
 			"sub_path": "machine/VERTEX XL.json"
 		},
@@ -8263,10 +7687,6 @@
 		{
 			"name": "VERTEX XL MMU2S",
 			"sub_path": "machine/VERTEX XL MMU2S.json"
-		},
-		{
-			"name": "VERTEX XL MMU2S Klipper",
-			"sub_path": "machine/VERTEX XL MMU2S Klipper.json"
 		},
 		{
 			"name": "VORON Switchwire Afterburner",
@@ -8529,32 +7949,16 @@
 			"sub_path": "machine/Voron2 Custom.json"
 		},
 		{
-			"name": "Voron2 Custom Klipper",
-			"sub_path": "machine/Voron2 Custom Klipper.json"
-		},
-		{
 			"name": "Voron2 StealthChanger 250",
 			"sub_path": "machine/Voron2 StealthChanger 250.json"
-		},
-		{
-			"name": "Voron2 StealthChanger 250 Klipper",
-			"sub_path": "machine/Voron2 StealthChanger 250 Klipper.json"
 		},
 		{
 			"name": "Voron2 StealthChanger 300",
 			"sub_path": "machine/Voron2 StealthChanger 300.json"
 		},
 		{
-			"name": "Voron2 StealthChanger 300 Klipper",
-			"sub_path": "machine/Voron2 StealthChanger 300 Klipper.json"
-		},
-		{
 			"name": "Voron2 StealthChanger 350",
 			"sub_path": "machine/Voron2 StealthChanger 350.json"
-		},
-		{
-			"name": "Voron2 StealthChanger 350 Klipper",
-			"sub_path": "machine/Voron2 StealthChanger 350 Klipper.json"
 		},
 		{
 			"name": "Voxelab Aquila",
@@ -8581,24 +7985,12 @@
 			"sub_path": "machine/VzBot 235.json"
 		},
 		{
-			"name": "VzBot 235 Klipper",
-			"sub_path": "machine/VzBot 235 Klipper.json"
-		},
-		{
 			"name": "VzBot 330",
 			"sub_path": "machine/VzBot 330.json"
 		},
 		{
-			"name": "VzBot 330 Klipper",
-			"sub_path": "machine/VzBot 330 Klipper.json"
-		},
-		{
 			"name": "VzBot Custom",
 			"sub_path": "machine/VzBot Custom.json"
-		},
-		{
-			"name": "VzBot Custom Klipper",
-			"sub_path": "machine/VzBot Custom Klipper.json"
 		},
 		{
 			"name": "WASP 3MT HDP",
@@ -8617,64 +8009,32 @@
 			"sub_path": "machine/WEEDO F150S.json"
 		},
 		{
-			"name": "WEEDO F150S Klipper",
-			"sub_path": "machine/WEEDO F150S Klipper.json"
-		},
-		{
 			"name": "WEEDO F152S",
 			"sub_path": "machine/WEEDO F152S.json"
-		},
-		{
-			"name": "WEEDO F152S Klipper",
-			"sub_path": "machine/WEEDO F152S Klipper.json"
 		},
 		{
 			"name": "WEEDO F370",
 			"sub_path": "machine/WEEDO F370.json"
 		},
 		{
-			"name": "WEEDO F370 Klipper",
-			"sub_path": "machine/WEEDO F370 Klipper.json"
-		},
-		{
 			"name": "WEEDO ME40",
 			"sub_path": "machine/WEEDO ME40.json"
-		},
-		{
-			"name": "WEEDO ME40 Klipper",
-			"sub_path": "machine/WEEDO ME40 Klipper.json"
 		},
 		{
 			"name": "WEEDO ME40 Lite",
 			"sub_path": "machine/WEEDO ME40 Lite.json"
 		},
 		{
-			"name": "WEEDO ME40 Lite Klipper",
-			"sub_path": "machine/WEEDO ME40 Lite Klipper.json"
-		},
-		{
 			"name": "WEEDO TINA2",
 			"sub_path": "machine/WEEDO TINA2.json"
-		},
-		{
-			"name": "WEEDO TINA2 Klipper",
-			"sub_path": "machine/WEEDO TINA2 Klipper.json"
 		},
 		{
 			"name": "WEEDO TINA2S",
 			"sub_path": "machine/WEEDO TINA2S.json"
 		},
 		{
-			"name": "WEEDO TINA2S Klipper",
-			"sub_path": "machine/WEEDO TINA2S Klipper.json"
-		},
-		{
 			"name": "WEEDO X40 V3+",
 			"sub_path": "machine/WEEDO X40 V3+.json"
-		},
-		{
-			"name": "WEEDO X40 V3+ Klipper",
-			"sub_path": "machine/WEEDO X40 V3+ Klipper.json"
 		},
 		{
 			"name": "WEEFUN TINA2",
@@ -8853,10 +8213,6 @@
 			"sub_path": "machine/Weedo X40.json"
 		},
 		{
-			"name": "Weedo X40 Klipper",
-			"sub_path": "machine/Weedo X40 Klipper.json"
-		},
-		{
 			"name": "Weistek wt150",
 			"sub_path": "machine/Weistek wt150.json"
 		},
@@ -8905,72 +8261,36 @@
 			"sub_path": "machine/XYZ daVinci Jr Pro.json"
 		},
 		{
-			"name": "XYZ daVinci Jr Pro Klipper",
-			"sub_path": "machine/XYZ daVinci Jr Pro Klipper.json"
-		},
-		{
 			"name": "XYZ daVinci Mini w",
 			"sub_path": "machine/XYZ daVinci Mini w.json"
-		},
-		{
-			"name": "XYZ daVinci Mini w Klipper",
-			"sub_path": "machine/XYZ daVinci Mini w Klipper.json"
 		},
 		{
 			"name": "XYZprinting da Vinci 1.0 Pro",
 			"sub_path": "machine/XYZprinting da Vinci 1.0 Pro.json"
 		},
 		{
-			"name": "XYZprinting da Vinci 1.0 Pro Klipper",
-			"sub_path": "machine/XYZprinting da Vinci 1.0 Pro Klipper.json"
-		},
-		{
 			"name": "XYZprinting da Vinci Jr. 1.0A Pro",
 			"sub_path": "machine/XYZprinting da Vinci Jr. 1.0A Pro.json"
-		},
-		{
-			"name": "XYZprinting da Vinci Jr. 1.0A Pro Klipper",
-			"sub_path": "machine/XYZprinting da Vinci Jr. 1.0A Pro Klipper.json"
 		},
 		{
 			"name": "XYZprinting da Vinci Jr. Pro X+",
 			"sub_path": "machine/XYZprinting da Vinci Jr. Pro X+.json"
 		},
 		{
-			"name": "XYZprinting da Vinci Jr. Pro X+ Klipper",
-			"sub_path": "machine/XYZprinting da Vinci Jr. Pro X+ Klipper.json"
-		},
-		{
 			"name": "XYZprinting da Vinci Jr. Pro Xe+",
 			"sub_path": "machine/XYZprinting da Vinci Jr. Pro Xe+.json"
-		},
-		{
-			"name": "XYZprinting da Vinci Jr. Pro Xe+ Klipper",
-			"sub_path": "machine/XYZprinting da Vinci Jr. Pro Xe+ Klipper.json"
 		},
 		{
 			"name": "XYZprinting da Vinci Jr. WiFi Pro",
 			"sub_path": "machine/XYZprinting da Vinci Jr. WiFi Pro.json"
 		},
 		{
-			"name": "XYZprinting da Vinci Jr. WiFi Pro Klipper",
-			"sub_path": "machine/XYZprinting da Vinci Jr. WiFi Pro Klipper.json"
-		},
-		{
 			"name": "XYZprinting da Vinci Pro EVO",
 			"sub_path": "machine/XYZprinting da Vinci Pro EVO.json"
 		},
 		{
-			"name": "XYZprinting da Vinci Pro EVO Klipper",
-			"sub_path": "machine/XYZprinting da Vinci Pro EVO Klipper.json"
-		},
-		{
 			"name": "XYZprinting da Vinci Super",
 			"sub_path": "machine/XYZprinting da Vinci Super.json"
-		},
-		{
-			"name": "XYZprinting da Vinci Super Klipper",
-			"sub_path": "machine/XYZprinting da Vinci Super Klipper.json"
 		},
 		{
 			"name": "Z-Bolt Classic",
@@ -9113,16 +8433,8 @@
 			"sub_path": "machine/Zortrax M200.json"
 		},
 		{
-			"name": "Zortrax M200 Klipper",
-			"sub_path": "machine/Zortrax M200 Klipper.json"
-		},
-		{
 			"name": "Zortrax M300",
 			"sub_path": "machine/Zortrax M300.json"
-		},
-		{
-			"name": "Zortrax M300 Klipper",
-			"sub_path": "machine/Zortrax M300 Klipper.json"
 		},
 		{
 			"name": "gCreate gMax",
@@ -9566,32 +8878,16 @@
 			"sub_path": "machine/Adventurer 3 0.4 nozzle.json"
 		},
 		{
-			"name": "Adventurer 3 Klipper 0.4 nozzle",
-			"sub_path": "machine/Adventurer 3 Klipper 0.4 nozzle.json"
-		},
-		{
 			"name": "Adventurer 3C 0.4 nozzle",
 			"sub_path": "machine/Adventurer 3C 0.4 nozzle.json"
-		},
-		{
-			"name": "Adventurer 3C Klipper 0.4 nozzle",
-			"sub_path": "machine/Adventurer 3C Klipper 0.4 nozzle.json"
 		},
 		{
 			"name": "Adventurer 4 0.4 nozzle",
 			"sub_path": "machine/Adventurer 4 0.4 nozzle.json"
 		},
 		{
-			"name": "Adventurer 4 Klipper 0.4 nozzle",
-			"sub_path": "machine/Adventurer 4 Klipper 0.4 nozzle.json"
-		},
-		{
 			"name": "Adventurer 4 Lite 0.4 nozzle",
 			"sub_path": "machine/Adventurer 4 Lite 0.4 nozzle.json"
-		},
-		{
-			"name": "Adventurer 4 Lite Klipper 0.4 nozzle",
-			"sub_path": "machine/Adventurer 4 Lite Klipper 0.4 nozzle.json"
 		},
 		{
 			"name": "Airwolf 3D Axiom 0.5 nozzle",
@@ -9914,10 +9210,6 @@
 			"sub_path": "machine/Anycubic Kobra 3 v2 ACE PRO 0.4 nozzle.json"
 		},
 		{
-			"name": "Anycubic Kobra 3 v2 ACE PRO Klipper 0.4 nozzle",
-			"sub_path": "machine/Anycubic Kobra 3 v2 ACE PRO Klipper 0.4 nozzle.json"
-		},
-		{
 			"name": "Anycubic Kobra Go 0.4 nozzle",
 			"sub_path": "machine/Anycubic Kobra Go 0.4 nozzle.json"
 		},
@@ -10064,10 +9356,6 @@
 		{
 			"name": "Artillery Genius Klipper 0.4 nozzle",
 			"sub_path": "machine/Artillery Genius Klipper 0.4 nozzle.json"
-		},
-		{
-			"name": "Artillery Genius Pro Klipper 0.4 nozzle",
-			"sub_path": "machine/Artillery Genius Pro Klipper 0.4 nozzle.json"
 		},
 		{
 			"name": "Artillery Hornet Klipper 0.4 nozzle",
@@ -10268,10 +9556,6 @@
 		{
 			"name": "BQ Prusa i3 Hephestos XL 0.4 nozzle",
 			"sub_path": "machine/BQ Prusa i3 Hephestos XL 0.4 nozzle.json"
-		},
-		{
-			"name": "BQ Prusa i3 Hephestos XL Klipper 0.4 nozzle",
-			"sub_path": "machine/BQ Prusa i3 Hephestos XL Klipper 0.4 nozzle.json"
 		},
 		{
 			"name": "BQ Witbox 0.4 nozzle",
@@ -10950,14 +10234,6 @@
 			"sub_path": "machine/Creality CR-10 S5 Klipper 0.4 nozzle.json"
 		},
 		{
-			"name": "Creality CR-10 Smart Klipper 0.4 nozzle",
-			"sub_path": "machine/Creality CR-10 Smart Klipper 0.4 nozzle.json"
-		},
-		{
-			"name": "Creality CR-10 Smart Pro Klipper 0.4 nozzle",
-			"sub_path": "machine/Creality CR-10 Smart Pro Klipper 0.4 nozzle.json"
-		},
-		{
 			"name": "Creality CR-10 V2 Klipper 0.4 nozzle",
 			"sub_path": "machine/Creality CR-10 V2 Klipper 0.4 nozzle.json"
 		},
@@ -11146,10 +10422,6 @@
 			"sub_path": "machine/Creality Ender-3 V3 Neo 0.4 nozzle.json"
 		},
 		{
-			"name": "Creality Ender-3 V3 SE Klipper 0.4 nozzle",
-			"sub_path": "machine/Creality Ender-3 V3 SE Klipper 0.4 nozzle.json"
-		},
-		{
 			"name": "Creality Ender-4 0.4 nozzle",
 			"sub_path": "machine/Creality Ender-4 0.4 nozzle.json"
 		},
@@ -11226,28 +10498,8 @@
 			"sub_path": "machine/Creality K1C 2025_CFS-C 0.4 nozzle.json"
 		},
 		{
-			"name": "Creality Sermoon D3 Klipper 0.4 nozzle",
-			"sub_path": "machine/Creality Sermoon D3 Klipper 0.4 nozzle.json"
-		},
-		{
-			"name": "Creality Sermoon D3 Pro Klipper 0.4 nozzle",
-			"sub_path": "machine/Creality Sermoon D3 Pro Klipper 0.4 nozzle.json"
-		},
-		{
-			"name": "Creality Sermoon V1 Klipper 0.4 nozzle",
-			"sub_path": "machine/Creality Sermoon V1 Klipper 0.4 nozzle.json"
-		},
-		{
-			"name": "Creality Sermoon V1 Pro Klipper 0.4 nozzle",
-			"sub_path": "machine/Creality Sermoon V1 Pro Klipper 0.4 nozzle.json"
-		},
-		{
 			"name": "Creality Sermoon-D1 0.4 nozzle",
 			"sub_path": "machine/Creality Sermoon-D1 0.4 nozzle.json"
-		},
-		{
-			"name": "Creality Sermoon-D1 Klipper 0.4 nozzle",
-			"sub_path": "machine/Creality Sermoon-D1 Klipper 0.4 nozzle.json"
 		},
 		{
 			"name": "Creality Sonic_Ender-3 S1 0.4 nozzle",
@@ -11406,56 +10658,28 @@
 			"sub_path": "machine/Cubicon Dual Pro-A30 0.4 nozzle.json"
 		},
 		{
-			"name": "Cubicon Dual Pro-A30 Klipper 0.4 nozzle",
-			"sub_path": "machine/Cubicon Dual Pro-A30 Klipper 0.4 nozzle.json"
-		},
-		{
 			"name": "Cubicon Single 0.4 nozzle",
 			"sub_path": "machine/Cubicon Single 0.4 nozzle.json"
-		},
-		{
-			"name": "Cubicon Single Klipper 0.4 nozzle",
-			"sub_path": "machine/Cubicon Single Klipper 0.4 nozzle.json"
 		},
 		{
 			"name": "Cubicon Single Plus 0.4 nozzle",
 			"sub_path": "machine/Cubicon Single Plus 0.4 nozzle.json"
 		},
 		{
-			"name": "Cubicon Single Plus Klipper 0.4 nozzle",
-			"sub_path": "machine/Cubicon Single Plus Klipper 0.4 nozzle.json"
-		},
-		{
 			"name": "Cubicon Style 0.4 nozzle",
 			"sub_path": "machine/Cubicon Style 0.4 nozzle.json"
-		},
-		{
-			"name": "Cubicon Style Klipper 0.4 nozzle",
-			"sub_path": "machine/Cubicon Style Klipper 0.4 nozzle.json"
 		},
 		{
 			"name": "Cubicon Style Neo-A22 0.4 nozzle",
 			"sub_path": "machine/Cubicon Style Neo-A22 0.4 nozzle.json"
 		},
 		{
-			"name": "Cubicon Style Neo-A22 Klipper 0.4 nozzle",
-			"sub_path": "machine/Cubicon Style Neo-A22 Klipper 0.4 nozzle.json"
-		},
-		{
 			"name": "Cubicon Style Neo-A31 0.4 nozzle",
 			"sub_path": "machine/Cubicon Style Neo-A31 0.4 nozzle.json"
 		},
 		{
-			"name": "Cubicon Style Neo-A31 Klipper 0.4 nozzle",
-			"sub_path": "machine/Cubicon Style Neo-A31 Klipper 0.4 nozzle.json"
-		},
-		{
 			"name": "Cubicon Style Plus-A15 0.4 nozzle",
 			"sub_path": "machine/Cubicon Style Plus-A15 0.4 nozzle.json"
-		},
-		{
-			"name": "Cubicon Style Plus-A15 Klipper 0.4 nozzle",
-			"sub_path": "machine/Cubicon Style Plus-A15 Klipper 0.4 nozzle.json"
 		},
 		{
 			"name": "D12 230 PRO M2 DIRECT Klipper 0.4 nozzle",
@@ -11810,22 +11034,6 @@
 			"sub_path": "machine/Dreamer NX 0.4 nozzle.json"
 		},
 		{
-			"name": "Dreamer NX Klipper 0.4 nozzle",
-			"sub_path": "machine/Dreamer NX Klipper 0.4 nozzle.json"
-		},
-		{
-			"name": "Dremel 3D20 Klipper 0.4 nozzle",
-			"sub_path": "machine/Dremel 3D20 Klipper 0.4 nozzle.json"
-		},
-		{
-			"name": "Dremel 3D40 Klipper 0.4 nozzle",
-			"sub_path": "machine/Dremel 3D40 Klipper 0.4 nozzle.json"
-		},
-		{
-			"name": "Dremel 3D45 Klipper 0.4 nozzle",
-			"sub_path": "machine/Dremel 3D45 Klipper 0.4 nozzle.json"
-		},
-		{
 			"name": "E2D i310 0.4 nozzle",
 			"sub_path": "machine/E2D i310 0.4 nozzle.json"
 		},
@@ -11910,40 +11118,20 @@
 			"sub_path": "machine/Eazao M500 0.4 nozzle.json"
 		},
 		{
-			"name": "Eazao M500 Klipper 0.4 nozzle",
-			"sub_path": "machine/Eazao M500 Klipper 0.4 nozzle.json"
-		},
-		{
 			"name": "Eazao M600 0.4 nozzle",
 			"sub_path": "machine/Eazao M600 0.4 nozzle.json"
-		},
-		{
-			"name": "Eazao M600 Klipper 0.4 nozzle",
-			"sub_path": "machine/Eazao M600 Klipper 0.4 nozzle.json"
 		},
 		{
 			"name": "Eazao M700 0.4 nozzle",
 			"sub_path": "machine/Eazao M700 0.4 nozzle.json"
 		},
 		{
-			"name": "Eazao M700 Klipper 0.4 nozzle",
-			"sub_path": "machine/Eazao M700 Klipper 0.4 nozzle.json"
-		},
-		{
 			"name": "Eazao Potter 0.4 nozzle",
 			"sub_path": "machine/Eazao Potter 0.4 nozzle.json"
 		},
 		{
-			"name": "Eazao Potter Klipper 0.4 nozzle",
-			"sub_path": "machine/Eazao Potter Klipper 0.4 nozzle.json"
-		},
-		{
 			"name": "Eazao Zero 0.4 nozzle",
 			"sub_path": "machine/Eazao Zero 0.4 nozzle.json"
-		},
-		{
-			"name": "Eazao Zero Klipper 0.4 nozzle",
-			"sub_path": "machine/Eazao Zero Klipper 0.4 nozzle.json"
 		},
 		{
 			"name": "Elegoo Centauri X Ultra 0.4 nozzle",
@@ -12190,72 +11378,28 @@
 			"sub_path": "machine/FlashForge Creator 2X 0.4 nozzle.json"
 		},
 		{
-			"name": "FlashForge Creator 2X Klipper 0.4 nozzle",
-			"sub_path": "machine/FlashForge Creator 2X Klipper 0.4 nozzle.json"
-		},
-		{
 			"name": "FlashForge Creator Dual 0.4 nozzle",
 			"sub_path": "machine/FlashForge Creator Dual 0.4 nozzle.json"
-		},
-		{
-			"name": "FlashForge Creator Dual Klipper 0.4 nozzle",
-			"sub_path": "machine/FlashForge Creator Dual Klipper 0.4 nozzle.json"
-		},
-		{
-			"name": "FlashForge Creator Klipper 0.4 nozzle",
-			"sub_path": "machine/FlashForge Creator Klipper 0.4 nozzle.json"
 		},
 		{
 			"name": "FlashForge Creator Pro Dual 0.4 nozzle",
 			"sub_path": "machine/FlashForge Creator Pro Dual 0.4 nozzle.json"
 		},
 		{
-			"name": "FlashForge Creator Pro Dual Klipper 0.4 nozzle",
-			"sub_path": "machine/FlashForge Creator Pro Dual Klipper 0.4 nozzle.json"
-		},
-		{
 			"name": "FlashForge Creator X Dual 0.4 nozzle",
 			"sub_path": "machine/FlashForge Creator X Dual 0.4 nozzle.json"
-		},
-		{
-			"name": "FlashForge Creator X Dual Klipper 0.4 nozzle",
-			"sub_path": "machine/FlashForge Creator X Dual Klipper 0.4 nozzle.json"
 		},
 		{
 			"name": "FlashForge CreatorPro 0.4 nozzle",
 			"sub_path": "machine/FlashForge CreatorPro 0.4 nozzle.json"
 		},
 		{
-			"name": "FlashForge CreatorPro Klipper 0.4 nozzle",
-			"sub_path": "machine/FlashForge CreatorPro Klipper 0.4 nozzle.json"
-		},
-		{
 			"name": "FlashForge Finder 0.4 nozzle",
 			"sub_path": "machine/FlashForge Finder 0.4 nozzle.json"
 		},
 		{
-			"name": "FlashForge Finder Klipper 0.4 nozzle",
-			"sub_path": "machine/FlashForge Finder Klipper 0.4 nozzle.json"
-		},
-		{
-			"name": "Flashforge Adventurer 4 Series Klipper 0.4 nozzle",
-			"sub_path": "machine/Flashforge Adventurer 4 Series Klipper 0.4 nozzle.json"
-		},
-		{
-			"name": "Flashforge Artemis Klipper 0.4 nozzle",
-			"sub_path": "machine/Flashforge Artemis Klipper 0.4 nozzle.json"
-		},
-		{
-			"name": "Flashforge Guider 2s Klipper 0.4 nozzle",
-			"sub_path": "machine/Flashforge Guider 2s Klipper 0.4 nozzle.json"
-		},
-		{
 			"name": "Flashforge Guider II 0.4 nozzle",
 			"sub_path": "machine/Flashforge Guider II 0.4 nozzle.json"
-		},
-		{
-			"name": "Flashforge Guider II Klipper 0.4 nozzle",
-			"sub_path": "machine/Flashforge Guider II Klipper 0.4 nozzle.json"
 		},
 		{
 			"name": "Flsun QQ 0.4 nozzle",
@@ -13954,88 +13098,44 @@
 			"sub_path": "machine/MakerBot Replicator 2 0.4 nozzle.json"
 		},
 		{
-			"name": "MakerBot Replicator 2 Klipper 0.4 nozzle",
-			"sub_path": "machine/MakerBot Replicator 2 Klipper 0.4 nozzle.json"
-		},
-		{
 			"name": "MakerBot Replicator 2X 0.4 nozzle",
 			"sub_path": "machine/MakerBot Replicator 2X 0.4 nozzle.json"
-		},
-		{
-			"name": "MakerBot Replicator 2X Klipper 0.4 nozzle",
-			"sub_path": "machine/MakerBot Replicator 2X Klipper 0.4 nozzle.json"
 		},
 		{
 			"name": "MakerBot Replicator 5th Gen 0.4 nozzle",
 			"sub_path": "machine/MakerBot Replicator 5th Gen 0.4 nozzle.json"
 		},
 		{
-			"name": "MakerBot Replicator 5th Gen Klipper 0.4 nozzle",
-			"sub_path": "machine/MakerBot Replicator 5th Gen Klipper 0.4 nozzle.json"
-		},
-		{
 			"name": "MakerBot Replicator Dual 0.4 nozzle",
 			"sub_path": "machine/MakerBot Replicator Dual 0.4 nozzle.json"
-		},
-		{
-			"name": "MakerBot Replicator Dual Klipper 0.4 nozzle",
-			"sub_path": "machine/MakerBot Replicator Dual Klipper 0.4 nozzle.json"
 		},
 		{
 			"name": "MakerBot Replicator Mini 0.4 nozzle",
 			"sub_path": "machine/MakerBot Replicator Mini 0.4 nozzle.json"
 		},
 		{
-			"name": "MakerBot Replicator Mini Klipper 0.4 nozzle",
-			"sub_path": "machine/MakerBot Replicator Mini Klipper 0.4 nozzle.json"
-		},
-		{
 			"name": "MakerBot Replicator Single 0.4 nozzle",
 			"sub_path": "machine/MakerBot Replicator Single 0.4 nozzle.json"
-		},
-		{
-			"name": "MakerBot Replicator Single Klipper 0.4 nozzle",
-			"sub_path": "machine/MakerBot Replicator Single Klipper 0.4 nozzle.json"
 		},
 		{
 			"name": "MakerBot Replicator Z18 0.4 nozzle",
 			"sub_path": "machine/MakerBot Replicator Z18 0.4 nozzle.json"
 		},
 		{
-			"name": "MakerBot Replicator Z18 Klipper 0.4 nozzle",
-			"sub_path": "machine/MakerBot Replicator Z18 Klipper 0.4 nozzle.json"
-		},
-		{
 			"name": "MakerBot Replicator+ 0.4 nozzle",
 			"sub_path": "machine/MakerBot Replicator+ 0.4 nozzle.json"
-		},
-		{
-			"name": "MakerBot Replicator+ Klipper 0.4 nozzle",
-			"sub_path": "machine/MakerBot Replicator+ Klipper 0.4 nozzle.json"
 		},
 		{
 			"name": "MakerBot Sketch 0.4 nozzle",
 			"sub_path": "machine/MakerBot Sketch 0.4 nozzle.json"
 		},
 		{
-			"name": "MakerBot Sketch Klipper 0.4 nozzle",
-			"sub_path": "machine/MakerBot Sketch Klipper 0.4 nozzle.json"
-		},
-		{
 			"name": "MakerBot Sketch Large 0.4 nozzle",
 			"sub_path": "machine/MakerBot Sketch Large 0.4 nozzle.json"
 		},
 		{
-			"name": "MakerBot Sketch Large Klipper 0.4 nozzle",
-			"sub_path": "machine/MakerBot Sketch Large Klipper 0.4 nozzle.json"
-		},
-		{
 			"name": "MakerBot Sketch Sprint 0.4 nozzle",
 			"sub_path": "machine/MakerBot Sketch Sprint 0.4 nozzle.json"
-		},
-		{
-			"name": "MakerBot Sketch Sprint Klipper 0.4 nozzle",
-			"sub_path": "machine/MakerBot Sketch Sprint Klipper 0.4 nozzle.json"
 		},
 		{
 			"name": "MakerFarm Pegasus 12 0.4 nozzle",
@@ -14790,60 +13890,28 @@
 			"sub_path": "machine/Original Prusa MINI  MINI+ Input Shaper 0.4 nozzle.json"
 		},
 		{
-			"name": "Original Prusa MINI  MINI+ Input Shaper Klipper 0.4 nozzle",
-			"sub_path": "machine/Original Prusa MINI  MINI+ Input Shaper Klipper 0.4 nozzle.json"
-		},
-		{
-			"name": "Original Prusa MINI  MINI+ Klipper 0.4 nozzle",
-			"sub_path": "machine/Original Prusa MINI  MINI+ Klipper 0.4 nozzle.json"
-		},
-		{
 			"name": "Original Prusa MK3.5  MK3.5S 0.4 nozzle",
 			"sub_path": "machine/Original Prusa MK3.5  MK3.5S 0.4 nozzle.json"
-		},
-		{
-			"name": "Original Prusa MK3.5  MK3.5S Klipper 0.4 nozzle",
-			"sub_path": "machine/Original Prusa MK3.5  MK3.5S Klipper 0.4 nozzle.json"
 		},
 		{
 			"name": "Original Prusa MK3.5  MK3.5S MMU3 0.4 nozzle",
 			"sub_path": "machine/Original Prusa MK3.5  MK3.5S MMU3 0.4 nozzle.json"
 		},
 		{
-			"name": "Original Prusa MK3.5  MK3.5S MMU3 Klipper 0.4 nozzle",
-			"sub_path": "machine/Original Prusa MK3.5  MK3.5S MMU3 Klipper 0.4 nozzle.json"
-		},
-		{
 			"name": "Original Prusa MK3.9 Input Shaper 0.4 nozzle",
 			"sub_path": "machine/Original Prusa MK3.9 Input Shaper 0.4 nozzle.json"
-		},
-		{
-			"name": "Original Prusa MK3.9 Input Shaper Klipper 0.4 nozzle",
-			"sub_path": "machine/Original Prusa MK3.9 Input Shaper Klipper 0.4 nozzle.json"
 		},
 		{
 			"name": "Original Prusa MK3.9 MMU3 0.4 nozzle",
 			"sub_path": "machine/Original Prusa MK3.9 MMU3 0.4 nozzle.json"
 		},
 		{
-			"name": "Original Prusa MK3.9 MMU3 Klipper 0.4 nozzle",
-			"sub_path": "machine/Original Prusa MK3.9 MMU3 Klipper 0.4 nozzle.json"
-		},
-		{
 			"name": "Original Prusa MK3.9S 0.4 nozzle",
 			"sub_path": "machine/Original Prusa MK3.9S 0.4 nozzle.json"
 		},
 		{
-			"name": "Original Prusa MK3.9S Klipper 0.4 nozzle",
-			"sub_path": "machine/Original Prusa MK3.9S Klipper 0.4 nozzle.json"
-		},
-		{
 			"name": "Original Prusa MK3.9S MMU3 0.4 nozzle",
 			"sub_path": "machine/Original Prusa MK3.9S MMU3 0.4 nozzle.json"
-		},
-		{
-			"name": "Original Prusa MK3.9S MMU3 Klipper 0.4 nozzle",
-			"sub_path": "machine/Original Prusa MK3.9S MMU3 Klipper 0.4 nozzle.json"
 		},
 		{
 			"name": "Original Prusa MK4 0.4 nozzle",
@@ -14854,36 +13922,16 @@
 			"sub_path": "machine/Original Prusa MK4 Input Shaper 0.4 nozzle.json"
 		},
 		{
-			"name": "Original Prusa MK4 Input Shaper Klipper 0.4 nozzle",
-			"sub_path": "machine/Original Prusa MK4 Input Shaper Klipper 0.4 nozzle.json"
-		},
-		{
-			"name": "Original Prusa MK4 Klipper 0.4 nozzle",
-			"sub_path": "machine/Original Prusa MK4 Klipper 0.4 nozzle.json"
-		},
-		{
 			"name": "Original Prusa MK4 MMU3 0.4 nozzle",
 			"sub_path": "machine/Original Prusa MK4 MMU3 0.4 nozzle.json"
-		},
-		{
-			"name": "Original Prusa MK4 MMU3 Klipper 0.4 nozzle",
-			"sub_path": "machine/Original Prusa MK4 MMU3 Klipper 0.4 nozzle.json"
 		},
 		{
 			"name": "Original Prusa MK4S 0.4 nozzle",
 			"sub_path": "machine/Original Prusa MK4S 0.4 nozzle.json"
 		},
 		{
-			"name": "Original Prusa MK4S Klipper 0.4 nozzle",
-			"sub_path": "machine/Original Prusa MK4S Klipper 0.4 nozzle.json"
-		},
-		{
 			"name": "Original Prusa MK4S MMU3 0.4 nozzle",
 			"sub_path": "machine/Original Prusa MK4S MMU3 0.4 nozzle.json"
-		},
-		{
-			"name": "Original Prusa MK4S MMU3 Klipper 0.4 nozzle",
-			"sub_path": "machine/Original Prusa MK4S MMU3 Klipper 0.4 nozzle.json"
 		},
 		{
 			"name": "Original Prusa XL - 2T 0.4 nozzle",
@@ -14894,14 +13942,6 @@
 			"sub_path": "machine/Original Prusa XL - 2T Input Shaper 0.4 nozzle.json"
 		},
 		{
-			"name": "Original Prusa XL - 2T Input Shaper Klipper 0.4 nozzle",
-			"sub_path": "machine/Original Prusa XL - 2T Input Shaper Klipper 0.4 nozzle.json"
-		},
-		{
-			"name": "Original Prusa XL - 2T Klipper 0.4 nozzle",
-			"sub_path": "machine/Original Prusa XL - 2T Klipper 0.4 nozzle.json"
-		},
-		{
 			"name": "Original Prusa XL - 5T 0.4 nozzle",
 			"sub_path": "machine/Original Prusa XL - 5T 0.4 nozzle.json"
 		},
@@ -14910,28 +13950,12 @@
 			"sub_path": "machine/Original Prusa XL - 5T Input Shaper 0.4 nozzle.json"
 		},
 		{
-			"name": "Original Prusa XL - 5T Input Shaper Klipper 0.4 nozzle",
-			"sub_path": "machine/Original Prusa XL - 5T Input Shaper Klipper 0.4 nozzle.json"
-		},
-		{
-			"name": "Original Prusa XL - 5T Klipper 0.4 nozzle",
-			"sub_path": "machine/Original Prusa XL - 5T Klipper 0.4 nozzle.json"
-		},
-		{
 			"name": "Original Prusa XL 0.4 nozzle",
 			"sub_path": "machine/Original Prusa XL 0.4 nozzle.json"
 		},
 		{
 			"name": "Original Prusa XL Input Shaper 0.4 nozzle",
 			"sub_path": "machine/Original Prusa XL Input Shaper 0.4 nozzle.json"
-		},
-		{
-			"name": "Original Prusa XL Input Shaper Klipper 0.4 nozzle",
-			"sub_path": "machine/Original Prusa XL Input Shaper Klipper 0.4 nozzle.json"
-		},
-		{
-			"name": "Original Prusa XL Klipper 0.4 nozzle",
-			"sub_path": "machine/Original Prusa XL Klipper 0.4 nozzle.json"
 		},
 		{
 			"name": "Original Prusa i3 MK2.5 0.4 nozzle",
@@ -14946,10 +13970,6 @@
 			"sub_path": "machine/Original Prusa i3 MK2.5 MMU2 0.4 nozzle.json"
 		},
 		{
-			"name": "Original Prusa i3 MK2.5 MMU2 Klipper 0.4 nozzle",
-			"sub_path": "machine/Original Prusa i3 MK2.5 MMU2 Klipper 0.4 nozzle.json"
-		},
-		{
 			"name": "Original Prusa i3 MK2.5S 0.4 nozzle",
 			"sub_path": "machine/Original Prusa i3 MK2.5S 0.4 nozzle.json"
 		},
@@ -14960,10 +13980,6 @@
 		{
 			"name": "Original Prusa i3 MK2.5S MMU2S 0.4 nozzle",
 			"sub_path": "machine/Original Prusa i3 MK2.5S MMU2S 0.4 nozzle.json"
-		},
-		{
-			"name": "Original Prusa i3 MK2.5S MMU2S Klipper 0.4 nozzle",
-			"sub_path": "machine/Original Prusa i3 MK2.5S MMU2S Klipper 0.4 nozzle.json"
 		},
 		{
 			"name": "Original Prusa i3 MK2S 0.4 nozzle",
@@ -14978,10 +13994,6 @@
 			"sub_path": "machine/Original Prusa i3 MK2S MMU1 0.4 nozzle.json"
 		},
 		{
-			"name": "Original Prusa i3 MK2S MMU1 Klipper 0.4 nozzle",
-			"sub_path": "machine/Original Prusa i3 MK2S MMU1 Klipper 0.4 nozzle.json"
-		},
-		{
 			"name": "Original Prusa i3 MK3 0.4 nozzle",
 			"sub_path": "machine/Original Prusa i3 MK3 0.4 nozzle.json"
 		},
@@ -14992,10 +14004,6 @@
 		{
 			"name": "Original Prusa i3 MK3 MMU2 0.4 nozzle",
 			"sub_path": "machine/Original Prusa i3 MK3 MMU2 0.4 nozzle.json"
-		},
-		{
-			"name": "Original Prusa i3 MK3 MMU2 Klipper 0.4 nozzle",
-			"sub_path": "machine/Original Prusa i3 MK3 MMU2 Klipper 0.4 nozzle.json"
 		},
 		{
 			"name": "Original Prusa i3 MK3S  MK3S+ 0.4 nozzle",
@@ -15010,16 +14018,8 @@
 			"sub_path": "machine/Original Prusa i3 MK3S  MK3S+ MMU2S 0.4 nozzle.json"
 		},
 		{
-			"name": "Original Prusa i3 MK3S  MK3S+ MMU2S Klipper 0.4 nozzle",
-			"sub_path": "machine/Original Prusa i3 MK3S  MK3S+ MMU2S Klipper 0.4 nozzle.json"
-		},
-		{
 			"name": "Original Prusa i3 MK3S  MK3S+ MMU3 0.4 nozzle",
 			"sub_path": "machine/Original Prusa i3 MK3S  MK3S+ MMU3 0.4 nozzle.json"
-		},
-		{
-			"name": "Original Prusa i3 MK3S  MK3S+ MMU3 Klipper 0.4 nozzle",
-			"sub_path": "machine/Original Prusa i3 MK3S  MK3S+ MMU3 Klipper 0.4 nozzle.json"
 		},
 		{
 			"name": "PBR 3D Gen-I 0.4 nozzle",
@@ -15202,76 +14202,24 @@
 			"sub_path": "machine/Prusa CORE One  One+  One+ Gen 2 0.4 nozzle.json"
 		},
 		{
-			"name": "Prusa CORE One  One+  One+ Gen 2 Klipper 0.4 nozzle",
-			"sub_path": "machine/Prusa CORE One  One+  One+ Gen 2 Klipper 0.4 nozzle.json"
-		},
-		{
 			"name": "Prusa CORE One  One+  One+ Gen 2 MMU3 0.4 nozzle",
 			"sub_path": "machine/Prusa CORE One  One+  One+ Gen 2 MMU3 0.4 nozzle.json"
-		},
-		{
-			"name": "Prusa CORE One  One+  One+ Gen 2 MMU3 Klipper 0.4 nozzle",
-			"sub_path": "machine/Prusa CORE One  One+  One+ Gen 2 MMU3 Klipper 0.4 nozzle.json"
-		},
-		{
-			"name": "Prusa CORE One HF Klipper 0.4 nozzle",
-			"sub_path": "machine/Prusa CORE One HF Klipper 0.4 nozzle.json"
-		},
-		{
-			"name": "Prusa CORE One Klipper 0.4 nozzle",
-			"sub_path": "machine/Prusa CORE One Klipper 0.4 nozzle.json"
 		},
 		{
 			"name": "Prusa CORE One L  L+ 0.4 nozzle",
 			"sub_path": "machine/Prusa CORE One L  L+ 0.4 nozzle.json"
 		},
 		{
-			"name": "Prusa CORE One L  L+ Klipper 0.4 nozzle",
-			"sub_path": "machine/Prusa CORE One L  L+ Klipper 0.4 nozzle.json"
-		},
-		{
 			"name": "Prusa CORE One L  L+ MMU3 0.4 nozzle",
 			"sub_path": "machine/Prusa CORE One L  L+ MMU3 0.4 nozzle.json"
-		},
-		{
-			"name": "Prusa CORE One L  L+ MMU3 Klipper 0.4 nozzle",
-			"sub_path": "machine/Prusa CORE One L  L+ MMU3 Klipper 0.4 nozzle.json"
-		},
-		{
-			"name": "Prusa CORE One L HF Klipper 0.4 nozzle",
-			"sub_path": "machine/Prusa CORE One L HF Klipper 0.4 nozzle.json"
 		},
 		{
 			"name": "Prusa CORE One L INDX - 4T 0.4 nozzle",
 			"sub_path": "machine/Prusa CORE One L INDX - 4T 0.4 nozzle.json"
 		},
 		{
-			"name": "Prusa CORE One L INDX - 4T Klipper 0.4 nozzle",
-			"sub_path": "machine/Prusa CORE One L INDX - 4T Klipper 0.4 nozzle.json"
-		},
-		{
 			"name": "Prusa CORE One L INDX - 8T 0.4 nozzle",
 			"sub_path": "machine/Prusa CORE One L INDX - 8T 0.4 nozzle.json"
-		},
-		{
-			"name": "Prusa CORE One L INDX - 8T Klipper 0.4 nozzle",
-			"sub_path": "machine/Prusa CORE One L INDX - 8T Klipper 0.4 nozzle.json"
-		},
-		{
-			"name": "Prusa CORE One L Klipper 0.4 nozzle",
-			"sub_path": "machine/Prusa CORE One L Klipper 0.4 nozzle.json"
-		},
-		{
-			"name": "Prusa CORE One MMU3 Klipper 0.4 nozzle",
-			"sub_path": "machine/Prusa CORE One MMU3 Klipper 0.4 nozzle.json"
-		},
-		{
-			"name": "Prusa MINI IS Klipper 0.4 nozzle",
-			"sub_path": "machine/Prusa MINI IS Klipper 0.4 nozzle.json"
-		},
-		{
-			"name": "Prusa MINI Klipper 0.4 nozzle",
-			"sub_path": "machine/Prusa MINI Klipper 0.4 nozzle.json"
 		},
 		{
 			"name": "Prusa MK3 0.4 nozzle",
@@ -15280,10 +14228,6 @@
 		{
 			"name": "Prusa MK3 Klipper 0.4 nozzle",
 			"sub_path": "machine/Prusa MK3 Klipper 0.4 nozzle.json"
-		},
-		{
-			"name": "Prusa MK3.5 Klipper 0.4 nozzle",
-			"sub_path": "machine/Prusa MK3.5 Klipper 0.4 nozzle.json"
 		},
 		{
 			"name": "Prusa MK3S Klipper 0.4 nozzle",
@@ -15298,44 +14242,12 @@
 			"sub_path": "machine/Prusa MK3S-BigTreeTech-BTT002 Klipper 0.4 nozzle.json"
 		},
 		{
-			"name": "Prusa MK4 Klipper 0.4 nozzle",
-			"sub_path": "machine/Prusa MK4 Klipper 0.4 nozzle.json"
-		},
-		{
-			"name": "Prusa MK4 MMU3 HF Klipper 0.4 nozzle",
-			"sub_path": "machine/Prusa MK4 MMU3 HF Klipper 0.4 nozzle.json"
-		},
-		{
-			"name": "Prusa MK4 MMU3 Klipper 0.4 nozzle",
-			"sub_path": "machine/Prusa MK4 MMU3 Klipper 0.4 nozzle.json"
-		},
-		{
-			"name": "Prusa MK4S HF Klipper 0.4 nozzle",
-			"sub_path": "machine/Prusa MK4S HF Klipper 0.4 nozzle.json"
-		},
-		{
-			"name": "Prusa MK4S Klipper 0.4 nozzle",
-			"sub_path": "machine/Prusa MK4S Klipper 0.4 nozzle.json"
-		},
-		{
-			"name": "Prusa MK4S MMU3 HF Klipper 0.4 nozzle",
-			"sub_path": "machine/Prusa MK4S MMU3 HF Klipper 0.4 nozzle.json"
-		},
-		{
-			"name": "Prusa MK4S MMU3 Klipper 0.4 nozzle",
-			"sub_path": "machine/Prusa MK4S MMU3 Klipper 0.4 nozzle.json"
-		},
-		{
 			"name": "Prusa Mini Plus 0.4 nozzle",
 			"sub_path": "machine/Prusa Mini Plus 0.4 nozzle.json"
 		},
 		{
 			"name": "Prusa Research Mini 0.4 nozzle",
 			"sub_path": "machine/Prusa Research Mini 0.4 nozzle.json"
-		},
-		{
-			"name": "Prusa Research Mini Klipper 0.4 nozzle",
-			"sub_path": "machine/Prusa Research Mini Klipper 0.4 nozzle.json"
 		},
 		{
 			"name": "Prusa Research i3 MK2 0.4 nozzle",
@@ -15362,10 +14274,6 @@
 			"sub_path": "machine/Prusa Signature Oak Klipper 0.4 nozzle.json"
 		},
 		{
-			"name": "Prusa XL Klipper 0.4 nozzle",
-			"sub_path": "machine/Prusa XL Klipper 0.4 nozzle.json"
-		},
-		{
 			"name": "Prusa XL+ 0.4 nozzle",
 			"sub_path": "machine/Prusa XL+ 0.4 nozzle.json"
 		},
@@ -15374,20 +14282,8 @@
 			"sub_path": "machine/Prusa XL+ 2T 0.4 nozzle.json"
 		},
 		{
-			"name": "Prusa XL+ 2T Klipper 0.4 nozzle",
-			"sub_path": "machine/Prusa XL+ 2T Klipper 0.4 nozzle.json"
-		},
-		{
 			"name": "Prusa XL+ 5T 0.4 nozzle",
 			"sub_path": "machine/Prusa XL+ 5T 0.4 nozzle.json"
-		},
-		{
-			"name": "Prusa XL+ 5T Klipper 0.4 nozzle",
-			"sub_path": "machine/Prusa XL+ 5T Klipper 0.4 nozzle.json"
-		},
-		{
-			"name": "Prusa XL+ Klipper 0.4 nozzle",
-			"sub_path": "machine/Prusa XL+ Klipper 0.4 nozzle.json"
 		},
 		{
 			"name": "Prusa i3 0.4 nozzle",
@@ -15424,10 +14320,6 @@
 		{
 			"name": "Prusa i3 xl 0.4 nozzle",
 			"sub_path": "machine/Prusa i3 xl 0.4 nozzle.json"
-		},
-		{
-			"name": "Prusa i3 xl Klipper 0.4 nozzle",
-			"sub_path": "machine/Prusa i3 xl Klipper 0.4 nozzle.json"
 		},
 		{
 			"name": "Prusawire 0.4 nozzle",
@@ -16418,44 +15310,20 @@
 			"sub_path": "machine/Raise3D N2 Dual 0.4 nozzle.json"
 		},
 		{
-			"name": "Raise3D N2 Dual Klipper 0.4 nozzle",
-			"sub_path": "machine/Raise3D N2 Dual Klipper 0.4 nozzle.json"
-		},
-		{
-			"name": "Raise3D N2 Klipper 0.4 nozzle",
-			"sub_path": "machine/Raise3D N2 Klipper 0.4 nozzle.json"
-		},
-		{
 			"name": "Raise3D N2 Plus Dual 0.4 nozzle",
 			"sub_path": "machine/Raise3D N2 Plus Dual 0.4 nozzle.json"
-		},
-		{
-			"name": "Raise3D N2 Plus Dual Klipper 0.4 nozzle",
-			"sub_path": "machine/Raise3D N2 Plus Dual Klipper 0.4 nozzle.json"
 		},
 		{
 			"name": "Raise3D N2 Plus Single 0.4 nozzle",
 			"sub_path": "machine/Raise3D N2 Plus Single 0.4 nozzle.json"
 		},
 		{
-			"name": "Raise3D N2 Plus Single Klipper 0.4 nozzle",
-			"sub_path": "machine/Raise3D N2 Plus Single Klipper 0.4 nozzle.json"
-		},
-		{
 			"name": "Raise3D N2 Single 0.4 nozzle",
 			"sub_path": "machine/Raise3D N2 Single 0.4 nozzle.json"
 		},
 		{
-			"name": "Raise3D N2 Single Klipper 0.4 nozzle",
-			"sub_path": "machine/Raise3D N2 Single Klipper 0.4 nozzle.json"
-		},
-		{
 			"name": "Raise3D T450 0.4 nozzle",
 			"sub_path": "machine/Raise3D T450 0.4 nozzle.json"
-		},
-		{
-			"name": "Raise3D T450 Klipper 0.4 nozzle",
-			"sub_path": "machine/Raise3D T450 Klipper 0.4 nozzle.json"
 		},
 		{
 			"name": "Raise3D T700 0.4 nozzle",
@@ -16472,22 +15340,6 @@
 		{
 			"name": "Raise3D T700 1 nozzle",
 			"sub_path": "machine/Raise3D T700 1 nozzle.json"
-		},
-		{
-			"name": "Raise3D T700 Klipper 0.4 nozzle",
-			"sub_path": "machine/Raise3D T700 Klipper 0.4 nozzle.json"
-		},
-		{
-			"name": "Raise3D T700 Klipper 0.6 nozzle",
-			"sub_path": "machine/Raise3D T700 Klipper 0.6 nozzle.json"
-		},
-		{
-			"name": "Raise3D T700 Klipper 0.8 nozzle",
-			"sub_path": "machine/Raise3D T700 Klipper 0.8 nozzle.json"
-		},
-		{
-			"name": "Raise3D T700 Klipper 1 nozzle",
-			"sub_path": "machine/Raise3D T700 Klipper 1 nozzle.json"
 		},
 		{
 			"name": "RapideLite RL200 0.4 nozzle",
@@ -16954,10 +15806,6 @@
 			"sub_path": "machine/Sindoh 3DWOX 1 0.4 nozzle.json"
 		},
 		{
-			"name": "Sindoh 3DWOX 1 Klipper 0.4 nozzle",
-			"sub_path": "machine/Sindoh 3DWOX 1 Klipper 0.4 nozzle.json"
-		},
-		{
 			"name": "Skriware 2 0.4 nozzle",
 			"sub_path": "machine/Skriware 2 0.4 nozzle.json"
 		},
@@ -16990,28 +15838,12 @@
 			"sub_path": "machine/Snapmaker 2 A150 Dual Extruder 0.4 nozzle.json"
 		},
 		{
-			"name": "Snapmaker 2 A150 Dual Extruder Klipper 0.4 nozzle",
-			"sub_path": "machine/Snapmaker 2 A150 Dual Extruder Klipper 0.4 nozzle.json"
-		},
-		{
-			"name": "Snapmaker 2 A150 Klipper 0.4 nozzle",
-			"sub_path": "machine/Snapmaker 2 A150 Klipper 0.4 nozzle.json"
-		},
-		{
 			"name": "Snapmaker 2 A250 0.4 nozzle",
 			"sub_path": "machine/Snapmaker 2 A250 0.4 nozzle.json"
 		},
 		{
 			"name": "Snapmaker 2 A250 Dual Extruder 0.4 nozzle",
 			"sub_path": "machine/Snapmaker 2 A250 Dual Extruder 0.4 nozzle.json"
-		},
-		{
-			"name": "Snapmaker 2 A250 Dual Extruder Klipper 0.4 nozzle",
-			"sub_path": "machine/Snapmaker 2 A250 Dual Extruder Klipper 0.4 nozzle.json"
-		},
-		{
-			"name": "Snapmaker 2 A250 Klipper 0.4 nozzle",
-			"sub_path": "machine/Snapmaker 2 A250 Klipper 0.4 nozzle.json"
 		},
 		{
 			"name": "Snapmaker 2 A350 0.4 nozzle",
@@ -17022,52 +15854,8 @@
 			"sub_path": "machine/Snapmaker 2 A350 Dual Extruder 0.4 nozzle.json"
 		},
 		{
-			"name": "Snapmaker 2 A350 Dual Extruder Klipper 0.4 nozzle",
-			"sub_path": "machine/Snapmaker 2 A350 Dual Extruder Klipper 0.4 nozzle.json"
-		},
-		{
-			"name": "Snapmaker 2 A350 Klipper 0.4 nozzle",
-			"sub_path": "machine/Snapmaker 2 A350 Klipper 0.4 nozzle.json"
-		},
-		{
-			"name": "Snapmaker A250 BKit Klipper 0.4 nozzle",
-			"sub_path": "machine/Snapmaker A250 BKit Klipper 0.4 nozzle.json"
-		},
-		{
-			"name": "Snapmaker A250 Klipper 0.4 nozzle",
-			"sub_path": "machine/Snapmaker A250 Klipper 0.4 nozzle.json"
-		},
-		{
-			"name": "Snapmaker A250 QS+B Kit Klipper 0.4 nozzle",
-			"sub_path": "machine/Snapmaker A250 QS+B Kit Klipper 0.4 nozzle.json"
-		},
-		{
-			"name": "Snapmaker A250 QSKit Klipper 0.4 nozzle",
-			"sub_path": "machine/Snapmaker A250 QSKit Klipper 0.4 nozzle.json"
-		},
-		{
-			"name": "Snapmaker A350 BKit Klipper 0.4 nozzle",
-			"sub_path": "machine/Snapmaker A350 BKit Klipper 0.4 nozzle.json"
-		},
-		{
-			"name": "Snapmaker A350 Klipper 0.4 nozzle",
-			"sub_path": "machine/Snapmaker A350 Klipper 0.4 nozzle.json"
-		},
-		{
-			"name": "Snapmaker A350 QS+B Kit Klipper 0.4 nozzle",
-			"sub_path": "machine/Snapmaker A350 QS+B Kit Klipper 0.4 nozzle.json"
-		},
-		{
-			"name": "Snapmaker A350 QSKit Klipper 0.4 nozzle",
-			"sub_path": "machine/Snapmaker A350 QSKit Klipper 0.4 nozzle.json"
-		},
-		{
 			"name": "Snapmaker Original 0.4 nozzle",
 			"sub_path": "machine/Snapmaker Original 0.4 nozzle.json"
-		},
-		{
-			"name": "Snapmaker Original Klipper 0.4 nozzle",
-			"sub_path": "machine/Snapmaker Original Klipper 0.4 nozzle.json"
 		},
 		{
 			"name": "Solidoodle 2 0.4 nozzle",
@@ -17208,10 +15996,6 @@
 		{
 			"name": "Sovol SV06 Plus Klipper 0.4 nozzle",
 			"sub_path": "machine/Sovol SV06 Plus Klipper 0.4 nozzle.json"
-		},
-		{
-			"name": "Sovol SV07 Klipper 0.4 nozzle",
-			"sub_path": "machine/Sovol SV07 Klipper 0.4 nozzle.json"
 		},
 		{
 			"name": "Sovol-SV01 Legacy 0.4 nozzle",
@@ -17798,76 +16582,36 @@
 			"sub_path": "machine/UltiMaker Factor 4 0.4 nozzle.json"
 		},
 		{
-			"name": "UltiMaker Factor 4 Klipper 0.4 nozzle",
-			"sub_path": "machine/UltiMaker Factor 4 Klipper 0.4 nozzle.json"
-		},
-		{
 			"name": "UltiMaker Factor 4+ 0.4 nozzle",
 			"sub_path": "machine/UltiMaker Factor 4+ 0.4 nozzle.json"
-		},
-		{
-			"name": "UltiMaker Factor 4+ Klipper 0.4 nozzle",
-			"sub_path": "machine/UltiMaker Factor 4+ Klipper 0.4 nozzle.json"
 		},
 		{
 			"name": "UltiMaker Method 0.4 nozzle",
 			"sub_path": "machine/UltiMaker Method 0.4 nozzle.json"
 		},
 		{
-			"name": "UltiMaker Method Klipper 0.4 nozzle",
-			"sub_path": "machine/UltiMaker Method Klipper 0.4 nozzle.json"
-		},
-		{
 			"name": "UltiMaker Method X 0.4 nozzle",
 			"sub_path": "machine/UltiMaker Method X 0.4 nozzle.json"
-		},
-		{
-			"name": "UltiMaker Method X Klipper 0.4 nozzle",
-			"sub_path": "machine/UltiMaker Method X Klipper 0.4 nozzle.json"
 		},
 		{
 			"name": "UltiMaker Method XL 0.4 nozzle",
 			"sub_path": "machine/UltiMaker Method XL 0.4 nozzle.json"
 		},
 		{
-			"name": "UltiMaker Method XL Klipper 0.4 nozzle",
-			"sub_path": "machine/UltiMaker Method XL Klipper 0.4 nozzle.json"
-		},
-		{
 			"name": "UltiMaker S3 0.4 nozzle",
 			"sub_path": "machine/UltiMaker S3 0.4 nozzle.json"
-		},
-		{
-			"name": "UltiMaker S3 Klipper 0.4 nozzle",
-			"sub_path": "machine/UltiMaker S3 Klipper 0.4 nozzle.json"
-		},
-		{
-			"name": "UltiMaker S5 Klipper 0.4 nozzle",
-			"sub_path": "machine/UltiMaker S5 Klipper 0.4 nozzle.json"
 		},
 		{
 			"name": "UltiMaker S6 0.4 nozzle",
 			"sub_path": "machine/UltiMaker S6 0.4 nozzle.json"
 		},
 		{
-			"name": "UltiMaker S6 Klipper 0.4 nozzle",
-			"sub_path": "machine/UltiMaker S6 Klipper 0.4 nozzle.json"
-		},
-		{
 			"name": "UltiMaker S7 0.4 nozzle",
 			"sub_path": "machine/UltiMaker S7 0.4 nozzle.json"
 		},
 		{
-			"name": "UltiMaker S7 Klipper 0.4 nozzle",
-			"sub_path": "machine/UltiMaker S7 Klipper 0.4 nozzle.json"
-		},
-		{
 			"name": "UltiMaker S8 0.4 nozzle",
 			"sub_path": "machine/UltiMaker S8 0.4 nozzle.json"
-		},
-		{
-			"name": "UltiMaker S8 Klipper 0.4 nozzle",
-			"sub_path": "machine/UltiMaker S8 Klipper 0.4 nozzle.json"
 		},
 		{
 			"name": "Ultimaker 2 Extended 0.4 nozzle",
@@ -17906,24 +16650,12 @@
 			"sub_path": "machine/Ultimaker 2+ Connect 0.4 nozzle.json"
 		},
 		{
-			"name": "Ultimaker 2+ Connect Klipper 0.4 nozzle",
-			"sub_path": "machine/Ultimaker 2+ Connect Klipper 0.4 nozzle.json"
-		},
-		{
 			"name": "Ultimaker 3 0.4 nozzle",
 			"sub_path": "machine/Ultimaker 3 0.4 nozzle.json"
 		},
 		{
 			"name": "Ultimaker 3 Extended 0.4 nozzle",
 			"sub_path": "machine/Ultimaker 3 Extended 0.4 nozzle.json"
-		},
-		{
-			"name": "Ultimaker 3 Extended Klipper 0.4 nozzle",
-			"sub_path": "machine/Ultimaker 3 Extended Klipper 0.4 nozzle.json"
-		},
-		{
-			"name": "Ultimaker 3 Klipper 0.4 nozzle",
-			"sub_path": "machine/Ultimaker 3 Klipper 0.4 nozzle.json"
 		},
 		{
 			"name": "Ultimaker Original 0.4 nozzle",
@@ -17976,10 +16708,6 @@
 		{
 			"name": "Ultimaker S-line 0.4 nozzle",
 			"sub_path": "machine/Ultimaker S-line 0.4 nozzle.json"
-		},
-		{
-			"name": "Ultimaker S-line Klipper 0.4 nozzle",
-			"sub_path": "machine/Ultimaker S-line Klipper 0.4 nozzle.json"
 		},
 		{
 			"name": "Ultimaker Ultimaker2 0.4 nozzle",
@@ -18118,10 +16846,6 @@
 			"sub_path": "machine/VERTEX L MMU2S 0.4 nozzle.json"
 		},
 		{
-			"name": "VERTEX L MMU2S Klipper 0.4 nozzle",
-			"sub_path": "machine/VERTEX L MMU2S Klipper 0.4 nozzle.json"
-		},
-		{
 			"name": "VERTEX XL 0.4 nozzle",
 			"sub_path": "machine/VERTEX XL 0.4 nozzle.json"
 		},
@@ -18132,10 +16856,6 @@
 		{
 			"name": "VERTEX XL MMU2S 0.4 nozzle",
 			"sub_path": "machine/VERTEX XL MMU2S 0.4 nozzle.json"
-		},
-		{
-			"name": "VERTEX XL MMU2S Klipper 0.4 nozzle",
-			"sub_path": "machine/VERTEX XL MMU2S Klipper 0.4 nozzle.json"
 		},
 		{
 			"name": "VORON Switchwire Afterburner 0.4 nozzle",
@@ -18398,32 +17118,16 @@
 			"sub_path": "machine/Voron2 Custom 0.4 nozzle.json"
 		},
 		{
-			"name": "Voron2 Custom Klipper 0.4 nozzle",
-			"sub_path": "machine/Voron2 Custom Klipper 0.4 nozzle.json"
-		},
-		{
 			"name": "Voron2 StealthChanger 250 0.4 nozzle",
 			"sub_path": "machine/Voron2 StealthChanger 250 0.4 nozzle.json"
-		},
-		{
-			"name": "Voron2 StealthChanger 250 Klipper 0.4 nozzle",
-			"sub_path": "machine/Voron2 StealthChanger 250 Klipper 0.4 nozzle.json"
 		},
 		{
 			"name": "Voron2 StealthChanger 300 0.4 nozzle",
 			"sub_path": "machine/Voron2 StealthChanger 300 0.4 nozzle.json"
 		},
 		{
-			"name": "Voron2 StealthChanger 300 Klipper 0.4 nozzle",
-			"sub_path": "machine/Voron2 StealthChanger 300 Klipper 0.4 nozzle.json"
-		},
-		{
 			"name": "Voron2 StealthChanger 350 0.4 nozzle",
 			"sub_path": "machine/Voron2 StealthChanger 350 0.4 nozzle.json"
-		},
-		{
-			"name": "Voron2 StealthChanger 350 Klipper 0.4 nozzle",
-			"sub_path": "machine/Voron2 StealthChanger 350 Klipper 0.4 nozzle.json"
 		},
 		{
 			"name": "Voxelab Aquila 0.4 nozzle",
@@ -18450,24 +17154,12 @@
 			"sub_path": "machine/VzBot 235 0.4 nozzle.json"
 		},
 		{
-			"name": "VzBot 235 Klipper 0.4 nozzle",
-			"sub_path": "machine/VzBot 235 Klipper 0.4 nozzle.json"
-		},
-		{
 			"name": "VzBot 330 0.4 nozzle",
 			"sub_path": "machine/VzBot 330 0.4 nozzle.json"
 		},
 		{
-			"name": "VzBot 330 Klipper 0.4 nozzle",
-			"sub_path": "machine/VzBot 330 Klipper 0.4 nozzle.json"
-		},
-		{
 			"name": "VzBot Custom 0.4 nozzle",
 			"sub_path": "machine/VzBot Custom 0.4 nozzle.json"
-		},
-		{
-			"name": "VzBot Custom Klipper 0.4 nozzle",
-			"sub_path": "machine/VzBot Custom Klipper 0.4 nozzle.json"
 		},
 		{
 			"name": "WASP 3MT HDP 0.4 nozzle",
@@ -18498,64 +17190,32 @@
 			"sub_path": "machine/WEEDO F150S 0.4 nozzle.json"
 		},
 		{
-			"name": "WEEDO F150S Klipper 0.4 nozzle",
-			"sub_path": "machine/WEEDO F150S Klipper 0.4 nozzle.json"
-		},
-		{
 			"name": "WEEDO F152S 0.4 nozzle",
 			"sub_path": "machine/WEEDO F152S 0.4 nozzle.json"
-		},
-		{
-			"name": "WEEDO F152S Klipper 0.4 nozzle",
-			"sub_path": "machine/WEEDO F152S Klipper 0.4 nozzle.json"
 		},
 		{
 			"name": "WEEDO F370 0.4 nozzle",
 			"sub_path": "machine/WEEDO F370 0.4 nozzle.json"
 		},
 		{
-			"name": "WEEDO F370 Klipper 0.4 nozzle",
-			"sub_path": "machine/WEEDO F370 Klipper 0.4 nozzle.json"
-		},
-		{
 			"name": "WEEDO ME40 0.4 nozzle",
 			"sub_path": "machine/WEEDO ME40 0.4 nozzle.json"
-		},
-		{
-			"name": "WEEDO ME40 Klipper 0.4 nozzle",
-			"sub_path": "machine/WEEDO ME40 Klipper 0.4 nozzle.json"
 		},
 		{
 			"name": "WEEDO ME40 Lite 0.4 nozzle",
 			"sub_path": "machine/WEEDO ME40 Lite 0.4 nozzle.json"
 		},
 		{
-			"name": "WEEDO ME40 Lite Klipper 0.4 nozzle",
-			"sub_path": "machine/WEEDO ME40 Lite Klipper 0.4 nozzle.json"
-		},
-		{
 			"name": "WEEDO TINA2 0.4 nozzle",
 			"sub_path": "machine/WEEDO TINA2 0.4 nozzle.json"
-		},
-		{
-			"name": "WEEDO TINA2 Klipper 0.4 nozzle",
-			"sub_path": "machine/WEEDO TINA2 Klipper 0.4 nozzle.json"
 		},
 		{
 			"name": "WEEDO TINA2S 0.4 nozzle",
 			"sub_path": "machine/WEEDO TINA2S 0.4 nozzle.json"
 		},
 		{
-			"name": "WEEDO TINA2S Klipper 0.4 nozzle",
-			"sub_path": "machine/WEEDO TINA2S Klipper 0.4 nozzle.json"
-		},
-		{
 			"name": "WEEDO X40 V3+ 0.4 nozzle",
 			"sub_path": "machine/WEEDO X40 V3+ 0.4 nozzle.json"
-		},
-		{
-			"name": "WEEDO X40 V3+ Klipper 0.4 nozzle",
-			"sub_path": "machine/WEEDO X40 V3+ Klipper 0.4 nozzle.json"
 		},
 		{
 			"name": "WEEFUN TINA2 0.4 nozzle",
@@ -18734,10 +17394,6 @@
 			"sub_path": "machine/Weedo X40 0.4 nozzle.json"
 		},
 		{
-			"name": "Weedo X40 Klipper 0.4 nozzle",
-			"sub_path": "machine/Weedo X40 Klipper 0.4 nozzle.json"
-		},
-		{
 			"name": "Weistek wt150 0.4 nozzle",
 			"sub_path": "machine/Weistek wt150 0.4 nozzle.json"
 		},
@@ -18810,72 +17466,36 @@
 			"sub_path": "machine/XYZ daVinci Jr Pro 0.4 nozzle.json"
 		},
 		{
-			"name": "XYZ daVinci Jr Pro Klipper 0.4 nozzle",
-			"sub_path": "machine/XYZ daVinci Jr Pro Klipper 0.4 nozzle.json"
-		},
-		{
 			"name": "XYZ daVinci Mini w 0.4 nozzle",
 			"sub_path": "machine/XYZ daVinci Mini w 0.4 nozzle.json"
-		},
-		{
-			"name": "XYZ daVinci Mini w Klipper 0.4 nozzle",
-			"sub_path": "machine/XYZ daVinci Mini w Klipper 0.4 nozzle.json"
 		},
 		{
 			"name": "XYZprinting da Vinci 1.0 Pro 0.4 nozzle",
 			"sub_path": "machine/XYZprinting da Vinci 1.0 Pro 0.4 nozzle.json"
 		},
 		{
-			"name": "XYZprinting da Vinci 1.0 Pro Klipper 0.4 nozzle",
-			"sub_path": "machine/XYZprinting da Vinci 1.0 Pro Klipper 0.4 nozzle.json"
-		},
-		{
 			"name": "XYZprinting da Vinci Jr. 1.0A Pro 0.4 nozzle",
 			"sub_path": "machine/XYZprinting da Vinci Jr. 1.0A Pro 0.4 nozzle.json"
-		},
-		{
-			"name": "XYZprinting da Vinci Jr. 1.0A Pro Klipper 0.4 nozzle",
-			"sub_path": "machine/XYZprinting da Vinci Jr. 1.0A Pro Klipper 0.4 nozzle.json"
 		},
 		{
 			"name": "XYZprinting da Vinci Jr. Pro X+ 0.4 nozzle",
 			"sub_path": "machine/XYZprinting da Vinci Jr. Pro X+ 0.4 nozzle.json"
 		},
 		{
-			"name": "XYZprinting da Vinci Jr. Pro X+ Klipper 0.4 nozzle",
-			"sub_path": "machine/XYZprinting da Vinci Jr. Pro X+ Klipper 0.4 nozzle.json"
-		},
-		{
 			"name": "XYZprinting da Vinci Jr. Pro Xe+ 0.4 nozzle",
 			"sub_path": "machine/XYZprinting da Vinci Jr. Pro Xe+ 0.4 nozzle.json"
-		},
-		{
-			"name": "XYZprinting da Vinci Jr. Pro Xe+ Klipper 0.4 nozzle",
-			"sub_path": "machine/XYZprinting da Vinci Jr. Pro Xe+ Klipper 0.4 nozzle.json"
 		},
 		{
 			"name": "XYZprinting da Vinci Jr. WiFi Pro 0.4 nozzle",
 			"sub_path": "machine/XYZprinting da Vinci Jr. WiFi Pro 0.4 nozzle.json"
 		},
 		{
-			"name": "XYZprinting da Vinci Jr. WiFi Pro Klipper 0.4 nozzle",
-			"sub_path": "machine/XYZprinting da Vinci Jr. WiFi Pro Klipper 0.4 nozzle.json"
-		},
-		{
 			"name": "XYZprinting da Vinci Pro EVO 0.4 nozzle",
 			"sub_path": "machine/XYZprinting da Vinci Pro EVO 0.4 nozzle.json"
 		},
 		{
-			"name": "XYZprinting da Vinci Pro EVO Klipper 0.4 nozzle",
-			"sub_path": "machine/XYZprinting da Vinci Pro EVO Klipper 0.4 nozzle.json"
-		},
-		{
 			"name": "XYZprinting da Vinci Super 0.4 nozzle",
 			"sub_path": "machine/XYZprinting da Vinci Super 0.4 nozzle.json"
-		},
-		{
-			"name": "XYZprinting da Vinci Super Klipper 0.4 nozzle",
-			"sub_path": "machine/XYZprinting da Vinci Super Klipper 0.4 nozzle.json"
 		},
 		{
 			"name": "Z-Bolt Classic 0.4 nozzle",
@@ -19018,16 +17638,8 @@
 			"sub_path": "machine/Zortrax M200 0.4 nozzle.json"
 		},
 		{
-			"name": "Zortrax M200 Klipper 0.4 nozzle",
-			"sub_path": "machine/Zortrax M200 Klipper 0.4 nozzle.json"
-		},
-		{
 			"name": "Zortrax M300 0.4 nozzle",
 			"sub_path": "machine/Zortrax M300 0.4 nozzle.json"
-		},
-		{
-			"name": "Zortrax M300 Klipper 0.4 nozzle",
-			"sub_path": "machine/Zortrax M300 Klipper 0.4 nozzle.json"
 		},
 		{
 			"name": "gCreate gMax 0.5 nozzle",

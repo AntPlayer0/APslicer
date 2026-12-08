@@ -201,9 +201,24 @@ M140 S0
 M106 S0
 M84'''
 
-def klipper_ok(info, marque):
-    """Pas de variante Klipper pour Bambu Lab (firmware fermé) ni pour les machines à plusieurs buses ou têtes."""
-    if 'bambu' in (marque or '').lower(): return False
+# Pas de variante Klipper pour :
+# - les machines fermées ou à carte maison où Klipper ne s'installe pas ;
+KLIPPER_IMPOSSIBLE = re.compile(r'bambu|makerbot|raise ?3d|flash ?forge|xyz ?printing|zortrax|dremel|snapmaker|weedo|cubicon|'
+    r'sindoh|\bmmu|tiertime|\bup (mini|plus|box|300)|polar ?3d|da ?vinci|markforged|eazao|'   # MMU : réglage Klipper spécial
+    r'ultimaker (s\d|s-line|factor|3|2\+ ?connect|method)|'
+    r'prusa.*(mk4|mk3\.5|mk3\.9|mini|\bxl\b|core ?one)|'
+    r'creality (cr-10 smart|gs-0|mbox|sermoon)', re.I)
+# - celles qui tournent déjà sous Klipper d'origine (une variante « Klipper » ne sert à rien).
+KLIPPER_DEJA = re.compile(r'klipper|voron|rat ?rig|vz ?bot|annex|'
+    r'creality (k1|k2|hi\b|ender-3 v3( |$|.*(plus|ke))|ender-5 max)|'
+    r'sovol (sv08|sv07|sv06 (plus )?ace)|elegoo neptune 4|'
+    r'qidi (x-(plus|max|smart) ?3|q1|plus ?4|max ?4)|anycubic kobra (3|s1)|'
+    r'flsun (v400|sr|t1|s1)|artillery sidewinder x4|artillery genius pro|biqu hurakan|two ?trees sk1|kingroon (klp1|kp3s pro v2)', re.I)
+
+def klipper_ok(info, marque, modele=''):
+    """Pas de variante Klipper quand Klipper est impossible ou déjà là, ni pour les machines à plusieurs buses."""
+    nom = f'{marque} {modele}' if not str(modele).lower().startswith(str(marque).lower()) else str(modele)
+    if KLIPPER_IMPOSSIBLE.search(nom) or KLIPPER_DEJA.search(nom): return False
     cfg = info.get('cfg', {})
     for k in ('nozzle_diameter', 'physical_extruder_map', 'extruder_type', 'nozzle_volume', 'extruder_variant_list'):
         v = cfg.get(k, info.get(k))
@@ -283,7 +298,7 @@ def main():
             if c['firmware'] == 'Marlin':
                 op = next((p for p in groups[c['key']] if p['source'] == 'OrcaSlicer'), None)
                 info = from_fork(op) if op else None
-                if info and klipper_ok(info, c['marque']):
+                if info and klipper_ok(info, c['marque'], c['modele']):
                     info['structure'] = c['structure_code'] or info['cfg'].get('printer_structure', '')
                     klip.append(dict(name=bp.safe_name(c['modele']) + ' Klipper', brand=c['marque'], info=klipper_variant(info),
                                      src='OrcaSlicer + Klipper', cat=c, note='Variante Klipper du profil officiel.'))
@@ -327,7 +342,7 @@ def main():
         statut[c['key']] = ('ant', src)
 
     for pr in list(printers):
-        if pr['info'].get('flavor') in ('marlin', 'marlin2', 'reprap', 'repetier') and klipper_ok(pr['info'], pr['brand']):
+        if pr['info'].get('flavor') in ('marlin', 'marlin2', 'reprap', 'repetier') and klipper_ok(pr['info'], pr['brand'], pr['name']):
             klip.append(dict(name=pr['name'] + ' Klipper', brand=pr['brand'], info=klipper_variant(pr['info']), src=pr['src'] + ' + Klipper',
                              cat=pr['cat'], note=pr['note'] + ' Variante Klipper.'))
     names = {p['name'] for p in printers} | orca_names
