@@ -7,6 +7,7 @@ Sortie :
   zips/<Marque>.zip                          -> Fichier > Importer > Importer des configurations
   statut.json                                -> pour le catalogue (profil créé ou raison)
 """
+import unicodedata
 import json, os, re, glob, math, shutil, zipfile, hashlib, sys
 from collections import defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -386,6 +387,13 @@ def main():
     def habille(model, brand, name):
         """Copie la photo et le plateau d'origine du modèle, s'ils existent."""
         look = looks.get(merge.model_key(brand, re.sub(r' Klipper$', '', name)))
+        if not look or not look['cover']:
+            # sinon : photo libre de droit trouvée sur Wikimedia Commons (photos_wikimedia.py, crédits dans photos/)
+            k = re.sub(r'[^a-z0-9]+', '_', ' '.join(re.split(r'[^a-z0-9+]+', unicodedata.normalize('NFKD', re.sub(r' Klipper$', '', name)).encode('ascii', 'ignore').decode().lower()))).strip('_')
+            libre = os.path.join(B, 'photos', k + '.png')
+            if os.path.exists(libre):
+                shutil.copy(libre, os.path.join(vd, name.replace('/', '_') + '_cover.png'))
+                if not look: return True
         if not look: return False
         if look['cover']: shutil.copy(look['cover'], os.path.join(vd, name.replace('/', '_') + '_cover.png'))
         for key in ('bed_model', 'bed_texture'):

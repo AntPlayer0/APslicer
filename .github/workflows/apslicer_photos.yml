@@ -1,0 +1,40 @@
+name: APslicer - photos libres des imprimantes
+
+# Cherche sur Wikimedia Commons une photo libre de droit (domaine public, CC0, CC BY, CC BY-SA)
+# pour chaque imprimante qui n'a pas encore de photo d'origine. Les crédits sont dans apslicer/photos/CREDITS.md.
+on:
+  workflow_dispatch:
+    inputs:
+      max:
+        description: "Nombre maximum d'imprimantes a chercher"
+        default: "2000"
+  schedule:
+    - cron: "41 4 * * 3"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apslicer-photos
+
+jobs:
+  photos:
+    if: github.repository != 'OrcaSlicer/OrcaSlicer'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --quiet pillow
+      - name: Chercher les photos
+        run: python apslicer/photos_wikimedia.py resources/profiles "${{ inputs.max || '2000' }}"
+      - name: Enregistrer
+        run: |
+          git config user.name "APslicer"
+          git config user.email "apslicer@users.noreply.github.com"
+          git add apslicer/photos resources/profiles/APslicer
+          if git diff --cached --quiet; then echo "Rien de nouveau"; exit 0; fi
+          git commit -m "APslicer : photos libres de Wikimedia Commons"
+          git push
