@@ -1,3 +1,4 @@
+#include "APslicerUpdate.hpp"
 #include "CloudProvider.hpp"
 #include "ExportPresetBundleDialog.hpp"
 #include "ICloudServiceAgent.hpp"
@@ -3625,8 +3626,9 @@ bool GUI_App::on_init_inner()
                     {
                     case wxID_YES:
                         // Store builds get updates from the Microsoft Store, not the GitHub release page.
-                        if (is_running_in_msix())
-                            open_ms_store_product_page();
+                        // APslicer : télécharge et installe la nouvelle version, puis ferme le logiciel
+                        if (!is_running_in_msix() && apslicer::start_update(apslicer::asset_url()))
+                            this->mainframe->Close(false);
                         else
                             wxLaunchDefaultBrowser(version_info.url);
                         break;
@@ -6812,6 +6814,7 @@ void GUI_App::check_new_version_sf(bool show_tips, int by_user)
             std::string best_release_url;
             std::string best_release_content;
             std::string best_pre_content;
+            std::string best_pre_asset, best_release_asset;
 
             auto consider_release = [&](const boost::property_tree::ptree& node) {
                 auto tag_opt = node.get_optional<std::string>("tag_name");
@@ -6835,6 +6838,7 @@ void GUI_App::check_new_version_sf(bool show_tips, int by_user)
                         best_pre        = tag_version;
                         best_pre_url    = html_url;
                         best_pre_content = body_copy;
+                        best_pre_asset   = apslicer::pick_asset(node);
                         best_pre_valid  = true;
                     }
                 } else {
@@ -6842,6 +6846,7 @@ void GUI_App::check_new_version_sf(bool show_tips, int by_user)
                         best_release         = tag_version;
                         best_release_url     = html_url;
                         best_release_content = body_copy;
+                        best_release_asset   = apslicer::pick_asset(node);
                         best_release_valid   = true;
                     }
                 }
@@ -6864,6 +6869,7 @@ void GUI_App::check_new_version_sf(bool show_tips, int by_user)
                 best_pre        = best_release;
                 best_pre_url    = best_release_url;
                 best_pre_content = best_release_content;
+                best_pre_asset   = best_release_asset;
                 best_pre_valid  = true;
             }
 
@@ -6887,6 +6893,7 @@ void GUI_App::check_new_version_sf(bool show_tips, int by_user)
             version_info.version_str   = prefer_release ? best_release.to_string_sf() : best_pre.to_string_sf();
             version_info.description   = prefer_release ? best_release_content : best_pre_content;
             version_info.force_upgrade = false;
+            apslicer::asset_url()      = prefer_release ? best_release_asset : best_pre_asset;
 
             wxCommandEvent* evt = new wxCommandEvent(EVT_SLIC3R_VERSION_ONLINE);
             evt->SetString((prefer_release ? best_release : best_pre).to_string());

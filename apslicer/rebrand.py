@@ -89,6 +89,29 @@ patch('.github/workflows/mcp_sweep.yml', [
      '          find "$RUNNER_TEMP/mcp-sweep" -name test.log -print0 2>/dev/null | while IFS= read -r -d "" f; do\n'
      '            echo "== $f"; grep -vE "^ok " "$f" | tail -40; done\n\\1')], required=False)
 
+# 3g) mise à jour en un clic (code dans src/slic3r/GUI/APslicerUpdate.hpp)
+patch('src/slic3r/GUI/GUI_App.cpp', [
+    (re.compile(r'\A(?![\s\S]*#include "APslicerUpdate\.hpp")'), '#include "APslicerUpdate.hpp"\n'),
+    (re.compile(r'(            std::string best_pre_content;\n)(?!            std::string best_pre_asset)'),
+     r'\1            std::string best_pre_asset, best_release_asset;\n'),
+    (re.compile(r'(                        best_pre_content = body_copy;\n)(?!\s*best_pre_asset)'),
+     r'\1                        best_pre_asset   = apslicer::pick_asset(node);\n'),
+    (re.compile(r'(                        best_release_content = body_copy;\n)(?!\s*best_release_asset)'),
+     r'\1                        best_release_asset   = apslicer::pick_asset(node);\n'),
+    (re.compile(r'(                best_pre_content = best_release_content;\n)(?!\s*best_pre_asset)'),
+     r'\1                best_pre_asset   = best_release_asset;\n'),
+    (re.compile(r'(            version_info\.force_upgrade = false;\n)(?!\s*apslicer::asset_url)'),
+     r'\1            apslicer::asset_url()      = prefer_release ? best_release_asset : best_pre_asset;\n'),
+    ('''                        if (is_running_in_msix())
+                            open_ms_store_product_page();
+                        else
+                            wxLaunchDefaultBrowser(version_info.url);''',
+     '''                        // APslicer : télécharge et installe la nouvelle version, puis ferme le logiciel
+                        if (!is_running_in_msix() && apslicer::start_update(apslicer::asset_url()))
+                            this->mainframe->Close(false);
+                        else
+                            wxLaunchDefaultBrowser(version_info.url);''')])
+
 # 4) couleur principale : vert d'eau -> orange APslicer
 COL = [('#009688', ORANGE_HEX), ('#009687', ORANGE_HEX),
        (re.compile(r'\b0,\s*150,\s*136\b'), ORANGE_RGB)]
