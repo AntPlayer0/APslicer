@@ -31,7 +31,5 @@ $M call window_set '{"width":1600,"height":950}' || true
 $M call project_import "{\"paths\":[\"$BENCHY\"]}" --wait || true
 $M call app_wait '{"for":"idle"}' || true
 shot 04_couleur_violette
-$M call preferences_set '{"values":{"dark_color_mode":true}}' > "$OUT/sombre.json" 2>&1 || true
-sleep 3; shot 05_sombre_violet
 $M stop || true
 ls -la "$OUT"

@@ -353,6 +353,11 @@ patch('tests/slic3rutils/test_operations.cpp', [
 # les textes affichés disent APslicer (apnom dans I18N.hpp)
 patch('tests/slic3rutils/test_plugin_install.cpp', [('ContainsSubstring("OrcaSlicer\'s tools")', 'ContainsSubstring("APslicer\'s tools")')])
 
+# 4h) icônes : l'orange écrit dans un style CSS (fill:#E8590C) suit aussi la couleur choisie
+patch('src/slic3r/GUI/BitmapCache.cpp', [
+    (re.compile(r'(\n(\s*)replaces\["\\"#E8590C\\""\] = std::string\("\\""\) \+ ::aptheme::shade\((\d)\) \+ "\\"";\n)(?!\s*replaces\[":#E8590C"\])'),
+     r'\1\2replaces[":#E8590C"] = std::string(":") + ::aptheme::shade(\3);\n')])
+
 # 5) logo
 img = Image.open(os.path.join(BR, 'logo_1024.png')).convert('RGBA')
 imgdir = os.path.join(ROOT, 'resources/images')
