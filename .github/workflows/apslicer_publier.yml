@@ -8,6 +8,12 @@ on:
     workflows: ["Build all"]
     types: [completed]
     branches: [main]
+  # À la main : publier une compilation déjà terminée (numéro de la compilation "Build all")
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Numero de la compilation Build all a publier"
+        required: true
 
 permissions:
   contents: write
@@ -18,15 +24,18 @@ jobs:
     # Le Mac peut manquer (GitHub n'a pas toujours de machine Mac libre) : on publie quand même
     # si tout le reste (Windows, Linux, tests) a réussi. Les tests de pilotage MCP (outil de développement)
     # ne bloquent pas non plus la publication.
-    if: contains(fromJSON('["success","failure","cancelled"]'), github.event.workflow_run.conclusion) && github.repository != 'OrcaSlicer/OrcaSlicer'
+    if: (github.event_name == 'workflow_dispatch' || contains(fromJSON('["success","failure","cancelled"]'), github.event.workflow_run.conclusion)) && github.repository != 'OrcaSlicer/OrcaSlicer'
     runs-on: ubuntu-24.04
+    env:
+      RUN_ID: ${{ github.event.workflow_run.id || inputs.run_id }}
     steps:
       - name: Verifier que tout a reussi sauf peut-etre le Mac
         id: verif
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          rates=$(gh api --paginate "repos/${{ github.repository }}/actions/runs/${{ github.event.workflow_run.id }}/jobs?per_page=100" \
+          echo "sha=$(gh api repos/${{ github.repository }}/actions/runs/$RUN_ID --jq .head_sha)" >> "$GITHUB_OUTPUT"
+          rates=$(gh api --paginate "repos/${{ github.repository }}/actions/runs/$RUN_ID/jobs?per_page=100" \
             --jq '.jobs[] | select(.conclusion != "success" and .conclusion != "skipped") | select(.name | test("macos|MCP Sweep"; "i") | not) | .name')
           if [ -n "$rates" ]; then
             echo "Pas de publication, ces etapes ont echoue :"; echo "$rates"; echo "ok=false" >> "$GITHUB_OUTPUT"
@@ -37,7 +46,7 @@ jobs:
       - uses: actions/checkout@v5
         if: steps.verif.outputs.ok == 'true'
         with:
-          ref: ${{ github.event.workflow_run.head_sha }}
+          ref: ${{ steps.verif.outputs.sha }}
 
       - name: Recuperer les fichiers compiles
         if: steps.verif.outputs.ok == 'true'
@@ -45,7 +54,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p art out
-          gh run download ${{ github.event.workflow_run.id }} -D art || true
+          gh run download $RUN_ID -R ${{ github.repository }} -D art || true
           find art -maxdepth 1 -mindepth 1 -type d | while read d; do
             n=$(basename "$d" | sed 's/OrcaSlicer/APslicer/g')
             case "$n" in *profile_validator*|PDB|*system_cache*|*sweep*|*debug*|*Debug*|*test*|*fingerprint*) continue;; esac
@@ -60,5 +69,5 @@ jobs:
         run: |
           V=$(cat apslicer/VERSION)
           if gh release view "v$V" >/dev/null 2>&1; then echo "v$V deja publiee"; exit 0; fi
-          gh release create "v$V" out/* --title "APslicer $V" --target "${{ github.event.workflow_run.head_sha }}" \
+          gh release create "v$V" out/* --title "APslicer $V" --target "${{ steps.verif.outputs.sha }}" \
             --notes "APslicer $V : base OrcaSlicer a jour, nouvelles imprimantes et nouveaux filaments. Voir le catalogue dans apslicer/catalogue."
