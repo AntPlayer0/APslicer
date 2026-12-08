@@ -144,6 +144,32 @@ for f in glob.glob(os.path.join(ROOT, 'tools/mcp/**/*.py'), recursive=True):
     if n != t:
         open(f, 'w', encoding='utf-8').write(n); changes.append(os.path.relpath(f, ROOT))
 
+# 3j) Microsoft Store (MSIX) : identité réservée par AntPlayer, nom et logos APslicer
+MSIX_ID = ('AntPlayer.APslicer', 'CN=694C77E6-828D-4C0E-9E60-E9EDAD7EB054', 'AntPlayer')
+patch('.github/workflows/build_orca.yml', [
+    ("'OrcaSlicer.OrcaSlicer'", f"'{MSIX_ID[0]}'"),
+    ("'CN=38F7EA55-C73B-4072-B3B2-C8E0EA15BB82'", f"'{MSIX_ID[1]}'"),
+    ("vars.ORCA_MSIX_PUBLISHER_DISPLAY_NAME || 'OrcaSlicer'", f"vars.ORCA_MSIX_PUBLISHER_DISPLAY_NAME || '{MSIX_ID[2]}'")])
+patch('scripts/msix/build_msix.ps1', [
+    ('[string]$IdentityName = "OrcaSlicer.OrcaSlicer"', f'[string]$IdentityName = "{MSIX_ID[0]}"'),
+    ('[string]$PublisherDisplayName = "OrcaSlicer"', f'[string]$PublisherDisplayName = "{MSIX_ID[2]}"'),
+    ("'orca-msix-staging'", "'apslicer-msix-staging'")])
+patch('scripts/msix/AppxManifest.xml', [
+    ('<DisplayName>OrcaSlicer</DisplayName>', '<DisplayName>APslicer</DisplayName>'),
+    ('DisplayName="OrcaSlicer"', 'DisplayName="APslicer"'),
+    ('Description="Open-source slicer for FDM 3D printers"', 'Description="Free open-source slicer for every FDM 3D printer"'),
+    ('<Application Id="OrcaSlicer"', '<Application Id="APslicer"'),
+    ('$(KnownFolder:RoamingAppData)\\OrcaSlicer<', '$(KnownFolder:RoamingAppData)\\APslicer<'),
+    ('%APPDATA%\\OrcaSlicer', '%APPDATA%\\APslicer'),
+    ('Name="orcaslicer-models"', 'Name="apslicer-models"')])
+for nom, taille in (('Square150x150Logo.png', 150), ('Square44x44Logo.png', 44),
+                    ('Square44x44Logo.targetsize-44_altform-unplated.png', 44), ('StoreLogo.png', 50)):
+    dest = os.path.join(ROOT, 'scripts/msix/assets', nom)
+    if os.path.exists(dest):
+        taille = Image.open(dest).size
+        Image.open(os.path.join(BR, 'logo_1024.png')).convert('RGBA').resize(taille, Image.LANCZOS).save(dest)
+        changes.append(os.path.relpath(dest, ROOT))
+
 # 4) couleur principale : vert d'eau -> orange APslicer
 COL = [('#009688', ORANGE_HEX), ('#009687', ORANGE_HEX),
        (re.compile(r'\b0,\s*150,\s*136\b'), ORANGE_RGB)]

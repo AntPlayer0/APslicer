@@ -14,9 +14,9 @@ param(
     [string]$Architecture = "x64",
     [string]$StagingDir = "",
     [switch]$StageOnly,
-    [string]$IdentityName = "OrcaSlicer.OrcaSlicer",
+    [string]$IdentityName = "AntPlayer.APslicer",
     [string]$Publisher = "CN=38F7EA55-C73B-4072-B3B2-C8E0EA15BB82",
-    [string]$PublisherDisplayName = "OrcaSlicer"
+    [string]$PublisherDisplayName = "AntPlayer"
 )
 $ErrorActionPreference = 'Stop'
 
@@ -36,7 +36,7 @@ if (-not (Test-Path (Join-Path $InstallDir 'APslicer.exe'))) {
 }
 
 if ([string]::IsNullOrEmpty($StagingDir)) {
-    $StagingDir = Join-Path ([System.IO.Path]::GetTempPath()) 'orca-msix-staging'
+    $StagingDir = Join-Path ([System.IO.Path]::GetTempPath()) 'apslicer-msix-staging'
 }
 if (Test-Path $StagingDir) { Remove-Item $StagingDir -Recurse -Force }
 New-Item -ItemType Directory -Force $StagingDir | Out-Null
