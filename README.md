@@ -46,6 +46,9 @@ If you come across any of these in search results, please <b>report them</b> as 
 
 </div>
 
+> **Code signing:** free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org). See [CODE_SIGNING_POLICY.md](CODE_SIGNING_POLICY.md).
+
+
 # Main features
 
 - **[Advanced Calibration Tools](https://www.orcaslicer.com/wiki/calibration_guide)**  

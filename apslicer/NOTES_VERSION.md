@@ -33,3 +33,6 @@ Les fichiers « MSIX » sont une autre façon d'installer APslicer sous Windows.
 Avant une longue impression, vérifie toujours la première couche et la rétraction.
 
 Le catalogue complet des imprimantes se trouve dans le dossier `apslicer/catalogue` du projet.
+
+---
+Signature Windows : free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org) (demande en cours). Règles : [CODE_SIGNING_POLICY.md](https://github.com/AntPlayer0/APslicer/blob/main/CODE_SIGNING_POLICY.md)
