@@ -1,0 +1,53 @@
+name: APslicer - captures d'écran
+
+# Lance la vraie application (AppImage Linux d'un run "Build all") sur un écran
+# virtuel et enregistre des captures dans la branche "captures".
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Numéro du run Build all"
+        required: true
+  workflow_run:
+    workflows: ["Build all"]
+    types: [completed]
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  captures:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - name: Télécharger l'AppImage
+        uses: actions/download-artifact@v8
+        with:
+          pattern: OrcaSlicer_Linux_ubuntu_2404_V*
+          path: ${{ runner.temp }}/appimage
+          run-id: ${{ inputs.run_id || github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+      - name: Extraire
+        working-directory: ${{ runner.temp }}
+        run: |
+          f=$(find appimage -name '*.AppImage' | head -1)
+          [ -n "$f" ] || { echo "pas d'AppImage"; exit 1; }
+          chmod +x "$f"; "$f" --appimage-extract > /dev/null
+          echo "APP=$PWD/squashfs-root/AppRun" >> "$GITHUB_ENV"
+      - name: Installer l'écran virtuel
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends xvfb openbox dbus \
+            libopengl0 libgl1 libegl1 libgl1-mesa-dri libwebkit2gtk-4.1-0
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Captures
+        run: dbus-run-session -- bash apslicer/captures.sh "$APP" "$RUNNER_TEMP/captures"
+      - name: Enregistrer dans la branche captures
+        run: |
+          cd "$RUNNER_TEMP/captures"
+          git init -q -b captures
+          git config user.name "APslicer"; git config user.email "apslicer@users.noreply.github.com"
+          git add -A; git commit -qm "Captures du run ${{ inputs.run_id || github.event.workflow_run.id }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" captures
