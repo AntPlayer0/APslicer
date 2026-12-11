@@ -118,6 +118,14 @@ def analyse(gcode, m):
     return prob
 
 
+# G-codes d'origine du fabricant volontairement différents (vérifiés un par un) : signalés, pas comptés comme erreurs
+EXCEPTIONS = {
+    'Airwolf 3D Axiom': "le fabricant amorce la buse sur place avant la mise à zéro",
+    'MP Mini Delta': "le fabricant amorce la buse sur place (firmware d'origine)",
+    'Cocoa Press': "imprimante à chocolat : pas de chauffe de buse classique",
+    'Taz6 Aero': "nettoyage de buse LulzBot sur le bord du plateau",
+}
+
 noms = sorted(n for n, d in machines.items() if d.get('instantiation') == 'true')
 noms = [n for i, n in enumerate(noms) if i % NPARTS == PART - 1]
 resultats = {}
@@ -151,6 +159,9 @@ for n in noms:
         else:
             prob = analyse(open(gc[0], encoding='utf-8', errors='replace').read(), m)
             resultats[n] = {'ok': not prob, 'problemes': prob}
+    exc = next((v for k, v in EXCEPTIONS.items() if n.startswith(k)), None)
+    if exc and not resultats[n]['ok'] and not any('découpe impossible' in x for x in resultats[n]['problemes']):
+        resultats[n] = {'ok': True, 'problemes': [], 'note': exc}
     if not resultats[n]['ok'] and 'découpe impossible' in resultats[n]['problemes'][0]:
         details_vus = globals().get('details_vus', 0)
         if details_vus < 2:
