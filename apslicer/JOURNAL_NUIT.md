@@ -1,0 +1,8 @@
+# Journal de la nuit (APslicer 2)
+
+- 23 h 15 : dessins sur fond clair (visibles en thème sombre) ; 6 mauvaises photos retirées (pièce STL, écureuils, gros plans) et bloquées ; 22 photos de modèles proches reprises des slicers (OrcaSlicer, PrusaSlicer, SuperSlicer).
+- 23 h 15 : cases à cocher « coché + survolé » à la couleur principale (plus de turquoise).
+- 23 h 15 : Préparer façon PrusaSlicer : panneau à droite ; « Réglages d'impression » et « Filament et imprimante » deviennent des onglets en page entière (plus de fenêtre par-dessus).
+- 23 h 15 : import : 24 noms de réglages PrusaSlicer de plus reconnus.
+- 23 h 15 : 2e version de test (import, Modèles, Wi-Fi + câble) compilée avec succès ; 3e version (mise en page PrusaSlicer) en fabrication avec Linux pour les captures de contrôle.
+- Bloqué : la recherche automatique de photos non libres sur le web a été refusée par une vérification de sécurité ; on reste sur les images des slicers libres, Wikimedia/Openverse et les accords des fabricants.
