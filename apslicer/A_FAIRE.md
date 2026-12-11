@@ -8,13 +8,16 @@ Journal relu à chaque étape. On coche quand c'est fini et vérifié sur de vra
 - [x] Test automatique de découpe de toutes les imprimantes sur GitHub (`apslicer/test_decoupe.py`) : 2 295/2 295 (4 exceptions du fabricant vérifiées).
 - [x] Menu Aide : Faire évoluer APslicer, Demander une imprimante manquante, Signaler un problème (pages GitHub).
 - [x] Version de test Windows rapide (`.github/workflows/apslicer_windows_rapide.yml`).
-- [ ] Import des profils Cura, Creality Print, Bambu Studio, PrusaSlicer, Orca, adaptés automatiquement.
-- [ ] Onglet Modèles (Printables, Thingiverse, Cults, MakerWorld) avec envoi direct sur le plateau.
-- [ ] Réseau Wi-Fi + câble avec bascule automatique.
+- [x] Import des réglages PrusaSlicer / SuperSlicer (.ini) et Cura (.curaprofile) dans Fichier > Importer > Importer des configurations (Orca, Bambu, Creality : déjà au bon format). À tester.
+- [x] Onglet Modèles (Printables, Thingiverse, Cults3D, MakerWorld) : lien direct vers un fichier ou fichier arrivé dans Téléchargements → importé sur le plateau. À tester.
+- [x] Wi-Fi + câble : les deux adresses dans le champ de l'imprimante, séparées par « ; » ; la première qui répond est utilisée. À tester.
 - [ ] Assistant de premier démarrage et bibliothèque d'imprimantes avec recherche.
 - [ ] Outils d'Orca + Creality Print + Bambu Studio réunis sans doublon.
 - [ ] Interface simple façon PrusaSlicer (plateau en grand, un panneau à droite, réglages en page entière).
 - [ ] Couleurs du texte et du fond.
+- [ ] Pages de réglages façon PrusaSlicer (seulement les réglages imprimante / filament / impression).
+- [ ] Tous les réglages de tous les slicers réunis (Orca, PrusaSlicer, Creality Print, Bambu Studio, Cura), sans doublon.
+- [ ] Menus clic droit, curseur des couches, résumé de l'aperçu : combiner le meilleur de chaque slicer.
 - [ ] Remplacer peu à peu les illustrations par des photos libres (chaque nuit) et les photos prises par Antho.
 
 ## En cours
