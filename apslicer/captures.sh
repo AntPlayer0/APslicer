@@ -42,6 +42,13 @@ PY
     sleep 2; shot "${i}_categorie_$cat"; i=$((i+1))
     $M call widget_list '{"target":"main","query":"▾","include_imgui":false,"include_web":false}' > "$OUT/menus.txt" 2>&1 || true
 done
+
+# Les pages façon PrusaSlicer : onglets du haut
+for t in apslicer_print_settings:30_page_reglages_impression apslicer_filament:31_page_filaments apslicer_printer:32_page_imprimantes apslicer_models:33_page_modeles; do
+    $M call view_set "{\"tab\":\"${t%%:*}\"}" > "$OUT/onglet_${t##*:}.json" 2>&1 || true
+    sleep 3; shot "${t##*:}"
+done
+$M call view_set '{"tab":"prepare"}' > /dev/null 2>&1 || true
 $M call preferences_set '{"values":{"apslicer_accent":"#7C3AED"}}' > "$OUT/couleur.json" 2>&1 || true
 $M call window_open '{"window":"preferences"}' || true
 sleep 3; shot 03_preferences dialog

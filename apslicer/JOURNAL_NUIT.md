@@ -15,3 +15,8 @@
 ## 12/12 ~00h05 (Paris)
 - Windows du run 48890037014 : réussi. Linux : dépendances refaites, l'appli se compile ; captures dès qu'elle est prête (vérification prévue à 00h31).
 - Raccourcis : déjà réglables par l'utilisateur (Découper = Ctrl+R, modifiable dans la fenêtre des raccourcis). Rien à changer.
+
+## 12/12 ~01h05 (Paris)
+- Captures du run 48890037014 : panneau à droite OK, onglets « Print settings / Filaments / Printers » en haut OK. Problème vu : sous « Process » le panneau était vide → la liste des objets reste maintenant toujours affichée (comme Prusa).
+- Captures : ajout des pages Réglages d'impression / Filaments / Imprimantes / Modèles.
+- Nouvelle version de test lancée (réglages rapides, liste des objets, 3 images corrigées).

@@ -3661,8 +3661,6 @@ Sidebar::Sidebar(Plater *parent)
     p->sizer_params->Add(p->m_search_bar, 0, wxALL | wxEXPAND, 0);
     p->sizer_params->Add(p->m_object_list, 1, wxEXPAND | wxTOP, 0);
     scrolled_sizer->Add(p->sizer_params, 2, wxEXPAND | wxLEFT, 0);
-    p->m_object_list->Hide();
-    p->m_search_bar->Hide();
     // Frequently Object Settings
     p->object_settings = new ObjectSettings(p->scrolled);
 
@@ -7035,6 +7033,7 @@ void Sidebar::update_ui_from_settings()
 
 bool Sidebar::show_object_list(bool show) const
 {
+    show = true; // APslicer : la liste des objets reste toujours affichée (comme PrusaSlicer)
     p->m_search_bar->Show(show);
     if (!p->m_object_list->Show(show))
         return false;

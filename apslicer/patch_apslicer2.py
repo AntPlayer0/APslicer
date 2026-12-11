@@ -200,3 +200,10 @@ def appliquer(patch):
          r'\1        // APslicer : réglages rapides (supports, remplissage, bordure)\n'
          r'        scrolled_sizer->Add(new ApslicerQuickSettings(p->scrolled), 0, wxEXPAND);\n'),
     ])
+
+    # liste des objets toujours visible dans le panneau de droite, comme PrusaSlicer
+    patch('src/slic3r/GUI/Plater.cpp', [
+        (re.compile(r'(bool Sidebar::show_object_list\(bool show\) const\n\{\n)(?!    show = true;)'),
+         r'\1    show = true; // APslicer : la liste des objets reste toujours affichée (comme PrusaSlicer)\n'),
+        (re.compile(r'    p->m_object_list->Hide\(\);\n    p->m_search_bar->Hide\(\);\n'), ''),
+    ])
