@@ -24,6 +24,7 @@ class TabCtrl : public StaticBox
 
     int sel = -1;
     bool m_dropdown = false;  // APslicer : catégories en menu déroulant
+    bool m_vertical = false;  // APslicer : catégories en liste verticale (pages de réglages)
     Button* m_drop = nullptr;
     wxFont bold;
 
@@ -53,6 +54,7 @@ public:
 
     // APslicer : montre les onglets comme un menu déroulant (un bouton « Catégorie ▾ »)
     void SetDropdownMode(bool on);
+    void SetVerticalMode(bool on);
 
     virtual void Rescale();
 

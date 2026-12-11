@@ -35,7 +35,7 @@ void TabCtrl::SetDropdownMode(bool on)
     relayout();
 }
 '''),
-        (re.compile(r'(void TabCtrl::relayout\(\)\n\{\n)(?!    if \(m_dropdown\))'),
+        (re.compile(r'\A(?![\s\S]*APslicer : seulement le bouton)([\s\S]*?void TabCtrl::relayout\(\)\n\{\n)'),
          r'''\1    if (m_dropdown) { // APslicer : seulement le bouton « Catégorie ▾ »
         if (m_drop) {
             m_drop->SetLabel((sel >= 0 && sel < int(btns.size()) ? btns[sel]->GetLabel() : wxString()) + wxString::FromUTF8("  \\xe2\\x96\\xbe"));
@@ -71,5 +71,5 @@ void TabCtrl::SetDropdownMode(bool on)
     patch('tools/mcp/test-entries/slice_preview.md', [
         ("- The sidebar's default width is 39 em", "- The sidebar's default width is 50 em")])
     patch('src/slic3r/GUI/Tab.cpp', [
-        (re.compile(r'(    m_tabctrl->SetFont\(Label::Body_14\);\n)(?!    m_tabctrl->SetDropdownMode)'),
+        (re.compile(r'\A(?![\s\S]*m_tabctrl->Set(?:Dropdown|Vertical)Mode)([\s\S]*?    m_tabctrl->SetFont\(Label::Body_14\);\n)'),
          r'\1    m_tabctrl->SetDropdownMode(true); // APslicer : catégories en menu déroulant\n')])

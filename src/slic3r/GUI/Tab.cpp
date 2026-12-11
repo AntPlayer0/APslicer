@@ -314,7 +314,7 @@ void Tab::create_page_tree()
         wxTR_NO_BUTTONS | wxTR_HIDE_ROOT | wxTR_SINGLE | wxTR_NO_LINES | wxBORDER_NONE | wxWANTS_CHARS | wxTR_FULL_ROW_HIGHLIGHT);
     m_tabctrl->Bind(wxEVT_RIGHT_DOWN, [](auto &e) {}); // disable right select
     m_tabctrl->SetFont(Label::Body_14);
-    m_tabctrl->SetDropdownMode(true); // APslicer : catégories en menu déroulant
+    m_tabctrl->SetVerticalMode(true); // APslicer : catégories en liste à gauche, comme PrusaSlicer
     const int img_sz = int(32 * em_unit(this) * 0.1f + 0.5f);
     m_icons = new wxImageList(img_sz, img_sz, false, 1);
     // Index of the last icon inserted into $self->{icons}.

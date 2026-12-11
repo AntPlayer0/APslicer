@@ -107,6 +107,13 @@ void TabCtrl::SetDropdownMode(bool on)
     relayout();
 }
 
+void TabCtrl::SetVerticalMode(bool on)
+{
+    m_vertical = on;
+    sizer->SetOrientation(on ? wxVERTICAL : wxHORIZONTAL);
+    relayout();
+}
+
 void TabCtrl::Rescale()
 {
     for (auto& b : btns)
@@ -291,6 +298,16 @@ WXLRESULT TabCtrl::MSWWindowProc(WXUINT nMsg, WXWPARAM wParam, WXLPARAM lParam)
 
 void TabCtrl::relayout()
 {
+    if (m_vertical) { // APslicer : toutes les catégories l une sous l autre
+        for (size_t i = 0; i < sizer->GetItemCount(); ++i) {
+            wxSizerItem* it = sizer->GetItem(i);
+            it->Show(true);
+            if (it->IsSpacer()) { it->SetProportion(0); it->SetMinSize({0, FromDIP(2)}); }
+            else it->SetFlag(wxEXPAND | wxLEFT | wxRIGHT);
+        }
+        Layout();
+        return;
+    }
     if (m_dropdown) { // APslicer : seulement le bouton « Catégorie ▾ »
         GetSizer()->Show(sizer, false); // APslicer : la rangée d onglets reste cachée
         if (m_drop) {

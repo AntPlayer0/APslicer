@@ -18,7 +18,8 @@ AIDE = r'''\1    // APslicer : faire évoluer le logiciel avec la communauté (p
 
 FR = {
     'Print settings': "Réglages d'impression",
-    'Filament and printer settings': 'Filament et imprimante',
+    'Filaments': 'Filaments',
+    'Printers': 'Imprimantes',
     'Hostname, IP or URL (Wi-Fi ; cable: both addresses, separated by ;)': "Nom d'hôte, IP ou URL (Wi-Fi ; câble : les deux adresses, séparées par ;)",
     'Models': 'Modèles',
     'Settings converted from the other slicer: %d. Settings without an equivalent in APslicer, left out: %d. The original file is not changed.':
@@ -106,24 +107,28 @@ def appliquer(patch):
          r'\1    // APslicer : réglages d impression dans leur propre page (onglet « Réglages d impression »)\n'),
     ])
     PAGES = (r'\1'
-             r'        // APslicer : réglages d impression, de filament et d imprimante en pages entières, façon PrusaSlicer\n'
+             r'        // APslicer : réglages d impression, filaments et imprimantes en pages entières, façon PrusaSlicer\n'
              r'        if (m_param_panel != nullptr && m_tabpanel->FindPageByName("apslicer_print_settings") == wxNOT_FOUND)\n'
              r'            m_tabpanel->InsertPage(prepare_pos + 2, "apslicer_print_settings", m_param_panel, _L("Print settings"), "tab_auxiliary_active");\n'
-             r'        if (m_param_dialog != nullptr && m_tabpanel->FindPageByName("apslicer_filament_printer") == wxNOT_FOUND) {\n'
+             r'        if (m_param_dialog != nullptr && m_tabpanel->FindPageByName("apslicer_filament") == wxNOT_FOUND) {\n'
              r'            m_param_dialog->panel()->Reparent(m_tabpanel);\n'
-             r'            m_tabpanel->InsertPage(prepare_pos + 3, "apslicer_filament_printer", m_param_dialog->panel(), _L("Filament and printer settings"), "tab_auxiliary_active");\n'
+             r'            m_tabpanel->InsertPage(prepare_pos + 3, "apslicer_filament", m_param_dialog->panel(), _L("Filaments"), "tab_auxiliary_active");\n'
+             r'            m_tabpanel->InsertPage(prepare_pos + 4, "apslicer_printer", m_param_dialog->panel(), _L("Printers"), "tab_auxiliary_active");\n'
              r'        }\n')
     patch('src/slic3r/GUI/MainFrame.cpp', [
         (re.compile(r'(        m_tabpanel->InsertPage\(prepare_pos \+ 1, TAB_ID_PREVIEW, m_plater, _L\("Preview"\), "tab_preview_active"\);\n)(?!        // APslicer : réglages d impression)'), PAGES),
         # ouvrir les réglages = aller sur leur page (plus de fenêtre par-dessus)
         ('    if (panel == m_param_panel) {\n        panel = m_plater;\n    } else if (dynamic_cast<ParamsPanel*>(panel)) {\n        wxGetApp().params_dialog()->Popup();\n        return;\n    }',
-         '    if (dynamic_cast<ParamsPanel*>(panel) && panel != m_param_panel) { // APslicer : page « filament et imprimante »\n        wxGetApp().params_dialog()->Popup();\n        return;\n    }'),
+         '    if (dynamic_cast<ParamsPanel*>(panel) && panel != m_param_panel) { // APslicer : pages « Filaments » et « Imprimantes »\n        wxGetApp().params_dialog()->Popup();\n        return;\n    }'),
         # en quittant la page filament / imprimante : même suite que la fermeture de l ancienne fenêtre
         (re.compile(r'\A(?![\s\S]*APslicer : fin d édition)([\s\S]*?)(        m_last_selected_tab = m_tabpanel->GetSelectedPageName\(\);\n)'),
          r'\1        // APslicer : fin d édition du filament ou de l imprimante quand on quitte leur page\n'
          r'        if (const int old_sel = e.GetOldSelection(); old_sel != wxNOT_FOUND && m_param_dialog != nullptr &&\n'
-         r'            m_tabpanel->GetPageName(size_t(old_sel)) == "apslicer_filament_printer")\n'
+         r'            (m_tabpanel->GetPageName(size_t(old_sel)) == "apslicer_filament" || m_tabpanel->GetPageName(size_t(old_sel)) == "apslicer_printer"))\n'
          r'            m_param_dialog->Close();\n'
+         r'        if (m_param_dialog != nullptr && (m_tabpanel->GetSelectedPageName() == "apslicer_filament" || m_tabpanel->GetSelectedPageName() == "apslicer_printer"))\n'
+         r'            if (Tab* t = wxGetApp().get_tab(m_tabpanel->GetSelectedPageName() == "apslicer_filament" ? Preset::TYPE_FILAMENT : Preset::TYPE_PRINTER))\n'
+         r'                m_param_dialog->panel()->set_active_tab(t);\n'
          r'\2'),
     ])
     patch('src/slic3r/GUI/ParamsDialog.cpp', [
@@ -131,8 +136,54 @@ def appliquer(patch):
          lambda m: m.group(1) +
          '    // APslicer : la page « Filament et imprimante » remplace la fenêtre\n'
          '    if (wxGetApp().mainframe != nullptr && m_panel != nullptr && m_panel->GetParent() != this) {\n'
-         '        wxGetApp().mainframe->select_tab(wxString("apslicer_filament_printer"));\n'
+         '        const Tab* cur = dynamic_cast<Tab*>(m_panel->get_current_tab());\n'
+         '        wxGetApp().mainframe->select_tab(wxString(cur != nullptr && cur->type() == Preset::TYPE_PRINTER ? "apslicer_printer" : "apslicer_filament"));\n'
          '        return;\n'
          '    }\n'
          '    Show();\n}\n\nvoid ParamsDialog::on_dpi_changed'),
+    ])
+
+    # ---- Pages de réglages façon PrusaSlicer : catégories en liste à gauche, réglages à droite ----
+    patch('src/slic3r/GUI/Widgets/TabCtrl.hpp', [
+        (re.compile(r'(    bool m_dropdown = false;  // APslicer : catégories en menu déroulant\n)(?!    bool m_vertical)'),
+         r'\1    bool m_vertical = false;  // APslicer : catégories en liste verticale (pages de réglages)\n'),
+        (re.compile(r'(    void SetDropdownMode\(bool on\);\n)(?!    void SetVerticalMode)'), r'\1    void SetVerticalMode(bool on);\n'),
+    ])
+    patch('src/slic3r/GUI/Widgets/TabCtrl.cpp', [
+        (re.compile(r'\A(?![\s\S]*void TabCtrl::SetVerticalMode)([\s\S]*?)(void TabCtrl::Rescale\(\)\n)'),
+         lambda m: m.group(1) +
+         'void TabCtrl::SetVerticalMode(bool on)\n'
+         '{\n'
+         '    m_vertical = on;\n'
+         '    sizer->SetOrientation(on ? wxVERTICAL : wxHORIZONTAL);\n'
+         '    relayout();\n'
+         '}\n\n' + m.group(2)),
+        (re.compile(r'\A(?![\s\S]*toutes les catégories l une sous l autre)([\s\S]*?void TabCtrl::relayout\(\)\n\{\n)'),
+         r'\1    if (m_vertical) { // APslicer : toutes les catégories l une sous l autre\n'
+         r'        for (size_t i = 0; i < sizer->GetItemCount(); ++i) {\n'
+         r'            wxSizerItem* it = sizer->GetItem(i);\n'
+         r'            it->Show(true);\n'
+         r'            if (it->IsSpacer()) { it->SetProportion(0); it->SetMinSize({0, FromDIP(2)}); }\n'
+         r'            else it->SetFlag(wxEXPAND | wxLEFT | wxRIGHT);\n'
+         r'        }\n'
+         r'        Layout();\n'
+         r'        return;\n'
+         r'    }\n'),
+    ])
+    patch('src/slic3r/GUI/Tab.cpp', [
+        ('    m_tabctrl->SetDropdownMode(true); // APslicer : catégories en menu déroulant\n',
+         '    m_tabctrl->SetVerticalMode(true); // APslicer : catégories en liste à gauche, comme PrusaSlicer\n'),
+    ])
+    # ParamsPanel : colonne de gauche (profil + catégories) et page des réglages à droite
+    patch('src/slic3r/GUI/ParamsPanel.cpp', [
+        ('    m_left_sizer->SetMinSize( wxSize(40 * em_unit(this), -1 ) );\n\n    if (m_top_panel) {',
+         '    m_left_sizer->SetMinSize( wxSize(26 * em_unit(this), -1 ) ); // APslicer : colonne des catégories\n\n    if (m_top_panel) {'),
+        (re.compile(r'(    m_top_sizer->Add\(m_left_sizer, 1, wxEXPAND\);\n)(?!    // APslicer : rangée)'),
+         r'    // APslicer : rangée « catégories à gauche | réglages à droite », façon PrusaSlicer\n'
+         r'    auto* apsl_row = new wxBoxSizer(wxHORIZONTAL);\n'
+         r'    apsl_row->Add(m_left_sizer, 0, wxEXPAND);\n'
+         r'    m_top_sizer->Add(apsl_row, 1, wxEXPAND);\n'),
+        ('    m_left_sizer->Add(m_tmp_panel, 1, wxEXPAND | wxALL, 0);\n    m_tmp_panel->GetSizer()->Add( m_page_view, 1, wxEXPAND );\n#else\n    m_left_sizer->Add( m_page_view, 1, wxEXPAND );\n#endif',
+         '    apsl_row->Add(m_tmp_panel, 1, wxEXPAND | wxALL, 0);\n    m_tmp_panel->GetSizer()->Add( m_page_view, 1, wxEXPAND );\n#else\n    apsl_row->Add( m_page_view, 1, wxEXPAND );\n#endif'),
+        ('    m_left_sizer->SetMinSize(wxSize(40 * em_unit(this), -1));', '    m_left_sizer->SetMinSize(wxSize(26 * em_unit(this), -1));'),
     ])

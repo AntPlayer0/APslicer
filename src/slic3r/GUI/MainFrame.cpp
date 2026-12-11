@@ -1317,12 +1317,13 @@ void MainFrame::update_layout()
 #endif
         m_tabpanel->InsertPage(prepare_pos, TAB_ID_PREPARE, m_plater, _L("Prepare"), "tab_3d_active");
         m_tabpanel->InsertPage(prepare_pos + 1, TAB_ID_PREVIEW, m_plater, _L("Preview"), "tab_preview_active");
-        // APslicer : réglages d impression, de filament et d imprimante en pages entières, façon PrusaSlicer
+        // APslicer : réglages d impression, filaments et imprimantes en pages entières, façon PrusaSlicer
         if (m_param_panel != nullptr && m_tabpanel->FindPageByName("apslicer_print_settings") == wxNOT_FOUND)
             m_tabpanel->InsertPage(prepare_pos + 2, "apslicer_print_settings", m_param_panel, _L("Print settings"), "tab_auxiliary_active");
-        if (m_param_dialog != nullptr && m_tabpanel->FindPageByName("apslicer_filament_printer") == wxNOT_FOUND) {
+        if (m_param_dialog != nullptr && m_tabpanel->FindPageByName("apslicer_filament") == wxNOT_FOUND) {
             m_param_dialog->panel()->Reparent(m_tabpanel);
-            m_tabpanel->InsertPage(prepare_pos + 3, "apslicer_filament_printer", m_param_dialog->panel(), _L("Filament and printer settings"), "tab_auxiliary_active");
+            m_tabpanel->InsertPage(prepare_pos + 3, "apslicer_filament", m_param_dialog->panel(), _L("Filaments"), "tab_auxiliary_active");
+            m_tabpanel->InsertPage(prepare_pos + 4, "apslicer_printer", m_param_dialog->panel(), _L("Printers"), "tab_auxiliary_active");
         }
         m_main_sizer->Add(m_tabpanel, 1, wxEXPAND | wxTOP, 0);
 
@@ -1620,8 +1621,11 @@ void MainFrame::init_tabpanel() {
                 wxGetApp().request_subscriptions_fetch();
         // APslicer : fin d édition du filament ou de l imprimante quand on quitte leur page
         if (const int old_sel = e.GetOldSelection(); old_sel != wxNOT_FOUND && m_param_dialog != nullptr &&
-            m_tabpanel->GetPageName(size_t(old_sel)) == "apslicer_filament_printer")
+            (m_tabpanel->GetPageName(size_t(old_sel)) == "apslicer_filament" || m_tabpanel->GetPageName(size_t(old_sel)) == "apslicer_printer"))
             m_param_dialog->Close();
+        if (m_param_dialog != nullptr && (m_tabpanel->GetSelectedPageName() == "apslicer_filament" || m_tabpanel->GetSelectedPageName() == "apslicer_printer"))
+            if (Tab* t = wxGetApp().get_tab(m_tabpanel->GetSelectedPageName() == "apslicer_filament" ? Preset::TYPE_FILAMENT : Preset::TYPE_PRINTER))
+                m_param_dialog->panel()->set_active_tab(t);
         m_last_selected_tab = m_tabpanel->GetSelectedPageName();
         if (panel == m_plater) {
             if (m_last_selected_tab == TAB_ID_PREPARE) {
@@ -4499,7 +4503,7 @@ void MainFrame::select_tab(wxPanel* panel)
 {
     if (!panel)
         return;
-    if (dynamic_cast<ParamsPanel*>(panel) && panel != m_param_panel) { // APslicer : page « filament et imprimante »
+    if (dynamic_cast<ParamsPanel*>(panel) && panel != m_param_panel) { // APslicer : pages « Filaments » et « Imprimantes »
         wxGetApp().params_dialog()->Popup();
         return;
     }

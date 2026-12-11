@@ -124,7 +124,8 @@ void ParamsDialog::Popup()
     }
     // APslicer : la page « Filament et imprimante » remplace la fenêtre
     if (wxGetApp().mainframe != nullptr && m_panel != nullptr && m_panel->GetParent() != this) {
-        wxGetApp().mainframe->select_tab(wxString("apslicer_filament_printer"));
+        const Tab* cur = dynamic_cast<Tab*>(m_panel->get_current_tab());
+        wxGetApp().mainframe->select_tab(wxString(cur != nullptr && cur->type() == Preset::TYPE_PRINTER ? "apslicer_printer" : "apslicer_filament"));
         return;
     }
     Show();

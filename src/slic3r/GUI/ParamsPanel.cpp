@@ -433,7 +433,7 @@ void ParamsPanel::create_layout()
 
     m_left_sizer = new wxBoxSizer( wxVERTICAL );
     // BBS: new layout
-    m_left_sizer->SetMinSize( wxSize(40 * em_unit(this), -1 ) );
+    m_left_sizer->SetMinSize( wxSize(26 * em_unit(this), -1 ) ); // APslicer : colonne des catégories
 
     if (m_top_panel) {
         m_mode_sizer = new wxBoxSizer( wxHORIZONTAL );
@@ -500,7 +500,10 @@ void ParamsPanel::create_layout()
 
     //m_left_sizer->Add( m_button_sizer, 0, wxALIGN_CENTER, 5 );
 
-    m_top_sizer->Add(m_left_sizer, 1, wxEXPAND);
+    // APslicer : rangée « catégories à gauche | réglages à droite », façon PrusaSlicer
+    auto* apsl_row = new wxBoxSizer(wxHORIZONTAL);
+    apsl_row->Add(m_left_sizer, 0, wxEXPAND);
+    m_top_sizer->Add(apsl_row, 1, wxEXPAND);
 
     //m_right_sizer = new wxBoxSizer( wxVERTICAL );
 
@@ -510,10 +513,10 @@ void ParamsPanel::create_layout()
     // BBS: new layout
     m_left_sizer->AddSpacer(6 * em_unit(this) / 10);
 #if __WXOSX__
-    m_left_sizer->Add(m_tmp_panel, 1, wxEXPAND | wxALL, 0);
+    apsl_row->Add(m_tmp_panel, 1, wxEXPAND | wxALL, 0);
     m_tmp_panel->GetSizer()->Add( m_page_view, 1, wxEXPAND );
 #else
-    m_left_sizer->Add( m_page_view, 1, wxEXPAND );
+    apsl_row->Add( m_page_view, 1, wxEXPAND );
 #endif
 
     //this->SetSizer( m_top_sizer );
@@ -722,7 +725,7 @@ void ParamsPanel::msw_rescale()
     if (m_search_btn) m_search_btn->msw_rescale();
     if (m_compare_btn) m_compare_btn->msw_rescale();
     if (m_tips_arrow) m_tips_arrow->msw_rescale();
-    m_left_sizer->SetMinSize(wxSize(40 * em_unit(this), -1));
+    m_left_sizer->SetMinSize(wxSize(26 * em_unit(this), -1));
     if (m_mode_sizer)
         m_mode_sizer->SetMinSize(-1, 3 * em_unit(this));
     if (m_mode_region)
