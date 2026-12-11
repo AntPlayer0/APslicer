@@ -152,6 +152,12 @@ std::vector<Preference> build_table()
     accent.own_row = true;
     accent.note = L("(Requires restart)");
     accent.restart_needed = true;
+    // APslicer plateau : couleur du plateau d impression
+    Preference& plate = t.text("apslicer_plate_color", L("Plate colour (#RRGGBB)"),
+        {L("Colour of the print plate in the 3D view, for example #3A3A3A. Leave empty for the default colour.")});
+    plate.own_row = true;
+    plate.note = L("(Requires restart)");
+    plate.restart_needed = true;
     t.checkbox("single_instance", L("Allow only one OrcaSlicer instance"),
 #if __APPLE__
                {L("On OSX there is always only one instance of app running by default. However it is allowed to run multiple instances "

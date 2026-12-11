@@ -69,6 +69,8 @@ def traite(po_path, anglais):
 
 # Phrases ajoutées par APslicer (msgid anglais -> traduction française)
 AJOUTS_FR = {
+    'Plate colour (#RRGGBB)': 'Couleur du plateau (#RRGGBB)',
+    'Colour of the print plate in the 3D view, for example #3A3A3A. Leave empty for the default colour.': "Couleur du plateau d'impression dans la vue 3D, par exemple #3A3A3A. Laisse vide pour la couleur d'origine.",
     'Show the plate name': 'Afficher le nom du plateau',
     'Show the name of each plate above it, with the button to rename it.': 'Affiche le nom de chaque plateau au-dessus de lui, avec le bouton pour le renommer.',
     'Preferences': 'Paramètres',

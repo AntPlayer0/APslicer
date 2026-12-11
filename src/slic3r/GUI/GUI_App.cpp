@@ -1,5 +1,8 @@
 #include "APslicerUpdate.hpp"
 #include "APslicerBackup.hpp"
+#include "3DBed.hpp"
+#include "PartPlate.hpp"
+#include "APslicerBackup.hpp"
 #include "slic3r/GUI/APslicerTheme.hpp"
 #include "CloudProvider.hpp"
 #include "ExportPresetBundleDialog.hpp"
@@ -3599,6 +3602,16 @@ bool GUI_App::on_init_inner()
             ImGuiWrapper::COL_ORCA_DARK = iv(::aptheme::shade(1));
             ImGuiWrapper::COL_ORCA_HOVER = iv(::aptheme::shade(3));
             ImGuiWrapper::COL_ORCA_HOVER_DARK = iv(::aptheme::shade(2));
+        }
+        // APslicer : couleur du plateau choisie dans les Paramètres
+        if (const std::string plate = app_config->get("apslicer_plate_color"); plate.size() == 7 && plate[0] == '#') {
+            const wxColour c(plate);
+            if (c.IsOk()) {
+                const ColorRGBA rgba(c.Red() / 255.f, c.Green() / 255.f, c.Blue() / 255.f, 1.f);
+                Bed3D::DEFAULT_MODEL_COLOR = rgba;
+                Bed3D::DEFAULT_MODEL_COLOR_DARK = rgba;
+                PartPlate::SELECT_COLOR = rgba;
+            }
         }
         Bind(EVT_SLIC3R_VERSION_ONLINE, [this](const wxCommandEvent& evt) {
             if (this->plater_ != nullptr) {

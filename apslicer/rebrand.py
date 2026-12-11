@@ -476,6 +476,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import patch_tabctrl
 patch_tabctrl.appliquer(patch)
 
+# 4k) couleur du plateau (apslicer/patch_theme.py)
+import patch_theme
+patch_theme.appliquer(patch)
+
 # 5) logo
 img = Image.open(os.path.join(BR, 'logo_1024.png')).convert('RGBA')
 imgdir = os.path.join(ROOT, 'resources/images')
