@@ -119,6 +119,30 @@ inline const std::map<std::string, std::string>& prusa_keys()
         {"retract_before_travel", "retraction_minimum_travel"},
         {"retract_layer_change", "retract_when_changing_layer"},
         {"retract_length_toolchange", "retract_length_toolchange"},
+        {"arc_fitting", "enable_arc_fitting"},
+        {"spiral_vase", "spiral_mode"},
+        {"ironing", "ironing_type"},
+        {"complete_objects", "print_sequence"},
+        {"infill_first", "is_infill_first"},
+        {"gap_fill_speed", "gap_infill_speed"},
+        {"bridge_flow_ratio", "bridge_flow"},
+        {"bed_temperature", "hot_plate_temp"},
+        {"first_layer_bed_temperature", "hot_plate_temp_initial_layer"},
+        {"max_volumetric_speed", "filament_max_volumetric_speed"},
+        {"full_fan_speed_layers", "full_fan_speed_layer"},
+        {"gcode_resolution", "resolution"},
+        {"output_filename_format", "filename_format"},
+        {"pause_print_gcode", "machine_pause_gcode"},
+        {"support_material_pattern", "support_base_pattern"},
+        {"support_material_interface_pattern", "support_interface_pattern"},
+        {"only_one_perimeter_top", "only_one_wall_top"},
+        {"only_one_perimeter_first_layer", "only_one_wall_first_layer"},
+        {"extra_perimeters_overhangs", "extra_perimeters_on_overhangs"},
+        {"overhangs_reverse", "overhang_reverse"},
+        {"solid_infill_acceleration", "internal_solid_infill_acceleration"},
+        {"seam_gap_distance", "seam_gap"},
+        {"external_perimeters_first", "wall_sequence"},
+        {"detect_thin_walls", "detect_thin_wall"},
         {"machine_max_feedrate_x", "machine_max_speed_x"},
         {"machine_max_feedrate_y", "machine_max_speed_y"},
         {"machine_max_feedrate_z", "machine_max_speed_z"},
@@ -199,6 +223,10 @@ inline std::string translate_value(const std::string& key, std::string v, bool c
     if (key == "gcode_flavor") {
         if (v == "reprap" || v == "smoothie" || v == "teacup" || v == "sprinter") return "marlin";
     }
+    if (key == "enable_arc_fitting") return (v == "disabled" || v == "0") ? "0" : "1";
+    if (key == "print_sequence") return (v == "1") ? "by object" : "by layer";
+    if (key == "wall_sequence") return (v == "1") ? "outer wall/inner wall" : "inner wall/outer wall";
+    if (key == "support_base_pattern" && v == "rectilinear-grid") return "rectilinear-grid";
     if (key == "ironing_type") return (v == "True" || v == "true" || v == "1") ? "top" : "no ironing";
     if (cura && (v == "True" || v == "False")) return v == "True" ? "1" : "0";
     if (key == "filament_flow_ratio" && cura) {
