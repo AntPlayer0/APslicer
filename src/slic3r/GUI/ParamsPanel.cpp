@@ -300,6 +300,7 @@ ParamsPanel::ParamsPanel( wxWindow* parent, wxWindowID id, const wxPoint& pos, c
             m_mode_view->SelectAndNotify((selection + 1) % 3);
         });
         m_mode_icon->SetToolTip(_L("Cycle settings visibility"));
+        m_mode_icon->Hide(); // APslicer : le menu déroulant suffit
         m_mode_view = new ModeSwitchButton(m_top_panel);
         bool isDevMode = wxGetApp().get_mode() == comDevelop;
         m_mode_view->SetSelection(mode_to_selection(isDevMode ? comExpert : wxGetApp().get_saved_mode()));
@@ -708,7 +709,7 @@ void ParamsPanel::update_mode()
     auto sync_mode_icon = [&](ScalableButton* mode_icon) {
         if (mode_icon == nullptr)
             return;
-        mode_icon->Show(app_mode != comDevelop);
+        mode_icon->Show(false); // APslicer : le menu déroulant Simple / Avancé / Expert suffit
     };
     sync_mode_icon(m_mode_icon);
     sync_mode_icon(m_current_tab ? dynamic_cast<Tab*>(m_current_tab)->m_mode_icon : nullptr);

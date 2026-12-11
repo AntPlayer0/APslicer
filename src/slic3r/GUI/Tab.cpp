@@ -314,6 +314,7 @@ void Tab::create_page_tree()
         wxTR_NO_BUTTONS | wxTR_HIDE_ROOT | wxTR_SINGLE | wxTR_NO_LINES | wxBORDER_NONE | wxWANTS_CHARS | wxTR_FULL_ROW_HIGHLIGHT);
     m_tabctrl->Bind(wxEVT_RIGHT_DOWN, [](auto &e) {}); // disable right select
     m_tabctrl->SetFont(Label::Body_14);
+    m_tabctrl->SetDropdownMode(true); // APslicer : catégories en menu déroulant
     const int img_sz = int(32 * em_unit(this) * 0.1f + 0.5f);
     m_icons = new wxImageList(img_sz, img_sz, false, 1);
     // Index of the last icon inserted into $self->{icons}.
@@ -675,6 +676,7 @@ void Tab::create_preset_tab()
     if (dynamic_cast<TabPrint*>(this) == nullptr) {
         m_mode_icon = new ScalableButton(m_top_panel, wxID_ANY, "advanced"); // ORCA
         m_mode_icon->SetToolTip(_L("Cycle settings visibility"));
+        m_mode_icon->Hide(); // APslicer : le menu déroulant suffit
         m_mode_icon->Bind(wxEVT_BUTTON, [this](wxCommandEvent e) {
             if (wxGetApp().get_mode() == comDevelop || m_mode_view == nullptr)
                 return; // prevent change on dev mode

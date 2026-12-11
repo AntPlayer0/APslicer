@@ -23,6 +23,8 @@ class TabCtrl : public StaticBox
     wxBoxSizer* sizer   = nullptr;
 
     int sel = -1;
+    bool m_dropdown = false;  // APslicer : catégories en menu déroulant
+    Button* m_drop = nullptr;
     wxFont bold;
 
 public:
@@ -48,6 +50,9 @@ public:
     void SelectItem(int item);
 
     void Unselect();
+
+    // APslicer : montre les onglets comme un menu déroulant (un bouton « Catégorie ▾ »)
+    void SetDropdownMode(bool on);
 
     virtual void Rescale();
 

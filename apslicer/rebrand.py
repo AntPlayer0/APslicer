@@ -421,6 +421,61 @@ TITRE_NEW = """        wxRect   rect       = GetClientRect();
 patch('src/slic3r/GUI/BBLTopbar.cpp', [(TITRE_OLD, TITRE_NEW),
     (re.compile(r'\A(?![\s\S]*boost/filesystem/path\.hpp)([\s\S]*?#include "BBLTopbar\.hpp"\n)'), r'\1#include <boost/filesystem/path.hpp>\n#include "libslic3r/Utils.hpp"\n')])
 
+# 4i) Réglages : « Simple / Avancé / Expert » devient un menu déroulant (à la place de l'interrupteur à 3 points)
+MODE_DESSIN_ORCA = """    if (!m_dev_mode) {
+        double dot_dist = (bounds.width - bounds.height) * 0.50;
+"""
+MODE_DESSIN_AP = """    if (!m_dev_mode) { // APslicer : menu déroulant « Simple / Avancé / Expert »
+        const wxString names[3] = {_L("Simple"), _L("Advanced"), _L("Expert")};
+        dc.SetPen(wxPen(::aptheme::accent(), 1));
+        dc.SetBrush(wxBrush(GetBackgroundColour()));
+        dc.DrawRoundedRectangle(bounds, FromDIP(4));
+        dc.SetFont(GetFont());
+        dc.SetTextForeground(::aptheme::accent());
+        const wxSize ts = dc.GetTextExtent(names[m_selection]);
+        dc.DrawText(names[m_selection], bounds.x + FromDIP(8), bounds.y + (bounds.height - ts.y) / 2);
+        const int ax = bounds.GetRight() - FromDIP(14), ay = bounds.y + bounds.height / 2 - FromDIP(2);
+        const wxPoint arrow[3] = {{ax, ay}, {ax + FromDIP(8), ay}, {ax + FromDIP(4), ay + FromDIP(4)}};
+        dc.SetPen(*wxTRANSPARENT_PEN);
+        dc.SetBrush(wxBrush(::aptheme::accent()));
+        dc.DrawPolygon(3, arrow);
+    }
+    else if (false) {
+        double dot_dist = (bounds.width - bounds.height) * 0.50;
+"""
+MODE_CLIC_ORCA = """        if (GetClientRect().Contains(event.GetPosition()))
+            SelectAndNotify(hit_test_selection(event.GetPosition()));
+"""
+MODE_CLIC_AP = """        if (GetClientRect().Contains(event.GetPosition())) {
+            // APslicer : liste Simple / Avancé / Expert sous le bouton
+            wxMenu menu;
+            const wxString names[3] = {_L("Simple"), _L("Advanced"), _L("Expert")};
+            for (int i = 0; i < 3; ++i)
+                menu.AppendRadioItem(wxID_HIGHEST + 100 + i, names[i])->Check(i == m_selection);
+            const int chosen = GetPopupMenuSelectionFromUser(menu, wxPoint(0, GetClientSize().y));
+            if (chosen >= wxID_HIGHEST + 100 && chosen < wxID_HIGHEST + 103)
+                SelectAndNotify(chosen - wxID_HIGHEST - 100);
+        }
+"""
+patch('src/slic3r/GUI/Widgets/SwitchButton.cpp', [
+    (MODE_DESSIN_ORCA, MODE_DESSIN_AP),
+    (MODE_CLIC_ORCA, MODE_CLIC_AP),
+    ("    const wxSize button_size = FromDIP(wxSize(48, 18));\n    SetMinSize(button_size);",
+     "    const wxSize button_size = FromDIP(wxSize(104, 22)); // APslicer : place pour « Avancé ▾ »\n    SetMinSize(button_size);"),
+    (re.compile(r'(#include "SwitchButton\.hpp"\n)(?!#include <wx/menu\.h>)'), r'\1#include <wx/menu.h>\n')])
+patch('src/slic3r/GUI/ParamsPanel.cpp', [
+    (re.compile(r'(        m_mode_icon->SetToolTip\(_L\("Cycle settings visibility"\)\);\n)(?!        m_mode_icon->Hide)'),
+     r'\1        m_mode_icon->Hide(); // APslicer : le menu déroulant suffit\n'),
+    ('        mode_icon->Show(app_mode != comDevelop);', '        mode_icon->Show(false); // APslicer : le menu déroulant Simple / Avancé / Expert suffit')])
+patch('src/slic3r/GUI/Tab.cpp', [
+    (re.compile(r'(        m_mode_icon->SetToolTip\(_L\("Cycle settings visibility"\)\);\n)(?!        m_mode_icon->Hide)'),
+     r'\1        m_mode_icon->Hide(); // APslicer : le menu déroulant suffit\n')])
+
+# 4j) catégories de réglages en menu déroulant (apslicer/patch_tabctrl.py)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import patch_tabctrl
+patch_tabctrl.appliquer(patch)
+
 # 5) logo
 img = Image.open(os.path.join(BR, 'logo_1024.png')).convert('RGBA')
 imgdir = os.path.join(ROOT, 'resources/images')

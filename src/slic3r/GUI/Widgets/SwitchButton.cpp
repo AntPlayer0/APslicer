@@ -1,4 +1,5 @@
 #include "SwitchButton.hpp"
+#include <wx/menu.h>
 #include "slic3r/GUI/APslicerTheme.hpp"
 #include "Button.hpp"
 #include "Label.hpp"
@@ -318,7 +319,7 @@ void ModeSwitchButton::SelectAndNotify(int selection)
 
 void ModeSwitchButton::Rescale()
 {
-    const wxSize button_size = FromDIP(wxSize(48, 18));
+    const wxSize button_size = FromDIP(wxSize(104, 22)); // APslicer : place pour « Avancé ▾ »
     SetMinSize(button_size);
     SetMaxSize(button_size);
     SetSize(button_size);
@@ -366,7 +367,22 @@ void ModeSwitchButton::doRender(wxDC& dc)
     dc.SetBrush(wxBrush(background_color.colorForStates(states)));
     dc.DrawRoundedRectangle(bounds, v_center);
 
-    if (!m_dev_mode) {
+    if (!m_dev_mode) { // APslicer : menu déroulant « Simple / Avancé / Expert »
+        const wxString names[3] = {_L("Simple"), _L("Advanced"), _L("Expert")};
+        dc.SetPen(wxPen(::aptheme::accent(), 1));
+        dc.SetBrush(wxBrush(GetBackgroundColour()));
+        dc.DrawRoundedRectangle(bounds, FromDIP(4));
+        dc.SetFont(GetFont());
+        dc.SetTextForeground(::aptheme::accent());
+        const wxSize ts = dc.GetTextExtent(names[m_selection]);
+        dc.DrawText(names[m_selection], bounds.x + FromDIP(8), bounds.y + (bounds.height - ts.y) / 2);
+        const int ax = bounds.GetRight() - FromDIP(14), ay = bounds.y + bounds.height / 2 - FromDIP(2);
+        const wxPoint arrow[3] = {{ax, ay}, {ax + FromDIP(8), ay}, {ax + FromDIP(4), ay + FromDIP(4)}};
+        dc.SetPen(*wxTRANSPARENT_PEN);
+        dc.SetBrush(wxBrush(::aptheme::accent()));
+        dc.DrawPolygon(3, arrow);
+    }
+    else if (false) {
         double dot_dist = (bounds.width - bounds.height) * 0.50;
 
         // Track
@@ -444,8 +460,16 @@ void ModeSwitchButton::mouseReleased(wxMouseEvent& event)
         if (HasCapture())
             ReleaseMouse();
 
-        if (GetClientRect().Contains(event.GetPosition()))
-            SelectAndNotify(hit_test_selection(event.GetPosition()));
+        if (GetClientRect().Contains(event.GetPosition())) {
+            // APslicer : liste Simple / Avancé / Expert sous le bouton
+            wxMenu menu;
+            const wxString names[3] = {_L("Simple"), _L("Advanced"), _L("Expert")};
+            for (int i = 0; i < 3; ++i)
+                menu.AppendRadioItem(wxID_HIGHEST + 100 + i, names[i])->Check(i == m_selection);
+            const int chosen = GetPopupMenuSelectionFromUser(menu, wxPoint(0, GetClientSize().y));
+            if (chosen >= wxID_HIGHEST + 100 && chosen < wxID_HIGHEST + 103)
+                SelectAndNotify(chosen - wxID_HIGHEST - 100);
+        }
 
         Refresh();
     }

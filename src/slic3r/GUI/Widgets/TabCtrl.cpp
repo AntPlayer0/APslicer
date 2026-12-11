@@ -16,6 +16,7 @@
 #include "slic3r/GUI/Widgets/Button.hpp"
 #include "slic3r/GUI/Widgets/StateColor.hpp"
 #include "slic3r/GUI/Widgets/StateHandler.hpp"
+#include <wx/menu.h>
 
 wxDEFINE_EVENT(wxEVT_TAB_SEL_CHANGING, wxCommandEvent);
 wxDEFINE_EVENT(wxEVT_TAB_SEL_CHANGED, wxCommandEvent);
@@ -84,6 +85,27 @@ void TabCtrl::SelectItem(int item)
 }
 
 void TabCtrl::Unselect() { SelectItem(-1); }
+
+void TabCtrl::SetDropdownMode(bool on)
+{
+    if (on == m_dropdown)
+        return;
+    m_dropdown = on;
+    if (on && m_drop == nullptr) {
+        m_drop = new Button();
+        m_drop->Create(this, "", "", wxBORDER_NONE);
+        m_drop->SetFont(bold.IsOk() ? bold : GetFont());
+        m_drop->SetTextColor(StateColor(std::make_pair(::aptheme::accent(), (int) StateColor::Normal)));
+        m_drop->SetBackgroundColor(StateColor());
+        m_drop->SetCornerRadius(0);
+        m_drop->SetPaddingSize({8, 4});
+        GetSizer()->Insert(0, m_drop, 0, wxALIGN_LEFT | wxLEFT | wxTOP, 6);
+    }
+    GetSizer()->Show(sizer, !on);
+    if (m_drop)
+        m_drop->Show(on);
+    relayout();
+}
 
 void TabCtrl::Rescale()
 {
@@ -176,6 +198,8 @@ void TabCtrl::SetItemText(unsigned int item, wxString const& value)
     if (item >= btns.size())
         return;
     btns[item]->SetLabel(value);
+    if (m_dropdown && int(item) == sel)
+        relayout();
 }
 
 void TabCtrl::SetItemBitmap(unsigned int item, const wxBitmap& bitmap)
@@ -267,6 +291,14 @@ WXLRESULT TabCtrl::MSWWindowProc(WXUINT nMsg, WXWPARAM wParam, WXLPARAM lParam)
 
 void TabCtrl::relayout()
 {
+    if (m_dropdown) { // APslicer : seulement le bouton « Catégorie ▾ »
+        if (m_drop) {
+            m_drop->SetLabel((sel >= 0 && sel < int(btns.size()) ? btns[sel]->GetLabel() : wxString()) + wxString::FromUTF8("  \xe2\x96\xbe"));
+            m_drop->Rescale();
+        }
+        Layout();
+        return;
+    }
     int offset = 10;
     int item   = sel + 1;
     int first  = 0;
@@ -315,6 +347,15 @@ int TabCtrl::GetFullSize() const
 
 void TabCtrl::buttonClicked(wxCommandEvent& event)
 {
+    if (m_drop && event.GetEventObject() == m_drop) { // APslicer : liste des catégories
+        wxMenu menu;
+        for (size_t i = 0; i < btns.size(); ++i)
+            menu.AppendRadioItem(wxID_HIGHEST + 200 + int(i), btns[i]->GetLabel())->Check(int(i) == sel);
+        const int chosen = GetPopupMenuSelectionFromUser(menu, m_drop->GetPosition() + wxPoint(0, m_drop->GetSize().y));
+        if (chosen >= wxID_HIGHEST + 200 && chosen < wxID_HIGHEST + 200 + int(btns.size()))
+            SelectItem(chosen - wxID_HIGHEST - 200);
+        return;
+    }
     SetFocus();
     auto btn  = event.GetEventObject();
     auto iter = std::find(btns.begin(), btns.end(), btn);
@@ -341,6 +382,11 @@ void TabCtrl::doRender(wxDC& dc)
 {
     wxSize size = GetSize();
     int states  = state_handler.states();
+    if (m_dropdown) { // APslicer : juste une ligne sous le menu
+        dc.SetPen(wxPen(border_color.colorForStates(states), border_width));
+        dc.DrawLine(0, size.y - 1, size.x, size.y - 1);
+        return;
+    }
     if (sel < 0) {
         return;
     }
