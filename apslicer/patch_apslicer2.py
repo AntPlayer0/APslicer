@@ -17,6 +17,7 @@ AIDE = r'''\1    // APslicer : faire évoluer le logiciel avec la communauté (p
 '''
 
 FR = {
+    'Models': 'Modèles',
     'Settings converted from the other slicer: %d. Settings without an equivalent in APslicer, left out: %d. The original file is not changed.':
         "Réglages convertis depuis l'autre slicer : %d. Réglages sans équivalent dans APslicer, laissés de côté : %d. Le fichier d'origine n'est pas modifié.",
     'Import from another slicer': "Import depuis un autre slicer",
@@ -57,4 +58,15 @@ def appliquer(patch):
         ('Config files (*.json;*.zip;*.orca_printer;*.orca_bundle;*.orca_filament)|*.json;*.zip;*.orca_printer;*.orca_bundle;*.orca_filament',
          'Config files (*.json;*.zip;*.orca_printer;*.orca_bundle;*.orca_filament;*.ini;*.curaprofile)|*.json;*.zip;*.orca_printer;*.orca_bundle;*.orca_filament;*.ini;*.curaprofile'),
         (re.compile(r'(        m_last_config = file;\n    \}\n)(?!    // APslicer : réglages d)'), IMPORT_CONV),
+    ])
+    # onglet Modèles (src/slic3r/GUI/APslicerModels.hpp), construit seulement à la première ouverture
+    patch('src/slic3r/GUI/MainFrame.cpp', [
+        (re.compile(r'(#include "APslicerImport\.hpp"\n)(?!#include "APslicerModels\.hpp")'), r'\1#include "APslicerModels.hpp"\n#include "LazyPage.hpp"\n'),
+        (re.compile(r'(    m_tabpanel->AddPage\(TAB_ID_PROJECT, m_project_page, _L\("Project"\), "tab_auxiliary_active"\);\n)(?!    // APslicer : onglet Modèles)'),
+         r'\1    // APslicer : onglet Modèles (sites de modèles 3D, téléchargement direct sur le plateau)\n'
+         r'    {\n'
+         r'        auto* models_page = new LazyPage<ModelsPanel>(m_tabpanel, "apslicer_models", 61);\n'
+         r'        m_lazy_pages.push_back(models_page);\n'
+         r'        m_tabpanel->AddPage("apslicer_models", models_page, _L("Models"), "tab_auxiliary_active");\n'
+         r'    }\n'),
     ])

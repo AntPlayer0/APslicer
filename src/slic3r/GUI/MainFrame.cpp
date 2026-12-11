@@ -174,6 +174,8 @@
 #include <wx/wupdlock.h>
 #include "APslicerBackup.hpp"
 #include "APslicerImport.hpp"
+#include "APslicerModels.hpp"
+#include "LazyPage.hpp"
 
 
 using json = nlohmann::json;
@@ -1731,6 +1733,12 @@ void MainFrame::init_tabpanel() {
     m_project_page = new LazyPage<ProjectPanel>(m_tabpanel, TAB_ID_PROJECT, 60);
     m_lazy_pages.push_back(m_project_page);
     m_tabpanel->AddPage(TAB_ID_PROJECT, m_project_page, _L("Project"), "tab_auxiliary_active");
+    // APslicer : onglet Modèles (sites de modèles 3D, téléchargement direct sur le plateau)
+    {
+        auto* models_page = new LazyPage<ModelsPanel>(m_tabpanel, "apslicer_models", 61);
+        m_lazy_pages.push_back(models_page);
+        m_tabpanel->AddPage("apslicer_models", models_page, _L("Models"), "tab_auxiliary_active");
+    }
 
     // show_device() removes this tab for printers without the Bambu device tab, and the page
     // then never builds its panel.
