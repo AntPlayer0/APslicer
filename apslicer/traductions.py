@@ -101,6 +101,15 @@ AJOUTS_FR = {
 }
 
 
+try:
+    import os as _os, sys as _sys
+    _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+    from patch_apslicer2 import FR as _FR2
+    AJOUTS_FR.update(_FR2)
+except ImportError:
+    pass
+
+
 def ajoute_fr(racine):
     po_path = os.path.join(racine, 'localization/i18n/fr/OrcaSlicer_fr.po')
     if not os.path.exists(po_path): return 0

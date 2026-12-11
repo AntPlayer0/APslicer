@@ -486,6 +486,9 @@ patch_tabctrl.appliquer(patch)
 # 4k) couleur du plateau (apslicer/patch_theme.py)
 import patch_theme
 patch_theme.appliquer(patch)
+# 5) APslicer 2 : fonctions ajoutées (apslicer/patch_apslicer2.py)
+import patch_apslicer2
+patch_apslicer2.appliquer(patch)
 
 # 4l) page GitHub : le README est celui d'APslicer
 shutil.copy(os.path.join(ROOT, 'apslicer/README_PUBLIC.md'), os.path.join(ROOT, 'README.md'))

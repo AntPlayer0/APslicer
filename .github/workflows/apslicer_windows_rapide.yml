@@ -1,0 +1,31 @@
+name: APslicer 2 - version de test Windows (rapide)
+
+# Seulement Windows x64, sans Linux, Mac, ARM ni tests : une version à essayer vite, pas une version publique.
+on:
+  push:
+    branches: [apslicer-2]
+    paths:
+      - 'src/**'
+      - 'resources/**'
+      - 'localization/**'
+      - 'version.inc'
+      - '.github/workflows/apslicer_windows_rapide.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: apslicer-windows-rapide-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    if: github.repository != 'OrcaSlicer/OrcaSlicer'
+    permissions:
+      actions: write
+      contents: write
+      id-token: write
+    uses: ./.github/workflows/build_check_cache.yml
+    with:
+      os: windows-latest
+      arch: x64
+      compiler: clang
+    secrets: inherit

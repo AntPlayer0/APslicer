@@ -3122,6 +3122,17 @@ wxMenu* MainFrame::generate_help_menu()
 
     helpMenu->AppendSeparator();
 
+    // APslicer : faire évoluer le logiciel avec la communauté (page GitHub des propositions)
+    append_menu_item(helpMenu, wxID_ANY, _L("Suggest an improvement to APslicer"),
+        _L("Open the APslicer page where everyone can propose an idea, a change or a fix"),
+        [](wxCommandEvent&) { wxLaunchDefaultBrowser("https://github.com/AntPlayer0/APslicer/issues/new?labels=idee", wxBROWSER_NEW_WINDOW); });
+    append_menu_item(helpMenu, wxID_ANY, _L("Ask for a missing printer"),
+        _L("Open the APslicer page to ask for a printer that is not in the list"),
+        [](wxCommandEvent&) { wxLaunchDefaultBrowser("https://github.com/AntPlayer0/APslicer/issues/new?labels=imprimante&title=Imprimante%20manquante%20:%20", wxBROWSER_NEW_WINDOW); });
+    append_menu_item(helpMenu, wxID_ANY, _L("Report a problem"),
+        _L("Open the APslicer page to report a problem"),
+        [](wxCommandEvent&) { wxLaunchDefaultBrowser("https://github.com/AntPlayer0/APslicer/issues/new?labels=probleme", wxBROWSER_NEW_WINDOW); });
+    helpMenu->AppendSeparator();
     append_menu_item(helpMenu, wxID_ANY, _L("Show Tip of the Day"), _L("Show Tip of the Day"), [](wxCommandEvent&) {
         wxGetApp().plater()->get_dailytips()->open();
         wxGetApp().plater()->get_current_canvas3D()->set_as_dirty();
