@@ -61,6 +61,10 @@ void TabCtrl::SetDropdownMode(bool on)
         (re.compile(r'(    int states  = state_handler.states\(\);\n    if \(sel < 0\) \{)'),
          r'    int states  = state_handler.states();\n    if (m_dropdown) { // APslicer : juste une ligne sous le menu\n        dc.SetPen(wxPen(border_color.colorForStates(states), border_width));\n        dc.DrawLine(0, size.y - 1, size.x, size.y - 1);\n        return;\n    }\n    if (sel < 0) {'),
     ])
+    # Panneau de réglages plus large par défaut (lisible, comme Prusa) ; il reste réglable à la souris
+    patch('src/slic3r/GUI/AuiMgr.cpp', [
+        ('.BestSize(wxSize(39 * wxGetApp().em_unit(), 90 * wxGetApp().em_unit()));',
+         '.BestSize(wxSize(50 * wxGetApp().em_unit(), 90 * wxGetApp().em_unit())); // APslicer : plus large')])
     patch('src/slic3r/GUI/Tab.cpp', [
         (re.compile(r'(    m_tabctrl->SetFont\(Label::Body_14\);\n)(?!    m_tabctrl->SetDropdownMode)'),
          r'\1    m_tabctrl->SetDropdownMode(true); // APslicer : catégories en menu déroulant\n')])

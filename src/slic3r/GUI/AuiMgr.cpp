@@ -121,7 +121,7 @@ wxAuiPaneInfo AuiMgr::sidebar_pane_info()
         .CloseButton(false)
         .TopDockable(false)
         .BottomDockable(false)
-        .BestSize(wxSize(39 * wxGetApp().em_unit(), 90 * wxGetApp().em_unit()));
+        .BestSize(wxSize(50 * wxGetApp().em_unit(), 90 * wxGetApp().em_unit())); // APslicer : plus large
 }
 
 wxAuiFloatingFrame* AuiMgr::CreateFloatingFrame(wxWindow* parent, const wxAuiPaneInfo& pane)
