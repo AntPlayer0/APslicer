@@ -17,7 +17,7 @@
         "-0.5x284"
     ],
     "printable_height": "191",
-    "gcode_flavor": "reprap",
+    "gcode_flavor": "marlin",
     "machine_start_gcode": "G28 ; home all axes\nG1 Z5 F5000 ; lift nozzle\nM148; End Print\nG1 Z5 F250 ; lift nozzle\nG28 A ; home all axes\nG1 Z5 F250 ; lift nozzle\nM147; Start Print\n; Ligne de purge APslicer (amorce la buse, dans le plateau)\nG92 E0\nG1 Z2.0 F3000\nG1 X2.5 Y10 Z0.3 F5000\nG1 X2.5 Y110 E10 F1500\nG1 X2.9 Y110 F5000\nG1 X2.9 Y10 E10 F1500\nG92 E0\nG1 Z2.0 F3000",
     "machine_end_gcode": "M104 S0 ; turn off temperature\nG28 X0  ; home X axis\nG1 E-1 F1000 ; retract extruder to prevent final string\n\nT0\nM104 S0 ; turn off extruder\nT1\nM104 S0 ; turn off extruder\nM140 S0 ; turn off bed\n\nT0\nG28 Y200 ; push Y axis\n\nM84 ; disable motors\nM148; End Print\n",
     "use_relative_e_distances": "0",

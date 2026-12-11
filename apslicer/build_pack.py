@@ -113,7 +113,9 @@ def num(v, dflt=None):
     except (TypeError, ValueError): return dflt
 
 FLAVOR_ORCA = {'marlin': 'marlin', 'marlin2': 'marlin2', 'klipper': 'klipper', 'reprapfirmware': 'reprapfirmware',
-               'reprap': 'reprap', 'repetier': 'repetier', 'smoothie': 'smoothie', 'teacup': 'teacup',
+               # le slicer n'accepte que marlin, marlin2, klipper, reprapfirmware et repetier :
+               # RepRap/Sprinter, Smoothie et Teacup comprennent le G-code Marlin classique
+               'reprap': 'marlin', 'repetier': 'repetier', 'smoothie': 'marlin', 'teacup': 'marlin',
                'makerware': 'makerware', 'sailfish': 'sailfish'}
 
 def from_prusa(p):

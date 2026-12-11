@@ -520,6 +520,12 @@ def main():
                  0.8: '0.40mm Standard @APslicer 0.8', 1.0: '0.50mm Standard @APslicer 1.0'}.get(round(n, 1), '0.20mm Standard @APslicer')
             d['default_print_profile'] = q
             pfn = re.sub(r'[\\/:*?"<>|]', '_', pname)
+            # garde-fous : seules les valeurs que le slicer accepte (sinon la découpe est refusée)
+            if d.get('gcode_flavor') not in ('marlin', 'marlin2', 'klipper', 'reprapfirmware', 'repetier'):
+                d['gcode_flavor'] = 'marlin'
+            if isinstance(d.get('retraction_distances_when_cut'), list):
+                d['retraction_distances_when_cut'] = [str(min(18.0, max(10.0, float(v)))) if re.match(r'^[0-9.]+$', str(v)) else v
+                                                      for v in d['retraction_distances_when_cut']]
             nettoie_machine(d)
             json.dump(d, open(f'{vd}/machine/{pfn}.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=4)
             machines.append((pname, f'machine/{pfn}.json'))

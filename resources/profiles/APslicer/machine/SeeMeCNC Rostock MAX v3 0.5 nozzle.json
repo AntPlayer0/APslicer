@@ -77,7 +77,7 @@
         "139.33x-13.72"
     ],
     "printable_height": "400",
-    "gcode_flavor": "reprap",
+    "gcode_flavor": "marlin",
     "machine_start_gcode": "; Démarrage générique (APslicer)\nG90\nM83\nM140 S[bed_temperature_initial_layer_single]\nM104 S[nozzle_temperature_initial_layer]\nG28\nM190 S[bed_temperature_initial_layer_single]\nM109 S[nozzle_temperature_initial_layer]\nG92 E0\nG1 Z5 F3000",
     "machine_end_gcode": "; Fin générique (APslicer)\nG91\nG1 E-2 F2700\nG1 Z10 F3000\nG90\nM104 S0\nM140 S0\nM106 S0\nG28\nM84",
     "use_relative_e_distances": "1",

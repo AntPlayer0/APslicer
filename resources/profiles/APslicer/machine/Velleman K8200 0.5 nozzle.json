@@ -17,7 +17,7 @@
         "0x200"
     ],
     "printable_height": "200",
-    "gcode_flavor": "reprap",
+    "gcode_flavor": "marlin",
     "machine_start_gcode": "G28 ; home all axes\nG90 ; use absolute coordinates\nG21 ; set units to millimeters\nG92 E0\nM82 ; use absolute distances for extrusion\nM109 S190 ; wait for temperature to be reached\nG1 E10 F400 ; prime the nozzle",
     "machine_end_gcode": "M104 S0 ; turn off temperature\nG28 X0  ; home X axis\nM84     ; disable motors",
     "use_relative_e_distances": "0",

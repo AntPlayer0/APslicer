@@ -17,7 +17,7 @@
         "0x270"
     ],
     "printable_height": "200",
-    "gcode_flavor": "reprap",
+    "gcode_flavor": "marlin",
     "machine_start_gcode": "G28 ; home\n; Ligne de purge APslicer (amorce la buse, dans le plateau)\nG92 E0\nG1 Z2.0 F3000\nG1 X3 Y10 Z0.3 F5000\nG1 X3 Y110 E10 F1500\nG1 X3.4 Y110 F5000\nG1 X3.4 Y10 E10 F1500\nG92 E0\nG1 Z2.0 F3000",
     "machine_end_gcode": "M104 S0 ; turn off temperature\nG28 X0  ; home X axis\nM84     ; disable motors",
     "use_relative_e_distances": "0",

@@ -17,7 +17,7 @@
         "0x230"
     ],
     "printable_height": "228",
-    "gcode_flavor": "reprap",
+    "gcode_flavor": "marlin",
     "machine_start_gcode": "M301 P24.72 I0.88 D231.1\nG28\nG1 X120 Y115 Z15 F10000\nG92 E0\nG1 Y5 Z15 F5000\nG1 F100 E50\nG92 E0\nG1 X50 Z0.3 F10000",
     "machine_end_gcode": "G1 Y230 F10000\nM104 S0 ; turn off temperature\nM84     ; disable motors",
     "use_relative_e_distances": "0",

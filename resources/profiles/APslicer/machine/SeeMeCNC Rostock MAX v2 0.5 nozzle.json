@@ -77,7 +77,7 @@
         "139.33x-13.72"
     ],
     "printable_height": "350",
-    "gcode_flavor": "reprap",
+    "gcode_flavor": "marlin",
     "machine_start_gcode": "G28",
     "machine_end_gcode": "M104 S0 ; turn off temperature\nM140 S0\nG91\nG1 Z5.0 E-3.5 F12000\nG90\nG28 \nM84     ; disable motors",
     "use_relative_e_distances": "0",

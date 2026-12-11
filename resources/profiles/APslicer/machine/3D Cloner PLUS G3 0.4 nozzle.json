@@ -17,7 +17,7 @@
         "0x320"
     ],
     "printable_height": "420",
-    "gcode_flavor": "reprap",
+    "gcode_flavor": "marlin",
     "machine_start_gcode": ";Este Gcode foi gerado especificamente para 3DCloner PLUS G3\n\nG28                   ; Home de todos os eixos\nM140 S160               ;Pré Aquecer\nM190 S[bed_temperature] ;Aquece a Mesa\nM109 S[temperature]   ; Aguarda o aquecimento\nG1 E15 F100           ; Extruda 15mm para limpesa do Extrusor\nG92 E0                ; Reseta o Extrusor\nM117 Imprimindo...\n",
     "machine_end_gcode": "G91\nG1 E-3 F3600      ; Recolhe 2mm de Filamento\nM104 S0           ; Desliga aquecimento\nM190 S0           ; Desliga a Mesa\nM107              ;Desliga Ventiladores\nG90\nG1 X5 Y315 F21000 ; Movimento Rápido \nG28 X Y           ; Recolhe eixos X e Y\nG92 E0\nM117 Imp. Concluida",
     "use_relative_e_distances": "0",

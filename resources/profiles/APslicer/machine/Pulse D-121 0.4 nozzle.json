@@ -17,7 +17,7 @@
         "0x220"
     ],
     "printable_height": "215",
-    "gcode_flavor": "reprap",
+    "gcode_flavor": "marlin",
     "machine_start_gcode": "G28 ; home all axes\nM109 S[temperature]\n\nG1 Y5 X5 Z0.8 F1800\nG92 E0\nG1 X100 Z0.3 E25 F900\nG92 E0\nG1 E-4 F2400",
     "machine_end_gcode": "; Retract and move away\nG91\nG0 Z20 F[travel_speed]\nG1 E-100 F3000\nG90\nG0 X245 Y100 Z75 F[travel_speed]\n\nM104 S0 ; turn off temperature\nM140 S0 ; turn off heat bed\nM106 S0 ; turn off layer fan\n\nM84     ; disable motors",
     "use_relative_e_distances": "0",

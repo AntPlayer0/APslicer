@@ -77,7 +77,7 @@
         "149.28x-14.7"
     ],
     "printable_height": "300",
-    "gcode_flavor": "reprap",
+    "gcode_flavor": "marlin",
     "machine_start_gcode": "G28; home all axes\nG1 Z150 F3000; lift nozzle\nM42 P6 S255",
     "machine_end_gcode": "M104 S0; turn off temperature\nM140 S0\nM42 P6 S0\nG28",
     "use_relative_e_distances": "0",

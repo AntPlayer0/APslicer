@@ -17,7 +17,7 @@
         "0x200"
     ],
     "printable_height": "250",
-    "gcode_flavor": "reprap",
+    "gcode_flavor": "marlin",
     "machine_start_gcode": "M42 P6 S255\nG21\nG90\nM82\nM107\nG92 E0\nG1 E10 F80\nG1 E-5 F80\nG28 F200\nG1 Z0  F1200\nG1 X20 Y228 F7000\nG1 Z-2  F1200\nG1 X138 Y226 F2000\nG1 X40 Y228 F2000\nG1 X138 Y226 F2000\nG1 X40 Y228 F2000\nG1 Z0 F1200\nG28 X0 Y0\nM204 S300\nM203 Z4\nG29\nM204 S3500\nM203 Z20\nG1 Z5\nG1 E10 F100\nG92 E0\nM400\nG4 S1",
     "machine_end_gcode": "G28 X0 Y0 F8000\nG1 Z260 F1000\nM84\nM42 P6 S0",
     "use_relative_e_distances": "0",

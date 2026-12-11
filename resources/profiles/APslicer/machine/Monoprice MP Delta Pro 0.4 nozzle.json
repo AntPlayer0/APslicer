@@ -77,7 +77,7 @@
         "134.35x-13.23"
     ],
     "printable_height": "340",
-    "gcode_flavor": "reprap",
+    "gcode_flavor": "marlin",
     "machine_start_gcode": "G28\nG1 Z20 F5000",
     "machine_end_gcode": "G28 ; Home to top 3 endstops when donebing;\nM84; Disable motors",
     "use_relative_e_distances": "0",

@@ -17,7 +17,7 @@
         "-0.5x270"
     ],
     "printable_height": "200",
-    "gcode_flavor": "reprap",
+    "gcode_flavor": "marlin",
     "machine_start_gcode": "G28\nG92 E0 ; reset extruder\nG1 E3 F1200 ; prime 3mm\nG1 E2 F1200 ;  retract 1mm\nG92 E0 ; reset extruder",
     "machine_end_gcode": "M104 S0 ; turn off temperature\nM140 S0 ; turn off Heatbed\nG1 Y170 F4000 ; move print to front\nM84     ; disable motors",
     "use_relative_e_distances": "0",

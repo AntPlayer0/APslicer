@@ -77,7 +77,7 @@
         "124.4x-12.25"
     ],
     "printable_height": "200",
-    "gcode_flavor": "reprap",
+    "gcode_flavor": "marlin",
     "machine_start_gcode": "M220 S100 ; Set feedmultiply back to normal (100%)\nM104 S225; Start heating up for first layer\nM140 S65; Preheat Bed\nG28 ; Home to top 3 endstops\nM109 S225; Wait until temperature is reached\nG29 Z-0.1 ; Autolevel and adjust first layer slightly thinner - NOTE:  FIRMWARE 0.80.33; use Z9.25 as starting value for Firmware 0.80.2\n\n\n\n; Squirt and wipe ;;\n\nM104 S210\nG00 X110 Y-120 Z0.2\nG92 E0; \nG01 E50 F100; Extrude a little bit to replace oozage from auto levelling\nG01 X110 Y-120\nG01 Z0.05\nG01 X75 Y-75 F6000\nG01 Z5\nG01 X110 Y-120\nG01 Z0.05\nG01 X75 Y-75 F6000\nG01 Z5\nG01 X110 Y-120\nG01 Z0.05\nG01 X75 Y-75 F6000\nG01 Z5\nG01 X110 Y-120\nG01 Z0.05\nG01 X75 Y-75 F6000\nG01 Z20\n\n; Now ready to start program G-Code\n\nM107; Turn fan off for the first layer",
     "machine_end_gcode": "G28 ; Home to top 3 endstops when done\nG92 E0; Reset Extruder axis\nG01 E-15 F600; Retract filament to prevent blobbing;\nM104 S0; Kill extruder temp\nM140 S0; Kill bed temperature\nM84; Disable motors",
     "use_relative_e_distances": "0",
