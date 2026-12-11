@@ -2,7 +2,7 @@
 
 Dessins originaux faits pour APslicer (libres de droit), utilisés tant qu'aucune photo libre n'existe pour ces imprimantes. Chaque dessin porte la mention « Illustration ».
 
-1694 imprimantes, dessinées le 11/12/2026.
+1654 imprimantes, dessinées le 11/12/2026.
 
 - 101Hero
 - 101Hero Klipper
@@ -61,9 +61,7 @@ Dessins originaux faits pour APslicer (libres de droit), utilisés tant qu'aucun
 - Abax Titan
 - Abax Titan Klipper
 - Adimlab
-- Adventurer 3
 - Adventurer 3C
-- Adventurer 4
 - Adventurer 4 Lite
 - Airwolf 3D Axiom
 - Airwolf 3D Axiom Klipper
@@ -128,8 +126,6 @@ Dessins originaux faits pour APslicer (libres de droit), utilisés tant qu'aucun
 - Anet ET5 X Klipper
 - Anet ET5-Pro
 - Anet ET5-Pro Klipper
-- Anycubic 4Max
-- Anycubic 4Max Klipper
 - Anycubic Kobra 3 v2 ACE PRO
 - Anycubic Kobra Go
 - Anycubic Kobra Go Klipper
@@ -220,12 +216,10 @@ Dessins originaux faits pour APslicer (libres de droit), utilisés tant qu'aucun
 - Blocks Pro S30 Klipper
 - Blocks R21
 - Blocks R21 Klipper
-- Blocks RD50
 - Blocks RD50 - Duplication Mode
 - Blocks RD50 - Duplication Mode Klipper
 - Blocks RD50 - Mirror Mode
 - Blocks RD50 - Mirror Mode Klipper
-- Blocks RD50 Klipper
 - Blocks Zero
 - Blocks Zero Klipper
 - Blue Eagle Labs Kossel Clear
@@ -463,12 +457,6 @@ Dessins originaux faits pour APslicer (libres de droit), utilisés tant qu'aucun
 - FlashForge Creator Pro Dual
 - FlashForge Creator X Dual
 - Flashforge Guider II
-- Flsun QQ
-- Flsun QQ Klipper
-- Flsun QQ-S
-- Flsun QQ-S Klipper
-- Flsun Super Racer
-- Flsun Super Racer Klipper
 - Flying Bear Ghost 4S
 - Flying Bear Ghost 4S Klipper
 - Flying Bear Ghost 5
@@ -671,10 +659,6 @@ Dessins originaux faits pour APslicer (libres de droit), utilisés tant qu'aucun
 - Kemiq Q2 Gama Klipper
 - Kingroon KP3
 - Kingroon KP3 Klipper
-- Kingroon KP3S
-- Kingroon KP3S Klipper
-- Kingroon KP3S Pro
-- Kingroon KP3S Pro Klipper
 - Kingroon KP5L-DIY
 - Kingroon KP5L-DIY Klipper
 - Koonovo Elf
@@ -746,12 +730,6 @@ Dessins originaux faits pour APslicer (libres de droit), utilisés tant qu'aucun
 - Lulzbot Mini 2  SL  0.25 mm Micro
 - Lulzbot Mini 2  SL  0.25 mm Micro Klipper
 - Lulzbot Mini2
-- Lulzbot TAZ
-- Lulzbot TAZ 4
-- Lulzbot TAZ 4 Klipper
-- Lulzbot TAZ 5
-- Lulzbot TAZ 5 Klipper
-- Lulzbot TAZ Klipper
 - Lulzbot TAZ Pro Dual Extruder
 - Lulzbot TAZ Pro Dual Extruder Klipper
 - Lulzbot Taz6 Dual V3
@@ -795,16 +773,12 @@ Dessins originaux faits pour APslicer (libres de droit), utilisés tant qu'aucun
 - MakerBot Sketch Sprint
 - MakerFarm Pegasus 12
 - MakerFarm Pegasus 12 Klipper
-- MakerGear M2
-- MakerGear M2 Klipper
 - MakerGear M2 Rev H
 - MakerGear M2 Rev H Klipper
 - MakerGear M2V4 Hotend
 - MakerGear M2V4 Hotend Klipper
-- MakerGear M3
 - MakerGear M3 Dual
 - MakerGear M3 Dual Klipper
-- MakerGear M3 Klipper
 - MakerTech3D Proforge2sDual
 - MakerTech3D Proforge2sDual Klipper
 - Makers Tool Works Fusematic
@@ -965,8 +939,6 @@ Dessins originaux faits pour APslicer (libres de droit), utilisés tant qu'aucun
 - Printrbot Simple Metal RevD Klipper
 - Printrbot Simple_Metal_RevF6
 - Printrbot Simple_Metal_RevF6 Klipper
-- Prusa MK3
-- Prusa MK3 Klipper
 - Prusa MK3S-BigTreeTech-BTT002
 - Prusa MK3S-BigTreeTech-BTT002 Klipper
 - Prusa Mini Plus
@@ -1357,8 +1329,6 @@ Dessins originaux faits pour APslicer (libres de droit), utilisés tant qu'aucun
 - Sovol Base Planetary Printer Klipper
 - Sovol Base Titan Printer
 - Sovol Base Titan Printer Klipper
-- Sovol SV03
-- Sovol SV03 Klipper
 - Sovol SV04 Copy Mode
 - Sovol SV04 Copy Mode Klipper
 - Sovol SV04 Dual Mode
@@ -1517,8 +1487,6 @@ Dessins originaux faits pour APslicer (libres de droit), utilisés tant qu'aucun
 - Ultimaker Original Plus DXU Klipper
 - Ultimaker Original+
 - Ultimaker Original+ Klipper
-- Ultimaker Ultimaker2
-- Ultimaker Ultimaker2 Klipper
 - Uni 200
 - Uni 200 Klipper
 - Uni 250
@@ -1531,11 +1499,7 @@ Dessins originaux faits pour APslicer (libres de droit), utilisés tant qu'aucun
 - Uni-Print-3D Klipper
 - Uniqbot
 - Uniqbot Klipper
-- VERTEX L
-- VERTEX L Klipper
 - VERTEX L MMU2S
-- VERTEX XL
-- VERTEX XL Klipper
 - VERTEX XL MMU2S
 - Velleman K8200
 - Velleman K8200 Klipper
@@ -1581,12 +1545,8 @@ Dessins originaux faits pour APslicer (libres de droit), utilisés tant qu'aucun
 - Voron2 StealthChanger 250
 - Voron2 StealthChanger 300
 - Voron2 StealthChanger 350
-- Voxelab Aquila
-- Voxelab Aquila Klipper
 - Vulcan
 - Vulcan Klipper
-- VzBot 235
-- VzBot 330
 - VzBot Custom
 - WASP 3MT HDP
 - WASP PowerWASP

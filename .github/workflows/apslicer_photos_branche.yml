@@ -1,0 +1,58 @@
+name: APslicer 2 - recherche de photos
+
+# Cherche des photos (Wikimedia Commons, Openverse) pour les imprimantes qui n'ont qu'un dessin,
+# puis fabrique une planche de contrôle (apslicer/photos/planche_*.png) à vérifier à l'œil.
+on:
+  push:
+    branches: [apslicer-2]
+    paths: ['apslicer/photos/LANCER']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apslicer-photos-branche
+
+jobs:
+  photos:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: apslicer-2
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --quiet pillow
+      - name: Chercher
+        run: |
+          cp apslicer/photos/credits.json /tmp/avant.json
+          python apslicer/photos_wikimedia.py resources/profiles 3000 || true
+      - name: Planche de contrôle des nouvelles photos
+        run: |
+          python - <<'P'
+          import json, os
+          from PIL import Image, ImageDraw
+          avant = json.load(open('/tmp/avant.json', encoding='utf-8'))
+          apres = json.load(open('apslicer/photos/credits.json', encoding='utf-8'))
+          nouv = [k for k in apres if k not in avant and os.path.exists(f'apslicer/photos/{k}.png')]
+          json.dump(nouv, open('apslicer/photos/nouvelles.json', 'w'), indent=1)
+          for p in range(0, len(nouv), 48):
+              lot = nouv[p:p + 48]
+              W = Image.new('RGB', (160 * 8, 175 * ((len(lot) + 7) // 8)), 'white'); d = ImageDraw.Draw(W)
+              for i, k in enumerate(lot):
+                  im = Image.open(f'apslicer/photos/{k}.png').convert('RGB'); im.thumbnail((150, 150))
+                  x, y = 160 * (i % 8), 175 * (i // 8); W.paste(im, (x + 5, y)); d.text((x + 2, y + 155), f'{p + i}:{k[:24]}', fill='black')
+              W.save(f'apslicer/photos/planche_{p // 48}.png')
+          print(len(nouv), 'nouvelles photos')
+          P
+      - name: Enregistrer sur apslicer-2
+        run: |
+          git config user.name "APslicer"
+          git config user.email "apslicer@users.noreply.github.com"
+          git add apslicer/photos
+          git diff --cached --quiet && exit 0
+          git commit -m "APslicer 2 : photos trouvées (à vérifier) [skip ci]"
+          for i in 1 2 3; do git pull --rebase -q origin apslicer-2 && git push origin HEAD:apslicer-2 && exit 0; sleep 10; done
+          exit 1
