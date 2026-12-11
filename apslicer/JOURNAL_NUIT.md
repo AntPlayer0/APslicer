@@ -11,3 +11,7 @@
 - Réglages rapides Prusa (Supports / Remplissage / Bordure) ajoutés en haut du panneau de droite (APslicerQuick.hpp).
 - Connexion Creality : la liste « Type d'hôte » contient bien « Octo/Klipper » et « Moonraker (Klipper) » (bouton Wi-Fi à côté de l'imprimante). Rien de caché.
 - Build rapide 48890037014 en cours (pages Prusa).
+
+## 12/12 ~00h05 (Paris)
+- Windows du run 48890037014 : réussi. Linux : dépendances refaites, l'appli se compile ; captures dès qu'elle est prête (vérification prévue à 00h31).
+- Raccourcis : déjà réglables par l'utilisateur (Découper = Ctrl+R, modifiable dans la fenêtre des raccourcis). Rien à changer.
