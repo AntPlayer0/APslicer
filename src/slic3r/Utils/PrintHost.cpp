@@ -1,4 +1,5 @@
 #include "PrintHost.hpp"
+#include "APslicerNetwork.hpp"
 
 #include "libslic3r/Config.hpp"
 #include <string>
@@ -63,6 +64,13 @@ PrintHost::~PrintHost() {}
 
 PrintHost* PrintHost::get_print_host(DynamicPrintConfig *config)
 {
+    // APslicer : Wi-Fi + câble (adresses séparées par « ; ») : on garde celle qui répond
+    DynamicPrintConfig apslicer_resolved;
+    if (const auto* h = config ? config->option<ConfigOptionString>("print_host") : nullptr; h && h->value.find(";") != std::string::npos) {
+        apslicer_resolved = *config;
+        apslicer_resolved.opt_string("print_host") = apslicer_pick_address(h->value);
+        config = &apslicer_resolved;
+    }
     PrinterTechnology tech = ptFFF;
 
     {

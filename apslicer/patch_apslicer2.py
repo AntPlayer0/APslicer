@@ -17,6 +17,7 @@ AIDE = r'''\1    // APslicer : faire évoluer le logiciel avec la communauté (p
 '''
 
 FR = {
+    'Hostname, IP or URL (Wi-Fi ; cable: both addresses, separated by ;)': "Nom d'hôte, IP ou URL (Wi-Fi ; câble : les deux adresses, séparées par ;)",
     'Models': 'Modèles',
     'Settings converted from the other slicer: %d. Settings without an equivalent in APslicer, left out: %d. The original file is not changed.':
         "Réglages convertis depuis l'autre slicer : %d. Réglages sans équivalent dans APslicer, laissés de côté : %d. Le fichier d'origine n'est pas modifié.",
@@ -69,4 +70,20 @@ def appliquer(patch):
          r'        m_lazy_pages.push_back(models_page);\n'
          r'        m_tabpanel->AddPage("apslicer_models", models_page, _L("Models"), "tab_auxiliary_active");\n'
          r'    }\n'),
+    ])
+    # Wi-Fi + câble : plusieurs adresses pour une imprimante, la première qui répond est utilisée
+    patch('src/slic3r/Utils/PrintHost.cpp', [
+        (re.compile(r'\A(?![\s\S]*#include "APslicerNetwork\.hpp")([\s\S]*?#include "PrintHost\.hpp"\n)'), r'\1#include "APslicerNetwork.hpp"\n'),
+        (re.compile(r'(PrintHost\* PrintHost::get_print_host\(DynamicPrintConfig \*config\)\n\{\n)(?!    // APslicer : Wi-Fi \+ câble)'),
+         r'\1    // APslicer : Wi-Fi + câble (adresses séparées par « ; ») : on garde celle qui répond\n'
+         r'    DynamicPrintConfig apslicer_resolved;\n'
+         r'    if (const auto* h = config ? config->option<ConfigOptionString>("print_host") : nullptr; h && h->value.find(";") != std::string::npos) {\n'
+         r'        apslicer_resolved = *config;\n'
+         r'        apslicer_resolved.opt_string("print_host") = apslicer_pick_address(h->value);\n'
+         r'        config = &apslicer_resolved;\n'
+         r'    }\n'),
+    ])
+    patch('src/libslic3r/PrintConfig.cpp', [
+        ('    def = this->add("print_host", coString);\n    def->label = L("Hostname, IP or URL");',
+         '    def = this->add("print_host", coString);\n    def->label = L("Hostname, IP or URL (Wi-Fi ; cable: both addresses, separated by ;)");'),
     ])
