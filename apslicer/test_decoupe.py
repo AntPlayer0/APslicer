@@ -84,11 +84,14 @@ def analyse(gcode, m):
     hmax = float(str(m.get('printable_height', 1e9)).split(',')[0])
     x = y = z = 0.0; e_abs = True; chauffe = zero = False; prob = []
     rel_e = str(m.get('use_relative_e_distances', '0')) == '1'
-    hors = 0; premiere = True
+    hors = 0; premiere = True; dans_depart = True
     for ligne in gcode.splitlines():
+        if ligne.startswith(';LAYER_CHANGE'): dans_depart = False
         l = ligne.split(';', 1)[0].strip().upper()
         if not l: continue
-        if l.startswith(('M104', 'M109')): chauffe = True
+        if l.startswith(('M104', 'M109', 'M568')) or re.match(r'^G10 .*S[0-9]', l) or \
+           re.match(r'^(START_PRINT|PRINT_START|_?START)\b.*(TEMP|EXTRUDER|HOTEND|NOZZLE)', l):
+            chauffe = True
         if l.startswith('G28') or re.match(r'^(START_PRINT|PRINT_START|G29|M98|G32)', l): zero = True
         if l.startswith('M83'): rel_e = True
         if l.startswith('M82'): rel_e = False
@@ -107,7 +110,8 @@ def analyse(gcode, m):
                 premiere = False
                 if not chauffe: prob.append('extrusion avant le chauffage de la buse')
                 if not zero: prob.append('extrusion avant la mise à zéro (G28)')
-            if extrude and poly and not dedans(x, y, poly): hors += 1
+            # la purge du fabricant peut être hors de la zone imprimable (ex. Prusa : Y-3) : seul le modèle compte
+            if extrude and poly and not dans_depart and not dedans(x, y, poly): hors += 1
             if z > hmax + 1: prob.append(f'hauteur Z {z:g} au-dessus du maximum {hmax:g}'); hmax = 1e9
     if hors: prob.append(f'{hors} extrusions hors du plateau')
     if premiere: prob.append('aucune extrusion')
