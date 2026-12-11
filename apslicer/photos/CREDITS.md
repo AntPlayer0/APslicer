@@ -8,7 +8,6 @@ Photos sous licence libre (Wikimedia Commons, Openverse) et images reprises des 
 | AnyCubic i3 | Till Westermayer | CC BY-SA 2.0 | [Wikimedia Commons : File:Anycubic i3 - II.jpg](https://commons.wikimedia.org/wiki/File:Anycubic_i3_-_II.jpg) |
 | Anycubic i3 Mega | PrusaSlicer | AGPL-3.0 (profils du slicer) | [PrusaSlicer : Anycubic i3 Mega](https://github.com/prusa3d/PrusaSlicer) |
 | Anycubic i3 Mega X | PrusaSlicer | AGPL-3.0 (profils du slicer) | [PrusaSlicer : Anycubic i3 Mega](https://github.com/prusa3d/PrusaSlicer) |
-| Anycubic Kossel | Dmitry Poddubnyy | CC0 1.0 | [Openverse : Frame reinforcement for anycubic kossel](https://www.thingiverse.com/thing:3578583) |
 | Anycubic Kossel Linear Plus | PrusaSlicer | AGPL-3.0 (profils du slicer) | [PrusaSlicer : Anycubic Kossel Linear Plus](https://github.com/prusa3d/PrusaSlicer) |
 | Anycubic Kossel Pulley Linear | PrusaSlicer | AGPL-3.0 (profils du slicer) | [PrusaSlicer : Anycubic Kossel Pulley (Linear)](https://github.com/prusa3d/PrusaSlicer) |
 | Anycubic Mega Zero | PrusaSlicer | AGPL-3.0 (profils du slicer) | [PrusaSlicer : Anycubic Mega Zero](https://github.com/prusa3d/PrusaSlicer) |
@@ -16,7 +15,6 @@ Photos sous licence libre (Wikimedia Commons, Openverse) et images reprises des 
 | Artillery Sidewinder X4 Max | PrusaSlicer | AGPL-3.0 (profils du slicer) | [PrusaSlicer : Artillery Sidewinder X4 Max](https://github.com/prusa3d/PrusaSlicer) |
 | AzteQ Dynamic | PrusaSlicer | AGPL-3.0 (profils du slicer) | [PrusaSlicer : AzteQ Dynamic](https://github.com/prusa3d/PrusaSlicer) |
 | AzteQ Industrial | PrusaSlicer | AGPL-3.0 (profils du slicer) | [PrusaSlicer : AzteQ Industrial](https://github.com/prusa3d/PrusaSlicer) |
-| BeeVeryCreative BeeTheFirst | Creative Tools | CC BY 2.0 | [Wikimedia Commons : File:BEEVERYCREATIVE BEETHEFIRST 3D-prints a squirrel - 13964774176.jpg](https://commons.wikimedia.org/wiki/File:BEEVERYCREATIVE_BEETHEFIRST_3D-prints_a_squirrel_-_13964774176.jpg) |
 | BIBO2 Touch | PrusaSlicer | AGPL-3.0 (profils du slicer) | [PrusaSlicer : BIBO2 Touch](https://github.com/prusa3d/PrusaSlicer) |
 | BigRep ONE | Gui le chat | CC BY-SA 4.0 | [Wikimedia Commons : File:BigRep-One.jpg](https://commons.wikimedia.org/wiki/File:BigRep-One.jpg) |
 | CaribouDuet 220 | PrusaSlicer | AGPL-3.0 (profils du slicer) | [PrusaSlicer : CaribouDuet 220](https://github.com/prusa3d/PrusaSlicer) |
@@ -86,7 +84,6 @@ Photos sous licence libre (Wikimedia Commons, Openverse) et images reprises des 
 | INAT Proton XE-750 | PrusaSlicer | AGPL-3.0 (profils du slicer) | [PrusaSlicer : INAT Proton XE-750](https://github.com/prusa3d/PrusaSlicer) |
 | Infinity3D DEV-200 | PrusaSlicer | AGPL-3.0 (profils du slicer) | [PrusaSlicer : Infinity3D DEV-200](https://github.com/prusa3d/PrusaSlicer) |
 | Infinity3D DEV-350 | PrusaSlicer | AGPL-3.0 (profils du slicer) | [PrusaSlicer : Infinity3D DEV-350](https://github.com/prusa3d/PrusaSlicer) |
-| Leapfrog Creatr | John Abella from Outside Philadelphia, USA | CC BY 2.0 | [Wikimedia Commons : File:MAKE 3D Printer Shootout Weekend - Leapfrog Creatr (9434018624).jpg](https://commons.wikimedia.org/wiki/File:MAKE_3D_Printer_Shootout_Weekend_-_Leapfrog_Creatr_(9434018624).jpg) |
 | LNL3D D3 | PrusaSlicer | AGPL-3.0 (profils du slicer) | [PrusaSlicer : LNL3D D3](https://github.com/prusa3d/PrusaSlicer) |
 | LNL3D D3 V2 | PrusaSlicer | AGPL-3.0 (profils du slicer) | [PrusaSlicer : LNL3D D3 V2](https://github.com/prusa3d/PrusaSlicer) |
 | LNL3D D3 Vulcan | PrusaSlicer | AGPL-3.0 (profils du slicer) | [PrusaSlicer : LNL3D D3 Vulcan](https://github.com/prusa3d/PrusaSlicer) |
@@ -94,7 +91,6 @@ Photos sous licence libre (Wikimedia Commons, Openverse) et images reprises des 
 | LNL3D D6 | PrusaSlicer | AGPL-3.0 (profils du slicer) | [PrusaSlicer : LNL3D D6](https://github.com/prusa3d/PrusaSlicer) |
 | Lulzbot Mini | SparkFun Electronics | CC BY 2.0 | [Wikimedia Commons : File:LulzBot Mini 3D Printer.jpg](https://commons.wikimedia.org/wiki/File:LulzBot_Mini_3D_Printer.jpg) |
 | Lulzbot TAZ | Dkoukoul | CC BY-SA 4.0 | [Wikimedia Commons : File:Lulzbot TAZ 4 printing GNU.JPG](https://commons.wikimedia.org/wiki/File:Lulzbot_TAZ_4_printing_GNU.JPG) |
-| Lulzbot TAZ 4 | Dkoukoul | CC BY-SA 4.0 | [Wikimedia Commons : File:Lulzbot TAZ 4 printing GNU.JPG](https://commons.wikimedia.org/wiki/File:Lulzbot_TAZ_4_printing_GNU.JPG) |
 | M3 - Independent Dual Rev.0 Duplication Mode | PrusaSlicer | AGPL-3.0 (profils du slicer) | [PrusaSlicer : M3 - Independent Dual Rev.0 (Duplication Mode)](https://github.com/prusa3d/PrusaSlicer) |
 | M3 - Independent Dual Rev.1 | PrusaSlicer | AGPL-3.0 (profils du slicer) | [PrusaSlicer : M3 - Independent Dual Rev.1](https://github.com/prusa3d/PrusaSlicer) |
 | M3 - Independent Dual Rev.1 Duplication Mode | PrusaSlicer | AGPL-3.0 (profils du slicer) | [PrusaSlicer : M3 - Independent Dual Rev.1 (Duplication Mode)](https://github.com/prusa3d/PrusaSlicer) |
@@ -132,7 +128,6 @@ Photos sous licence libre (Wikimedia Commons, Openverse) et images reprises des 
 | Original Prusa XL Input Shaper | PrusaSlicer | AGPL-3.0 (profils du slicer) | [PrusaSlicer : Original Prusa XL Input Shaper](https://github.com/prusa3d/PrusaSlicer) |
 | Papapiu N1S | PrusaSlicer | AGPL-3.0 (profils du slicer) | [PrusaSlicer : Papapiu N1S](https://github.com/prusa3d/PrusaSlicer) |
 | Printrbot Jr | jabella | CC BY 2.0 | [Wikimedia Commons : File:Printrbot Jr.jpg](https://commons.wikimedia.org/wiki/File:Printrbot_Jr.jpg) |
-| Printrbot Simple | Creative Tools from Halmdstad, Sweden | CC BY 2.0 | [Wikimedia Commons : File:Printrbot Simple - personal 3D printer (13958231958).jpg](https://commons.wikimedia.org/wiki/File:Printrbot_Simple_-_personal_3D_printer_(13958231958).jpg) |
 | Printrbot Simple Metal | Creative Tools from Halmdstad, Sweden | CC BY 2.0 | [Wikimedia Commons : File:Printrbot Simple Metal - personal 3D printer (14164937223).jpg](https://commons.wikimedia.org/wiki/File:Printrbot_Simple_Metal_-_personal_3D_printer_(14164937223).jpg) |
 | Prusa CORE One  One+  One+ Gen 2 | PrusaSlicer | AGPL-3.0 (profils du slicer) | [PrusaSlicer : Prusa CORE One](https://github.com/prusa3d/PrusaSlicer) |
 | Prusa CORE One  One+  One+ Gen 2 MMU3 | PrusaSlicer | AGPL-3.0 (profils du slicer) | [PrusaSlicer : Prusa CORE One](https://github.com/prusa3d/PrusaSlicer) |

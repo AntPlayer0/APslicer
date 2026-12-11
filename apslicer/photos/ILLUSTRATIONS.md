@@ -2,7 +2,7 @@
 
 Dessins originaux faits pour APslicer (libres de droit), utilisés tant qu'aucune photo libre n'existe pour ces imprimantes. Chaque dessin porte la mention « Illustration ».
 
-1682 imprimantes, dessinées le 11/12/2026.
+1694 imprimantes, dessinées le 11/12/2026.
 
 - 101Hero
 - 101Hero Klipper
@@ -133,6 +133,8 @@ Dessins originaux faits pour APslicer (libres de droit), utilisés tant qu'aucun
 - Anycubic Kobra 3 v2 ACE PRO
 - Anycubic Kobra Go
 - Anycubic Kobra Go Klipper
+- Anycubic Kossel
+- Anycubic Kossel Klipper
 - Anycubic Kossel Plus
 - Anycubic Kossel Pulley
 - Anycubic Kossel Pulley Klipper
@@ -198,6 +200,8 @@ Dessins originaux faits pour APslicer (libres de droit), utilisés tant qu'aucun
 - BeamUp L Klipper
 - BeamUp S
 - BeamUp S Klipper
+- BeeVeryCreative BeeTheFirst
+- BeeVeryCreative BeeTheFirst Klipper
 - Bibo 2 dual
 - Bibo 2 dual Klipper
 - BigRep One.5X
@@ -699,10 +703,12 @@ Dessins originaux faits pour APslicer (libres de droit), utilisés tant qu'aucun
 - Labists ET4 Klipper
 - Leapfrog Bolt Pro
 - Leapfrog Bolt Pro Klipper
+- Leapfrog Creatr
 - Leapfrog Creatr HS
 - Leapfrog Creatr HS Klipper
 - Leapfrog Creatr HS XL
 - Leapfrog Creatr HS XL Klipper
+- Leapfrog Creatr Klipper
 - Leapfrog Creatr XL
 - Leapfrog Creatr XL Klipper
 - Leapfrog Xeed
@@ -740,8 +746,12 @@ Dessins originaux faits pour APslicer (libres de droit), utilisés tant qu'aucun
 - Lulzbot Mini 2  SL  0.25 mm Micro
 - Lulzbot Mini 2  SL  0.25 mm Micro Klipper
 - Lulzbot Mini2
+- Lulzbot TAZ
+- Lulzbot TAZ 4
+- Lulzbot TAZ 4 Klipper
 - Lulzbot TAZ 5
 - Lulzbot TAZ 5 Klipper
+- Lulzbot TAZ Klipper
 - Lulzbot TAZ Pro Dual Extruder
 - Lulzbot TAZ Pro Dual Extruder Klipper
 - Lulzbot Taz6 Dual V3
@@ -945,6 +955,8 @@ Dessins originaux faits pour APslicer (libres de droit), utilisés tant qu'aucun
 - Printrbot Play Klipper
 - Printrbot PrintrboardG2
 - Printrbot PrintrboardG2 Klipper
+- Printrbot Simple
+- Printrbot Simple Klipper
 - Printrbot Simple Makers Kit 1405
 - Printrbot Simple Makers Kit 1405 Klipper
 - Printrbot Simple Metal Extended

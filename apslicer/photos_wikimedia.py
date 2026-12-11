@@ -126,6 +126,11 @@ def vignette(url, sortie):
     fond.save(sortie, optimize=True)
 
 
+# photos refusées après vérification à l'œil (pièce imprimée, animal, gros plan, personnes…)
+_fr = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'photos', 'refusees.json')
+REFUSEES = set(json.load(open(_fr, encoding='utf-8'))) if os.path.exists(_fr) else set()
+
+
 def main():
     os.makedirs(DOSSIER, exist_ok=True)
     fcred = os.path.join(DOSSIER, 'credits.json')
@@ -141,6 +146,8 @@ def main():
         if os.path.exists(os.path.join(vd, m['name'] + '_cover.png')):
             continue
         k = cle(m['name'])
+        if k in REFUSEES:
+            continue  # photo vérifiée à la main : ne montre pas l'imprimante
         if k in credits or vus.get(k + ':ov', 0) > time.time() - 30 * 86400:
             continue  # déjà trouvée, ou cherchée il y a moins d'un mois
         marque = m.get('family') or m['name'].split()[0]

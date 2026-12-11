@@ -72,6 +72,12 @@ def dessin(nom, r, sortie):
     f = forme(nom, r)
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, S, S)
     c = cairo.Context(surf)
+    # fond clair arrondi : le dessin reste lisible en thème clair comme en thème sombre
+    r = 18
+    c.new_sub_path()
+    c.arc(S - r, r, r, -math.pi / 2, 0); c.arc(S - r, S - r, r, 0, math.pi / 2)
+    c.arc(r, S - r, r, math.pi / 2, math.pi); c.arc(r, r, r, math.pi, 3 * math.pi / 2)
+    c.close_path(); c.set_source_rgb(0.96, 0.96, 0.97); c.fill()
     # encombrement du cadre autour du volume d'impression
     if f == 'delta':
         R = max(w, d) / 2; H = h * 1.9 + R * 0.6
