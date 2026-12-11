@@ -1,0 +1,147 @@
+"""Test automatique de découpe : pour chaque imprimante APslicer, tranche un cube de 20 mm avec le vrai slicer
+(en ligne de commande) puis lit le G-code produit.
+
+Contrôles sur le G-code :
+- la découpe réussit et le fichier n'est pas vide ;
+- aucun déplacement d'impression hors du plateau (avec 1 mm de marge) ni au-dessus de la hauteur maximale ;
+- la buse est chauffée (M104/M109) avant la première extrusion ;
+- une mise à zéro (G28 ou macro de démarrage) a lieu avant la première extrusion.
+
+usage : test_decoupe.py <binaire du slicer> <resources/profiles> <dossier de sortie> [part/nombre_de_parts]
+Résultat : <sortie>/resultats.json et un résumé lisible dans le terminal.
+"""
+import glob, json, math, os, re, subprocess, sys, tempfile
+
+BIN, PROF, OUT = sys.argv[1:4]
+PART, NPARTS = (int(x) for x in (sys.argv[4] if len(sys.argv) > 4 else '1/1').split('/'))
+VD = os.path.join(PROF, 'APslicer')
+os.makedirs(OUT, exist_ok=True)
+
+
+def charge_dossier(*dossiers):
+    out = {}
+    for d in dossiers:
+        for f in glob.glob(os.path.join(d, '**', '*.json'), recursive=True):
+            try:
+                j = json.load(open(f, encoding='utf-8'))
+            except Exception:
+                continue
+            if isinstance(j, dict) and j.get('name'):
+                out.setdefault(j['name'], j)
+    return out
+
+
+def aplatit(nom, base):
+    chaine, n = [], nom
+    while n in base and len(chaine) < 30:
+        chaine.append(base[n]); n = base[n].get('inherits')
+    r = {}
+    for c in reversed(chaine):
+        r.update(c)
+    r.pop('inherits', None); r.pop('instantiation', None); r.pop('setting_id', None)
+    r['from'] = 'User'
+    return r
+
+
+machines = charge_dossier(os.path.join(VD, 'machine'))
+process = charge_dossier(os.path.join(VD, 'process'))
+filaments = charge_dossier(os.path.join(PROF, 'OrcaFilamentLibrary', 'filament'))
+pla_nom = next((n for n in ('Generic PLA @System', 'Generic PLA') if n in filaments), None)
+pla = aplatit(pla_nom, filaments) if pla_nom else None
+
+CUBE = os.path.join(OUT, 'cube20.stl')
+with open(CUBE, 'w') as f:
+    s = 20.0
+    v = [(x, y, z) for x in (0, s) for y in (0, s) for z in (0, s)]
+    faces = [(0, 1, 3), (0, 3, 2), (4, 6, 7), (4, 7, 5), (0, 4, 5), (0, 5, 1), (2, 3, 7), (2, 7, 6), (0, 2, 6), (0, 6, 4), (1, 5, 7), (1, 7, 3)]
+    f.write('solid cube\n')
+    for a, b, c in faces:
+        f.write(' facet normal 0 0 0\n  outer loop\n')
+        for i in (a, b, c):
+            f.write('   vertex %g %g %g\n' % v[i])
+        f.write('  endloop\n endfacet\n')
+    f.write('endsolid cube\n')
+
+
+def plateau(m):
+    pts = m.get('printable_area') or []
+    if isinstance(pts, str): pts = pts.split(',')
+    xy = [tuple(float(t) for t in p.split('x')) for p in pts]
+    return xy
+
+
+def dedans(x, y, poly, marge=1.0):
+    xs = [p[0] for p in poly]; ys = [p[1] for p in poly]
+    if len(poly) <= 6:
+        return min(xs) - marge <= x <= max(xs) + marge and min(ys) - marge <= y <= max(ys) + marge
+    cx, cy = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
+    r = max(max(xs) - min(xs), max(ys) - min(ys)) / 2
+    return math.hypot(x - cx, y - cy) <= r + marge
+
+
+def analyse(gcode, m):
+    poly = plateau(m)
+    hmax = float(str(m.get('printable_height', 1e9)).split(',')[0])
+    x = y = z = 0.0; e_abs = True; chauffe = zero = False; prob = []
+    rel_e = str(m.get('use_relative_e_distances', '0')) == '1'
+    hors = 0; premiere = True
+    for ligne in gcode.splitlines():
+        l = ligne.split(';', 1)[0].strip().upper()
+        if not l: continue
+        if l.startswith(('M104', 'M109')): chauffe = True
+        if l.startswith('G28') or re.match(r'^(START_PRINT|PRINT_START|G29|M98|G32)', l): zero = True
+        if l.startswith('M83'): rel_e = True
+        if l.startswith('M82'): rel_e = False
+        if l.startswith(('G0', 'G1', 'G2', 'G3')):
+            for k, v in re.findall(r'([XYZE])(-?[0-9.]+)', l):
+                v = float(v)
+                if k == 'X': x = v
+                elif k == 'Y': y = v
+                elif k == 'Z': z = v
+            em = re.search(r'E(-?[0-9.]+)', l)
+            extrude = bool(em) and float(em.group(1)) > 0
+            if extrude and premiere:
+                premiere = False
+                if not chauffe: prob.append('extrusion avant le chauffage de la buse')
+                if not zero: prob.append('extrusion avant la mise à zéro (G28)')
+            if extrude and poly and not dedans(x, y, poly): hors += 1
+            if z > hmax + 1: prob.append(f'hauteur Z {z:g} au-dessus du maximum {hmax:g}'); hmax = 1e9
+    if hors: prob.append(f'{hors} extrusions hors du plateau')
+    if premiere: prob.append('aucune extrusion')
+    return prob
+
+
+noms = sorted(n for n, d in machines.items() if d.get('instantiation') == 'true')
+noms = [n for i, n in enumerate(noms) if i % NPARTS == PART - 1]
+resultats = {}
+for n in noms:
+    m = aplatit(n, machines)
+    pnom = m.get('default_print_profile') or '0.20mm Standard @APslicer'
+    if pnom not in process: pnom = '0.20mm Standard @APslicer'
+    p = aplatit(pnom, process)
+    p['compatible_printers'] = []; p['compatible_printers_condition'] = ''
+    fil = dict(pla); fil['compatible_printers'] = []; fil['compatible_printers_condition'] = ''
+    with tempfile.TemporaryDirectory() as t:
+        for nom_f, d in (('m.json', m), ('p.json', p), ('f.json', fil)):
+            json.dump(d, open(os.path.join(t, nom_f), 'w'), ensure_ascii=False)
+        sortie = os.path.join(t, 'out')
+        os.makedirs(sortie)
+        cmd = [BIN, '--slice', '0', '--arrange', '1', '--load-settings', f"{t}/m.json;{t}/p.json",
+               '--load-filaments', f'{t}/f.json', '--outputdir', sortie, CUBE]
+        try:
+            r = subprocess.run(cmd, capture_output=True, text=True, timeout=240)
+            code, log = r.returncode, (r.stdout + r.stderr)[-1500:]
+        except subprocess.TimeoutExpired:
+            code, log = 'timeout', ''
+        gc = glob.glob(os.path.join(sortie, '**', '*.gcode'), recursive=True)
+        if not gc:
+            resultats[n] = {'ok': False, 'problemes': [f'découpe impossible (code {code})'], 'log': log}
+        else:
+            prob = analyse(open(gc[0], encoding='utf-8', errors='replace').read(), m)
+            resultats[n] = {'ok': not prob, 'problemes': prob}
+    etat = 'OK ' if resultats[n]['ok'] else 'ERR'
+    print(f"{etat} {n} {'; '.join(resultats[n]['problemes'])}", flush=True)
+
+json.dump(resultats, open(os.path.join(OUT, f'resultats_{PART}.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+ok = sum(1 for r in resultats.values() if r['ok'])
+print(f'\n{ok}/{len(resultats)} imprimantes sans problème')

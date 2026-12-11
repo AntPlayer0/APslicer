@@ -1,0 +1,55 @@
+name: APslicer - test de découpe de toutes les imprimantes
+
+# Tranche un cube de 20 mm pour chaque imprimante APslicer avec le vrai slicer et contrôle le G-code
+# (plateau, hauteur, chauffage, mise à zéro). Utilise la version Linux d'une compilation déjà faite.
+on:
+  push:
+    branches: [apslicer-2]
+    paths:
+      - 'resources/profiles/APslicer/**'
+      - 'apslicer/test_decoupe.py'
+      - '.github/workflows/apslicer_test_decoupe.yml'
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Numéro de la compilation (Build all) dont on prend la version Linux"
+        default: "48801232727"
+
+concurrency:
+  group: apslicer-test-decoupe-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  decoupe:
+    if: github.repository != 'OrcaSlicer/OrcaSlicer'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4, 5, 6, 7, 8]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          lfs: 'false'
+      - name: Version Linux du slicer
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh run download "${{ inputs.run_id || '48801232727' }}" --dir appimage --pattern "OrcaSlicer_Linux_ubuntu_2404*"
+          appimage=$(find appimage -name "*.AppImage" ! -name "*aarch64*" | head -1)
+          chmod +x "$appimage"
+          "$appimage" --appimage-extract > /dev/null
+          echo "SLICER=$PWD/squashfs-root/AppRun" >> "$GITHUB_ENV"
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends libopengl0 libgl1 libegl1 libwebkit2gtk-4.1-0
+      - name: Découpe et contrôle
+        run: mkdir -p resultats && python3 apslicer/test_decoupe.py "$SLICER" resources/profiles resultats ${{ matrix.part }}/8 | tee resultats/journal_${{ matrix.part }}.txt
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: test-decoupe-${{ matrix.part }}
+          path: resultats/*_${{ matrix.part }}.*
+          retention-days: 14
