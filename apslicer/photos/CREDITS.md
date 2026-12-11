@@ -100,7 +100,9 @@ Photos sous licence libre (Wikimedia Commons, Openverse) et images reprises des 
 | M3 - Independent Dual Rev.1 Duplication Mode | PrusaSlicer | AGPL-3.0 (profils du slicer) | [PrusaSlicer : M3 - Independent Dual Rev.1 (Duplication Mode)](https://github.com/prusa3d/PrusaSlicer) |
 | M3 - Single Extruder | PrusaSlicer | AGPL-3.0 (profils du slicer) | [PrusaSlicer : M3 - Single Extruder](https://github.com/prusa3d/PrusaSlicer) |
 | MakerBot Replicator 2 | Creative Tools | CC BY 2.0 | [Wikimedia Commons : File:MakerBot Replicator 2 3D printer - 8544475035.jpg](https://commons.wikimedia.org/wiki/File:MakerBot_Replicator_2_3D_printer_-_8544475035.jpg) |
+| MakerBot Replicator 2X | jepoirrier | CC BY-SA 2.0 | [Openverse : Makerbot Replicator 2x](https://www.flickr.com/photos/57519914@N00/12802652084) |
 | MakerBot Replicator 5th Gen | Ewoo9740 | CC BY-SA 4.0 | [Wikimedia Commons : File:MakerBot Replicator 5th Gen.JPG](https://commons.wikimedia.org/wiki/File:MakerBot_Replicator_5th_Gen.JPG) |
+| MakerBot Replicator Mini | Creative Tools | CC BY 2.0 | [Openverse : MakerBot Replicator Mini 3D prints](https://www.flickr.com/photos/33907867@N02/14495380916) |
 | MakerBot Replicator Z18 | Creative Tools | CC BY 2.0 | [Wikimedia Commons : File:MakerBot Replicator Z18 3D-printer.jpg](https://commons.wikimedia.org/wiki/File:MakerBot_Replicator_Z18_3D-printer.jpg) |
 | MakerGear M2 Dual | PrusaSlicer | AGPL-3.0 (profils du slicer) | [PrusaSlicer : MakerGear M2 Dual](https://github.com/prusa3d/PrusaSlicer) |
 | Mini Aero | PrusaSlicer | AGPL-3.0 (profils du slicer) | [PrusaSlicer : Mini Aero](https://github.com/prusa3d/PrusaSlicer) |
