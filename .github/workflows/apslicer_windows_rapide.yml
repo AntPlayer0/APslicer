@@ -1,5 +1,6 @@
 name: APslicer 2 - version de test Windows (rapide)
 
+# Lancée à chaque changement du code sur la branche apslicer-2.
 # Seulement Windows x64, sans Linux, Mac, ARM ni tests : une version à essayer vite, pas une version publique.
 on:
   push:
