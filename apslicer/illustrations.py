@@ -179,6 +179,35 @@ if __name__ == '__main__':
         f = dessin(m, r, os.path.join(VD, m + '_cover.png'))
         covers.add(m); faits[f] += 1
         registre.append(m)
+
+    # 3) images d'origine illisibles : dessin blanc sur fond transparent (invisible sur fond clair) → foncé ;
+    #    logos à la place de l'imprimante → illustration
+    from PIL import Image, ImageOps
+    LOGOS = {'OpenEYE Peacock V2'}
+    racine = os.path.dirname(VD)
+    eclaircis = 0
+    for f in glob.glob(racine + '/*/*_cover.png'):
+        nom = os.path.basename(f)[:-10]
+        if nom in LOGOS:
+            dessin(nom, infos.get(nom, {}), f); faits['logo_remplace'] = faits.get('logo_remplace', 0) + 1
+            continue
+        try:
+            im = Image.open(f).convert('RGBA')
+        except Exception:
+            continue
+        a = im.split()[3]
+        g = ImageOps.grayscale(im.convert('RGB'))
+        px = [(v, al) for v, al in zip(g.get_flattened_data() if hasattr(g, 'get_flattened_data') else g.getdata(), a.getdata()) if al > 40]
+        if len(px) < 50: continue
+        # seulement les dessins clairs posés sur un fond transparent (au moins un tiers de transparent)
+        if len(px) > 0.66 * im.size[0] * im.size[1]: continue
+        if sum(v for v, _ in px) / len(px) > 215:
+            fonce = ImageOps.invert(g).point(lambda v: min(v, 90))
+            fond = Image.new('RGBA', im.size, (245, 245, 247, 255))
+            fond.alpha_composite(Image.merge('RGBA', (fonce, fonce, fonce, a)))
+            fond.convert('RGB').save(f)
+            eclaircis += 1
+    faits['images_trop_claires'] = eclaircis
     with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'photos', 'ILLUSTRATIONS.md'), 'w', encoding='utf-8') as o:
         o.write('# Illustrations APslicer\n\nDessins originaux faits pour APslicer (libres de droit), utilisés tant qu\'aucune photo libre n\'existe pour ces imprimantes. Chaque dessin porte la mention « Illustration ».\n\n')
         o.write(f'{len(registre)} imprimantes, dessinées le 11/12/2026.\n\n')
