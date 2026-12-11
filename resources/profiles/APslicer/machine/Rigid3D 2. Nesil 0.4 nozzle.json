@@ -1,94 +1,95 @@
 {
-	"type": "machine",
-	"name": "Rigid3D 2. Nesil 0.4 nozzle",
-	"inherits": "fdm_apslicer_common",
-	"from": "system",
-	"setting_id": "v987GyXSTqczWPss",
-	"instantiation": "true",
-	"machine_max_speed_x": [
-		"100",
-		"100",
-		"100",
-		"100",
-		"100",
-		"100"
-	],
-	"machine_max_speed_y": [
-		"100",
-		"100",
-		"100",
-		"100",
-		"100",
-		"100"
-	],
-	"machine_max_speed_z": [
-		"8",
-		"8",
-		"8",
-		"8",
-		"8",
-		"8"
-	],
-	"machine_max_speed_e": [
-		"40",
-		"40",
-		"40",
-		"40",
-		"40",
-		"40"
-	],
-	"machine_max_acceleration_extruding": [
-		"600",
-		"600",
-		"600",
-		"600",
-		"600",
-		"600"
-	],
-	"machine_max_acceleration_x": [
-		"600",
-		"600",
-		"600",
-		"600",
-		"600",
-		"600"
-	],
-	"machine_max_acceleration_y": [
-		"600",
-		"600",
-		"600",
-		"600",
-		"600",
-		"600"
-	],
-	"printer_model": "Rigid3D 2. Nesil",
-	"printer_variant": "0.4",
-	"nozzle_diameter": [
-		"0.4"
-	],
-	"printable_area": [
-		"0x0",
-		"250x0",
-		"250x250",
-		"0x250"
-	],
-	"printable_height": "210",
-	"gcode_flavor": "marlin",
-	"machine_start_gcode": "  ; -- START GCODE --\n  G21\n  G28 ; Home extruder\n  G29 ; Autolevel bed\n  M107 ; Turn off fan\n  G90 ; Absolute positioning\n  M82 ; Extruder in absolute mode\n  G92 E0 ; Reset extruder position\n  ; -- end of START GCODE --\n; Ligne de purge APslicer (amorce la buse, dans le plateau)\nG92 E0\nG1 Z2.0 F3000\nG1 X3 Y10 Z0.3 F5000\nG1 X3 Y110 E10 F1500\nG1 X3.4 Y110 F5000\nG1 X3.4 Y10 E10 F1500\nG92 E0\nG1 Z2.0 F3000",
-	"machine_end_gcode": "  ; -- END GCODE --\n  G1 X0 Y230 ; Get extruder out of way.\n  M107 ; Turn off fan\n  G91 ; Relative positioning\n  G0 Z20 ; Lift extruder up\n  T0\n  G1 E-1 ; Reduce filament pressure\n  M104 T0 S0 ; Turn ectruder heater off\n  G90 ; Absolute positioning\n  G92 E0 ; Reset extruder position\n  M140 S0 ; Disable heated bed\n  M84 ; Turn steppers off\n  ; -- end of END GCODE --\n",
-	"use_relative_e_distances": "0",
-	"printer_structure": "undefine",
-	"max_layer_height": [
-		"0.3"
-	],
-	"min_layer_height": [
-		"0.08"
-	],
-	"printer_notes": "APslicer - source : Cura. Confiance : une seule source (slicer reconnu). G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
-	"retraction_length": [
-		"1.5",
-		"1.5",
-		"1.5"
-	],
-	"default_print_profile": "0.20mm Standard @APslicer"
+    "type": "machine",
+    "name": "Rigid3D 2. Nesil 0.4 nozzle",
+    "inherits": "fdm_apslicer_common",
+    "from": "system",
+    "setting_id": "v987GyXSTqczWPss",
+    "instantiation": "true",
+    "machine_max_speed_x": [
+        "100",
+        "100",
+        "100",
+        "100",
+        "100",
+        "100"
+    ],
+    "machine_max_speed_y": [
+        "100",
+        "100",
+        "100",
+        "100",
+        "100",
+        "100"
+    ],
+    "machine_max_speed_z": [
+        "8",
+        "8",
+        "8",
+        "8",
+        "8",
+        "8"
+    ],
+    "machine_max_speed_e": [
+        "40",
+        "40",
+        "40",
+        "40",
+        "40",
+        "40"
+    ],
+    "machine_max_acceleration_extruding": [
+        "600",
+        "600",
+        "600",
+        "600",
+        "600",
+        "600"
+    ],
+    "machine_max_acceleration_x": [
+        "600",
+        "600",
+        "600",
+        "600",
+        "600",
+        "600"
+    ],
+    "machine_max_acceleration_y": [
+        "600",
+        "600",
+        "600",
+        "600",
+        "600",
+        "600"
+    ],
+    "printer_model": "Rigid3D 2. Nesil",
+    "printer_variant": "0.4",
+    "nozzle_diameter": [
+        "0.4"
+    ],
+    "printable_area": [
+        "0x0",
+        "250x0",
+        "250x250",
+        "0x250"
+    ],
+    "printable_height": "210",
+    "gcode_flavor": "marlin",
+    "machine_start_gcode": "  ; -- START GCODE --\n  G21\n  G28 ; Home extruder\n  G29 ; Autolevel bed\n  M107 ; Turn off fan\n  G90 ; Absolute positioning\n  M82 ; Extruder in absolute mode\n  G92 E0 ; Reset extruder position\n  ; -- end of START GCODE --\n; Ligne de purge APslicer (amorce la buse, dans le plateau)\nG92 E0\nG1 Z2.0 F3000\nG1 X3 Y10 Z0.3 F5000\nG1 X3 Y110 E10 F1500\nG1 X3.4 Y110 F5000\nG1 X3.4 Y10 E10 F1500\nG92 E0\nG1 Z2.0 F3000",
+    "machine_end_gcode": "  ; -- END GCODE --\n  G1 X0 Y230 ; Get extruder out of way.\n  M107 ; Turn off fan\n  G91 ; Relative positioning\n  G0 Z20 ; Lift extruder up\n  T0\n  G1 E-1 ; Reduce filament pressure\n  M104 T0 S0 ; Turn ectruder heater off\n  G90 ; Absolute positioning\n  G92 E0 ; Reset extruder position\n  M140 S0 ; Disable heated bed\n  M84 ; Turn steppers off\n  ; -- end of END GCODE --\n",
+    "use_relative_e_distances": "0",
+    "printer_structure": "undefine",
+    "max_layer_height": [
+        "0.3"
+    ],
+    "min_layer_height": [
+        "0.08"
+    ],
+    "printer_notes": "APslicer - source : Cura. Confiance : une seule source (slicer reconnu). G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
+    "retraction_length": [
+        "1.5",
+        "1.5",
+        "1.5"
+    ],
+    "default_print_profile": "0.20mm Standard @APslicer",
+    "before_layer_change_gcode": ";BEFORE_LAYER_CHANGE\n;[layer_z]\n"
 }

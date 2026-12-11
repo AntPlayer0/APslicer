@@ -1,99 +1,100 @@
 {
-	"type": "machine",
-	"name": "Micro 0.4 nozzle",
-	"inherits": "fdm_apslicer_common",
-	"from": "system",
-	"setting_id": "wfmDSgyaWV0Dd3qK",
-	"instantiation": "true",
-	"machine_max_speed_x": [
-		"300",
-		"300",
-		"300",
-		"300",
-		"300",
-		"300"
-	],
-	"machine_max_speed_y": [
-		"300",
-		"300",
-		"300",
-		"300",
-		"300",
-		"300"
-	],
-	"machine_max_speed_z": [
-		"20",
-		"20",
-		"20",
-		"20",
-		"20",
-		"20"
-	],
-	"machine_max_speed_e": [
-		"30",
-		"30",
-		"30",
-		"30",
-		"30",
-		"30"
-	],
-	"machine_max_acceleration_extruding": [
-		"2000",
-		"2000",
-		"2000",
-		"2000",
-		"2000",
-		"2000"
-	],
-	"machine_max_acceleration_x": [
-		"450",
-		"450",
-		"450",
-		"450",
-		"450",
-		"450"
-	],
-	"machine_max_acceleration_y": [
-		"450",
-		"450",
-		"450",
-		"450",
-		"450",
-		"450"
-	],
-	"printer_model": "Micro",
-	"printer_variant": "0.4",
-	"nozzle_diameter": [
-		"0.4"
-	],
-	"printable_area": [
-		"0x0",
-		"81x0",
-		"81x81",
-		"0x81"
-	],
-	"printable_height": "100",
-	"gcode_flavor": "marlin",
-	"machine_start_gcode": "G90 ; blank \nM82 ; blank \nG28 ; home all axes \nG29 ; Mesh testing \nG1 X0 Y0 ; moves axes \nM109 S[first_layer_temperature_[current_extruder]] ; wait for hotend to reach first layer temperature\n; Ligne de purge APslicer (amorce la buse, dans le plateau)\nG92 E0\nG1 Z2.0 F3000\nG1 X3 Y10 Z0.3 F5000\nG1 X3 Y71 E10 F1500\nG1 X3.4 Y71 F5000\nG1 X3.4 Y10 E10 F1500\nG92 E0\nG1 Z2.0 F3000",
-	"machine_end_gcode": "M104 S0 ; Turn off hotend temperature \nG1 X0 Y81 Z95",
-	"use_relative_e_distances": "0",
-	"printer_structure": "undefine",
-	"max_layer_height": [
-		"0.3"
-	],
-	"min_layer_height": [
-		"0.08"
-	],
-	"printer_notes": "APslicer - source : PrusaSlicer. Confiance : une seule source (slicer reconnu). G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
-	"retraction_length": [
-		"6",
-		"6",
-		"6"
-	],
-	"retraction_speed": [
-		"60",
-		"60",
-		"60"
-	],
-	"default_print_profile": "0.20mm Standard @APslicer"
+    "type": "machine",
+    "name": "Micro 0.4 nozzle",
+    "inherits": "fdm_apslicer_common",
+    "from": "system",
+    "setting_id": "wfmDSgyaWV0Dd3qK",
+    "instantiation": "true",
+    "machine_max_speed_x": [
+        "300",
+        "300",
+        "300",
+        "300",
+        "300",
+        "300"
+    ],
+    "machine_max_speed_y": [
+        "300",
+        "300",
+        "300",
+        "300",
+        "300",
+        "300"
+    ],
+    "machine_max_speed_z": [
+        "20",
+        "20",
+        "20",
+        "20",
+        "20",
+        "20"
+    ],
+    "machine_max_speed_e": [
+        "30",
+        "30",
+        "30",
+        "30",
+        "30",
+        "30"
+    ],
+    "machine_max_acceleration_extruding": [
+        "2000",
+        "2000",
+        "2000",
+        "2000",
+        "2000",
+        "2000"
+    ],
+    "machine_max_acceleration_x": [
+        "450",
+        "450",
+        "450",
+        "450",
+        "450",
+        "450"
+    ],
+    "machine_max_acceleration_y": [
+        "450",
+        "450",
+        "450",
+        "450",
+        "450",
+        "450"
+    ],
+    "printer_model": "Micro",
+    "printer_variant": "0.4",
+    "nozzle_diameter": [
+        "0.4"
+    ],
+    "printable_area": [
+        "0x0",
+        "81x0",
+        "81x81",
+        "0x81"
+    ],
+    "printable_height": "100",
+    "gcode_flavor": "marlin",
+    "machine_start_gcode": "G90 ; blank \nM82 ; blank \nG28 ; home all axes \nG29 ; Mesh testing \nG1 X0 Y0 ; moves axes \nM109 S[first_layer_temperature_[current_extruder]] ; wait for hotend to reach first layer temperature\n; Ligne de purge APslicer (amorce la buse, dans le plateau)\nG92 E0\nG1 Z2.0 F3000\nG1 X3 Y10 Z0.3 F5000\nG1 X3 Y71 E10 F1500\nG1 X3.4 Y71 F5000\nG1 X3.4 Y10 E10 F1500\nG92 E0\nG1 Z2.0 F3000",
+    "machine_end_gcode": "M104 S0 ; Turn off hotend temperature \nG1 X0 Y81 Z95",
+    "use_relative_e_distances": "0",
+    "printer_structure": "undefine",
+    "max_layer_height": [
+        "0.3"
+    ],
+    "min_layer_height": [
+        "0.08"
+    ],
+    "printer_notes": "APslicer - source : PrusaSlicer. Confiance : une seule source (slicer reconnu). G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
+    "retraction_length": [
+        "6",
+        "6",
+        "6"
+    ],
+    "retraction_speed": [
+        "60",
+        "60",
+        "60"
+    ],
+    "default_print_profile": "0.20mm Standard @APslicer",
+    "before_layer_change_gcode": ";BEFORE_LAYER_CHANGE\n;[layer_z]\n"
 }

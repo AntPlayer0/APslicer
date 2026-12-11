@@ -1,94 +1,95 @@
 {
-	"type": "machine",
-	"name": "Rigid3D Hobby 0.4 nozzle",
-	"inherits": "fdm_apslicer_common",
-	"from": "system",
-	"setting_id": "Q15BBwt0AbXifdey",
-	"instantiation": "true",
-	"machine_max_speed_x": [
-		"100",
-		"100",
-		"100",
-		"100",
-		"100",
-		"100"
-	],
-	"machine_max_speed_y": [
-		"100",
-		"100",
-		"100",
-		"100",
-		"100",
-		"100"
-	],
-	"machine_max_speed_z": [
-		"8",
-		"8",
-		"8",
-		"8",
-		"8",
-		"8"
-	],
-	"machine_max_speed_e": [
-		"40",
-		"40",
-		"40",
-		"40",
-		"40",
-		"40"
-	],
-	"machine_max_acceleration_extruding": [
-		"600",
-		"600",
-		"600",
-		"600",
-		"600",
-		"600"
-	],
-	"machine_max_acceleration_x": [
-		"600",
-		"600",
-		"600",
-		"600",
-		"600",
-		"600"
-	],
-	"machine_max_acceleration_y": [
-		"600",
-		"600",
-		"600",
-		"600",
-		"600",
-		"600"
-	],
-	"printer_model": "Rigid3D Hobby",
-	"printer_variant": "0.4",
-	"nozzle_diameter": [
-		"0.4"
-	],
-	"printable_area": [
-		"0x0",
-		"150x0",
-		"150x150",
-		"0x150"
-	],
-	"printable_height": "150",
-	"gcode_flavor": "marlin",
-	"machine_start_gcode": "G21\nG28 ; Home extruder\nM420 S1 ; Enable MBL\nM107 ; Turn off fan\nG91 ; Relative positioning\nG1 Z5 F180;\nG1 X30 Y30 F3000;\nG90 ; Absolute positioning\nM82 ; Extruder in absolute mode\nG92 E0 ; Reset extruder position\n; Ligne de purge APslicer (amorce la buse, dans le plateau)\nG92 E0\nG1 Z2.0 F3000\nG1 X3 Y10 Z0.3 F5000\nG1 X3 Y110 E10 F1500\nG1 X3.4 Y110 F5000\nG1 X3.4 Y10 E10 F1500\nG92 E0\nG1 Z2.0 F3000",
-	"machine_end_gcode": "G1 X0 Y145 ; Get extruder out of way.\nM107 ; Turn off fan\nG91 ; Relative positioning\nG0 Z20 ; Lift extruder up\nT0\nG1 E-1 ; Reduce filament pressure\nM104 T0 S0 ; Turn extruder heater off\nG90 ; Absolute positioning\nG92 E0 ; Reset extruder position\nM84 ; Turn steppers off\n",
-	"use_relative_e_distances": "0",
-	"printer_structure": "undefine",
-	"max_layer_height": [
-		"0.3"
-	],
-	"min_layer_height": [
-		"0.08"
-	],
-	"printer_notes": "APslicer - source : Cura. Confiance : une seule source (slicer reconnu). G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
-	"retraction_length": [
-		"1.5",
-		"1.5",
-		"1.5"
-	],
-	"default_print_profile": "0.20mm Standard @APslicer"
+    "type": "machine",
+    "name": "Rigid3D Hobby 0.4 nozzle",
+    "inherits": "fdm_apslicer_common",
+    "from": "system",
+    "setting_id": "Q15BBwt0AbXifdey",
+    "instantiation": "true",
+    "machine_max_speed_x": [
+        "100",
+        "100",
+        "100",
+        "100",
+        "100",
+        "100"
+    ],
+    "machine_max_speed_y": [
+        "100",
+        "100",
+        "100",
+        "100",
+        "100",
+        "100"
+    ],
+    "machine_max_speed_z": [
+        "8",
+        "8",
+        "8",
+        "8",
+        "8",
+        "8"
+    ],
+    "machine_max_speed_e": [
+        "40",
+        "40",
+        "40",
+        "40",
+        "40",
+        "40"
+    ],
+    "machine_max_acceleration_extruding": [
+        "600",
+        "600",
+        "600",
+        "600",
+        "600",
+        "600"
+    ],
+    "machine_max_acceleration_x": [
+        "600",
+        "600",
+        "600",
+        "600",
+        "600",
+        "600"
+    ],
+    "machine_max_acceleration_y": [
+        "600",
+        "600",
+        "600",
+        "600",
+        "600",
+        "600"
+    ],
+    "printer_model": "Rigid3D Hobby",
+    "printer_variant": "0.4",
+    "nozzle_diameter": [
+        "0.4"
+    ],
+    "printable_area": [
+        "0x0",
+        "150x0",
+        "150x150",
+        "0x150"
+    ],
+    "printable_height": "150",
+    "gcode_flavor": "marlin",
+    "machine_start_gcode": "G21\nG28 ; Home extruder\nM420 S1 ; Enable MBL\nM107 ; Turn off fan\nG91 ; Relative positioning\nG1 Z5 F180;\nG1 X30 Y30 F3000;\nG90 ; Absolute positioning\nM82 ; Extruder in absolute mode\nG92 E0 ; Reset extruder position\n; Ligne de purge APslicer (amorce la buse, dans le plateau)\nG92 E0\nG1 Z2.0 F3000\nG1 X3 Y10 Z0.3 F5000\nG1 X3 Y110 E10 F1500\nG1 X3.4 Y110 F5000\nG1 X3.4 Y10 E10 F1500\nG92 E0\nG1 Z2.0 F3000",
+    "machine_end_gcode": "G1 X0 Y145 ; Get extruder out of way.\nM107 ; Turn off fan\nG91 ; Relative positioning\nG0 Z20 ; Lift extruder up\nT0\nG1 E-1 ; Reduce filament pressure\nM104 T0 S0 ; Turn extruder heater off\nG90 ; Absolute positioning\nG92 E0 ; Reset extruder position\nM84 ; Turn steppers off\n",
+    "use_relative_e_distances": "0",
+    "printer_structure": "undefine",
+    "max_layer_height": [
+        "0.3"
+    ],
+    "min_layer_height": [
+        "0.08"
+    ],
+    "printer_notes": "APslicer - source : Cura. Confiance : une seule source (slicer reconnu). G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
+    "retraction_length": [
+        "1.5",
+        "1.5",
+        "1.5"
+    ],
+    "default_print_profile": "0.20mm Standard @APslicer",
+    "before_layer_change_gcode": ";BEFORE_LAYER_CHANGE\n;[layer_z]\n"
 }

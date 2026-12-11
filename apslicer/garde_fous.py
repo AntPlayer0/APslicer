@@ -6,6 +6,7 @@ import glob, json, os, re, sys
 LIMITES = {'retraction_distances_when_cut': (10.0, 18.0)}
 COQUILLES = [(re.compile(r'Z0\.3\[first_layer_height\]'), 'Z[first_layer_height]')]
 n = 0
+commun = json.load(open(os.path.join(sys.argv[1], 'APslicer', 'machine', 'fdm_apslicer_common.json'), encoding='utf-8'))
 for f in glob.glob(os.path.join(sys.argv[1], 'APslicer', 'machine', '*.json')):
     s = open(f, encoding='utf-8').read(); o = s
     d = json.loads(s); change = False
@@ -19,6 +20,12 @@ for f in glob.glob(os.path.join(sys.argv[1], 'APslicer', 'machine', '*.json')):
             nv = v
             for rx, rep in COQUILLES: nv = rx.sub(rep, nv)
             if nv != v: d[k] = nv; change = True
+    # extrusion absolue (M82) : le slicer refuse « G92 E0 » aux changements de couche
+    if str(d.get('use_relative_e_distances', commun.get('use_relative_e_distances', '1'))) == '0':
+        for k in ('before_layer_change_gcode', 'layer_change_gcode'):
+            v = d.get(k, commun.get(k, ''))
+            if isinstance(v, str) and re.search(r'G92\s+E0', v, re.I):
+                d[k] = '\n'.join(l for l in v.split('\n') if not re.match(r'\s*G92\s+E0', l, re.I)); change = True
     if change:
         json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, indent=4); n += 1
 print('garde-fous :', n, 'profils corrigés')

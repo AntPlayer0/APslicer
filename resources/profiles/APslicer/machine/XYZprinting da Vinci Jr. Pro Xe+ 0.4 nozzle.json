@@ -1,94 +1,95 @@
 {
-	"type": "machine",
-	"name": "XYZprinting da Vinci Jr. Pro Xe+ 0.4 nozzle",
-	"inherits": "fdm_apslicer_common",
-	"from": "system",
-	"setting_id": "t1DyyrlStGd7iSQX",
-	"instantiation": "true",
-	"machine_max_speed_x": [
-		"500",
-		"500",
-		"500",
-		"500",
-		"500",
-		"500"
-	],
-	"machine_max_speed_y": [
-		"500",
-		"500",
-		"500",
-		"500",
-		"500",
-		"500"
-	],
-	"machine_max_speed_z": [
-		"10",
-		"10",
-		"10",
-		"10",
-		"10",
-		"10"
-	],
-	"machine_max_speed_e": [
-		"50",
-		"50",
-		"50",
-		"50",
-		"50",
-		"50"
-	],
-	"machine_max_acceleration_extruding": [
-		"1500",
-		"1500",
-		"1500",
-		"1500",
-		"1500",
-		"1500"
-	],
-	"machine_max_acceleration_x": [
-		"1500",
-		"1500",
-		"1500",
-		"1500",
-		"1500",
-		"1500"
-	],
-	"machine_max_acceleration_y": [
-		"1500",
-		"1500",
-		"1500",
-		"1500",
-		"1500",
-		"1500"
-	],
-	"printer_model": "XYZprinting da Vinci Jr. Pro Xe+",
-	"printer_variant": "0.4",
-	"nozzle_diameter": [
-		"0.4"
-	],
-	"printable_area": [
-		"0x0",
-		"175x0",
-		"175x175",
-		"0x175"
-	],
-	"printable_height": "175",
-	"gcode_flavor": "marlin",
-	"machine_start_gcode": "G28 ; home all axes\nG1 Z15 F5000 ; lift nozzle\nG92 E0\nG1 F200 E3\n",
-	"machine_end_gcode": "M104 S0 ; turn off temperature\nM105 S0;  \nG28 X0  ; home X axis\nM84     ; disable motors\n",
-	"use_relative_e_distances": "0",
-	"printer_structure": "undefine",
-	"max_layer_height": [
-		"0.3"
-	],
-	"min_layer_height": [
-		"0.08"
-	],
-	"printer_notes": "APslicer - source : Cura. Confiance : une seule source (slicer reconnu). G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
-	"retraction_length": [
-		"2",
-		"2",
-		"2"
-	],
-	"default_print_profile": "0.20mm Standard @APslicer"
+    "type": "machine",
+    "name": "XYZprinting da Vinci Jr. Pro Xe+ 0.4 nozzle",
+    "inherits": "fdm_apslicer_common",
+    "from": "system",
+    "setting_id": "t1DyyrlStGd7iSQX",
+    "instantiation": "true",
+    "machine_max_speed_x": [
+        "500",
+        "500",
+        "500",
+        "500",
+        "500",
+        "500"
+    ],
+    "machine_max_speed_y": [
+        "500",
+        "500",
+        "500",
+        "500",
+        "500",
+        "500"
+    ],
+    "machine_max_speed_z": [
+        "10",
+        "10",
+        "10",
+        "10",
+        "10",
+        "10"
+    ],
+    "machine_max_speed_e": [
+        "50",
+        "50",
+        "50",
+        "50",
+        "50",
+        "50"
+    ],
+    "machine_max_acceleration_extruding": [
+        "1500",
+        "1500",
+        "1500",
+        "1500",
+        "1500",
+        "1500"
+    ],
+    "machine_max_acceleration_x": [
+        "1500",
+        "1500",
+        "1500",
+        "1500",
+        "1500",
+        "1500"
+    ],
+    "machine_max_acceleration_y": [
+        "1500",
+        "1500",
+        "1500",
+        "1500",
+        "1500",
+        "1500"
+    ],
+    "printer_model": "XYZprinting da Vinci Jr. Pro Xe+",
+    "printer_variant": "0.4",
+    "nozzle_diameter": [
+        "0.4"
+    ],
+    "printable_area": [
+        "0x0",
+        "175x0",
+        "175x175",
+        "0x175"
+    ],
+    "printable_height": "175",
+    "gcode_flavor": "marlin",
+    "machine_start_gcode": "G28 ; home all axes\nG1 Z15 F5000 ; lift nozzle\nG92 E0\nG1 F200 E3\n",
+    "machine_end_gcode": "M104 S0 ; turn off temperature\nM105 S0;  \nG28 X0  ; home X axis\nM84     ; disable motors\n",
+    "use_relative_e_distances": "0",
+    "printer_structure": "undefine",
+    "max_layer_height": [
+        "0.3"
+    ],
+    "min_layer_height": [
+        "0.08"
+    ],
+    "printer_notes": "APslicer - source : Cura. Confiance : une seule source (slicer reconnu). G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
+    "retraction_length": [
+        "2",
+        "2",
+        "2"
+    ],
+    "default_print_profile": "0.20mm Standard @APslicer",
+    "before_layer_change_gcode": ";BEFORE_LAYER_CHANGE\n;[layer_z]\n"
 }

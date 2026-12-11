@@ -1,94 +1,95 @@
 {
-	"type": "machine",
-	"name": "Eazao M700 0.4 nozzle",
-	"inherits": "fdm_apslicer_common",
-	"from": "system",
-	"setting_id": "tF12grQuwbzRYvzj",
-	"instantiation": "true",
-	"machine_max_speed_x": [
-		"100",
-		"100",
-		"100",
-		"100",
-		"100",
-		"100"
-	],
-	"machine_max_speed_y": [
-		"100",
-		"100",
-		"100",
-		"100",
-		"100",
-		"100"
-	],
-	"machine_max_speed_z": [
-		"5",
-		"5",
-		"5",
-		"5",
-		"5",
-		"5"
-	],
-	"machine_max_speed_e": [
-		"25",
-		"25",
-		"25",
-		"25",
-		"25",
-		"25"
-	],
-	"machine_max_acceleration_extruding": [
-		"500",
-		"500",
-		"500",
-		"500",
-		"500",
-		"500"
-	],
-	"machine_max_acceleration_x": [
-		"500",
-		"500",
-		"500",
-		"500",
-		"500",
-		"500"
-	],
-	"machine_max_acceleration_y": [
-		"500",
-		"500",
-		"500",
-		"500",
-		"500",
-		"500"
-	],
-	"printer_model": "Eazao M700",
-	"printer_variant": "0.4",
-	"nozzle_diameter": [
-		"0.4"
-	],
-	"printable_area": [
-		"0x0",
-		"520x0",
-		"520x520",
-		"0x520"
-	],
-	"printable_height": "720",
-	"gcode_flavor": "marlin",
-	"machine_start_gcode": "G21 ;set units to millimeters\nG90 ;absolute positioning\nM82 ;set extruder to absolute mode\nG28 ;Home\nG1 Z25.0 F1500 ;move the platform down 15mm\nG92 E0 ;extruder reset\nG1 F300 E5\nG92 E0 ;The extruder is forced to zero again\nM302\nM163 S0 P0.87; Set Mix Factor\nM163 S1 P0.13; Set Mix Factor\nM164 S0",
-	"machine_end_gcode": "G92 Z0\nG1 F1500 Z10\nG28 X0 Y500 ;move X Y to min endstops\nM82\nM84 ;steppers off\n",
-	"use_relative_e_distances": "0",
-	"printer_structure": "undefine",
-	"max_layer_height": [
-		"0.3"
-	],
-	"min_layer_height": [
-		"0.08"
-	],
-	"printer_notes": "APslicer - source : Cura. Confiance : une seule source (slicer reconnu). G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
-	"retraction_length": [
-		"7",
-		"7",
-		"7"
-	],
-	"default_print_profile": "0.20mm Standard @APslicer"
+    "type": "machine",
+    "name": "Eazao M700 0.4 nozzle",
+    "inherits": "fdm_apslicer_common",
+    "from": "system",
+    "setting_id": "tF12grQuwbzRYvzj",
+    "instantiation": "true",
+    "machine_max_speed_x": [
+        "100",
+        "100",
+        "100",
+        "100",
+        "100",
+        "100"
+    ],
+    "machine_max_speed_y": [
+        "100",
+        "100",
+        "100",
+        "100",
+        "100",
+        "100"
+    ],
+    "machine_max_speed_z": [
+        "5",
+        "5",
+        "5",
+        "5",
+        "5",
+        "5"
+    ],
+    "machine_max_speed_e": [
+        "25",
+        "25",
+        "25",
+        "25",
+        "25",
+        "25"
+    ],
+    "machine_max_acceleration_extruding": [
+        "500",
+        "500",
+        "500",
+        "500",
+        "500",
+        "500"
+    ],
+    "machine_max_acceleration_x": [
+        "500",
+        "500",
+        "500",
+        "500",
+        "500",
+        "500"
+    ],
+    "machine_max_acceleration_y": [
+        "500",
+        "500",
+        "500",
+        "500",
+        "500",
+        "500"
+    ],
+    "printer_model": "Eazao M700",
+    "printer_variant": "0.4",
+    "nozzle_diameter": [
+        "0.4"
+    ],
+    "printable_area": [
+        "0x0",
+        "520x0",
+        "520x520",
+        "0x520"
+    ],
+    "printable_height": "720",
+    "gcode_flavor": "marlin",
+    "machine_start_gcode": "G21 ;set units to millimeters\nG90 ;absolute positioning\nM82 ;set extruder to absolute mode\nG28 ;Home\nG1 Z25.0 F1500 ;move the platform down 15mm\nG92 E0 ;extruder reset\nG1 F300 E5\nG92 E0 ;The extruder is forced to zero again\nM302\nM163 S0 P0.87; Set Mix Factor\nM163 S1 P0.13; Set Mix Factor\nM164 S0",
+    "machine_end_gcode": "G92 Z0\nG1 F1500 Z10\nG28 X0 Y500 ;move X Y to min endstops\nM82\nM84 ;steppers off\n",
+    "use_relative_e_distances": "0",
+    "printer_structure": "undefine",
+    "max_layer_height": [
+        "0.3"
+    ],
+    "min_layer_height": [
+        "0.08"
+    ],
+    "printer_notes": "APslicer - source : Cura. Confiance : une seule source (slicer reconnu). G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
+    "retraction_length": [
+        "7",
+        "7",
+        "7"
+    ],
+    "default_print_profile": "0.20mm Standard @APslicer",
+    "before_layer_change_gcode": ";BEFORE_LAYER_CHANGE\n;[layer_z]\n"
 }

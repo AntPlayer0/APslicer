@@ -1,75 +1,76 @@
 {
-	"type": "machine",
-	"name": "MakerBot Sketch 0.4 nozzle",
-	"inherits": "fdm_apslicer_common",
-	"from": "system",
-	"setting_id": "llmKe2ZB4sAW9bKk",
-	"instantiation": "true",
-	"machine_max_speed_x": [
-		"300",
-		"300",
-		"300",
-		"300",
-		"300",
-		"300"
-	],
-	"machine_max_speed_y": [
-		"300",
-		"300",
-		"300",
-		"300",
-		"300",
-		"300"
-	],
-	"machine_max_speed_z": [
-		"40",
-		"40",
-		"40",
-		"40",
-		"40",
-		"40"
-	],
-	"machine_max_speed_e": [
-		"45",
-		"45",
-		"45",
-		"45",
-		"45",
-		"45"
-	],
-	"printer_model": "MakerBot Sketch",
-	"printer_variant": "0.4",
-	"nozzle_diameter": [
-		"0.4"
-	],
-	"printable_area": [
-		"-75x-75",
-		"75x-75",
-		"75x75",
-		"-75x75"
-	],
-	"printable_height": "150",
-	"gcode_flavor": "marlin",
-	"machine_start_gcode": "M140 S50 T0; Set Platform Temp\nM104 S220 T0; Set Extruder Temp\nG90; Use Absolute Positioning\nG28; Home\nM132 X Y Z A B; Set Current Position to Home\nG161 X Y F3300; Move to min axes positions\nM7 T0; Wait For Platform to Heat\nM6 T0; Wait For Extruders to Heat\nM651; Turn on back fan\nM907 X100 Y100 Z40 A80 B20; Set Stepper Currents\nM106; Enable Cooling Fan\n; Purge Line\nG92 E0; Reset Extruder Axis Position\nG1 X-26.18 Y-75.90 Z0.200 F420\nG1 X26.18 Y-75.90 E10\nG92 E0; Reset Extruder Axis Position\n; Start GCode\n",
-	"machine_end_gcode": "M107; Disable Fan; \n; End of print; \n; End GCode\nM104 S0 T0; Set Toolhead Temp to 0\nM140 S0 T0; Set Platform Temp to 0\nG162 Z F1800; Move to max axes position\nG28 X Y; Home\nM652; Turn off back fan\nM132 X Y Z A B; Set Home Position\nG91; Use Relative Positioning\nM18; Disable Axes\n\n",
-	"use_relative_e_distances": "0",
-	"printer_structure": "undefine",
-	"max_layer_height": [
-		"0.3"
-	],
-	"min_layer_height": [
-		"0.08"
-	],
-	"printer_notes": "APslicer - source : Cura. Confiance : une seule source (slicer reconnu). G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
-	"retraction_length": [
-		"5.5",
-		"5.5",
-		"5.5"
-	],
-	"retraction_speed": [
-		"25",
-		"25",
-		"25"
-	],
-	"default_print_profile": "0.20mm Standard @APslicer"
+    "type": "machine",
+    "name": "MakerBot Sketch 0.4 nozzle",
+    "inherits": "fdm_apslicer_common",
+    "from": "system",
+    "setting_id": "llmKe2ZB4sAW9bKk",
+    "instantiation": "true",
+    "machine_max_speed_x": [
+        "300",
+        "300",
+        "300",
+        "300",
+        "300",
+        "300"
+    ],
+    "machine_max_speed_y": [
+        "300",
+        "300",
+        "300",
+        "300",
+        "300",
+        "300"
+    ],
+    "machine_max_speed_z": [
+        "40",
+        "40",
+        "40",
+        "40",
+        "40",
+        "40"
+    ],
+    "machine_max_speed_e": [
+        "45",
+        "45",
+        "45",
+        "45",
+        "45",
+        "45"
+    ],
+    "printer_model": "MakerBot Sketch",
+    "printer_variant": "0.4",
+    "nozzle_diameter": [
+        "0.4"
+    ],
+    "printable_area": [
+        "-75x-75",
+        "75x-75",
+        "75x75",
+        "-75x75"
+    ],
+    "printable_height": "150",
+    "gcode_flavor": "marlin",
+    "machine_start_gcode": "M140 S50 T0; Set Platform Temp\nM104 S220 T0; Set Extruder Temp\nG90; Use Absolute Positioning\nG28; Home\nM132 X Y Z A B; Set Current Position to Home\nG161 X Y F3300; Move to min axes positions\nM7 T0; Wait For Platform to Heat\nM6 T0; Wait For Extruders to Heat\nM651; Turn on back fan\nM907 X100 Y100 Z40 A80 B20; Set Stepper Currents\nM106; Enable Cooling Fan\n; Purge Line\nG92 E0; Reset Extruder Axis Position\nG1 X-26.18 Y-75.90 Z0.200 F420\nG1 X26.18 Y-75.90 E10\nG92 E0; Reset Extruder Axis Position\n; Start GCode\n",
+    "machine_end_gcode": "M107; Disable Fan; \n; End of print; \n; End GCode\nM104 S0 T0; Set Toolhead Temp to 0\nM140 S0 T0; Set Platform Temp to 0\nG162 Z F1800; Move to max axes position\nG28 X Y; Home\nM652; Turn off back fan\nM132 X Y Z A B; Set Home Position\nG91; Use Relative Positioning\nM18; Disable Axes\n\n",
+    "use_relative_e_distances": "0",
+    "printer_structure": "undefine",
+    "max_layer_height": [
+        "0.3"
+    ],
+    "min_layer_height": [
+        "0.08"
+    ],
+    "printer_notes": "APslicer - source : Cura. Confiance : une seule source (slicer reconnu). G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
+    "retraction_length": [
+        "5.5",
+        "5.5",
+        "5.5"
+    ],
+    "retraction_speed": [
+        "25",
+        "25",
+        "25"
+    ],
+    "default_print_profile": "0.20mm Standard @APslicer",
+    "before_layer_change_gcode": ";BEFORE_LAYER_CHANGE\n;[layer_z]\n"
 }

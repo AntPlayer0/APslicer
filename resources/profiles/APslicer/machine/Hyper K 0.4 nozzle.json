@@ -1,94 +1,95 @@
 {
-	"type": "machine",
-	"name": "Hyper K 0.4 nozzle",
-	"inherits": "fdm_apslicer_common",
-	"from": "system",
-	"setting_id": "JuKOmTmplDESuK5K",
-	"instantiation": "true",
-	"machine_max_speed_x": [
-		"500",
-		"500",
-		"500",
-		"500",
-		"500",
-		"500"
-	],
-	"machine_max_speed_y": [
-		"500",
-		"500",
-		"500",
-		"500",
-		"500",
-		"500"
-	],
-	"machine_max_speed_z": [
-		"10",
-		"10",
-		"10",
-		"10",
-		"10",
-		"10"
-	],
-	"machine_max_speed_e": [
-		"50",
-		"50",
-		"50",
-		"50",
-		"50",
-		"50"
-	],
-	"machine_max_acceleration_extruding": [
-		"500",
-		"500",
-		"500",
-		"500",
-		"500",
-		"500"
-	],
-	"machine_max_acceleration_x": [
-		"500",
-		"500",
-		"500",
-		"500",
-		"500",
-		"500"
-	],
-	"machine_max_acceleration_y": [
-		"500",
-		"500",
-		"500",
-		"500",
-		"500",
-		"500"
-	],
-	"printer_model": "Hyper K",
-	"printer_variant": "0.4",
-	"nozzle_diameter": [
-		"0.4"
-	],
-	"printable_area": [
-		"0x0",
-		"225x0",
-		"225x225",
-		"0x225"
-	],
-	"printable_height": "250",
-	"gcode_flavor": "marlin",
-	"machine_start_gcode": "M140 S[bed_temperature_initial_layer_single] ; Heat bed\nM109 S[nozzle_temperature_initial_layer] ; Heat nozzle\nM190 S[bed_temperature_initial_layer_single] ; Wait for bed heating\nG28 ; home all axes\nM117 Purge extruder\nG92 E0 ; reset extruder\nG1 Z5.0 F1000 ; move z up little to prevent scratching of surface\nG1 X0.1 Y20 Z0.3 F5000.0 ; move to start-line position\nG1 X0.1 Y100.0 Z0.3 F1500.0 E15 ; draw 1st line\nG1 X0.4 Y100.0 Z0.3 F5000.0 ; move to side a little\nG1 X0.4 Y20 Z0.3 F1500.0 E30 ; draw 2nd line\nG92 E0 ; reset extruder\nG1 Z5.0 F1000 ; move z up little to prevent scratching of surface",
-	"machine_end_gcode": "G91; relative positioning\nG1 Z1.0 F3000 ; move z up little to prevent scratching of print\nG90; absolute positioning\nG1 X0 Y200 F1000 ; prepare for part removal\nM104 S0; turn off extruder\nM140 S0 ; turn off bed\nG1 X0 Y220 F1000 ; prepare for part removal\nM84 ; disable motors\nM106 S0 ; turn off fan",
-	"use_relative_e_distances": "0",
-	"printer_structure": "undefine",
-	"max_layer_height": [
-		"0.3"
-	],
-	"min_layer_height": [
-		"0.08"
-	],
-	"printer_notes": "APslicer - source : Cura. Confiance : une seule source (slicer reconnu). G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
-	"retraction_length": [
-		"2",
-		"2",
-		"2"
-	],
-	"default_print_profile": "0.20mm Standard @APslicer"
+    "type": "machine",
+    "name": "Hyper K 0.4 nozzle",
+    "inherits": "fdm_apslicer_common",
+    "from": "system",
+    "setting_id": "JuKOmTmplDESuK5K",
+    "instantiation": "true",
+    "machine_max_speed_x": [
+        "500",
+        "500",
+        "500",
+        "500",
+        "500",
+        "500"
+    ],
+    "machine_max_speed_y": [
+        "500",
+        "500",
+        "500",
+        "500",
+        "500",
+        "500"
+    ],
+    "machine_max_speed_z": [
+        "10",
+        "10",
+        "10",
+        "10",
+        "10",
+        "10"
+    ],
+    "machine_max_speed_e": [
+        "50",
+        "50",
+        "50",
+        "50",
+        "50",
+        "50"
+    ],
+    "machine_max_acceleration_extruding": [
+        "500",
+        "500",
+        "500",
+        "500",
+        "500",
+        "500"
+    ],
+    "machine_max_acceleration_x": [
+        "500",
+        "500",
+        "500",
+        "500",
+        "500",
+        "500"
+    ],
+    "machine_max_acceleration_y": [
+        "500",
+        "500",
+        "500",
+        "500",
+        "500",
+        "500"
+    ],
+    "printer_model": "Hyper K",
+    "printer_variant": "0.4",
+    "nozzle_diameter": [
+        "0.4"
+    ],
+    "printable_area": [
+        "0x0",
+        "225x0",
+        "225x225",
+        "0x225"
+    ],
+    "printable_height": "250",
+    "gcode_flavor": "marlin",
+    "machine_start_gcode": "M140 S[bed_temperature_initial_layer_single] ; Heat bed\nM109 S[nozzle_temperature_initial_layer] ; Heat nozzle\nM190 S[bed_temperature_initial_layer_single] ; Wait for bed heating\nG28 ; home all axes\nM117 Purge extruder\nG92 E0 ; reset extruder\nG1 Z5.0 F1000 ; move z up little to prevent scratching of surface\nG1 X0.1 Y20 Z0.3 F5000.0 ; move to start-line position\nG1 X0.1 Y100.0 Z0.3 F1500.0 E15 ; draw 1st line\nG1 X0.4 Y100.0 Z0.3 F5000.0 ; move to side a little\nG1 X0.4 Y20 Z0.3 F1500.0 E30 ; draw 2nd line\nG92 E0 ; reset extruder\nG1 Z5.0 F1000 ; move z up little to prevent scratching of surface",
+    "machine_end_gcode": "G91; relative positioning\nG1 Z1.0 F3000 ; move z up little to prevent scratching of print\nG90; absolute positioning\nG1 X0 Y200 F1000 ; prepare for part removal\nM104 S0; turn off extruder\nM140 S0 ; turn off bed\nG1 X0 Y220 F1000 ; prepare for part removal\nM84 ; disable motors\nM106 S0 ; turn off fan",
+    "use_relative_e_distances": "0",
+    "printer_structure": "undefine",
+    "max_layer_height": [
+        "0.3"
+    ],
+    "min_layer_height": [
+        "0.08"
+    ],
+    "printer_notes": "APslicer - source : Cura. Confiance : une seule source (slicer reconnu). G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
+    "retraction_length": [
+        "2",
+        "2",
+        "2"
+    ],
+    "default_print_profile": "0.20mm Standard @APslicer",
+    "before_layer_change_gcode": ";BEFORE_LAYER_CHANGE\n;[layer_z]\n"
 }

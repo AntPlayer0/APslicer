@@ -34,5 +34,6 @@
         "10",
         "10"
     ],
-    "default_print_profile": "0.40mm Standard @APslicer 0.8"
+    "default_print_profile": "0.40mm Standard @APslicer 0.8",
+    "before_layer_change_gcode": ";BEFORE_LAYER_CHANGE\n;[layer_z]\n"
 }

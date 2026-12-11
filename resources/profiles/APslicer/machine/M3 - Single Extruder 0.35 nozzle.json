@@ -1,94 +1,95 @@
 {
-	"type": "machine",
-	"name": "M3 - Single Extruder 0.35 nozzle",
-	"inherits": "fdm_apslicer_common",
-	"from": "system",
-	"setting_id": "8yfjKOV389BCxkOs",
-	"instantiation": "true",
-	"machine_max_speed_x": [
-		"300",
-		"300",
-		"300",
-		"300",
-		"300",
-		"300"
-	],
-	"machine_max_speed_y": [
-		"300",
-		"300",
-		"300",
-		"300",
-		"300",
-		"300"
-	],
-	"machine_max_speed_z": [
-		"10",
-		"10",
-		"10",
-		"10",
-		"10",
-		"10"
-	],
-	"machine_max_speed_e": [
-		"30",
-		"30",
-		"30",
-		"30",
-		"30",
-		"30"
-	],
-	"machine_max_acceleration_extruding": [
-		"1000",
-		"1000",
-		"1000",
-		"1000",
-		"1000",
-		"1000"
-	],
-	"machine_max_acceleration_x": [
-		"1200",
-		"1200",
-		"1200",
-		"1200",
-		"1200",
-		"1200"
-	],
-	"machine_max_acceleration_y": [
-		"1200",
-		"1200",
-		"1200",
-		"1200",
-		"1200",
-		"1200"
-	],
-	"printer_model": "M3 - Single Extruder",
-	"printer_variant": "0.35",
-	"nozzle_diameter": [
-		"0.35"
-	],
-	"printable_area": [
-		"0x0",
-		"200x0",
-		"200x251",
-		"0x251"
-	],
-	"printable_height": "200",
-	"gcode_flavor": "marlin",
-	"machine_start_gcode": "G28 ; home all axes\nG1 X215 Y40 Z0.1 F10000 ; move off the bed and bring the bed up\nM109 S[first_layer_temperature_[current_extruder]]\nG92 E0 ; zero extruder\nG1 X195 Z0.1 F1000; scrape off any ooze\nG1 Z5 ; lift\nG1 X170 Y3 F10000; move to unused front edge\nG1 Z0.30 F1000\nG1 X40 E20 F1000\nG1 X30 Z0.05 F1000 ; wipe off tail\nG1 Z1\nG92 E0\nM211 S0 ;disable software endstops\n; ok now you can start",
-	"machine_end_gcode": "M104 S0 ; turn off extruder\nM104 S0 ; turn off extruder\nM140 S0 ; turn off bed\nG1 Z200 Y0 X215 F10000\nM106 S0\nM84 ; disable motors",
-	"use_relative_e_distances": "0",
-	"printer_structure": "undefine",
-	"max_layer_height": [
-		"0.26"
-	],
-	"min_layer_height": [
-		"0.07"
-	],
-	"printer_notes": "APslicer - source : PrusaSlicer. Confiance : une seule source (slicer reconnu). G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
-	"retraction_length": [
-		"2",
-		"2",
-		"2"
-	],
-	"default_print_profile": "0.20mm Standard @APslicer"
+    "type": "machine",
+    "name": "M3 - Single Extruder 0.35 nozzle",
+    "inherits": "fdm_apslicer_common",
+    "from": "system",
+    "setting_id": "8yfjKOV389BCxkOs",
+    "instantiation": "true",
+    "machine_max_speed_x": [
+        "300",
+        "300",
+        "300",
+        "300",
+        "300",
+        "300"
+    ],
+    "machine_max_speed_y": [
+        "300",
+        "300",
+        "300",
+        "300",
+        "300",
+        "300"
+    ],
+    "machine_max_speed_z": [
+        "10",
+        "10",
+        "10",
+        "10",
+        "10",
+        "10"
+    ],
+    "machine_max_speed_e": [
+        "30",
+        "30",
+        "30",
+        "30",
+        "30",
+        "30"
+    ],
+    "machine_max_acceleration_extruding": [
+        "1000",
+        "1000",
+        "1000",
+        "1000",
+        "1000",
+        "1000"
+    ],
+    "machine_max_acceleration_x": [
+        "1200",
+        "1200",
+        "1200",
+        "1200",
+        "1200",
+        "1200"
+    ],
+    "machine_max_acceleration_y": [
+        "1200",
+        "1200",
+        "1200",
+        "1200",
+        "1200",
+        "1200"
+    ],
+    "printer_model": "M3 - Single Extruder",
+    "printer_variant": "0.35",
+    "nozzle_diameter": [
+        "0.35"
+    ],
+    "printable_area": [
+        "0x0",
+        "200x0",
+        "200x251",
+        "0x251"
+    ],
+    "printable_height": "200",
+    "gcode_flavor": "marlin",
+    "machine_start_gcode": "G28 ; home all axes\nG1 X215 Y40 Z0.1 F10000 ; move off the bed and bring the bed up\nM109 S[first_layer_temperature_[current_extruder]]\nG92 E0 ; zero extruder\nG1 X195 Z0.1 F1000; scrape off any ooze\nG1 Z5 ; lift\nG1 X170 Y3 F10000; move to unused front edge\nG1 Z0.30 F1000\nG1 X40 E20 F1000\nG1 X30 Z0.05 F1000 ; wipe off tail\nG1 Z1\nG92 E0\nM211 S0 ;disable software endstops\n; ok now you can start",
+    "machine_end_gcode": "M104 S0 ; turn off extruder\nM104 S0 ; turn off extruder\nM140 S0 ; turn off bed\nG1 Z200 Y0 X215 F10000\nM106 S0\nM84 ; disable motors",
+    "use_relative_e_distances": "0",
+    "printer_structure": "undefine",
+    "max_layer_height": [
+        "0.26"
+    ],
+    "min_layer_height": [
+        "0.07"
+    ],
+    "printer_notes": "APslicer - source : PrusaSlicer. Confiance : une seule source (slicer reconnu). G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
+    "retraction_length": [
+        "2",
+        "2",
+        "2"
+    ],
+    "default_print_profile": "0.20mm Standard @APslicer",
+    "before_layer_change_gcode": ";BEFORE_LAYER_CHANGE\n;[layer_z]\n"
 }
