@@ -480,6 +480,9 @@ patch_tabctrl.appliquer(patch)
 import patch_theme
 patch_theme.appliquer(patch)
 
+# 4l) page GitHub : le README est celui d'APslicer
+shutil.copy(os.path.join(ROOT, 'apslicer/README_PUBLIC.md'), os.path.join(ROOT, 'README.md'))
+
 # 5) logo
 img = Image.open(os.path.join(BR, 'logo_1024.png')).convert('RGBA')
 imgdir = os.path.join(ROOT, 'resources/images')
