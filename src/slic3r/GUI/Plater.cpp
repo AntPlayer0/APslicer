@@ -270,6 +270,7 @@
 #include "BBLStatusBar.hpp"
 #include "BitmapCache.hpp"
 #include "ParamsDialog.hpp"
+#include "APslicerQuick.hpp"
 #include "ImageDPIFrame.hpp"
 #include "Widgets/Label.hpp"
 #include "Widgets/RadioGroup.hpp"
@@ -3602,6 +3603,8 @@ Sidebar::Sidebar(Plater *parent)
         auto spliter_2 = new ::StaticLine(p->scrolled);
         spliter_2->SetLineColour("#CECECE");
         scrolled_sizer->Add(spliter_2, 0, wxEXPAND);
+        // APslicer : réglages rapides (supports, remplissage, bordure)
+        scrolled_sizer->Add(new ApslicerQuickSettings(p->scrolled), 0, wxEXPAND);
     }
 
     //add project content

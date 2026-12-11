@@ -17,6 +17,11 @@ AIDE = r'''\1    // APslicer : faire évoluer le logiciel avec la communauté (p
 '''
 
 FR = {
+    'Supports:': 'Supports :',
+    'Support on build plate only': 'Sur le plateau uniquement',
+    'Everywhere': 'Partout',
+    'Infill:': 'Remplissage :',
+    'Brim': 'Bordure',
     'Print settings': "Réglages d'impression",
     'Filaments': 'Filaments',
     'Printers': 'Imprimantes',
@@ -186,4 +191,12 @@ def appliquer(patch):
         ('    m_left_sizer->Add(m_tmp_panel, 1, wxEXPAND | wxALL, 0);\n    m_tmp_panel->GetSizer()->Add( m_page_view, 1, wxEXPAND );\n#else\n    m_left_sizer->Add( m_page_view, 1, wxEXPAND );\n#endif',
          '    apsl_row->Add(m_tmp_panel, 1, wxEXPAND | wxALL, 0);\n    m_tmp_panel->GetSizer()->Add( m_page_view, 1, wxEXPAND );\n#else\n    apsl_row->Add( m_page_view, 1, wxEXPAND );\n#endif'),
         ('    m_left_sizer->SetMinSize(wxSize(40 * em_unit(this), -1));', '    m_left_sizer->SetMinSize(wxSize(26 * em_unit(this), -1));'),
+    ])
+
+    # réglages rapides dans le panneau Préparer (supports, remplissage, bordure), comme PrusaSlicer
+    patch('src/slic3r/GUI/Plater.cpp', [
+        (re.compile(r'\A(?![\s\S]*#include "APslicerQuick\.hpp")([\s\S]*?#include "ParamsDialog\.hpp"\n)'), r'\1#include "APslicerQuick.hpp"\n'),
+        (re.compile(r'(        scrolled_sizer->Add\(spliter_2, 0, wxEXPAND\);\n)(?!        // APslicer : réglages rapides)'),
+         r'\1        // APslicer : réglages rapides (supports, remplissage, bordure)\n'
+         r'        scrolled_sizer->Add(new ApslicerQuickSettings(p->scrolled), 0, wxEXPAND);\n'),
     ])
