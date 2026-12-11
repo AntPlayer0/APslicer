@@ -2,6 +2,21 @@
 
 Journal relu à chaque étape. On coche quand c'est fini et vérifié sur de vraies captures.
 
+## APslicer 2 (branche apslicer-2, copie de la 1.2.0)
+- [x] Une image pour chaque imprimante (2 136/2 136) : photos libres ou des slicers, sinon illustration originale marquée « Illustration » (`apslicer/illustrations.py`, liste dans `apslicer/photos/ILLUSTRATIONS.md`).
+- [x] Réglages croisés entre slicers (rétraction, vitesses et accélérations maximales), purge adaptée au plateau, note de confiance par imprimante, garde-fous finaux (`apslicer/garde_fous.py`).
+- [x] Test automatique de découpe de toutes les imprimantes sur GitHub (`apslicer/test_decoupe.py`) : 2 295/2 295 (4 exceptions du fabricant vérifiées).
+- [x] Menu Aide : Faire évoluer APslicer, Demander une imprimante manquante, Signaler un problème (pages GitHub).
+- [x] Version de test Windows rapide (`.github/workflows/apslicer_windows_rapide.yml`).
+- [ ] Import des profils Cura, Creality Print, Bambu Studio, PrusaSlicer, Orca, adaptés automatiquement.
+- [ ] Onglet Modèles (Printables, Thingiverse, Cults, MakerWorld) avec envoi direct sur le plateau.
+- [ ] Réseau Wi-Fi + câble avec bascule automatique.
+- [ ] Assistant de premier démarrage et bibliothèque d'imprimantes avec recherche.
+- [ ] Outils d'Orca + Creality Print + Bambu Studio réunis sans doublon.
+- [ ] Interface simple façon PrusaSlicer (plateau en grand, un panneau à droite, réglages en page entière).
+- [ ] Couleurs du texte et du fond.
+- [ ] Remplacer peu à peu les illustrations par des photos libres (chaque nuit) et les photos prises par Antho.
+
 ## En cours
 - [ ] Version 1.2.0 : compilation en cours, puis captures, puis publication (Antho clique « Publier la version »).
 
