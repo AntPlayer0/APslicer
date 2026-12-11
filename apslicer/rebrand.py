@@ -258,7 +258,7 @@ patch('src/slic3r/GUI/Preferences.cpp', [
 
 # 4d) Moins de fenêtres : réponse retenue pour « Séparer un objet aux parties flottantes »
 patch('src/slic3r/GUI/Operations/PreferenceOps.cpp', [
-    (re.compile(r'(    //// GENERAL > Features\n    t\.section\(kGeneral, L\("Features"\)\);\n)(?!    // APslicer popups)'),
+    (re.compile(r'\A(?![\s\S]*apslicer_split_floating)([\s\S]*?    //// GENERAL > Features\n    t\.section\(kGeneral, L\("Features"\)\);\n)'),
      r'\1    // APslicer popups : réponse retenue au lieu d une fenêtre à chaque fois\n'
      r'    t.choice("apslicer_split_floating", L("Split an object with floating parts"),\n'
      r'             {{"ask", L("Ask each time")}, {"keep", L("Keep the parts at their height")}, {"drop", L("Drop the parts on the plate")}},\n'
