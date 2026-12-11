@@ -138,8 +138,10 @@ for n in noms:
             code, log = 'timeout', ''
         gc = glob.glob(os.path.join(sortie, '**', '*.gcode'), recursive=True)
         if not gc:
-            lignes = log.splitlines()
-            err = [x for x in lignes if re.search(r'valid|range|exceed|outside|conflict', x, re.I) and 'return -' not in x] or \
+            lignes = [x for x in log.splitlines() if x.strip()]
+            avant = [lignes[i - 1] for i, x in enumerate(lignes) if 'run found error' in x and i > 0]
+            if avant: lignes = avant + lignes
+            err = avant or [x for x in lignes if re.search(r'valid|range|exceed|outside|conflict', x, re.I) and 'return -' not in x] or \
                   [x for x in lignes if re.search(r'error|invalid|exception|failed|cannot|not ', x, re.I)]
             resultats[n] = {'ok': False, 'problemes': [f'découpe impossible (code {code}) : ' + (err[-1].strip()[:200] if err else log.strip()[-200:])]}
         else:
