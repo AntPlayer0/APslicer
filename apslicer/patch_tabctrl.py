@@ -45,6 +45,9 @@ void TabCtrl::SetDropdownMode(bool on)
         return;
     }
 '''),
+        # Les onglets ajoutés après le passage en menu restent visibles : on les cache à chaque mise en page.
+        (re.compile(r'(    if \(m_dropdown\) \{ // APslicer : seulement le bouton « Catégorie ▾ »\n)(?!        GetSizer\(\)->Show\(sizer, false\))'),
+         r'\1        GetSizer()->Show(sizer, false); // APslicer : la rangée d onglets reste cachée\n'),
         (re.compile(r'(void TabCtrl::buttonClicked\(wxCommandEvent& event\)\n\{\n)(?!    if \(m_drop)'),
          r'''\1    if (m_drop && event.GetEventObject() == m_drop) { // APslicer : liste des catégories
         wxMenu menu;

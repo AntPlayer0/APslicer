@@ -256,6 +256,13 @@ patch('src/slic3r/GUI/Preferences.cpp', [
      r'        return create_item_input(label, "", tooltip, p.key, [](wxString) {});\n'
      r'\2')])
 
+# 4m) Titre de la fenêtre (barre des tâches) et icône de la zone de notification : APslicer, pas Orca
+patch('src/slic3r/GUI/Plater.cpp', [
+    ('SetTitle(m_project_name + " - OrcaSlicer");', 'SetTitle(m_project_name + " - " SLIC3R_APP_NAME);'),
+    ('SetTitle(title + " - OrcaSlicer");', 'SetTitle(title + " - " SLIC3R_APP_NAME);')])
+patch('src/slic3r/GUI/MainFrame.cpp', [
+    ('wxBITMAP_TYPE_ICO), "OrcaSlicer");', 'wxBITMAP_TYPE_ICO), SLIC3R_APP_NAME);')])
+
 # 4d) Moins de fenêtres : réponse retenue pour « Séparer un objet aux parties flottantes »
 patch('src/slic3r/GUI/Operations/PreferenceOps.cpp', [
     (re.compile(r'\A(?![\s\S]*apslicer_split_floating)([\s\S]*?    //// GENERAL > Features\n    t\.section\(kGeneral, L\("Features"\)\);\n)'),

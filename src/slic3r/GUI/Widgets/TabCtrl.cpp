@@ -292,6 +292,7 @@ WXLRESULT TabCtrl::MSWWindowProc(WXUINT nMsg, WXWPARAM wParam, WXLPARAM lParam)
 void TabCtrl::relayout()
 {
     if (m_dropdown) { // APslicer : seulement le bouton « Catégorie ▾ »
+        GetSizer()->Show(sizer, false); // APslicer : la rangée d onglets reste cachée
         if (m_drop) {
             m_drop->SetLabel((sel >= 0 && sel < int(btns.size()) ? btns[sel]->GetLabel() : wxString()) + wxString::FromUTF8("  \xe2\x96\xbe"));
             m_drop->Rescale();
