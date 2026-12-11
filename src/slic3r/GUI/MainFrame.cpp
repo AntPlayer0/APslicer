@@ -173,6 +173,7 @@
 #include <wx/window.h>
 #include <wx/wupdlock.h>
 #include "APslicerBackup.hpp"
+#include "APslicerImport.hpp"
 
 
 using json = nlohmann::json;
@@ -4299,7 +4300,7 @@ void MainFrame::load_config_file()
  //       return;
     wxFileDialog dlg(this, _L("Select profile to load:"),
         from_u8(!m_last_config.IsEmpty() ? get_dir_name(m_last_config) : wxGetApp().app_config->get_last_dir()),
-        "config.json", _L("Config files (*.json;*.zip;*.orca_printer;*.orca_bundle;*.orca_filament)|*.json;*.zip;*.orca_printer;*.orca_bundle;*.orca_filament"), wxFD_OPEN | wxFD_MULTIPLE | wxFD_FILE_MUST_EXIST);
+        "config.json", _L("Config files (*.json;*.zip;*.orca_printer;*.orca_bundle;*.orca_filament;*.ini;*.curaprofile)|*.json;*.zip;*.orca_printer;*.orca_bundle;*.orca_filament;*.ini;*.curaprofile"), wxFD_OPEN | wxFD_MULTIPLE | wxFD_FILE_MUST_EXIST);
      wxArrayString files;
     if (dlg.ShowModal() != wxID_OK)
         return;
@@ -4308,6 +4309,18 @@ void MainFrame::load_config_file()
     for (auto file : files) {
         cfiles.push_back(into_u8(file));
         m_last_config = file;
+    }
+    // APslicer : réglages d'autres slicers (PrusaSlicer, SuperSlicer, Cura) convertis avant l'import
+    {
+        auto& pb = *wxGetApp().preset_bundle;
+        auto parent = [](const Preset& p) { return p.is_system || p.inherits().empty() ? p.name : p.inherits(); };
+        ForeignImportReport foreign;
+        const std::string conv_dir = (boost::filesystem::path(data_dir()) / "apslicer_import").string();
+        cfiles = convert_foreign_configs(cfiles, conv_dir, parent(pb.prints.get_selected_preset()),
+                                         parent(pb.filaments.get_selected_preset()), parent(pb.printers.get_selected_preset()), foreign);
+        if (foreign.converted + foreign.skipped > 0)
+            MessageDialog(this, wxString::Format(_L("Settings converted from the other slicer: %d. Settings without an equivalent in APslicer, left out: %d. The original file is not changed."),
+                                                 foreign.converted, foreign.skipped), _L("Import from another slicer"), wxOK).ShowModal();
     }
     cfiles = import_configs(cfiles, [this](std::string const & name) {
             ConfigsOverwriteConfirmDialog dlg(this, from_u8(name), false);
