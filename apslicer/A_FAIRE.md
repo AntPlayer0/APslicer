@@ -40,3 +40,12 @@ Journal relu à chaque étape. On coche quand c'est fini et vérifié sur de vra
 - [x] Couleur du plateau au choix.
 - [x] Page GitHub en français + anglais.
 - [x] Prix 0 € réglé sur le Microsoft Store (rien envoyé).
+
+## Direction de l'interface (Antho, 11/12)
+- Le plateau en grand, avec UN seul panneau de réglages à droite (comme PrusaSlicer). Plus de liste Qualité / Solidité / Supports à gauche comme dans Orca.
+- Les réglages détaillés (impression, filament, imprimante) dans une page entière, comme PrusaSlicer : le plateau disparaît, tout est clair, et ça s'adapte à l'imprimante choisie. Avec l'identité APslicer.
+- Les outils (déplacer, tourner, couper, peindre les supports…) : mélange d'Orca (outils collés au plateau), Creality Print et Bambu Studio. Un seul outil quand ils font la même chose ; on ajoute tous ceux qui sont différents ou en plus.
+- Pas de fenêtres pop-up. Des panneaux qu'on peut réduire ou ajouter.
+- Maquettes ChatGPT : de bonnes idées, mais pas l'écran « Préparer » façon Orca (en bas à gauche). Ne pas copier bêtement : réfléchir aux menus et sous-menus.
+- Dans Aide : « Faire évoluer APslicer » qui ouvre la page GitHub où les gens proposent des idées, des imprimantes, des corrections. Plus tard : lire ces propositions automatiquement et préparer les changements (avec l'accord d'Antho).
+- Le prompt complet de ChatGPT est dans `apslicer/PROMPT_MAITRE.md`. On le suit après la 1.2.0, sur une copie, étape par étape. Première étape : l'audit, sans rien modifier.
