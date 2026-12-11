@@ -1,48 +1,104 @@
 {
-    "type": "machine",
-    "name": "Mini Aero 0.5 nozzle",
-    "inherits": "fdm_apslicer_common",
-    "from": "system",
-    "setting_id": "tu2EcIOvuE9k7wrM",
-    "instantiation": "true",
-    "printer_model": "Mini Aero",
-    "printer_variant": "0.5",
-    "nozzle_diameter": [
-        "0.5"
-    ],
-    "printable_area": [
-        "0x0",
-        "154x0",
-        "154x154",
-        "0x154"
-    ],
-    "printable_height": "158",
-    "gcode_flavor": "marlin",
-    "machine_start_gcode": ";This G-Code has been generated specifically for the LulzBot Mini with Aerosturder\nM73 P0 ; clear GLCD progress bar\nM75 ; start GLCD timer\nG26 ; clear potential 'probe fail' condition\nM107 ; disable fans\nM420 S0 ; disable leveling matrix\nG90 ; absolute positioning\nM82 ; set extruder to absolute mode\nG92 E0 ; set extruder position to 0\nM140 S{first_layer_bed_temperature[0]} ; start bed heating up\nG28; home all axes\nG0 X0 Y187 Z156 F200 ; move away from endstops\nM109 R{first_layer_temperature[0] - 60} ; soften filament before retraction\n;G1 E-15 F75 ; retract filament (LulzBot Cura is apparently trying to cold pull, might be a contributing factor to hob gear filling with filament)\nM109 R{first_layer_temperature[0] - 60} ; wait for extruder to reach wiping temp\nG1 X45 Y173 F11520 ; move above wiper pad\nG1 Z0 F1200 ; push nozzle into wiper\nG1 X42 Y173 Z-.5 F4000 ; wiping\nG1 X52 Y171 Z-.5 F4000 ; wiping\nG1 X42 Y173 Z0 F4000 ; wiping\nG1 X52 Y171 F4000 ; wiping\nG1 X42 Y173 F4000 ; wiping\nG1 X52 Y171 F4000 ; wiping\nG1 X42 Y173 F4000 ; wiping\nG1 X52 Y171 F4000 ; wiping\nG1 X57 Y173 F4000 ; wiping\nG1 X77 Y171 F4000 ; wiping\nG1 X57 Y173 F4000 ; wiping\nG1 X77 Y171 F4000 ; wiping\nG1 X57 Y173 F4000 ; wiping\nG1 X87 Y171 F4000 ; wiping\nG1 X77 Y173 F4000 ; wiping\nG1 X97 Y171 F4000 ; wiping\nG1 X77 Y173 F4000 ; wiping\nG1 X97 Y171 F4000 ; wiping\nG1 X77 Y173 F4000 ; wiping\nG1 X97 Y171 F4000 ; wiping\nG1 X107 Y173 F4000 ; wiping\nG1 X97 Y171 F4000 ; wiping\nG1 X107 Y173 F4000 ; wiping\nG1 X97 Y171 F4000 ; wiping\nG1 X107 Y173 F4000 ; wiping\nG1 X112 Y171 Z-0.5 F1000 ; wiping\nG1 Z10 ; raise extruder\nG28 X0 Y0 ; home X and Y\nG0 X0 Y187 F200 ; move away from endstops\nM109 R{first_layer_temperature[0] - 60} ; wait for extruder to reach probe temp\nM204 S300 ; set probing acceleration\nG29       ; start auto-leveling sequence\nM420 S1   ; enable leveling matrix\nM425 Z    ; use measured Z backlash for compensation\nM425 Z F0 ; turn off measured Z backlash compensation. (if activated in the quality settings, this command will automatically be ignored)\nM204 S2000 ; restore standard acceleration\nG28 X0 Y0 ; re-home to account for build variance of earlier mini builds\nG0 X0 Y187 F200 ; move away from endstops\nG0 Y152 F4000 ; move in front of wiper pad\nG4 S1 ; pause\nM400 ; wait for moves to finish\nM117 Heating... ; progress indicator message on LCD\nM109 R{first_layer_temperature[0]}  ; wait for extruder to reach printing temp\nM190 R{first_layer_bed_temperature[0]} ; wait for bed to reach printing temp\nG1 Z2 E0 F75 ; prime tiny bit of filament into the nozzle\nM117 Mini Printing... ; progress indicator message on LCD\nM221 S74 ; Printer specific extrusion modifier.",
-    "machine_end_gcode": "M400                                      ; wait for moves to finish\nM140 S40 ; start bed cooling\nM104 S0                                   ; disable hotend\nM107                                      ; disable fans\nG92 E1                                    ; set extruder to 1mm for retract on print end (LulzBot Cura had 5mm, might be a contributing factor to between print Aerostruder jamming)\nM117 Cooling please wait                  ; progress indicator message on LCD\nG1 X5 Y5 Z158 E0 F10000                   ; move to cooling position\nG1 E1                                     ; re-prime extruder\nM190 R40 ; wait for bed to cool down to removal temp\nM77\t\t\t\t\t  ; Stop GLCD Timer\nG1 X145 F1000                             ; move extruder out of the way\nG1 Y175 F1000                             ; present finished print\nM140 S0; cool downs\nM84                                       ; disable steppers\nG90                                       ; absolute positioning\nM117 Print Complete.                      ; print complete message\n",
-    "use_relative_e_distances": "0",
-    "printer_structure": "i3",
-    "max_layer_height": [
-        "0.38"
-    ],
-    "min_layer_height": [
-        "0.1"
-    ],
-    "printer_notes": "APslicer - source : PrusaSlicer. G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
-    "retraction_length": [
-        "1",
-        "1",
-        "1"
-    ],
-    "retraction_speed": [
-        "30",
-        "30",
-        "30"
-    ],
-    "z_hop": [
-        "0",
-        "0",
-        "0"
-    ],
-    "default_print_profile": "0.20mm Standard @APslicer"
+	"type": "machine",
+	"name": "Mini Aero 0.5 nozzle",
+	"inherits": "fdm_apslicer_common",
+	"from": "system",
+	"setting_id": "tu2EcIOvuE9k7wrM",
+	"instantiation": "true",
+	"machine_max_speed_x": [
+		"300",
+		"300",
+		"300",
+		"300",
+		"300",
+		"300"
+	],
+	"machine_max_speed_y": [
+		"300",
+		"300",
+		"300",
+		"300",
+		"300",
+		"300"
+	],
+	"machine_max_speed_z": [
+		"8",
+		"8",
+		"8",
+		"8",
+		"8",
+		"8"
+	],
+	"machine_max_speed_e": [
+		"40",
+		"40",
+		"40",
+		"40",
+		"40",
+		"40"
+	],
+	"machine_max_acceleration_extruding": [
+		"1500",
+		"1500",
+		"1500",
+		"1500",
+		"1500",
+		"1500"
+	],
+	"machine_max_acceleration_x": [
+		"9000",
+		"9000",
+		"9000",
+		"9000",
+		"9000",
+		"9000"
+	],
+	"machine_max_acceleration_y": [
+		"9000",
+		"9000",
+		"9000",
+		"9000",
+		"9000",
+		"9000"
+	],
+	"printer_model": "Mini Aero",
+	"printer_variant": "0.5",
+	"nozzle_diameter": [
+		"0.5"
+	],
+	"printable_area": [
+		"0x0",
+		"154x0",
+		"154x154",
+		"0x154"
+	],
+	"printable_height": "158",
+	"gcode_flavor": "marlin",
+	"machine_start_gcode": ";This G-Code has been generated specifically for the LulzBot Mini with Aerosturder\nM73 P0 ; clear GLCD progress bar\nM75 ; start GLCD timer\nG26 ; clear potential 'probe fail' condition\nM107 ; disable fans\nM420 S0 ; disable leveling matrix\nG90 ; absolute positioning\nM82 ; set extruder to absolute mode\nG92 E0 ; set extruder position to 0\nM140 S{first_layer_bed_temperature[0]} ; start bed heating up\nG28; home all axes\nG0 X0 Y187 Z156 F200 ; move away from endstops\nM109 R{first_layer_temperature[0] - 60} ; soften filament before retraction\n;G1 E-15 F75 ; retract filament (LulzBot Cura is apparently trying to cold pull, might be a contributing factor to hob gear filling with filament)\nM109 R{first_layer_temperature[0] - 60} ; wait for extruder to reach wiping temp\nG1 X45 Y173 F11520 ; move above wiper pad\nG1 Z0 F1200 ; push nozzle into wiper\nG1 X42 Y173 Z-.5 F4000 ; wiping\nG1 X52 Y171 Z-.5 F4000 ; wiping\nG1 X42 Y173 Z0 F4000 ; wiping\nG1 X52 Y171 F4000 ; wiping\nG1 X42 Y173 F4000 ; wiping\nG1 X52 Y171 F4000 ; wiping\nG1 X42 Y173 F4000 ; wiping\nG1 X52 Y171 F4000 ; wiping\nG1 X57 Y173 F4000 ; wiping\nG1 X77 Y171 F4000 ; wiping\nG1 X57 Y173 F4000 ; wiping\nG1 X77 Y171 F4000 ; wiping\nG1 X57 Y173 F4000 ; wiping\nG1 X87 Y171 F4000 ; wiping\nG1 X77 Y173 F4000 ; wiping\nG1 X97 Y171 F4000 ; wiping\nG1 X77 Y173 F4000 ; wiping\nG1 X97 Y171 F4000 ; wiping\nG1 X77 Y173 F4000 ; wiping\nG1 X97 Y171 F4000 ; wiping\nG1 X107 Y173 F4000 ; wiping\nG1 X97 Y171 F4000 ; wiping\nG1 X107 Y173 F4000 ; wiping\nG1 X97 Y171 F4000 ; wiping\nG1 X107 Y173 F4000 ; wiping\nG1 X112 Y171 Z-0.5 F1000 ; wiping\nG1 Z10 ; raise extruder\nG28 X0 Y0 ; home X and Y\nG0 X0 Y187 F200 ; move away from endstops\nM109 R{first_layer_temperature[0] - 60} ; wait for extruder to reach probe temp\nM204 S300 ; set probing acceleration\nG29       ; start auto-leveling sequence\nM420 S1   ; enable leveling matrix\nM425 Z    ; use measured Z backlash for compensation\nM425 Z F0 ; turn off measured Z backlash compensation. (if activated in the quality settings, this command will automatically be ignored)\nM204 S2000 ; restore standard acceleration\nG28 X0 Y0 ; re-home to account for build variance of earlier mini builds\nG0 X0 Y187 F200 ; move away from endstops\nG0 Y152 F4000 ; move in front of wiper pad\nG4 S1 ; pause\nM400 ; wait for moves to finish\nM117 Heating... ; progress indicator message on LCD\nM109 R{first_layer_temperature[0]}  ; wait for extruder to reach printing temp\nM190 R{first_layer_bed_temperature[0]} ; wait for bed to reach printing temp\nG1 Z2 E0 F75 ; prime tiny bit of filament into the nozzle\nM117 Mini Printing... ; progress indicator message on LCD\nM221 S74 ; Printer specific extrusion modifier.\n; Ligne de purge APslicer (amorce la buse, dans le plateau)\nG92 E0\nG1 Z2.0 F3000\nG1 X3 Y10 Z0.3 F5000\nG1 X3 Y110 E10 F1500\nG1 X3.4 Y110 F5000\nG1 X3.4 Y10 E10 F1500\nG92 E0\nG1 Z2.0 F3000",
+	"machine_end_gcode": "M400                                      ; wait for moves to finish\nM140 S40 ; start bed cooling\nM104 S0                                   ; disable hotend\nM107                                      ; disable fans\nG92 E1                                    ; set extruder to 1mm for retract on print end (LulzBot Cura had 5mm, might be a contributing factor to between print Aerostruder jamming)\nM117 Cooling please wait                  ; progress indicator message on LCD\nG1 X5 Y5 Z158 E0 F10000                   ; move to cooling position\nG1 E1                                     ; re-prime extruder\nM190 R40 ; wait for bed to cool down to removal temp\nM77\t\t\t\t\t  ; Stop GLCD Timer\nG1 X145 F1000                             ; move extruder out of the way\nG1 Y175 F1000                             ; present finished print\nM140 S0; cool downs\nM84                                       ; disable steppers\nG90                                       ; absolute positioning\nM117 Print Complete.                      ; print complete message\n",
+	"use_relative_e_distances": "0",
+	"printer_structure": "i3",
+	"max_layer_height": [
+		"0.38"
+	],
+	"min_layer_height": [
+		"0.1"
+	],
+	"printer_notes": "APslicer - source : PrusaSlicer. Confiance : une seule source (slicer reconnu). G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
+	"retraction_length": [
+		"1",
+		"1",
+		"1"
+	],
+	"retraction_speed": [
+		"30",
+		"30",
+		"30"
+	],
+	"z_hop": [
+		"0",
+		"0",
+		"0"
+	],
+	"default_print_profile": "0.20mm Standard @APslicer"
 }

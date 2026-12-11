@@ -1,48 +1,104 @@
 {
-    "type": "machine",
-    "name": "Prusawire 0.4 nozzle",
-    "inherits": "fdm_apslicer_common",
-    "from": "system",
-    "setting_id": "AoGYL6lkNS8iqesm",
-    "instantiation": "true",
-    "printer_model": "Prusawire",
-    "printer_variant": "0.4",
-    "nozzle_diameter": [
-        "0.4"
-    ],
-    "printable_area": [
-        "0x0",
-        "250x0",
-        "250x210",
-        "0x210"
-    ],
-    "printable_height": "180",
-    "gcode_flavor": "klipper",
-    "machine_start_gcode": "; @see https://github.com/jontek2/A-better-print_start-macro for the macro\nPRINT_START EXTRUDER=[first_layer_temperature[initial_extruder]] BED=[first_layer_bed_temperature] CHAMBER=[chamber_temperature] CHAMBER_MINIMAL=[chamber_minimal_temperature]",
-    "machine_end_gcode": "PRINT_END",
-    "use_relative_e_distances": "1",
-    "printer_structure": "i3",
-    "max_layer_height": [
-        "0.3"
-    ],
-    "min_layer_height": [
-        "0.08"
-    ],
-    "printer_notes": "APslicer - source : PrusaSlicer. G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
-    "retraction_length": [
-        "0.5",
-        "0.5",
-        "0.5"
-    ],
-    "retraction_speed": [
-        "35",
-        "35",
-        "35"
-    ],
-    "z_hop": [
-        "0.2",
-        "0.2",
-        "0.2"
-    ],
-    "default_print_profile": "0.20mm Standard @APslicer"
+	"type": "machine",
+	"name": "Prusawire 0.4 nozzle",
+	"inherits": "fdm_apslicer_common",
+	"from": "system",
+	"setting_id": "AoGYL6lkNS8iqesm",
+	"instantiation": "true",
+	"machine_max_speed_x": [
+		"350",
+		"350",
+		"350",
+		"350",
+		"350",
+		"350"
+	],
+	"machine_max_speed_y": [
+		"350",
+		"350",
+		"350",
+		"350",
+		"350",
+		"350"
+	],
+	"machine_max_speed_z": [
+		"15",
+		"15",
+		"15",
+		"15",
+		"15",
+		"15"
+	],
+	"machine_max_speed_e": [
+		"100",
+		"100",
+		"100",
+		"100",
+		"100",
+		"100"
+	],
+	"machine_max_acceleration_extruding": [
+		"7000",
+		"7000",
+		"7000",
+		"7000",
+		"7000",
+		"7000"
+	],
+	"machine_max_acceleration_x": [
+		"10000",
+		"10000",
+		"10000",
+		"10000",
+		"10000",
+		"10000"
+	],
+	"machine_max_acceleration_y": [
+		"10000",
+		"10000",
+		"10000",
+		"10000",
+		"10000",
+		"10000"
+	],
+	"printer_model": "Prusawire",
+	"printer_variant": "0.4",
+	"nozzle_diameter": [
+		"0.4"
+	],
+	"printable_area": [
+		"0x0",
+		"250x0",
+		"250x210",
+		"0x210"
+	],
+	"printable_height": "180",
+	"gcode_flavor": "klipper",
+	"machine_start_gcode": "; @see https://github.com/jontek2/A-better-print_start-macro for the macro\nPRINT_START EXTRUDER=[first_layer_temperature[initial_extruder]] BED=[first_layer_bed_temperature] CHAMBER=[chamber_temperature] CHAMBER_MINIMAL=[chamber_minimal_temperature]",
+	"machine_end_gcode": "PRINT_END",
+	"use_relative_e_distances": "1",
+	"printer_structure": "i3",
+	"max_layer_height": [
+		"0.3"
+	],
+	"min_layer_height": [
+		"0.08"
+	],
+	"printer_notes": "APslicer - source : PrusaSlicer. Confiance : une seule source (slicer reconnu). G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
+	"retraction_length": [
+		"0.5",
+		"0.5",
+		"0.5"
+	],
+	"retraction_speed": [
+		"35",
+		"35",
+		"35"
+	],
+	"z_hop": [
+		"0.2",
+		"0.2",
+		"0.2"
+	],
+	"default_print_profile": "0.20mm Standard @APslicer"
 }

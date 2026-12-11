@@ -28,11 +28,16 @@
     "min_layer_height": [
         "0.08"
     ],
-    "printer_notes": "APslicer - source : Cura. G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
+    "printer_notes": "APslicer - source : Cura. Confiance : une seule source (slicer reconnu). G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
     "retraction_length": [
         "2",
         "2",
         "2"
+    ],
+    "retraction_speed": [
+        "45",
+        "45",
+        "45"
     ],
     "default_print_profile": "0.20mm Standard @APslicer"
 }

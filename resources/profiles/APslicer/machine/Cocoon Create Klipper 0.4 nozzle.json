@@ -28,11 +28,16 @@
     "min_layer_height": [
         "0.08"
     ],
-    "printer_notes": "APslicer - source : Cura + Klipper. G-code générique (simple et sûr). Variante Klipper. Vérifie la 1re couche et la rétraction avant une longue impression.",
+    "printer_notes": "APslicer - source : Cura + Klipper. Confiance : une seule source (slicer reconnu). G-code générique (simple et sûr). Variante Klipper. Vérifie la 1re couche et la rétraction avant une longue impression.",
     "retraction_length": [
-        "2",
-        "2",
-        "2"
+        "4.5",
+        "4.5",
+        "4.5"
+    ],
+    "retraction_speed": [
+        "25",
+        "25",
+        "25"
     ],
     "default_print_profile": "0.20mm Standard @APslicer"
 }

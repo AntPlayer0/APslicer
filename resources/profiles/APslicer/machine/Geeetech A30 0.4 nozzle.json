@@ -1,38 +1,99 @@
 {
-    "type": "machine",
-    "name": "Geeetech A30 0.4 nozzle",
-    "inherits": "fdm_apslicer_common",
-    "from": "system",
-    "setting_id": "n6Cdk1isFTzKVwZ8",
-    "instantiation": "true",
-    "printer_model": "Geeetech A30",
-    "printer_variant": "0.4",
-    "nozzle_diameter": [
-        "0.4"
-    ],
-    "printable_area": [
-        "0x0",
-        "320x0",
-        "320x320",
-        "0x320"
-    ],
-    "printable_height": "420",
-    "gcode_flavor": "repetier",
-    "machine_start_gcode": "G28 ;Home\nM190 S[bed_temperature_initial_layer_single]\nM109 S[nozzle_temperature_initial_layer] T0\nG1 Z15.0 F6000 ;Move the platform down 15mm\nG92 E0\nG1 F200 E3\nG92 E0",
-    "machine_end_gcode": "M104 S0;Cooling the heat end\nM140 S0;Cooling the heat bed\nG92 E1\nG1 E-1 F300\nG28 X0 Y0;Home X axis and Y axis\nM84",
-    "use_relative_e_distances": "0",
-    "printer_structure": "i3",
-    "max_layer_height": [
-        "0.3"
-    ],
-    "min_layer_height": [
-        "0.08"
-    ],
-    "printer_notes": "APslicer - source : Cura. G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
-    "retraction_length": [
-        "2",
-        "2",
-        "2"
-    ],
-    "default_print_profile": "0.20mm Standard @APslicer"
+	"type": "machine",
+	"name": "Geeetech A30 0.4 nozzle",
+	"inherits": "fdm_apslicer_common",
+	"from": "system",
+	"setting_id": "n6Cdk1isFTzKVwZ8",
+	"instantiation": "true",
+	"machine_max_speed_x": [
+		"300",
+		"300",
+		"300",
+		"300",
+		"300",
+		"300"
+	],
+	"machine_max_speed_y": [
+		"300",
+		"300",
+		"300",
+		"300",
+		"300",
+		"300"
+	],
+	"machine_max_speed_z": [
+		"7",
+		"7",
+		"7",
+		"7",
+		"7",
+		"7"
+	],
+	"machine_max_speed_e": [
+		"50",
+		"50",
+		"50",
+		"50",
+		"50",
+		"50"
+	],
+	"machine_max_acceleration_extruding": [
+		"2000",
+		"2000",
+		"2000",
+		"2000",
+		"2000",
+		"2000"
+	],
+	"machine_max_acceleration_x": [
+		"2000",
+		"2000",
+		"2000",
+		"2000",
+		"2000",
+		"2000"
+	],
+	"machine_max_acceleration_y": [
+		"2000",
+		"2000",
+		"2000",
+		"2000",
+		"2000",
+		"2000"
+	],
+	"printer_model": "Geeetech A30",
+	"printer_variant": "0.4",
+	"nozzle_diameter": [
+		"0.4"
+	],
+	"printable_area": [
+		"0x0",
+		"320x0",
+		"320x320",
+		"0x320"
+	],
+	"printable_height": "420",
+	"gcode_flavor": "repetier",
+	"machine_start_gcode": "G28 ;Home\nM190 S[bed_temperature_initial_layer_single]\nM109 S[nozzle_temperature_initial_layer] T0\nG1 Z15.0 F6000 ;Move the platform down 15mm\nG92 E0\nG1 F200 E3\nG92 E0",
+	"machine_end_gcode": "M104 S0;Cooling the heat end\nM140 S0;Cooling the heat bed\nG92 E1\nG1 E-1 F300\nG28 X0 Y0;Home X axis and Y axis\nM84",
+	"use_relative_e_distances": "0",
+	"printer_structure": "i3",
+	"max_layer_height": [
+		"0.3"
+	],
+	"min_layer_height": [
+		"0.08"
+	],
+	"printer_notes": "APslicer - source : Cura. Confiance : une seule source (slicer reconnu). G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
+	"retraction_length": [
+		"2",
+		"2",
+		"2"
+	],
+	"retraction_speed": [
+		"25",
+		"25",
+		"25"
+	],
+	"default_print_profile": "0.20mm Standard @APslicer"
 }

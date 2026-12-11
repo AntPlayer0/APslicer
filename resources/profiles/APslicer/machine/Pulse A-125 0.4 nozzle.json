@@ -18,7 +18,7 @@
     ],
     "printable_height": "180",
     "gcode_flavor": "reprap",
-    "machine_start_gcode": "G28 ; home all axes",
+    "machine_start_gcode": "G28 ; home all axes\n; Ligne de purge APslicer (amorce la buse, dans le plateau)\nG92 E0\nG1 Z2.0 F3000\nG1 X3 Y15 Z0.3 F5000\nG1 X3 Y115 E10 F1500\nG1 X3.4 Y115 F5000\nG1 X3.4 Y15 E10 F1500\nG92 E0\nG1 Z2.0 F3000",
     "machine_end_gcode": "M104 S0 ; turn off temperature\nG28 X0\nG28\nM84     ; disable motors",
     "use_relative_e_distances": "0",
     "printer_structure": "undefine",
@@ -28,7 +28,7 @@
     "min_layer_height": [
         "0.08"
     ],
-    "printer_notes": "APslicer - source : MatterControl. G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
+    "printer_notes": "APslicer - source : MatterControl. Confiance : une seule source (slicer reconnu). G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
     "retraction_length": [
         "3",
         "3",

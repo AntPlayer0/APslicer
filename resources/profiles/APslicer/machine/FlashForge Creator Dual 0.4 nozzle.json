@@ -18,7 +18,7 @@
     ],
     "printable_height": "200",
     "gcode_flavor": "reprap",
-    "machine_start_gcode": "G28 ; home all axes\nG0 Z5 F5000 ;set warming position\nM1200 MatterControl; Build Start Notification for Makerbot\n",
+    "machine_start_gcode": "G28 ; home all axes\nG0 Z5 F5000 ;set warming position\nM1200 MatterControl; Build Start Notification for Makerbot\n; Ligne de purge APslicer (amorce la buse, dans le plateau)\nG92 E0\nG1 Z2.0 F3000\nG1 X5.5 Y15 Z0.3 F5000\nG1 X5.5 Y115 E10 F1500\nG1 X5.9 Y115 F5000\nG1 X5.9 Y15 E10 F1500\nG92 E0\nG1 Z2.0 F3000",
     "machine_end_gcode": "M104 S0 ; turn off temperature\nM140 S0 ; turn off bed temperature\nG28 X0 Y0\nM84     ; disable motors\nM1201 ;Build End Norification MakerBot",
     "use_relative_e_distances": "0",
     "printer_structure": "undefine",
@@ -28,7 +28,7 @@
     "min_layer_height": [
         "0.08"
     ],
-    "printer_notes": "APslicer - source : MatterControl. G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
+    "printer_notes": "APslicer - source : MatterControl. Confiance : une seule source (slicer reconnu). G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
     "retraction_length": [
         "0",
         "0",

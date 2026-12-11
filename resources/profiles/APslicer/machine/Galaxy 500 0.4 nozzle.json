@@ -1,38 +1,83 @@
 {
-    "type": "machine",
-    "name": "Galaxy 500 0.4 nozzle",
-    "inherits": "fdm_apslicer_common",
-    "from": "system",
-    "setting_id": "2Uwx5E9qX2xjaS7J",
-    "instantiation": "true",
-    "printer_model": "Galaxy 500",
-    "printer_variant": "0.4",
-    "nozzle_diameter": [
-        "0.4"
-    ],
-    "printable_area": [
-        "0x0",
-        "400x0",
-        "400x400",
-        "0x400"
-    ],
-    "printable_height": "500",
-    "gcode_flavor": "marlin",
-    "machine_start_gcode": "G21 ; set units to millimeters\nG90 ; use absolute positioning\nM82 ; absolute extrusion mode\nG28 ; home all without mesh bed level\nM420 S1\nG92 E0.0 ; reset extruder distance position\nG1 Z0.25\nG1 X60.0 E9.0 F1000.0 ; intro line\nG1 X100.0 E21.5 F1000.0 ; intro line\nG92 E0.0 ; reset extruder distance position",
-    "machine_end_gcode": "M104 T0 S0                     ;extruder heater off\nM104 T1 S0                     ;extruder heater off\nM140 S0                     ;heated bed heater off\nG91\nG1 Z1 F420                                        ;relative positioning\nG1 E-1 F300                            ;retract the filament a bit before lifting the nozzle, to release some of the pressure\nG1 Z+1 E-1 F300 ;move Z up a bit and retract filament even more\nG90                         ;absolute positioning\nG1 X0 Y300 F6000                              ;move the head out of the way\nM84                         ;steppers off",
-    "use_relative_e_distances": "0",
-    "printer_structure": "undefine",
-    "max_layer_height": [
-        "0.3"
-    ],
-    "min_layer_height": [
-        "0.08"
-    ],
-    "printer_notes": "APslicer - source : Cura. G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
-    "retraction_length": [
-        "2",
-        "2",
-        "2"
-    ],
-    "default_print_profile": "0.20mm Standard @APslicer"
+	"type": "machine",
+	"name": "Galaxy 500 0.4 nozzle",
+	"inherits": "fdm_apslicer_common",
+	"from": "system",
+	"setting_id": "2Uwx5E9qX2xjaS7J",
+	"instantiation": "true",
+	"machine_max_speed_z": [
+		"10",
+		"10",
+		"10",
+		"10",
+		"10",
+		"10"
+	],
+	"machine_max_speed_e": [
+		"120",
+		"120",
+		"120",
+		"120",
+		"120",
+		"120"
+	],
+	"machine_max_acceleration_extruding": [
+		"1500",
+		"1500",
+		"1500",
+		"1500",
+		"1500",
+		"1500"
+	],
+	"machine_max_acceleration_x": [
+		"1500",
+		"1500",
+		"1500",
+		"1500",
+		"1500",
+		"1500"
+	],
+	"machine_max_acceleration_y": [
+		"1500",
+		"1500",
+		"1500",
+		"1500",
+		"1500",
+		"1500"
+	],
+	"printer_model": "Galaxy 500",
+	"printer_variant": "0.4",
+	"nozzle_diameter": [
+		"0.4"
+	],
+	"printable_area": [
+		"0x0",
+		"400x0",
+		"400x400",
+		"0x400"
+	],
+	"printable_height": "500",
+	"gcode_flavor": "marlin",
+	"machine_start_gcode": "G21 ; set units to millimeters\nG90 ; use absolute positioning\nM82 ; absolute extrusion mode\nG28 ; home all without mesh bed level\nM420 S1\nG92 E0.0 ; reset extruder distance position\nG1 Z0.25\nG1 X60.0 E9.0 F1000.0 ; intro line\nG1 X100.0 E21.5 F1000.0 ; intro line\nG92 E0.0 ; reset extruder distance position",
+	"machine_end_gcode": "M104 T0 S0                     ;extruder heater off\nM104 T1 S0                     ;extruder heater off\nM140 S0                     ;heated bed heater off\nG91\nG1 Z1 F420                                        ;relative positioning\nG1 E-1 F300                            ;retract the filament a bit before lifting the nozzle, to release some of the pressure\nG1 Z+1 E-1 F300 ;move Z up a bit and retract filament even more\nG90                         ;absolute positioning\nG1 X0 Y300 F6000                              ;move the head out of the way\nM84                         ;steppers off",
+	"use_relative_e_distances": "0",
+	"printer_structure": "undefine",
+	"max_layer_height": [
+		"0.3"
+	],
+	"min_layer_height": [
+		"0.08"
+	],
+	"printer_notes": "APslicer - source : Cura. Confiance : une seule source (slicer reconnu). G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
+	"retraction_length": [
+		"1",
+		"1",
+		"1"
+	],
+	"retraction_speed": [
+		"50",
+		"50",
+		"50"
+	],
+	"default_print_profile": "0.20mm Standard @APslicer"
 }

@@ -1,38 +1,75 @@
 {
-    "type": "machine",
-    "name": "Arjun Pro 300 0.4 nozzle",
-    "inherits": "fdm_apslicer_common",
-    "from": "system",
-    "setting_id": "zyaR0Y8L9oHzpNiB",
-    "instantiation": "true",
-    "printer_model": "Arjun Pro 300",
-    "printer_variant": "0.4",
-    "nozzle_diameter": [
-        "0.4"
-    ],
-    "printable_area": [
-        "0x0",
-        "300x0",
-        "300x300",
-        "0x300"
-    ],
-    "printable_height": "293",
-    "gcode_flavor": "marlin",
-    "machine_start_gcode": "M605 S0\nG21\nG90\nM82\nM107\nT1\nG28 \nG29 \nG1 X0 Y5 F2000\nT1\nG92 E0\nG1 E45 F210\nG92 E0\nT0\nG92 E0\nG1 E45 F210\nG92 E0\nM117\n",
-    "machine_end_gcode": "G91\nG1 Z+0.5 E-16 Y+10 F9000\nG90\nM107\nM104 S0 T1\nM104 S0 T0\nM140 S0\nM117\nG28 X0 Y0\nT0\nM84",
-    "use_relative_e_distances": "0",
-    "printer_structure": "undefine",
-    "max_layer_height": [
-        "0.3"
-    ],
-    "min_layer_height": [
-        "0.08"
-    ],
-    "printer_notes": "APslicer - source : Cura. G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
-    "retraction_length": [
-        "2",
-        "2",
-        "2"
-    ],
-    "default_print_profile": "0.20mm Standard @APslicer"
+	"type": "machine",
+	"name": "Arjun Pro 300 0.4 nozzle",
+	"inherits": "fdm_apslicer_common",
+	"from": "system",
+	"setting_id": "zyaR0Y8L9oHzpNiB",
+	"instantiation": "true",
+	"machine_max_speed_x": [
+		"300",
+		"300",
+		"300",
+		"300",
+		"300",
+		"300"
+	],
+	"machine_max_speed_y": [
+		"300",
+		"300",
+		"300",
+		"300",
+		"300",
+		"300"
+	],
+	"machine_max_speed_z": [
+		"15",
+		"15",
+		"15",
+		"15",
+		"15",
+		"15"
+	],
+	"machine_max_speed_e": [
+		"150",
+		"150",
+		"150",
+		"150",
+		"150",
+		"150"
+	],
+	"printer_model": "Arjun Pro 300",
+	"printer_variant": "0.4",
+	"nozzle_diameter": [
+		"0.4"
+	],
+	"printable_area": [
+		"0x0",
+		"300x0",
+		"300x300",
+		"0x300"
+	],
+	"printable_height": "293",
+	"gcode_flavor": "marlin",
+	"machine_start_gcode": "M605 S0\nG21\nG90\nM82\nM107\nT1\nG28 \nG29 \nG1 X0 Y5 F2000\nT1\nG92 E0\nG1 E45 F210\nG92 E0\nT0\nG92 E0\nG1 E45 F210\nG92 E0\nM117\n",
+	"machine_end_gcode": "G91\nG1 Z+0.5 E-16 Y+10 F9000\nG90\nM107\nM104 S0 T1\nM104 S0 T0\nM140 S0\nM117\nG28 X0 Y0\nT0\nM84",
+	"use_relative_e_distances": "0",
+	"printer_structure": "undefine",
+	"max_layer_height": [
+		"0.3"
+	],
+	"min_layer_height": [
+		"0.08"
+	],
+	"printer_notes": "APslicer - source : Cura. Confiance : une seule source (slicer reconnu). G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
+	"retraction_length": [
+		"6.5",
+		"6.5",
+		"6.5"
+	],
+	"retraction_speed": [
+		"30",
+		"30",
+		"30"
+	],
+	"default_print_profile": "0.20mm Standard @APslicer"
 }

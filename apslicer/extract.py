@@ -152,7 +152,11 @@ def cura():
                         cura=dict(id=k, start=setting(k, 'machine_start_gcode'), end=setting(k, 'machine_end_gcode'),
                                   heated_bed=setting(k, 'machine_heated_bed'), center_zero=setting(k, 'machine_center_is_zero'),
                                   shape=shape, extruders=num('machine_extruder_count', 1.0),
-                                  quality_def=meta(k, 'quality_definition'))))
+                                  quality_def=meta(k, 'quality_definition'),
+                                  retract=num('retraction_amount'), retract_speed=num('retraction_speed'),
+                                  accel=num('machine_acceleration'), max_x=num('machine_max_feedrate_x'),
+                                  max_y=num('machine_max_feedrate_y'), max_z=num('machine_max_feedrate_z'),
+                                  max_e=num('machine_max_feedrate_e'), max_acc=num('machine_max_acceleration_x'))))
     return res
 
 

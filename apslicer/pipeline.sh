@@ -32,4 +32,7 @@ python3 build_catalogue.py "$HERE/catalogue" "$(date +%d/%m/%Y)"
 # 5) copie dans le dépôt
 rm -rf "$DEST/APslicer" "$DEST/OrcaFilamentLibrary"
 cp -r "$T/APslicer" "$T/APslicer.json" "$T/OrcaFilamentLibrary" "$T/OrcaFilamentLibrary.json" "$DEST/"
+# 6) une image pour chaque imprimante (photos rassemblées, sinon illustration originale) + vérification
+python3 "$HERE/illustrations.py" "$DEST"
+python3 "$HERE/verifier_imprimantes.py" "$DEST" "$HERE/printers_raw.json" "$HERE/rapport_verification.json"
 echo "APslicer : profils copiés dans $DEST"

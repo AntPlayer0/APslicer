@@ -18,7 +18,7 @@
     ],
     "printable_height": "260",
     "gcode_flavor": "reprap",
-    "machine_start_gcode": "G28 X0 Y0 ; home all axes\nM109 S[temperature]\nG28 Y0 Z0\nG91",
+    "machine_start_gcode": "G28 X0 Y0 ; home all axes\nM109 S[temperature]\nG28 Y0 Z0\nG91\n; Ligne de purge APslicer (amorce la buse, dans le plateau)\nG92 E0\nG1 Z2.0 F3000\nG1 X-2 Y5 Z0.3 F5000\nG1 X-2 Y105 E10 F1500\nG1 X-1.6 Y105 F5000\nG1 X-1.6 Y5 E10 F1500\nG92 E0\nG1 Z2.0 F3000",
     "machine_end_gcode": "M104 S0 ; turn off temperature\nG91 ;  Set distance mode to relative value mode\nG1 Z5 F5000 ; lift nozzle\nG1 E-10 F500 ; Retract Extruder\nG90;\nG28 X0  ; home X axis\nG1 Y225 F3000; bring plate to front\nM84;",
     "use_relative_e_distances": "0",
     "printer_structure": "i3",
@@ -28,7 +28,7 @@
     "min_layer_height": [
         "0.14"
     ],
-    "printer_notes": "APslicer - source : MatterControl. G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
+    "printer_notes": "APslicer - source : MatterControl. Confiance : une seule source (slicer reconnu). G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
     "retraction_length": [
         "1",
         "1",

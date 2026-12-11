@@ -298,6 +298,7 @@
    "alignedrectilinear",
    "archimedeanchords",
    "concentric",
+   "contourconcentric",
    "hilbertcurve",
    "monotonic",
    "monotonicline",
@@ -306,6 +307,11 @@
    "spiralinset"
   ],
   "top_surface_expansion_direction": [
+   "inward",
+   "inward_and_outward",
+   "outward"
+  ],
+  "bottom_surface_expansion_direction": [
    "inward",
    "inward_and_outward",
    "outward"

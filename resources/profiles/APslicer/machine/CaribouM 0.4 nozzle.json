@@ -1,48 +1,104 @@
 {
-    "type": "machine",
-    "name": "CaribouM 0.4 nozzle",
-    "inherits": "fdm_apslicer_common",
-    "from": "system",
-    "setting_id": "CcLHamzzAMtf5dfc",
-    "instantiation": "true",
-    "printer_model": "CaribouM",
-    "printer_variant": "0.4",
-    "nozzle_diameter": [
-        "0.4"
-    ],
-    "printable_area": [
-        "0x0",
-        "180x0",
-        "180x180",
-        "0x180"
-    ],
-    "printable_height": "180",
-    "gcode_flavor": "klipper",
-    "machine_start_gcode": "print_start EXTRUDER=[first_layer_temperature[initial_tool]] BED=[first_layer_bed_temperature]",
-    "machine_end_gcode": "print_end    ;end script from macro",
-    "use_relative_e_distances": "1",
-    "printer_structure": "undefine",
-    "max_layer_height": [
-        "0.3"
-    ],
-    "min_layer_height": [
-        "0.08"
-    ],
-    "printer_notes": "APslicer - source : PrusaSlicer. G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
-    "retraction_length": [
-        "3.2",
-        "3.2",
-        "3.2"
-    ],
-    "retraction_speed": [
-        "70",
-        "70",
-        "70"
-    ],
-    "z_hop": [
-        "0.2",
-        "0.2",
-        "0.2"
-    ],
-    "default_print_profile": "0.20mm Standard @APslicer"
+	"type": "machine",
+	"name": "CaribouM 0.4 nozzle",
+	"inherits": "fdm_apslicer_common",
+	"from": "system",
+	"setting_id": "CcLHamzzAMtf5dfc",
+	"instantiation": "true",
+	"machine_max_speed_x": [
+		"180",
+		"180",
+		"180",
+		"180",
+		"180",
+		"180"
+	],
+	"machine_max_speed_y": [
+		"180",
+		"180",
+		"180",
+		"180",
+		"180",
+		"180"
+	],
+	"machine_max_speed_z": [
+		"12",
+		"12",
+		"12",
+		"12",
+		"12",
+		"12"
+	],
+	"machine_max_speed_e": [
+		"80",
+		"80",
+		"80",
+		"80",
+		"80",
+		"80"
+	],
+	"machine_max_acceleration_extruding": [
+		"2000",
+		"2000",
+		"2000",
+		"2000",
+		"2000",
+		"2000"
+	],
+	"machine_max_acceleration_x": [
+		"2500",
+		"2500",
+		"2500",
+		"2500",
+		"2500",
+		"2500"
+	],
+	"machine_max_acceleration_y": [
+		"2500",
+		"2500",
+		"2500",
+		"2500",
+		"2500",
+		"2500"
+	],
+	"printer_model": "CaribouM",
+	"printer_variant": "0.4",
+	"nozzle_diameter": [
+		"0.4"
+	],
+	"printable_area": [
+		"0x0",
+		"180x0",
+		"180x180",
+		"0x180"
+	],
+	"printable_height": "180",
+	"gcode_flavor": "klipper",
+	"machine_start_gcode": "print_start EXTRUDER=[first_layer_temperature[initial_tool]] BED=[first_layer_bed_temperature]",
+	"machine_end_gcode": "print_end    ;end script from macro",
+	"use_relative_e_distances": "1",
+	"printer_structure": "undefine",
+	"max_layer_height": [
+		"0.3"
+	],
+	"min_layer_height": [
+		"0.08"
+	],
+	"printer_notes": "APslicer - source : PrusaSlicer. Confiance : une seule source (slicer reconnu). G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
+	"retraction_length": [
+		"3.2",
+		"3.2",
+		"3.2"
+	],
+	"retraction_speed": [
+		"70",
+		"70",
+		"70"
+	],
+	"z_hop": [
+		"0.2",
+		"0.2",
+		"0.2"
+	],
+	"default_print_profile": "0.20mm Standard @APslicer"
 }

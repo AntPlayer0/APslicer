@@ -18,7 +18,7 @@
     ],
     "printable_height": "140",
     "gcode_flavor": "reprap",
-    "machine_start_gcode": "M118 X16.34 Y16.84 Z36.00 T0\nM140 S0\nM104 S[temperature] T0\nM104 S0 T1\nM107\nG90\nG28\nG92 Z0\nM132 X Y Z A B\nG1 Z50.00 F400\nG161 X Y F3300\nM6 T0\nM907 X100 Y100 Z40 A80 B20\nM108 T0",
+    "machine_start_gcode": "M118 X16.34 Y16.84 Z36.00 T0\nM140 S0\nM104 S[temperature] T0\nM104 S0 T1\nM107\nG90\nG28\nG92 Z0\nM132 X Y Z A B\nG1 Z50.00 F400\nG161 X Y F3300\nM6 T0\nM907 X100 Y100 Z40 A80 B20\nM108 T0\n; Ligne de purge APslicer (amorce la buse, dans le plateau)\nG92 E0\nG1 Z2.0 F3000\nG1 X-67 Y-60 Z0.3 F5000\nG1 X-67 Y40 E10 F1500\nG1 X-66.6 Y40 F5000\nG1 X-66.6 Y-60 E10 F1500\nG92 E0\nG1 Z2.0 F3000",
     "machine_end_gcode": "M104 S0 T0\nG162 Z\nG28 X Y\nM132 X Y Z A B\nG91\nM18",
     "use_relative_e_distances": "0",
     "printer_structure": "undefine",
@@ -28,7 +28,7 @@
     "min_layer_height": [
         "0.08"
     ],
-    "printer_notes": "APslicer - source : MatterControl. G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
+    "printer_notes": "APslicer - source : MatterControl. Confiance : vérifié par 2 sources indépendantes. G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
     "retraction_length": [
         "3",
         "3",

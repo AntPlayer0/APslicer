@@ -227,10 +227,22 @@ def klipper_ok(info, marque, modele=''):
         if n > 1: return False
     return True
 
+def _purge_bornee(start, area):
+    """La purge fixe des modèles Klipper (Y20 → Y100) reste dans les petits plateaux."""
+    try:
+        ys = [float(a.split('x')[1]) for a in area]
+    except (TypeError, ValueError, IndexError):
+        return start
+    y1 = max(ys) - 10
+    if y1 >= 100 or 'Y100' not in start: return start
+    if y1 - 20 < 30:
+        return re.sub(r'G1 X5 Y20 Z0\.3 F5000\n.*?\nG92 E0\n', '', start, flags=re.S)
+    return start.replace('Y100', 'Y%g' % y1)
+
 def klipper_variant(info):
     k = dict(info); k['cfg'] = {kk: vv for kk, vv in info.get('cfg', {}).items()
                                 if kk not in ('machine_start_gcode', 'machine_end_gcode', 'gcode_flavor', 'machine_pause_gcode')}
-    k.update(flavor='klipper', start=KLIPPER_START_DELTA if info.get('delta') else KLIPPER_START, end=KLIPPER_END, relative='1')
+    k.update(flavor='klipper', start=KLIPPER_START_DELTA if info.get('delta') else _purge_bornee(KLIPPER_START, info.get('area') or []), end=KLIPPER_END, relative='1')
     return k
 
 # ---------- Creality CR-X / CR-X Pro faits à la main ----------
@@ -278,6 +290,68 @@ def crx(nom, pro, deux):
 
 # ---------- fabrication ----------
 def num_list(v): return v if isinstance(v, list) else [v]
+
+
+# ---------- APslicer 2 : réglages croisés entre les slicers ----------
+FAMILLES = {'OrcaSlicer': 'orca', 'Bambu Studio': 'orca', 'Creality Print': 'orca', 'ElegooSlicer': 'orca',
+            'Anycubic Slicer Next': 'orca', 'QIDI Studio': 'orca', 'Snapmaker Orca': 'orca',
+            'PrusaSlicer': 'prusa', 'SuperSlicer': 'prusa', 'Cura': 'cura', 'MatterControl': 'mc',
+            'Kiri:Moto': 'kiri', 'Marlin': 'firmware', 'Klipper': 'firmware', 'Recherche web': 'web'}
+
+def _n(v):
+    try: return float(str(v).split(',')[0])
+    except (TypeError, ValueError): return None
+
+def croise(info, ps):
+    """Complète les réglages manquants avec les autres sources (sans écraser la source principale)."""
+    cfg = info.setdefault('cfg', {})
+    for p in ps:
+        ini, cu = p.get('ini') or {}, p.get('cura') or {}
+        if info.get('retract') is None:
+            info['retract'] = _n(ini.get('retract_length')) if ini else (cu.get('retract') if cu else None)
+        if info.get('retract_speed') is None:
+            info['retract_speed'] = _n(ini.get('retract_speed')) if ini else (cu.get('retract_speed') if cu else None)
+        if info.get('zhop') is None and ini:
+            info['zhop'] = _n(ini.get('retract_lift'))
+        # limites de la machine (accélérations et vitesses maximales)
+        for orca_k, prusa_k, cura_k in (('machine_max_speed_x', 'machine_max_feedrate_x', 'max_x'),
+                                        ('machine_max_speed_y', 'machine_max_feedrate_y', 'max_y'),
+                                        ('machine_max_speed_z', 'machine_max_feedrate_z', 'max_z'),
+                                        ('machine_max_speed_e', 'machine_max_feedrate_e', 'max_e'),
+                                        ('machine_max_acceleration_extruding', 'machine_max_acceleration_extruding', 'max_acc'),
+                                        ('machine_max_acceleration_x', 'machine_max_acceleration_x', 'max_acc'),
+                                        ('machine_max_acceleration_y', 'machine_max_acceleration_y', 'max_acc')):
+            if orca_k in cfg: continue
+            v = _n(ini.get(prusa_k)) if ini.get(prusa_k) else (cu.get(cura_k) if cu else None)
+            if v and v > 0: cfg[orca_k] = ['%g' % v, '%g' % v]
+    # bornes de sécurité : une valeur aberrante d'une source ne passe pas
+    if info.get('retract') is not None and not (0 <= info['retract'] <= 15): info['retract'] = None
+    if info.get('retract_speed') is not None and not (5 <= info['retract_speed'] <= 150): info['retract_speed'] = None
+    if info.get('zhop') is not None and not (0 <= info['zhop'] <= 2): info['zhop'] = None
+    fam = {FAMILLES.get(p['source'], p['source']) for p in ps}
+    fiables = fam - {'web', 'firmware'}
+    if len(fiables) >= 2: conf = f'vérifié par {len(fiables)} sources indépendantes'
+    elif fiables: conf = 'une seule source (slicer reconnu)'
+    else: conf = 'À VÉRIFIER : aucune source de slicer, seulement le firmware ou une recherche web'
+    info['confiance'] = conf
+    return info
+
+def purge_adaptee(start, area, delta):
+    """Ajoute une ligne de purge dans le plateau quand le G-code de départ n'amorce pas la buse."""
+    if not start or delta: return start
+    u = start.upper()
+    if 'START_PRINT' in u or 'PRINT_START' in u or 'PURGE' in u or re.search(r'G1[^\n;]*\bE[0-9.]*[1-9]', u):
+        return start
+    try:
+        xs = [float(a.split('x')[0]) for a in area]; ys = [float(a.split('x')[1]) for a in area]
+    except (ValueError, IndexError):
+        return start
+    x0, y0, y1 = min(xs) + 3, min(ys) + 10, max(ys) - 10
+    if y1 - y0 < 30: return start
+    long_ = min(y1 - y0, 100.0)
+    return start.rstrip() + ('\n; Ligne de purge APslicer (amorce la buse, dans le plateau)\n'
+        f'G92 E0\nG1 Z2.0 F3000\nG1 X{x0:g} Y{y0:g} Z0.3 F5000\nG1 X{x0:g} Y{y0 + long_:g} E10 F1500\n'
+        f'G1 X{x0 + 0.4:g} Y{y0 + long_:g} F5000\nG1 X{x0 + 0.4:g} Y{y0:g} E10 F1500\nG92 E0\nG1 Z2.0 F3000')
 
 def main():
     raw = json.load(open(f'{B}/printers_raw.json', encoding='utf-8'))
@@ -337,6 +411,7 @@ def main():
             name = f'{base} (APslicer)' if i == 2 else f'{base} (APslicer {i})'; i += 1
         used.add(name)
         info.setdefault('cfg', {})
+        croise(info, ps)
         info['structure'] = c['structure_code'] or ('delta' if info.get('delta') else info.get('cfg', {}).get('printer_structure', ''))
         printers.append(dict(name=name, brand=c['marque'], info=info, src=src, cat=c,
                              note=f"G-code {'d origine' if info.get('start') else 'générique (simple et sûr)'}."))
@@ -431,12 +506,12 @@ def main():
                       'instantiation': 'true', 'printer_model': name, 'printer_variant': '%g' % n,
                       'nozzle_diameter': ['%g' % n], 'printable_area': info['area'], 'printable_height': '%g' % info['height'],
                       'gcode_flavor': info['flavor'],
-                      'machine_start_gcode': info.get('start') or bp.generic_start(info.get('delta')),
+                      'machine_start_gcode': purge_adaptee(info.get('start'), info['area'], info.get('delta')) or bp.generic_start(info.get('delta'), info['area']),
                       'machine_end_gcode': info.get('end') or bp.generic_end(info.get('delta')),
                       'use_relative_e_distances': str(info.get('relative', '1')),
                       'printer_structure': info.get('structure') or 'undefine',
                       'max_layer_height': ['%g' % round(n * 0.75, 2)], 'min_layer_height': ['%g' % round(n * 0.2, 2)],
-                      'printer_notes': f"APslicer - source : {pr['src']}. {pr['note']} Vérifie la 1re couche et la rétraction avant une longue impression."})
+                      'printer_notes': f"APslicer - source : {pr['src']}. Confiance : {info.get('confiance', 'non évaluée')}. {pr['note']} Vérifie la 1re couche et la rétraction avant une longue impression."})
             if info.get('retract') is not None: d['retraction_length'] = ['%g' % info['retract']]
             elif 'retraction_length' not in d: d['retraction_length'] = ['5' if info.get('delta') else '2']
             if info.get('retract_speed') is not None: d['retraction_speed'] = ['%g' % info['retract_speed']]

@@ -228,6 +228,6 @@
 	"machine_end_gcode": "; Fin Klipper (APslicer). Si tu as une macro PRINT_END, mets-la ici à la place.\nG91\nG1 E-2 F2700\nG1 Z10 F3000\nG90\nM104 S0\nM140 S0\nM106 S0\nM84",
 	"use_relative_e_distances": "1",
 	"printer_structure": "undefine",
-	"printer_notes": "APslicer - source : OrcaSlicer + Klipper. Variante Klipper du profil officiel. Vérifie la 1re couche et la rétraction avant une longue impression.",
+	"printer_notes": "APslicer - source : OrcaSlicer + Klipper. Confiance : non évaluée. Variante Klipper du profil officiel. Vérifie la 1re couche et la rétraction avant une longue impression.",
 	"default_print_profile": "0.20mm Standard @APslicer"
 }

@@ -1,48 +1,104 @@
 {
-    "type": "machine",
-    "name": "E2D i311 0.4 nozzle",
-    "inherits": "fdm_apslicer_common",
-    "from": "system",
-    "setting_id": "0OKKVzGdE8VypGyV",
-    "instantiation": "true",
-    "printer_model": "E2D i311",
-    "printer_variant": "0.4",
-    "nozzle_diameter": [
-        "0.4"
-    ],
-    "printable_area": [
-        "0x0",
-        "220x0",
-        "220x220",
-        "0x220"
-    ],
-    "printable_height": "200",
-    "gcode_flavor": "marlin2",
-    "machine_start_gcode": "G90 ; use absolute coordinates\nM83 ; extruder relative mode\nM104 S[first_layer_temperature] ; set extruder temp\nM140 S[first_layer_bed_temperature] ; set bed temp\nG28 ; home all\nG29; Detailed Z-Probe\n;M420 S1; Bed Leveling State\nG1 Z3 F240\nG1 X-5 Y2 F3000\nM190 S[first_layer_bed_temperature] ; wait for bed temp\nM109 S[first_layer_temperature] ; wait for extruder temp\n;\n; Extrude purge line\n;\nG92 E0 ; reset extruder position\nG1 E{(filament_type[0] == \"FLEX\" ? 4 : 2)} F2400 ; deretraction after the initial one before nozzle cleaning\nG0 E7 X15 Z0.2 F500 ; purge\nG0 X25 E4 F500 ; purge\nG0 X35 E4 F650 ; purge\nG0 X45 E4 F800 ; purge\nG0 X{45 + 3} Z{0.05} F{8000} ; wipe, move close to the bed\nG0 X{45 + 3 * 2} Z0.2 F{8000} ; wipe, move quickly away from the bed\n\nG92 E0\nM221 S100 ; set flow to 100%",
-    "machine_end_gcode": "M104 S0 ; turn off temperature\nM140 S0 ; turn off heatbed\nM107 ; turn off fan\n{if layer_z < max_print_height}G1 Z{z_offset+min(layer_z+10, max_print_height)} F600{endif} ; Move print head up\nG27 ; present print\nG1 E-6 F300  ;retract the filament a bit before lifting the nozzle, to release some of the pressure\nM84 X Y E ; disable motors",
-    "use_relative_e_distances": "1",
-    "printer_structure": "i3",
-    "max_layer_height": [
-        "0.3"
-    ],
-    "min_layer_height": [
-        "0.08"
-    ],
-    "printer_notes": "APslicer - source : PrusaSlicer. G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
-    "retraction_length": [
-        "0.7",
-        "0.7",
-        "0.7"
-    ],
-    "retraction_speed": [
-        "35",
-        "35",
-        "35"
-    ],
-    "z_hop": [
-        "0.2",
-        "0.2",
-        "0.2"
-    ],
-    "default_print_profile": "0.20mm Standard @APslicer"
+	"type": "machine",
+	"name": "E2D i311 0.4 nozzle",
+	"inherits": "fdm_apslicer_common",
+	"from": "system",
+	"setting_id": "0OKKVzGdE8VypGyV",
+	"instantiation": "true",
+	"machine_max_speed_x": [
+		"200",
+		"200",
+		"200",
+		"200",
+		"200",
+		"200"
+	],
+	"machine_max_speed_y": [
+		"200",
+		"200",
+		"200",
+		"200",
+		"200",
+		"200"
+	],
+	"machine_max_speed_z": [
+		"8",
+		"8",
+		"8",
+		"8",
+		"8",
+		"8"
+	],
+	"machine_max_speed_e": [
+		"20",
+		"20",
+		"20",
+		"20",
+		"20",
+		"20"
+	],
+	"machine_max_acceleration_extruding": [
+		"1200",
+		"1200",
+		"1200",
+		"1200",
+		"1200",
+		"1200"
+	],
+	"machine_max_acceleration_x": [
+		"2000",
+		"2000",
+		"2000",
+		"2000",
+		"2000",
+		"2000"
+	],
+	"machine_max_acceleration_y": [
+		"2000",
+		"2000",
+		"2000",
+		"2000",
+		"2000",
+		"2000"
+	],
+	"printer_model": "E2D i311",
+	"printer_variant": "0.4",
+	"nozzle_diameter": [
+		"0.4"
+	],
+	"printable_area": [
+		"0x0",
+		"220x0",
+		"220x220",
+		"0x220"
+	],
+	"printable_height": "200",
+	"gcode_flavor": "marlin2",
+	"machine_start_gcode": "G90 ; use absolute coordinates\nM83 ; extruder relative mode\nM104 S[first_layer_temperature] ; set extruder temp\nM140 S[first_layer_bed_temperature] ; set bed temp\nG28 ; home all\nG29; Detailed Z-Probe\n;M420 S1; Bed Leveling State\nG1 Z3 F240\nG1 X-5 Y2 F3000\nM190 S[first_layer_bed_temperature] ; wait for bed temp\nM109 S[first_layer_temperature] ; wait for extruder temp\n;\n; Extrude purge line\n;\nG92 E0 ; reset extruder position\nG1 E{(filament_type[0] == \"FLEX\" ? 4 : 2)} F2400 ; deretraction after the initial one before nozzle cleaning\nG0 E7 X15 Z0.2 F500 ; purge\nG0 X25 E4 F500 ; purge\nG0 X35 E4 F650 ; purge\nG0 X45 E4 F800 ; purge\nG0 X{45 + 3} Z{0.05} F{8000} ; wipe, move close to the bed\nG0 X{45 + 3 * 2} Z0.2 F{8000} ; wipe, move quickly away from the bed\n\nG92 E0\nM221 S100 ; set flow to 100%",
+	"machine_end_gcode": "M104 S0 ; turn off temperature\nM140 S0 ; turn off heatbed\nM107 ; turn off fan\n{if layer_z < max_print_height}G1 Z{z_offset+min(layer_z+10, max_print_height)} F600{endif} ; Move print head up\nG27 ; present print\nG1 E-6 F300  ;retract the filament a bit before lifting the nozzle, to release some of the pressure\nM84 X Y E ; disable motors",
+	"use_relative_e_distances": "1",
+	"printer_structure": "i3",
+	"max_layer_height": [
+		"0.3"
+	],
+	"min_layer_height": [
+		"0.08"
+	],
+	"printer_notes": "APslicer - source : PrusaSlicer. Confiance : une seule source (slicer reconnu). G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
+	"retraction_length": [
+		"0.7",
+		"0.7",
+		"0.7"
+	],
+	"retraction_speed": [
+		"35",
+		"35",
+		"35"
+	],
+	"z_hop": [
+		"0.2",
+		"0.2",
+		"0.2"
+	],
+	"default_print_profile": "0.20mm Standard @APslicer"
 }

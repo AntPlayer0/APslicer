@@ -77,15 +77,24 @@ def cura_to_orca(g, w, d, h):
     g = re.sub(r'\{\s*([a-z_0-9]+)\s*\}', rep, g)
     return g if '{' not in g and gcode_ok(g) else None
 
-def generic_start(delta):
+def generic_start(delta, area=None):
     s = ['; Démarrage générique (APslicer)', 'G90', 'M83',
          'M140 S[bed_temperature_initial_layer_single]', 'M104 S[nozzle_temperature_initial_layer]', 'G28',
          'M190 S[bed_temperature_initial_layer_single]', 'M109 S[nozzle_temperature_initial_layer]', 'G92 E0']
     if delta:
         s += ['G1 Z5 F3000']
     else:
-        s += ['G1 Z2.0 F3000', 'G1 X5 Y20 Z0.3 F5000', 'G1 X5 Y100 E10 F1500 ; ligne de purge',
-              'G1 X5.4 Y100 F5000', 'G1 X5.4 Y20 E10 F1500', 'G92 E0', 'G1 Z2.0 F3000']
+        x0, y0, y1 = 5.0, 20.0, 100.0
+        try:
+            xs = [float(a.split('x')[0]) for a in area]; ys = [float(a.split('x')[1]) for a in area]
+            x0, y0 = min(xs) + 3, min(ys) + 10; y1 = min(max(ys) - 10, y0 + 100)
+        except (TypeError, ValueError, IndexError):
+            pass
+        if y1 - y0 >= 30:
+            s += ['G1 Z2.0 F3000', f'G1 X{x0:g} Y{y0:g} Z0.3 F5000', f'G1 X{x0:g} Y{y1:g} E10 F1500 ; ligne de purge',
+                  f'G1 X{x0 + 0.4:g} Y{y1:g} F5000', f'G1 X{x0 + 0.4:g} Y{y0:g} E10 F1500', 'G92 E0', 'G1 Z2.0 F3000']
+        else:
+            s += ['G1 Z2.0 F3000']
     return '\n'.join(s)
 
 def generic_end(delta):
