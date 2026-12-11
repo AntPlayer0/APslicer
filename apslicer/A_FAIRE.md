@@ -7,16 +7,24 @@ Journal relu à chaque étape. On coche quand c'est fini et vérifié sur de vra
 
 ## Ordre de priorité
 1. [ ] **Tester la 1.2.0** sur la Creality K1 Max (avec le testeur) et noter chaque bug. — 1 jour
-2. [ ] **Corriger les bugs** trouvés pendant le test. — selon les bugs
-3. [ ] **Couleurs du texte et du fond** au choix (la couleur du plateau est déjà faite). — court
-4. [ ] **Importer les profils** de PrusaSlicer, Cura, Creality Print, Bambu Studio, adaptés automatiquement. — moyen
-5. [ ] **Plus de plateaux et d'images d'origine** (sources libres, réponses des fabricants). — en continu
-6. [ ] **Page d'accueil** refaite, simple et claire. — moyen
-7. [ ] **Onglet « Modèles »** : Printables, Thingiverse, Cults, MakerWorld, téléchargement direct sur le plateau. — long
-8. [ ] **Réseau** : Wi-Fi + câble (RJ45) avec bascule automatique, réglages réseau. — long, à tester avec de vraies imprimantes
-9. [ ] **Corriger les plaintes connues** des utilisateurs d'Orca et de PrusaSlicer. — en continu
-10. [ ] **Microsoft Store** (gratuit) : textes, captures, règles de confidentialité, paquet. — seulement après les tests
-11. [ ] Tester la CR-X Pro plus tard.
+2. [ ] **Réglages vérifiés pour TOUTES les imprimantes** (règle obligatoire : les gens ouvrent APslicer et impriment, sans rien régler). On compare avec tous les slicers existants (Orca, PrusaSlicer, Cura, Creality Print, Bambu, Elegoo, Anycubic, QIDI, SuperSlicer, MatterControl, Kiri:Moto) et les firmwares (Marlin, Klipper).
+   - [x] Outil de vérification `apslicer/verifier_imprimantes.py` (2 295 profils vérifiés en 2 secondes).
+   - [ ] Ligne de purge au départ pour les 281 profils qui n'en ont pas, adaptée à la taille du plateau (aussi les petits plateaux et les delta).
+   - [ ] G-code de départ sans mise à zéro (G28) : 19 profils (surtout les IDEX) à vérifier un par un.
+   - [ ] 16 imprimantes où les slicers ne donnent pas la même taille de plateau : prendre la taille sûre et vérifier chez le fabricant.
+   - [ ] Reprendre aussi la vitesse, l'accélération, la rétraction et le type d'extrudeur (direct ou bowden) depuis le meilleur slicer, pas seulement la taille.
+   - [ ] 229 profils connus seulement par le firmware et 144 seulement par recherche web : chercher une 2e source sûre, sinon les marquer « à vérifier ».
+   - [ ] Test automatique : APslicer tranche un cube pour chaque imprimante et vérifie que tout reste dans le plateau, que la chauffe est faite avant d'imprimer et qu'il n'y a aucune erreur.
+3. [ ] **Corriger les bugs** trouvés pendant le test. — selon les bugs
+4. [ ] **Couleurs du texte et du fond** au choix (la couleur du plateau est déjà faite). — court
+5. [ ] **Importer les profils** de PrusaSlicer, Cura, Creality Print, Bambu Studio, adaptés automatiquement. — moyen
+6. [ ] **Plus de plateaux et d'images d'origine** (sources libres, réponses des fabricants). — en continu
+7. [ ] **Page d'accueil** refaite, simple et claire. — moyen
+8. [ ] **Onglet « Modèles »** : Printables, Thingiverse, Cults, MakerWorld, téléchargement direct sur le plateau. — long
+9. [ ] **Réseau** : Wi-Fi + câble (RJ45) avec bascule automatique, réglages réseau. — long, à tester avec de vraies imprimantes
+10. [ ] **Corriger les plaintes connues** des utilisateurs d'Orca et de PrusaSlicer. — en continu
+11. [ ] **Microsoft Store** (gratuit, open source ; Linux aussi ; Mac à la fin) : textes, captures, règles de confidentialité, paquet. — seulement après les tests
+12. [ ] Tester la CR-X Pro plus tard.
 
 ## Petites choses à ne pas oublier
 - [ ] Étiquettes vides v1.0.1 et v1.1.0 sur GitHub (à effacer si Antho le demande).
