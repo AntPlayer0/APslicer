@@ -6,3 +6,8 @@
 - 23 h 15 : import : 24 noms de réglages PrusaSlicer de plus reconnus.
 - 23 h 15 : 2e version de test (import, Modèles, Wi-Fi + câble) compilée avec succès ; 3e version (mise en page PrusaSlicer) en fabrication avec Linux pour les captures de contrôle.
 - Bloqué : la recherche automatique de photos non libres sur le web a été refusée par une vérification de sécurité ; on reste sur les images des slicers libres, Wikimedia/Openverse et les accords des fabricants.
+
+## 11/12 ~23h40 (Paris)
+- Réglages rapides Prusa (Supports / Remplissage / Bordure) ajoutés en haut du panneau de droite (APslicerQuick.hpp).
+- Connexion Creality : la liste « Type d'hôte » contient bien « Octo/Klipper » et « Moonraker (Klipper) » (bouton Wi-Fi à côté de l'imprimante). Rien de caché.
+- Build rapide 48890037014 en cours (pages Prusa).
