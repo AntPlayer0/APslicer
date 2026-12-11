@@ -26,6 +26,10 @@ for f in glob.glob(os.path.join(sys.argv[1], 'APslicer', 'machine', '*.json')):
             v = d.get(k, commun.get(k, ''))
             if isinstance(v, str) and re.search(r'G92\s+E0', v, re.I):
                 d[k] = '\n'.join(l for l in v.split('\n') if not re.match(r'\s*G92\s+E0', l, re.I)); change = True
+    # pas de mise à zéro au départ (et pas de macro qui la fait) : on l'ajoute en tête
+    st = d.get('machine_start_gcode')
+    if isinstance(st, str) and st and not re.search(r'^\s*(G28|G32|M98|START_PRINT|PRINT_START)', st, re.I | re.M):
+        d['machine_start_gcode'] = 'G28 ; mise à zéro des axes (ajoutée par APslicer)\n' + st; change = True
     if change:
         json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, indent=4); n += 1
 print('garde-fous :', n, 'profils corrigés')

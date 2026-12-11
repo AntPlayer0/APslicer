@@ -1,104 +1,104 @@
 {
-	"type": "machine",
-	"name": "Jubilee 0.4 nozzle",
-	"inherits": "fdm_apslicer_common",
-	"from": "system",
-	"setting_id": "JwyGjXAc3xu9aQMJ",
-	"instantiation": "true",
-	"machine_max_speed_x": [
-		"13000",
-		"13000",
-		"13000",
-		"13000",
-		"13000",
-		"13000"
-	],
-	"machine_max_speed_y": [
-		"13000",
-		"13000",
-		"13000",
-		"13000",
-		"13000",
-		"13000"
-	],
-	"machine_max_speed_z": [
-		"800",
-		"800",
-		"800",
-		"800",
-		"800",
-		"800"
-	],
-	"machine_max_speed_e": [
-		"8000",
-		"8000",
-		"8000",
-		"8000",
-		"8000",
-		"8000"
-	],
-	"machine_max_acceleration_extruding": [
-		"1500",
-		"1500",
-		"1500",
-		"1500",
-		"1500",
-		"1500"
-	],
-	"machine_max_acceleration_x": [
-		"1000",
-		"1000",
-		"1000",
-		"1000",
-		"1000",
-		"1000"
-	],
-	"machine_max_acceleration_y": [
-		"1000",
-		"1000",
-		"1000",
-		"1000",
-		"1000",
-		"1000"
-	],
-	"printer_model": "Jubilee",
-	"printer_variant": "0.4",
-	"nozzle_diameter": [
-		"0.4"
-	],
-	"printable_area": [
-		"0x0",
-		"300x0",
-		"300x300",
-		"0x300"
-	],
-	"printable_height": "300",
-	"gcode_flavor": "marlin",
-	"machine_start_gcode": "G91 ; relative moves\nG1 Z1 F900 ; raise tool 1mm\nG90 ; absolute moves\nT-1 ; Make sure nothing is parked on the carriage\nG0 X150 Y150 F10000; Move to the center of the print area\nM558 F500  ; Set the probing speed\nG30 ; Do a single probe\nM558 F50 ; Set a slower probing speed\nG30 ; Do a second probe\nT[current_extruder]\n; Ligne de purge APslicer (amorce la buse, dans le plateau)\nG92 E0\nG1 Z2.0 F3000\nG1 X3 Y10 Z0.3 F5000\nG1 X3 Y110 E10 F1500\nG1 X3.4 Y110 F5000\nG1 X3.4 Y10 E10 F1500\nG92 E0\nG1 Z2.0 F3000",
-	"machine_end_gcode": "T-1         ; desect current tool\nG0 Z305  ; move bed all the way to the bottom\nM104 S0 T0; turn off extruder 0\nM104 S0 T1; turn off extruder 1\nM140 S0 ; turn off bed\nG0 X0 Y0 F30000; return home\nM84 S600; disable motors after ten mins of inactivity\n",
-	"use_relative_e_distances": "1",
-	"printer_structure": "undefine",
-	"max_layer_height": [
-		"0.3"
-	],
-	"min_layer_height": [
-		"0.08"
-	],
-	"printer_notes": "APslicer - source : PrusaSlicer. Confiance : une seule source (slicer reconnu). G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
-	"retraction_length": [
-		"1",
-		"1",
-		"1"
-	],
-	"retraction_speed": [
-		"133",
-		"133",
-		"133"
-	],
-	"z_hop": [
-		"0.2",
-		"0.2",
-		"0.2"
-	],
-	"default_print_profile": "0.20mm Standard @APslicer"
+    "type": "machine",
+    "name": "Jubilee 0.4 nozzle",
+    "inherits": "fdm_apslicer_common",
+    "from": "system",
+    "setting_id": "JwyGjXAc3xu9aQMJ",
+    "instantiation": "true",
+    "machine_max_speed_x": [
+        "13000",
+        "13000",
+        "13000",
+        "13000",
+        "13000",
+        "13000"
+    ],
+    "machine_max_speed_y": [
+        "13000",
+        "13000",
+        "13000",
+        "13000",
+        "13000",
+        "13000"
+    ],
+    "machine_max_speed_z": [
+        "800",
+        "800",
+        "800",
+        "800",
+        "800",
+        "800"
+    ],
+    "machine_max_speed_e": [
+        "8000",
+        "8000",
+        "8000",
+        "8000",
+        "8000",
+        "8000"
+    ],
+    "machine_max_acceleration_extruding": [
+        "1500",
+        "1500",
+        "1500",
+        "1500",
+        "1500",
+        "1500"
+    ],
+    "machine_max_acceleration_x": [
+        "1000",
+        "1000",
+        "1000",
+        "1000",
+        "1000",
+        "1000"
+    ],
+    "machine_max_acceleration_y": [
+        "1000",
+        "1000",
+        "1000",
+        "1000",
+        "1000",
+        "1000"
+    ],
+    "printer_model": "Jubilee",
+    "printer_variant": "0.4",
+    "nozzle_diameter": [
+        "0.4"
+    ],
+    "printable_area": [
+        "0x0",
+        "300x0",
+        "300x300",
+        "0x300"
+    ],
+    "printable_height": "300",
+    "gcode_flavor": "marlin",
+    "machine_start_gcode": "G28 ; mise à zéro des axes (ajoutée par APslicer)\nG91 ; relative moves\nG1 Z1 F900 ; raise tool 1mm\nG90 ; absolute moves\nT-1 ; Make sure nothing is parked on the carriage\nG0 X150 Y150 F10000; Move to the center of the print area\nM558 F500  ; Set the probing speed\nG30 ; Do a single probe\nM558 F50 ; Set a slower probing speed\nG30 ; Do a second probe\nT[current_extruder]\n; Ligne de purge APslicer (amorce la buse, dans le plateau)\nG92 E0\nG1 Z2.0 F3000\nG1 X3 Y10 Z0.3 F5000\nG1 X3 Y110 E10 F1500\nG1 X3.4 Y110 F5000\nG1 X3.4 Y10 E10 F1500\nG92 E0\nG1 Z2.0 F3000",
+    "machine_end_gcode": "T-1         ; desect current tool\nG0 Z305  ; move bed all the way to the bottom\nM104 S0 T0; turn off extruder 0\nM104 S0 T1; turn off extruder 1\nM140 S0 ; turn off bed\nG0 X0 Y0 F30000; return home\nM84 S600; disable motors after ten mins of inactivity\n",
+    "use_relative_e_distances": "1",
+    "printer_structure": "undefine",
+    "max_layer_height": [
+        "0.3"
+    ],
+    "min_layer_height": [
+        "0.08"
+    ],
+    "printer_notes": "APslicer - source : PrusaSlicer. Confiance : une seule source (slicer reconnu). G-code d origine. Vérifie la 1re couche et la rétraction avant une longue impression.",
+    "retraction_length": [
+        "1",
+        "1",
+        "1"
+    ],
+    "retraction_speed": [
+        "133",
+        "133",
+        "133"
+    ],
+    "z_hop": [
+        "0.2",
+        "0.2",
+        "0.2"
+    ],
+    "default_print_profile": "0.20mm Standard @APslicer"
 }

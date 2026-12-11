@@ -112,7 +112,7 @@ def analyse(gcode, m):
                 if not zero: prob.append('extrusion avant la mise à zéro (G28)')
             # la purge du fabricant peut être hors de la zone imprimable (ex. Prusa : Y-3) : seul le modèle compte
             if extrude and poly and not dans_depart and not dedans(x, y, poly): hors += 1
-            if z > hmax + 1: prob.append(f'hauteur Z {z:g} au-dessus du maximum {hmax:g}'); hmax = 1e9
+            if extrude and z > hmax + 1: prob.append(f'hauteur Z {z:g} au-dessus du maximum {hmax:g}'); hmax = 1e9
     if hors: prob.append(f'{hors} extrusions hors du plateau')
     if premiere: prob.append('aucune extrusion')
     return prob
