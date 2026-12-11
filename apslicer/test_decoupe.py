@@ -94,11 +94,14 @@ def analyse(gcode, m):
         if l.startswith('M82'): rel_e = False
         if l.startswith(('G0', 'G1', 'G2', 'G3')):
             for k, v in re.findall(r'([XYZE])(-?[0-9.]+)', l):
-                v = float(v)
+                try:
+                    v = float(v)
+                except ValueError:
+                    prob.append(f'nombre invalide dans le G-code : {ligne.strip()[:60]}'); continue
                 if k == 'X': x = v
                 elif k == 'Y': y = v
                 elif k == 'Z': z = v
-            em = re.search(r'E(-?[0-9.]+)', l)
+            em = re.search(r'E(-?[0-9]*\.?[0-9]+)', l)
             extrude = bool(em) and float(em.group(1)) > 0
             if extrude and premiere:
                 premiere = False
@@ -135,12 +138,13 @@ for n in noms:
             code, log = 'timeout', ''
         gc = glob.glob(os.path.join(sortie, '**', '*.gcode'), recursive=True)
         if not gc:
-            resultats[n] = {'ok': False, 'problemes': [f'découpe impossible (code {code})'], 'log': log}
+            err = [x for x in log.splitlines() if re.search(r'error|invalid|exception|failed|cannot|not ', x, re.I)]
+            resultats[n] = {'ok': False, 'problemes': [f'découpe impossible (code {code}) : ' + (err[-1].strip()[:200] if err else log.strip()[-200:])]}
         else:
             prob = analyse(open(gc[0], encoding='utf-8', errors='replace').read(), m)
             resultats[n] = {'ok': not prob, 'problemes': prob}
     etat = 'OK ' if resultats[n]['ok'] else 'ERR'
-    print(f"{etat} {n} {'; '.join(resultats[n]['problemes'])}", flush=True)
+    print(f"{etat} {n} | {'; '.join(dict.fromkeys(resultats[n]['problemes']))}", flush=True)
 
 json.dump(resultats, open(os.path.join(OUT, f'resultats_{PART}.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 ok = sum(1 for r in resultats.values() if r['ok'])
