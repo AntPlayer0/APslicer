@@ -465,7 +465,7 @@ checked not to be a person's own folder (`APPDATA` or `~` plus `OrcaSlicer`), wh
   and the window layout are kept in the configuration an earlier test on the data folder may have changed. The network
   plug-in's start: not installed, so neither loaded nor failed, on any of the sweep's data folders: no test installs
   it (`preferences_set` refuses `installed_networking`) and none signs in.
-- The sidebar's default width is 39 em (`AuiMgr::sidebar_pane_info()`), which depends on the display's scale or font,
+- The sidebar's default width is 50 em (`AuiMgr::sidebar_pane_info()`), which depends on the display's scale or font,
   so it is checked as at least 390 px and as the width Reset Window Layout gives; the baseline's default layout makes
   it also the start width W.
 - A G-code file opened for viewing gives the same estimate as the slice it was exported from, and the file's header

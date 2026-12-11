@@ -65,6 +65,8 @@ void TabCtrl::SetDropdownMode(bool on)
     patch('src/slic3r/GUI/AuiMgr.cpp', [
         ('.BestSize(wxSize(39 * wxGetApp().em_unit(), 90 * wxGetApp().em_unit()));',
          '.BestSize(wxSize(50 * wxGetApp().em_unit(), 90 * wxGetApp().em_unit())); // APslicer : plus large')])
+    patch('tools/mcp/test-entries/slice_preview.md', [
+        ("- The sidebar's default width is 39 em", "- The sidebar's default width is 50 em")])
     patch('src/slic3r/GUI/Tab.cpp', [
         (re.compile(r'(    m_tabctrl->SetFont\(Label::Body_14\);\n)(?!    m_tabctrl->SetDropdownMode)'),
          r'\1    m_tabctrl->SetDropdownMode(true); // APslicer : catégories en menu déroulant\n')])
