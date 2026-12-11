@@ -117,11 +117,11 @@ wxAuiPaneInfo AuiMgr::sidebar_pane_info()
 {
     return wxAuiPaneInfo()
         .Name("sidebar")
-        .Left()
+        .Right() // APslicer : panneau à droite, comme PrusaSlicer
         .CloseButton(false)
         .TopDockable(false)
         .BottomDockable(false)
-        .BestSize(wxSize(50 * wxGetApp().em_unit(), 90 * wxGetApp().em_unit())); // APslicer : plus large
+        .BestSize(wxSize(42 * wxGetApp().em_unit(), 90 * wxGetApp().em_unit())); // APslicer : réglages détaillés en pages entières
 }
 
 wxAuiFloatingFrame* AuiMgr::CreateFloatingFrame(wxWindow* parent, const wxAuiPaneInfo& pane)

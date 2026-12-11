@@ -17,6 +17,8 @@ AIDE = r'''\1    // APslicer : faire évoluer le logiciel avec la communauté (p
 '''
 
 FR = {
+    'Print settings': "Réglages d'impression",
+    'Filament and printer settings': 'Filament et imprimante',
     'Hostname, IP or URL (Wi-Fi ; cable: both addresses, separated by ;)': "Nom d'hôte, IP ou URL (Wi-Fi ; câble : les deux adresses, séparées par ;)",
     'Models': 'Modèles',
     'Settings converted from the other slicer: %d. Settings without an equivalent in APslicer, left out: %d. The original file is not changed.':
@@ -86,4 +88,51 @@ def appliquer(patch):
     patch('src/libslic3r/PrintConfig.cpp', [
         ('    def = this->add("print_host", coString);\n    def->label = L("Hostname, IP or URL");',
          '    def = this->add("print_host", coString);\n    def->label = L("Hostname, IP or URL (Wi-Fi ; cable: both addresses, separated by ;)");'),
+    ])
+    # cases à cocher : l'état « coché + survolé » suit aussi la couleur principale (au lieu du turquoise d'origine)
+    for svg in ('resources/images/check_on_focused.svg', 'resources/images/check_half_focused.svg'):
+        patch(svg, [('fill:#4db6ac', 'fill:#E8590C'), ('#4db6ac', '#E8590C'), ('#4DB6AC', '#E8590C')])
+
+    # ---- Réglages en pages entières, façon PrusaSlicer ; le panneau du plateau passe à droite ----
+    # Préparer : plateau en grand, un seul panneau à droite (imprimante, filament, profil, objets)
+    patch('src/slic3r/GUI/AuiMgr.cpp', [
+        ('        .Name("sidebar")\n        .Left()\n', '        .Name("sidebar")\n        .Right() // APslicer : panneau à droite, comme PrusaSlicer\n'),
+        ('BestSize(wxSize(50 * wxGetApp().em_unit(), 90 * wxGetApp().em_unit())); // APslicer : plus large',
+         'BestSize(wxSize(42 * wxGetApp().em_unit(), 90 * wxGetApp().em_unit())); // APslicer : réglages détaillés en pages entières'),
+    ])
+    # les réglages d'impression ne sont plus dans le panneau : ils ont leur page
+    patch('src/slic3r/GUI/Plater.cpp', [
+        (re.compile(r'(#else\n)(    if \(params_panel\) \{\n        params_panel->Reparent\(p->scrolled\);\n        scrolled_sizer->Add\(params_panel, 3, wxEXPAND\);\n    \}\n)'),
+         r'\1    // APslicer : réglages d impression dans leur propre page (onglet « Réglages d impression »)\n'),
+    ])
+    PAGES = (r'\1'
+             r'        // APslicer : réglages d impression, de filament et d imprimante en pages entières, façon PrusaSlicer\n'
+             r'        if (m_param_panel != nullptr && m_tabpanel->FindPageByName("apslicer_print_settings") == wxNOT_FOUND)\n'
+             r'            m_tabpanel->InsertPage(prepare_pos + 2, "apslicer_print_settings", m_param_panel, _L("Print settings"), "tab_auxiliary_active");\n'
+             r'        if (m_param_dialog != nullptr && m_tabpanel->FindPageByName("apslicer_filament_printer") == wxNOT_FOUND) {\n'
+             r'            m_param_dialog->panel()->Reparent(m_tabpanel);\n'
+             r'            m_tabpanel->InsertPage(prepare_pos + 3, "apslicer_filament_printer", m_param_dialog->panel(), _L("Filament and printer settings"), "tab_auxiliary_active");\n'
+             r'        }\n')
+    patch('src/slic3r/GUI/MainFrame.cpp', [
+        (re.compile(r'(        m_tabpanel->InsertPage\(prepare_pos \+ 1, TAB_ID_PREVIEW, m_plater, _L\("Preview"\), "tab_preview_active"\);\n)(?!        // APslicer : réglages d impression)'), PAGES),
+        # ouvrir les réglages = aller sur leur page (plus de fenêtre par-dessus)
+        ('    if (panel == m_param_panel) {\n        panel = m_plater;\n    } else if (dynamic_cast<ParamsPanel*>(panel)) {\n        wxGetApp().params_dialog()->Popup();\n        return;\n    }',
+         '    if (dynamic_cast<ParamsPanel*>(panel) && panel != m_param_panel) { // APslicer : page « filament et imprimante »\n        wxGetApp().params_dialog()->Popup();\n        return;\n    }'),
+        # en quittant la page filament / imprimante : même suite que la fermeture de l ancienne fenêtre
+        (re.compile(r'\A(?![\s\S]*APslicer : fin d édition)([\s\S]*?)(        m_last_selected_tab = m_tabpanel->GetSelectedPageName\(\);\n)'),
+         r'\1        // APslicer : fin d édition du filament ou de l imprimante quand on quitte leur page\n'
+         r'        if (const int old_sel = e.GetOldSelection(); old_sel != wxNOT_FOUND && m_param_dialog != nullptr &&\n'
+         r'            m_tabpanel->GetPageName(size_t(old_sel)) == "apslicer_filament_printer")\n'
+         r'            m_param_dialog->Close();\n'
+         r'\2'),
+    ])
+    patch('src/slic3r/GUI/ParamsDialog.cpp', [
+        (re.compile(r'\A(?![\s\S]*APslicer : la page)([\s\S]*?)    Show\(\);\n\}\n\nvoid ParamsDialog::on_dpi_changed'),
+         lambda m: m.group(1) +
+         '    // APslicer : la page « Filament et imprimante » remplace la fenêtre\n'
+         '    if (wxGetApp().mainframe != nullptr && m_panel != nullptr && m_panel->GetParent() != this) {\n'
+         '        wxGetApp().mainframe->select_tab(wxString("apslicer_filament_printer"));\n'
+         '        return;\n'
+         '    }\n'
+         '    Show();\n}\n\nvoid ParamsDialog::on_dpi_changed'),
     ])

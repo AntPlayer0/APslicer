@@ -122,6 +122,11 @@ void ParamsDialog::Popup()
                 preset_bundle.printers.get_edited_preset().config.opt_bool("support_multi_bed_types");
         }
     }
+    // APslicer : la page « Filament et imprimante » remplace la fenêtre
+    if (wxGetApp().mainframe != nullptr && m_panel != nullptr && m_panel->GetParent() != this) {
+        wxGetApp().mainframe->select_tab(wxString("apslicer_filament_printer"));
+        return;
+    }
     Show();
 }
 

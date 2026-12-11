@@ -30,3 +30,11 @@ jobs:
       arch: x64
       compiler: clang
     secrets: inherit
+  # Linux seulement pour les captures d'écran de contrôle (apslicer_captures.yml avec ce run_id)
+  linux:
+    if: github.repository != 'OrcaSlicer/OrcaSlicer'
+    uses: ./.github/workflows/build_check_cache.yml
+    with:
+      os: ubuntu-24.04
+      arch: ""
+    secrets: inherit
