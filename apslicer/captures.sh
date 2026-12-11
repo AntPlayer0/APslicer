@@ -18,6 +18,30 @@ $M tools > "$OUT/outils.txt" || true
 $M call project_import "{\"paths\":[\"$BENCHY\"]}" --wait || true
 $M call app_wait '{"for":"idle"}' || true
 shot 02_preparer_benchy
+
+# Chaque mode et chaque catégorie de réglages (vrais écrans du logiciel)
+for mode in simple advanced expert; do
+    $M call settings_set_mode "{\"mode\":\"$mode\"}" > /dev/null 2>&1 || true
+    sleep 2; shot "10_mode_$mode"
+done
+$M call settings_set_mode '{"mode":"advanced"}' > /dev/null 2>&1 || true
+$M call widget_list '{"target":"main","query":"▾","include_imgui":false,"include_web":false}' > "$OUT/menus.txt" 2>&1 || true
+i=20
+for cat in Strength Support Multimaterial Others Quality; do
+    ref=$(python3 - "$OUT/menus.txt" <<'PY'
+import re, sys
+for line in open(sys.argv[1], encoding='utf-8', errors='ignore'):
+    if '▾' in line and 'Simple' not in line and 'Advanced' not in line and 'Expert' not in line:
+        m = re.search(r'\b(ref|@)[=: ]*"?([A-Za-z0-9_:#.-]+)', line) or re.search(r'\[([A-Za-z0-9_:#.-]+)\]', line)
+        if m:
+            print(m.group(m.lastindex)); break
+PY
+)
+    [ -n "$ref" ] || { echo "menu des catégories introuvable"; break; }
+    $M call widget_click "{\"target\":\"$ref\",\"popup_item\":\"$cat\"}" > "$OUT/clic_$cat.json" 2>&1 || true
+    sleep 2; shot "${i}_categorie_$cat"; i=$((i+1))
+    $M call widget_list '{"target":"main","query":"▾","include_imgui":false,"include_web":false}' > "$OUT/menus.txt" 2>&1 || true
+done
 $M call preferences_set '{"values":{"apslicer_accent":"#7C3AED"}}' > "$OUT/couleur.json" 2>&1 || true
 $M call window_open '{"window":"preferences"}' || true
 sleep 3; shot 03_preferences dialog
