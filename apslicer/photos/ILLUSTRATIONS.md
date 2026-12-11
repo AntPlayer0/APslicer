@@ -2,7 +2,7 @@
 
 Dessins originaux faits pour APslicer (libres de droit), utilisés tant qu'aucune photo libre n'existe pour ces imprimantes. Chaque dessin porte la mention « Illustration ».
 
-1654 imprimantes, dessinées le 11/12/2026.
+1674 imprimantes, dessinées le 11/12/2026.
 
 - 101Hero
 - 101Hero Klipper
@@ -272,6 +272,14 @@ Dessins originaux faits pour APslicer (libres de droit), utilisés tant qu'aucun
 - Copymaster3D 400 Klipper
 - Copymaster3D 500
 - Copymaster3D 500 Klipper
+- CraftBot Flow
+- CraftBot Flow IDEX
+- CraftBot Flow IDEX Klipper
+- CraftBot Flow IDEX XL
+- CraftBot Flow IDEX XL Klipper
+- CraftBot Flow Klipper
+- CraftBot Flow XL
+- CraftBot Flow XL Klipper
 - CraftUnique CraftBot +
 - CraftUnique CraftBot + Klipper
 - CraftUnique CraftBot XL
@@ -681,6 +689,14 @@ Dessins originaux faits pour APslicer (libres de droit), utilisés tant qu'aucun
 - Kossel Pro Klipper
 - Kupido
 - Kupido Klipper
+- Kywoo3D Tycoon
+- Kywoo3D Tycoon IDEX
+- Kywoo3D Tycoon IDEX Klipper
+- Kywoo3D Tycoon Klipper
+- Kywoo3D Tycoon Max
+- Kywoo3D Tycoon Max Klipper
+- Kywoo3D Tycoon Slim
+- Kywoo3D Tycoon Slim Klipper
 - LNL3D Printer
 - LNL3D Printer Klipper
 - Labists ET4
@@ -901,6 +917,8 @@ Dessins originaux faits pour APslicer (libres de droit), utilisés tant qu'aucun
 - Original Prusa i3 MK3S  MK3S+ Klipper
 - Original Prusa i3 MK3S  MK3S+ MMU2S
 - Original Prusa i3 MK3S  MK3S+ MMU3
+- Ortur 4
+- Ortur 4 Klipper
 - PBR 3D Gen-I
 - PBR 3D Gen-I Klipper
 - PastePrinter
@@ -1361,6 +1379,8 @@ Dessins originaux faits pour APslicer (libres de droit), utilisés tant qu'aucun
 - Tank M3 Klipper
 - Tank M3 Max
 - Tank M3 Max Klipper
+- Tenlog TL-D3 Pro
+- Tenlog TL-D3 Pro Klipper
 - Tevo Black Widow
 - Tevo Black Widow Klipper
 - Tevo Flash
