@@ -147,6 +147,11 @@ for n in noms:
         else:
             prob = analyse(open(gc[0], encoding='utf-8', errors='replace').read(), m)
             resultats[n] = {'ok': not prob, 'problemes': prob}
+    if not resultats[n]['ok'] and 'découpe impossible' in resultats[n]['problemes'][0]:
+        details_vus = globals().get('details_vus', 0)
+        if details_vus < 2:
+            print('----- détail de l\'erreur -----\n' + log[-3000:] + '\n-----', flush=True)
+            globals()['details_vus'] = details_vus + 1
     etat = 'OK ' if resultats[n]['ok'] else 'ERR'
     print(f"{etat} {n} | {'; '.join(dict.fromkeys(resultats[n]['problemes']))}", flush=True)
 
