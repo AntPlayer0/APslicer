@@ -18,7 +18,7 @@
     ],
     "printable_height": "250",
     "gcode_flavor": "marlin",
-    "machine_start_gcode": "G28;\nG29 Z-0.2\nG1 e5 f300",
+    "machine_start_gcode": "G28;\nG29 Z-0.2\nG1 e5 f300\n; ligne de purge (ajoutée par APslicer)\nG92 E0\nG1 X-90.0 Y-95.0 Z5 F6000\nG1 Z0.3 F600\nG1 X-10.0 E4.00 F1200\nG92 E0\nG1 Z2 F600\n",
     "machine_end_gcode": "G28; home\nM104 S140;\nM84; disable motors",
     "use_relative_e_distances": "0",
     "printer_structure": "delta",

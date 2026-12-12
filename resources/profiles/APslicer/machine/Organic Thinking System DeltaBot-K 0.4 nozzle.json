@@ -78,7 +78,7 @@
     ],
     "printable_height": "300",
     "gcode_flavor": "marlin",
-    "machine_start_gcode": "G28; home all axes\nG1 Z150 F3000; lift nozzle\nM42 P6 S255",
+    "machine_start_gcode": "G28; home all axes\nG1 Z150 F3000; lift nozzle\nM42 P6 S255\n; ligne de purge (ajoutée par APslicer)\nG92 E0\nG1 X-60.0 Y-120.0 Z5 F6000\nG1 Z0.3 F600\nG1 X60.0 E6.00 F1200\nG92 E0\nG1 Z2 F600\n",
     "machine_end_gcode": "M104 S0; turn off temperature\nM140 S0\nM42 P6 S0\nG28",
     "use_relative_e_distances": "0",
     "printer_structure": "delta",

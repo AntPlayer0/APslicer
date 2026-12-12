@@ -78,7 +78,7 @@
     ],
     "printable_height": "255",
     "gcode_flavor": "marlin",
-    "machine_start_gcode": "G28 ; home all axes\nG0 Z10\nG30 Z-0.2 F1000 ; set bed height\nG0 Z5 ; lift nozzle before print",
+    "machine_start_gcode": "G28 ; home all axes\nG0 Z10\nG30 Z-0.2 F1000 ; set bed height\nG0 Z5 ; lift nozzle before print\n; ligne de purge (ajoutée par APslicer)\nG92 E0\nG1 X-41.0 Y-82.0 Z5 F6000\nG1 Z0.3 F600\nG1 X41.0 E4.10 F1200\nG92 E0\nG1 Z2 F600\n",
     "machine_end_gcode": "G91 ; set relative coordinate system \nG1 E-2 F12000 ; retract filament\nG90 ; set absolute coordinate system\nM104 S0 ; turn off hotend temperature\nM140 S0 ; turn off bed temperature\nG28 ; home all axes\nM84 ; disable motors",
     "use_relative_e_distances": "0",
     "printer_structure": "delta",

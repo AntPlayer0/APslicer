@@ -78,7 +78,7 @@
     ],
     "printable_height": "225",
     "gcode_flavor": "klipper",
-    "machine_start_gcode": "; Démarrage Klipper delta (APslicer)\nG90\nM83\nM140 S[bed_temperature_initial_layer_single]\nG28\nM190 S[bed_temperature_initial_layer_single]\nM109 S[nozzle_temperature_initial_layer]\nG92 E0\nG1 Z5 F3000",
+    "machine_start_gcode": "; Démarrage Klipper delta (APslicer)\nG90\nM83\nM140 S[bed_temperature_initial_layer_single]\nG28\nM190 S[bed_temperature_initial_layer_single]\nM109 S[nozzle_temperature_initial_layer]\nG92 E0\nG1 Z5 F3000\n; ligne de purge (ajoutée par APslicer)\nG92 E0\nG1 X-40.0 Y-80.0 Z5 F6000\nG1 Z0.3 F600\nG1 X40.0 E4.00 F1200\nG92 E0\nG1 Z2 F600\n",
     "machine_end_gcode": "; Fin Klipper (APslicer). Si tu as une macro PRINT_END, mets-la ici à la place.\nG91\nG1 E-2 F2700\nG1 Z10 F3000\nG90\nM104 S0\nM140 S0\nM106 S0\nM84",
     "use_relative_e_distances": "1",
     "printer_structure": "delta",

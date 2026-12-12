@@ -78,7 +78,7 @@
     ],
     "printable_height": "340",
     "gcode_flavor": "marlin",
-    "machine_start_gcode": ";MACHINE START CODE\nG21 ;metric values\nG90 ;absolute positioning\nG28 ;home\nG1 Z5 F9000\n;MACHINE START CODE",
+    "machine_start_gcode": ";MACHINE START CODE\nG21 ;metric values\nG90 ;absolute positioning\nG28 ;home\nG1 Z5 F9000\n;MACHINE START CODE\n; ligne de purge (ajoutée par APslicer)\nG92 E0\nG1 X-54.0 Y-108.0 Z5 F6000\nG1 Z0.3 F600\nG1 X54.0 E5.40 F1200\nG92 E0\nG1 Z2 F600\n",
     "machine_end_gcode": ";MACHINE END CODE\nG91 ;relative positioning\nG1 E-1 F300  ;retract  filament release pressure\nG1 Z+1.0 E-5 F9000 ;move up a and retract more\nG90 ;absolute positioning\nG28; home\nM84 ;steppers off\n;MACHINE END CODE",
     "use_relative_e_distances": "0",
     "printer_structure": "delta",

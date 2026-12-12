@@ -41,3 +41,6 @@
 - Assistant de premier démarrage : déjà présent, avec recherche d'imprimante → coché.
 - Captures run 48916862183 : catégories bien à gauche. Le trait orange restait sous la dernière catégorie → remplacé par une petite barre à gauche de la catégorie choisie.
 - Run 48918108594 : tout vert (Windows, Linux, tests unitaires, découpe 2315/2315), captures OK : catégories à gauche avec barre de couleur, comme PrusaSlicer.
+
+## 12/12 ~04h40 (Paris)
+- Ligne de purge ajoutée aux 101 profils qui n'en avaient pas (surtout delta) : courte ligne à l'intérieur du plateau (corde à 80 % du rayon pour les delta), après la chauffe. Contrôle des profils : 0 erreur.
