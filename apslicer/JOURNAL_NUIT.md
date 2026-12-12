@@ -86,3 +86,6 @@
 - Run 48975176165 : tout vert (Windows, Linux, tests unitaires, découpe 2315/2315). Brouillon mis à jour.
 - « Mon imprimante est modifiée » : bouton crayon dans le panneau Imprimante ; extrudeur, firmware, palpeur, buse → réglages adaptés (rétraction, type d'extrudeur, G29 après G28, hauteurs de couche selon la buse) et enregistrés sous « … (modifiée) ».
 - Run 48979237549 : tout vert (Windows, Linux, tests unitaires, découpe 2315/2315), capture de « Mon imprimante est modifiée » OK. Brouillon mis à jour.
+- Après l'assistant : question « Ton imprimante est-elle modifiée ? » → ouvre la fenêtre des modifications.
+- Accueil : icônes « Nouveau projet / Ouvrir » à la couleur choisie.
+- Nouveau test automatique : import d'un vrai paquet PrusaSlicer (MK3 : impression + filament + imprimante) → chaque réglage produit doit exister dans APslicer et se relire ; les réglages clés (couche, remplissage, parois, températures, rétraction, buse, plateau) doivent être repris.

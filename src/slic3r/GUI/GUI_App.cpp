@@ -12,6 +12,7 @@
 #include "libslic3r/Technologies.hpp"
 #include "libslic3r/Platform.hpp"
 #include "GUI_App.hpp"
+#include "APslicerMods.hpp"
 #include "BBLTopbar.hpp"
 #include "Shortcuts.hpp"
 #include "DeviceCore/DevConfigUtil.h"
@@ -10314,6 +10315,16 @@ bool GUI_App::run_wizard(RunReason reason, StartPage start_page)
         load_current_presets();
         update_publish_status();
         mainframe->refresh_plugin_tips();
+        // APslicer : imprimante modifiée ? (extrudeur, firmware, palpeur, buse)
+        if (start_page != StartPage::SP_FILAMENTS)
+            CallAfter([this]() {
+                MessageDialog q(mainframe, _L("Is your printer modified (other extruder, Klipper firmware, levelling probe, other nozzle…)?"),
+                                _L("My printer is modified"), wxYES_NO | wxICON_QUESTION);
+                if (q.ShowModal() == wxID_YES) {
+                    ApslicerModsDialog d(mainframe);
+                    d.ShowModal();
+                }
+            });
         // BBS: remove SLA related message
     }
 

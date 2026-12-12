@@ -576,6 +576,18 @@ body.cloud-mode #LeftBoard
 	height: 56px;
 }
 
+/* APslicer : icônes à la couleur choisie (le dessin sert de masque, la couleur vient de --main-color) */
+.MenuIcon img[src$="i4.png"], .MenuIcon img[src$="i5.png"], .MenuIcon img[src$="i6.png"]
+{
+	object-position: -9999px 0;
+	background-color: var(--main-color);
+	-webkit-mask-size: contain; mask-size: contain;
+	-webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+	-webkit-mask-position: center; mask-position: center;
+}
+.MenuIcon img[src$="i4.png"] { -webkit-mask-image: url(../img/i4.png); mask-image: url(../img/i4.png); }
+.MenuIcon img[src$="i5.png"] { -webkit-mask-image: url(../img/i5.png); mask-image: url(../img/i5.png); }
+
 .MenuDesc
 {
 	color: var(--fg-color-disabled);

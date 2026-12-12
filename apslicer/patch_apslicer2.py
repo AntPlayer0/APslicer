@@ -17,6 +17,7 @@ AIDE = r'''\1    // APslicer : faire évoluer le logiciel avec la communauté (p
 '''
 
 FR = {
+    'Is your printer modified (other extruder, Klipper firmware, levelling probe, other nozzle…)?': "Ton imprimante est-elle modifiée (autre extrudeur, firmware Klipper, palpeur de nivellement, autre buse…) ?",
     'My printer is modified': 'Mon imprimante est modifiée',
     'Tell APslicer what you changed on your printer. The settings adapt and are saved as a new printer, the original one is kept.': "Dis à APslicer ce que tu as changé sur ton imprimante. Les réglages s'adaptent et sont enregistrés comme une nouvelle imprimante ; l'originale est gardée.",
     'Extruder:': 'Extrudeur :',
@@ -383,4 +384,20 @@ def appliquer(patch):
          r'        });\n'),
         (re.compile(r'\A(?![\s\S]*h_sizer_title->Add\(apsl_mods)([\s\S]*?)(        h_sizer_title->Add\(p->m_printer_connect , 0)'),
          r'\1        h_sizer_title->Add(apsl_mods, 0, wxALIGN_CENTER | wxRIGHT, FromDIP(SidebarProps::WideSpacing())); // APslicer\n\2'),
+    ])
+
+    # après le choix de l imprimante : « Ton imprimante est-elle modifiée ? »
+    patch('src/slic3r/GUI/GUI_App.cpp', [
+        (re.compile(r'\A(?![\s\S]*#include "APslicerMods\.hpp")([\s\S]*?\n)(#include "GUI_App\.hpp"\n)'), r'\1\2#include "APslicerMods.hpp"\n'),
+        (re.compile(r'\A(?![\s\S]*APslicer : imprimante modifiée)([\s\S]*?    if \(res\) \{\n        load_current_presets\(\);\n        update_publish_status\(\);\n        mainframe->refresh_plugin_tips\(\);\n)'),
+         r'\1        // APslicer : imprimante modifiée ? (extrudeur, firmware, palpeur, buse)\n'
+         r'        if (start_page != StartPage::SP_FILAMENTS)\n'
+         r'            CallAfter([this]() {\n'
+         r'                MessageDialog q(mainframe, _L("Is your printer modified (other extruder, Klipper firmware, levelling probe, other nozzle…)?"),\n'
+         r'                                _L("My printer is modified"), wxYES_NO | wxICON_QUESTION);\n'
+         r'                if (q.ShowModal() == wxID_YES) {\n'
+         r'                    ApslicerModsDialog d(mainframe);\n'
+         r'                    d.ShowModal();\n'
+         r'                }\n'
+         r'            });\n'),
     ])
