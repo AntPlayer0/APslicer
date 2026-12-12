@@ -103,7 +103,8 @@ for imp in "3DTech Semi-Professional@0.4" "Anet A8@0.4"; do
     $M launch --xvfb --bin "$BIN" --datadir "$Dn" --vendor APslicer --printer "$imp" -- > "$OUT/lancement_$n.txt" 2>&1 && {
         $M call window_set '{"width":1600,"height":950}' || true
         $M call app_wait '{"for":"idle"}' || true
-        sleep 3; shot "0${n}_plateau"
+        $M call view_set '{"tab":"prepare"}' > /dev/null 2>&1 || true
+        sleep 4; shot "0${n}_plateau"
         $M stop || true
     }
     n=$((n+1))
