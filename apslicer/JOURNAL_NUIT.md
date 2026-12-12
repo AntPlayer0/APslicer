@@ -67,3 +67,4 @@
 ## 12/12 ~11h05 (Paris)
 - Avec une couleur de texte choisie, le texte du bouton « Découper » devenait bleu sur violet → il reste blanc (seuls les textes simples et ceux posés exprès changent).
 - Run 48957989329 : tout vert (Windows, Linux, tests unitaires, découpe). Captures 48960660466 OK : fond crème sur le panneau et la liste des objets, texte bleu foncé, bouton Découper lisible. Couleurs du texte et du fond cochées dans A_FAIRE.
+- Run 48960646802 : tout vert (Windows, Linux, tests unitaires, découpe 2315/2315). Capture de la fenêtre de connexion : champ « Deuxième adresse (câble ou Wi-Fi) » visible.
