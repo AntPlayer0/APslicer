@@ -4,6 +4,12 @@ usage : garde_fous.py <resources/profiles>"""
 import glob, json, os, re, sys
 
 LIMITES = {'retraction_distances_when_cut': (10.0, 18.0)}
+# tailles de plateau vérifiées (fiche du fabricant) ou, si les sources ne sont pas d'accord, la plus petite (sûre)
+TAILLES = {
+    'MakerBot Replicator 2': (285, 153),  # manuel MakerBot : 28,5 x 15,3 x 15,5 cm
+    'Printrbot Simple': (88, 88),          # Simple en bois (2013) : les slicers donnent 88 ou 150 (150 = Simple Metal, profil à part)
+    '3D Cloner DH Plus': (320, 210),       # les slicers donnent 210 ou 320 en profondeur : on garde la plus sûre
+}
 COQUILLES = [(re.compile(r'Z0\.3\[first_layer_height\]'), 'Z[first_layer_height]')]
 n = 0
 commun = json.load(open(os.path.join(sys.argv[1], 'APslicer', 'machine', 'fdm_apslicer_common.json'), encoding='utf-8'))
@@ -47,6 +53,12 @@ def purge_pour(zone):
 for f in glob.glob(os.path.join(sys.argv[1], 'APslicer', 'machine', '*.json')):
     s = open(f, encoding='utf-8').read(); o = s
     d = json.loads(s); change = False
+    base = re.sub(r'( Klipper)?( [0-9.]+ nozzle)?$', '', d.get('printer_model', '') or '')
+    if d.get('instantiation') == 'true' and base in TAILLES:
+        w, p = TAILLES[base]
+        zone = ['0x0', f'{w}x0', f'{w}x{p}', f'0x{p}']
+        if d.get('printable_area') != zone:
+            d['printable_area'] = zone; change = True
     for k, (lo, hi) in LIMITES.items():
         v = d.get(k)
         if isinstance(v, list):
@@ -67,6 +79,40 @@ for f in glob.glob(os.path.join(sys.argv[1], 'APslicer', 'machine', '*.json')):
     st = d.get('machine_start_gcode')
     if isinstance(st, str) and st and not re.search(r'^\s*(G28|G32|M98|START_PRINT|PRINT_START)', st, re.I | re.M):
         d['machine_start_gcode'] = 'G28 ; mise à zéro des axes (ajoutée par APslicer)\n' + st; change = True
+    # ligne de purge du G-code de départ qui sort du plateau (modèle copié d'une plus grande machine) : ramenée dedans
+    st = champ(d, 'machine_start_gcode')
+    if isinstance(st, str) and st and d.get('instantiation') == 'true':
+        try:
+            pts = [tuple(float(v) for v in q.split('x')) for q in champ(d, 'printable_area')]
+            lim = {'X': max(q[0] for q in pts), 'Y': max(q[1] for q in pts)}
+            bas = {'X': min(q[0] for q in pts), 'Y': min(q[1] for q in pts)}
+        except Exception:
+            lim = None
+        if lim and not re.search(r'^\s*G91', st, re.M):  # pas en coordonnées relatives
+            vals = {'X': set(), 'Y': set()}
+            for l in st.split('\n'):
+                c = l.split(';')[0]
+                if re.match(r'\s*G[01]\b', c) and re.search(r'\bE-?[\d.]', c):
+                    for ax in 'XY':
+                        m = re.search(r'(?<![\w.])' + ax + r'(-?[\d.]+)', c)
+                        if m: vals[ax].add(m.group(1))
+            remplace = {}
+            for ax in 'XY':
+                nums = [float(v) for v in vals[ax]]
+                if not nums or (min(nums) >= bas[ax] - 5 and max(nums) <= lim[ax] + 5): continue
+                if max(nums) - min(nums) <= (lim[ax] - bas[ax]) - 10:   # la ligne tient : on la décale
+                    dec = (bas[ax] + 5 - min(nums)) if min(nums) < bas[ax] - 5 else (lim[ax] - 5 - max(nums))
+                    for v in vals[ax]: remplace[(ax, v)] = '%g' % (float(v) + dec)
+                else:                                                  # trop longue : on la raccourcit
+                    for v in vals[ax]:
+                        remplace[(ax, v)] = '%g' % min(lim[ax] - 5, max(bas[ax] + 5, float(v)))
+            if remplace:
+                def ramene(l):
+                    c, sep, com = l.partition(';')
+                    if re.match(r'\s*G[01]\b', c):
+                        c = re.sub(r'(?<![\w.])([XY])(-?[\d.]+)(?![\d.])', lambda m: m.group(1) + remplace.get((m.group(1), m.group(2)), m.group(2)), c)
+                    return c + sep + com
+                d['machine_start_gcode'] = '\n'.join(ramene(l) for l in st.split('\n')); change = True
     # pas de ligne de purge au départ : petite ligne tracée en bord de plateau, à l'intérieur, après la chauffe
     st = d.get('machine_start_gcode')
     if isinstance(st, str) and st and d.get('instantiation') == 'true' and not re.search(r'G1[^\n]*E\d', st) \

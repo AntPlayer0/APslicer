@@ -45,3 +45,7 @@
 ## 12/12 ~04h40 (Paris)
 - Ligne de purge ajoutée aux 101 profils qui n'en avaient pas (surtout delta) : courte ligne à l'intérieur du plateau (corde à 80 % du rayon pour les delta), après la chauffe. Contrôle des profils : 0 erreur.
 - Run 48925186983 : tout vert (Windows, Linux, tests unitaires, découpe 2315/2315). Les 101 lignes de purge contrôlées une par une : toutes à l'intérieur du plateau.
+
+## 12/12 ~06h00 (Paris)
+- Tailles de plateau vérifiées : MakerBot Replicator 2 = 285x153 (manuel MakerBot) ; Leapfrog Creatr HS 270x280 confirmé ; Printrbot Simple (bois) = 88x88 (taille sûre, le Simple Metal 150 a son profil) ; 3D Cloner DH Plus = 320x210 (taille sûre, pas de fiche trouvée).
+- Bug trouvé : 14 G-codes de départ traçaient leur ligne de purge HORS du plateau (modèle copié d'une plus grande machine, ex. Creality CR-100, Geeetech E180, Printrbot Simple, Leapfrog Xeed Klipper) → ligne décalée ou raccourcie pour rester dedans. Contrôle : 0 extrusion hors plateau sur tous les profils.
