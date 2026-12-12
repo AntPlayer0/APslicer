@@ -75,3 +75,4 @@
 - Point 12 : message « réglages à vérifier » quand on choisit une imprimante qui n'a que le firmware ou une recherche web comme source.
 - Choix de l'imprimante : catégories par marque (les imprimantes APslicer rangées dans la marque de leur fabricant, fusionnées avec le dossier de la même marque), « Toutes les marques », clic sur une marque = seulement ses imprimantes.
 - Paramètres : « Le plateau prend la couleur du 1er filament ».
+- Bug trouvé sur capture : la marque « Maker's Tool Works » (apostrophe) cassait la page de choix des imprimantes → apostrophe remplacée dans le nom de catégorie.

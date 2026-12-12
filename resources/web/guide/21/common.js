@@ -73,7 +73,7 @@ function MarqueDe(m)
 {
 	if (m['vendor'] !== "APslicer" || !m['family'])
 		return m['vendor'];
-	let f = m['family'];
+	let f = m['family'].replace(/['"\\<>&]/g, "’"); // pas de guillemet : le nom sert dans des sélecteurs et des attributs
 	if (f.toLowerCase() === "bambu lab")
 		return "BBL";
 	return MarquesConnues[f.toLowerCase()] || f;
