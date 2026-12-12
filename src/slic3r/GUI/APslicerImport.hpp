@@ -234,7 +234,8 @@ inline std::string translate_value(const std::string& key, std::string v, bool c
         static const std::map<std::string, std::string> p{{"stars", "tri-hexagon"}, {"lines", "line"}, {"zigzag", "zig-zag"},
                                                            {"triangles", "triangles"}, {"cubicsubdiv", "adaptivecubic"},
                                                            {"cross", "crosshatch"}, {"cross_3d", "crosshatch"}, {"trihexagon", "tri-hexagon"},
-                                                           {"quarter_cubic", "quartercubic"}, {"lightning", "lightning"}};
+                                                           {"quarter_cubic", "quartercubic"}, {"lightning", "lightning"},
+                                                           {"tetrahedral", "cubic"}}; // Cura « tétraèdres » : motif 3D le plus proche
         if (auto it = p.find(v); it != p.end()) return it->second;
     }
     if (key == "seam_position" && cura) {

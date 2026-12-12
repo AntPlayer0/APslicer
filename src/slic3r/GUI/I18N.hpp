@@ -47,10 +47,13 @@ namespace I18N {
 	// APslicer : remplace le nom Orca par APslicer dans les textes affichés (sauf noms de fichiers et adresses)
 	inline wxString apnom(wxString s)
 	{
-	    if (s.Find("Orca") == wxNOT_FOUND)
+	    if (s.Find("Orca") == wxNOT_FOUND && s.Find("orca Cloud") == wxNOT_FOUND)
 	        return s;
 	    s.Replace("Orca Slicer", "APslicer");
 	    s.Replace("Orca Cloud", "Cloud");
+	    s.Replace("orca Cloud", "Cloud");
+	    s.Replace("OrcaCloud", "Cloud");
+	    s.Replace("Orca Palette", "APslicer Palette");
 	    for (size_t i = s.find("OrcaSlicer"); i != wxString::npos; i = s.find("OrcaSlicer", i + 1)) {
 	        const size_t e = i + 10;
 	        const bool fichier = (i > 0 && (s[i - 1] == '/' || s[i - 1] == '.')) ||

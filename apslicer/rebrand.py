@@ -331,10 +331,13 @@ for f in glob.glob(os.path.join(ROOT, 'resources/profiles/Custom/**/*.json'), re
 APNOM = """\t// APslicer : remplace le nom Orca par APslicer dans les textes affichés (sauf noms de fichiers et adresses)
 \tinline wxString apnom(wxString s)
 \t{
-\t    if (s.Find("Orca") == wxNOT_FOUND)
+\t    if (s.Find("Orca") == wxNOT_FOUND && s.Find("orca Cloud") == wxNOT_FOUND)
 \t        return s;
 \t    s.Replace("Orca Slicer", "APslicer");
 \t    s.Replace("Orca Cloud", "Cloud");
+\t    s.Replace("orca Cloud", "Cloud");
+\t    s.Replace("OrcaCloud", "Cloud");
+\t    s.Replace("Orca Palette", "APslicer Palette");
 \t    for (size_t i = s.find("OrcaSlicer"); i != wxString::npos; i = s.find("OrcaSlicer", i + 1)) {
 \t        const size_t e = i + 10;
 \t        const bool fichier = (i > 0 && (s[i - 1] == '/' || s[i - 1] == '.')) ||

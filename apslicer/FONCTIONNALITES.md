@@ -36,7 +36,7 @@ Version principale de travail : branche `apslicer-2` (Windows seulement pour les
 27. ⏸ Page d'accueil refaite (interface plus tard).
 
 ## Fonctions
-28. ✅ Import des profils PrusaSlicer, Cura (et Orca, Creality Print, Bambu Studio : même format).
+28. ✅ Import des profils PrusaSlicer et Cura (testés automatiquement à chaque version), et Orca, Creality Print, Bambu Studio (même format que APslicer).
 29–31. ✅ Onglet Modèles (Printables, Thingiverse, Cults, MakerWorld), connexion dans la page, modèle ouvert sur le plateau.
 32–34. ✅ Wi-Fi + câble : champ « Deuxième adresse » dans la fenêtre de connexion ; l'autre prend le relais.
 35. 🟡 Corriger les problèmes connus des autres slicers (en cours, au fil des tests).
