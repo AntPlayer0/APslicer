@@ -53,3 +53,4 @@
 
 ## 12/12 ~07h10 (Paris)
 - Comparaison PrusaSlicer ↔ APslicer : sur 354 réglages Prusa, 131 n'existent pas sous le même nom. 23 de plus sont maintenant reconnus à l'import de profils Prusa (bordure, supports arborescents, tour de purge, détour, etc.). Les autres sont des infos internes à Prusa ou existent déjà sous une autre forme.
+- Run 48937518256 : tout vert (Windows, Linux, tests unitaires, découpe 2315).
