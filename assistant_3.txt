@@ -1,0 +1,318 @@
+{
+  "dialogs": [
+    {
+      "buttons": [],
+      "class": "Slic3r::GUI::GuideFrame",
+      "message": "",
+      "native": false,
+      "title": "Setup Wizard",
+      "web": true
+    }
+  ],
+  "nodes": 302,
+  "omitted": 3140
+}
+[w257] dialog "Setup Wizard" (GuideFrame) @390,170 820x660
+  [w258] webview = "file:///home/runner/work/_temp/squashfs-root/resources/web/guide/21/index.html" (WebViewWebKit) [focused] @0,0 818x639
+    [d259] label "Printer Selection" @0,18 818x28
+    [d260] button (div.back) [disabled] @-20,0 838x639
+    [d261] button (div.SidebarBtn) @20,14 34x34
+    [d262] text (input[type=text].searchTerm) @66,14 34x34
+    [d263] label "Search" @99,19 50x24
+    [d264] button (div.TabButton) @701,16 30x30
+    [d265] button (div.TabButton) @733,16 30x30
+    [d266] button (div.TabButton) [checked] @765,16 30x30
+    [d267] label "Custom Printer" @20,64 164x30
+    [d268] button "1 / 6" (div) [unchecked] @728,71 65x15
+      [d269] checkbox (input[type=checkbox].VendorCheckbox) [unchecked] @773,71 16x16
+    [d270] button "? Nozzle 0.4 · 0.2 · 0.6 · 0.8 Belt" (div) [unchecked] @20,103 189x177
+    [d271] button "? Nozzle 0.4 · 0.2 · 0.6 · 0.8 Klipper" (div) [checked] @216,103 189x177
+    [d272] button "? Nozzle 0.4 Marlin" (div) [unchecked] @413,103 189x177
+    [d273] button "? Nozzle 0.4 RRF" (div) [unchecked] @609,103 189x177
+    [d274] button "? Nozzle 0.4 Repetier" (div) [unchecked] @20,287 189x177
+    [d275] button "? Nozzle 0.4 · 0.2 · 0.6 · 0.8 ToolChanger" (div) [unchecked] @216,287 189x177
+    [d276] label "101Hero" @20,478 102x30
+    [d277] button "0 / 2" (div) [unchecked] @728,485 65x15
+      [d278] checkbox (input[type=checkbox].VendorCheckbox) [unchecked] @773,485 16x16
+    [d279] button "? Nozzle 0.4 101Hero" (div) [unchecked] @20,517 189x177
+    [d280] button "? Nozzle 0.4 101Hero Klipper" (div) [unchecked] @216,517 189x177
+    [d281] label "3D Cloner" @20,708 114x30
+    [d282] button "0 / 16" (div) [unchecked] @719,715 74x15
+      [d283] checkbox (input[type=checkbox].VendorCheckbox) [unchecked] @773,715 16x16
+    [d284] button "? Nozzle 0.4 3D Cloner DH" (div) [unchecked] @20,747 189x197
+    [d285] button "? Nozzle 0.4 3D Cloner DH G3" (div) [unchecked] @216,747 189x197
+    [d286] button "? Nozzle 0.4 3D Cloner DH G3 Klipper" (div) [unchecked] @413,747 189x197
+    [d287] button "? Nozzle 0.4 3D Cloner DH Klipper" (div) [unchecked] @609,747 189x197
+    [d288] button "? Nozzle 0.4 3D Cloner DH Plus" (div) [unchecked] @20,951 189x197
+    [d289] button "? Nozzle 0.4 3D Cloner DH Plus Klipper" (div) [unchecked] @216,951 189x197
+    [d290] button "? Nozzle 0.4 3D Cloner LAB" (div) [unchecked] @413,951 189x197
+    [d291] button "? Nozzle 0.4 3D Cloner LAB Klipper" (div) [unchecked] @609,951 189x197
+    [d292] button "? Nozzle 0.4 3D Cloner PLUS G3" (div) [unchecked] @20,1155 189x197
+    [d293] button "? Nozzle 0.4 3D Cloner PLUS G3 Klipper" (div) [unchecked] @216,1155 189x197
+    [d294] button "? Nozzle 0.4 3D Cloner ST" (div) [unchecked] @413,1155 189x197
+    [d295] button "? Nozzle 0.4 3D Cloner ST G3" (div) [unchecked] @609,1155 189x197
+    [d296] button "? Nozzle 0.4 3D Cloner ST G3 Klipper" (div) [unchecked] @20,1359 189x197
+    [d297] button "? Nozzle 0.4 3D Cloner ST Klipper" (div) [unchecked] @216,1359 189x197
+    [d298] button "? Nozzle 0.4 3D Cloner ST+" (div) [unchecked] @413,1359 189x197
+    [d299] button "? Nozzle 0.4 3D Cloner ST+ Klipper" (div) [unchecked] @609,1359 189x197
+    [d300] label "3D Dream" @20,1570 115x30
+    [d301] button "0 / 2" (div) [unchecked] @728,1577 65x15
+      [d302] checkbox (input[type=checkbox].VendorCheckbox) [unchecked] @773,1577 16x16
+    [d303] button "? Nozzle 0.4 · 0.6 · 0.8 · 1 3D Dream 1300 Hybrid" (div) [unchecked] @20,1609 189x197
+    [d304] button "? Nozzle 0.4 · 0.6 · 0.8 · 1 3D Dream 1300 Hybrid Klipper" (div) [unchecked] @216,1609 189x197
+    [d305] label "3D Factory" @20,1820 123x30
+    [d306] button "0 / 2" (div) [unchecked] @728,1827 65x15
+      [d307] checkbox (input[type=checkbox].VendorCheckbox) [unchecked] @773,1827 16x16
+    [d308] button "? Nozzle 0.35 3D Factory MendelMax 1.5" (div) [unchecked] @20,1859 189x217
+    [d309] button "? Nozzle 0.35 3D Factory MendelMax 1.5 Klipper" (div) [unchecked] @216,1859 189x217
+    [d310] label "3D Stuffmaker" @20,2090 158x30
+    [d311] button "0 / 10" (div) [unchecked] @719,2097 74x15
+      [d312] checkbox (input[type=checkbox].VendorCheckbox) [unchecked] @773,2097 16x16
+    [d313] button "? Nozzle 0.48 3D Stuffmaker Core" (div) [unchecked] @20,2129 189x197
+    [d314] button "? Nozzle 0.48 3D Stuffmaker Core Klipper" (div) [unchecked] @216,2129 189x197
+    [d315] button "? Nozzle 0.75 3D Stuffmaker Creator" (div) [unchecked] @413,2129 189x197
+    [d316] button "? Nozzle 0.75 3D Stuffmaker Creator Klipper" (div) [unchecked] @609,2129 189x197
+    [d317] button "? Nozzle 0.55 3D Stuffmaker Evolution" (div) [unchecked] @20,2333 189x197
+    [d318] button "? Nozzle 0.55 3D Stuffmaker Evolution Klipper" (div) [unchecked] @216,2333 189x197
+    [d319] button "? Nozzle 0.7 3D Stuffmaker Mega i3" (div) [unchecked] @413,2333 189x197
+    [d320] button "? Nozzle 0.7 3D Stuffmaker Mega i3 Klipper" (div) [unchecked] @609,2333 189x197
+    [d321] button "? Nozzle 0.7 3D Stuffmaker i3 Plus+" (div) [unchecked] @20,2537 189x197
+    [d322] button "? Nozzle 0.7 3D Stuffmaker i3 Plus+ Klipper" (div) [unchecked] @216,2537 189x197
+    [d323] label "3Dator GmbH" @20,2748 149x30
+    [d324] button "0 / 2" (div) [unchecked] @728,2755 65x15
+      [d325] checkbox (input[type=checkbox].VendorCheckbox) [unchecked] @773,2755 16x16
+    [d326] button "? Nozzle 0.4 3Dator" (div) [unchecked] @20,2787 189x177
+    [d327] button "? Nozzle 0.4 3Dator Klipper" (div) [unchecked] @216,2787 189x177
+    [d328] label "3Deometry Innovations" @20,2978 245x30
+    [d329] button "0 / 2" (div) [unchecked] @728,2985 65x15
+      [d330] checkbox (input[type=checkbox].VendorCheckbox) [unchecked] @773,2985 16x16
+    [d331] button "? Nozzle 0.4 3DI D300" (div) [unchecked] @20,3017 189x177
+    [d332] button "? Nozzle 0.4 3DI D300 Klipper" (div) [unchecked] @216,3017 189x177
+    [d333] label "3DFabXYZ" @20,3208 117x30
+    [d334] button "0 / 2" (div) [unchecked] @728,3215 65x15
+      [d335] checkbox (input[type=checkbox].VendorCheckbox) [unchecked] @773,3215 16x16
+    [d336] button "? Nozzle 0.4 3DFabXYZ Migbot" (div) [unchecked] @20,3247 189x197
+    [d337] button "? Nozzle 0.4 3DFabXYZ Migbot Klipper" (div) [unchecked] @216,3247 189x197
+    [d338] label "3DMaker" @20,3458 105x30
+    [d339] button "0 / 2" (div) [unchecked] @728,3465 65x15
+      [d340] checkbox (input[type=checkbox].VendorCheckbox) [unchecked] @773,3465 16x16
+    [d341] button "? Nozzle 0.4 3DMaker Starter" (div) [unchecked] @20,3497 189x197
+    [d342] button "? Nozzle 0.4 3DMaker Starter Klipper" (div) [unchecked] @216,3497 189x197
+    [d343] label "3DMatik" @20,3708 99x30
+    [d344] button "0 / 2" (div) [unchecked] @728,3715 65x15
+      [d345] checkbox (input[type=checkbox].VendorCheckbox) [unchecked] @773,3715 16x16
+    [d346] button "? Nozzle 0.4 3DMatik XL" (div) [unchecked] @20,3747 189x177
+    [d347] button "? Nozzle 0.4 3DMatik XL Klipper" (div) [unchecked] @216,3747 189x177
+    [d348] label "3DTech" @20,3938 90x30
+    [d349] button "0 / 2" (div) [unchecked] @728,3945 65x15
+      [d350] checkbox (input[type=checkbox].VendorCheckbox) [unchecked] @773,3945 16x16
+    [d351] button "? Nozzle 0.4 3DTech Semi-Professional" (div) [unchecked] @20,3977 189x197
+    [d352] button "? Nozzle 0.4 3DTech Semi-Professional Klipper" (div) [unchecked] @216,3977 189x197
+    [d353] label "3ntr" @20,4188 60x30
+    [d354] button "0 / 2" (div) [unchecked] @728,4195 65x15
+      [d355] checkbox (input[type=checkbox].VendorCheckbox) [unchecked] @773,4195 16x16
+    [d356] button "? Nozzle 0.4 · 0.6 · 0.8 · 1 3ntr Sequoia" (div) [unchecked] @20,4227 189x177
+    [d357] button "? Nozzle 0.4 · 0.6 · 0.8 · 1 3ntr Sequoia Klipper" (div) [unchecked] @216,4227 189x177
+    [d358] label "Abax 3D" @20,4418 99x30
+    [d359] button "0 / 6" (div) [unchecked] @728,4425 65x15
+      [d360] checkbox (input[type=checkbox].VendorCheckbox) [unchecked] @773,4425 16x16
+    [d361] button "? Nozzle 0.4 Abax PRi3" (div) [unchecked] @20,4457 189x177
+    [d362] button "? Nozzle 0.4 Abax PRi3 Klipper" (div) [unchecked] @216,4457 189x177
+    [d363] button "? Nozzle 0.4 Abax PRi5" (div) [unchecked] @413,4457 189x177
+    [d364] button "? Nozzle 0.4 Abax PRi5 Klipper" (div) [unchecked] @609,4457 189x177
+    [d365] button "? Nozzle 0.4 Abax Titan" (div) [unchecked] @20,4641 189x177
+    [d366] button "? Nozzle 0.4 Abax Titan Klipper" (div) [unchecked] @216,4641 189x177
+    [d367] label "ADIMLab" @20,4832 104x30
+    [d368] button "0 / 5" (div) [unchecked] @728,4839 65x15
+      [d369] checkbox (input[type=checkbox].VendorCheckbox) [unchecked] @773,4839 16x16
+    [d370] button "? Nozzle 0.4 ADIMLab Gantry v1" (div) [unchecked] @20,4871 189x197
+    [d371] button "? Nozzle 0.4 ADIMLab Gantry v1 Klipper" (div) [unchecked] @216,4871 189x197
+    [d372] button "? Nozzle 0.4 ADIMLab Gantry v2" (div) [unchecked] @413,4871 189x197
+    [d373] button "? Nozzle 0.4 ADIMLab Gantry v2 Klipper" (div) [unchecked] @609,4871 189x197
+    [d374] button "? Nozzle 0.4 Adimlab" (div) [unchecked] @20,5075 189x177
+    [d375] label "Afinia" @20,5266 75x30
+    [d376] button "0 / 1" (div) [unchecked] @728,5273 65x15
+      [d377] checkbox (input[type=checkbox].VendorCheckbox) [unchecked] @773,5273 16x16
+    [d378] button "? Nozzle 0.4 · 0.6 H+1(HS)" (div) [unchecked] @20,5305 189x177
+    [d379] label "Airwolf 3D" @20,5496 120x30
+    [d380] button "0 / 16" (div) [unchecked] @719,5503 74x15
+      [d381] checkbox (input[type=checkbox].VendorCheckbox) [unchecked] @773,5503 16x16
+    [d382] button "? Nozzle 0.5 Airwolf 3D Axiom" (div) [unchecked] @20,5535 189x197
+    [d383] button "? Nozzle 0.5 Airwolf 3D Axiom Klipper" (div) [unchecked] @216,5535 189x197
+    [d384] button "? Nozzle 0.5 Airwolf 3D HD" (div) [unchecked] @413,5535 189x197
+    [d385] button "? Nozzle 0.5 Airwolf 3D HD Klipper" (div) [unchecked] @609,5535 189x197
+    [d386] button "? Nozzle 0.5 Airwolf 3D HD-R" (div) [unchecked] @20,5739 189x197
+    [d387] button "? Nozzle 0.5 Airwolf 3D HD-R Klipper" (div) [unchecked] @216,5739 189x197
+    [d388] button "? Nozzle 0.5 Airwolf 3D HD2x" (div) [unchecked] @413,5739 189x197
+    [d389] button "? Nozzle 0.5 Airwolf 3D HD2x Klipper" (div) [unchecked] @609,5739 189x197
+    [d390] button "? Nozzle 0.5 Airwolf 3D HDL" (div) [unchecked] @20,5943 189x197
+    [d391] button "? Nozzle 0.5 Airwolf 3D HDL Klipper" (div) [unchecked] @216,5943 189x197
+    [d392] button "? Nozzle 0.5 Airwolf 3D HDx" (div) [unchecked] @413,5943 189x197
+    [d393] button "? Nozzle 0.5 Airwolf 3D HDx Klipper" (div) [unchecked] @609,5943 189x197
+    [d394] button "? Nozzle 0.5 Airwolf 3D XL" (div) [unchecked] @20,6147 189x197
+    [d395] button "? Nozzle 0.5 Airwolf 3D XL Klipper" (div) [unchecked] @216,6147 189x197
+    [d396] button "? Nozzle 0.5 Airwolf 3D v5.5" (div) [unchecked] @413,6147 189x197
+    [d397] button "? Nozzle 0.5 Airwolf 3D v5.5 Klipper" (div) [unchecked] @609,6147 189x197
+    [d398] label "Alfawise" @20,6358 101x30
+    [d399] button "0 / 6" (div) [unchecked] @728,6365 65x15
+      [d400] checkbox (input[type=checkbox].VendorCheckbox) [unchecked] @773,6365 16x16
+    [d401] button "? Nozzle 0.4 Alfawise U20" (div) [unchecked] @20,6397 189x197
+    [d402] button "? Nozzle 0.4 Alfawise U20 Klipper" (div) [unchecked] @216,6397 189x197
+    [d403] button "? Nozzle 0.4 Alfawise U20-bltouch" (div) [unchecked] @413,6397 189x197
+    [d404] button "? Nozzle 0.4 Alfawise U20-bltouch Klipper" (div) [unchecked] @609,6397 189x197
+    [d405] button "? Nozzle 0.4 Alfawise U30" (div) [unchecked] @20,6601 189x177
+    [d406] button "? Nozzle 0.4 Alfawise U30 Klipper" (div) [unchecked] @216,6601 189x177
+    [d407] label "AliExpress" @20,6792 120x30
+    [d408] button "0 / 4" (div) [unchecked] @728,6799 65x15
+      [d409] checkbox (input[type=checkbox].VendorCheckbox) [unchecked] @773,6799 16x16
+    [d410] button "? Nozzle 0.4 AliExpress CL-260" (div) [unchecked] @20,6831 189x197
+    [d411] button "? Nozzle 0.4 AliExpress CL-260 Klipper" (div) [unchecked] @216,6831 189x197
+    [d412] button "? Nozzle 0.4 AliExpress UM2pExt" (div) [unchecked] @413,6831 189x197
+    [d413] button "? Nozzle 0.4 AliExpress UM2pExt Klipper" (div) [unchecked] @609,6831 189x197
+    [d414] label "Anet" @20,7042 65x30
+    [d415] button "0 / 33" (div) [unchecked] @719,7049 74x15
+      [d416] checkbox (input[type=checkbox].VendorCheckbox) [unchecked] @773,7049 16x16
+    [d417] button "? Nozzle 0.4 Anet A2" (div) [unchecked] @20,7081 189x177
+    [d418] button "? Nozzle 0.4 Anet A2 Klipper" (div) [unchecked] @216,7081 189x177
+    [d419] button "? Nozzle 0.4 Anet A2 Plus" (div) [unchecked] @413,7081 189x177
+    [d420] button "? Nozzle 0.4 Anet A2 Plus Klipper" (div) [unchecked] @609,7081 189x177
+    [d421] button "? Nozzle 0.4 Anet A4" (div) [unchecked] @20,7265 189x177
+    [d422] button "? Nozzle 0.4 Anet A6" (div) [unchecked] @216,7265 189x177
+    [d423] button "? Nozzle 0.4 Anet A6 Klipper" (div) [unchecked] @413,7265 189x177
+    [d424] button "? Nozzle 0.4 Anet A8" (div) [unchecked] @609,7265 189x177
+    [d425] button "? Nozzle 0.4 Anet A8 Klipper" (div) [unchecked] @20,7449 189x177
+    [d426] button "? Nozzle 0.4 Anet A8 Plus" (div) [unchecked] @216,7449 189x177
+    [d427] button "? Nozzle 0.4 Anet A8 Plus Klipper" (div) [unchecked] @413,7449 189x177
+    [d428] button "? Nozzle 0.4 Anet A9" (div) [unchecked] @609,7449 189x177
+    [d429] button "? Nozzle 0.4 Anet A9 Klipper" (div) [unchecked] @20,7633 189x177
+    [d430] button "? Nozzle 0.4 Anet E10" (div) [unchecked] @216,7633 189x177
+    [d431] button "? Nozzle 0.4 Anet E10 Klipper" (div) [unchecked] @413,7633 189x177
+    [d432] button "? Nozzle 0.4 Anet E12" (div) [unchecked] @609,7633 189x177
+    [d433] button "? Nozzle 0.4 Anet E12 Klipper" (div) [unchecked] @20,7817 189x177
+    [d434] button "? Nozzle 0.4 Anet E16" (div) [unchecked] @216,7817 189x177
+    [d435] button "? Nozzle 0.4 Anet E16 Klipper" (div) [unchecked] @413,7817 189x177
+    [d436] button "? Nozzle 0.4 Anet ET4" (div) [unchecked] @609,7817 189x177
+    [d437] button "? Nozzle 0.4 Anet ET4 Klipper" (div) [unchecked] @20,8001 189x197
+    [d438] button "? Nozzle 0.4 Anet ET4 Pro" (div) [unchecked] @216,8001 189x197
+    [d439] button "? Nozzle 0.4 Anet ET4 Pro Klipper" (div) [unchecked] @413,8001 189x197
+    [d440] button "? Nozzle 0.4 Anet ET4 X" (div) [unchecked] @609,8001 189x197
+    [d441] button "? Nozzle 0.4 Anet ET4 X Klipper" (div) [unchecked] @20,8205 189x177
+    [d442] button "? Nozzle 0.4 Anet ET4+" (div) [unchecked] @216,8205 189x177
+    [d443] button "? Nozzle 0.4 Anet ET4+ Klipper" (div) [unchecked] @413,8205 189x177
+    [d444] button "? Nozzle 0.4 Anet ET5" (div) [unchecked] @609,8205 189x177
+    [d445] button "? Nozzle 0.4 Anet ET5 Klipper" (div) [unchecked] @20,8389 189x177
+    [d446] button "? Nozzle 0.4 Anet ET5 X" (div) [unchecked] @216,8389 189x177
+    [d447] button "? Nozzle 0.4 Anet ET5 X Klipper" (div) [unchecked] @413,8389 189x177
+    [d448] button "? Nozzle 0.4 Anet ET5-Pro" (div) [unchecked] @609,8389 189x177
+    [d449] button "? Nozzle 0.4 Anet ET5-Pro Klipper" (div) [unchecked] @20,8573 189x197
+    [d450] label "Anker" @20,8784 76x30
+    [d451] button "0 / 6" (div) [unchecked] @728,8791 65x15
+      [d452] checkbox (input[type=checkbox].VendorCheckbox) [unchecked] @773,8791 16x16
+    [d453] button "? Nozzle 0.4 Anker M5 All-Metal Hot End Klipper" (div) [unchecked] @20,8823 189x197
+    [d454] button "? Nozzle 0.4 Anker M5 Klipper" (div) [unchecked] @216,8823 189x197
+    [d455] button "? Nozzle 0.4 Anker M5C Klipper" (div) [unchecked] @413,8823 189x197
+    [d456] button "? Nozzle 0.2 · 0.25 · 0.4 · 0.6 M5" (div) [unchecked] @609,8823 189x197
+    [d457] button "? Nozzle 0.2 · 0.25 · 0.4 · 0.6 M5 All-Metal Hot End" (div) [unchecked] @20,9027 189x197
+    [d458] button "? Nozzle 0.2 · 0.25 · 0.4 · 0.6 M5C" (div) [unchecked] @216,9027 189x197
+    [d459] label "Anycubic" @20,9238 106x30
+    [d460] button "0 / 60" (div) [unchecked] @719,9245 74x15
+      [d461] checkbox (input[type=checkbox].VendorCheckbox) [unchecked] @773,9245 16x16
+    [d462] button "? Nozzle 0.4 AnyCubic Mega Zero 2.0" (div) [unchecked] @20,9277 189x197
+    [d463] button "? Nozzle 0.4 AnyCubic Mega Zero 2.0 Klipper" (div) [unchecked] @216,9277 189x197
+    [d464] button "? Nozzle 0.4 AnyCubic i3" (div) [unchecked] @413,9277 189x197
+    [d465] button "? Nozzle 0.4 AnyCubic i3 Klipper" (div) [unchecked] @609,9277 189x197
+    [d466] button "? Nozzle 0.4 Anycubic 4Max" (div) [unchecked] @20,9481 189x197
+    [d467] button "? Nozzle 0.4 Anycubic 4Max Klipper" (div) [unchecked] @216,9481 189x197
+    [d468] button "? Nozzle 0.4 Anycubic 4Max Pro 2 Klipper" (div) [unchecked] @413,9481 189x197
+    [d469] button "? Nozzle 0.4 Anycubic 4Max Pro 2.0" (div) [unchecked] @609,9481 189x197
+    [d470] button "? Nozzle 0.4 Anycubic 4Max Pro 2.0 Klipper" (div) [unchecked] @20,9685 189x197
+    [d471] button "? Nozzle 0.4 Anycubic 4Max Pro Klipper" (div) [unchecked] @216,9685 189x197
+    [d472] button "? Nozzle 0.4 Anycubic Chiron Klipper" (div) [unchecked] @413,9685 189x197
+    [d473] button "? Nozzle 0.4 Anycubic Kobra 2 Klipper" (div) [unchecked] @609,9685 189x197
+    [d474] button "? Nozzle 0.4 Anycubic Kobra 2 Neo Klipper" (div) [unchecked] @20,9889 189x197
+    [d475] button "? Nozzle 0.4 Anycubic Kobra 3 v2 ACE PRO" (div) [unchecked] @216,9889 189x197
+    [d476] button "? Nozzle 0.4 Anycubic Kobra Go" (div) [unchecked] @413,9889 189x197
+    [d477] button "? Nozzle 0.4 Anycubic Kobra Go Klipper" (div) [unchecked] @609,9889 189x197
+    [d478] button "? Nozzle 0.4 Anycubic Kobra Klipper" (div) [unchecked] @20,10093 189x197
+    [d479] button "? Nozzle 0.4 Anycubic Kobra Max Klipper" (div) [unchecked] @216,10093 189x197
+    [d480] button "? Nozzle 0.4 Anycubic Kobra Neo Klipper" (div) [unchecked] @413,10093 189x197
+    [d481] button "? Nozzle 0.4 Anycubic Kobra Plus Klipper" (div) [unchecked] @609,10093 189x197
+    [d482] button "? Nozzle 0.4 Anycubic Kossel" (div) [unchecked] @20,10297 189x197
+    [d483] button "? Nozzle 0.4 Anycubic Kossel Klipper" (div) [unchecked] @216,10297 189x197
+    [d484] button "? Nozzle 0.4 Anycubic Kossel Linear Plus" (div) [unchecked] @413,10297 189x197
+    [d485] button "? Nozzle 0.4 Anycubic Kossel Linear Plus Klipper" (div) [unchecked] @609,10297 189x197
+    [d486] button "? Nozzle 0.4 Anycubic Kossel Plus" (div) [unchecked] @20,10501 189x197
+    [d487] button "? Nozzle 0.4 Anycubic Kossel Pulley" (div) [unchecked] @216,10501 189x197
+    [d488] button "? Nozzle 0.4 Anycubic Kossel Pulley Klipper" (div) [unchecked] @413,10501 189x197
+    [d489] button "? Nozzle 0.4 Anycubic Kossel Pulley Linear" (div) [unchecked] @609,10501 189x197
+    [d490] button "? Nozzle 0.4 Anycubic Kossel Pulley Linear Klipper" (div) [unchecked] @20,10705 189x197
+    [d491] button "? Nozzle 0.4 Anycubic Mega Zero" (div) [unchecked] @216,10705 189x197
+    [d492] button "? Nozzle 0.4 Anycubic Mega Zero Klipper" (div) [unchecked] @413,10705 189x197
+    [d493] button "? Nozzle 0.4 Anycubic Predator Klipper" (div) [unchecked] @609,10705 189x197
+    [d494] button "? Nozzle 0.4 Anycubic Vyper Klipper" (div) [unchecked] @20,10909 189x197
+    [d495] button "? Nozzle 0.4 Anycubic i3 Mega" (div) [unchecked] @216,10909 189x197
+    [d496] button "? Nozzle 0.4 Anycubic i3 Mega Klipper" (div) [unchecked] @413,10909 189x197
+    [d497] button "? Nozzle 0.4 Anycubic i3 Mega S Klipper" (div) [unchecked] @609,10909 189x197
+    [d498] button "? Nozzle 0.4 Anycubic i3 Mega X" (div) [unchecked] @20,11113 189x197
+    [d499] button "? Nozzle 0.4 Anycubic i3 Mega X Klipper" (div) [unchecked] @216,11113 189x197
+    [d500] button "? Nozzle 0.4 4Max Pro" (div) [unchecked] @413,11113 189x197
+    [d501] button "? Nozzle 0.4 4Max Pro 2" (div) [unchecked] @609,11113 189x197
+    [d502] button "? Nozzle 0.4 Chiron" (div) [unchecked] @20,11317 189x177
+    [d503] button "? Nozzle 0.4 Kobra" (div) [unchecked] @216,11317 189x177
+    [d504] button "? Nozzle 0.4 Kobra 2" (div) [unchecked] @413,11317 189x177
+    [d505] button "? Nozzle 0.4 Kobra 2 Max" (div) [unchecked] @609,11317 189x177
+    [d506] button "? Nozzle 0.4 Kobra 2 Neo" (div) [unchecked] @20,11501 189x177
+    [d507] button "? Nozzle 0.4 Kobra 2 Plus" (div) [unchecked] @216,11501 189x177
+    [d508] button "? Nozzle 0.4 Kobra 2 Pro" (div) [unchecked] @413,11501 189x177
+    [d509] button "? Nozzle 0.2 · 0.4 · 0.6 · 0.8 Kobra 3" (div) [unchecked] @609,11501 189x177
+    [d510] button "? Nozzle 0.4 · 0.6 · 0.8 Kobra 3 Max" (div) [unchecked] @20,11685 189x177
+    [d511] button "? Nozzle 0.4 · 0.6 · 0.8 · 0.25 Kobra 3 Max V2" (div) [unchecked] @216,11685 189x177
+    [d512] button "? Nozzle 0.4 · 0.2 · 0.6 · 0.8 Kobra 3 V2" (div) [unchecked] @413,11685 189x177
+    [d513] button "? Nozzle 0.4 Kobra Max" (div) [unchecked] @609,11685 189x177
+    [d514] button "? Nozzle 0.4 Kobra Neo" (div) [unchecked] @20,11869 189x177
+    [d515] button "? Nozzle 0.4 Kobra Plus" (div) [unchecked] @216,11869 189x177
+    [d516] button "? Nozzle 0.4 Kobra S1" (div) [unchecked] @413,11869 189x177
+    [d517] button "? Nozzle 0.4 · 0.25 · 0.6 · 0.8 Kobra S1 Max" (div) [unchecked] @609,11869 189x177
+    [d518] button "? Nozzle 0.4 Kobra X" (div) [unchecked] @20,12053 189x177
+    [d519] button "? Nozzle 0.4 Predator" (div) [unchecked] @216,12053 189x177
+    [d520] button "? Nozzle 0.4 Vyper" (div) [unchecked] @413,12053 189x177
+    [d521] button "? Nozzle 0.4 i3 Mega S" (div) [unchecked] @609,12053 189x177
+    [d522] label "Artillery" @20,12244 98x30
+    [d523] button "0 / 17" (div) [unchecked] @719,12251 74x15
+      [d524] checkbox (input[type=checkbox].VendorCheckbox) [unchecked] @773,12251 16x16
+    [d525] button "? Nozzle 0.4 Artillery Genius Klipper" (div) [unchecked] @20,12283 189x197
+    [d526] button "? Nozzle 0.4 Artillery Hornet Klipper" (div) [unchecked] @216,12283 189x197
+    [d527] button "? Nozzle 0.4 Artillery Sidewinder X1 Klipper" (div) [unchecked] @413,12283 189x197
+    [d528] button "? Nozzle 0.4 Artillery Sidewinder X2 Klipper" (div) [unchecked] @609,12283 189x197
+    [d529] button "? Nozzle 0.4 Artillery Sidewinder X3 Plus Klipper" (div) [unchecked] @20,12487 189x197
+    [d530] button "? Nozzle 0.4 Artillery Sidewinder X3 Pro Klipper" (div) [unchecked] @216,12487 189x197
+    [d531] button "? Nozzle 0.4 Artillery Sidewinder X4 Max" (div) [unchecked] @413,12487 189x197
+    [d532] button "? Nozzle 0.4 Genius" (div) [unchecked] @609,12487 189x197
+    [d533] button "? Nozzle 0.4 Genius Pro" (div) [unchecked] @20,12691 189x177
+    [d534] button "? Nozzle 0.4 Hornet" (div) [unchecked] @216,12691 189x177
+    [d535] button "? Nozzle 0.2 · 0.4 · 0.6 · 0.8 M1 Pro" (div) [unchecked] @413,12691 189x177
+    [d536] button "? Nozzle 0.4 Sidewinder X1" (div) [unchecked] @609,12691 189x177
+    [d537] button "? Nozzle 0.4 Sidewinder X2" (div) [unchecked] @20,12875 189x177
+    [d538] button "? Nozzle 0.4 Sidewinder X3 Plus" (div) [unchecked] @216,12875 189x177
+    [d539] button "? Nozzle 0.4 Sidewinder X3 Pro" (div) [unchecked] @413,12875 189x177
+    [d540] button "? Nozzle 0.4 Sidewinder X4 Plus" (div) [unchecked] @609,12875 189x177
+    [d541] button "? Nozzle 0.4 Sidewinder X4 Pro" (div) [unchecked] @20,13059 189x177
+    [d542] label "Ateam" @20,13250 82x30
+    [d543] button "0 / 2" (div) [unchecked] @728,13257 65x15
+      [d544] checkbox (input[type=checkbox].VendorCheckbox) [unchecked] @773,13257 16x16
+    [d545] button "? Nozzle 0.4 Creatable D3" (div) [unchecked] @20,13289 189x177
+    [d546] button "? Nozzle 0.4 Creatable D3 Klipper" (div) [unchecked] @216,13289 189x177
+    [d547] label "ATMAT" @20,13480 84x30
+    [d548] button "0 / 26" (div) [unchecked] @719,13487 74x15
+      [d549] checkbox (input[type=checkbox].VendorCheckbox) [unchecked] @773,13487 16x16
+    [d550] button "? Nozzle 0.4 Asterion" (div) [unchecked] @20,13519 189x177
+    [d551] button "? Nozzle 0.4 Asterion HT" (div) [unchecked] @216,13519 189x177
+    [d552] button "? Nozzle 0.4 Asterion HT Klipper" (div) [unchecked] @413,13519 189x177
+    [d553] button "? Nozzle 0.4 Asterion Klipper" (div) [unchecked] @609,13519 189x177
+    [d554] button "? Nozzle 0.4 Galaxy 500" (div) [unchecked] @20,13703 189x177
+    [d555] button "? Nozzle 0.4 Galaxy 500 Klipper" (div) [unchecked] @216,13703 189x177
+    [d556] button "? Nozzle 0.4 Galaxy 600" (div) [unchecked] @413,13703 189x177
+    [d557] button "? Nozzle 0.4 Galaxy 600 Klipper" (div) [unchecked] @609,13703 189x177
+    [d558] button "? Nozzle 0.4 Signal Pro 300 v1" (div) [unchecked] @20,13887 189x197
+... 3140 more nodes; narrow with target, query or a larger max_nodes (max_web_nodes for web pages)
+

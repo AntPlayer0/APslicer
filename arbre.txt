@@ -1,0 +1,257 @@
+{
+  "nodes": 253
+}
+[w2] window "*3DBenchy - APslicer" (MainFrame) name=mainframe @0,0 1600x950
+  [-] menu "File"
+    [m3] menu_item "New Project"
+    [m4] menu_item "Open Project..."
+    [-] menu "Recent files" [disabled]
+    [m5] menu_item "Save Project"
+    [m6] menu_item "Save Project as..."
+    [m7] menu_item "Publish 3MF..."
+    [-] menu "Import"
+      [m8] menu_item "Import 3MF/STL/STEP/SVG/OBJ/AMF..."
+      [m9] menu_item "Import ZIP Archive..."
+      [m10] menu_item "Import Configs..."
+      [m11] menu_item "Restore my settings..."
+    [-] menu "Export"
+      [m12] menu_item "Back up my settings..."
+      [m13] menu_item "Export all objects as one STL..."
+      [m14] menu_item "Export all objects as STLs..."
+      [m15] menu_item "Export all objects as one DRC..."
+      [m16] menu_item "Export all objects as DRCs..."
+      [m17] menu_item "Export Generic 3MF..."
+      [m18] menu_item "Export plate sliced file..." [disabled]
+      [m19] menu_item "Export all plate sliced file..." [disabled]
+      [m20] menu_item "Export G-code..." [disabled]
+      [m21] menu_item "Export toolpaths as OBJ..." [disabled]
+      [m22] menu_item "Export Preset Bundle..."
+    [m23] menu_item "Run Script" [unchecked]
+    [m24] menu_item "Action Replay..."
+    [m25] menu_item "Quit"
+  [-] menu "Edit"
+    [m26] menu_item "Undo"
+    [m27] menu_item "Redo"
+    [m28] menu_item "Cut"
+    [m29] menu_item "Copy"
+    [m30] menu_item "Paste" [disabled]
+    [m31] menu_item "Delete Selected"
+    [m32] menu_item "Delete All"
+    [m33] menu_item "Clone Selected"
+    [m34] menu_item "Duplicate Current Plate"
+    [m35] menu_item "Select All"
+    [m36] menu_item "Deselect All"
+  [-] menu "View"
+    [m37] menu_item "Default View"
+    [m38] menu_item "Top"
+    [m39] menu_item "Bottom"
+    [m40] menu_item "Front"
+    [m41] menu_item "Rear"
+    [m42] menu_item "Left"
+    [m43] menu_item "Right"
+    [m44] menu_item "Use Perspective View" [checked]
+    [m45] menu_item "Use Orthogonal View" [unchecked]
+    [m46] menu_item "Auto Perspective" [unchecked]
+    [m47] menu_item "Show G-code Window" [checked] [disabled]
+    [m48] menu_item "Show 3D Navigator" [checked]
+    [m49] menu_item "Show Gridlines" [checked]
+    [m50] menu_item "Show IDEX/IQEX Toolhead" [checked] [disabled]
+    [m51] menu_item "Agent Activity" [unchecked]
+    [m52] menu_item "Customize Toolbar..."
+    [m53] menu_item "Reset Window Layout"
+    [m54] menu_item "Show 3Dconnexion Settings" [unchecked] [disabled]
+    [m55] menu_item "Show Labels" [unchecked]
+    [m56] menu_item "Show all collision volumes" [unchecked]
+    [m57] menu_item "Show Overhang" [unchecked]
+    [m58] menu_item "Show Selected Outline (beta)" [unchecked]
+  [-] menu "Help"
+    [m59] menu_item "Keyboard Shortcuts"
+    [m60] menu_item "Setup Wizard"
+    [m61] menu_item "Show Configuration Folder"
+    [m62] menu_item "Migrate Filament Presets"
+    [m63] menu_item "Troubleshoot Center"
+    [m64] menu_item "Open Network Test"
+    [m65] menu_item "Benchmark 3D Scene"
+    [m66] menu_item "Take Screenshot"
+    [m67] menu_item "Start Recording..."
+    [m68] menu_item "Stop Recording" [disabled]
+    [m69] menu_item "Suggest an improvement to APslicer"
+    [m70] menu_item "Ask for a missing printer"
+    [m71] menu_item "Report a problem"
+    [m72] menu_item "Show Tip of the Day"
+    [m73] menu_item "Check for Updates"
+    [m74] menu_item "About Orca Slicer"
+  [w75] tabs (Notebook) @0,34 1600x916
+    [w76] tab [unchecked]
+    [w77] tab "Prepare" [checked]
+    [w78] tab "Preview" [unchecked]
+    [w79] tab "Device" [unchecked]
+    [w80] tab "Print settings" [unchecked]
+    [w81] tab "Filaments" [unchecked]
+    [w82] tab "Printers" [unchecked]
+    [w83] tab [unchecked]
+    [w84] tab [unchecked]
+    [w85] button "Slice plate" (SideButton) @1253,43 107x24
+    [w86] button (SideButton) @1227,43 24x24
+    [w87] button "Export G-code file" (SideButton) [disabled] @1401,43 161x24
+    [w88] button (SideButton) @1375,43 24x24
+    [w89] button (Button) @0,34 49x43
+    [w90] button (Button) @1027,34 49x43
+    [w91] button (Button) @1076,34 49x43
+    [w92] button "Prepare" (Button) @49,34 163x43
+    [w93] button "Preview" (Button) @212,34 163x43
+    [w94] button "Print settings" (Button) @538,34 163x43
+    [w95] button "Filaments" (Button) @701,34 163x43
+    [w96] button "Printers" (Button) @864,34 163x43
+    [w97] button "Device" (Button) @375,34 163x43
+    [w98] control "Layer height" (StaticLine) @350,82 1245x18
+    [w99] text "Layer height" = "0.2" (TextInput) option=layer_height @634,111 144x26
+    [w100] text "First layer height" = "0.2" (TextInput) option=initial_layer_print_height @634,143 144x26
+    [w101] toggle "Mixed color sublayer" (CheckBox) option=enable_mixed_color_sublayer [unchecked] @634,179 18x18
+    [w102] control "Line width" (StaticLine) @350,214 1245x18
+    [w103] text "Default" = "110%" (TextInput) option=line_width @634,243 144x26
+    [w104] text "First layer" = "120%" (TextInput) option=initial_layer_line_width @634,275 144x26
+    [w105] text "Outer wall" = "100%" (TextInput) option=outer_wall_line_width @634,307 144x26
+    [w106] text "Inner wall" = "110%" (TextInput) option=inner_wall_line_width @634,339 144x26
+    [w107] text "Top surface" = "93.75%" (TextInput) option=top_surface_line_width @634,371 144x26
+    [w108] text "Sparse infill" = "110%" (TextInput) option=sparse_infill_line_width @634,403 144x26
+    [w109] text "Internal solid infill" = "120%" (TextInput) option=internal_solid_infill_line_width @634,435 144x26
+    [w110] text "Support" = "96%" (TextInput) option=support_line_width @634,467 144x26
+    [w111] text "Bridge" = "100%" (TextInput) option=bridge_line_width @634,499 144x26
+    [w112] control "Seam" (StaticLine) @350,538 1245x18
+    [w113] combo "Seam position" = "Aligned" (ComboBox) option=seam_position @634,567 144x26
+    [w114] toggle "Staggered inner seams" (CheckBox) option=staggered_inner_seams [unchecked] @634,603 18x18
+    [w115] text "Seam gap" = "10%" (TextInput) option=seam_gap @634,631 144x26
+    [w116] combo "Scarf joint seam (beta)" = "None" (ComboBox) option=seam_slope_type @634,663 144x26
+    [w117] toggle "Role based wipe speed" (CheckBox) option=role_based_wipe_speed [checked] @634,699 18x18
+    [w118] text "Wipe speed" = "80%" (TextInput) option=wipe_speed [disabled] @634,727 144x26
+    [w119] toggle "Wipe on loops" (CheckBox) option=wipe_on_loops [unchecked] @634,763 18x18
+    [w120] toggle "Wipe before external loop" (CheckBox) option=wipe_before_external_loop [unchecked] @634,795 18x18
+    [w121] control "Precision" (StaticLine) @350,830 1245x18
+    [w122] text "Slice gap closing radius" = "0.049" (TextInput) option=slice_closing_radius @634,859 144x26
+    [w123] text "Resolution" = "0.012" (TextInput) option=resolution @634,891 144x26
+    [w124] combo "Arc fitting" = "Disabled" (ComboBox) option=enable_arc_fitting @634,923 144x26
+    [w125] text "X-Y hole compensation" = "0" (TextInput) option=xy_hole_compensation @634,955 144x26
+    [w126] text "X-Y contour compensation" = "0" (TextInput) option=xy_contour_compensation @634,987 144x26
+    [w127] text "Elephant foot compensation" = "0" (TextInput) option=elefant_foot_compensation @634,1019 144x26
+    [w128] toggle "Precise wall" (CheckBox) option=precise_outer_wall [checked] @634,1055 18x18
+    [w129] toggle "Precise Z height" (CheckBox) option=precise_z_height [unchecked] @634,1087 18x18
+    [w130] toggle "Convert holes to polyholes" (CheckBox) option=hole_to_polyhole [unchecked] @634,1119 18x18
+    [w131] control "Ironing" (StaticLine) @350,1154 1245x18
+    [w132] combo "Ironing type" = "No ironing" (ComboBox) option=ironing_type @634,1183 144x26
+    [w133] control "Wall generator" (StaticLine) @350,1222 1245x18
+    [w134] combo "Wall generator" = "Arachne" (ComboBox) option=wall_generator @634,1251 144x26
+    [w135] text "Wall transitioning threshold angle" = "10" (TextInput) option=wall_transition_angle @634,1283 144x26
+    [w136] text "Wall transitioning filter margin" = "25" (TextInput) option=wall_transition_filter_deviation @634,1315 144x26
+    [w137] text "Wall transition length" = "100" (TextInput) option=wall_transition_length @634,1347 144x26
+    [w138] spin "Wall distribution count" = "1" (SpinInput) option=wall_distribution_count @634,1379 144x26
+    [w139] text "First layer minimum wall width" = "85" (TextInput) option=initial_layer_min_bead_width @634,1411 144x26
+    [w140] text "Minimum wall width" = "85" (TextInput) option=min_bead_width @634,1443 144x26
+    [w141] text "Minimum feature size" = "25" (TextInput) option=min_feature_size @634,1475 144x26
+    [w142] text "Minimum wall length" = "0.5" (TextInput) option=min_length_factor @634,1507 144x26
+    [w143] control "Walls and surfaces" (StaticLine) @350,1546 1245x18
+    [w144] combo "Walls printing order" = "Inner/Outer" (ComboBox) option=wall_sequence @634,1575 144x26
+    [w145] toggle "Print infill first" (CheckBox) option=is_infill_first [unchecked] @634,1611 18x18
+    [w146] combo "Wall loop direction" = "Counter clockwise" (ComboBox) option=wall_direction @634,1639 144x26
+    [w147] text "Top surface flow ratio" = "1" (TextInput) option=top_solid_infill_flow_ratio[0] @634,1671 144x26
+    [w148] text "Bottom surface flow ratio" = "1" (TextInput) option=bottom_solid_infill_flow_ratio @634,1703 144x26
+    [w149] toggle "Set other flow ratios" (CheckBox) option=set_other_flow_ratios [unchecked] @634,1739 18x18
+    [w150] toggle "Only one wall on first layer" (CheckBox) option=only_one_wall_first_layer [unchecked] @634,1771 18x18
+    [w151] toggle "Only one wall on top surfaces" (CheckBox) option=only_one_wall_top [unchecked] @634,1803 18x18
+    [w152] toggle "Avoid crossing walls" (CheckBox) option=reduce_crossing_wall [unchecked] @634,1835 18x18
+    [w153] toggle "Small area flow compensation (beta)" (CheckBox) option=small_area_infill_flow_compensation [unchecked] @634,1876 18x18
+    [w154] control "Bridging" (StaticLine) @350,1920 1245x18
+    [w155] text "Bridge flow ratio" = "1" (TextInput) option=bridge_flow @634,1949 144x26
+    [w156] text "Internal bridge flow ratio" = "1" (TextInput) option=internal_bridge_flow @634,1981 144x26
+    [w157] text "External bridge density" = "100" (TextInput) option=bridge_density @634,2013 144x26
+    [w158] text "Internal bridge density" = "100" (TextInput) option=internal_bridge_density @634,2045 144x26
+    [w159] toggle "Thick external bridges" (CheckBox) option=thick_bridges [unchecked] @634,2081 18x18
+    [w160] toggle "Thick internal bridges" (CheckBox) option=thick_internal_bridges [checked] @634,2113 18x18
+    [w161] combo "Extra bridge layers (beta)" = "Disabled" (ComboBox) option=enable_extra_bridge_layer @634,2141 144x26
+    [w162] combo "Filter out small internal bridges" = "Filter" (ComboBox) option=dont_filter_internal_bridges @634,2173 144x26
+    [w163] combo "Bridge counterbore holes" = "None" (ComboBox) option=counterbore_hole_bridging @634,2205 144x26
+    [w164] control "Overhangs" (StaticLine) @350,2244 1245x18
+    [w165] toggle "Detect overhang walls" (CheckBox) option=detect_overhang_wall [checked] @634,2277 18x18
+    [w166] toggle "Print unsupported walls last" (CheckBox) option=unsupported_wall_last [unchecked] @634,2309 18x18
+    [w167] toggle "Make overhangs printable" (CheckBox) option=make_overhang_printable [unchecked] @634,2341 18x18
+    [w168] toggle "Extra perimeters on overhangs" (CheckBox) option=extra_perimeters_on_overhangs [unchecked] @634,2373 18x18
+    [w169] toggle "Reverse on even" (CheckBox) option=overhang_reverse [unchecked] @634,2405 18x18
+    [w170] button "Save current Process" (ScalableButton) @283,96 16x16
+    [w171] button (ScalableButton) @12,96 16x16
+    [w172] button "Search in preset" (ScalableButton) @317,96 16x16
+    [w173] combo = "0.20mm Standard @MyKlipper" (TabPresetComboBox) @33,91 240x26
+    [w174] button "Quality" (Button) [checked] @12,133 57x22
+    [w175] button "Strength" (Button) [unchecked] @12,157 64x22
+    [w176] button "Speed" (Button) [unchecked] @12,181 48x22
+    [w177] button "Support" (Button) [unchecked] @12,205 61x22
+    [w178] button "Multimaterial" (Button) [unchecked] @12,229 96x22
+    [w179] button "Others" (Button) [unchecked] @12,253 51x22
+    [w180] button (ScalableButton) @1103,106 16x16
+    [w181] label "Printer" (Label) @1124,105 365x18
+    [w182] button "Connection" (ScalableButton) @1541,106 16x16
+    [w183] button "My printer is modified" (ScalableButton) @1507,106 16x16
+    [w184] button (ScalableButton) @1575,106 16x16
+    [w185] combo = "Generic Klipper Printer" (PlaterPresetComboBox) @1159,160 350x26
+    [w186] label "Variant" (Label) @1534,146 36x13
+    [w187] combo = "0.4" (ComboBox) @1519,159 66x26
+    [w188] label "-" (Label) @1524,185 56x13
+    [w189] label "Nozzle" (wxStaticText) @1117,205 39x15
+    [w190] label "0.4" (Label) @1112,225 17x15
+    [w191] combo "0.4" = "Standard" (ComboBox) @1134,221 448x23
+    [w192] button (ScalableButton) @1103,265 16x16
+    [w193] label "Filament" (Label) @1124,264 60x18
+    [w194] button "Add one filament" (ScalableButton) @1541,265 16x16
+    [w195] button "Set filaments to use" (ScalableButton) @1575,265 16x16
+    [w196] combo = "Generic PLA" (PlaterPresetComboBox) @1132,301 434x36
+    [w197] button "1" (wxBitmapButton) @1107,309 20x20
+    [w198] button "Click to edit preset" (ScalableButton) @1571,311 16x16
+    [w199] button (ScalableButton) @1103,357 16x16
+    [w200] label "Process" (Label) @1124,356 53x18
+    [w201] toggle "Process" = "Global" (SwitchButton) [unchecked] @1195,348 104x34
+    [w202] button "Compare presets" (ScalableButton) @1575,357 16x16
+    [w203] button "View all object's settings" (ScalableButton) @1541,357 16x16
+    [w204] label "Supports:" (wxStaticText) @1103,394 62x17
+    [w205] combo "Supports:" = "None" (ComboBox) @1173,390 418x26
+    [w206] label "Infill:" (wxStaticText) @1103,424 33x17
+    [w207] combo "Infill:" = "15%" (ComboBox) @1173,420 90x26
+    [w208] toggle "Infill:" (CheckBox) [checked] @1279,424 18x18
+    [w209] label "Brim" (wxStaticText) @1301,424 32x17
+    [w210] text (TextInput) @1099,456 498x26
+    [w211] list (ObjectList) [columns: Name | Printable | Editing] @1095,484 504x465
+      [r212] row "Plate 1" [plate 0]
+        [r213] row "3DBenchy.drc" [object 0, selected]
+      [r214] row "Outside" [outside the plates]
+    [w215] canvas (wxGLCanvas) name=OrcaSceneCanvas [focused] @0,77 1089x873
+      [t216] gltoolbar "Add [Ctrl+I]" name=add
+      [t217] gltoolbar "Add plate" name=addplate
+      [t218] gltoolbar "Auto orient all/selected objects [Q]" name=orient
+      [t219] gltoolbar "Arrange all objects [A]" name=arrange
+      [t220] gltoolbar "Add instance [+]" name=more
+      [t221] gltoolbar "Remove instance [-]" name=fewer [disabled]
+      [t222] gltoolbar "Split to objects" name=splitobjects [disabled]
+      [t223] gltoolbar "Split to parts" name=splitvolumes [disabled]
+      [t224] gltoolbar "Variable layer height" name=layersediting
+      [z225] gizmo "Move" [unchecked] [toolbar]
+      [z226] gizmo "Rotate" [unchecked] [toolbar]
+      [z227] gizmo "Scale" [unchecked] [toolbar]
+      [z228] gizmo "Flatten" [unchecked] [toolbar]
+      [z229] gizmo "Cut" [unchecked] [toolbar]
+      [z230] gizmo "MeshBoolean" [unchecked] [disabled] [toolbar]
+      [z231] gizmo "FdmSupports" [unchecked] [toolbar]
+      [z232] gizmo "Seam" [unchecked] [toolbar]
+      [z233] gizmo "Fuzzy Skin Painting" [unchecked] [toolbar]
+      [z234] gizmo "Painted Modifier" [unchecked] [toolbar]
+      [z235] gizmo "Texture Displacement" [unchecked] [toolbar]
+      [z236] gizmo "Text" [unchecked] [toolbar]
+      [z237] gizmo "Measure" [unchecked] [toolbar]
+      [z238] gizmo "Assembly" [unchecked] [disabled] [toolbar]
+      [z239] gizmo "Simplify" [unchecked] [no toolbar icon]
+      [z240] gizmo "Brim Ears" [unchecked] [toolbar]
+      [p241] plate_icon "Plate 1" name=plate [plate 0, current]
+      [p242] plate_icon "delete" [plate 0]
+      [p243] plate_icon "orient" [plate 0]
+      [p244] plate_icon "arrange" [plate 0]
+      [p245] plate_icon "lock" [unchecked] [plate 0]
+      [p246] plate_icon "settings" [plate 0]
+      [p247] plate_icon "move_to_front" [plate 0]
+

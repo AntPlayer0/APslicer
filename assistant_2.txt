@@ -1,0 +1,23 @@
+{
+  "dialogs": [
+    {
+      "buttons": [],
+      "class": "Slic3r::GUI::GuideFrame",
+      "message": "",
+      "native": false,
+      "title": "Setup Wizard",
+      "web": true
+    }
+  ],
+  "nodes": 9
+}
+[w248] dialog "Setup Wizard" (GuideFrame) @390,170 820x660
+  [w249] webview = "file:///home/runner/work/_temp/squashfs-root/resources/web/guide/11/index.html" (WebViewWebKit) [focused] @0,0 818x639
+    [d250] label "Please select your login region" @0,18 818x28
+    [d251] button "Asia-Pacific" (div) [checked] @209,303 400x40
+    [d252] button "China" (div) @209,343 400x40
+    [d253] button "Europe" (div) @209,383 400x40
+    [d254] button "North America" (div) @209,423 400x40
+    [d255] button "Others" (div) @209,463 400x40
+    [d256] button "Next" (div) name=#AcceptBtn @703,592 100x32
+
