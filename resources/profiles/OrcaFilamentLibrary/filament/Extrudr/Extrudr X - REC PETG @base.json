@@ -1,0 +1,51 @@
+{
+    "type": "filament",
+    "name": "Extrudr X - REC PETG @base",
+    "inherits": "fdm_filament_pet",
+    "from": "system",
+    "filament_id": "OFuzRWp4",
+    "instantiation": "false",
+    "filament_vendor": [
+        "Extrudr"
+    ],
+    "filament_type": [
+        "PETG"
+    ],
+    "nozzle_temperature": [
+        "260"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "260"
+    ],
+    "nozzle_temperature_range_low": [
+        "245"
+    ],
+    "nozzle_temperature_range_high": [
+        "275"
+    ],
+    "filament_density": [
+        "1.41"
+    ],
+    "default_filament_colour": [
+        "#F4F4F4"
+    ],
+    "description": "APslicer - réglages repris de SpoolmanDB (base libre, licence MIT).",
+    "hot_plate_temp": [
+        "100"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "100"
+    ],
+    "textured_plate_temp": [
+        "100"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "100"
+    ],
+    "eng_plate_temp": [
+        "100"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "100"
+    ]
+}

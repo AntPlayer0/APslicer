@@ -69,3 +69,7 @@
 - Run 48957989329 : tout vert (Windows, Linux, tests unitaires, découpe). Captures 48960660466 OK : fond crème sur le panneau et la liste des objets, texte bleu foncé, bouton Découper lisible. Couleurs du texte et du fond cochées dans A_FAIRE.
 - Run 48960646802 : tout vert (Windows, Linux, tests unitaires, découpe 2315/2315). Capture de la fenêtre de connexion : champ « Deuxième adresse (câble ou Wi-Fi) » visible.
 - Brouillon « APslicer 2.0.0 (version de test) » mis à jour avec le run 48960646802 (un seul brouillon). Publication APslicer 2 : Windows seulement à partir de maintenant.
+
+## 12/12 ~12h00 (Paris) — tous les points d'un coup
+- Filaments : +269 depuis SpoolmanDB (base libre MIT), ajoutée aux sources ; contrôle des profils 0 erreur.
+- Point 12 : message « réglages à vérifier » quand on choisit une imprimante qui n'a que le firmware ou une recherche web comme source.

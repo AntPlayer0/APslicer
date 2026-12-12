@@ -1,0 +1,51 @@
+{
+    "type": "filament",
+    "name": "CR3D FibCR20 ABS+GF20 @base",
+    "inherits": "fdm_filament_abs",
+    "from": "system",
+    "filament_id": "OFHaUgCX",
+    "instantiation": "false",
+    "filament_vendor": [
+        "CR3D"
+    ],
+    "filament_type": [
+        "ABS"
+    ],
+    "nozzle_temperature": [
+        "270"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "270"
+    ],
+    "nozzle_temperature_range_low": [
+        "255"
+    ],
+    "nozzle_temperature_range_high": [
+        "285"
+    ],
+    "filament_density": [
+        "1.18"
+    ],
+    "default_filament_colour": [
+        "#1A1A1A"
+    ],
+    "description": "APslicer - réglages repris de SpoolmanDB (base libre, licence MIT).",
+    "hot_plate_temp": [
+        "100"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "100"
+    ],
+    "textured_plate_temp": [
+        "100"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "100"
+    ],
+    "eng_plate_temp": [
+        "100"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "100"
+    ]
+}

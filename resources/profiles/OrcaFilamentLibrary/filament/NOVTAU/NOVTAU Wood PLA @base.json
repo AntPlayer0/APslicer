@@ -1,0 +1,51 @@
+{
+    "type": "filament",
+    "name": "NOVTAU Wood PLA @base",
+    "inherits": "fdm_filament_pla",
+    "from": "system",
+    "filament_id": "OFCznCOM",
+    "instantiation": "false",
+    "filament_vendor": [
+        "NOVTAU"
+    ],
+    "filament_type": [
+        "PLA"
+    ],
+    "nozzle_temperature": [
+        "222"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "222"
+    ],
+    "nozzle_temperature_range_low": [
+        "207"
+    ],
+    "nozzle_temperature_range_high": [
+        "237"
+    ],
+    "filament_density": [
+        "1.24"
+    ],
+    "default_filament_colour": [
+        "#49322A"
+    ],
+    "description": "APslicer - réglages repris de SpoolmanDB (base libre, licence MIT).",
+    "hot_plate_temp": [
+        "55"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "55"
+    ],
+    "textured_plate_temp": [
+        "55"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "55"
+    ],
+    "eng_plate_temp": [
+        "55"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "55"
+    ]
+}

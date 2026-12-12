@@ -1,0 +1,51 @@
+{
+    "type": "filament",
+    "name": "3DXTECH Obsidian™ PA6-CF @base",
+    "inherits": "fdm_filament_pa",
+    "from": "system",
+    "filament_id": "OFAh03to",
+    "instantiation": "false",
+    "filament_vendor": [
+        "3DXTECH"
+    ],
+    "filament_type": [
+        "PA6-CF"
+    ],
+    "nozzle_temperature": [
+        "275"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "275"
+    ],
+    "nozzle_temperature_range_low": [
+        "260"
+    ],
+    "nozzle_temperature_range_high": [
+        "290"
+    ],
+    "filament_density": [
+        "1.2"
+    ],
+    "default_filament_colour": [
+        "#000000"
+    ],
+    "description": "APslicer - réglages repris de SpoolmanDB (base libre, licence MIT).",
+    "hot_plate_temp": [
+        "100"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "100"
+    ],
+    "textured_plate_temp": [
+        "100"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "100"
+    ],
+    "eng_plate_temp": [
+        "100"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "100"
+    ]
+}

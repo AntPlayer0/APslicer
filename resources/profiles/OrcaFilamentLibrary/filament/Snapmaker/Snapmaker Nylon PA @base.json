@@ -1,0 +1,51 @@
+{
+    "type": "filament",
+    "name": "Snapmaker Nylon PA @base",
+    "inherits": "fdm_filament_pa",
+    "from": "system",
+    "filament_id": "OFsb6NzI",
+    "instantiation": "false",
+    "filament_vendor": [
+        "Snapmaker"
+    ],
+    "filament_type": [
+        "PA"
+    ],
+    "nozzle_temperature": [
+        "260"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "260"
+    ],
+    "nozzle_temperature_range_low": [
+        "245"
+    ],
+    "nozzle_temperature_range_high": [
+        "275"
+    ],
+    "filament_density": [
+        "1.12"
+    ],
+    "default_filament_colour": [
+        "#000000"
+    ],
+    "description": "APslicer - réglages repris de SpoolmanDB (base libre, licence MIT).",
+    "hot_plate_temp": [
+        "45"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "45"
+    ],
+    "textured_plate_temp": [
+        "45"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "45"
+    ],
+    "eng_plate_temp": [
+        "45"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "45"
+    ]
+}

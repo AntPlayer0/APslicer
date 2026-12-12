@@ -1,0 +1,33 @@
+{
+    "type": "filament",
+    "name": "Fusion ASA @base",
+    "inherits": "fdm_filament_asa",
+    "from": "system",
+    "filament_id": "OFFKVCYT",
+    "instantiation": "false",
+    "filament_vendor": [
+        "Fusion"
+    ],
+    "filament_type": [
+        "ASA"
+    ],
+    "nozzle_temperature": [
+        "290"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "290"
+    ],
+    "nozzle_temperature_range_low": [
+        "275"
+    ],
+    "nozzle_temperature_range_high": [
+        "305"
+    ],
+    "filament_density": [
+        "1.08"
+    ],
+    "default_filament_colour": [
+        "#262832"
+    ],
+    "description": "APslicer - réglages repris de SpoolmanDB (base libre, licence MIT)."
+}

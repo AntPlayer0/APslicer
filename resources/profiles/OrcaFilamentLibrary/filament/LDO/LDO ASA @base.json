@@ -1,0 +1,33 @@
+{
+    "type": "filament",
+    "name": "LDO ASA @base",
+    "inherits": "fdm_filament_asa",
+    "from": "system",
+    "filament_id": "OF5KeNjH",
+    "instantiation": "false",
+    "filament_vendor": [
+        "LDO"
+    ],
+    "filament_type": [
+        "ASA"
+    ],
+    "nozzle_temperature": [
+        "260"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "260"
+    ],
+    "nozzle_temperature_range_low": [
+        "245"
+    ],
+    "nozzle_temperature_range_high": [
+        "275"
+    ],
+    "filament_density": [
+        "1.08"
+    ],
+    "default_filament_colour": [
+        "#F93822"
+    ],
+    "description": "APslicer - réglages repris de SpoolmanDB (base libre, licence MIT)."
+}

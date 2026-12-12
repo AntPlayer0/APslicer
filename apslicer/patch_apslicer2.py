@@ -17,6 +17,7 @@ AIDE = r'''\1    // APslicer : faire évoluer le logiciel avec la communauté (p
 '''
 
 FR = {
+    'The settings of this printer come from a single source (firmware or web search). Check the bed size, the first layer and the retraction before a long print.': "Les réglages de cette imprimante viennent d'une seule source (firmware ou recherche web). Vérifie la taille du plateau, la 1re couche et la rétraction avant une longue impression.",
     'Supports:': 'Supports :',
     'Support on build plate only': 'Sur le plateau uniquement',
     'Everywhere': 'Partout',
@@ -294,4 +295,15 @@ def appliquer(patch):
          r'        f1->set_value(from_u8(pos == std::string::npos ? h : h.substr(0, pos)), false);\n'
          r'        f2->set_value(from_u8(pos == std::string::npos ? std::string() : h.substr(pos + 1)), false);\n'
          r'    }\n'),
+    ])
+
+    # imprimante dont les réglages n'ont qu'une source fragile : le dire tout de suite (point 12)
+    patch('src/slic3r/GUI/Plater.cpp', [
+        (re.compile(r'\A(?![\s\S]*APslicer : réglages à vérifier)([\s\S]*?    case Preset::TYPE_PRINTER:\n    \{\n        update_all_preset_comboboxes\(\);\n)'),
+         r'\1        // APslicer : réglages à vérifier (une seule source fragile, voir les notes de l imprimante)\n'
+         r'        if (const auto* notes = preset_bundle.printers.get_edited_preset().config.option<ConfigOptionString>("printer_notes");\n'
+         r'            notes != nullptr && notes->value.find("aucune source de slicer") != std::string::npos)\n'
+         r'            if (NotificationManager* notifications = wxGetApp().notification_manager(); notifications != nullptr)\n'
+         r'                notifications->push_notification(NotificationType::CustomNotification, NotificationManager::NotificationLevel::WarningNotificationLevel,\n'
+         r'                    _u8L("The settings of this printer come from a single source (firmware or web search). Check the bed size, the first layer and the retraction before a long print."));\n'),
     ])

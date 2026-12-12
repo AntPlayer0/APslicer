@@ -1,0 +1,51 @@
+{
+    "type": "filament",
+    "name": "Bambu Lab Support for PA @base",
+    "inherits": "fdm_filament_pa",
+    "from": "system",
+    "filament_id": "OFkOG8hF",
+    "instantiation": "false",
+    "filament_vendor": [
+        "Bambu Lab"
+    ],
+    "filament_type": [
+        "PA"
+    ],
+    "nozzle_temperature": [
+        "290"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "290"
+    ],
+    "nozzle_temperature_range_low": [
+        "275"
+    ],
+    "nozzle_temperature_range_high": [
+        "305"
+    ],
+    "filament_density": [
+        "1.17"
+    ],
+    "default_filament_colour": [
+        "#BECF00"
+    ],
+    "description": "APslicer - réglages repris de SpoolmanDB (base libre, licence MIT).",
+    "hot_plate_temp": [
+        "90"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "90"
+    ],
+    "textured_plate_temp": [
+        "90"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "90"
+    ],
+    "eng_plate_temp": [
+        "90"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "90"
+    ]
+}

@@ -4022,6 +4022,12 @@ void Sidebar::update_presets(Preset::Type preset_type)
     case Preset::TYPE_PRINTER:
     {
         update_all_preset_comboboxes();
+        // APslicer : réglages à vérifier (une seule source fragile, voir les notes de l imprimante)
+        if (const auto* notes = preset_bundle.printers.get_edited_preset().config.option<ConfigOptionString>("printer_notes");
+            notes != nullptr && notes->value.find("aucune source de slicer") != std::string::npos)
+            if (NotificationManager* notifications = wxGetApp().notification_manager(); notifications != nullptr)
+                notifications->push_notification(NotificationType::CustomNotification, NotificationManager::NotificationLevel::WarningNotificationLevel,
+                    _u8L("The settings of this printer come from a single source (firmware or web search). Check the bed size, the first layer and the retraction before a long print."));
         p->show_preset_comboboxes();
 
         /* update bed shape */
