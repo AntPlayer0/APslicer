@@ -19,7 +19,7 @@ Version principale de travail : branche `apslicer-2` (Windows seulement pour les
 11. ✅ Test automatique : un cube tranché pour chaque imprimante à chaque version (2 315 / 2 315).
 12. ✅ Niveau de confiance dans les notes, et message « à vérifier » quand on choisit une imprimante sans source de slicer.
 13. 🟡 Vraie image : photos quand elles existent, sinon dessin ; ~1 700 dessins restent.
-14. 🟡 Vrai plateau d'origine : marques des slicers (Creality, Bambu, Prusa, Voron…) + 348 imprimantes APslicer avec le plateau de Cura.
+14. ✅ Chaque imprimante a son plateau : vrai plateau des slicers (Creality, Bambu, Prusa, Voron…), 348 vrais plateaux repris de Cura, et pour les autres une plaque aux bonnes dimensions (languette, disque pour les delta) avec le nom de la marque.
 15. ✅ Source des images écrite en petit.
 16. ✅ Version Klipper.
 17. ✅ « Imprimante manquante » (Aide).
