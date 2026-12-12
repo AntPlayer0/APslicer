@@ -28,5 +28,6 @@ clone mc MatterHackers/MatterControl '/StaticData/Profiles/'
 clone kiri GridSpace/grid-apps '/src/kiri/dev/fdm/'
 clone marlin MarlinFirmware/Configurations '/config/examples/**/Configuration.h'
 clone klipper Klipper3d/klipper '/config/printer-*.cfg'
+clone cura_meshes Ultimaker/Cura '/resources/meshes/'
 clone spoolmandb Donkie/SpoolmanDB '/filaments/'
 echo "Sources prêtes dans $S"

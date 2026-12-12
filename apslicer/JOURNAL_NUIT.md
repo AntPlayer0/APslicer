@@ -77,3 +77,6 @@
 - Paramètres : « Le plateau prend la couleur du 1er filament ».
 - Bug trouvé sur capture : la marque « Maker's Tool Works » (apostrophe) cassait la page de choix des imprimantes → apostrophe remplacée dans le nom de catégorie.
 - Run 48969091686 : tout vert (Windows, Linux, tests unitaires, découpe 2315/2315), captures : choix de l'imprimante par marque OK. Brouillon mis à jour.
+
+## 12/12 ~13h40 (Paris)
+- Vrais plateaux d'origine : 348 imprimantes APslicer reçoivent le modèle 3D de leur plateau repris de Cura (LGPL), simplifié (131 fichiers, 26 Mo). Les modèles mal placés ou qui montrent toute la machine sont écartés (125). Ajouté à la chaîne de fabrication des profils.
