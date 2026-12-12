@@ -321,7 +321,7 @@ def appliquer(patch):
 
     # Paramètres : le plateau peut prendre la couleur du 1er filament (imprimantes multicolores)
     patch('src/slic3r/GUI/Operations/PreferenceOps.cpp', [
-        (re.compile(r'\A(?![\s\S]*apslicer_plate_follow_filament)([\s\S]*?    plate\.restart_needed = true;\n)'),
+        (re.compile(r'\A(?![\s\S]*apslicer_plate_follow_filament)([\s\S]*?    bg_colour\.restart_needed = true;\n)'),
          r'\1    t.checkbox("apslicer_plate_follow_filament", L("Plate takes the colour of the first filament"),\n'
          r'               {L("The plate in the 3D view takes the colour of the first filament. Useful with multicolour printers.")});\n'),
     ])
