@@ -405,6 +405,16 @@ void TabCtrl::doRender(wxDC& dc)
         dc.DrawLine(0, size.y - 1, size.x, size.y - 1);
         return;
     }
+    if (m_vertical) { // APslicer : barre à gauche de la catégorie choisie
+        if (sel >= 0 && sel < int(btns.size())) {
+            wxColour c(::aptheme::accent_cstr());
+            dc.SetPen(wxPen(c, 1));
+            dc.SetBrush(c);
+            const wxRect r = btns[sel]->GetRect();
+            dc.DrawRoundedRectangle(FromDIP(2), r.y + FromDIP(2), FromDIP(4), r.height - FromDIP(4), FromDIP(2));
+        }
+        return;
+    }
     if (sel < 0) {
         return;
     }

@@ -39,3 +39,4 @@
 ## 12/12 ~03h10 (Paris)
 - Catégories des pages de réglages alignées à gauche (comme PrusaSlicer).
 - Assistant de premier démarrage : déjà présent, avec recherche d'imprimante → coché.
+- Captures run 48916862183 : catégories bien à gauche. Le trait orange restait sous la dernière catégorie → remplacé par une petite barre à gauche de la catégorie choisie.

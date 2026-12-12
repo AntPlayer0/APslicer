@@ -232,3 +232,19 @@ def appliquer(patch):
         ('AgentInfo{ORCA_PRINTER_AGENT_ID, "Orca", OrcaPrinterAgent_VERSION, "Orca Printer Communication Protocol Agent"}',
          'AgentInfo{ORCA_PRINTER_AGENT_ID, "APslicer", OrcaPrinterAgent_VERSION, "APslicer Printer Communication Protocol Agent"}'),
     ])
+
+    # catégories verticales : petite barre de couleur à gauche de la catégorie choisie (au lieu du soulignement)
+    patch('src/slic3r/GUI/Widgets/TabCtrl.cpp', [
+        (re.compile(r'\A(?![\s\S]*barre à gauche de la catégorie)([\s\S]*?        return;\n    \}\n)(    if \(sel < 0\) \{\n        return;\n    \}\n\n    auto x1       = btns\[sel\])'),
+         lambda m: m.group(1) +
+         '    if (m_vertical) { // APslicer : barre à gauche de la catégorie choisie\n'
+         '        if (sel >= 0 && sel < int(btns.size())) {\n'
+         '            wxColour c(::aptheme::accent_cstr());\n'
+         '            dc.SetPen(wxPen(c, 1));\n'
+         '            dc.SetBrush(c);\n'
+         '            const wxRect r = btns[sel]->GetRect();\n'
+         '            dc.DrawRoundedRectangle(FromDIP(2), r.y + FromDIP(2), FromDIP(4), r.height - FromDIP(4), FromDIP(2));\n'
+         '        }\n'
+         '        return;\n'
+         '    }\n' + m.group(2)),
+    ])
