@@ -54,3 +54,7 @@
 ## 12/12 ~07h10 (Paris)
 - Comparaison PrusaSlicer ↔ APslicer : sur 354 réglages Prusa, 131 n'existent pas sous le même nom. 23 de plus sont maintenant reconnus à l'import de profils Prusa (bordure, supports arborescents, tour de purge, détour, etc.). Les autres sont des infos internes à Prusa ou existent déjà sous une autre forme.
 - Run 48937518256 : tout vert (Windows, Linux, tests unitaires, découpe 2315).
+
+## 12/12 ~09h20 (Paris)
+- Couleurs du texte et du fond au choix : Paramètres > Apparence, « Couleur du texte » et « Couleur du fond » (#RRGGBB, vide = couleurs d'origine), en mode clair et sombre.
+- Run 48951640977 : tout vert (Windows, Linux, tests unitaires, découpe). Captures : texte bleu foncé et fond crème bien appliqués aux champs ; les panneaux gardaient leur blanc → la couleur du fond est maintenant posée aussi sur les panneaux, bandeaux et la liste des objets (run 48954791368 en cours).
