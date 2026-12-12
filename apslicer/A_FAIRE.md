@@ -1,3 +1,5 @@
+> **Décision d'Antho (12/12, 10h42)** : APslicer 2 (branche apslicer-2) est maintenant la version principale. Toutes les fonctionnalités vont uniquement dedans. La 1.x (main) est oubliée pour le moment. Quand APslicer 2 sera fini, on le mettra sur main, puis la branche apslicer-2 sera supprimée ou gardée en privé.
+
 # APslicer — liste des choses à faire
 
 Journal relu à chaque étape. On coche quand c'est fini et vérifié sur de vraies captures.
