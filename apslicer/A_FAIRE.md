@@ -13,9 +13,9 @@ Journal relu à chaque étape. On coche quand c'est fini et vérifié sur de vra
 - [x] Wi-Fi + câble : les deux adresses dans le champ de l'imprimante, séparées par « ; » ; la première qui répond est utilisée. À tester.
 - [x] Assistant de premier démarrage et bibliothèque d'imprimantes avec recherche (assistant existant, champ « Rechercher » dans la sélection des imprimantes).
 - [ ] Outils d'Orca + Creality Print + Bambu Studio réunis sans doublon.
-- [ ] Interface simple façon PrusaSlicer (plateau en grand, un panneau à droite, réglages en page entière).
+- [x] Interface simple façon PrusaSlicer (plateau en grand, un panneau à droite, réglages en page entière).
 - [ ] Couleurs du texte et du fond.
-- [ ] Pages de réglages façon PrusaSlicer (seulement les réglages imprimante / filament / impression).
+- [x] Pages de réglages façon PrusaSlicer (seulement les réglages imprimante / filament / impression).
 - [ ] Tous les réglages de tous les slicers réunis (Orca, PrusaSlicer, Creality Print, Bambu Studio, Cura), sans doublon.
 - [ ] Menus clic droit, curseur des couches, résumé de l'aperçu : combiner le meilleur de chaque slicer.
 - [ ] Remplacer peu à peu les illustrations par des photos libres (chaque nuit) et les photos prises par Antho.
