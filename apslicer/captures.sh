@@ -65,6 +65,22 @@ if [ -n "$ref" ]; then
     sleep 3; shot 05_connexion dialog
     $M call keyboard_press '{"keys":"Escape"}' > /dev/null 2>&1 || true
 fi
+
+# Assistant de démarrage : choix de l'imprimante par marque
+ref=$(grep -oE '\[m[0-9]+\] menu_item "Setup Wizard"' "$OUT/arbre.txt" | grep -oE 'm[0-9]+' | head -1)
+if [ -n "$ref" ]; then
+    $M call widget_click "{\"target\":\"$ref\"}" > "$OUT/clic_assistant.json" 2>&1 || true
+    sleep 8; shot 06_assistant_1 dialog
+    for etape in 2 3 4; do
+        $M call widget_list '{"target":"dialog","include_imgui":false,"include_web":true}' > "$OUT/assistant_$etape.txt" 2>&1 || true
+        r=$(grep -iE '"(Next|Suivant)"' "$OUT/assistant_$etape.txt" | grep -oE '\[[a-z]*[0-9]+\]' | head -1 | tr -d '[]')
+        [ -n "$r" ] || break
+        $M call widget_click "{\"target\":\"$r\"}" > /dev/null 2>&1 || true
+        sleep 4; shot "06_assistant_$etape" dialog
+    done
+    $M call keyboard_press '{"keys":"Escape"}' > /dev/null 2>&1 || true
+    sleep 2
+fi
 $M call preferences_set '{"values":{"apslicer_accent":"#7C3AED","apslicer_text_color":"#1E3A8A","apslicer_bg_color":"#FFF4E0"}}' > "$OUT/couleur.json" 2>&1 || true
 $M call window_open '{"window":"preferences"}' || true
 sleep 3; shot 03_preferences dialog
