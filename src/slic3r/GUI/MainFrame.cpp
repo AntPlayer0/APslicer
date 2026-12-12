@@ -1626,8 +1626,10 @@ void MainFrame::init_tabpanel() {
         if (m_param_dialog != nullptr && (m_tabpanel->GetSelectedPageName() == "apslicer_filament" || m_tabpanel->GetSelectedPageName() == "apslicer_printer"))
             if (Tab* t = wxGetApp().get_tab(m_tabpanel->GetSelectedPageName() == "apslicer_filament" ? Preset::TYPE_FILAMENT : Preset::TYPE_PRINTER))
             { m_param_dialog->panel()->set_active_tab(t);
-                t->restore_last_select_item(); } // APslicer : première catégorie affichée
+                t->restore_last_select_item(); m_param_dialog->panel()->OnActivate(); } // APslicer : première catégorie affichée
         m_last_selected_tab = m_tabpanel->GetSelectedPageName();
+        if (m_last_selected_tab == "apslicer_print_settings" && m_param_panel != nullptr)
+            m_param_panel->OnActivate(); // APslicer
         if (panel == m_plater) {
             if (m_last_selected_tab == TAB_ID_PREPARE) {
                 wxPostEvent(m_plater, SimpleEvent(EVT_GLVIEWTOOLBAR_3D));
@@ -2048,6 +2050,9 @@ void MainFrame::add_created_tab(Tab* panel,  const std::string& bmp_name /*= ""*
 
 bool MainFrame::is_active_and_shown_tab(wxPanel* panel)
 {
+    // APslicer : pages « Réglages d impression », « Filaments » et « Imprimantes »
+    if (m_tabpanel != nullptr && panel != nullptr && m_tabpanel->GetCurrentPage() == panel)
+        return true;
     if (panel == m_param_panel)
         panel = m_plater;
     else

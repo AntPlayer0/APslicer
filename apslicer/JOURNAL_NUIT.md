@@ -29,3 +29,5 @@
 - Captures : panneau à droite avec réglages rapides et liste des objets OK ; page Réglages d'impression OK.
 - Bug trouvé : pages Filaments et Imprimantes vides (aucune catégorie choisie) → corrigé (première catégorie affichée).
 - Ajout : chaque version de test lance maintenant aussi les tests unitaires et la découpe de toutes les imprimantes.
+- Run 48904864745 : Windows OK, Linux OK, tests unitaires OK, découpe 2315/2315 imprimantes OK.
+- Captures : pages Filaments / Imprimantes toujours vides (catégorie choisie mais réglages pas construits : Orca ne les construit que si l'ancienne fenêtre est ouverte) → corrigé (la page affichée dans son onglet compte comme ouverte).

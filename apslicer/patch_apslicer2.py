@@ -213,3 +213,16 @@ def appliquer(patch):
         (re.compile(r'                m_param_dialog->panel\(\)->set_active_tab\(t\);\n(?!                t->restore)'),
          '            { m_param_dialog->panel()->set_active_tab(t);\n                t->restore_last_select_item(); } // APslicer : première catégorie affichée\n'),
     ])
+
+    # une page de réglages affichée dans son propre onglet compte comme affichée (sinon ses réglages ne sont jamais construits)
+    patch('src/slic3r/GUI/MainFrame.cpp', [
+        (re.compile(r'(bool MainFrame::is_active_and_shown_tab\(wxPanel\* panel\)\n\{\n)(?!    // APslicer)'),
+         r'\1    // APslicer : pages « Réglages d impression », « Filaments » et « Imprimantes »\n'
+         r'    if (m_tabpanel != nullptr && panel != nullptr && m_tabpanel->GetCurrentPage() == panel)\n'
+         r'        return true;\n'),
+        (re.compile(r'                t->restore_last_select_item\(\); \}(?= // APslicer : premi)'),
+         '                t->restore_last_select_item(); m_param_dialog->panel()->OnActivate(); }'),
+        (re.compile(r'(        m_last_selected_tab = m_tabpanel->GetSelectedPageName\(\);\n)(?!        if \(m_last_selected_tab == "apslicer_print_settings")'),
+         r'\1        if (m_last_selected_tab == "apslicer_print_settings" && m_param_panel != nullptr)\n'
+         r'            m_param_panel->OnActivate(); // APslicer\n'),
+    ])
