@@ -49,6 +49,22 @@ for t in apslicer_print_settings:30_page_reglages_impression apslicer_filament:3
     sleep 3; shot "${t##*:}"
 done
 $M call view_set '{"tab":"prepare"}' > /dev/null 2>&1 || true
+
+# Fenêtre de connexion de l'imprimante (Wi-Fi / câble)
+$M call widget_list '{"target":"main","include_imgui":false,"include_web":false}' > "$OUT/arbre.txt" 2>&1 || true
+ref=$(python3 - "$OUT/arbre.txt" <<'PY'
+import re, sys
+for line in open(sys.argv[1], encoding='utf-8', errors='ignore'):
+    if re.search(r'connect|Connexion|network', line, re.I) and not re.search(r'Device|Appareil', line):
+        m = re.search(r'\b(?:ref|@)[=: ]*"?([A-Za-z0-9_:#.-]+)', line) or re.search(r'\[([A-Za-z0-9_:#.-]+)\]', line)
+        if m: print(m.group(1)); break
+PY
+)
+if [ -n "$ref" ]; then
+    $M call widget_click "{\"target\":\"$ref\"}" > "$OUT/clic_connexion.json" 2>&1 || true
+    sleep 3; shot 05_connexion dialog
+    $M call keyboard_press '{"keys":"Escape"}' > /dev/null 2>&1 || true
+fi
 $M call preferences_set '{"values":{"apslicer_accent":"#7C3AED","apslicer_text_color":"#1E3A8A","apslicer_bg_color":"#FFF4E0"}}' > "$OUT/couleur.json" 2>&1 || true
 $M call window_open '{"window":"preferences"}' || true
 sleep 3; shot 03_preferences dialog
