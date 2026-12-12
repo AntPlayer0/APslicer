@@ -195,11 +195,12 @@ void StateColor::SetDarkMode(bool dark) { gDarkMode = dark; }
 
 inline wxColour darkModeColorFor2(wxColour const &color)
 {
+    // APslicer texte et fond : la couleur choisie par l'utilisateur remplace celle d'origine
     if (!gDarkMode)
-        return color;
+        return ::aptheme::user_colour_for(color);
     auto iter = gDarkColors.find(color);
-    if (iter != gDarkColors.end()) return iter->second;
-    return color;
+    if (iter != gDarkColors.end()) return ::aptheme::user_colour_for(iter->second);
+    return ::aptheme::user_colour_for(color);
 }
 
 std::map<wxColour, wxColour> revert(std::map<wxColour, wxColour> const & map)

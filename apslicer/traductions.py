@@ -96,6 +96,12 @@ AJOUTS_FR = {
     'Drop the parts on the plate': 'Poser les parties sur le plateau',
     'What to do when an object split to objects has parts above the plate.': 'Que faire quand un objet séparé en objets a des parties au-dessus du plateau.',
     'Main colour (#RRGGBB)': 'Couleur principale (#RRGGBB)',
+    'Text colour (#RRGGBB)': 'Couleur du texte (#RRGGBB)',
+    'Colour of the text in the windows and panels, for example #1E1E1E. Leave empty for the default colour.':
+        "Couleur du texte dans les fenêtres et les panneaux, par exemple #1E1E1E. Laisse vide pour la couleur d'origine.",
+    'Background colour (#RRGGBB)': 'Couleur du fond (#RRGGBB)',
+    'Colour of the background of the windows and panels, for example #FAF7F2. Leave empty for the default colour.':
+        "Couleur du fond des fenêtres et des panneaux, par exemple #FAF7F2. Laisse vide pour la couleur d'origine.",
     'Colour of the buttons, highlights and icons, for example #E8590C (orange), #7C3AED (purple) or #16A34A (green). Leave empty for the default colour.':
         'Couleur des boutons, des surlignages et des icônes, par exemple #E8590C (orange), #7C3AED (violet) ou #16A34A (vert). Laisse vide pour la couleur d\'origine.',
 }

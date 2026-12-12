@@ -76,6 +76,49 @@ inline unsigned long hexl(int i)
     std::sscanf(shade(i) + 1, "%02x%02x%02x", &r, &g, &b);
     return (r << 16) | (g << 8) | b;
 }
+// Couleurs du texte et du fond choisies par l'utilisateur (Préférences > Apparence).
+// Vide = couleurs d'origine. Elles remplacent les teintes de texte et de fond de fenêtre
+// des deux modes (clair et sombre) partout où l'interface passe par StateColor.
+struct UserColours
+{
+    bool     has_text = false, has_bg = false;
+    wxColour text, bg;
+};
+
+inline UserColours& user_colours()
+{
+    static UserColours u;
+    return u;
+}
+
+inline void set_user_colours(const std::string& text, const std::string& bg)
+{
+    auto ok = [](const std::string& h) { return h.size() == 7 && h[0] == '#' && wxColour(h).IsOk(); };
+    UserColours& u = user_colours();
+    u.has_text = ok(text);
+    u.has_bg   = ok(bg);
+    if (u.has_text) u.text = wxColour(text);
+    if (u.has_bg) u.bg = wxColour(bg);
+}
+
+// Remplace une teinte de texte ou de fond d'origine (déjà passée en mode sombre si besoin) par celle de l'utilisateur.
+inline wxColour user_colour_for(const wxColour& c)
+{
+    const UserColours& u = user_colours();
+    if ((!u.has_text && !u.has_bg) || !c.IsOk() || c.Alpha() != wxALPHA_OPAQUE) return c;
+    const unsigned long rgb = (unsigned long) (c.Red() << 16 | c.Green() << 8 | c.Blue());
+    switch (rgb) {
+    // fonds de fenêtre : clair, puis sombre
+    case 0xFFFFFF: case 0xFEFFFF: case 0x2D2D31: case 0x242428:
+        return u.has_bg ? u.bg : c;
+    // textes : clair, puis sombre
+    case 0x363636: case 0x262E30: case 0x000000: case 0x323A3D: case 0x323A3C: case 0x303A3C:
+    case 0xB2B3B5: case 0xEFEFF0: case 0xFFFFFE: case 0xE5E5E4: case 0xE5E5E6: case 0xE5E5E5:
+        return u.has_text ? u.text : c;
+    default: return c;
+    }
+}
+
 inline float        rf() { return palette().r / 255.f; }
 inline float        gf() { return palette().g / 255.f; }
 inline float        bf() { return palette().b / 255.f; }

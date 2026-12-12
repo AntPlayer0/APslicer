@@ -2265,6 +2265,8 @@ wxBoxSizer* PreferencesDialog::create_own_row(wxFlexGridSizer* g_sizer, const Op
         return create_item_mcp_port(label, tooltip);
     if (p.key == "backup_switch")
         return create_item_backup(label, tooltip);
+    if (p.key == "apslicer_text_color" || p.key == "apslicer_bg_color") // APslicer texte et fond
+        return create_item_input(label, "", tooltip, p.key, [](wxString) {});
     if (p.key == "apslicer_plate_color") // APslicer plateau
         return create_item_input(label, "", tooltip, p.key, [](wxString) {});
     if (p.key == "apslicer_accent") // APslicer couleur

@@ -4739,6 +4739,12 @@ void GUI_App::init_label_colours()
     m_color_label_default = wxSystemSettings::GetColour(wxSYS_COLOUR_WINDOWTEXT);
 #endif
     m_color_window_default          = is_dark_mode ? wxColour(43, 43, 43)   : wxSystemSettings::GetColour(wxSYS_COLOUR_WINDOW);
+    // APslicer texte et fond : couleurs choisies dans les Paramètres (Apparence)
+    if (app_config != nullptr) {
+        ::aptheme::set_user_colours(app_config->get("apslicer_text_color"), app_config->get("apslicer_bg_color"));
+        if (::aptheme::user_colours().has_text) m_color_label_default = ::aptheme::user_colours().text;
+        if (::aptheme::user_colours().has_bg) m_color_window_default = ::aptheme::user_colours().bg;
+    }
     StateColor::SetDarkMode(is_dark_mode);
 }
 

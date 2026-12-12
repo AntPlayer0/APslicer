@@ -31,4 +31,56 @@ def appliquer(patch):
          r'\1    if (p.key == "apslicer_plate_color") // APslicer plateau\n'
          r'        return create_item_input(label, "", tooltip, p.key, [](wxString) {});\n\2')])
     patch('tests/slic3rutils/test_operations.cpp', [
-        ('SETTING_USE_ENCRYPTED_TOKEN_FILE, "apslicer_accent"};', 'SETTING_USE_ENCRYPTED_TOKEN_FILE, "apslicer_accent", "apslicer_plate_color"};')])
+        ('SETTING_USE_ENCRYPTED_TOKEN_FILE, "apslicer_accent"};', 'SETTING_USE_ENCRYPTED_TOKEN_FILE, "apslicer_accent", "apslicer_plate_color"};'),
+        ('"apslicer_accent", "apslicer_plate_color"};', '"apslicer_accent", "apslicer_plate_color", "apslicer_text_color", "apslicer_bg_color"};')])
+    texte_fond(patch)
+
+
+TEXTE_FOND_PREF = r'''\1    // APslicer texte et fond : couleurs du texte et du fond de l interface
+    Preference& text_colour = t.text("apslicer_text_color", L("Text colour (#RRGGBB)"),
+        {L("Colour of the text in the windows and panels, for example #1E1E1E. Leave empty for the default colour.")});
+    text_colour.own_row = true;
+    text_colour.note = L("(Requires restart)");
+    text_colour.restart_needed = true;
+    Preference& bg_colour = t.text("apslicer_bg_color", L("Background colour (#RRGGBB)"),
+        {L("Colour of the background of the windows and panels, for example #FAF7F2. Leave empty for the default colour.")});
+    bg_colour.own_row = true;
+    bg_colour.note = L("(Requires restart)");
+    bg_colour.restart_needed = true;
+'''
+
+
+def texte_fond(patch):
+    """Couleurs du texte et du fond choisies dans les Paramètres (Apparence), voir APslicerTheme.hpp."""
+    patch('src/slic3r/GUI/Operations/PreferenceOps.cpp', [
+        (re.compile(r'(    plate\.restart_needed = true;\n)(?!    // APslicer texte et fond)'), TEXTE_FOND_PREF)])
+    patch('src/slic3r/GUI/Preferences.cpp', [
+        (re.compile(r'\A(?![\s\S]*apslicer_text_color)([\s\S]*?\n)(    if \(p\.key == "apslicer_plate_color"\) // APslicer plateau\n)'),
+         r'\1    if (p.key == "apslicer_text_color" || p.key == "apslicer_bg_color") // APslicer texte et fond\n'
+         r'        return create_item_input(label, "", tooltip, p.key, [](wxString) {});\n\2')])
+    patch('src/slic3r/GUI/Widgets/StateColor.cpp', [
+        ('''inline wxColour darkModeColorFor2(wxColour const &color)
+{
+    if (!gDarkMode)
+        return color;
+    auto iter = gDarkColors.find(color);
+    if (iter != gDarkColors.end()) return iter->second;
+    return color;
+}''', '''inline wxColour darkModeColorFor2(wxColour const &color)
+{
+    // APslicer texte et fond : la couleur choisie par l'utilisateur remplace celle d'origine
+    if (!gDarkMode)
+        return ::aptheme::user_colour_for(color);
+    auto iter = gDarkColors.find(color);
+    if (iter != gDarkColors.end()) return ::aptheme::user_colour_for(iter->second);
+    return ::aptheme::user_colour_for(color);
+}''')])
+    patch('src/slic3r/GUI/GUI_App.cpp', [
+        (re.compile(r'(    m_color_window_default          = is_dark_mode \? wxColour\(43, 43, 43\)   : wxSystemSettings::GetColour\(wxSYS_COLOUR_WINDOW\);\n)(?!    // APslicer texte et fond)'),
+         r'\1    // APslicer texte et fond : couleurs choisies dans les Paramètres (Apparence)\n'
+         r'    if (app_config != nullptr) {\n'
+         r'        ::aptheme::set_user_colours(app_config->get("apslicer_text_color"), app_config->get("apslicer_bg_color"));\n'
+         r'        if (::aptheme::user_colours().has_text) m_color_label_default = ::aptheme::user_colours().text;\n'
+         r'        if (::aptheme::user_colours().has_bg) m_color_window_default = ::aptheme::user_colours().bg;\n'
+         r'    }\n')])
+

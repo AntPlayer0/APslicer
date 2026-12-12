@@ -49,14 +49,14 @@ for t in apslicer_print_settings:30_page_reglages_impression apslicer_filament:3
     sleep 3; shot "${t##*:}"
 done
 $M call view_set '{"tab":"prepare"}' > /dev/null 2>&1 || true
-$M call preferences_set '{"values":{"apslicer_accent":"#7C3AED"}}' > "$OUT/couleur.json" 2>&1 || true
+$M call preferences_set '{"values":{"apslicer_accent":"#7C3AED","apslicer_text_color":"#1E3A8A","apslicer_bg_color":"#FFF4E0"}}' > "$OUT/couleur.json" 2>&1 || true
 $M call window_open '{"window":"preferences"}' || true
 sleep 3; shot 03_preferences dialog
 $M call preferences_get > "$OUT/preferences.json" || true
 $M call window_list > "$OUT/fenetres.json" || true
 $M stop || true
 
-# 2e lancement : la couleur violette choisie doit s'appliquer
+# 2e lancement : la couleur violette, le texte bleu foncé et le fond crème choisis doivent s'appliquer
 $M launch --xvfb --bin "$BIN" --datadir "$D" -- || exit 0
 $M call window_set '{"width":1600,"height":950}' || true
 $M call project_import "{\"paths\":[\"$BENCHY\"]}" --wait || true
