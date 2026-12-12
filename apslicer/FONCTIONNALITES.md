@@ -22,6 +22,7 @@ Version principale de travail : branche `apslicer-2` (Windows seulement pour les
 14. ✅ Chaque imprimante a son plateau : vrai plateau des slicers (Creality, Bambu, Prusa, Voron…), 348 vrais plateaux repris de Cura, et pour les autres une plaque aux bonnes dimensions (languette, disque pour les delta) avec le nom de la marque.
 15. ✅ Source des images écrite en petit.
 16. ✅ Version Klipper.
+— ✅ « Mon imprimante est modifiée » (bouton crayon) : extrudeur direct drive / bowden, firmware Klipper / Marlin 2 / RepRapFirmware, palpeur ajouté, diamètre de buse → réglages adaptés et enregistrés comme nouvelle imprimante.
 17. ✅ « Imprimante manquante » (Aide).
 — ✅ Choix de l'imprimante par marque : une catégorie par marque à gauche (≈ 280 marques), « Toutes les marques », clic = seulement cette marque.
 

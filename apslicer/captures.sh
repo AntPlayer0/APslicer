@@ -66,6 +66,15 @@ if [ -n "$ref" ]; then
     $M call keyboard_press '{"keys":"Escape"}' > /dev/null 2>&1 || true
 fi
 
+
+# Fenêtre « Mon imprimante est modifiée »
+ref=$(grep -E 'button "My printer is modified"' "$OUT/arbre.txt" | grep -oE '\[w[0-9]+\]' | head -1 | tr -d '[]')
+if [ -n "$ref" ]; then
+    $M call widget_click "{\"target\":\"$ref\"}" > /dev/null 2>&1 || true
+    sleep 3; shot 09_imprimante_modifiee dialog
+    $M call keyboard_press '{"keys":"Escape"}' > /dev/null 2>&1 || true
+fi
+
 # Assistant de démarrage : choix de l'imprimante par marque
 ref=$(grep -oE '\[m[0-9]+\] menu_item "Setup Wizard"' "$OUT/arbre.txt" | grep -oE 'm[0-9]+' | head -1)
 if [ -n "$ref" ]; then

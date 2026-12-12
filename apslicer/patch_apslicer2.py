@@ -17,6 +17,20 @@ AIDE = r'''\1    // APslicer : faire évoluer le logiciel avec la communauté (p
 '''
 
 FR = {
+    'My printer is modified': 'Mon imprimante est modifiée',
+    'Tell APslicer what you changed on your printer. The settings adapt and are saved as a new printer, the original one is kept.': "Dis à APslicer ce que tu as changé sur ton imprimante. Les réglages s'adaptent et sont enregistrés comme une nouvelle imprimante ; l'originale est gardée.",
+    'Extruder:': 'Extrudeur :',
+    'Original (unchanged)': "D'origine (inchangé)",
+    'Firmware:': 'Firmware :',
+    'Automatic bed levelling probe (BLTouch, CR Touch…):': 'Palpeur de nivellement automatique (BLTouch, CR Touch…) :',
+    'Added': 'Ajouté',
+    'Nozzle diameter:': 'Diamètre de la buse :',
+    'Direct drive: retraction 0.8 mm at 40 mm/s.': 'Direct drive : rétraction de 0,8 mm à 40 mm/s.',
+    'Bowden: retraction 5 mm at 45 mm/s.': 'Bowden : rétraction de 5 mm à 45 mm/s.',
+    'Firmware changed.': 'Firmware changé.',
+    'Automatic levelling added after homing.': 'Nivellement automatique ajouté après la mise à zéro.',
+    'Nozzle %1% mm: layer heights from %2% to %3% mm.': 'Buse de %1% mm : hauteurs de couche de %2% à %3% mm.',
+    'Saved as "%1%".': 'Enregistrée sous « %1% ».',
     'Plate takes the colour of the first filament': 'Le plateau prend la couleur du 1er filament',
     'The plate in the 3D view takes the colour of the first filament. Useful with multicolour printers.': 'Le plateau de la vue 3D prend la couleur du premier filament. Pratique avec les imprimantes multicolores.',
     'All brands': 'Toutes les marques',
@@ -354,4 +368,19 @@ def appliquer(patch):
          r'    s += std::string("html:root[data-orca-theme=\\"light\\"],html:root:not([data-orca-theme]){")\n'
          r'         + "--checked-bg:" + ::aptheme::shade(6) + ";--focus-bg:" + ::aptheme::shade(8) + ";}";\n'
          r'    s += std::string("html:root[data-orca-theme=\\"dark\\"]{--main-color:") + ::aptheme::shade(1) + ";}";\n'),
+    ])
+
+    # « Mon imprimante est modifiée » : bouton crayon à côté de la connexion
+    patch('src/slic3r/GUI/Plater.cpp', [
+        (re.compile(r'\A(?![\s\S]*#include "APslicerMods\.hpp")([\s\S]*?#include "APslicerQuick\.hpp"\n)'), r'\1#include "APslicerMods.hpp"\n'),
+        (re.compile(r'\A(?![\s\S]*apsl_mods)([\s\S]*?            PhysicalPrinterDialog dlg\(this->GetParent\(\)\);\n            dlg\.ShowModal\(\);\n        \}\);\n)'),
+         r'\1\n        // APslicer : « Mon imprimante est modifiée » (extrudeur, firmware, palpeur, buse)\n'
+         r'        auto* apsl_mods = new ScalableButton(p->m_panel_printer_title, wxID_ANY, "edit");\n'
+         r'        apsl_mods->SetToolTip(_L("My printer is modified"));\n'
+         r'        apsl_mods->Bind(wxEVT_BUTTON, [this](wxCommandEvent&) {\n'
+         r'            ApslicerModsDialog dlg(this->GetParent());\n'
+         r'            dlg.ShowModal();\n'
+         r'        });\n'),
+        (re.compile(r'\A(?![\s\S]*h_sizer_title->Add\(apsl_mods)([\s\S]*?)(        h_sizer_title->Add\(p->m_printer_connect , 0)'),
+         r'\1        h_sizer_title->Add(apsl_mods, 0, wxALIGN_CENTER | wxRIGHT, FromDIP(SidebarProps::WideSpacing())); // APslicer\n\2'),
     ])

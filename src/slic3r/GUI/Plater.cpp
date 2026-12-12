@@ -271,6 +271,7 @@
 #include "BitmapCache.hpp"
 #include "ParamsDialog.hpp"
 #include "APslicerQuick.hpp"
+#include "APslicerMods.hpp"
 #include "ImageDPIFrame.hpp"
 #include "Widgets/Label.hpp"
 #include "Widgets/RadioGroup.hpp"
@@ -2879,6 +2880,14 @@ Sidebar::Sidebar(Plater *parent)
             dlg.ShowModal();
         });
 
+        // APslicer : « Mon imprimante est modifiée » (extrudeur, firmware, palpeur, buse)
+        auto* apsl_mods = new ScalableButton(p->m_panel_printer_title, wxID_ANY, "edit");
+        apsl_mods->SetToolTip(_L("My printer is modified"));
+        apsl_mods->Bind(wxEVT_BUTTON, [this](wxCommandEvent&) {
+            ApslicerModsDialog dlg(this->GetParent());
+            dlg.ShowModal();
+        });
+
         // ORCA use sync button on titlebar
         p->m_printer_bbl_sync = new ScalableButton(p->m_panel_printer_title, wxID_ANY, "printer_sync_not");
         p->m_printer_bbl_sync->SetToolTip(_L("Synchronize nozzle information and the number of AMS"));
@@ -2899,6 +2908,7 @@ Sidebar::Sidebar(Plater *parent)
         h_sizer_title->AddSpacer(FromDIP(SidebarProps::ElementSpacing()));
         h_sizer_title->Add(p->m_text_printer_settings, 1, wxALIGN_CENTER | wxRIGHT, FromDIP(SidebarProps::WideSpacing()));
         //h_sizer_title->AddStretchSpacer();
+        h_sizer_title->Add(apsl_mods, 0, wxALIGN_CENTER | wxRIGHT, FromDIP(SidebarProps::WideSpacing())); // APslicer
         h_sizer_title->Add(p->m_printer_connect , 0, wxALIGN_CENTER | wxRIGHT, FromDIP(SidebarProps::WideSpacing())); // used larger margin to prevent accidental clicks
         h_sizer_title->Add(p->m_printer_bbl_sync, 0, wxALIGN_CENTER | wxRIGHT, FromDIP(SidebarProps::WideSpacing())); // used larger margin to prevent accidental clicks
         h_sizer_title->Add(p->m_printer_setting, 0, wxALIGN_CENTER);

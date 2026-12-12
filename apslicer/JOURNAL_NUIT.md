@@ -84,3 +84,4 @@
 - Run 48973225906 : tout vert (Windows, Linux, tests unitaires, découpe 2315/2315). Captures : plateau 3DTech (Cura) et plateau Anet (forme + nom) OK. Brouillon mis à jour.
 - Pages web (accueil, assistant, etc.) : la couleur choisie remplace le turquoise d'origine (variables de couleur injectées par APslicer).
 - Run 48975176165 : tout vert (Windows, Linux, tests unitaires, découpe 2315/2315). Brouillon mis à jour.
+- « Mon imprimante est modifiée » : bouton crayon dans le panneau Imprimante ; extrudeur, firmware, palpeur, buse → réglages adaptés (rétraction, type d'extrudeur, G29 après G28, hauteurs de couche selon la buse) et enregistrés sous « … (modifiée) ».
