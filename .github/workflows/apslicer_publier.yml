@@ -72,7 +72,10 @@ jobs:
           V=$(cat apslicer/VERSION)
           # Si la version existe déjà (créée à la main sur GitHub), on y ajoute les fichiers.
           # version déjà là (publiée ou brouillon) : on remplace les fichiers et le texte
-          ID=$(gh api "repos/${{ github.repository }}/releases" --jq ".[] | select(.tag_name==\"v$V\") | .id" | head -1)
+          # un brouillon n'a pas toujours le bon nom d'étiquette : on le cherche aussi par son titre, et on ne garde que le plus récent
+          IDS=$(gh api "repos/${{ github.repository }}/releases" --jq ".[] | select(.tag_name==\"v$V\" or (.draft and (.name | startswith(\"APslicer $V\")))) | .id")
+          ID=$(echo "$IDS" | head -1)
+          for autre in $(echo "$IDS" | tail -n +2); do gh api -X DELETE "repos/${{ github.repository }}/releases/$autre"; done
           if [ -n "$ID" ]; then
             for f in out/*; do
               old=$(gh api "repos/${{ github.repository }}/releases/$ID/assets" --jq ".[] | select(.name==\"$(basename "$f")\") | .id")
