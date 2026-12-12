@@ -1625,7 +1625,8 @@ void MainFrame::init_tabpanel() {
             m_param_dialog->Close();
         if (m_param_dialog != nullptr && (m_tabpanel->GetSelectedPageName() == "apslicer_filament" || m_tabpanel->GetSelectedPageName() == "apslicer_printer"))
             if (Tab* t = wxGetApp().get_tab(m_tabpanel->GetSelectedPageName() == "apslicer_filament" ? Preset::TYPE_FILAMENT : Preset::TYPE_PRINTER))
-                m_param_dialog->panel()->set_active_tab(t);
+            { m_param_dialog->panel()->set_active_tab(t);
+                t->restore_last_select_item(); } // APslicer : première catégorie affichée
         m_last_selected_tab = m_tabpanel->GetSelectedPageName();
         if (panel == m_plater) {
             if (m_last_selected_tab == TAB_ID_PREPARE) {

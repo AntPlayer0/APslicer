@@ -207,3 +207,9 @@ def appliquer(patch):
          r'\1    show = true; // APslicer : la liste des objets reste toujours affichée (comme PrusaSlicer)\n'),
         (re.compile(r'    p->m_object_list->Hide\(\);\n    p->m_search_bar->Hide\(\);\n'), ''),
     ])
+
+    # pages Filaments / Imprimantes : afficher tout de suite la première catégorie (sinon la page reste vide)
+    patch('src/slic3r/GUI/MainFrame.cpp', [
+        (re.compile(r'                m_param_dialog->panel\(\)->set_active_tab\(t\);\n(?!                t->restore)'),
+         '            { m_param_dialog->panel()->set_active_tab(t);\n                t->restore_last_select_item(); } // APslicer : première catégorie affichée\n'),
+    ])

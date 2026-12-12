@@ -20,3 +20,12 @@
 - Captures du run 48890037014 : panneau à droite OK, onglets « Print settings / Filaments / Printers » en haut OK. Problème vu : sous « Process » le panneau était vide → la liste des objets reste maintenant toujours affichée (comme Prusa).
 - Captures : ajout des pages Réglages d'impression / Filaments / Imprimantes / Modèles.
 - Nouvelle version de test lancée (réglages rapides, liste des objets, 3 images corrigées).
+
+## 12/12 ~02h20 (Paris) — vérification complète demandée par Antho
+- Code : aucun ajout APslicer en double (marqueurs comptés, comparaison avec OrcaSlicer d'origine) ; patchs rejouables (2e passage = 31 fichiers).
+- Réglages : aucun réglage ni préférence APslicer en double ; traductions FR sans doublon, catalogue fr.po valide.
+- Imprimantes : 1576 modèles, 0 doublon entre marques ; contrôle officiel des profils : 73 marques, 0 erreur, 0 avertissement.
+- Compilation Windows + Linux du run 48902030377 : OK.
+- Captures : panneau à droite avec réglages rapides et liste des objets OK ; page Réglages d'impression OK.
+- Bug trouvé : pages Filaments et Imprimantes vides (aucune catégorie choisie) → corrigé (première catégorie affichée).
+- Ajout : chaque version de test lance maintenant aussi les tests unitaires et la découpe de toutes les imprimantes.
