@@ -157,8 +157,12 @@ for n in noms:
                   [x for x in lignes if re.search(r'error|invalid|exception|failed|cannot|not ', x, re.I)]
             resultats[n] = {'ok': False, 'problemes': [f'découpe impossible (code {code}) : ' + (err[-1].strip()[:200] if err else log.strip()[-200:])]}
         else:
-            prob = analyse(open(gc[0], encoding='utf-8', errors='replace').read(), m)
+            texte = open(gc[0], encoding='utf-8', errors='replace').read()
+            prob = analyse(texte, m)
             resultats[n] = {'ok': not prob, 'problemes': prob}
+            # durée estimée du cube de 20 mm (promesse : rapide et propre par défaut)
+            t = re.search(r'estimated printing time[^=\n]*=\s*([^\n]+)', texte) or re.search(r'total estimated time:\s*([^;\n]+)', texte)
+            if t: resultats[n]['duree'] = t.group(1).strip()
     exc = next((v for k, v in EXCEPTIONS.items() if n.startswith(k)), None)
     if exc and not resultats[n]['ok'] and not any('découpe impossible' in x for x in resultats[n]['problemes']):
         resultats[n] = {'ok': True, 'problemes': [], 'note': exc}
@@ -168,7 +172,7 @@ for n in noms:
             print('----- détail de l\'erreur -----\n' + log[-3000:] + '\n-----', flush=True)
             globals()['details_vus'] = details_vus + 1
     etat = 'OK ' if resultats[n]['ok'] else 'ERR'
-    print(f"{etat} {n} | {'; '.join(dict.fromkeys(resultats[n]['problemes']))}", flush=True)
+    print(f"{etat} {n} | {resultats[n].get('duree', '?')} | {'; '.join(dict.fromkeys(resultats[n]['problemes']))}", flush=True)
 
 json.dump(resultats, open(os.path.join(OUT, f'resultats_{PART}.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 ok = sum(1 for r in resultats.values() if r['ok'])
