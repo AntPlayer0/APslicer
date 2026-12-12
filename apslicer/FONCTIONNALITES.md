@@ -23,6 +23,7 @@ Version principale de travail : branche `apslicer-2` (Windows seulement pour les
 15. ✅ Source des images écrite en petit.
 16. ✅ Version Klipper.
 17. ✅ « Imprimante manquante » (Aide).
+— ✅ Choix de l'imprimante par marque : une catégorie par marque à gauche (≈ 280 marques), « Toutes les marques », clic = seulement cette marque.
 
 ## Écran et couleurs
 18. ✅ Simple / Avancé / Expert.
@@ -30,7 +31,7 @@ Version principale de travail : branche `apslicer-2` (Windows seulement pour les
 20. ✅ Pages de réglages grandes (onglets en page entière).
 21. ✅ Nom du plateau caché par défaut.
 22. ✅ Numéro du plateau et boîte d'infos à ta couleur.
-23–26. ✅ Couleur principale, du plateau, du texte, du fond.
+23–26. ✅ Couleur principale, du plateau, du texte, du fond. Option : plateau à la couleur du 1er filament (multicolore).
 27. ⏸ Page d'accueil refaite (interface plus tard).
 
 ## Fonctions

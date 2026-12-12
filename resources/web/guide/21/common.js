@@ -67,6 +67,18 @@ function HandleStudio( pVal )
 	}
 }
 
+// APslicer : une catégorie par marque (les imprimantes APslicer sont rangées dans la marque de leur fabricant)
+let MarquesConnues = {};
+function MarqueDe(m)
+{
+	if (m['vendor'] !== "APslicer" || !m['family'])
+		return m['vendor'];
+	let f = m['family'];
+	if (f.toLowerCase() === "bambu lab")
+		return "BBL";
+	return MarquesConnues[f.toLowerCase()] || f;
+}
+
 function HandleModelList( pVal )
 {
 	if( !pVal.hasOwnProperty("model") )
@@ -75,7 +87,9 @@ function HandleModelList( pVal )
 	pModel=pVal['model'];
 
 	// ORCA ensure list correctly ordered
-	pModel = pModel.sort((a, b)=>(a["vendor"].localeCompare(b["vendor"])))
+	MarquesConnues = {};
+	pModel.forEach(m => { if (m['vendor'] !== "APslicer") MarquesConnues[m['vendor'].toLowerCase()] = m['vendor']; });
+	pModel = pModel.sort((a, b)=>(MarqueDe(a).localeCompare(MarqueDe(b))))
 	pModel = [ // move custom printers to top
 		...pModel.filter(i=>i.vendor === "Custom"),
 		...pModel.filter(i=>i.vendor !== "Custom")
@@ -87,7 +101,7 @@ function HandleModelList( pVal )
 	{
 		let OneModel=pModel[n];
 		
-		let strVendor=OneModel['vendor'];
+		let strVendor=MarqueDe(OneModel); // APslicer : catégorie = marque
 		
 		//Add Vendor Html Node
 		if($(".OneVendorBlock[vendor='"+strVendor+"']").length==0)
@@ -206,8 +220,8 @@ function FilterModelList(keyword) {
 	for (let n = 0; n < nTotal; n++) {
 		let OneModel = pModel[n];
 
-		let strVendor = OneModel['vendor'];
-		let search = (OneModel['name'] + '\0' + strVendor).toLowerCase();
+		let strVendor = MarqueDe(OneModel); // APslicer : catégorie = marque
+		let search = (OneModel['name'] + '\0' + strVendor + '\0' + (OneModel['family'] || '')).toLowerCase();
 
 		if (!kwSplit.every(s => search.includes(s)))
 			continue;
@@ -326,16 +340,22 @@ function CreatePrinterBlock(OneModel)
 }
 
 function scrollToVendor(vendor) {
-	const el = $(".OneVendorBlock[vendor='"+vendor+"']")[0];
-	if (el){
-		document.getElementById('SidebarContainer').setAttribute('open', '0');
-		document.getElementById('Content').scrollTo({top: el.offsetTop, behavior: "smooth"});
+	// APslicer : seulement les imprimantes de la marque choisie (ou toutes)
+	document.getElementById('SidebarContainer').setAttribute('open', '0');
+	$('.SidebarItem').removeClass('SidebarItemChoisi');
+	$(".SidebarItem[vendor='"+vendor+"']").addClass('SidebarItemChoisi');
+	if (vendor === "*")
+		$('.OneVendorBlock').show();
+	else {
+		$('.OneVendorBlock').hide();
+		$(".OneVendorBlock[vendor='"+vendor+"']").show();
 	}
+	document.getElementById('Content').scrollTo({top: 0});
 }
 
 function UpdateSidebarVendors()
 {
-	let SidebarHTML = "";
+	let SidebarHTML = `<div class="SidebarItem SidebarItemChoisi" vendor="*" onclick="scrollToVendor('*')">${T("all_vendors", "All brands")}</div>`; // APslicer
 	$(`.OneVendorBlock`).each((i, el)=>{
 		let vendor = el.getAttribute('vendor');
 		UpdateVendorCheckbox(vendor);
@@ -352,7 +372,7 @@ function ChooseVendor(sVendor) { // automatically selects / unselects all
 	sel ? $cbs.addClass('ModelCheckBoxSelected')
 		: $cbs.removeClass('ModelCheckBoxSelected');
 
-	$cbs.each((i, el)=>{SetModelSelect(sVendor, el.getAttribute('model'), sel)});
+	$cbs.each((i, el)=>{SetModelSelect(el.getAttribute('vendor'), el.getAttribute('model'), sel)}); // APslicer : vrai dossier de l'imprimante
 }
 
 function UpdateVendorCheckbox(sVendor) {

@@ -17,6 +17,9 @@ AIDE = r'''\1    // APslicer : faire évoluer le logiciel avec la communauté (p
 '''
 
 FR = {
+    'Plate takes the colour of the first filament': 'Le plateau prend la couleur du 1er filament',
+    'The plate in the 3D view takes the colour of the first filament. Useful with multicolour printers.': 'Le plateau de la vue 3D prend la couleur du premier filament. Pratique avec les imprimantes multicolores.',
+    'All brands': 'Toutes les marques',
     'The settings of this printer come from a single source (firmware or web search). Check the bed size, the first layer and the retraction before a long print.': "Les réglages de cette imprimante viennent d'une seule source (firmware ou recherche web). Vérifie la taille du plateau, la 1re couche et la rétraction avant une longue impression.",
     'Supports:': 'Supports :',
     'Support on build plate only': 'Sur le plateau uniquement',
@@ -306,4 +309,32 @@ def appliquer(patch):
          r'            if (NotificationManager* notifications = wxGetApp().notification_manager(); notifications != nullptr)\n'
          r'                notifications->push_notification(NotificationType::CustomNotification, NotificationManager::NotificationLevel::WarningNotificationLevel,\n'
          r'                    _u8L("The settings of this printer come from a single source (firmware or web search). Check the bed size, the first layer and the retraction before a long print."));\n'),
+    ])
+
+    # sélection des imprimantes : une catégorie par marque (famille de l imprimante), « Toutes les marques »
+    patch('src/slic3r/GUI/WebGuideDialog.cpp', [
+        (re.compile(r'\A(?![\s\S]*APslicer : la marque de l imprimante)([\s\S]*?            OneModel\["vendor"\]    = strVendor;\n)'),
+         r'\1            OneModel["family"]    = pm.value("family", std::string()); // APslicer : la marque de l imprimante, pour les catégories\n'),
+        (re.compile(r'\A(?![\s\S]*"all_vendors")([\s\S]*?        \{"custom_vendor", _u8L_CONTEXT\("Custom", "Printer vendor"\)\},\n)'),
+         r'\1        {"all_vendors", _u8L("All brands")},\n'),
+    ])
+
+    # Paramètres : le plateau peut prendre la couleur du 1er filament (imprimantes multicolores)
+    patch('src/slic3r/GUI/Operations/PreferenceOps.cpp', [
+        (re.compile(r'\A(?![\s\S]*apslicer_plate_follow_filament)([\s\S]*?    plate\.restart_needed = true;\n)'),
+         r'\1    t.checkbox("apslicer_plate_follow_filament", L("Plate takes the colour of the first filament"),\n'
+         r'               {L("The plate in the 3D view takes the colour of the first filament. Useful with multicolour printers.")});\n'),
+    ])
+    patch('src/slic3r/GUI/Plater.cpp', [
+        (re.compile(r'\A(?![\s\S]*APslicer : plateau à la couleur du filament)([\s\S]*?    switch \(preset_type\) \{\n    case Preset::TYPE_FILAMENT:\n    \{\n)'),
+         r'\1        // APslicer : plateau à la couleur du filament (option des Paramètres)\n'
+         r'        if (wxGetApp().app_config->get_bool("apslicer_plate_follow_filament"))\n'
+         r'            if (const auto* cols = preset_bundle.project_config.option<ConfigOptionStrings>("filament_colour"); cols != nullptr && !cols->values.empty()) {\n'
+         r'                const wxColour c(from_u8(cols->values.front()));\n'
+         r'                if (c.IsOk()) {\n'
+         r'                    const ColorRGBA rgba(c.Red() / 255.f, c.Green() / 255.f, c.Blue() / 255.f, 1.f);\n'
+         r'                    Bed3D::DEFAULT_MODEL_COLOR      = rgba;\n'
+         r'                    Bed3D::DEFAULT_MODEL_COLOR_DARK = rgba;\n'
+         r'                }\n'
+         r'            }\n'),
     ])

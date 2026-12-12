@@ -95,6 +95,7 @@ static json guide_strings()
         {"loading", _u8L("Loading…")},
         // TRN Sidebar entry of the printer selection page for the group of custom (user-defined) printers.
         {"custom_vendor", _u8L_CONTEXT("Custom", "Printer vendor")},
+        {"all_vendors", _u8L("All brands")},
         {"welcome", _u8L("Welcome to Orca Slicer")},
         {"setup_intro", _u8L("Orca Slicer will be set up in several steps. Let's start!")},
         {"get_started", _u8L("Get Started")},
@@ -1387,6 +1388,7 @@ int GuideFrame::LoadProfileFamily(std::string strVendor, std::string strFilePath
 
             OneModel["name"]      = pm["name"];
             OneModel["vendor"]    = strVendor;
+            OneModel["family"]    = pm.value("family", std::string()); // APslicer : la marque de l imprimante, pour les catégories
             std::string NozzleOpt = pm["nozzle_diameter"];
             StringReplace(NozzleOpt, " ", "");
             OneModel["nozzle_diameter"] = NozzleOpt;

@@ -3971,6 +3971,16 @@ void Sidebar::update_presets(Preset::Type preset_type)
     switch (preset_type) {
     case Preset::TYPE_FILAMENT:
     {
+        // APslicer : plateau à la couleur du filament (option des Paramètres)
+        if (wxGetApp().app_config->get_bool("apslicer_plate_follow_filament"))
+            if (const auto* cols = preset_bundle.project_config.option<ConfigOptionStrings>("filament_colour"); cols != nullptr && !cols->values.empty()) {
+                const wxColour c(from_u8(cols->values.front()));
+                if (c.IsOk()) {
+                    const ColorRGBA rgba(c.Red() / 255.f, c.Green() / 255.f, c.Blue() / 255.f, 1.f);
+                    Bed3D::DEFAULT_MODEL_COLOR      = rgba;
+                    Bed3D::DEFAULT_MODEL_COLOR_DARK = rgba;
+                }
+            }
         // BBS
 #if 0
         const size_t extruder_cnt = print_tech != ptFFF ? 1 :

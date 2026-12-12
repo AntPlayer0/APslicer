@@ -169,6 +169,19 @@ std::vector<Preference> build_table()
     bg_colour.own_row = true;
     bg_colour.note = L("(Requires restart)");
     bg_colour.restart_needed = true;
+    t.checkbox("apslicer_plate_follow_filament", L("Plate takes the colour of the first filament"),
+               {L("The plate in the 3D view takes the colour of the first filament. Useful with multicolour printers.")});
+    // APslicer texte et fond : couleurs du texte et du fond de l interface
+    Preference& text_colour = t.text("apslicer_text_color", L("Text colour (#RRGGBB)"),
+        {L("Colour of the text in the windows and panels, for example #1E1E1E. Leave empty for the default colour.")});
+    text_colour.own_row = true;
+    text_colour.note = L("(Requires restart)");
+    text_colour.restart_needed = true;
+    Preference& bg_colour = t.text("apslicer_bg_color", L("Background colour (#RRGGBB)"),
+        {L("Colour of the background of the windows and panels, for example #FAF7F2. Leave empty for the default colour.")});
+    bg_colour.own_row = true;
+    bg_colour.note = L("(Requires restart)");
+    bg_colour.restart_needed = true;
     t.checkbox("single_instance", L("Allow only one OrcaSlicer instance"),
 #if __APPLE__
                {L("On OSX there is always only one instance of app running by default. However it is allowed to run multiple instances "

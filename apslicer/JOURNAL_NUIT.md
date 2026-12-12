@@ -73,3 +73,5 @@
 ## 12/12 ~12h00 (Paris) — tous les points d'un coup
 - Filaments : +269 depuis SpoolmanDB (base libre MIT), ajoutée aux sources ; contrôle des profils 0 erreur.
 - Point 12 : message « réglages à vérifier » quand on choisit une imprimante qui n'a que le firmware ou une recherche web comme source.
+- Choix de l'imprimante : catégories par marque (les imprimantes APslicer rangées dans la marque de leur fabricant, fusionnées avec le dossier de la même marque), « Toutes les marques », clic sur une marque = seulement ses imprimantes.
+- Paramètres : « Le plateau prend la couleur du 1er filament ».
