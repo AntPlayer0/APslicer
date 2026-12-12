@@ -59,3 +59,7 @@
 - Couleurs du texte et du fond au choix : Paramètres > Apparence, « Couleur du texte » et « Couleur du fond » (#RRGGBB, vide = couleurs d'origine), en mode clair et sombre.
 - Run 48951640977 : tout vert (Windows, Linux, tests unitaires, découpe). Captures : texte bleu foncé et fond crème bien appliqués aux champs ; les panneaux gardaient leur blanc → la couleur du fond est maintenant posée aussi sur les panneaux, bandeaux et la liste des objets (run 48954791368 en cours).
 - Run 48954791368 : tout vert (Windows, Linux, tests unitaires, découpe 2315/2315), captures OK (fond appliqué aux panneaux et à la liste des objets). Point final envoyé à Antho.
+
+## 12/12 ~11h30 (Paris) — décision : APslicer 2 = version principale, Windows seulement
+- Liste complète des demandes et état : apslicer/FONCTIONNALITES.md.
+- Fenêtre de connexion : vrai champ « Deuxième adresse (câble ou Wi-Fi) » au lieu d'écrire « a;b ».

@@ -153,6 +153,29 @@ void PhysicalPrinterDialog::build_printhost_settings(ConfigOptionsGroup* m_optgr
     m_optgroup->m_on_change = [this](t_config_option_key opt_key, boost::any value) {
         if (opt_key == "host_type" || opt_key == "printhost_authorization_type")
             this->update();
+        if (opt_key == "print_host" || opt_key == "apslicer_host2") { // APslicer : les deux adresses dans print_host
+            Field* f1 = this->m_optgroup->get_field("print_host");
+            Field* f2 = this->m_optgroup->get_field("apslicer_host2");
+            if (f1 != nullptr && f2 != nullptr) {
+                auto text = [](Field* f) {
+                    const boost::any v = f->get_value();
+                    if (const std::string* s = boost::any_cast<std::string>(&v)) return *s;
+                    if (const wxString* w = boost::any_cast<wxString>(&v)) return into_u8(*w);
+                    return std::string();
+                };
+                std::string a = text(f1), b = text(f2);
+                if (const size_t pos = a.find(";"); pos != std::string::npos) {
+                    b = a.substr(pos + 1);
+                    a = a.substr(0, pos);
+                    boost::trim(a);
+                    boost::trim(b);
+                    f1->set_value(from_u8(a), false);
+                    f2->set_value(from_u8(b), false);
+                }
+                boost::trim(b);
+                m_config->opt_string("print_host") = b.empty() ? a : a + ";" + b;
+            }
+        }
         if (opt_key == "print_host")
             this->update_printhost_buttons();
         if (opt_key == "printhost_port")
@@ -366,6 +389,15 @@ void PhysicalPrinterDialog::build_printhost_settings(ConfigOptionsGroup* m_optgr
     host_line.append_widget(ultimaker_generate_creds);
     host_line.append_widget(print_host_logout);
     m_optgroup->append_line(host_line);
+    { // APslicer : deuxième adresse (câble RJ45 ou Wi-Fi) ; si la première ne répond pas, l autre prend le relais
+        ConfigOptionDef def;
+        def.type    = coString;
+        def.width   = Field::def_width_wider();
+        def.label   = L("Second address (cable or Wi-Fi)");
+        def.tooltip = L("Optional. Another address of the same printer, for example its cable (RJ45) address when the first one is Wi-Fi. If the first address does not answer, APslicer uses this one.");
+        def.set_default_value(new ConfigOptionString(""));
+        m_optgroup->append_single_option_line(Option(def, "apslicer_host2"));
+    }
 
     option = m_optgroup->get_option("print_host_webui");
     option.opt.width = Field::def_width_wider();
@@ -596,6 +628,13 @@ void PhysicalPrinterDialog::update_preset_input() {
 void PhysicalPrinterDialog::update(bool printer_change)
 {
     m_optgroup->reload_config();
+    // APslicer : montrer les deux adresses dans leurs deux champs
+    if (Field* f1 = m_optgroup->get_field("print_host"), *f2 = m_optgroup->get_field("apslicer_host2"); f1 != nullptr && f2 != nullptr) {
+        const std::string h = m_config->opt_string("print_host");
+        const size_t pos = h.find(";");
+        f1->set_value(from_u8(pos == std::string::npos ? h : h.substr(0, pos)), false);
+        f2->set_value(from_u8(pos == std::string::npos ? std::string() : h.substr(pos + 1)), false);
+    }
 
     const PrinterTechnology tech = Preset::printer_technology(*m_config);
     // Only offer the host type selection for FFF, for SLA it's always the SL1 printer (at the moment)

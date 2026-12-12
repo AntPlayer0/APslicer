@@ -1239,7 +1239,7 @@ void PrintConfigDef::init_common_params()
     def->set_default_value(new ConfigOptionString(""));
 
     def = this->add("print_host", coString);
-    def->label = L("Hostname, IP or URL (Wi-Fi ; cable: both addresses, separated by ;)");
+    def->label = L("Hostname, IP or URL");
     // The URL is an example of the format to type, not a link, so it stays in the text.
     // xgettext:no-url-check
     def->tooltip = L("Orca Slicer can upload G-code files to a printer host. This field should contain "

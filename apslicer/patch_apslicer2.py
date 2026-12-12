@@ -25,7 +25,8 @@ FR = {
     'Print settings': "Réglages d'impression",
     'Filaments': 'Filaments',
     'Printers': 'Imprimantes',
-    'Hostname, IP or URL (Wi-Fi ; cable: both addresses, separated by ;)': "Nom d'hôte, IP ou URL (Wi-Fi ; câble : les deux adresses, séparées par ;)",
+    'Second address (cable or Wi-Fi)': 'Deuxième adresse (câble ou Wi-Fi)',
+    'Optional. Another address of the same printer, for example its cable (RJ45) address when the first one is Wi-Fi. If the first address does not answer, APslicer uses this one.': "Facultatif. Une autre adresse de la même imprimante, par exemple son adresse câble (RJ45) si la première est en Wi-Fi. Si la première adresse ne répond pas, APslicer utilise celle-ci.",
     'Models': 'Modèles',
     'Settings converted from the other slicer: %d. Settings without an equivalent in APslicer, left out: %d. The original file is not changed.':
         "Réglages convertis depuis l'autre slicer : %d. Réglages sans équivalent dans APslicer, laissés de côté : %d. Le fichier d'origine n'est pas modifié.",
@@ -92,8 +93,7 @@ def appliquer(patch):
          r'    }\n'),
     ])
     patch('src/libslic3r/PrintConfig.cpp', [
-        ('    def = this->add("print_host", coString);\n    def->label = L("Hostname, IP or URL");',
-         '    def = this->add("print_host", coString);\n    def->label = L("Hostname, IP or URL (Wi-Fi ; cable: both addresses, separated by ;)");'),
+
     ])
     # cases à cocher : l'état « coché + survolé » suit aussi la couleur principale (au lieu du turquoise d'origine)
     for svg in ('resources/images/check_on_focused.svg', 'resources/images/check_half_focused.svg'):
@@ -247,4 +247,51 @@ def appliquer(patch):
          '        }\n'
          '        return;\n'
          '    }\n' + m.group(2)),
+    ])
+
+    # Wi-Fi + câble : un vrai champ « Deuxième adresse » dans la fenêtre de connexion (rangé dans print_host sous la forme « a;b »)
+    patch('src/slic3r/GUI/PhysicalPrinterDialog.cpp', [
+        (re.compile(r'\A(?![\s\S]*APslicer : deuxième adresse)([\s\S]*?    m_optgroup->append_line\(host_line\);\n)'),
+         r'\1    { // APslicer : deuxième adresse (câble RJ45 ou Wi-Fi) ; si la première ne répond pas, l autre prend le relais\n'
+         r'        ConfigOptionDef def;\n'
+         r'        def.type    = coString;\n'
+         r'        def.width   = Field::def_width_wider();\n'
+         r'        def.label   = L("Second address (cable or Wi-Fi)");\n'
+         r'        def.tooltip = L("Optional. Another address of the same printer, for example its cable (RJ45) address when the first one is Wi-Fi. If the first address does not answer, APslicer uses this one.");\n'
+         r'        def.set_default_value(new ConfigOptionString(""));\n'
+         r'        m_optgroup->append_single_option_line(Option(def, "apslicer_host2"));\n'
+         r'    }\n'),
+        (re.compile(r'\A(?![\s\S]*les deux adresses dans print_host)([\s\S]*?)(        if \(opt_key == "print_host"\)\n            this->update_printhost_buttons\(\);\n)'),
+         r'\1        if (opt_key == "print_host" || opt_key == "apslicer_host2") { // APslicer : les deux adresses dans print_host\n'
+         r'            Field* f1 = this->m_optgroup->get_field("print_host");\n'
+         r'            Field* f2 = this->m_optgroup->get_field("apslicer_host2");\n'
+         r'            if (f1 != nullptr && f2 != nullptr) {\n'
+         r'                auto text = [](Field* f) {\n'
+         r'                    const boost::any v = f->get_value();\n'
+         r'                    if (const std::string* s = boost::any_cast<std::string>(&v)) return *s;\n'
+         r'                    if (const wxString* w = boost::any_cast<wxString>(&v)) return into_u8(*w);\n'
+         r'                    return std::string();\n'
+         r'                };\n'
+         r'                std::string a = text(f1), b = text(f2);\n'
+         r'                if (const size_t pos = a.find(";"); pos != std::string::npos) {\n'
+         r'                    b = a.substr(pos + 1);\n'
+         r'                    a = a.substr(0, pos);\n'
+         r'                    boost::trim(a);\n'
+         r'                    boost::trim(b);\n'
+         r'                    f1->set_value(from_u8(a), false);\n'
+         r'                    f2->set_value(from_u8(b), false);\n'
+         r'                }\n'
+         r'                boost::trim(b);\n'
+         r'                m_config->opt_string("print_host") = b.empty() ? a : a + ";" + b;\n'
+         r'            }\n'
+         r'        }\n'
+         r'\2'),
+        (re.compile(r'\A(?![\s\S]*APslicer : montrer les deux adresses)([\s\S]*?void PhysicalPrinterDialog::update\(bool printer_change\)\n\{\n    m_optgroup->reload_config\(\);\n)'),
+         r'\1    // APslicer : montrer les deux adresses dans leurs deux champs\n'
+         r'    if (Field* f1 = m_optgroup->get_field("print_host"), *f2 = m_optgroup->get_field("apslicer_host2"); f1 != nullptr && f2 != nullptr) {\n'
+         r'        const std::string h = m_config->opt_string("print_host");\n'
+         r'        const size_t pos = h.find(";");\n'
+         r'        f1->set_value(from_u8(pos == std::string::npos ? h : h.substr(0, pos)), false);\n'
+         r'        f2->set_value(from_u8(pos == std::string::npos ? std::string() : h.substr(pos + 1)), false);\n'
+         r'    }\n'),
     ])
