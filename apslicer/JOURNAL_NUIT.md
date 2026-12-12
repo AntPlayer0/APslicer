@@ -76,3 +76,4 @@
 - Choix de l'imprimante : catégories par marque (les imprimantes APslicer rangées dans la marque de leur fabricant, fusionnées avec le dossier de la même marque), « Toutes les marques », clic sur une marque = seulement ses imprimantes.
 - Paramètres : « Le plateau prend la couleur du 1er filament ».
 - Bug trouvé sur capture : la marque « Maker's Tool Works » (apostrophe) cassait la page de choix des imprimantes → apostrophe remplacée dans le nom de catégorie.
+- Run 48969091686 : tout vert (Windows, Linux, tests unitaires, découpe 2315/2315), captures : choix de l'imprimante par marque OK. Brouillon mis à jour.
