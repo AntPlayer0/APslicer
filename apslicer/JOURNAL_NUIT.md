@@ -89,3 +89,4 @@
 - Après l'assistant : question « Ton imprimante est-elle modifiée ? » → ouvre la fenêtre des modifications.
 - Accueil : icônes « Nouveau projet / Ouvrir » à la couleur choisie.
 - Nouveau test automatique : import d'un vrai paquet PrusaSlicer (MK3 : impression + filament + imprimante) → chaque réglage produit doit exister dans APslicer et se relire ; les réglages clés (couche, remplissage, parois, températures, rétraction, buse, plateau) doivent être repris.
+- Run 48981869469 : tout vert ; le nouveau test d'import PrusaSlicer passe (4 969 tests sur 4 969). Durées du cube de 20 mm (profil par défaut) : médiane 16 min, 90 % sous 20 min, les plus lents ≈ 25-26 min (CR-10 S4/S5, CR-5 Pro, Mini Delta). Prochaine étape : vitesses adaptées à chaque machine (CoreXY rapides plus vite) en restant dans les valeurs de leurs slicers d'origine.
