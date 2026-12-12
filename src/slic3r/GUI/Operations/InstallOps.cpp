@@ -349,6 +349,7 @@ json profile_data_from(const PresetBundle& bundle)
             entry["model"]           = model.id;
             entry["name"]            = model.name;
             entry["vendor"]          = vp.id;
+            entry["family"]          = model.family; // APslicer : la marque de l imprimante, pour les catégories
             entry["nozzle_diameter"] = nozzle_str;
             entry["materials"]       = materials_str;
             entry["cover"]           = into_u8(file_url_from_path(cover_path));

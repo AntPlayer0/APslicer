@@ -338,3 +338,7 @@ def appliquer(patch):
          r'                }\n'
          r'            }\n'),
     ])
+    patch('src/slic3r/GUI/Operations/InstallOps.cpp', [
+        (re.compile(r'\A(?![\s\S]*APslicer : la marque de l imprimante)([\s\S]*?            entry\["vendor"\]          = vp\.id;\n)'),
+         r'\1            entry["family"]          = model.family; // APslicer : la marque de l imprimante, pour les catégories\n'),
+    ])
