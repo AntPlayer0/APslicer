@@ -35,3 +35,7 @@
 - « Orca » encore visible (Agent d'impression) → affiché « APslicer » ; dernière phrase française qui citait OrcaSlicer traduite (forme plurielle).
 - Run 48908931061 : Windows OK, Linux OK, tests unitaires OK, découpe 2315/2315 OK (une partie relancée : dépôt apt Microsoft en panne, rendu sans effet), captures OK (Agent d'impression = APslicer, couleur violette appliquée).
 - Version de test vérifiée envoyée à Antho.
+
+## 12/12 ~03h10 (Paris)
+- Catégories des pages de réglages alignées à gauche (comme PrusaSlicer).
+- Assistant de premier démarrage : déjà présent, avec recherche d'imprimante → coché.

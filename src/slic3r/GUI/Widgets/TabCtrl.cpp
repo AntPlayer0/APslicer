@@ -303,7 +303,7 @@ void TabCtrl::relayout()
             wxSizerItem* it = sizer->GetItem(i);
             it->Show(true);
             if (it->IsSpacer()) { it->SetProportion(0); it->SetMinSize({0, FromDIP(2)}); }
-            else it->SetFlag(wxEXPAND | wxLEFT | wxRIGHT);
+            else { it->SetFlag(wxALIGN_LEFT | wxLEFT); it->SetBorder(FromDIP(12)); } // alignées à gauche, comme PrusaSlicer
         }
         Layout();
         return;

@@ -11,7 +11,7 @@ Journal relu à chaque étape. On coche quand c'est fini et vérifié sur de vra
 - [x] Import des réglages PrusaSlicer / SuperSlicer (.ini) et Cura (.curaprofile) dans Fichier > Importer > Importer des configurations (Orca, Bambu, Creality : déjà au bon format). À tester.
 - [x] Onglet Modèles (Printables, Thingiverse, Cults3D, MakerWorld) : lien direct vers un fichier ou fichier arrivé dans Téléchargements → importé sur le plateau. À tester.
 - [x] Wi-Fi + câble : les deux adresses dans le champ de l'imprimante, séparées par « ; » ; la première qui répond est utilisée. À tester.
-- [ ] Assistant de premier démarrage et bibliothèque d'imprimantes avec recherche.
+- [x] Assistant de premier démarrage et bibliothèque d'imprimantes avec recherche (assistant existant, champ « Rechercher » dans la sélection des imprimantes).
 - [ ] Outils d'Orca + Creality Print + Bambu Studio réunis sans doublon.
 - [ ] Interface simple façon PrusaSlicer (plateau en grand, un panneau à droite, réglages en page entière).
 - [ ] Couleurs du texte et du fond.

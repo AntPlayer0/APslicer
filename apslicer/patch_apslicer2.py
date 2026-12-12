@@ -169,7 +169,7 @@ def appliquer(patch):
          r'            wxSizerItem* it = sizer->GetItem(i);\n'
          r'            it->Show(true);\n'
          r'            if (it->IsSpacer()) { it->SetProportion(0); it->SetMinSize({0, FromDIP(2)}); }\n'
-         r'            else it->SetFlag(wxEXPAND | wxLEFT | wxRIGHT);\n'
+         r'            else { it->SetFlag(wxALIGN_LEFT | wxLEFT); it->SetBorder(FromDIP(12)); } // alignées à gauche, comme PrusaSlicer\n'
          r'        }\n'
          r'        Layout();\n'
          r'        return;\n'
