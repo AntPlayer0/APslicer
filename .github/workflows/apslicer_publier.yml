@@ -71,8 +71,9 @@ jobs:
         run: |
           V=$(cat apslicer/VERSION)
           # Si la version existe déjà (créée à la main sur GitHub), on y ajoute les fichiers.
-          if gh release view "v$V" >/dev/null 2>&1; then
+          if gh api "repos/${{ github.repository }}/releases/tags/v$V" >/dev/null 2>&1; then
             gh release upload "v$V" out/* --clobber; exit 0
           fi
           git tag "v$V" "${{ steps.verif.outputs.sha }}" && git push origin "v$V" || echo "etiquette v$V : deja la ou refusee"
-          gh release create "v$V" out/* --verify-tag --title "APslicer $V" --notes-file apslicer/NOTES_VERSION.md
+          # APslicer 2 : brouillon en préversion, Antho le publie lui-même (pas de mise à jour poussée aux utilisateurs de la 1.x)
+          gh release create "v$V" out/* --verify-tag --draft --prerelease --title "APslicer $V (version de test)" --notes-file apslicer/NOTES_VERSION.md
