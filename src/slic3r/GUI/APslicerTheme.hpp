@@ -8,6 +8,7 @@
 #include <string>
 
 #include <wx/colour.h>
+#include <wx/stattext.h>
 #include <wx/window.h>
 
 #include "libslic3r/Color.hpp"
@@ -103,7 +104,8 @@ inline void set_user_colours(const std::string& text, const std::string& bg)
 }
 
 // Remplace une teinte de texte ou de fond d'origine (déjà passée en mode sombre si besoin) par celle de l'utilisateur.
-inline wxColour user_colour_for(const wxColour& c)
+// quoi : 0 = texte ou fond, 1 = fond seulement, 2 = texte seulement
+inline wxColour user_colour_for(const wxColour& c, int quoi = 0)
 {
     const UserColours& u = user_colours();
     if ((!u.has_text && !u.has_bg) || !c.IsOk() || c.Alpha() != wxALPHA_OPAQUE) return c;
@@ -111,14 +113,14 @@ inline wxColour user_colour_for(const wxColour& c)
     switch (rgb) {
     // fonds de fenêtre : clair, puis sombre
     case 0xFFFFFF: case 0xFEFFFF: case 0x2D2D31: case 0x242428:
-        return u.has_bg ? u.bg : c;
+        return u.has_bg && quoi != 2 ? u.bg : c;
     // fonds un peu plus foncés (bandeaux de titre, panneaux) : même teinte, à peine plus sombre
     case 0xF8F8F8: case 0xF4F4F4: case 0xF1F1F1: case 0xF0F0F0: case 0x36363C: case 0x36363B: case 0x36363D:
-        return u.has_bg ? wxColour(mix_hex(u.bg.Red(), u.bg.Green(), u.bg.Blue(), 0, 0, 0, 0.04)) : c;
+        return u.has_bg && quoi != 2 ? wxColour(mix_hex(u.bg.Red(), u.bg.Green(), u.bg.Blue(), 0, 0, 0, 0.04)) : c;
     // textes : clair, puis sombre
     case 0x363636: case 0x262E30: case 0x000000: case 0x323A3D: case 0x323A3C: case 0x303A3C:
-    case 0xB2B3B5: case 0xEFEFF0: case 0xFFFFFE: case 0xE5E5E4: case 0xE5E5E6: case 0xE5E5E5:
-        return u.has_text ? u.text : c;
+    case 0xB2B3B5: case 0xEFEFF0: case 0xE5E5E4: case 0xE5E5E6: case 0xE5E5E5:
+        return u.has_text && quoi != 1 ? u.text : c;
     default: return c;
     }
 }
@@ -129,10 +131,14 @@ inline void recolour_tree(wxWindow* w)
 {
     const UserColours& u = user_colours();
     if (w == nullptr || (!u.has_text && !u.has_bg)) return;
-    const wxColour bg = user_colour_for(w->GetBackgroundColour());
+    const wxColour bg = user_colour_for(w->GetBackgroundColour(), 1);
     if (bg != w->GetBackgroundColour()) w->SetBackgroundColour(bg);
-    const wxColour fg = user_colour_for(w->GetForegroundColour());
-    if (fg != w->GetForegroundColour()) w->SetForegroundColour(fg);
+    // Texte : seulement s'il a été choisi exprès, ou pour un texte simple. Les boutons dessinés à la main
+    // (bouton Découper…) prennent SetForegroundColour comme couleur de leur texte : on n'y touche pas.
+    if (w->UseForegroundColour() || dynamic_cast<wxStaticText*>(w) != nullptr) {
+        const wxColour fg = user_colour_for(w->GetForegroundColour(), 2);
+        if (fg != w->GetForegroundColour()) w->SetForegroundColour(fg);
+    }
     for (wxWindow* child : w->GetChildren())
         recolour_tree(child);
 }
