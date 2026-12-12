@@ -226,3 +226,9 @@ def appliquer(patch):
          r'\1        if (m_last_selected_tab == "apslicer_print_settings" && m_param_panel != nullptr)\n'
          r'            m_param_panel->OnActivate(); // APslicer\n'),
     ])
+
+    # nom affiché de l agent d impression : APslicer (l identifiant interne ne change pas)
+    patch('src/slic3r/Utils/OrcaPrinterAgent.cpp', [
+        ('AgentInfo{ORCA_PRINTER_AGENT_ID, "Orca", OrcaPrinterAgent_VERSION, "Orca Printer Communication Protocol Agent"}',
+         'AgentInfo{ORCA_PRINTER_AGENT_ID, "APslicer", OrcaPrinterAgent_VERSION, "APslicer Printer Communication Protocol Agent"}'),
+    ])

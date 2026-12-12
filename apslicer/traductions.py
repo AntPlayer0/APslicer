@@ -110,6 +110,14 @@ except ImportError:
     pass
 
 
+# phrases avec pluriel (singulier, pluriel)
+PLURIELS_FR = {
+    'Object (%1%) has duplicated connectors. Some connectors may be missing in slicing result.\nPlease report to the OrcaSlicer team in which scenario this issue happened.\nThank you.': (
+        "L'objet (%1%) a des connecteurs en double. Certains connecteurs peuvent manquer dans le résultat de la découpe.\nMerci de signaler à l'équipe APslicer dans quelle situation c'est arrivé.\nMerci.",
+        "Les objets (%1%) ont des connecteurs en double. Certains connecteurs peuvent manquer dans le résultat de la découpe.\nMerci de signaler à l'équipe APslicer dans quelle situation c'est arrivé.\nMerci."),
+}
+
+
 def ajoute_fr(racine):
     po_path = os.path.join(racine, 'localization/i18n/fr/OrcaSlicer_fr.po')
     if not os.path.exists(po_path): return 0
@@ -121,6 +129,10 @@ def ajoute_fr(racine):
             po.append(polib.POEntry(msgid=msgid, msgstr=msgstr, tcomment='AI Translated')); n += 1
         elif e.msgstr != msgstr:
             e.msgstr = msgstr; n += 1
+    for msgid, (sing, plur) in PLURIELS_FR.items():
+        e = po.find(msgid)
+        if e is not None and e.msgid_plural and e.msgstr_plural != {0: sing, 1: plur}:
+            e.msgstr_plural = {0: sing, 1: plur}; n += 1
     if n: po.save(po_path)
     return n
 

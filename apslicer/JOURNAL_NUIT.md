@@ -31,3 +31,5 @@
 - Ajout : chaque version de test lance maintenant aussi les tests unitaires et la découpe de toutes les imprimantes.
 - Run 48904864745 : Windows OK, Linux OK, tests unitaires OK, découpe 2315/2315 imprimantes OK.
 - Captures : pages Filaments / Imprimantes toujours vides (catégorie choisie mais réglages pas construits : Orca ne les construit que si l'ancienne fenêtre est ouverte) → corrigé (la page affichée dans son onglet compte comme ouverte).
+- Run 48907449033 : captures OK — pages Réglages d'impression, Filaments, Imprimantes remplies ; panneau Préparer OK.
+- « Orca » encore visible (Agent d'impression) → affiché « APslicer » ; dernière phrase française qui citait OrcaSlicer traduite (forme plurielle).
