@@ -33,3 +33,5 @@
 - Captures : pages Filaments / Imprimantes toujours vides (catégorie choisie mais réglages pas construits : Orca ne les construit que si l'ancienne fenêtre est ouverte) → corrigé (la page affichée dans son onglet compte comme ouverte).
 - Run 48907449033 : captures OK — pages Réglages d'impression, Filaments, Imprimantes remplies ; panneau Préparer OK.
 - « Orca » encore visible (Agent d'impression) → affiché « APslicer » ; dernière phrase française qui citait OrcaSlicer traduite (forme plurielle).
+- Run 48908931061 : Windows OK, Linux OK, tests unitaires OK, découpe 2315/2315 OK (une partie relancée : dépôt apt Microsoft en panne, rendu sans effet), captures OK (Agent d'impression = APslicer, couleur violette appliquée).
+- Version de test vérifiée envoyée à Antho.
