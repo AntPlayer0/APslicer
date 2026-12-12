@@ -14,7 +14,7 @@ Version principale de travail : branche `apslicer-2` (Windows seulement pour les
 ## Imprimantes et filaments
 7. 🟡 Toutes les imprimantes : 1 576 modèles, 2 315 profils (objectif 2 500).
 8. 🟡 Tous les filaments : 269 de plus depuis SpoolmanDB (base libre), voir le total dans le journal.
-9. ✅ Ouvrir et imprimer sans rien régler.
+9. ✅ Ouvrir et imprimer sans rien régler. Profils « Rapide » par défaut pour les CoreXY (0,4 mm).
 10. ✅ Réglages comparés entre tous les slicers et firmwares (taille, purge, mise à zéro, rétraction, vitesses).
 11. ✅ Test automatique : un cube tranché pour chaque imprimante à chaque version (2 315 / 2 315).
 12. ✅ Niveau de confiance dans les notes, et message « à vérifier » quand on choisit une imprimante sans source de slicer.
