@@ -50,7 +50,8 @@ jobs:
           chmod +x "$appimage"
           "$appimage" --appimage-extract > /dev/null
           echo "SLICER=$PWD/squashfs-root/AppRun" >> "$GITHUB_ENV"
-          sudo apt-get update -q
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list
+          sudo apt-get update -q || true
           sudo apt-get install -y -q --no-install-recommends libopengl0 libgl1 libegl1 libwebkit2gtk-4.1-0
       - name: Découpe et contrôle
         run: mkdir -p resultats && python3 apslicer/test_decoupe.py "$SLICER" resources/profiles resultats ${{ matrix.part }}/8 | tee resultats/journal_${{ matrix.part }}.txt
