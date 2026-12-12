@@ -82,3 +82,4 @@
 - Vrais plateaux d'origine : 348 imprimantes APslicer reçoivent le modèle 3D de leur plateau repris de Cura (LGPL), simplifié (131 fichiers, 26 Mo). Les modèles mal placés ou qui montrent toute la machine sont écartés (125). Ajouté à la chaîne de fabrication des profils.
 - Plateaux à la forme de la machine : les 1 394 autres imprimantes ont une plaque aux bonnes dimensions (languette avant comme une plaque magnétique, disque pour les delta) et le nom de la marque écrit à l'avant (police libre, aucun logo).
 - Run 48973225906 : tout vert (Windows, Linux, tests unitaires, découpe 2315/2315). Captures : plateau 3DTech (Cura) et plateau Anet (forme + nom) OK. Brouillon mis à jour.
+- Pages web (accueil, assistant, etc.) : la couleur choisie remplace le turquoise d'origine (variables de couleur injectées par APslicer).

@@ -342,3 +342,16 @@ def appliquer(patch):
         (re.compile(r'\A(?![\s\S]*APslicer : la marque de l imprimante)([\s\S]*?            entry\["vendor"\]          = vp\.id;\n)'),
          r'\1            entry["family"]          = model.family; // APslicer : la marque de l imprimante, pour les catégories\n'),
     ])
+
+    # pages web (accueil, assistant…) : la couleur choisie remplace le turquoise d origine
+    patch('src/slic3r/GUI/Widgets/WebViewHostDialog.cpp', [
+        (re.compile(r'\A(?![\s\S]*APslicer : couleur des pages web)([\s\S]*?    s \+= ":root\[data-orca-theme=\\"light\\"\]\{color-scheme:light;\}";\n)'),
+         r'\1    // APslicer : couleur des pages web = couleur choisie (plus forte que global.css)\n'
+         r'    s += std::string("html:root,html:root[data-orca-theme]{")\n'
+         r'         + "--main-color:" + ::aptheme::shade(0) + ";--main-color-fixed:" + ::aptheme::shade(0) + ";"\n'
+         r'         + "--main-color-hover:" + ::aptheme::shade(2) + ";--main-color-fixed-hover:" + ::aptheme::shade(2) + ";"\n'
+         r'         + "--main-color-brightest:" + ::aptheme::shade(4) + ";}";\n'
+         r'    s += std::string("html:root[data-orca-theme=\\"light\\"],html:root:not([data-orca-theme]){")\n'
+         r'         + "--checked-bg:" + ::aptheme::shade(6) + ";--focus-bg:" + ::aptheme::shade(8) + ";}";\n'
+         r'    s += std::string("html:root[data-orca-theme=\\"dark\\"]{--main-color:") + ::aptheme::shade(1) + ";}";\n'),
+    ])

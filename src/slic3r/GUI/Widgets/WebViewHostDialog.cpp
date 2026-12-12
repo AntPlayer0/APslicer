@@ -74,6 +74,14 @@ std::string host_theme_vars_css()
     // Follow data-orca-theme so color-scheme stays correct after a theme change.
     s += ":root[data-orca-theme=\"dark\"]{color-scheme:dark;}";
     s += ":root[data-orca-theme=\"light\"]{color-scheme:light;}";
+    // APslicer : couleur des pages web = couleur choisie (plus forte que global.css)
+    s += std::string("html:root,html:root[data-orca-theme]{")
+         + "--main-color:" + ::aptheme::shade(0) + ";--main-color-fixed:" + ::aptheme::shade(0) + ";"
+         + "--main-color-hover:" + ::aptheme::shade(2) + ";--main-color-fixed-hover:" + ::aptheme::shade(2) + ";"
+         + "--main-color-brightest:" + ::aptheme::shade(4) + ";}";
+    s += std::string("html:root[data-orca-theme=\"light\"],html:root:not([data-orca-theme]){")
+         + "--checked-bg:" + ::aptheme::shade(6) + ";--focus-bg:" + ::aptheme::shade(8) + ";}";
+    s += std::string("html:root[data-orca-theme=\"dark\"]{--main-color:") + ::aptheme::shade(1) + ";}";
     return s;
 }
 
