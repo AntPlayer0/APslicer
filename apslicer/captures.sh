@@ -96,12 +96,16 @@ $M call app_wait '{"for":"idle"}' || true
 shot 04_couleur_violette
 $M stop || true
 
-# 3e lancement : une imprimante APslicer avec son vrai plateau (modèle 3D repris de Cura)
-D3="$RUNNER_TEMP/datadir3"; mkdir -p "$D3"
-$M launch --xvfb --bin "$BIN" --datadir "$D3" --vendor APslicer --printer "3DTech Semi-Professional@0.4" -- > "$OUT/lancement_plateau.txt" 2>&1 && {
-    $M call window_set '{"width":1600,"height":950}' || true
-    $M call app_wait '{"for":"idle"}' || true
-    sleep 3; shot 07_plateau_origine
-    $M stop || true
-}
+# 3e et 4e lancements : imprimantes APslicer avec leur plateau (vrai plateau de Cura, puis plateau à la forme de la machine)
+n=7
+for imp in "3DTech Semi-Professional@0.4" "Anet A8@0.4"; do
+    Dn="$RUNNER_TEMP/datadir$n"; mkdir -p "$Dn"
+    $M launch --xvfb --bin "$BIN" --datadir "$Dn" --vendor APslicer --printer "$imp" -- > "$OUT/lancement_$n.txt" 2>&1 && {
+        $M call window_set '{"width":1600,"height":950}' || true
+        $M call app_wait '{"for":"idle"}' || true
+        sleep 3; shot "0${n}_plateau"
+        $M stop || true
+    }
+    n=$((n+1))
+done
 ls -la "$OUT"
