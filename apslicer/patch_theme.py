@@ -82,5 +82,10 @@ def texte_fond(patch):
          r'        ::aptheme::set_user_colours(app_config->get("apslicer_text_color"), app_config->get("apslicer_bg_color"));\n'
          r'        if (::aptheme::user_colours().has_text) m_color_label_default = ::aptheme::user_colours().text;\n'
          r'        if (::aptheme::user_colours().has_bg) m_color_window_default = ::aptheme::user_colours().bg;\n'
-         r'    }\n')])
+         r'    }\n'),
+        (re.compile(r'(    mainframe->Show\(true\);\n)(?!    ::aptheme::recolour_tree)'),
+         r'\1    ::aptheme::recolour_tree(mainframe); // APslicer texte et fond\n')])
+    patch('src/slic3r/GUI/MainFrame.cpp', [
+        (re.compile(r'(        //BBS\n        wxWindow\* panel = m_tabpanel->GetCurrentPage\(\);\n)(?!        ::aptheme::recolour_tree)'),
+         r'\1        ::aptheme::recolour_tree(panel); // APslicer texte et fond : pages construites à l affichage\n')])
 

@@ -8,6 +8,7 @@
 #include <string>
 
 #include <wx/colour.h>
+#include <wx/window.h>
 
 #include "libslic3r/Color.hpp"
 
@@ -111,12 +112,29 @@ inline wxColour user_colour_for(const wxColour& c)
     // fonds de fenêtre : clair, puis sombre
     case 0xFFFFFF: case 0xFEFFFF: case 0x2D2D31: case 0x242428:
         return u.has_bg ? u.bg : c;
+    // fonds un peu plus foncés (bandeaux de titre, panneaux) : même teinte, à peine plus sombre
+    case 0xF8F8F8: case 0xF4F4F4: case 0xF1F1F1: case 0xF0F0F0: case 0x36363C: case 0x36363B: case 0x36363D:
+        return u.has_bg ? wxColour(mix_hex(u.bg.Red(), u.bg.Green(), u.bg.Blue(), 0, 0, 0, 0.04)) : c;
     // textes : clair, puis sombre
     case 0x363636: case 0x262E30: case 0x000000: case 0x323A3D: case 0x323A3C: case 0x303A3C:
     case 0xB2B3B5: case 0xEFEFF0: case 0xFFFFFE: case 0xE5E5E4: case 0xE5E5E6: case 0xE5E5E5:
         return u.has_text ? u.text : c;
     default: return c;
     }
+}
+
+// Applique les couleurs du texte et du fond à une fenêtre et à tout ce qu'elle contient
+// (pour les panneaux qui posent leurs couleurs eux-mêmes, sans passer par StateColor).
+inline void recolour_tree(wxWindow* w)
+{
+    const UserColours& u = user_colours();
+    if (w == nullptr || (!u.has_text && !u.has_bg)) return;
+    const wxColour bg = user_colour_for(w->GetBackgroundColour());
+    if (bg != w->GetBackgroundColour()) w->SetBackgroundColour(bg);
+    const wxColour fg = user_colour_for(w->GetForegroundColour());
+    if (fg != w->GetForegroundColour()) w->SetForegroundColour(fg);
+    for (wxWindow* child : w->GetChildren())
+        recolour_tree(child);
 }
 
 inline float        rf() { return palette().r / 255.f; }

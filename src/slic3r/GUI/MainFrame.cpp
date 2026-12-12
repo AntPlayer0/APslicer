@@ -1612,6 +1612,7 @@ void MainFrame::init_tabpanel() {
         }
         //BBS
         wxWindow* panel = m_tabpanel->GetCurrentPage();
+        ::aptheme::recolour_tree(panel); // APslicer texte et fond : pages construites à l affichage
         //wxString page_text = m_tabpanel->GetPageText(sel);
         // Leaving the Home tab with the cloud pane open: a bundle subscribed there never took the focus from
         // the main window, so ask for it here. The old page comes from the event: the Home page shown at
