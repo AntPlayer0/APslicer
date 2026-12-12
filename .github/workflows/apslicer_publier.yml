@@ -57,6 +57,8 @@ jobs:
           gh run download $RUN_ID -R ${{ github.repository }} -D art || true
           find art -maxdepth 1 -mindepth 1 -type d | while read d; do
             n=$(basename "$d" | sed 's/OrcaSlicer/APslicer/g')
+            # APslicer 2 : Windows seulement
+            if [ "${{ github.ref_name }}" = "apslicer-2" ]; then case "$n" in *Windows*) ;; *) continue;; esac; fi
             case "$n" in *profile_validator*|*profile-validator*|PDB|*system_cache*|*sweep*|*debug*|*Debug*|*test*|*fingerprint*) continue;; esac
             # Version portable : dossier data_dir vide, pour que les reglages restent a cote du logiciel
             case "$n" in *Windows*portable*) mkdir -p "$d/data_dir" && touch "$d/data_dir/.garder";; esac
