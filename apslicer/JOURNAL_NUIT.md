@@ -49,3 +49,4 @@
 ## 12/12 ~06h00 (Paris)
 - Tailles de plateau vérifiées : MakerBot Replicator 2 = 285x153 (manuel MakerBot) ; Leapfrog Creatr HS 270x280 confirmé ; Printrbot Simple (bois) = 88x88 (taille sûre, le Simple Metal 150 a son profil) ; 3D Cloner DH Plus = 320x210 (taille sûre, pas de fiche trouvée).
 - Bug trouvé : 14 G-codes de départ traçaient leur ligne de purge HORS du plateau (modèle copié d'une plus grande machine, ex. Creality CR-100, Geeetech E180, Printrbot Simple, Leapfrog Xeed Klipper) → ligne décalée ou raccourcie pour rester dedans. Contrôle : 0 extrusion hors plateau sur tous les profils.
+- Run 48931752220 : tout vert (Windows, Linux, tests unitaires, découpe 2315/2315).

@@ -29,7 +29,7 @@ Journal relu à chaque étape. On coche quand c'est fini et vérifié sur de vra
    - [x] Outil de vérification `apslicer/verifier_imprimantes.py` (2 295 profils vérifiés en 2 secondes).
    - [x] Ligne de purge au départ pour les profils qui n'en ont pas, adaptée à la taille du plateau (aussi les petits plateaux et les delta).
    - [x] G-code de départ sans mise à zéro (G28) : corrigé (G28 ajouté) ; restent CaribouIDEX ×3 et Liquid, qui gardent le G-code du fabricant (firmware RepRap : mise à zéro faite par la machine / G32).
-   - [x] 16 imprimantes où les slicers ne donnent pas la même taille de plateau : la plus petite taille (sûre) est prise. Vérification chez le fabricant encore à faire.
+   - [x] 16 imprimantes où les slicers ne donnent pas la même taille de plateau : vérifiées (fiche fabricant quand elle existe, sinon taille sûre).
    - [ ] Reprendre aussi la vitesse, l'accélération, la rétraction et le type d'extrudeur (direct ou bowden) depuis le meilleur slicer, pas seulement la taille.
    - [ ] 229 profils connus seulement par le firmware et 144 seulement par recherche web : chercher une 2e source sûre, sinon les marquer « à vérifier ».
    - [ ] Test automatique : APslicer tranche un cube pour chaque imprimante et vérifie que tout reste dans le plateau, que la chauffe est faite avant d'imprimer et qu'il n'y a aucune erreur.
