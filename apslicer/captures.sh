@@ -55,7 +55,7 @@ $M call widget_list '{"target":"main","include_imgui":false,"include_web":false}
 ref=$(python3 - "$OUT/arbre.txt" <<'PY'
 import re, sys
 for line in open(sys.argv[1], encoding='utf-8', errors='ignore'):
-    if re.search(r'connect|Connexion|network', line, re.I) and not re.search(r'Device|Appareil', line):
+    if re.search(r'button "(Connection|Connexion)"', line):
         m = re.search(r'\b(?:ref|@)[=: ]*"?([A-Za-z0-9_:#.-]+)', line) or re.search(r'\[([A-Za-z0-9_:#.-]+)\]', line)
         if m: print(m.group(1)); break
 PY
