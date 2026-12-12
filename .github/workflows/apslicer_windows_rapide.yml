@@ -11,6 +11,7 @@ on:
       - 'localization/**'
       - 'version.inc'
       - '.github/workflows/apslicer_windows_rapide.yml'
+      - '.github/workflows/apslicer_test_decoupe.yml'
   workflow_dispatch:
 
 concurrency:
@@ -38,3 +39,17 @@ jobs:
       os: ubuntu-24.04
       arch: ""
     secrets: inherit
+  # Contrôles automatiques de chaque version de test : tests unitaires et découpe de toutes les imprimantes
+  tests_unitaires:
+    needs: linux
+    if: ${{ !cancelled() && needs.linux.result == 'success' }}
+    uses: ./.github/workflows/unit_tests.yml
+    with:
+      os: ubuntu-24.04
+      artifact: ${{ github.sha }}-tests-linux-x86_64
+  decoupe:
+    needs: linux
+    if: ${{ !cancelled() && needs.linux.result == 'success' }}
+    uses: ./.github/workflows/apslicer_test_decoupe.yml
+    with:
+      meme_run: true
