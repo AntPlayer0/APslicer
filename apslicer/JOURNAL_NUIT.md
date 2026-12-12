@@ -63,3 +63,7 @@
 ## 12/12 ~11h30 (Paris) — décision : APslicer 2 = version principale, Windows seulement
 - Liste complète des demandes et état : apslicer/FONCTIONNALITES.md.
 - Fenêtre de connexion : vrai champ « Deuxième adresse (câble ou Wi-Fi) » au lieu d'écrire « a;b ».
+
+## 12/12 ~11h05 (Paris)
+- Avec une couleur de texte choisie, le texte du bouton « Découper » devenait bleu sur violet → il reste blanc (seuls les textes simples et ceux posés exprès changent).
+- Run 48957989329 : tout vert (Windows, Linux, tests unitaires, découpe). Captures 48960660466 OK : fond crème sur le panneau et la liste des objets, texte bleu foncé, bouton Découper lisible. Couleurs du texte et du fond cochées dans A_FAIRE.

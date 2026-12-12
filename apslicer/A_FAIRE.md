@@ -16,7 +16,7 @@ Journal relu à chaque étape. On coche quand c'est fini et vérifié sur de vra
 - [x] Assistant de premier démarrage et bibliothèque d'imprimantes avec recherche (assistant existant, champ « Rechercher » dans la sélection des imprimantes).
 - [ ] Outils d'Orca + Creality Print + Bambu Studio réunis sans doublon.
 - [x] Interface simple façon PrusaSlicer (plateau en grand, un panneau à droite, réglages en page entière).
-- [ ] Couleurs du texte et du fond.
+- [x] Couleurs du texte et du fond (Paramètres > Apparence : couleur du texte, couleur du fond).
 - [x] Pages de réglages façon PrusaSlicer (seulement les réglages imprimante / filament / impression).
 - [ ] Tous les réglages de tous les slicers réunis (Orca, PrusaSlicer, Creality Print, Bambu Studio, Cura), sans doublon.
 - [ ] Menus clic droit, curseur des couches, résumé de l'aperçu : combiner le meilleur de chaque slicer.
@@ -36,7 +36,7 @@ Journal relu à chaque étape. On coche quand c'est fini et vérifié sur de vra
    - [ ] 229 profils connus seulement par le firmware et 144 seulement par recherche web : chercher une 2e source sûre, sinon les marquer « à vérifier ».
    - [ ] Test automatique : APslicer tranche un cube pour chaque imprimante et vérifie que tout reste dans le plateau, que la chauffe est faite avant d'imprimer et qu'il n'y a aucune erreur.
 3. [ ] **Corriger les bugs** trouvés pendant le test. — selon les bugs
-4. [ ] **Couleurs du texte et du fond** au choix (la couleur du plateau est déjà faite). — court
+4. [x] **Couleurs du texte et du fond** au choix (la couleur du plateau est déjà faite). — court
 5. [ ] **Importer les profils** de PrusaSlicer, Cura, Creality Print, Bambu Studio, adaptés automatiquement. — moyen
 6. [ ] **Plus de plateaux et d'images d'origine** (sources libres, réponses des fabricants). — en continu
 7. [ ] **Page d'accueil** refaite, simple et claire. — moyen
