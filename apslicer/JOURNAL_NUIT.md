@@ -44,3 +44,4 @@
 
 ## 12/12 ~04h40 (Paris)
 - Ligne de purge ajoutée aux 101 profils qui n'en avaient pas (surtout delta) : courte ligne à l'intérieur du plateau (corde à 80 % du rayon pour les delta), après la chauffe. Contrôle des profils : 0 erreur.
+- Run 48925186983 : tout vert (Windows, Linux, tests unitaires, découpe 2315/2315). Les 101 lignes de purge contrôlées une par une : toutes à l'intérieur du plateau.
