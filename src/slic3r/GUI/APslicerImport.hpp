@@ -121,6 +121,29 @@ inline const std::map<std::string, std::string>& prusa_keys()
         {"retract_length_toolchange", "retract_length_toolchange"},
         {"arc_fitting", "enable_arc_fitting"},
         {"spiral_vase", "spiral_mode"},
+        {"brim_separation", "brim_object_gap"},
+        {"deretract_speed", "deretraction_speed"},
+        {"dont_support_bridges", "bridge_no_support"},
+        {"external_fill_pattern", "top_surface_pattern"},
+        {"first_layer_infill_speed", "initial_layer_infill_speed"},
+        {"max_volumetric_extrusion_rate_slope_positive", "max_volumetric_extrusion_rate_slope"},
+        {"perimeter_generator", "wall_generator"},
+        {"solid_infill_below_area", "minimum_sparse_infill_area"},
+        {"support_material_angle", "support_angle"},
+        {"support_material_enforce_layers", "enforce_support_layers"},
+        {"support_material_interface_spacing", "support_interface_spacing"},
+        {"support_material_style", "support_style"},
+        {"support_tree_angle", "tree_support_branch_angle"},
+        {"support_tree_branch_diameter", "tree_support_branch_diameter"},
+        {"support_tree_branch_distance", "tree_support_branch_distance"},
+        {"support_tree_tip_diameter", "tree_support_tip_diameter"},
+        {"support_tree_branch_diameter_angle", "tree_support_branch_diameter_angle"},
+        {"wipe_tower_width", "prime_tower_width"},
+        {"wipe_tower_brim_width", "prime_tower_brim_width"},
+        {"extruder_clearance_height", "extruder_clearance_height_to_lid"},
+        {"avoid_crossing_perimeters_max_detour", "max_travel_detour_distance"},
+        {"travel_slope", "travel_slope"},
+        {"infill_every_layers", "infill_combination"},
         {"ironing", "ironing_type"},
         {"complete_objects", "print_sequence"},
         {"infill_first", "is_infill_first"},
@@ -227,6 +250,8 @@ inline std::string translate_value(const std::string& key, std::string v, bool c
     if (key == "print_sequence") return (v == "1") ? "by object" : "by layer";
     if (key == "wall_sequence") return (v == "1") ? "outer wall/inner wall" : "inner wall/outer wall";
     if (key == "support_base_pattern" && v == "rectilinear-grid") return "rectilinear-grid";
+    if (key == "support_style" && v == "organic") return "tree_organic";
+    if (key == "infill_combination") return (v == "1" || v == "0") ? "0" : "1"; // Prusa : toutes les N couches
     if (key == "ironing_type") return (v == "True" || v == "true" || v == "1") ? "top" : "no ironing";
     if (cura && (v == "True" || v == "False")) return v == "True" ? "1" : "0";
     if (key == "filament_flow_ratio" && cura) {
