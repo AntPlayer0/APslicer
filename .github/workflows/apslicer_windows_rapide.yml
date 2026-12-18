@@ -1,7 +1,8 @@
 name: APslicer - construction Windows
 
 # Lancée à chaque changement du code : branche main (version officielle) et apslicer-2 (version de test).
-# Seulement Windows x64 pour l'instant (décision d'Antho, 18/12/2026) : sans Linux, Mac, ARM ni tests.
+# Windows x64 pour les deux branches. Linux (AppImage + Flatpak, pour toutes les distributions)
+# seulement pour la version officielle (main), décision d'Antho du 18/12/2026.
 on:
   push:
     branches: [main, apslicer-2]
@@ -33,3 +34,15 @@ jobs:
     secrets: inherit
   # Seulement Windows (décision d'Antho, 18/12/2026) : pas de Linux ni de tests automatiques sur les versions de test,
   # pour qu'elles soient prêtes plus vite. Les tests complets tournent sur la version principale (« Build all »).
+  linux:
+    if: github.repository != 'OrcaSlicer/OrcaSlicer' && github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/build_check_cache.yml
+    with:
+      os: ubuntu-24.04
+      arch: ""
+    secrets: inherit
+  # Flatpak : s'installe sur toutes les distributions Linux (Ubuntu, Mint, Debian, Kali, Fedora, Arch…)
+  flatpak:
+    if: github.repository != 'OrcaSlicer/OrcaSlicer' && github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/build_flatpak.yml
+    secrets: inherit

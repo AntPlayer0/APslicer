@@ -91,10 +91,16 @@
   .propositions .rien { padding: 10px 14px; color: #999; font-size: 13px; }
   .point { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex: none; box-shadow: 0 0 8px currentColor; }
   .zoom { color: #aaa; font-size: 12px; display: flex; align-items: center; gap: 6px; }
-  .panneaux { flex: 1; display: flex; gap: 34px; overflow: auto; padding: 18px 40px 30px; scroll-snap-type: x proximity; --zoom: 1; scroll-behavior: smooth; }
-  .panneau { flex: none; scroll-snap-align: center; background: linear-gradient(#15181e, #101217); border: 1px solid #2a2e36; border-radius: 6px; padding: 10px 12px 14px; box-shadow: inset 0 0 60px rgba(0,0,0,.6), 0 20px 50px rgba(0,0,0,.5); height: fit-content; }
-  .nomPanneau { color: #6d7480; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 8px 2px; }
-  .casiers { display: grid; grid-template-columns: repeat(4, calc(210px * var(--zoom))); gap: calc(10px * var(--zoom)); }
+  .murCorps { flex: 1; display: flex; min-height: 0; }
+  .murDefile { flex: 1; overflow: auto; padding: 14px 24px 30px; scroll-behavior: smooth; min-width: 0; }
+  .murPages { display: flex; gap: 6px; justify-content: center; margin-top: 16px; flex-wrap: wrap; }
+  .murPages button { padding: 5px 10px; font-size: 12px; }
+  .casiers { --zoom: 1; display: grid; grid-template-columns: repeat(auto-fill, calc(210px * var(--zoom))); gap: calc(10px * var(--zoom)); justify-content: center;
+             background: linear-gradient(#15181e, #101217); border: 1px solid #2a2e36; border-radius: 6px; padding: 12px; box-shadow: inset 0 0 60px rgba(0,0,0,.6), 0 20px 50px rgba(0,0,0,.5); }
+  .casiers.petit .etatTxt { display: none; }
+  .casiers.petit .casier .plaque { bottom: 9px; font-size: 11px; }
+  .casiers.petit .casier .contenu { bottom: 20%; }
+  .casier.choisi { border-color: #E8590C; box-shadow: 0 0 0 2px #E8590C, 0 0 22px rgba(232,89,12,.45); }
   .casier { position: relative; height: calc(200px * var(--zoom)); background: linear-gradient(#090a0d, #14171c); border: 2px solid #2b2f37; border-radius: 4px; overflow: hidden; cursor: pointer; transition: transform .15s, box-shadow .3s; --lumiere: #3a3d42; }
   .casier:hover { transform: translateY(-2px); border-color: #444a55; }
   .casier .lampe { position: absolute; left: 6px; right: 6px; top: 3px; height: 4px; border-radius: 3px; background: var(--lumiere); box-shadow: 0 0 14px 3px var(--lumiere); opacity: .95; }
@@ -140,7 +146,18 @@
   .casier.survol { border-color: #E8590C; }
   .casier.trouve { animation: trouve 1.2s ease-out 2; }
   @keyframes trouve { 0% { box-shadow: 0 0 0 0 rgba(232,89,12,.9); transform: scale(1.06); } 100% { box-shadow: 0 0 0 26px rgba(232,89,12,0); transform: scale(1); } }
-  #murFiche { display: none; position: absolute; right: 16px; top: 60px; width: 330px; max-height: calc(100% - 80px); overflow: auto; z-index: 4; background: #202226; border: 1px solid #3c3c3c; border-radius: 12px; padding: 14px; box-shadow: 0 12px 40px rgba(0,0,0,.6); }
+  #murFiche { display: none; position: relative; flex: none; width: clamp(300px, 28vw, 420px); overflow: auto; background: #1d1f23; border-left: 1px solid #34373d; padding: 16px; }
+  #murFiche .nom { font-size: 17px; font-weight: 700; padding-right: 30px; }
+  #murFiche .fermerFiche { position: absolute; right: 10px; top: 10px; width: 30px; height: 30px; padding: 0; border-radius: 50%; }
+  #murFiche .large { width: 100%; margin: 10px 0 2px; padding: 9px; }
+  #murFiche .accent, .murBoutons .accent { background: #E8590C; border-color: #E8590C; color: #fff; }
+  .blocFiche { border-top: 1px solid #34373d; margin-top: 12px; padding-top: 4px; }
+  .blocFiche .note { color: #999; font-size: 12px; margin: 4px 0; }
+  .croixDep { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-top: 8px; }
+  .croixDep button { padding: 8px 0; font-size: 12px; }
+  .derniere { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+  .derniere img { max-width: 140px; max-height: 110px; border-radius: 6px; background: #111; }
+  .fichierDer { font-size: 12px; color: #ccc; word-break: break-all; }
   .listeChoix { display: flex; flex-direction: column; gap: 6px; max-height: 260px; overflow: auto; margin-bottom: 10px; }
   .listeChoix button { text-align: left; }
   /* ---------- vue Surveillance ---------- */

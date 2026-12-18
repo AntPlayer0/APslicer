@@ -3,8 +3,8 @@
      - la lumière du casier dit l'état : bleu = imprime, vert = fini, blanc = libre, gris = éteinte,
        orange = en pause, rouge = erreur ; la tête bouge seulement pendant l'impression ;
      - les casiers vides ont un « + » pour ajouter une imprimante ; on range une imprimante ailleurs en la
-       faisant glisser dans un autre casier ;
-     - plusieurs panneaux côte à côte (défilement gauche/droite), zoom pour tout voir d'un coup ;
+       faisant glisser dans un autre casier ; toujours un casier libre à la fin ;
+     - la grille suit la largeur et le zoom (Ctrl + molette) ; au-delà de 50 casiers, des pages ;
      - recherche en haut : propositions pendant la frappe, Entrée = le mur glisse jusqu'à l'imprimante,
        qui clignote, puis sa fiche s'ouvre ;
      - clic sur une imprimante : sa fiche (états, températures, caméra, Ouvrir, fenêtre à part…).
@@ -15,6 +15,10 @@ var TM = (navigator.language || "").toLowerCase().indexOf("fr") === 0 ? {
   mur: "Mur", surveillance: "Surveillance", perso: "Atelier personnalis\u00e9", chercher: "Chercher une imprimante\u2026",
   zoom: "Zoom", ajouter: "Ajouter", vide: "Casier libre", aucune: "Aucune imprimante ne correspond",
   pasCamera: "Pas de cam\u00e9ra", retour: "\u2190 Retour", fenetre: "Fen\u00eatre \u00e0 part", panneau: "Panneau", sansCam: "Imprimantes sans cam\u00e9ra",
+  ajouterCase: "+ Ajouter une imprimante",
+  apercu: "\u25b6 Voir dans l'aper\u00e7u avec cette imprimante", controles: "D\u00e9placements", origine: "\u2302 Origine (tous les axes)", pas: "Pas",
+  pasPendant: "Les d\u00e9placements sont bloqu\u00e9s pendant une impression.", pasControle: "Les d\u00e9placements de cette imprimante se font depuis sa page (bouton Ouvrir).",
+  derniere: "Derni\u00e8re impression", reimprimer: "\u21bb R\u00e9imprimer", confReimprimer: "Relancer l'impression de \u00ab %s \u00bb sur %i ?\nV\u00e9rifie que le plateau est vide.", aucuneDerniere: "Aucune impression trouv\u00e9e",
   choisir: "Quelle imprimante mettre ici ?", nouvelle: "+ Connecter une nouvelle imprimante", annuler: "Annuler", fermer: "Fermer",
   cameras: "\uD83D\uDCF7 Cam\u00e9ras", reglages: "\u2699 R\u00e9glages", creerPerso: "\u2726 Cr\u00e9er mon atelier personnalis\u00e9", ouvrirPerso: "\u2726 Mon atelier personnalis\u00e9",
   retourAtelier: "\u2190 Retour \u00e0 l'atelier", reglagesTitre: "Apparence de l'atelier", couleursEtat: "Couleur de chaque \u00e9tat",
@@ -25,6 +29,10 @@ var TM = (navigator.language || "").toLowerCase().indexOf("fr") === 0 ? {
   mur: "Wall", surveillance: "Monitoring", perso: "Custom workshop", chercher: "Find a printer\u2026",
   zoom: "Zoom", ajouter: "Add", vide: "Free slot", aucune: "No printer matches",
   pasCamera: "No camera", retour: "\u2190 Back", fenetre: "Separate window", panneau: "Panel", sansCam: "Printers without a camera",
+  ajouterCase: "+ Add a printer",
+  apercu: "\u25b6 Preview with this printer", controles: "Moves", origine: "\u2302 Home (all axes)", pas: "Step",
+  pasPendant: "Moves are locked while printing.", pasControle: "This printer is moved from its own page (Open button).",
+  derniere: "Last print", reimprimer: "\u21bb Print again", confReimprimer: "Print \u00ab %s \u00bb again on %i?\nMake sure the bed is empty.", aucuneDerniere: "No print found",
   choisir: "Which printer goes here?", nouvelle: "+ Connect a new printer", annuler: "Cancel", fermer: "Close",
   cameras: "\uD83D\uDCF7 Cameras", reglages: "\u2699 Settings", creerPerso: "\u2726 Create my custom workshop", ouvrirPerso: "\u2726 My custom workshop",
   retourAtelier: "\u2190 Back to the workshop", reglagesTitre: "Workshop appearance", couleursEtat: "Colour of each state",
@@ -43,7 +51,6 @@ function appliquerApparence() {
 }
 function garderApparence() { try { localStorage.setItem("aps_apparence", JSON.stringify(apparence)); } catch (e) { dire(TM.tropGros); } appliquerApparence(); }
 appliquerApparence();
-var COLS = 4, LIGNES = 3, PAR_PANNEAU = COLS * LIGNES;
 
 /* ---------- rangement : quelle imprimante dans quel casier ---------- */
 var rangement = {};
@@ -55,8 +62,8 @@ function ranger() {
   visibles().forEach(function (i) { var c = rangement[i.base]; if (c != null && !pris[c]) pris[c] = i.base; else delete rangement[i.base]; });
   visibles().forEach(function (i) { if (rangement[i.base] == null) { var c = 0; while (pris[c]) c++; rangement[i.base] = c; pris[c] = i.base; } });
   garderRangement();
-  var max = 0; Object.keys(rangement).forEach(function (b) { max = Math.max(max, rangement[b]); });
-  return Math.max(1, Math.ceil((max + 2) / PAR_PANNEAU));   // toujours au moins un casier libre
+  var max = -1; Object.keys(rangement).forEach(function (b) { max = Math.max(max, rangement[b]); });
+  return max + 2;                                           // toutes les places + un casier libre à la fin
 }
 
 /* ---------- dessin d'une imprimante vue de face (4 silhouettes) ---------- */
@@ -104,51 +111,66 @@ function visuelImprimante(i) {
   return '<div class="photo"><img src="' + String(src).replace(/"/g, "&quot;") + '" alt="" onerror="this.parentNode.outerHTML=svgImprimante(\'' + i.nom.replace(/[\\'"]/g, "") + '\')"><div class="reflet"></div><div class="activite"><i></i></div></div>';
 }
 
-/* ---------- le mur ---------- */
-var murZoom = 0.85;
+/* ---------- le mur (grille qui s'adapte à la largeur et au zoom) ---------- */
+// Les casiers s'enchaînent de gauche à droite et passent à la ligne tout seuls : en dézoomant, la case qui était
+// sous une imprimante remonte à côté. Toujours un casier libre « + » à la fin. Au-delà de 50 casiers, des pages.
+var murZoom = 0.85, PAR_PAGE = 50, murPage = 0;
 try { murZoom = Math.min(1.4, Math.max(0.35, +localStorage.getItem("aps_mur_zoom") || 0.85)); } catch (e) {}
 function dessinerMur() {
   var zone = document.getElementById("mur"); if (!zone) return;
-  var nb = ranger();
-  if (!zone.firstChild) construireMur(zone);
-  var murs = zone.querySelector(".panneaux");
-  murs.style.setProperty("--zoom", murZoom);
-  while (murs.children.length < nb) {
-    var p = document.createElement("div"); p.className = "panneau"; var k = murs.children.length;
-    var t = document.createElement("div"); t.className = "nomPanneau"; t.textContent = TM.panneau + " " + (k + 1); p.appendChild(t);
-    var g = document.createElement("div"); g.className = "casiers"; p.appendChild(g);
-    for (var c = 0; c < PAR_PANNEAU; c++) g.appendChild(nouveauCasier(k * PAR_PANNEAU + c));
-    murs.appendChild(p);
-  }
-  while (murs.children.length > nb) murs.removeChild(murs.lastChild);
+  var nb = ranger();                                       // nombre de casiers (imprimantes + au moins un libre)
+  if (!zone.querySelector(".murCorps")) construireMur(zone);
+  var grille = zone.querySelector(".casiers"), pages = Math.max(1, Math.ceil(nb / PAR_PAGE));
+  murPage = Math.min(murPage, pages - 1);
+  grille.style.setProperty("--zoom", murZoom); grille.classList.toggle("petit", murZoom < 0.7);
+  var debut = murPage * PAR_PAGE, fin = Math.min(nb, debut + PAR_PAGE);
+  // casiers de la page
+  while (grille.children.length > fin - debut) grille.removeChild(grille.lastChild);
+  while (grille.children.length < fin - debut) grille.appendChild(nouveauCasier(0));
   var parCasier = {}; visibles().forEach(function (i) { parCasier[rangement[i.base]] = i; });
-  Array.prototype.forEach.call(murs.querySelectorAll(".casier"), function (el) { remplirCasier(el, parCasier[+el.dataset.n]); });
+  Array.prototype.forEach.call(grille.children, function (el, k) { el.dataset.n = debut + k; remplirCasier(el, parCasier[debut + k]); el.classList.toggle("choisi", !!murChoisie && parCasier[debut + k] === murChoisie); });
+  // pages
+  var pg = zone.querySelector(".murPages"); pg.innerHTML = "";
+  pg.style.display = pages > 1 ? "" : "none";
+  for (var p = 0; p < pages; p++) (function (p) {
+    var b = document.createElement("button"); b.textContent = (p * PAR_PAGE + 1) + "\u2013" + Math.min(nb, (p + 1) * PAR_PAGE); if (p === murPage) b.className = "actif";
+    b.onclick = function () { murPage = p; dessinerMur(); }; pg.appendChild(b);
+  })(p);
 }
 function construireMur(zone) {
+  zone.innerHTML = "";
   var haut = document.createElement("div"); haut.className = "murHaut";
   var rech = document.createElement("div"); rech.className = "recherche";
   var inp = document.createElement("input"); inp.type = "search"; inp.placeholder = TM.chercher; inp.id = "murRecherche"; inp.autocomplete = "off";
   var props = document.createElement("div"); props.className = "propositions";
   rech.appendChild(inp); rech.appendChild(props); haut.appendChild(rech);
   var droite = document.createElement("div"); droite.className = "murBoutons";
-  [["cameras", function () { choisirMode("surv"); }], ["reglages", reglagesApparence], [amenagement ? "ouvrirPerso" : "creerPerso", function () { choisirMode("atelier"); }]].forEach(function (b) {
-    var x = document.createElement("button"); x.textContent = TM[b[0]]; x.onclick = b[1]; if (b[0].indexOf("Perso") > 0) x.className = "accent"; droite.appendChild(x);
+  [["ajouterCase", function () { choisirPourCasier(premierLibre()); }], ["cameras", function () { choisirMode("surv"); }], ["reglages", reglagesApparence]].forEach(function (b) {
+    var x = document.createElement("button"); x.textContent = TM[b[0]]; x.onclick = b[1]; if (b[0] === "ajouterCase") x.className = "accent"; droite.appendChild(x);
   });
   haut.appendChild(droite);
   var z = document.createElement("label"); z.className = "zoom"; z.textContent = TM.zoom + " ";
   var r = document.createElement("input"); r.type = "range"; r.min = 35; r.max = 140; r.value = Math.round(murZoom * 100);
-  r.oninput = function () { murZoom = r.value / 100; try { localStorage.setItem("aps_mur_zoom", murZoom); } catch (e) {} zone.querySelector(".panneaux").style.setProperty("--zoom", murZoom); };
+  r.oninput = function () { murZoom = r.value / 100; try { localStorage.setItem("aps_mur_zoom", murZoom); } catch (e) {} var g = zone.querySelector(".casiers"); g.style.setProperty("--zoom", murZoom); g.classList.toggle("petit", murZoom < 0.7); };
   z.appendChild(r); haut.appendChild(z);
   zone.appendChild(haut);
-  var murs = document.createElement("div"); murs.className = "panneaux"; zone.appendChild(murs);
-  // recherche : propositions + Entrée = glisser jusqu'à l'imprimante
+  var corps = document.createElement("div"); corps.className = "murCorps";
+  var defile = document.createElement("div"); defile.className = "murDefile";
+  var grille = document.createElement("div"); grille.className = "casiers"; defile.appendChild(grille);
+  var pages = document.createElement("div"); pages.className = "murPages"; defile.appendChild(pages);
+  corps.appendChild(defile);
+  var fiche = document.createElement("div"); fiche.id = "murFiche"; corps.appendChild(fiche);
+  zone.appendChild(corps);
+  // Ctrl + molette : zoom
+  defile.addEventListener("wheel", function (e) { if (!e.ctrlKey) return; e.preventDefault(); murZoom = Math.min(1.4, Math.max(0.35, murZoom * (e.deltaY > 0 ? 0.92 : 1.08))); r.value = Math.round(murZoom * 100); r.oninput(); }, { passive: false });
+  // recherche : propositions + Entrée = le mur glisse jusqu'à l'imprimante
   var choix = -1, trouvees = [];
   function proposer() {
     var q = inp.value.trim().toLowerCase(); props.innerHTML = ""; choix = -1;
     if (!q) { props.style.display = "none"; return; }
     trouvees = visibles().filter(function (i) { return (i.nom + " " + (i.base || "") + " " + (T[i.etat.code] || "")).toLowerCase().indexOf(q) >= 0; }).slice(0, 8);
     if (!trouvees.length) { var v = document.createElement("div"); v.className = "rien"; v.textContent = TM.aucune; props.appendChild(v); }
-    trouvees.forEach(function (i, k) {
+    trouvees.forEach(function (i) {
       var d = document.createElement("div"); d.className = "prop";
       var pt = document.createElement("span"); pt.className = "point"; pt.style.background = LUMIERE[i.etat.code] || LUMIERE.inconnu; d.appendChild(pt);
       var nm = document.createElement("span"); nm.textContent = i.nom; d.appendChild(nm);
@@ -171,14 +193,17 @@ function construireMur(zone) {
   inp.onblur = function () { setTimeout(function () { props.style.display = "none"; }, 150); };
   function aller(i) {
     props.style.display = "none"; inp.blur();
-    var el = zone.querySelector('.casier[data-n="' + rangement[i.base] + '"]'); if (!el) return;
+    var n = rangement[i.base]; if (n == null) return;
+    if (Math.floor(n / PAR_PAGE) !== murPage) { murPage = Math.floor(n / PAR_PAGE); dessinerMur(); }
+    var el = zone.querySelector('.casier[data-n="' + n + '"]'); if (!el) return;
     el.scrollIntoView({ behavior: "smooth", block: "center", inline: "center" });       // le mur glisse jusqu'au casier
     el.classList.remove("trouve"); void el.offsetWidth; el.classList.add("trouve");
-    setTimeout(function () { ficheMur(i); }, 900);
+    setTimeout(function () { ficheMur(i); }, 700);
   }
 }
-function nouveauCasier(n) {
-  var el = document.createElement("div"); el.className = "casier"; el.dataset.n = n;
+function premierLibre() { var pris = {}; Object.keys(rangement).forEach(function (b) { pris[rangement[b]] = true; }); var n = 0; while (pris[n]) n++; return n; }
+function nouveauCasier() {
+  var el = document.createElement("div"); el.className = "casier";
   el.innerHTML = '<div class="lampe"></div><div class="contenu"></div><div class="plaque"><span class="point"></span><span class="nom"></span></div><div class="etatTxt"></div><div class="barre"><i></i></div>';
   el.ondragover = function (e) { e.preventDefault(); el.classList.add("survol"); };
   el.ondragleave = function () { el.classList.remove("survol"); };
@@ -232,13 +257,18 @@ function choisirPourCasier(n) {
 var murChoisie = null;
 function ficheMur(i) {
   murChoisie = i;
-  var f = document.getElementById("murFiche");
-  if (!f) { f = document.createElement("div"); f.id = "murFiche"; document.getElementById("mur").appendChild(f); }
-  f.style.display = "block"; remplirFiche(i, f);
-  var ac = f.querySelector(".actions");
-  var x = document.createElement("button"); x.textContent = TM.fermer; x.onclick = function () { murChoisie = null; f.style.display = "none"; }; ac.appendChild(x);
+  var f = document.getElementById("murFiche"); if (!f) return;
+  f.style.display = "block"; ficheComplete(i, f);
+  Array.prototype.forEach.call(document.querySelectorAll("#mur .casier"), function (el) { el.classList.toggle("choisi", el.dataset.cle && el.dataset.cle.indexOf(i.base + "|") === 0); });
 }
-function majFicheMur() { var f = document.getElementById("murFiche"); if (murChoisie && f && f.style.display === "block") ficheMur(murChoisie); }
+function fermerFicheMur() {
+  murChoisie = null; var f = document.getElementById("murFiche"); if (f) f.style.display = "none";
+  Array.prototype.forEach.call(document.querySelectorAll("#mur .casier.choisi"), function (el) { el.classList.remove("choisi"); });
+}
+function majFicheMur() {
+  var f = document.getElementById("murFiche");
+  if (murChoisie && f && f.style.display === "block" && !f.contains(document.activeElement)) ficheComplete(murChoisie, f);
+}
 
 /* ---------- surveillance : toutes les caméras ---------- */
 var survGrand = null;
@@ -272,7 +302,7 @@ function dessinerSurveillance() {
     var i = visibles().filter(function (x) { return x.base === el.dataset.base; })[0]; if (!i) return;
     var c = LUMIERE[i.etat.code] || LUMIERE.inconnu, e = i.etat;
     el.style.setProperty("--lumiere", c);
-    el.querySelector(".infos").textContent = (T[e.code] || "") + (e.prog != null && e.code === "impression" ? " \u00b7 " + Math.round(e.prog * 100) + " %" : "") + " \u00b7 " + T.buse + " " + deg(e.buse, e.buseC) + " \u00b7 " + T.plateau + " " + deg(e.lit, e.litC);
+    el.querySelector(".infos").textContent = (T[e.code] || "") + (e.prog != null && e.code === "impression" ? " \u00b7 " + Math.round(e.prog * 100) + " %" : "") + " \u00b7 " + T.buse + " " + deg(e.buse, e.buseC) + " \u00b7 " + T.plateau + " " + deg(e.plateau, e.plateauC);
   });
 }
 function tuileCamera(i, grand) {
@@ -350,4 +380,96 @@ function reglagesApparence() {
   var fe = document.createElement("button"); fe.className = "actif"; fe.textContent = TM.fermer; fe.onclick = function () { d.remove(); }; bas.appendChild(fe);
   d.appendChild(bas);
   document.getElementById("mur").appendChild(d);
+}
+
+
+/* ---------- fiche complète d'une imprimante (panneau à droite du mur) ---------- */
+var pasDeplacement = 10, dernieres = {};
+function ficheComplete(i, zone) {
+  remplirFiche(i, zone);
+  var x = document.createElement("button"); x.className = "fermerFiche"; x.textContent = "\u2715"; x.title = TM.fermer; x.onclick = fermerFicheMur; zone.insertBefore(x, zone.firstChild);
+  var ac = zone.querySelector(".actions");
+  if (i.profil) {
+    var ap = document.createElement("button"); ap.className = "accent large"; ap.textContent = TM.apercu;
+    ap.onclick = function () { envoyer({ aps: "plateau", profil: i.profil }); };
+    zone.insertBefore(ap, ac);
+  }
+  // déplacements de base (Klipper / OctoPrint), bloqués pendant une impression
+  var bloc = document.createElement("div"); bloc.className = "blocFiche";
+  var h = document.createElement("div"); h.className = "sousTitre"; h.textContent = TM.controles; bloc.appendChild(h);
+  var occupe = i.etat.code === "impression" || i.etat.code === "pause", pilotable = i.api && (i.api.t === "moonraker" || i.api.t === "octoprint");
+  if (!pilotable) { var n = document.createElement("div"); n.className = "note"; n.textContent = TM.pasControle; bloc.appendChild(n); }
+  else if (occupe) { var n2 = document.createElement("div"); n2.className = "note"; n2.textContent = TM.pasPendant; bloc.appendChild(n2); }
+  else {
+    var o = document.createElement("button"); o.textContent = TM.origine; o.onclick = function () { deplacer(i, "home"); }; bloc.appendChild(o);
+    var pasL = document.createElement("div"); pasL.className = "ligneFonds"; var sp = document.createElement("span"); sp.textContent = TM.pas + " :"; sp.className = "note"; pasL.appendChild(sp);
+    [0.1, 1, 10, 50].forEach(function (v) { var b = document.createElement("button"); b.textContent = v + " mm"; if (v === pasDeplacement) b.className = "actif"; b.onclick = function () { pasDeplacement = v; ficheComplete(i, zone); }; pasL.appendChild(b); });
+    bloc.appendChild(pasL);
+    var croix = document.createElement("div"); croix.className = "croixDep";
+    [["", null], ["Y+", ["Y", 1]], ["", null], ["Z+", ["Z", 1]],
+     ["X\u2212", ["X", -1]], ["\u2302XY", "homexy"], ["X+", ["X", 1]], ["\u2302Z", "homez"],
+     ["", null], ["Y\u2212", ["Y", -1]], ["", null], ["Z\u2212", ["Z", -1]]].forEach(function (c) {
+      if (!c[1]) { croix.appendChild(document.createElement("span")); return; }
+      var b = document.createElement("button"); b.textContent = c[0];
+      b.onclick = function () { if (typeof c[1] === "string") deplacer(i, c[1]); else deplacer(i, "jog", c[1][0], c[1][1] * pasDeplacement); };
+      croix.appendChild(b);
+    });
+    bloc.appendChild(croix);
+  }
+  zone.insertBefore(bloc, ac);
+  // dernière impression + réimprimer
+  if (pilotable) {
+    var der = document.createElement("div"); der.className = "blocFiche";
+    var h2 = document.createElement("div"); h2.className = "sousTitre"; h2.textContent = TM.derniere; der.appendChild(h2);
+    var contenu = document.createElement("div"); contenu.className = "derniere"; der.appendChild(contenu);
+    zone.insertBefore(der, ac);
+    afficherDerniere(i, contenu, occupe);
+  }
+}
+function deplacer(i, quoi, axe, mm) {
+  var fait;
+  if (i.api.t === "moonraker") {
+    var g = quoi === "home" ? "G28" : quoi === "homexy" ? "G28 X Y" : quoi === "homez" ? "G28 Z" : "G91\nG1 " + axe + mm + " F" + (axe === "Z" ? 600 : 6000) + "\nG90";
+    fait = requete("POST", i.api.b + "/printer/gcode/script?script=" + encodeURIComponent(g)).then(function (r) { return r.statut === 200; });
+  } else {
+    var h = i.cle ? { "X-Api-Key": i.cle } : {}, corps;
+    if (quoi === "jog") { corps = { command: "jog" }; corps[axe.toLowerCase()] = mm; }
+    else corps = { command: "home", axes: quoi === "home" ? ["x", "y", "z"] : quoi === "homexy" ? ["x", "y"] : ["z"] };
+    fait = requete("POST", i.api.b + "/api/printer/printhead", corps, h).then(function (r) { return r.statut === 204 || r.statut === 200; });
+  }
+  fait.then(function (ok) { if (!ok) dire(T.echec); });
+}
+function afficherDerniere(i, zone, occupe) {
+  var d = dernieres[i.base];
+  function montrer(d) {
+    zone.innerHTML = "";
+    if (!d || !d.fichier) { var n = document.createElement("div"); n.className = "note"; n.textContent = TM.aucuneDerniere; zone.appendChild(n); return; }
+    if (d.image) { var im = document.createElement("img"); im.src = d.image; im.alt = ""; im.onerror = function () { im.remove(); }; zone.appendChild(im); }
+    var t = document.createElement("div"); t.className = "fichierDer"; t.textContent = d.fichier.split("/").pop(); zone.appendChild(t);
+    var b = document.createElement("button"); b.textContent = TM.reimprimer; b.disabled = occupe;
+    b.onclick = function () {
+      if (!confirm(TM.confReimprimer.replace("%s", d.fichier.split("/").pop()).replace("%i", i.nom))) return;
+      var f = i.api.t === "moonraker"
+        ? requete("POST", i.api.b + "/printer/print/start?filename=" + encodeURIComponent(d.fichier)).then(function (r) { return r.statut === 200; })
+        : requete("POST", i.api.b + "/api/files/" + (d.origine || "local") + "/" + d.fichier.split("/").map(encodeURIComponent).join("/"), { command: "select", print: true }, i.cle ? { "X-Api-Key": i.cle } : {}).then(function (r) { return r.statut === 204 || r.statut === 200; });
+      f.then(function (ok) { dire(ok ? T.envoye : T.echec); setTimeout(actualiser, 1500); });
+    };
+    zone.appendChild(b);
+  }
+  if (d && Date.now() - d.quand < 60000) { montrer(d); return; }
+  montrer(d);
+  var lire = i.api.t === "moonraker"
+    ? requete("GET", i.api.b + "/server/history/list?limit=1&order=desc").then(function (r) {
+        var j = json(r), job = j && j.result && j.result.jobs && j.result.jobs[0]; if (!job) return null;
+        return requete("GET", i.api.b + "/server/files/metadata?filename=" + encodeURIComponent(job.filename)).then(function (r2) {
+          var m = json(r2), th = m && m.result && m.result.thumbnails, img = null;
+          if (th && th.length) { var g = th.reduce(function (a, b) { return (b.width || 0) > (a.width || 0) ? b : a; }); var dir = job.filename.indexOf("/") >= 0 ? job.filename.replace(/[^/]*$/, "") : ""; img = i.api.b + "/server/files/gcodes/" + encodeURI(dir + g.relative_path); }
+          return { fichier: job.filename, image: img };
+        });
+      })
+    : requete("GET", i.api.b + "/api/job", null, i.cle ? { "X-Api-Key": i.cle } : {}).then(function (r) {
+        var j = json(r), f = j && j.job && j.job.file; if (!f || !f.path) return null;
+        return { fichier: f.path, origine: f.origin || "local", image: null };
+      });
+  lire.then(function (res) { dernieres[i.base] = Object.assign(res || {}, { quand: Date.now() }); if (zone.isConnected) montrer(dernieres[i.base]); }, function () {});
 }

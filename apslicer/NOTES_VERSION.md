@@ -1,9 +1,20 @@
-## APslicer 3.1.0
+## APslicer 3.1.1
 
-> **Pour télécharger : prends le fichier `APslicer_3.1.0_Windows_x64_portable.zip` dans « Assets » ci-dessous** (pas le bouton vert « Code », qui ne contient que le code source). Décompresse-le, puis lance `APslicer.exe`. Pour l'instant, cette version existe pour Windows seulement.
+> **Pour télécharger : va sur la page [antplayer0.github.io/APslicer](https://antplayer0.github.io/APslicer/)**, elle reconnaît ton ordinateur. Ou prends dans « Assets » ci-dessous **`APslicer_Windows_x64_Installateur.exe`** (installation + mises à jour automatiques) ou la version portable `.zip`. Pas le bouton vert « Code », qui ne contient que le code source.
 >
-> **To download: take `APslicer_3.1.0_Windows_x64_portable.zip` under “Assets” below** (not the green “Code” button, which only holds the source code). Windows only for now.
+> **To download: go to [antplayer0.github.io/APslicer](https://antplayer0.github.io/APslicer/)**, it detects your computer. Or take **`APslicer_Windows_x64_Installateur.exe`** (installer + automatic updates) or the portable `.zip` under “Assets”. Not the green “Code” button (source code only).
 
+**Installateur Windows** — APslicer s'installe maintenant comme un vrai logiciel (fichier `.exe`) et propose tout seul ses nouvelles versions.
+
+**Linux** — APslicer existe aussi pour Linux : AppImage (Ubuntu 24.04+, Mint 22+, Debian 13+, Kali, Fedora 40+…) et Flatpak (toutes les distributions).
+
+**Le mur d'imprimantes s'adapte** — les casiers suivent la largeur de la fenêtre : en dézoomant (curseur ou Ctrl + molette), les cases remontent à côté les unes des autres ; on fait défiler à la molette, et au-delà de 50 casiers il y a des pages. Il reste toujours un casier libre « + » à la fin, et le bouton **« + Ajouter une imprimante »** en ajoute une sans passer par les réglages.
+
+**Imprimante choisie bien visible** — elle est entourée en orange, et sa fiche s'ouvre dans un panneau à droite : caméra, températures, état, **« ▶ Voir dans l'aperçu avec cette imprimante »** (met ses réglages sur le plateau et ouvre l'aperçu), **déplacements** (origine, X/Y/Z avec un pas de 0,1 à 50 mm ; bloqués pendant une impression), **dernière impression** avec son image et **« ↻ Réimprimer »** (pour les impressions en série), pause et arrêt. Déplacements et réimpression : imprimantes Klipper et OctoPrint.
+
+**Plus simple** — un seul menu Atelier : le mur. L'atelier 3D personnalisé est mis de côté pour une prochaine version.
+
+### Déjà dans la 3.1.0
 
 **Nouveau : connecter une imprimante en un clic** — comme PrusaSlicer : un bouton **« + Connecter une imprimante »** (adresse Wi-Fi et/ou câble), dans l'onglet Appareil et dans l'atelier. L'ancienne icône Wi-Fi au-dessus de l'imprimante disparaît.
 
@@ -15,13 +26,11 @@
 
 **Supports faciles à enlever pour toutes les imprimantes** — les supports en arbres validés sur la K1 Max (posés seulement sur le plateau, 0,8 mm d'écart sur les côtés, 2 couches d'interface) sont maintenant les supports de toutes les marques. Seule leur forme change, les vitesses restent celles de chaque imprimante.
 
-**Nouveau : l'Atelier (onglet Appareil, à partir de 2 imprimantes)** — un grand mur de casiers éclairés avec la vraie image de chaque imprimante, une imprimante par casier, comme une vraie ferme : bleu = imprime (la tête bouge), vert = fini, blanc = libre, gris = éteinte, orange = pause, rouge = erreur. Casiers libres avec un « + », rangement en faisant glisser une imprimante dans un autre casier, plusieurs panneaux côte à côte, zoom. **Recherche** en haut : propositions pendant la frappe, Entrée = le mur glisse jusqu'à l'imprimante, qui clignote, puis sa fiche s'ouvre. Boutons **📷 Caméras**, **⚙ Réglages** (couleur de chaque état, fond, image importée pour une imprimante) et **✦ Créer mon atelier personnalisé**. Avec **une seule** imprimante : sa page habituelle (Klipper, Creality…), sans rien de plus.
+**Nouveau : l'Atelier (onglet Appareil, à partir de 2 imprimantes)** — un grand mur de casiers éclairés avec la vraie image de chaque imprimante, une imprimante par casier, comme une vraie ferme : bleu = imprime (la tête bouge), vert = fini, blanc = libre, gris = éteinte, orange = pause, rouge = erreur. Casiers libres avec un « + », rangement en faisant glisser une imprimante dans un autre casier, zoom. **Recherche** en haut : propositions pendant la frappe, Entrée = le mur glisse jusqu'à l'imprimante, qui clignote, puis sa fiche s'ouvre. Boutons **📷 Caméras**, **⚙ Réglages** (couleur de chaque état, fond, image importée pour une imprimante). Avec **une seule** imprimante : sa page habituelle (Klipper, Creality…), sans rien de plus.
 
 **Caméras** — toutes les caméras en même temps avec l'état et les températures ; clic = en grand, « ← Retour » ; « Fenêtre à part » pour un 2e écran.
 
 **« Ouvrir dans OrcaSlicer » depuis Brave ou Chrome** — ouvre de nouveau OrcaSlicer (APslicer ne prend plus ce lien ; il garde ses propres liens apslicer://). Dans l'onglet Modèles d'APslicer, « Ouvrir dans… » s'ouvre toujours dans APslicer.
-
-**L'Atelier personnalisé en 3D** — à la première ouverture, tu choisis **Bureau**, **Garage** ou **Hangar** et le nombre d'imprimantes : APslicer prépare une pièce à la bonne taille (étagères, bureau, chaise), sans chevauchement. Avec **« ✎ Aménager »**, tout se fait directement en 3D : ajouter un bureau, une table, un établi, une étagère, une armoire ou une chaise, **attraper un objet et le faire glisser** (un quadrillage apparaît, l'objet s'aimante et se pose sur le sol, un meuble ou l'étage d'une étagère ; s'il n'y a pas la place, il devient rouge et revient), le **tourner** (90° ou 15°), le **déplacer au millimètre** (flèches, pas de 1 mm, 1 cm ou 10 cm), changer ses dimensions, le dupliquer ou le supprimer. Les imprimantes posées sur un meuble le suivent. **Clic droit sur un objet** : menu Déplacer, Rotation (boutons et curseur 0-359°), Basculer (X/Z), Redimensionner avec des **poignées** (une table plus basse fait baisser les chaises autour), Ajouter une imprimante ici, Dupliquer, Supprimer. Des **« + » flottants** au-dessus des étages libres permettent de poser une imprimante (choisie dans la liste, avec le nom affiché de son choix). Décor : plante, écran + clavier (vraies touches, souris qui bouge, APslicer à l'écran avec le curseur), **tour de PC vitrée aux ventilateurs RVB qui tournent**, lampe, tabouret, boîte de bobines, posters au mur. « + » sur les côtés pour agrandir la pièce. **« 👁 Visite »** : se promener dans l'atelier à hauteur d'yeux (Z/Q/S/D ou flèches, souris pour regarder). Couleurs justes (plus délavées). Reflets réalistes sur le métal et les vitres. Vraies matières (parquet, béton, murs, bois, métal), ombres et lumière d'atelier. Les imprimantes ont **4 silhouettes** selon leur modèle : **ouverte** (Ender, Prusa MK, Anet…), **fermée** (K1, Bambu X1/P1S, Voron…), **avec boîte de bobines** (AMS, CFS, MMU, « Combo ») et **plusieurs têtes** (Prusa XL, IDEX, CR-X…) ; la tête bouge seulement pendant l'impression. Sous chaque imprimante, une étiquette compacte (témoin de couleur + nom raccourci) et un témoin lumineux en façade. Un clic sur une imprimante ouvre sa fiche avec l'**aperçu de sa caméra** ; « Ouvrir » affiche sa vraie page (Klipper, Creality…). Avec une seule imprimante, rien de tout ça : sa page habituelle.
 
 **Réglages sur toute la largeur** — sur un écran large, les pages de réglages (impression, filament, imprimante) rangent leurs groupes sur 2 ou 3 colonnes au lieu d'une longue colonne ; les colonnes suivent la taille de la fenêtre.
 

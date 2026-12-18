@@ -68,10 +68,10 @@ inline std::string apslicer_image_modele(const std::string& modele)
 
 inline wxString apslicer_url_appareil(const DynamicPrintConfig& cfg, const wxString& url)
 {
-    struct Imprimante { std::string nom, url, apercu, type, base, cle, image; bool actuelle; };
+    struct Imprimante { std::string nom, url, apercu, type, base, cle, image, profil; bool actuelle; };
     std::vector<Imprimante> liste;
     std::set<std::string>   hotes;
-    auto ajouter = [&](const std::string& nom, DynamicPrintConfig c, bool actuelle, std::string modele = {}) {
+    auto ajouter = [&](const std::string& nom, DynamicPrintConfig c, bool actuelle, std::string modele = {}, std::string profil = {}) {
         if (modele.empty() && c.has("printer_model")) modele = c.opt_string("printer_model");
         if (!c.has("print_host") || !c.has("host_type")) return;
         std::string hote = c.opt_string("print_host");
@@ -92,21 +92,21 @@ inline wxString apslicer_url_appareil(const DynamicPrintConfig& cfg, const wxStr
         while (!base.empty() && base.back() == '/') base.pop_back();
         const std::string cle = c.has("printhost_apikey") ? c.opt_string("printhost_apikey") : std::string();
         liste.push_back({nom, into_u8(apslicer_url_une_imprimante(c, from_u8(web))), apercu,
-                         type == htCrealityPrint ? "creality" : "reseau", base, cle, apslicer_image_modele(modele), actuelle});
+                         type == htCrealityPrint ? "creality" : "reseau", base, cle, apslicer_image_modele(modele), profil, actuelle});
     };
 
     // l'imprimante du plateau en premier
     PresetBundle* pb = wxGetApp().preset_bundle;
     if (pb) {
         const Preset& edite = pb->printers.get_edited_preset();
-        ajouter(edite.label(false), cfg, true);
+        ajouter(edite.label(false), cfg, true, {}, edite.name);
         for (const Preset& p : pb->printers) {
             if (p.is_default || !p.is_visible || &p == &pb->printers.get_selected_preset()) continue;
-            ajouter(p.label(false), p.config, false);
+            ajouter(p.label(false), p.config, false, {}, p.name);
         }
         for (const PhysicalPrinter& pp : pb->physical_printers) {
             const Preset* pr = pp.get_preset_names().empty() ? nullptr : static_cast<const PresetCollection&>(pb->printers).find_preset(*pp.get_preset_names().begin(), false);
-            ajouter(pp.name, pp.config, false, pr && pr->config.has("printer_model") ? pr->config.opt_string("printer_model") : std::string());
+            ajouter(pp.name, pp.config, false, pr && pr->config.has("printer_model") ? pr->config.opt_string("printer_model") : std::string(), pr ? pr->name : std::string());
         }
     }
     if (liste.empty())
@@ -123,6 +123,7 @@ inline wxString apslicer_url_appareil(const DynamicPrintConfig& cfg, const wxStr
         e.put("base", i.base);
         e.put("cle", i.cle);
         e.put("image", i.image);
+        e.put("profil", i.profil);
         tableau.push_back({"", e});
     }
     arbre.add_child("imprimantes", tableau);

@@ -20,6 +20,9 @@
 #include "GUI_App.hpp"
 #include "MainFrame.hpp"
 #include "PhysicalPrinterDialog.hpp"
+#include "Tab.hpp"
+#include "libslic3r/Preset.hpp"
+#include "libslic3r/PresetBundle.hpp"
 #include "slic3r/Utils/Http.hpp"
 #include "Widgets/WebView.hpp"
 #include "libslic3r/Utils.hpp"
@@ -102,6 +105,21 @@ inline bool apslicer_pont(std::function<wxWebView*()> navigateur, const wxString
             PhysicalPrinterDialog dlg(wxGetApp().mainframe);
             if (dlg.ShowModal() == wxID_OK && wxGetApp().mainframe)
                 wxGetApp().mainframe->load_printer_url();
+        });
+        return true;
+    }
+    // {"aps":"plateau","profil":"<nom du profil d'imprimante>"} : met cette imprimante sur le plateau et ouvre l'aperçu
+    // (seulement un profil d'imprimante existant ; s'il y a des modifications non enregistrées, APslicer pose sa question habituelle)
+    if (quoi == "plateau") {
+        const std::string profil = j.value("profil", "");
+        if (profil.empty()) return true;
+        wxGetApp().CallAfter([profil]() {
+            if (wxGetApp().is_closing() || wxGetApp().preset_bundle == nullptr || wxGetApp().mainframe == nullptr) return;
+            if (static_cast<const PresetCollection&>(wxGetApp().preset_bundle->printers).find_preset(profil, false) == nullptr) return;
+            if (Tab* tab = wxGetApp().get_tab(Preset::TYPE_PRINTER); tab != nullptr &&
+                wxGetApp().preset_bundle->printers.get_selected_preset_name() != profil)
+                tab->select_preset(profil);
+            wxGetApp().mainframe->select_tab(wxString(TAB_ID_PREVIEW));
         });
         return true;
     }
