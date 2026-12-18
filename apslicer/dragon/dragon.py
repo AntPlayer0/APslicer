@@ -58,101 +58,127 @@ img.alpha_composite(Image.fromarray(br))
 
 # ---------- dragon ----------
 def catmull(pts,n):
-    out=[]
-    pts=[pts[0]]+pts+[pts[-1]]
+    out=[]; pts=[pts[0]]+pts+[pts[-1]]
     for i in range(1,len(pts)-2):
         p0,p1,p2,p3=[np.array(p,float) for p in pts[i-1:i+3]]
-        for s in np.linspace(0,1,n,endpoint=False):
-            out.append(0.5*((2*p1)+(-p0+p2)*s+(2*p0-5*p1+4*p2-p3)*s*s+(-p0+3*p1-3*p2+p3)*s**3))
+        for s_ in np.linspace(0,1,n,endpoint=False):
+            out.append(0.5*((2*p1)+(-p0+p2)*s_+(2*p0-5*p1+4*p2-p3)*s_*s_+(-p0+3*p1-3*p2+p3)*s_**3))
     out.append(np.array(pts[-2],float)); return np.array(out)
-# tête à gauche (vers les textes), corps en S, queue en haut à droite
-CTRL=[(330,330),(470,300),(600,370),(650,520),(560,660),(420,720),(380,840),(520,930),(760,930),(930,820),(1010,650),(1060,470),(1120,360)]
+SS=2
+def M(): return Image.new('L',(W*SS,H*SS),0)
+def disque(m,x,y,r): ImageDraw.Draw(m).ellipse(((x-r)*SS,(y-r)*SS,(x+r)*SS,(y+r)*SS),fill=255)
+def effile(m,pts,r0,r1,n=30):
+    c=catmull(pts,n)
+    for i,(x,y) in enumerate(c): disque(m,x,y,r0+(r1-r0)*i/max(1,len(c)-1))
+def poly(m,pts): ImageDraw.Draw(m).polygon([(x*SS,y*SS) for x,y in pts],fill=255)
+def reduit(m): return m.resize((W,H),Image.LANCZOS)
+
+# corps : un grand S, du cou (près de la tête) à la queue
+CTRL=[(405,345),(520,330),(640,420),(660,570),(560,690),(450,780),(470,900),(640,960),(850,910),(980,780),(1050,600),(1100,440),(1130,330)]
 C=catmull(CTRL,40)
 L=np.r_[0,np.cumsum(np.linalg.norm(np.diff(C,axis=0),axis=1))]; u=L/L[-1]
-def largeur(t):  # t=0 cou (près de la tête) -> 1 queue
-    return 78*(1-t)**0.6*(0.9+0.1*math.sin(t*9))+8
-SS=2
-masque=Image.new('L',(W*SS,H*SS),0); dm=ImageDraw.Draw(masque)
-for (x,y),t in zip(C,u):
-    r=largeur(t)*SS; dm.ellipse((x*SS-r,y*SS-r,x*SS+r,y*SS+r),fill=255)
-# crête dorsale : pointes le long du dos
-crete=Image.new('L',(W*SS,H*SS),0); dc=ImageDraw.Draw(crete)
-for i in range(8,len(C)-12,7):
-    t=u[i]; p=C[i]; tg=C[i+1]-C[i-1]; tg/=np.linalg.norm(tg); nrm=np.array([tg[1],-tg[0]])
-    w=largeur(t); base1=p+tg*w*0.45+nrm*w*0.7; base2=p-tg*w*0.45+nrm*w*0.7; pointe=p+nrm*(w*1.55+10)-tg*w*0.5
-    dc.polygon([tuple(base1*SS),tuple(pointe*SS),tuple(base2*SS)],fill=255)
-# pattes (2) avec 3 griffes
-def patte(i,dirn):
-    p=C[i]; w=largeur(u[i]); q1=p+np.array(dirn)*w*1.6; q2=q1+np.array([dirn[0]*0.6,1])*w*0.9
-    for a,b,r in ((p,q1,w*0.38),(q1,q2,w*0.30)):
-        for s in np.linspace(0,1,12):
-            c=a+(b-a)*s; dm.ellipse(((c[0]-r)*SS,(c[1]-r)*SS,(c[0]+r)*SS,(c[1]+r)*SS),fill=255)
-    for k in (-1,0,1):
-        g=q2+np.array([k*w*0.35,w*0.35]); dm.polygon([tuple((q2+np.array([k*w*0.2,0]))*SS),tuple((g+np.array([k*4,10]))*SS),tuple((q2+np.array([k*w*0.2+6,4]))*SS)],fill=255)
-patte(110,(-0.6,0.8)); patte(300,(0.5,0.9))
-# tête (vue de profil, museau vers la gauche)
-tete=[(330,300),(300,270),(250,262),(195,270),(150,282),(120,298),(128,312),(165,318),(205,318),(160,332),(140,350),(170,358),(225,350),(275,358),(320,372),(360,350),(372,315)]
-tete=[(360+(x-360)*1.3,330+(y-330)*1.3) for x,y in tete]
-dm.polygon([(x*SS,y*SS) for x,y in tete],fill=255)
-# cornes et moustaches : courbes effilées
-def effile(pts,r0,r1,m):
-    c=catmull(pts,30)
-    for i,(x,y) in enumerate(c):
-        r=(r0+(r1-r0)*i/len(c))*SS; m.ellipse((x*SS-r,y*SS-r,x*SS+r,y*SS+r),fill=255)
-effile([(300,272),(330,225),(375,195),(420,190)],11,2,dm)
-effile([(280,268),(300,215),(335,180),(370,168)],9,2,dm)
-moust=Image.new('L',(W*SS,H*SS),0); mm=ImageDraw.Draw(moust)
-effile([(115,305),(70,335),(50,395),(80,445),(130,460)],5,1.2,mm)
-effile([(140,345),(130,395),(160,440),(210,450)],4,1,mm)
-crinière=Image.new('L',(W*SS,H*SS),0); cm=ImageDraw.Draw(crinière)
-for k in range(9):
-    a=-0.3+k*0.24; base=np.array([335,300])+np.array([math.cos(a),math.sin(a)])*25
-    effile([tuple(base),tuple(base+np.array([60+k*6,-30+k*14])),tuple(base+np.array([110+k*8,-10+k*20]))],10,1.5,cm)
-masque=ImageChops.lighter(masque,crete); masque=ImageChops.lighter(masque,crinière)
-masque=masque.resize((W,H),Image.LANCZOS); moust=moust.resize((W,H),Image.LANCZOS)
+def largeur(t): return 92*(1-t)**0.62*(0.92+0.08*math.sin(t*8))+8
+corpsM=M()
+for (x,y),t in zip(C,u): disque(corpsM,x,y,largeur(t))
+def normale(i):
+    tg=C[min(i+1,len(C)-1)]-C[max(i-1,0)]; tg=tg/np.linalg.norm(tg); return tg,np.array([tg[1],-tg[0]])
+# nageoires du dos : arrondies, moins nombreuses
+dosM=M()
+for i in range(20,len(C)-20,14):
+    tg,nr=normale(i); w=largeur(u[i]); p=C[i]
+    effile(dosM,[tuple(p+nr*w*0.6+tg*w*0.3),tuple(p+nr*(w*1.25)-tg*w*0.05),tuple(p+nr*(w*1.6+8)-tg*w*0.55)],w*0.28,2,16)
 
-# remplissage : imprimantes posées comme des écailles, de la queue vers la tête, tournées dans le sens du corps
+# tête de profil (museau vers la gauche), gueule ouverte
+TX,TY,TS=405,345,1.35
+def T(x,y): return (TX+x*TS, TY+y*TS)
+TETE=[(0,-62),(-40,-78),(-92,-72),(-112,-58),(-150,-52),(-195,-46),(-232,-54),(-252,-38),(-248,-16),(-205,-10),(-150,-6),(-92,6),
+      (-150,14),(-205,20),(-222,26),(-228,46),(-205,58),(-150,54),(-95,56),(-30,66),(12,58),(20,0)]
+teteM=M(); poly(teteM,[T(x,y) for x,y in TETE])
+for x,y,r in ((-90,-40,40),(-30,0,58),(-150,-30,22)): disque(teteM,*T(x,y),r*TS)
+# cornes (bois ramifiés), crinière, barbe, moustaches
+cornesM=M()
+effile(cornesM,[T(-55,-70),T(-15,-125),T(45,-165),T(110,-175)],9*TS,2.5*TS)
+effile(cornesM,[T(-15,-125),T(-40,-165),T(-30,-195)],5*TS,2*TS,14)
+effile(cornesM,[T(30,-160),T(30,-200),T(55,-225)],5*TS,2*TS,14)
+effile(cornesM,[T(-80,-72),T(-70,-115),T(-35,-140)],6*TS,2*TS,16)
+crinM=M()
+for k in range(7):
+    a_=-1.0+k*0.33; b0=np.array(T(-5,-20))+np.array([math.cos(a_),math.sin(a_)])*30
+    effile(crinM,[tuple(b0),tuple(b0+np.array([70,-25+k*16])),tuple(b0+np.array([120+k*6,-5+k*24]))],13,2,18)
+barbeM=M(); effile(barbeM,[T(-190,55),T(-175,95),T(-150,125)],8*TS,1.5*TS,16); effile(barbeM,[T(-150,55),T(-140,90),T(-115,112)],6*TS,1.5*TS,16)
+moustM=M()
+effile(moustM,[T(-238,-36),T(-290,-30),T(-330,10),T(-310,70),T(-260,110)],4.5,1.2,40)
+effile(moustM,[T(-225,-22),T(-260,25),T(-245,85),T(-205,125)],3.5,1,40)
+
+# pattes avant et arrière, avec 4 griffes
+pattesM=M(); griffes=[]
+def patte(i,dirn,gauche):
+    tg,nr=normale(i); w=largeur(u[i]); p=C[i]; d=-nr*0.85-tg*0.5; d/=np.linalg.norm(d)
+    coude=p+d*w*1.9; poignet=coude+(d*0.4+np.array([0,1.0]))/np.linalg.norm(d*0.4+np.array([0,1.0]))*w*1.1
+    effile(pattesM,[tuple(p),tuple(coude)],w*0.48,w*0.36,14); effile(pattesM,[tuple(coude),tuple(poignet)],w*0.36,w*0.30,14)
+    disque(pattesM,*poignet,w*0.36)
+    for k in range(4):
+        a_=math.radians(60+k*22 if not gauche else 120-k*22)
+        base=poignet+np.array([math.cos(a_),math.sin(a_)])*w*0.30
+        bout=base+np.array([math.cos(a_),math.sin(a_)])*w*0.42+np.array([0,w*0.12])
+        griffes.append((base,bout,w*0.10))
+patte(70,(0,1),True); patte(270,(0,1),False)
+
+dragon=reduit(corpsM)
+for m in (dosM,teteM,cornesM,crinM,barbeM,pattesM): dragon=ImageChops.lighter(dragon,reduit(m))
+moust=reduit(moustM)
+
+# ---------- remplissage avec de vraies images d'imprimantes (assez grandes pour être reconnues) ----------
 corps=Image.new('RGBA',(W,H),(0,0,0,0))
-pas=6
-for i in range(len(C)-2,0,-pas):
-    t=u[i]; p=C[i]; tg=C[min(i+1,len(C)-1)]-C[i-1]; ang=-math.degrees(math.atan2(tg[1],tg[0]))
-    w=largeur(t); nrm=np.array([tg[1],-tg[0]])/np.linalg.norm(tg)
-    for o in (np.linspace(-0.9,0.9,3) if w>30 else [0]):
-        im=ajuste(random.choice(P),max(14,w*random.uniform(1.0,1.25)))
-        colle(corps,im,*(p+nrm*o*w*0.6+np.random.uniform(-3,3,2)),ang+random.uniform(-12,12))
-# remplissage général (tête, pattes, cornes, crête, crinière) : grille dense
-ys,xs=np.nonzero(np.array(masque)>40)
-# d'abord ce qui n'est pas encore couvert (tête, pattes, crête), jusqu'à ce que tout soit rempli
-couv=np.array(corps.split()[3])
-vides=[(x,y) for x,y in zip(xs,ys) if couv[y,x]<60]
-random.shuffle(vides)
-for x,y in vides[:: max(1,len(vides)//900)]:
-    if np.array(corps.split()[3].crop((int(x)-1,int(y)-1,int(x)+2,int(y)+2))).min()>=60: continue
-    tete_zone = x<420 and y<400
-    colle(corps,ajuste(random.choice(P),random.uniform(32,46) if tete_zone else random.uniform(20,30)),x,y,random.uniform(-25,25))
-# moustaches : chaîne de toutes petites imprimantes
-ys2,xs2=np.nonzero(np.array(moust)>60)
-for _ in range(260):
-    k=random.randrange(len(xs2)); colle(corps,ajuste(random.choice(P),random.uniform(9,14)),xs2[k],ys2[k],random.uniform(-30,30))
-m2=ImageChops.lighter(masque,moust)
+for i in range(len(C)-2,0,-5):
+    tg,nr=normale(i); w=largeur(u[i]); p=C[i]; ang=-math.degrees(math.atan2(tg[1],tg[0]))
+    offs=[-0.55,0.55] if w>40 else [0]
+    for o in offs:
+        im=ajuste(random.choice(P),max(16,w*random.uniform(1.15,1.35)))
+        colle(corps,im,*(p+nr*o*w+np.random.uniform(-2,2,2)),ang+random.uniform(-8,8))
+def remplit(masque,tmin,tmax,n):
+    ys,xs=np.nonzero(np.array(masque)>40); idx=list(range(len(xs))); random.shuffle(idx)
+    al=np.array(corps.split()[3]); fait=0
+    for k in idx:
+        x,y=xs[k],ys[k]
+        if al[y,x]>=80: continue
+        im=ajuste(random.choice(P),random.uniform(tmin,tmax)); colle(corps,im,x,y,random.uniform(-15,15)); fait+=1
+        al=np.array(corps.split()[3])
+        if fait>=n: break
+for m,a_,b_,n in ((reduit(teteM),44,62,120),(reduit(cornesM),22,30,160),(reduit(crinM),26,36,120),(reduit(barbeM),20,28,60),
+                   (reduit(pattesM),30,42,140),(reduit(dosM),22,32,200),(dragon,22,30,300)):
+    remplit(m,a_,b_,n)
+yx=np.nonzero(np.array(moust)>60)
+for _ in range(220):
+    k=random.randrange(len(yx[0])); colle(corps,ajuste(random.choice(P),random.uniform(10,15)),yx[1][k],yx[0][k],random.uniform(-30,30))
+m2=ImageChops.lighter(dragon,moust)
 corps.putalpha(ImageChops.multiply(corps.split()[3],m2))
-# ombre portée et lueur orange sur le contour (pour bien lire la silhouette du dragon)
+
 ombre=Image.new('RGBA',(W,H),(0,0,0,0)); ombre.putalpha(m2.filter(ImageFilter.GaussianBlur(10)).point(lambda v:int(v*0.85)))
 img.alpha_composite(ombre,(8,14))
-lueur=Image.new('RGBA',(W,H),(232,89,12,0)); lueur.putalpha(m2.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(6)).point(lambda v:int(v*0.75)))
+lueur=Image.new('RGBA',(W,H),(232,89,12,0)); lueur.putalpha(m2.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(6)).point(lambda v:int(v*0.8)))
 img.alpha_composite(lueur)
 fondc=Image.new('RGBA',(W,H),(20,18,20,255)); fondc.putalpha(m2); img.alpha_composite(fondc)
 img.alpha_composite(corps)
-# ombre du ventre : assombrit le bas du corps
 dec=ImageChops.subtract(m2,ImageChops.offset(m2,0,-16)).filter(ImageFilter.GaussianBlur(6))
-noir=Image.new('RGBA',(W,H),(0,0,0,0)); noir.putalpha(dec.point(lambda v:int(v*0.55))); img.alpha_composite(noir)
-# reflet sur le dos
+noir=Image.new('RGBA',(W,H),(0,0,0,0)); noir.putalpha(dec.point(lambda v:int(v*0.5))); img.alpha_composite(noir)
 dos=ImageChops.subtract(m2,ImageChops.offset(m2,0,6)).filter(ImageFilter.GaussianBlur(2))
 cl=Image.new('RGBA',(W,H),(255,190,140,0)); cl.putalpha(dos.point(lambda v:int(v*0.55))); img.alpha_composite(cl)
-# œil : bobine orange qui brille
-oe=ajuste(B[0],44); halo=Image.new('RGBA',(90,90),(0,0,0,0)); ImageDraw.Draw(halo).ellipse((10,10,80,80),fill=(255,140,40,200)); halo=halo.filter(ImageFilter.GaussianBlur(12))
-ex,ey=360+(255-360)*1.3,330+(290-330)*1.3
-img.alpha_composite(halo,(int(ex-45),int(ey-45))); colle(img,oe,ex,ey)
+
+# dents et griffes ivoire, œil en bobine orange qui brille
+dd=ImageDraw.Draw(img)
+IVOIRE=(236,228,210,255)
+for k in range(6):
+    x=-235+k*24
+    dd.polygon([T(x,-12),T(x+10,-12),T(x+5,4)],fill=IVOIRE)
+    dd.polygon([T(x+6,23),T(x+15,23),T(x+10,8)],fill=IVOIRE)
+for base,bout,r in griffes:
+    tg=bout-base; nr=np.array([tg[1],-tg[0]])/np.linalg.norm(tg)*r
+    dd.polygon([tuple(base+nr),tuple(bout),tuple(base-nr)],fill=IVOIRE)
+ex,ey=T(-118,-40)
+halo=Image.new('RGBA',(110,110),(0,0,0,0)); ImageDraw.Draw(halo).ellipse((12,12,98,98),fill=(255,140,40,210)); halo=halo.filter(ImageFilter.GaussianBlur(14))
+img.alpha_composite(halo,(int(ex-55),int(ey-55))); colle(img,ajuste(B[0],50),ex,ey)
+dd.line([T(-150,-66),T(-120,-74),T(-88,-64)],fill=(25,22,22,255),width=7)  # sourcil
 # vignettage
 v=np.array(img.convert('RGB')).astype(float); m=1-0.5*(((xx-W/2)/(W/1.05))**2+((yy-H/2)/(H/1.05))**2)
 Image.fromarray((v*m.clip(0.35,1)[...,None]).clip(0,255).astype('uint8')).save(sys.argv[1],quality=92)
