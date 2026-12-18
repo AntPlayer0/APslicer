@@ -40,8 +40,8 @@
 
 namespace Slic3r::GUI {
 
-// Compteur anonyme (GoatCounter, sans cookie). Vide tant que le compteur n'est pas créé : rien n'est envoyé.
-inline const char* APSLICER_STATS_URL = "";
+// Compteur anonyme (GoatCounter, sans cookie, ne garde pas les adresses IP) : tableau sur apslicer.goatcounter.com.
+inline const char* APSLICER_STATS_URL = "https://apslicer.goatcounter.com";
 
 inline std::string apslicer_tranche(long n)
 {
