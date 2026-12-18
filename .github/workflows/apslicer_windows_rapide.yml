@@ -12,6 +12,7 @@ on:
       - 'resources/**'
       - 'localization/**'
       - 'version.inc'
+      - 'CMakeLists.txt'
       - '.github/workflows/apslicer_windows_rapide.yml'
       - '.github/workflows/apslicer_test_decoupe.yml'
   workflow_dispatch:
