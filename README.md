@@ -7,13 +7,13 @@
 **Le slicer gratuit et libre pour toutes les imprimantes 3D FDM.**
 *The free open-source slicer for every FDM 3D printer.*
 
-[**⬇️ Télécharger APslicer pour Windows**](https://github.com/AntPlayer0/APslicer/releases/latest/download/APslicer_Windows_x64_portable.zip) · [Toutes les versions](https://github.com/AntPlayer0/APslicer/releases/latest) · [Signaler une imprimante manquante](https://github.com/AntPlayer0/APslicer/issues/new?template=imprimante_manquante.yml) · [Signaler un problème](https://github.com/AntPlayer0/APslicer/issues/new/choose)
+[**⬇️ Télécharger APslicer**](https://antplayer0.github.io/APslicer/) · [Toutes les versions](https://github.com/AntPlayer0/APslicer/releases/latest) · [Signaler une imprimante manquante](https://github.com/AntPlayer0/APslicer/issues/new?template=imprimante_manquante.yml) · [Signaler un problème](https://github.com/AntPlayer0/APslicer/issues/new/choose)
 
 </div>
 
 > [!IMPORTANT]
-> **Pour installer APslicer, clique sur « ⬇️ Télécharger APslicer pour Windows » ci-dessus, pas sur le bouton vert « Code »** : « Code » ne donne que le code source, pas le logiciel.
-> *To install APslicer, click “⬇️ Télécharger APslicer pour Windows” above, not the green “Code” button (source code only).*
+> **Pour installer APslicer, clique sur « ⬇️ Télécharger APslicer » ci-dessus (la page reconnaît ton ordinateur), pas sur le bouton vert « Code »** : « Code » ne donne que le code source, pas le logiciel.
+> *To install APslicer, click “⬇️ Télécharger APslicer” above (the page detects your computer), not the green “Code” button (source code only).*
 
 ## Pourquoi APslicer ?
 
@@ -31,8 +31,8 @@
 
 | Système | Comment |
 |---|---|
-| **Windows** | [Télécharge APslicer](https://github.com/AntPlayer0/APslicer/releases/latest/download/APslicer_Windows_x64_portable.zip), décompresse le fichier, puis lance `APslicer.exe`. |
-| **Linux** | Bientôt. |
+| **Windows** | [Installateur (.exe)](https://github.com/AntPlayer0/APslicer/releases/latest/download/APslicer_Windows_x64_Installateur.exe) : double-clic puis suivre l'installation (mises à jour proposées automatiquement). Ou [version portable (.zip)](https://github.com/AntPlayer0/APslicer/releases/latest/download/APslicer_Windows_x64_portable.zip). |
+| **Linux** | AppImage et Flatpak (toutes les distributions : Ubuntu, Mint, Debian, Kali, Fedora…) à partir de la prochaine version, sur [la page de téléchargement](https://antplayer0.github.io/APslicer/). |
 | **Mac** | Bientôt. |
 
 Une version Microsoft Store arrive bientôt.

@@ -41,7 +41,7 @@ jobs:
         run: |
           echo "sha=$(gh api repos/${{ github.repository }}/actions/runs/$RUN_ID --jq .head_sha)" >> "$GITHUB_OUTPUT"
           rates=$(gh api --paginate "repos/${{ github.repository }}/actions/runs/$RUN_ID/jobs?per_page=100" \
-            --jq '.jobs[] | select(.conclusion != "success" and .conclusion != "skipped") | select(.name | test("macos|MCP Sweep"; "i") | not) | .name')
+            --jq '.jobs[] | select(.conclusion != "success" and .conclusion != "skipped") | select(.name | test("^windows"; "i")) | .name')
           if [ -n "$rates" ]; then
             echo "Pas de publication, ces etapes ont echoue :"; echo "$rates"; echo "ok=false" >> "$GITHUB_OUTPUT"
           else
@@ -63,8 +63,22 @@ jobs:
           find art -maxdepth 1 -mindepth 1 -type d | while read d; do
             # nom clair : APslicer_<version>_Windows_x64_portable.zip (sans le numéro de version d'Orca)
             n=$(basename "$d" | sed 's/OrcaSlicer/APslicer/g; s/_V[0-9][0-9.]*\(-dev\)\?//; s/^APslicer_/APslicer_'"$(cat apslicer/VERSION)"'_/')
-            # Windows seulement pour l'instant (version officielle et version de test)
-            case "$n" in *Windows*) ;; *) continue;; esac
+            # Windows (officielle et test) ; Linux seulement pour la version officielle (AppImage + Flatpak).
+            # Linux est un bonus : s'il échoue, la version Windows est publiée quand même.
+            V=$(cat apslicer/VERSION)
+            case "$n" in
+              *Windows*) ;;
+              *Linux*|*linux*)
+                f=$(find "$d" -maxdepth 1 -type f \( -name '*.AppImage' -o -name '*.flatpak' \) | head -1); [ -n "$f" ] || continue
+                case "$f" in
+                  *aarch64*.AppImage) cp "$f" "out/APslicer_${V}_Linux_ARM64.AppImage";;
+                  *.AppImage)         cp "$f" "out/APslicer_${V}_Linux_x64.AppImage";;
+                  *aarch64*.flatpak)  cp "$f" "out/APslicer_${V}_Linux_ARM64.flatpak";;
+                  *.flatpak)          cp "$f" "out/APslicer_${V}_Linux_x64.flatpak";;
+                esac
+                continue;;
+              *) continue;;
+            esac
             case "$n" in *profile_validator*|*profile-validator*|PDB|*system_cache*|*sweep*|*debug*|*Debug*|*test*|*fingerprint*) continue;; esac
             # Paquet Microsoft Store : pas dans les téléchargements publics (il passe par le Store)
             case "$n" in *MSIX*) continue;; esac
@@ -81,6 +95,7 @@ jobs:
           if [ "${{ github.event.workflow_run.head_branch || github.ref_name }}" = "main" ]; then
             for f in out/*_Windows_x64_portable.zip; do [ -f "$f" ] && cp "$f" out/APslicer_Windows_x64_portable.zip; done
             for f in out/*_Windows_x64_Installateur.exe; do [ -f "$f" ] && cp "$f" out/APslicer_Windows_x64_Installateur.exe; done
+            for f in out/APslicer_*_Linux_*; do [ -f "$f" ] && cp "$f" "out/APslicer_Linux_${f##*_Linux_}"; done
           fi
           ls -la out
 
