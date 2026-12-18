@@ -1,0 +1,486 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<title>APslicer</title>
+<style>
+  /* APslicer : « Mes imprimantes » (onglet Appareil).
+     Deux vues de la même flotte : « Grille » (cartes) et « Atelier 3D » (étagères, on tourne autour à la souris).
+     Pour chaque imprimante : état (en impression / en pause / libre / hors ligne), températures, progression,
+     Pause / Reprendre / Arrêter (arrêt normal de la machine : sa propre procédure d'arrêt, qui lève la tête
+     sur les configurations courantes), et « Ouvrir » pour ses contrôles et sa caméra.
+     La liste vient d'APslicer (après le # de l'adresse) ; les demandes réseau passent par APslicer (le pont,
+     APslicerPont.hpp) : Klipper/Moonraker, OctoPrint ; les Creality K1/K2 répondent sur leur port 9999. */
+  html, body { margin: 0; height: 100%; font-family: system-ui, "Segoe UI", sans-serif; background: #1e1e1e; color: #eee; }
+  body { display: flex; flex-direction: column; }
+  #barre { display: flex; gap: 8px; align-items: center; padding: 8px 10px; background: #2a2a2a; min-height: 34px; flex-wrap: wrap; }
+  #barre b { font-size: 15px; margin-right: 8px; }
+  .espace { flex: 1; }
+  button { background: #3a3a3a; color: #fff; border: 0; border-radius: 6px; padding: 7px 12px; cursor: pointer; font-size: 13px; }
+  button:hover { background: #4a4a4a; }
+  button.actif { background: #E8590C; }
+  button.danger { background: #8a5a12; }
+  button.danger:hover { background: #a86e16; }
+  button:disabled { opacity: .4; cursor: default; }
+  #grille { flex: 1; overflow: auto; padding: 16px; display: grid; gap: 16px;
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); grid-auto-rows: max-content; align-content: start; }
+  .carte { background: #2a2a2a; border: 2px solid transparent; border-radius: 10px; overflow: hidden; }
+  .carte:hover { border-color: #555; }
+  .image { height: 140px; background: #111; display: flex; align-items: center; justify-content: center; color: #777; font-size: 40px; cursor: pointer; position: relative; }
+  .image img { width: 100%; height: 100%; object-fit: cover; }
+  .texte { padding: 10px 12px; }
+  .nom { font-weight: 600; font-size: 15px; word-break: break-word; }
+  .info { color: #aaa; font-size: 12px; margin-top: 3px; word-break: break-all; }
+  .etat { display: inline-block; border-radius: 4px; font-size: 11px; padding: 2px 7px; margin-top: 6px; background: #444; }
+  .e-impression { background: #2b6fd6; } .e-fini { background: #2f8f46; } .e-pause { background: #c47a0c; } .e-libre { background: #4a4a4a; }
+  .e-horsligne { background: #333; color: #999; } .e-erreur { background: #b08a00; }
+  .temps { display: flex; gap: 14px; font-size: 13px; margin-top: 8px; color: #ddd; }
+  .prog { height: 6px; background: #444; border-radius: 3px; margin-top: 8px; overflow: hidden; }
+  .prog div { height: 100%; background: #2b6fd6; width: 0; }
+  .fichier { font-size: 12px; color: #aaa; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .actions { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+  .ajout { border: 2px dashed #555; border-radius: 10px; display: flex; align-items: center; justify-content: center; min-height: 200px; cursor: pointer; color: #aaa; font-size: 15px; }
+  .ajout:hover { border-color: #E8590C; color: #fff; }
+  #atelier { flex: 1; position: relative; display: none; min-height: 0; }
+  #atelier canvas { display: block; width: 100%; height: 100%; }
+  #aide3d { position: absolute; left: 10px; bottom: 10px; font-size: 12px; color: #ddd; background: rgba(0,0,0,.35); padding: 6px 10px; border-radius: 6px; pointer-events: none; max-width: calc(100% - 20px); }
+  #fiche { position: absolute; right: 12px; top: 12px; width: 300px; background: #262626; border: 1px solid #444; border-radius: 10px; padding: 12px; display: none; }
+  #bRetourMur { position: absolute; left: 12px; top: 12px; z-index: 3; }
+  #bAmenager { position: absolute; left: 196px; top: 12px; z-index: 3; }
+  #bVisite { position: absolute; left: 318px; top: 12px; z-index: 3; }
+  #outilsAtelier { position: absolute; left: 12px; top: 56px; bottom: 50px; width: 270px; overflow: auto; z-index: 3; display: none;
+                   background: rgba(30,31,34,0.92); border: 1px solid #3c3c3c; border-radius: 10px; padding: 10px 12px; font-size: 13px; }
+  #outilsAtelier h4 { margin: 12px 0 6px; font-size: 13px; color: #bbb; font-weight: 600; }
+  #outilsAtelier h4:first-child { margin-top: 0; }
+  #outilsAtelier label { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin: 5px 0; color: #ccc; }
+  #outilsAtelier input, #outilsAtelier select, .fenetreAtelier input { width: 90px; background: #1b1b1b; color: #eee; border: 1px solid #444; border-radius: 4px; padding: 4px; font-size: 13px; }
+  #outilsAtelier .ligne { display: flex; flex-wrap: wrap; gap: 5px; margin: 4px 0; }
+  #outilsAtelier .ligne button { padding: 5px 8px; font-size: 12px; }
+  #outilsAtelier .note { color: #999; font-size: 12px; margin: 4px 0; line-height: 1.35; }
+  #outilsAtelier .croix { display: grid; grid-template-columns: repeat(3, 38px); gap: 4px; justify-content: center; margin: 6px 0; }
+  #outilsAtelier .croix button { padding: 6px 0; }
+  #apsMenu { position: absolute; z-index: 5; width: 220px; background: #26272a; border: 1px solid #454545; border-radius: 10px; padding: 6px; box-shadow: 0 8px 30px rgba(0,0,0,.5); font-size: 13px; }
+  #apsMenu .titre { padding: 6px 8px 8px; font-weight: 600; color: #eee; border-bottom: 1px solid #3a3a3a; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #apsMenu > button { display: block; width: 100%; text-align: left; background: transparent; border: none; padding: 7px 8px; border-radius: 6px; color: #ddd; }
+  #apsMenu > button:hover { background: #34363b; }
+  #apsMenu > button.danger { color: #ffb38a; }
+  #apsMenu .note { color: #999; font-size: 11px; padding: 6px 8px 2px; }
+  #apsMenu .rangee { display: flex; gap: 4px; padding: 2px 6px; }
+  #apsMenu .rangee button { flex: 1; padding: 4px 0; font-size: 12px; }
+  #apsMenu input[type=range] { width: calc(100% - 16px); margin: 4px 8px; }
+  .fenetreAtelier select { background: #1b1b1b; color: #eee; border: 1px solid #444; border-radius: 4px; padding: 4px; }
+  .fenetreAtelier { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 380px; max-width: calc(100% - 40px); z-index: 4;
+                    background: #26272a; border: 1px solid #444; border-radius: 12px; padding: 18px 20px; box-shadow: 0 10px 40px rgba(0,0,0,.5); }
+  .fenetreAtelier h3 { margin: 0 0 8px; font-size: 17px; }
+  .fenetreAtelier p { color: #bbb; font-size: 13px; line-height: 1.45; margin: 0 0 12px; }
+  .fenetreAtelier .choixPiece { display: flex; gap: 8px; margin-bottom: 12px; }
+  .fenetreAtelier .choixPiece button { flex: 1; padding: 10px 0; }
+  .fenetreAtelier label { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; color: #ccc; font-size: 13px; }
+  .fenetreAtelier > button { width: 100%; padding: 10px 0; }
+  /* ---------- vue Mur ---------- */
+  #mur { flex: 1; display: none; flex-direction: column; min-height: 0; position: relative; background: radial-gradient(ellipse at 50% 0%, #1d2230 0%, #0d0f14 70%); }
+  .murHaut { display: flex; align-items: center; gap: 16px; padding: 10px 16px; justify-content: center; position: relative; z-index: 3; }
+  .recherche { position: relative; width: min(520px, 60%); }
+  .recherche input { width: 100%; box-sizing: border-box; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.16); color: #f0f0f0; border-radius: 22px; padding: 9px 16px 9px 38px; font-size: 14px; outline: none;
+                     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23aaa' stroke-width='2'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='M11 11l4 4'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: 13px 50%; }
+  .recherche input:focus { border-color: #E8590C; background-color: rgba(255,255,255,.1); }
+  .propositions { display: none; position: absolute; left: 0; right: 0; top: 42px; background: #1f2126; border: 1px solid #3a3d44; border-radius: 12px; overflow: hidden; box-shadow: 0 12px 40px rgba(0,0,0,.55); }
+  .propositions .prop { display: flex; align-items: center; gap: 10px; padding: 9px 14px; cursor: pointer; font-size: 14px; }
+  .propositions .prop small { margin-left: auto; color: #999; }
+  .propositions .prop:hover, .propositions .prop.choisi { background: #2d3037; }
+  .propositions .rien { padding: 10px 14px; color: #999; font-size: 13px; }
+  .point { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex: none; box-shadow: 0 0 8px currentColor; }
+  .zoom { color: #aaa; font-size: 12px; display: flex; align-items: center; gap: 6px; }
+  .panneaux { flex: 1; display: flex; gap: 34px; overflow: auto; padding: 18px 40px 30px; scroll-snap-type: x proximity; --zoom: 1; scroll-behavior: smooth; }
+  .panneau { flex: none; scroll-snap-align: center; background: linear-gradient(#15181e, #101217); border: 1px solid #2a2e36; border-radius: 6px; padding: 10px 12px 14px; box-shadow: inset 0 0 60px rgba(0,0,0,.6), 0 20px 50px rgba(0,0,0,.5); height: fit-content; }
+  .nomPanneau { color: #6d7480; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 8px 2px; }
+  .casiers { display: grid; grid-template-columns: repeat(4, calc(210px * var(--zoom))); gap: calc(10px * var(--zoom)); }
+  .casier { position: relative; height: calc(200px * var(--zoom)); background: linear-gradient(#090a0d, #14171c); border: 2px solid #2b2f37; border-radius: 4px; overflow: hidden; cursor: pointer; transition: transform .15s, box-shadow .3s; --lumiere: #3a3d42; }
+  .casier:hover { transform: translateY(-2px); border-color: #444a55; }
+  .casier .lampe { position: absolute; left: 6px; right: 6px; top: 3px; height: 4px; border-radius: 3px; background: var(--lumiere); box-shadow: 0 0 14px 3px var(--lumiere); opacity: .95; }
+  .casier::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 0%, var(--lumiere) 0%, transparent 62%); opacity: .2; pointer-events: none; }
+  .casier[data-etat="horsligne"]::before, .casier.libre::before { opacity: .05; }
+  .casier[data-etat="erreur"] .lampe { animation: clignote 1s steps(2) infinite; }
+  .casier .contenu { position: absolute; left: 6%; right: 6%; top: 9%; bottom: 30%; display: flex; align-items: center; justify-content: center; }
+  .casier .dessin { width: 100%; height: 100%; filter: drop-shadow(0 6px 8px rgba(0,0,0,.6)); }
+  .casier .photo { position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+  .casier .photo img { max-width: 100%; max-height: 100%; object-fit: contain; filter: drop-shadow(0 10px 12px rgba(0,0,0,.7)) brightness(.97); }
+  .casier .photo .reflet { position: absolute; inset: 0; background: linear-gradient(115deg, transparent 40%, rgba(255,255,255,.05) 50%, transparent 60%); pointer-events: none; }
+  .casier .photo .activite { position: absolute; left: 18%; right: 18%; bottom: -4px; height: 3px; display: none; }
+  .casier[data-etat="impression"] .photo .activite { display: block; }
+  .casier .photo .activite i { position: absolute; width: 22%; height: 100%; border-radius: 3px; background: var(--lumiere); box-shadow: 0 0 10px var(--lumiere); animation: navette 1.7s ease-in-out infinite alternate; }
+  @keyframes navette { from { left: 0; } to { left: 78%; } }
+  .casier[data-etat="impression"] .photo img { animation: vibre 0.35s steps(2) infinite; }
+  @keyframes vibre { 50% { transform: translateY(-0.4px); } }
+  .murBoutons { display: flex; gap: 8px; }
+  .murBoutons .accent { background: #E8590C; border-color: #E8590C; color: #fff; }
+  .murHaut { flex-wrap: wrap; }
+  .sousTitre { color: #bbb; font-weight: 600; font-size: 13px; margin: 14px 0 8px; }
+  .grilleCouleurs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; }
+  .grilleCouleurs label { display: flex; align-items: center; gap: 8px; color: #ccc; font-size: 13px; margin: 0; justify-content: flex-start; }
+  .grilleCouleurs input[type=color], .ligneFonds input[type=color] { width: 34px; height: 26px; padding: 0; border: 1px solid #555; border-radius: 6px; background: none; cursor: pointer; }
+  .ligneFonds { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 6px; }
+  .ligneFonds button { padding: 6px 10px; font-size: 12px; }
+  .casier[data-etat="impression"] .tete { animation: tete 1.7s ease-in-out infinite alternate; }
+  .casier[data-etat="impression"] .portique { animation: portique 9s linear infinite alternate; }
+  @keyframes tete { from { transform: translateX(-34px); } to { transform: translateX(34px); } }
+  @keyframes portique { from { transform: translateY(0); } to { transform: translateY(-8px); } }
+  @keyframes clignote { 50% { opacity: .25; } }
+  .casier .plaque { position: absolute; left: 8px; right: 6px; bottom: 27px; display: flex; align-items: center; gap: 6px; font-size: calc(12px * max(var(--zoom), .8)); color: #eee; white-space: nowrap; }
+  .casier .plaque .nom { overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+  .casier .etatTxt { position: absolute; left: 21px; right: 6px; bottom: 10px; color: #9aa0a8; font-size: calc(11px * max(var(--zoom), .8)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .casier.libre .plaque, .casier.libre .barre, .casier.libre .etatTxt { display: none; }
+  .casier .barre { position: absolute; left: 6px; right: 6px; bottom: 5px; height: 3px; background: rgba(255,255,255,.08); border-radius: 2px; }
+  .casier .barre i { display: block; height: 100%; width: 0; background: var(--lumiere); border-radius: 2px; transition: width .6s; }
+  .casier.libre { cursor: copy; border-style: dashed; border-color: #2a2d33; }
+  .casier .plus { color: #5c6370; font-size: calc(46px * var(--zoom)); line-height: 1; }
+  .casier .videTexte { position: absolute; bottom: -18px; color: #4f5560; font-size: 11px; }
+  .casier.libre .contenu { flex-direction: column; }
+  .casier.libre:hover .plus { color: #E8590C; }
+  .casier.survol { border-color: #E8590C; }
+  .casier.trouve { animation: trouve 1.2s ease-out 2; }
+  @keyframes trouve { 0% { box-shadow: 0 0 0 0 rgba(232,89,12,.9); transform: scale(1.06); } 100% { box-shadow: 0 0 0 26px rgba(232,89,12,0); transform: scale(1); } }
+  #murFiche { display: none; position: absolute; right: 16px; top: 60px; width: 330px; max-height: calc(100% - 80px); overflow: auto; z-index: 4; background: #202226; border: 1px solid #3c3c3c; border-radius: 12px; padding: 14px; box-shadow: 0 12px 40px rgba(0,0,0,.6); }
+  .listeChoix { display: flex; flex-direction: column; gap: 6px; max-height: 260px; overflow: auto; margin-bottom: 10px; }
+  .listeChoix button { text-align: left; }
+  /* ---------- vue Surveillance ---------- */
+  #surv { flex: 1; display: none; overflow: auto; padding: 12px; background: #0f1013; }
+  .survGrille { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
+  .tuile { position: relative; aspect-ratio: 16 / 9; background: #000; border: 2px solid var(--lumiere, #333); border-radius: 8px; overflow: hidden; cursor: zoom-in; }
+  .tuile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tuile.sansImage img { visibility: hidden; }
+  .tuile.sansImage::after { content: "\1F4F7"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 34px; opacity: .3; }
+  .tuile .bas { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 10px 7px; background: linear-gradient(transparent, rgba(0,0,0,.85)); display: flex; flex-direction: column; gap: 2px; font-size: 12px; }
+  .tuile .bas b { font-size: 13px; }
+  .tuile .bas .infos { color: #cfd3d8; }
+  .tuile.grande { cursor: default; max-height: calc(100vh - 140px); margin: 0 auto; }
+  .survHaut { display: flex; gap: 8px; margin-bottom: 10px; }
+  .survSans { color: #888; font-size: 12px; margin-top: 12px; }
+  #stats { display: none; background: #262626; border-bottom: 1px solid #3a3a3a; padding: 8px 12px; font-size: 13px; color: #ccc; align-items: center; gap: 10px; flex-wrap: wrap; }
+  #stats span { flex: 1; min-width: 260px; }
+  .cam { margin-top: 8px; border-radius: 6px; overflow: hidden; background: #111; aspect-ratio: 16 / 9; }
+  .cam img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  #vue { flex: 1; border: 0; background: #1e1e1e; display: none; min-height: 0; }
+  #message { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: #333; padding: 8px 14px; border-radius: 6px; display: none; font-size: 13px; }
+</style>
+</head>
+<body>
+  <div id="barre">
+    <button id="retour" style="display:none"></button>
+    <b id="titre"></b>
+    <button id="bMur" class="actif"></button>
+    <button id="bSurv"></button>
+    <button id="b3d"></button>
+    <button id="bFerme"></button>
+    <button id="bFenetre" style="display:none"></button>
+    <span class="espace"></span>
+    <button id="bConnecter"></button>
+  </div>
+  <div id="stats"><span id="statsTexte"></span><button id="statsOui"></button><button id="statsNon"></button></div>
+  <div id="mur"></div>
+  <div id="surv"></div>
+  <div id="atelier"><div id="aide3d"></div><div id="fiche"></div></div>
+  <iframe id="vue" allow="camera; microphone; autoplay; fullscreen"></iframe>
+  <div id="message"></div>
+<script src="lib/three.min.js"></script>
+<script src="img/atelier/textures.js" onerror="void 0"></script>
+<script src="atelier3d.js"></script>
+<script src="mur.js"></script>
+<script>
+var fr = (navigator.language || "").toLowerCase().indexOf("fr") === 0;
+var T = fr ? {
+  titre: "Mes imprimantes", retour: "\u2190 Toutes mes imprimantes", grille: "Grille", atelier: "Atelier 3D",
+  connecter: "+ Connecter une imprimante", ajouter: "+ Connecter une imprimante", actuelle: "sur le plateau",
+  impression: "En impression", fini: "Termin\u00e9", pause: "En pause", libre: "Libre", horsligne: "Hors ligne", erreur: "Erreur", inconnu: "\u00c9tat inconnu",
+  buse: "Buse", plateau: "Plateau", ouvrir: "Ouvrir (contr\u00f4les, cam\u00e9ra)", bpause: "Pause", reprendre: "Reprendre", arreter: "Arr\u00eater",
+  confArret: "Arr\u00eater l'impression de \u00ab %s \u00bb ?\nL'imprimante fait sa proc\u00e9dure d'arr\u00eat normale (sur la plupart des machines, la t\u00eate se l\u00e8ve et le chauffage s'arr\u00eate).",
+  envoye: "Commande envoy\u00e9e", echec: "L'imprimante n'a pas r\u00e9pondu", retirer: "Retirer de l'atelier", remettre: "Afficher les imprimantes retir\u00e9es",
+  aide3d: "Clic gauche + glisser : tourner \u00b7 molette : zoom \u00b7 clic droit + glisser : d\u00e9placer \u00b7 clic sur une imprimante : sa fiche",
+  fermer: "Fermer", vide: "Aucune imprimante connect\u00e9e pour l'instant.", fenetre: "Ouvrir dans une fen\u00eatre", fermeFenetre: "\u29c9 Ouvrir dans une fen\u00eatre \u00e0 part",
+  type: { moonraker: "Klipper", octoprint: "OctoPrint", creality: "Creality" }, duree: "Temps d'impression", adresse: "Adresse",
+  statsQ: "Aider APslicer \u00e0 s'am\u00e9liorer : envoyer une fois par semaine, de fa\u00e7on anonyme, seulement le nombre d'imprimantes que vous utilisez ?",
+  statsOui: "Oui, j'aide", statsNon: "Non merci"
+} : {
+  titre: "My printers", retour: "\u2190 All my printers", grille: "Grid", atelier: "3D workshop",
+  connecter: "+ Connect a printer", ajouter: "+ Connect a printer", actuelle: "on the plate",
+  impression: "Printing", fini: "Finished", pause: "Paused", libre: "Idle", horsligne: "Offline", erreur: "Error", inconnu: "Unknown state",
+  buse: "Nozzle", plateau: "Bed", ouvrir: "Open (controls, camera)", bpause: "Pause", reprendre: "Resume", arreter: "Stop",
+  confArret: "Stop the print on \u00ab %s \u00bb?\nThe printer runs its normal stop procedure (on most machines the head lifts and heating stops).",
+  envoye: "Command sent", echec: "The printer did not answer", retirer: "Remove from the workshop", remettre: "Show removed printers",
+  aide3d: "Left drag: rotate \u00b7 wheel: zoom \u00b7 right drag: pan \u00b7 click a printer: its card",
+  fermer: "Close", vide: "No printer connected yet.", fenetre: "Open in a window", fermeFenetre: "\u29c9 Open in a separate window",
+  type: { moonraker: "Klipper", octoprint: "OctoPrint", creality: "Creality" }, duree: "Print time", adresse: "Address",
+  statsQ: "Help improve APslicer: anonymously send, once a week, only how many printers you use?",
+  statsOui: "Yes, I'll help", statsNon: "No thanks"
+};
+
+/* ---------- le pont vers APslicer ---------- */
+var attentes = {}, prochain = 1;
+window.apsReponse = function (id, statut, corps) { var f = attentes[id]; delete attentes[id]; if (f) f(statut, corps); };
+function envoyer(msg) { try { window.wx.postMessage(JSON.stringify(msg)); return true; } catch (e) { return false; } }
+function requete(methode, url, corps, entetes) {
+  return new Promise(function (ok) {
+    var id = prochain++;
+    attentes[id] = function (s, c) { ok({ statut: s, corps: c }); };
+    if (!envoyer({ aps: "http", id: id, methode: methode, url: url, corps: corps ? JSON.stringify(corps) : "", entetes: entetes || {} })) { delete attentes[id]; ok({ statut: 0, corps: "" }); }
+    setTimeout(function () { if (attentes[id]) { delete attentes[id]; ok({ statut: 0, corps: "" }); } }, 12000);
+  });
+}
+function json(r) { try { return JSON.parse(r.corps); } catch (e) { return null; } }
+
+/* ---------- la flotte ---------- */
+var liste = [];
+try { liste = JSON.parse(decodeURIComponent(location.hash.slice(1))).imprimantes || []; } catch (e) {}
+if (!Array.isArray(liste)) liste = [liste];
+liste.forEach(function (i, n) { i.n = n; i.etat = { code: "inconnu" }; });
+var retirees = [];
+try { retirees = JSON.parse(localStorage.getItem("aps_retirees") || "[]"); } catch (e) {}
+function visibles() { return liste.filter(function (i) { return retirees.indexOf(i.base) < 0; }); }
+function garderRetirees() { try { localStorage.setItem("aps_retirees", JSON.stringify(retirees)); } catch (e) {} }
+
+function hote(i) { try { return new URL(i.base).host; } catch (e) { return i.base || ""; } }
+
+/* Klipper (Moonraker) puis OctoPrint, détectés tout seuls */
+function lireReseau(i) {
+  var essais = i.api ? [i.api] : [{ t: "moonraker", b: i.base }, { t: "moonraker", b: "http://" + new URL(i.base).hostname + ":7125" }, { t: "octoprint", b: i.base }];
+  var k = 0;
+  function suivant() {
+    if (k >= essais.length) return Promise.resolve({ code: "horsligne" });
+    var e = essais[k++];
+    if (e.t === "moonraker") {
+      return requete("GET", e.b + "/printer/objects/query?print_stats&extruder&heater_bed&display_status").then(function (r) {
+        var d = json(r);
+        if (r.statut !== 200 || !d || !d.result) return suivant();
+        i.api = e;
+        var s = d.result.status, ps = s.print_stats || {}, st = ps.state;
+        return { code: st === "printing" ? "impression" : st === "paused" ? "pause" : st === "error" ? "erreur" : st === "complete" ? "fini" : "libre", duree: ps.print_duration,
+                 buse: s.extruder && s.extruder.temperature, buseC: s.extruder && s.extruder.target,
+                 plateau: s.heater_bed && s.heater_bed.temperature, plateauC: s.heater_bed && s.heater_bed.target,
+                 prog: s.display_status ? s.display_status.progress : null, fichier: ps.filename };
+      });
+    }
+    var h = i.cle ? { "X-Api-Key": i.cle } : {};
+    return requete("GET", e.b + "/api/printer", null, h).then(function (r) {
+      var p = json(r);
+      if (r.statut !== 200 || !p) return suivant();
+      i.api = e;
+      return requete("GET", e.b + "/api/job", null, h).then(function (r2) {
+        var j = json(r2) || {}, st = (j.state || "").toLowerCase(), t = p.temperature || {};
+        var fini = j.progress && j.progress.completion >= 100;
+        return { code: st.indexOf("printing") === 0 ? "impression" : st.indexOf("paus") === 0 ? "pause" : st.indexOf("error") === 0 ? "erreur" : fini ? "fini" : "libre",
+                 duree: j.progress && j.progress.printTime,
+                 buse: t.tool0 && t.tool0.actual, buseC: t.tool0 && t.tool0.target, plateau: t.bed && t.bed.actual, plateauC: t.bed && t.bed.target,
+                 prog: j.progress && j.progress.completion != null ? j.progress.completion / 100 : null, fichier: j.job && j.job.file && j.job.file.name };
+      });
+    });
+  }
+  return suivant();
+}
+
+/* Creality K1/K2 : messages sur le port 9999 (le format suit celui de Creality Print ; les champs absents restent vides) */
+function brancherCreality(i) {
+  if (i.ws) return;
+  var ip = hote(i).split(":")[0];
+  try { i.ws = new WebSocket("ws://" + ip + ":9999"); } catch (e) { i.etat = { code: "horsligne" }; return; }
+  i.ws.onmessage = function (m) {
+    var d; try { d = JSON.parse(m.data); } catch (e) { return; }
+    var e = i.etat.code === "horsligne" || i.etat.code === "inconnu" ? { code: "libre" } : i.etat;
+    if (d.nozzleTemp != null) e.buse = +d.nozzleTemp;
+    if (d.targetNozzleTemp != null) e.buseC = +d.targetNozzleTemp;
+    if (d.bedTemp0 != null) e.plateau = +d.bedTemp0;
+    if (d.targetBedTemp0 != null) e.plateauC = +d.targetBedTemp0;
+    if (d.printProgress != null) e.prog = +d.printProgress / 100;
+    if (d.printFileName != null) e.fichier = String(d.printFileName).split("/").pop();
+    if (d.state != null) e.code = +d.state === 1 ? "impression" : +d.state === 5 ? "pause" : "libre";
+    if (e.code === "libre" && e.prog > 0 && e.prog < 1) e.code = "impression"; // progression en cours : elle imprime
+    if (e.code === "libre" && e.prog >= 1) e.code = "fini";
+    if (d.printJobTime != null) e.duree = +d.printJobTime;
+    i.etat = e; dessiner();
+  };
+  i.ws.onclose = function () { i.ws = null; i.etat = { code: "horsligne" }; dessiner(); };
+  i.ws.onerror = function () { };
+}
+function envoyerCreality(i, params) {
+  if (i.ws && i.ws.readyState === 1) { i.ws.send(JSON.stringify({ method: "set", params: params })); return Promise.resolve(true); }
+  return Promise.resolve(false);
+}
+
+function actualiser() {
+  visibles().forEach(function (i) {
+    if (i.type === "creality") { brancherCreality(i); if (i.ws && i.ws.readyState === 1) try { i.ws.send(JSON.stringify({ ModeCode: "heart_beat" })); } catch (e) {} return; }
+    if (i.lecture) return;
+    i.lecture = true;
+    lireReseau(i).then(function (e) { i.etat = e; i.lecture = false; dessiner(); }, function () { i.lecture = false; });
+  });
+}
+
+function action(i, quoi) {
+  var fait;
+  if (quoi === "arreter" && !confirm(T.confArret.replace("%s", i.nom))) return;
+  if (i.type === "creality") {
+    fait = envoyerCreality(i, quoi === "pause" ? { pause: 1 } : quoi === "reprendre" ? { pause: 0 } : { stop: 1 });
+  } else if (i.api && i.api.t === "moonraker") {
+    fait = requete("POST", i.api.b + "/printer/print/" + (quoi === "pause" ? "pause" : quoi === "reprendre" ? "resume" : "cancel")).then(function (r) { return r.statut === 200; });
+  } else if (i.api) {
+    var corps = quoi === "arreter" ? { command: "cancel" } : { command: "pause", action: quoi === "pause" ? "pause" : "resume" };
+    fait = requete("POST", i.api.b + "/api/job", corps, i.cle ? { "X-Api-Key": i.cle } : {}).then(function (r) { return r.statut === 204 || r.statut === 200; });
+  } else fait = Promise.resolve(false);
+  fait.then(function (ok) { dire(ok ? T.envoye : T.echec); setTimeout(actualiser, 1500); });
+}
+
+function dire(t) { var m = document.getElementById("message"); m.textContent = t; m.style.display = "block"; clearTimeout(dire.t); dire.t = setTimeout(function () { m.style.display = "none"; }, 2500); }
+function deg(v, c) { return v == null || isNaN(v) ? "\u2013" : Math.round(v) + "\u00b0" + (c ? " / " + Math.round(c) + "\u00b0" : ""); }
+
+/* ---------- vue Grille ---------- */
+var grille = document.getElementById("grille"), vue = document.getElementById("vue"), atelier = document.getElementById("atelier");
+var retour = document.getElementById("retour"), titre = document.getElementById("titre");
+var mode = "mur";
+try { mode = localStorage.getItem("aps_vue") || "mur"; } catch (e) {}
+if (["mur", "surv", "atelier"].indexOf(mode) < 0) mode = "mur";
+
+function boutonsActions(i, zone) {
+  var e = i.etat.code;
+  function b(t, cls, quoi, actif) { var x = document.createElement("button"); x.textContent = t; if (cls) x.className = cls; x.disabled = !actif; x.onclick = function (ev) { ev.stopPropagation(); action(i, quoi); }; zone.appendChild(x); }
+  var o = document.createElement("button"); o.textContent = T.ouvrir; o.onclick = function (ev) { ev.stopPropagation(); ouvrir(i); }; zone.appendChild(o);
+  var w = document.createElement("button"); w.textContent = T.fenetre; w.onclick = function (ev) { ev.stopPropagation(); envoyer({ aps: "fenetre", url: i.url, titre: i.nom }); }; zone.appendChild(w);
+  if (e === "pause") b(T.reprendre, "", "reprendre", true); else b(T.bpause, "", "pause", e === "impression");
+  b(T.arreter, "danger", "arreter", e === "impression" || e === "pause");
+}
+function hms(sec) { if (sec == null || isNaN(sec)) return "\u2013"; sec = Math.round(sec); var h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60); return (h ? h + " h " : "") + m + " min"; }
+function remplirFiche(i, zone) {
+  zone.innerHTML = "";
+  var n = document.createElement("div"); n.className = "nom"; n.textContent = i.nom; zone.appendChild(n);
+  var a = document.createElement("div"); a.className = "info";
+  a.textContent = T.adresse + " : " + hote(i) + (i.api || i.type === "creality" ? " \u00b7 " + T.type[i.type === "creality" ? "creality" : i.api.t] : "") + (i.actuelle === "1" ? " \u00b7 " + T.actuelle : "");
+  zone.appendChild(a);
+  var e = i.etat, st = document.createElement("span"); st.className = "etat e-" + e.code; st.textContent = T[e.code] || T.inconnu; zone.appendChild(st);
+  var t = document.createElement("div"); t.className = "temps"; t.textContent = T.buse + " " + deg(e.buse, e.buseC) + "   " + T.plateau + " " + deg(e.plateau, e.plateauC); zone.appendChild(t);
+  if (e.prog != null && (e.code === "impression" || e.code === "pause" || e.code === "fini")) {
+    var p = document.createElement("div"); p.className = "prog"; var pi = document.createElement("div"); pi.style.width = Math.round(e.prog * 100) + "%";
+    if (e.code === "fini") pi.style.background = "#2f8f46";
+    p.appendChild(pi); zone.appendChild(p);
+    var f = document.createElement("div"); f.className = "fichier"; f.textContent = Math.round(e.prog * 100) + " %" + (e.fichier ? " \u00b7 " + e.fichier : ""); zone.appendChild(f);
+  }
+  if (e.duree != null) { var d = document.createElement("div"); d.className = "fichier"; d.textContent = T.duree + " : " + hms(e.duree); zone.appendChild(d); }
+  var cam = camera2(i); if (cam) zone.appendChild(cam);
+  var ac = document.createElement("div"); ac.className = "actions"; boutonsActions(i, ac); zone.appendChild(ac);
+}
+// Aperçu caméra dans la fiche (image fixe rafraîchie toutes les 2 s, sans clignoter : la nouvelle image
+// remplace l'ancienne seulement quand elle est chargée). Klipper/OctoPrint : l'aperçu donné par APslicer ;
+// Creality K1/K2 : le flux de la machine sur le port 8080.
+var cams = {};
+function camera2(i) {
+  if (i.etat.code === "horsligne") return null;
+  var url = i.apercu || (i.type === "creality" && i.base ? i.base.replace(/:\d+$/, "") + ":8080/?action=snapshot" : "");
+  if (!url) return null;
+  var c = cams[i.base];
+  if (!c) {
+    c = cams[i.base] = { boite: document.createElement("div"), img: document.createElement("img"), quand: 0, ok: false };
+    c.boite.className = "cam"; c.img.alt = ""; c.boite.appendChild(c.img);
+    c.img.onload = function () { c.ok = true; c.boite.style.display = ""; };
+    c.img.onerror = function () { if (!c.ok) c.boite.style.display = "none"; };
+  }
+  if (Date.now() - c.quand > 2000) {
+    c.quand = Date.now();
+    var n = new Image(); n.onload = function () { c.img.src = n.src; }; n.onerror = c.img.onerror;
+    n.src = url + (url.indexOf("?") < 0 ? "?" : "&") + "t=" + c.quand;
+  }
+  return c.boite;
+}
+function dessinerGrille() {
+  grille.innerHTML = "";
+  visibles().forEach(function (i) {
+    var c = document.createElement("div"); c.className = "carte";
+    var im = document.createElement("div"); im.className = "image"; im.textContent = "\uD83D\uDDA8"; im.onclick = function () { ouvrir(i); };
+    if (i.apercu && i.etat.code !== "horsligne") {
+      var img = document.createElement("img"); img.onload = function () { im.textContent = ""; im.appendChild(img); };
+      img.src = i.apercu + "&t=" + Math.floor(Date.now() / 5000);
+    }
+    var t = document.createElement("div"); t.className = "texte"; remplirFiche(i, t);
+    c.appendChild(im); c.appendChild(t); grille.appendChild(c);
+  });
+  var aj = document.createElement("div"); aj.className = "ajout"; aj.textContent = T.ajouter; aj.onclick = connecter; grille.appendChild(aj);
+  if (retirees.length) { var r = document.createElement("button"); r.textContent = T.remettre; r.onclick = function () { retirees = []; garderRetirees(); dessiner(); }; grille.appendChild(r); }
+}
+
+/* ---------- navigation ---------- */
+// Une seule imprimante : sa page d'origine (Klipper, Creality…), rien d'autre, avec « + Connecter une imprimante » en haut.
+// À partir de 2 : le Mur (par défaut), la Surveillance (toutes les caméras) ou l'Atelier personnalisé en 3D.
+var deja3d = false, simple = false;
+function dessiner() {
+  simple = visibles().length <= 1 && liste.length <= 1;
+  if (simple) return;
+  if (vue.style.display === "block") return;
+  if (mode === "mur") { dessinerMur(); majFicheMur(); }
+  else if (mode === "surv") dessinerSurveillance();
+  else { var cle = visibles().map(function (i) { return i.base; }).join("|"); if (!deja3d || cle !== dessiner.cle) { dessiner.cle = cle; construireAtelier(); deja3d = true; } else majAtelier(); }
+}
+function boutonsVues(visible) {
+  ["bMur", "bSurv", "b3d"].forEach(function (id) { document.getElementById(id).style.display = "none"; });   // un seul menu : les choix sont dans l'atelier
+  document.getElementById("bFerme").style.display = visible ? "" : "none";
+}
+function choisirMode(m) { mode = m; try { localStorage.setItem("aps_vue", mode); } catch (e) {} afficher(); }
+function afficher() {
+  simple = liste.length <= 1;
+  if (simple && liste.length === 1) { ouvrir(liste[0], true); return; }
+  vue.src = "about:blank"; vue.style.display = "none";
+  document.getElementById("mur").style.display = mode === "mur" ? "flex" : "none";
+  document.getElementById("surv").style.display = mode === "surv" ? "block" : "none";
+  atelier.style.display = mode === "atelier" ? "block" : "none";
+  retour.style.display = "none"; titre.textContent = T.titre; boutonsVues(true);
+  ["bMur", "mur", "bSurv", "surv", "b3d", "atelier"].forEach(function (x, k, a) { if (k % 2 === 0) document.getElementById(x).className = mode === a[k + 1] ? "actif" : ""; });
+  deja3d = false; dessiner();
+}
+function ouvrir(i, seule) {
+  document.getElementById("mur").style.display = "none"; document.getElementById("surv").style.display = "none"; atelier.style.display = "none";
+  vue.style.display = "block"; vue.src = i.url;
+  retour.style.display = seule ? "none" : ""; titre.textContent = i.nom; boutonsVues(false);
+  document.getElementById("bFenetre").style.display = "";
+  courante = i;
+}
+var courante = null;
+function connecter() { if (!envoyer({ aps: "connecter" })) dire(T.echec); }
+
+retour.textContent = T.retour;
+document.getElementById("bMur").textContent = TM.mur;
+document.getElementById("bSurv").textContent = TM.surveillance;
+document.getElementById("b3d").textContent = TM.perso;
+document.getElementById("bConnecter").textContent = T.connecter;
+document.getElementById("bFerme").textContent = T.fermeFenetre;
+document.getElementById("bFenetre").textContent = T.fenetre;
+document.getElementById("aide3d").textContent = T.aide3d;
+document.getElementById("bMur").onclick = function () { choisirMode("mur"); };
+document.getElementById("bSurv").onclick = function () { choisirMode("surv"); };
+document.getElementById("b3d").onclick = function () { choisirMode("atelier"); };
+document.getElementById("bConnecter").onclick = connecter;
+document.getElementById("bFerme").onclick = function () { envoyer({ aps: "fenetre", url: location.href, titre: T.titre }); };
+document.getElementById("bFenetre").onclick = function () { if (courante) envoyer({ aps: "fenetre", url: courante.url, titre: courante.nom }); };
+retour.onclick = function () { courante = null; document.getElementById("bFenetre").style.display = "none"; afficher(); };
+/* ---------- statistique anonyme (seulement si l'utilisateur dit oui) ---------- */
+// Sert à savoir combien de gens ont 1, 2-3, 4-5… imprimantes (et s'il y a des fermes), sans savoir qui.
+// APslicer n'envoie qu'une tranche, jamais les noms ni les adresses (voir APslicerPont.hpp, « stat »).
+function stats() {
+  var choix = null; try { choix = localStorage.getItem("aps_stats"); } catch (e) {}
+  var bandeau = document.getElementById("stats");
+  if (choix === null) {
+    document.getElementById("statsTexte").textContent = T.statsQ;
+    document.getElementById("statsOui").textContent = T.statsOui;
+    document.getElementById("statsNon").textContent = T.statsNon;
+    document.getElementById("statsOui").onclick = function () { try { localStorage.setItem("aps_stats", "oui"); } catch (e) {} bandeau.style.display = "none"; stats(); };
+    document.getElementById("statsNon").onclick = function () { try { localStorage.setItem("aps_stats", "non"); } catch (e) {} bandeau.style.display = "none"; };
+    bandeau.style.display = "flex"; return;
+  }
+  if (choix !== "oui" || !liste.length) return;
+  var der = 0; try { der = Number(localStorage.getItem("aps_stats_date") || 0); } catch (e) {}
+  if (Date.now() - der < 7 * 24 * 3600 * 1000) return;
+  if (envoyer({ aps: "stat", n: liste.length })) { try { localStorage.setItem("aps_stats_date", String(Date.now())); } catch (e) {} }
+}
+
+afficher();
+stats();
+actualiser();
+setInterval(function () { if (vue.style.display !== "block") actualiser(); }, 4000);
+setInterval(function () { if (choisie && atelier.style.display === "block") { var c = cams[choisie.base]; if (c) camera2(choisie); } }, 2000);
+</script>
+</body>
+</html>

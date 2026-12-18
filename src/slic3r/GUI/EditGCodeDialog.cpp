@@ -1,4 +1,5 @@
 #include "EditGCodeDialog.hpp"
+#include "APslicerPoignee.hpp"
 
 #include "slic3r/GUI/GUI_Utils.hpp"
 #include "slic3r/GUI/Gizmos/GLGizmoBase.hpp"
@@ -131,7 +132,10 @@ EditGCodeDialog::EditGCodeDialog(wxWindow* parent, const std::string& key, const
     topSizer->Add(grid_sizer          , 1, wxEXPAND | wxLEFT | wxTOP | wxRIGHT, border);
     topSizer->Add(m_param_label       , 0, wxEXPAND | wxLEFT | wxTOP | wxRIGHT, border);
     topSizer->Add(m_param_description , 0, wxEXPAND | wxLEFT | wxTOP | wxRIGHT, border);
-    topSizer->Add(dlg_btns            , 0, wxEXPAND);
+    auto* bas = new wxBoxSizer(wxHORIZONTAL); // APslicer : boutons + poignée de redimensionnement
+    bas->Add(dlg_btns, 1, wxEXPAND);
+    bas->Add(new ApsPoignee(this), 0, wxALIGN_BOTTOM | wxRIGHT | wxBOTTOM, 2);
+    topSizer->Add(bas                 , 0, wxEXPAND);
 
     SetSizer(topSizer);
     topSizer->SetSizeHints(this);

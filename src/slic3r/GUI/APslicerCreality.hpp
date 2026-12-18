@@ -12,15 +12,25 @@
 #include "libslic3r/Utils.hpp"
 #include "slic3r/Utils/Http.hpp"
 #include "slic3r/Utils/CrealityPrint.hpp"
+#include "slic3r/Utils/PrintHost.hpp"
+#include "libslic3r/PresetBundle.hpp"
 
 #include <boost/algorithm/string.hpp>
 #include <boost/filesystem.hpp>
+#include <boost/property_tree/json_parser.hpp>
+#include <boost/property_tree/ptree.hpp>
+
+#include <map>
+#include <set>
+#include <sstream>
+#include <vector>
 
 #include <wx/string.h>
 
 namespace Slic3r::GUI {
 
-inline wxString apslicer_url_appareil(const DynamicPrintConfig& cfg, const wxString& url)
+// Page de l'onglet Appareil pour une seule imprimante.
+inline wxString apslicer_url_une_imprimante(const DynamicPrintConfig& cfg, const wxString& url)
 {
     if (url.empty() || !cfg.has("host_type") || cfg.option<ConfigOptionEnum<PrintHostType>>("host_type")->value != htCrealityPrint)
         return url;
@@ -33,6 +43,93 @@ inline wxString apslicer_url_appareil(const DynamicPrintConfig& cfg, const wxStr
     const std::string locale = apslicer_ip_locale_vers(ip);
     return file_url_from_path(boost::filesystem::path(resources_dir()) / "web/orca/creality.html") + "?ip=" + from_u8(ip) +
            (locale.empty() ? wxString() : "&local=" + from_u8(locale));
+}
+
+// « Mes imprimantes » : dès qu'une imprimante a une adresse réseau (profils d'imprimante ou imprimantes
+// physiques), l'onglet Appareil montre d'abord un panneau avec toutes les imprimantes. Un clic ouvre les contrôles
+// et la caméra de celle choisie, un bouton « Retour » ramène au panneau, sans changer l'imprimante du plateau
+// (resources/web/orca/mes_imprimantes.html).
+// Image de l'imprimante (la même que dans l'assistant de choix : resources/profiles/<marque>/<modèle>_cover.png)
+inline std::string apslicer_image_modele(const std::string& modele)
+{
+    if (modele.empty()) return {};
+    static std::map<std::string, std::string> cache;
+    if (auto it = cache.find(modele); it != cache.end()) return it->second;
+    std::string trouve;
+    boost::system::error_code ec;
+    const boost::filesystem::path profils = boost::filesystem::path(resources_dir()) / "profiles";
+    for (boost::filesystem::directory_iterator it(profils, ec), fin; !ec && it != fin; it.increment(ec)) {
+        if (!boost::filesystem::is_directory(it->path(), ec)) continue;
+        const boost::filesystem::path image = it->path() / (modele + "_cover.png");
+        if (boost::filesystem::exists(image, ec)) { trouve = into_u8(file_url_from_path(image)); break; }
+    }
+    return cache[modele] = trouve;
+}
+
+inline wxString apslicer_url_appareil(const DynamicPrintConfig& cfg, const wxString& url)
+{
+    struct Imprimante { std::string nom, url, apercu, type, base, cle, image; bool actuelle; };
+    std::vector<Imprimante> liste;
+    std::set<std::string>   hotes;
+    auto ajouter = [&](const std::string& nom, DynamicPrintConfig c, bool actuelle, std::string modele = {}) {
+        if (modele.empty() && c.has("printer_model")) modele = c.opt_string("printer_model");
+        if (!c.has("print_host") || !c.has("host_type")) return;
+        std::string hote = c.opt_string("print_host");
+        if (const auto pos = hote.find(';'); pos != std::string::npos) hote.resize(pos);
+        boost::trim(hote);
+        if (hote.empty() || !hotes.insert(hote).second) return;
+        c.opt_string("print_host") = hote;
+        const std::string web = PrintHost::get_print_host_webui(&c);
+        if (web.empty()) return;
+        const auto type = c.option<ConfigOptionEnum<PrintHostType>>("host_type")->value;
+        std::string apercu; // image fixe de la caméra (Klipper / OctoPrint) ; les Creality K1/K2 n'en ont pas
+        if (type != htCrealityPrint) {
+            std::string base = web;
+            while (!base.empty() && base.back() == '/') base.pop_back();
+            apercu = base + "/webcam/?action=snapshot";
+        }
+        std::string base = hote.find("://") == std::string::npos ? "http://" + hote : hote;
+        while (!base.empty() && base.back() == '/') base.pop_back();
+        const std::string cle = c.has("printhost_apikey") ? c.opt_string("printhost_apikey") : std::string();
+        liste.push_back({nom, into_u8(apslicer_url_une_imprimante(c, from_u8(web))), apercu,
+                         type == htCrealityPrint ? "creality" : "reseau", base, cle, apslicer_image_modele(modele), actuelle});
+    };
+
+    // l'imprimante du plateau en premier
+    PresetBundle* pb = wxGetApp().preset_bundle;
+    if (pb) {
+        const Preset& edite = pb->printers.get_edited_preset();
+        ajouter(edite.label(false), cfg, true);
+        for (const Preset& p : pb->printers) {
+            if (p.is_default || !p.is_visible || &p == &pb->printers.get_selected_preset()) continue;
+            ajouter(p.label(false), p.config, false);
+        }
+        for (const PhysicalPrinter& pp : pb->physical_printers) {
+            const Preset* pr = pp.get_preset_names().empty() ? nullptr : static_cast<const PresetCollection&>(pb->printers).find_preset(*pp.get_preset_names().begin(), false);
+            ajouter(pp.name, pp.config, false, pr && pr->config.has("printer_model") ? pr->config.opt_string("printer_model") : std::string());
+        }
+    }
+    if (liste.empty())
+        return apslicer_url_une_imprimante(cfg, url);
+
+    boost::property_tree::ptree arbre, tableau;
+    for (const Imprimante& i : liste) {
+        boost::property_tree::ptree e;
+        e.put("nom", i.nom);
+        e.put("url", i.url);
+        e.put("apercu", i.apercu);
+        e.put("actuelle", i.actuelle ? "1" : "0");
+        e.put("type", i.type);
+        e.put("base", i.base);
+        e.put("cle", i.cle);
+        e.put("image", i.image);
+        tableau.push_back({"", e});
+    }
+    arbre.add_child("imprimantes", tableau);
+    std::ostringstream json;
+    boost::property_tree::write_json(json, arbre, false);
+    return file_url_from_path(boost::filesystem::path(resources_dir()) / "web/orca/mes_imprimantes.html") + "#" +
+           from_u8(Http::url_encode(json.str()));
 }
 
 } // namespace Slic3r::GUI

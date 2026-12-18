@@ -1,6 +1,7 @@
 #include "PrinterWebView.hpp"
 
 #include "PrinterWebViewHandler.hpp"
+#include "APslicerPont.hpp"
 #include "I18N.hpp"
 
 #include "slic3r/GUI/PrinterWebView.hpp"
@@ -180,6 +181,7 @@ PrinterWebView::~PrinterWebView()
 {
     BOOST_LOG_TRIVIAL(info) << __FUNCTION__ << " Start";
     SetEvtHandlerEnabled(false);
+    *m_vivant = false; // APslicer
     m_handler.reset();
 
     // Destroy the webview
@@ -442,6 +444,8 @@ void PrinterWebView::OnNewWindow(wxWebViewEvent& evt)
 
 void PrinterWebView::OnScriptMessage(wxWebViewEvent& evt)
 {
+  if (apslicer_pont([this]() { return m_browser; }, evt.GetString(), m_vivant)) // APslicer : demandes des pages locales
+    return;
   if (m_handler != nullptr)
     m_handler->on_script_message(evt);
 }

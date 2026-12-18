@@ -1123,7 +1123,7 @@ void Sidebar::priv::layout_printer(bool isBBL, bool isDual)
     }
 
     //btn_connect_printer->Show(!isBBL);
-    m_printer_connect->Show(!isBBL);
+    m_printer_connect->Show(false); // APslicer : connexion dans l onglet Appareil
     //btn_sync_printer->Show(isBBL);
     m_printer_bbl_sync->Show(isBBL);
 
@@ -3876,7 +3876,7 @@ void Sidebar::update_all_preset_comboboxes(bool update_filament_combos)
     } else {
         //p->btn_connect_printer->Show();
         // ORCA: hide the physical-printer connection button when printer agents are enabled
-        p->m_printer_connect->Show(!use_printer_agents);
+        p->m_printer_connect->Show(false); // APslicer : connexion dans l onglet Appareil
 
         // ORCA: show/hide sync-ams button based on filament sync mode
         auto agent = wxGetApp().getAgent();

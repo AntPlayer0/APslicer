@@ -170,7 +170,13 @@ patch('scripts/msix/AppxManifest.xml', [
     ('<Application Id="OrcaSlicer"', '<Application Id="APslicer"'),
     ('$(KnownFolder:RoamingAppData)\\OrcaSlicer<', '$(KnownFolder:RoamingAppData)\\APslicer<'),
     ('%APPDATA%\\OrcaSlicer', '%APPDATA%\\APslicer'),
-    ('Name="orcaslicer-models"', 'Name="apslicer-models"')])
+    ('Name="orcaslicer-models"', 'Name="apslicer-models"'),
+    # Microsoft Store (certification du 15/12/2026, règle 10.6.3) : la capacité restreinte « unvirtualizedResources »
+    # est refusée. Sans elle, la version du Store garde ses réglages dans son propre dossier (virtualisé) :
+    # elle ne les partage plus avec la version portable/installée, mais elle est acceptée.
+    (re.compile(r'\n *<desktop6:FileSystemWriteVirtualization>disabled</desktop6:FileSystemWriteVirtualization>'), ''),
+    (re.compile(r'\n *<virtualization:FileSystemWriteVirtualization>[\s\S]*?</virtualization:FileSystemWriteVirtualization>'), ''),
+    (re.compile(r'\n *<rescap:Capability Name="unvirtualizedResources" />'), '')])
 for nom, taille in (('Square150x150Logo.png', 150), ('Square44x44Logo.png', 44),
                     ('Square44x44Logo.targetsize-44_altform-unplated.png', 44), ('StoreLogo.png', 50)):
     dest = os.path.join(ROOT, 'scripts/msix/assets', nom)

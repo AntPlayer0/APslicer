@@ -26,6 +26,7 @@
 #include <utility>
 #include <wx/anybutton.h>
 #include <wx/panel.h>
+#include <wx/wrapsizer.h>
 #include <wx/notebook.h>
 #include <wx/listbook.h>
 #include <wx/scrolwin.h>
@@ -89,6 +90,12 @@ class Page: public std::enable_shared_from_this<Page>// : public wxScrolledWindo
 	wxStaticText*	m_page_title;
     bool            m_show = true;
     bool            m_visibility_applied = false;
+    // APslicer : colonnes de réglages sur les écrans larges
+    wxWrapSizer*    m_aps_rangee {nullptr};
+    std::vector<wxSizer*> m_aps_colonnes;
+    bool            m_aps_suivi_taille {false};
+    int             aps_largeur_colonne() const;
+    void            aps_ajuster_colonnes();
 public:
 	//BBS: GUI refactor
     Page(wxWindow* parent, const wxString& title, int iconID, wxPanel* tab_owner);

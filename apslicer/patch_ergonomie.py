@@ -7,6 +7,19 @@
 import re
 
 FR = {
+    "Drag to resize the window": "Glisser pour redimensionner la fenêtre",
+    "Iso": "Iso",
+    "Follow APslicer and its creator AntPlayer:": "Suivre APslicer et son créateur AntPlayer :",
+    "Model downloaded": "Modèle téléchargé",
+    "\"%1%\" is ready. What do you want to do?": "« %1% » est prêt. Que veux-tu faire ?",
+    "Open in APslicer": "Ouvrir dans APslicer",
+    "Save on my PC": "Enregistrer sur mon PC",
+    "Both": "Les deux",
+    "Remember my choice (can be changed at the top of the Models tab)": "Retenir mon choix (modifiable en haut de l'onglet Modèles)",
+    "After a download:": "Après un téléchargement :",
+    "Ask me": "Me demander",
+    "Save the model": "Enregistrer le modèle",
+    "Could not save the file: %1%": "Impossible d'enregistrer le fichier : %1%",
     "More options": "Plus d'options",
     "Background around the plate": "Fond autour du plateau",
     "Colour of the 3D view around the plate. Leave empty to follow the background colour.": "Couleur de la vue 3D autour du plateau. Laisse vide pour suivre la couleur de fond.",
@@ -31,6 +44,10 @@ def appliquer(patch):
     appliquer_scene(patch)
     appliquer_couleurs_partout(patch)
     appliquer_identite(patch)
+    appliquer_poignee(patch)
+    appliquer_colonnes(patch)
+    appliquer_liens(patch)
+    appliquer_vues_plateau(patch)
     patch('src/slic3r/GUI/GUI_Utils.hpp', [
         (": P(parent, id, title, pos, size, style, name)\n    {\n        int dpi = get_dpi_for_window(this);",
          ": P(parent, id, title, pos, size,\n"
@@ -179,11 +196,41 @@ def appliquer_suppression(patch):
     ])
 
 
+RESEAUX = """    { // APslicer : reseaux du createur
+        auto* titre = new wxStaticText(this, wxID_ANY, _L("Follow APslicer and its creator AntPlayer:"));
+        titre->SetFont(Label::Body_12);
+        titre->SetForegroundColour(wxColour(107, 107, 107));
+        text_sizer->Add(titre, 0, wxTOP, FromDIP(10));
+        auto* liens = new wxHtmlWindow(this, wxID_ANY, wxDefaultPosition, wxSize(FromDIP(520), FromDIP(44)), wxHW_SCROLLBAR_NEVER);
+        wxFont font = get_default_font(this);
+        const int fs = font.GetPointSize() - 1;
+        int tailles[] = {fs, fs, fs, fs, fs, fs, fs};
+        liens->SetFonts(font.GetFaceName(), font.GetFaceName(), tailles);
+        liens->SetBorders(2);
+        const wxColour fond = GetBackgroundColour();
+        const std::string fond_txt = encode_color(ColorRGB(fond.Red(), fond.Green(), fond.Blue()));
+        liens->SetPage(from_u8("<html><body bgcolor=\\"" + fond_txt + "\\"><p>"
+            "<a href=\\"https://discord.gg/GpDeFfbHCJ\\">Discord</a> &nbsp;·&nbsp; "
+            "<a href=\\"https://www.youtube.com/@AntPlayer\\">YouTube</a> &nbsp;·&nbsp; "
+            "<a href=\\"https://www.twitch.tv/antplayer0\\">Twitch</a> &nbsp;·&nbsp; "
+            "<a href=\\"https://www.tiktok.com/@antplayer46\\">TikTok</a> &nbsp;·&nbsp; "
+            "<a href=\\"https://www.instagram.com/_antplayer1_/\\">Instagram</a> &nbsp;·&nbsp; "
+            "<a href=\\"https://github.com/AntPlayer0/APslicer\\">GitHub</a>"
+            "</p></body></html>"));
+        liens->Bind(wxEVT_HTML_LINK_CLICKED, &AboutDialog::onLinkClicked, this);
+        text_sizer->Add(liens, 0, wxTOP, FromDIP(2));
+    }
+"""
+
+
 def appliquer_apropos(patch):
     # « À propos » : APslicer dit d'où il vient (le nom est passé en paramètre pour échapper au remplacement d'« Orca »)
     patch('src/slic3r/GUI/AboutDialog.cpp', [
         (re.compile(r'\A(?![\s\S]*APslicer : origine)([\s\S]*?)(    text_list\.push_back\(_L\("Open-source slicing stands)'),
          lambda m: m.group(1) + '    // APslicer : origine\n    text_list.push_back(format_wxstr(_L("APslicer is based on %1%, a free and open-source slicer. Thanks to its authors and contributors."), "OrcaSlicer"));\n' + m.group(2)),
+        # les réseaux d'AntPlayer (créateur d'APslicer), cliquables, sous le texte
+        (re.compile(r'\A(?![\s\S]*APslicer : reseaux)([\s\S]*?)(    text_sizer_horiz->Add\(text_sizer, 1, wxALL,0\);\n)'),
+         lambda m: m.group(1) + RESEAUX + m.group(2)),
     ])
 
 
@@ -368,4 +415,155 @@ def appliquer_identite(patch):
          lambda m: m.group(1) + ACCUEIL_JS),
         (re.compile(r'\A(?![\s\S]*#include "APslicerTheme\.hpp")([\s\S]*?#include "WebViewDialog\.hpp"\n)'),
          lambda m: m.group(1) + '#include "APslicerTheme.hpp"\n'),
+    ])
+
+
+def appliquer_poignee(patch):
+    # Fenêtre « Modifier le G-code » : poignée de redimensionnement en bas à droite (APslicerPoignee.hpp)
+    patch('src/slic3r/GUI/EditGCodeDialog.cpp', [
+        (re.compile(r'\A(?![\s\S]*#include "APslicerPoignee\.hpp")([\s\S]*?#include "EditGCodeDialog\.hpp"\n)'),
+         lambda m: m.group(1) + '#include "APslicerPoignee.hpp"\n'),
+        ('    topSizer->Add(dlg_btns            , 0, wxEXPAND);\n',
+         '    auto* bas = new wxBoxSizer(wxHORIZONTAL); // APslicer : boutons + poignée de redimensionnement\n'
+         '    bas->Add(dlg_btns, 1, wxEXPAND);\n'
+         '    bas->Add(new ApsPoignee(this), 0, wxALIGN_BOTTOM | wxRIGHT | wxBOTTOM, 2);\n'
+         '    topSizer->Add(bas                 , 0, wxEXPAND);\n'),
+    ])
+
+
+def appliquer_colonnes(patch):
+    # Pages de réglages (impression, filament, imprimante) : sur un écran assez large, les groupes de réglages
+    # se rangent sur 2 ou 3 colonnes au lieu d'une seule longue colonne ; les groupes pleine largeur
+    # (G-code, notes…) gardent toute la largeur. La largeur des colonnes suit la fenêtre.
+    patch('src/slic3r/GUI/Tab.hpp', [
+        (re.compile(r'\A(?![\s\S]*#include <wx/wrapsizer\.h>)([\s\S]*?)(#include <wx/panel\.h>\n)'),
+         lambda m: m.group(1) + m.group(2) + '#include <wx/wrapsizer.h>\n'),
+        (re.compile(r'(    bool            m_visibility_applied = false;\n)(?!    // APslicer : colonnes)'),
+         r'\1    // APslicer : colonnes de réglages sur les écrans larges\n'
+         r'    wxWrapSizer*    m_aps_rangee {nullptr};\n'
+         r'    std::vector<wxSizer*> m_aps_colonnes;\n'
+         r'    bool            m_aps_suivi_taille {false};\n'
+         r'    int             aps_largeur_colonne() const;\n'
+         r'    void            aps_ajuster_colonnes();\n'),
+    ])
+    patch('src/slic3r/GUI/Tab.cpp', [
+        (re.compile(r'\A(?![\s\S]*#include <wx/wrapsizer\.h>)([\s\S]*?#include "Tab\.hpp"\n)'),
+         lambda m: m.group(1) + '#include <wx/wrapsizer.h>\n'),
+        ('    m_vsizer->Add(group->sizer, 0, wxEXPAND | (group->is_legend_line() ? (wxLEFT|wxTOP) : wxALL), m_parent->FromDIP(5)); // ORCA use less margin on parameters section\n',
+         '    // APslicer : sur un écran large, les groupes se rangent en colonnes (sauf ceux qui prennent toute la largeur)\n'
+         '    bool pleine_largeur = group->is_legend_line();\n'
+         '    for (const Line& l : group->get_lines())\n'
+         '        if (l.full_width || l.widget) pleine_largeur = true;\n'
+         '    const int largeur = pleine_largeur ? 0 : aps_largeur_colonne();\n'
+         '    if (largeur <= 0) {\n'
+         '        m_aps_rangee = nullptr;\n'
+         '        m_vsizer->Add(group->sizer, 0, wxEXPAND | (group->is_legend_line() ? (wxLEFT|wxTOP) : wxALL), m_parent->FromDIP(5)); // une seule colonne\n'
+         '    } else {\n'
+         '        if (m_aps_rangee == nullptr) {\n'
+         '            m_aps_rangee = new wxWrapSizer(wxHORIZONTAL);\n'
+         '            m_vsizer->Add(m_aps_rangee, 0, wxEXPAND);\n'
+         '        }\n'
+         '        group->sizer->SetMinSize(wxSize(largeur, -1));\n'
+         '        m_aps_colonnes.push_back(group->sizer);\n'
+         '        m_aps_rangee->Add(group->sizer, 0, wxALL, m_parent->FromDIP(5));\n'
+         '    }\n'
+         '    if (!m_aps_suivi_taille) {\n'
+         '        m_aps_suivi_taille = true;\n'
+         '        m_parent->Bind(wxEVT_SIZE, [wp = std::weak_ptr<Page>(shared_from_this())](wxSizeEvent& e) {\n'
+         '            e.Skip();\n'
+         '            if (auto page = wp.lock()) page->aps_ajuster_colonnes();\n'
+         '        });\n'
+         '    }\n'),
+        ('void Page::clear()\n{\n    for (auto group : m_optgroups)\n        group->clear();\n',
+         'void Page::clear()\n{\n    m_aps_rangee = nullptr; // APslicer : la zone est vidée avec les groupes\n    m_aps_colonnes.clear();\n'
+         '    for (auto group : m_optgroups)\n        group->clear();\n'),
+        (re.compile(r'\A(?![\s\S]*int Page::aps_largeur_colonne)([\s\S]*?)(void Page::msw_rescale\(\)\n)'),
+         r'\1// APslicer : largeur d une colonne de réglages (0 = une seule colonne, comme avant)\n'
+         r'int Page::aps_largeur_colonne() const\n'
+         r'{\n'
+         r'    const int w = m_parent->GetClientSize().GetWidth() - m_parent->FromDIP(24);\n'
+         r'    const int colonnes = w >= m_parent->FromDIP(1560) ? 3 : (w >= m_parent->FromDIP(1000) ? 2 : 1);\n'
+         r'    if (colonnes < 2) return 0;\n'
+         r'    return w / colonnes - m_parent->FromDIP(10);\n'
+         r'}\n'
+         r'\n'
+         r'// APslicer : la fenêtre change de taille : les colonnes suivent (seulement pour la page affichée)\n'
+         r'void Page::aps_ajuster_colonnes()\n'
+         r'{\n'
+         r'    if (m_aps_rangee == nullptr || m_aps_colonnes.empty()) return;\n'
+         r'    const int largeur = aps_largeur_colonne();\n'
+         r'    const int voulue  = largeur > 0 ? largeur : m_parent->GetClientSize().GetWidth() - m_parent->FromDIP(24);\n'
+         r'    if (voulue <= 0 || m_aps_colonnes.front()->GetMinSize().GetWidth() == voulue) return;\n'
+         r'    for (wxSizer* s : m_aps_colonnes) s->SetMinSize(wxSize(voulue, -1));\n'
+         r'    m_parent->CallAfter([w = m_parent]() { w->Layout(); w->FitInside(); });\n'
+         r'}\n'
+         r'\n\2'),
+    ])
+
+
+def appliquer_liens(patch):
+    # « Ouvrir dans OrcaSlicer » depuis Brave/Chrome doit ouvrir OrcaSlicer : APslicer s'inscrit pour apslicer://
+    # et rend orcaslicer:// s'il l'avait pris (APslicerUrl.hpp).
+    patch('src/slic3r/GUI/GUI_App.cpp', [
+        (re.compile(r'\A(?![\s\S]*#include "APslicerUrl\.hpp")([\s\S]*?#include "GUI_App\.hpp"\n)'),
+         lambda m: m.group(1) + '#include "APslicerUrl.hpp"\n'),
+        (re.compile(r'( +)associate_url\(L"orcaslicer"\);\n'),
+         r'\1associate_url(L"apslicer"); // APslicer : ses propres liens seulement\n\1apslicer_liberer_url(L"orcaslicer");\n'),
+    ])
+    patch('src/slic3r/GUI/Downloader.cpp', [
+        ('R"(^(orcaslicer|prusaslicer|bambustudio|cura):', 'R"(^(apslicer|orcaslicer|prusaslicer|bambustudio|cura):'),
+    ])
+    patch('src/slic3r/GUI/InstanceCheck.cpp', [
+        ('R"(^(orcaslicer|prusaslicer|cura|bambustudio):', 'R"(^(apslicer|orcaslicer|prusaslicer|cura|bambustudio):'),
+    ])
+
+
+def appliquer_vues_plateau(patch):
+    # Plateau : en bas à gauche, comme PrusaSlicer, « Préparer » (modèle) / « Aperçu » (découpé) et les vues
+    # Iso, Dessus, Face, Gauche, Droite, sans chercher dans les menus ni connaître les touches 0 à 6.
+    patch('src/slic3r/GUI/GLCanvas3D.cpp', [
+        (re.compile(r'\A(?![\s\S]*static void aps_rendre_vues)([\s\S]*?)(void GLCanvas3D::_render_overlays\(\)\n\{\n)'),
+         r'''\1// APslicer : boutons Préparer / Aperçu et vues rapides, en bas à gauche du plateau
+static void aps_rendre_vues(GLCanvas3D& canvas, bool apercu)
+{
+    ImGuiWrapper& imgui = *wxGetApp().imgui();
+    const Size    taille = canvas.get_canvas_size();
+    const float   e      = imgui.get_style_scaling();
+    imgui.set_next_window_pos(10.f * e, float(taille.get_height()) - (apercu ? 64.f : 10.f) * e, ImGuiCond_Always, 0.f, 1.f);
+    ImGui::PushStyleVar(ImGuiStyleVar_WindowRounding, 8.f * e);
+    ImGui::PushStyleVar(ImGuiStyleVar_FrameRounding, 6.f * e);
+    ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, ImVec2(4.f * e, 4.f * e));
+    imgui.begin(std::string("##aps_vues"), ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoMove |
+                                         ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoFocusOnAppearing);
+    const ImVec4 orange(0.91f, 0.35f, 0.05f, 1.f);
+    auto onglet = [&](const std::string& texte, bool actif, const char* id) {
+        if (actif) ImGui::PushStyleColor(ImGuiCol_Button, orange);
+        const bool clic = ImGui::Button((texte + "##" + id).c_str());
+        if (actif) ImGui::PopStyleColor();
+        if (clic && !actif)
+            wxGetApp().CallAfter([id]() {
+                if (wxGetApp().is_closing() || wxGetApp().mainframe == nullptr) return;
+                wxGetApp().mainframe->select_tab(wxString(id));
+            });
+    };
+    onglet(_u8L("Prepare"), !apercu, TAB_ID_PREPARE);
+    ImGui::SameLine();
+    onglet(_u8L("Preview"), apercu, TAB_ID_PREVIEW);
+    ImGui::SameLine();
+    ImGui::TextUnformatted("|");
+    // TRN Quick camera views at the bottom left of the plate (Iso = perspective view)
+    for (const auto& v : std::vector<std::pair<std::string, const char*>>{{_u8L("Iso"), "iso"}, {_u8L("Top"), "top"}, {_u8L("Front"), "front"}, {_u8L("Left"), "left"}, {_u8L("Right"), "right"}}) {
+        ImGui::SameLine();
+        if (ImGui::Button((v.first + "##aps_" + v.second).c_str())) {
+            canvas.select_view(v.second);
+            canvas.set_as_dirty();
+        }
+    }
+    imgui.end();
+    ImGui::PopStyleVar(3);
+}
+
+\2'''),
+        ('    _render_paint_toolbar();\n\n    // The options window of a pressed toolbar item',
+         '    _render_paint_toolbar();\n    if (m_canvas_type == ECanvasType::CanvasView3D || m_canvas_type == ECanvasType::CanvasPreview)\n        aps_rendre_vues(*this, m_canvas_type == ECanvasType::CanvasPreview); // APslicer\n\n    // The options window of a pressed toolbar item'),
     ])

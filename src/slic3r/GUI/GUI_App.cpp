@@ -12,6 +12,7 @@
 #include "libslic3r/Technologies.hpp"
 #include "libslic3r/Platform.hpp"
 #include "GUI_App.hpp"
+#include "APslicerUrl.hpp"
 #include "APslicerMods.hpp"
 #include "BBLTopbar.hpp"
 #include "Shortcuts.hpp"
@@ -3588,7 +3589,8 @@ bool GUI_App::on_init_inner()
             associate_files(L"step");
             associate_files(L"stp");
         }
-        associate_url(L"orcaslicer");
+        associate_url(L"apslicer"); // APslicer : ses propres liens seulement
+        apslicer_liberer_url(L"orcaslicer");
 
         if (app_config->get("associate_gcode") == "true")
             associate_files(L"gcode");
@@ -9528,7 +9530,8 @@ void GUI_App::open_preferences(PreferencesTab tab, const std::string& highlight_
                     associate_files(L"step");
                     associate_files(L"stp");
                 }
-                associate_url(L"orcaslicer");
+                associate_url(L"apslicer"); // APslicer : ses propres liens seulement
+                apslicer_liberer_url(L"orcaslicer");
             }
             else {
                 if (app_config->get("associate_gcode") == "true")
@@ -10351,7 +10354,16 @@ bool GUI_App::run_wizard(RunReason reason, StartPage start_page)
                 try {
                     const nlohmann::json c = nlohmann::json::parse(choix);
                     if (c.value("modifiee", 0) == 1)
-                        ApslicerModsDialog::appliquer_choix(mainframe, c.value("extruder", 0), c.value("firmware", 0), c.value("probe", 0), c.value("nozzle", 0));
+                        {
+                        ApslicerMods m;
+                        m.extruder = c.value("extruder", 0); m.hotend = c.value("hotend", 0); m.firmware = c.value("firmware", 0);
+                        m.macros = c.value("macros", 0); m.motion = c.value("motion", 0); m.probe = c.value("probe", 0); m.nozzle = c.value("nozzle", 0);
+                        m.extruder_txt = c.value("extruder_txt", std::string()); m.hotend_txt = c.value("hotend_txt", std::string());
+                        m.firmware_txt = c.value("firmware_txt", std::string()); m.macros_txt = c.value("macros_txt", std::string());
+                        m.motion_txt = c.value("motion_txt", std::string()); m.probe_txt = c.value("probe_txt", std::string());
+                        m.notes = c.value("notes", std::string());
+                        ApslicerModsDialog::appliquer_choix(mainframe, m);
+                    }
                 } catch (...) {}
             });
         }

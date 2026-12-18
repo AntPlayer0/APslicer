@@ -31,25 +31,5 @@ jobs:
       arch: x64
       compiler: clang
     secrets: inherit
-  # Linux seulement pour les captures d'écran de contrôle (apslicer_captures.yml avec ce run_id)
-  linux:
-    if: github.repository != 'OrcaSlicer/OrcaSlicer'
-    uses: ./.github/workflows/build_check_cache.yml
-    with:
-      os: ubuntu-24.04
-      arch: ""
-    secrets: inherit
-  # Contrôles automatiques de chaque version de test : tests unitaires et découpe de toutes les imprimantes
-  tests_unitaires:
-    needs: linux
-    if: ${{ !cancelled() && needs.linux.result == 'success' }}
-    uses: ./.github/workflows/unit_tests.yml
-    with:
-      os: ubuntu-24.04
-      artifact: ${{ github.sha }}-tests-linux-x86_64
-  decoupe:
-    needs: linux
-    if: ${{ !cancelled() && needs.linux.result == 'success' }}
-    uses: ./.github/workflows/apslicer_test_decoupe.yml
-    with:
-      meme_run: true
+  # Seulement Windows (décision d'Antho, 18/12/2026) : pas de Linux ni de tests automatiques sur les versions de test,
+  # pour qu'elles soient prêtes plus vite. Les tests complets tournent sur la version principale (« Build all »).
