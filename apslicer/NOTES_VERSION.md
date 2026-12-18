@@ -1,3 +1,19 @@
+## APslicer 3.1.0 (version de test)
+
+**Nouveau : « Mes imprimantes »** — si tu as plusieurs imprimantes reliées au réseau, l'onglet **Appareil** les montre toutes en cartes (avec l'aperçu caméra des imprimantes Klipper / OctoPrint). Un clic ouvre les contrôles et la caméra de l'imprimante choisie ; **« ← Toutes mes imprimantes »** ramène au panneau. L'imprimante du plateau ne change pas.
+
+**Nouveau : téléchargements de l'onglet Modèles** — après un téléchargement (Printables, Thingiverse, Cults3D, Creality Cloud), une petite fenêtre propose **« Ouvrir dans APslicer »**, **« Enregistrer sur mon PC »** ou **« Les deux »**. Coche « Retenir mon choix » pour ne plus la voir ; le choix se change en haut de l'onglet Modèles (« Après un téléchargement »).
+
+**Nouveau : « Mon imprimante est modifiée » plus complet** — de nouvelles questions : tête (hotend), macros de démarrage Klipper, châssis et mouvements (rails linéaires, châssis renforcé comme Anet A8 → AM8). Chaque question a un choix **« Autre »** avec une case pour écrire la référence exacte, et un dernier écran pour tes notes. Les vitesses ne sont jamais augmentées toutes seules : tout est noté dans les notes de l'imprimante.
+
+**Klipper sans macro PRINT_START** — si ton printer.cfg n'a pas les macros PRINT_START / PRINT_END (l'impression ne démarrait pas), choisis « Je ne sais pas / pas de macros » : APslicer met un démarrage et une fin universels qui marchent sur toutes les Klipper. Ou donne le nom de ta macro (ex. START_PRINT).
+
+**Supports faciles à enlever pour toutes les imprimantes** — les supports en arbres validés sur la K1 Max (posés seulement sur le plateau, 0,8 mm d'écart sur les côtés, 2 couches d'interface) sont maintenant les supports de toutes les marques. Seule leur forme change, les vitesses restent celles de chaque imprimante.
+
+**À propos d'APslicer** — liens vers Discord, YouTube, Twitch, TikTok, Instagram et GitHub.
+
+---
+
 ## APslicer 3.0.0
 
 APslicer est un logiciel gratuit et libre qui transforme tes modèles 3D (STL, 3MF, OBJ, STEP…) en fichier d'impression (G-code), pour toutes les imprimantes 3D FDM. Il est basé sur OrcaSlicer.
