@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Télécharger APslicer — slicer gratuit pour imprimantes 3D</title>
-<meta name="description" content="APslicer : slicer gratuit et libre pour imprimantes 3D (basé sur OrcaSlicer). Téléchargement pour Windows et Linux. Free open-source 3D printing slicer.">
+<meta name="description" content="APslicer : slicer gratuit et libre pour imprimantes 3D (basé sur OrcaSlicer). Téléchargement pour Windows, Linux et Mac. Free open-source 3D printing slicer.">
 <link rel="icon" href="logo_128.png">
 <style>
   :root { --fond: #16181c; --carte: #1f2227; --bord: #30343b; --texte: #e8e8e8; --doux: #a0a4ab; --accent: #E8590C; }
@@ -73,11 +73,13 @@ var T = FR ? {
   linEtapes: ["AppImage : clic droit sur le fichier → Propriétés → « Autoriser l'exécution », puis double-clic.", "Flatpak : dans un terminal, <code>flatpak install APslicer_Linux_x64.flatpak</code>"],
   linBientot: "La version Linux arrive avec la prochaine version d'APslicer.",
   mac: "La version Mac n'est pas encore disponible. En attendant, APslicer fonctionne sur Windows et Linux.",
+  macBouton: "Télécharger APslicer pour Mac", macPetit: "Fichier .dmg · puces Apple et Intel",
+  macEtapes: ["Ouvrez le fichier .dmg et glissez APslicer dans Applications.", "La première fois : clic droit sur APslicer → « Ouvrir », puis « Ouvrir » (APslicer n'a pas encore de signature Apple payante)."],
   mobile: "APslicer s'installe sur un ordinateur (Windows ou Linux), pas sur un téléphone. Ouvrez cette page sur votre ordinateur.",
   tous: "Tous les téléchargements", version: "Dernière version : %s", code: "Code source", versions: "Toutes les versions",
   noms: { "Windows_x64_Installateur.exe": "Windows · installateur (.exe)", "Windows_x64_portable.zip": "Windows · portable (.zip)",
           "Linux_x64.AppImage": "Linux · AppImage (x64)", "Linux_ARM64.AppImage": "Linux · AppImage (ARM64)",
-          "Linux_x64.flatpak": "Linux · Flatpak (x64)", "Linux_ARM64.flatpak": "Linux · Flatpak (ARM64)" }
+          "Linux_x64.flatpak": "Linux · Flatpak (x64)", "Linux_ARM64.flatpak": "Linux · Flatpak (ARM64)", "Mac.dmg": "Mac · puces Apple et Intel (.dmg)" }
 } : {
   slogan: "Free open-source slicer for 3D printers",
   vu: "Your computer: %s. Here is the right version:",
@@ -90,11 +92,13 @@ var T = FR ? {
   linEtapes: ["AppImage: right-click the file → Properties → \"Allow executing\", then double-click.", "Flatpak: in a terminal, <code>flatpak install APslicer_Linux_x64.flatpak</code>"],
   linBientot: "The Linux version comes with the next APslicer release.",
   mac: "The Mac version is not available yet. APslicer runs on Windows and Linux.",
+  macBouton: "Download APslicer for Mac", macPetit: ".dmg file · Apple silicon and Intel",
+  macEtapes: ["Open the .dmg file and drag APslicer into Applications.", "The first time: right-click APslicer → \"Open\", then \"Open\" (APslicer is not signed by Apple yet)."],
   mobile: "APslicer is installed on a computer (Windows or Linux), not on a phone. Open this page on your computer.",
   tous: "All downloads", version: "Latest version: %s", code: "Source code", versions: "All versions",
   noms: { "Windows_x64_Installateur.exe": "Windows · installer (.exe)", "Windows_x64_portable.zip": "Windows · portable (.zip)",
           "Linux_x64.AppImage": "Linux · AppImage (x64)", "Linux_ARM64.AppImage": "Linux · AppImage (ARM64)",
-          "Linux_x64.flatpak": "Linux · Flatpak (x64)", "Linux_ARM64.flatpak": "Linux · Flatpak (ARM64)" }
+          "Linux_x64.flatpak": "Linux · Flatpak (x64)", "Linux_ARM64.flatpak": "Linux · Flatpak (ARM64)", "Mac.dmg": "Mac · Apple silicon and Intel (.dmg)" }
 };
 document.documentElement.lang = FR ? "fr" : "en";
 document.getElementById("slogan").textContent = T.slogan;
@@ -145,7 +149,10 @@ function afficher(fichiers) {
       zone.appendChild(lien("second", BASE + "APslicer_Linux_" + arm + ".flatpak", T.linFlatpak));
       zone.appendChild(etapes(T.linEtapes));
     }
-  } else zone.appendChild(texte(sys === "mac" ? T.mac : T.mobile));
+  } else if (sys === "mac") {
+    if (fichiers && !a("Mac.dmg")) zone.appendChild(texte(T.mac));
+    else { zone.appendChild(lien("bouton", BASE + "APslicer_Mac.dmg", T.macBouton, T.macPetit)); zone.appendChild(etapes(T.macEtapes)); }
+  } else zone.appendChild(texte(T.mobile));
 
   var tous = document.getElementById("tous"); tous.innerHTML = "";
   Object.keys(T.noms).forEach(function (n) {
