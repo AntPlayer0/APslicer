@@ -562,8 +562,8 @@ inner = logo_svg[logo_svg.index('>', logo_svg.index('<svg')) + 1: logo_svg.rinde
 def wordmark(dark):
     ink = '#F2F2F2' if dark else '#1E1E1E'
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160">'
-            f'<g transform="translate(8 8) scale(0.14)">{inner}</g>'
-            f'<text x="168" y="108" font-family="Segoe UI, Arial, sans-serif" font-size="88" font-weight="700" fill="{ink}">AP<tspan fill="{ORANGE_HEX}">slicer</tspan></text></svg>')
+            f'<g transform="translate(6 12) scale(0.265)">{inner}</g>'
+            f'<text x="160" y="110" font-family="Segoe UI, Arial, sans-serif" font-size="88" font-weight="700" fill="{ink}">AP<tspan fill="{ORANGE_HEX}">slicer</tspan></text></svg>')
 for f in glob.glob(os.path.join(imgdir, '*.svg')):
     b = os.path.basename(f)
     if not (b.startswith('OrcaSlicer') or b.startswith('splash_logo')): continue
