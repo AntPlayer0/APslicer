@@ -4,7 +4,7 @@
 >
 > **To download: go to [antplayer0.github.io/APslicer](https://antplayer0.github.io/APslicer/)**, it detects your computer. Or take **`APslicer_Windows_x64_Installateur.exe`** (installer + automatic updates) or the portable `.zip` under “Assets”. Not the green “Code” button (source code only).
 
-**Nouvelle identité** — nouveau logo AP (anneau orange, lignes de couches d'impression) et nouvel écran de démarrage : logo, version et infos à gauche, image d'imprimante à droite (créée avec ComfyUI pour APslicer).
+**Nouvelle identité** — nouveau logo AP (anneau orange, lignes de couches d'impression) et nouvel écran de démarrage : logo, version et infos à gauche, et à droite les vraies images d'imprimantes rangées sur des étagères.
 
 **Ajouter une imprimante ou des filaments, en un clic** — un bouton **« + Ajouter »** à côté de « Imprimante » et un bouton **« + Filaments »** à côté de « Filament », dans la barre de gauche.
 
