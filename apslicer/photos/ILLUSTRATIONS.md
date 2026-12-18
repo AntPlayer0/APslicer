@@ -2,7 +2,7 @@
 
 Dessins originaux faits pour APslicer (libres de droit), utilisés tant qu'aucune photo libre n'existe pour ces imprimantes. Chaque dessin porte la mention « Illustration ».
 
-1674 imprimantes, dessinées le 11/12/2026.
+1658 imprimantes, dessinées le 11/12/2026.
 
 - 101Hero
 - 101Hero Klipper
@@ -126,7 +126,6 @@ Dessins originaux faits pour APslicer (libres de droit), utilisés tant qu'aucun
 - Anet ET5 X Klipper
 - Anet ET5-Pro
 - Anet ET5-Pro Klipper
-- Anycubic Kobra 3 v2 ACE PRO
 - Anycubic Kobra Go
 - Anycubic Kobra Go Klipper
 - Anycubic Kossel
@@ -204,8 +203,6 @@ Dessins originaux faits pour APslicer (libres de droit), utilisés tant qu'aucun
 - BigRep One.5X Klipper
 - BigRep PRO
 - BigRep PRO Klipper
-- Biqu B1 ABL
-- Biqu B1 ABL Klipper
 - Biqu B2
 - Biqu B2 Klipper
 - Blocks One
@@ -476,8 +473,6 @@ Dessins originaux faits pour APslicer (libres de droit), utilisés tant qu'aucun
 - FlyingBearGhost_v3
 - FlyingBearGhost_v3 Klipper
 - Fokoos Odin5 F3
-- FolgerTech FT-5 R2
-- FolgerTech FT-5 R2 Klipper
 - Formbot Raptor
 - Formbot Raptor Klipper
 - Formbot Troodon 2.0
@@ -739,15 +734,11 @@ Dessins originaux faits pour APslicer (libres de droit), utilisés tant qu'aucun
 - Lotmaxx SC-20 Klipper
 - Lotmaxx Shark
 - Lotmaxx Shark Klipper
-- LulzBot TAZ 6 Software Leveling
-- LulzBot TAZ 6 Software Leveling Klipper
 - Lulzbot Mini 2  SE  0.5 mm
 - Lulzbot Mini 2  SE  0.5 mm Klipper
 - Lulzbot Mini 2  SL  0.25 mm Micro
 - Lulzbot Mini 2  SL  0.25 mm Micro Klipper
 - Lulzbot Mini2
-- Lulzbot TAZ Pro Dual Extruder
-- Lulzbot TAZ Pro Dual Extruder Klipper
 - Lulzbot Taz6 Dual V3
 - M3D Micro with iMe Firmware
 - M3D Micro with iMe Firmware Klipper
@@ -957,9 +948,6 @@ Dessins originaux faits pour APslicer (libres de droit), utilisés tant qu'aucun
 - Printrbot Simple Metal RevD Klipper
 - Printrbot Simple_Metal_RevF6
 - Printrbot Simple_Metal_RevF6 Klipper
-- Prusa MK3S-BigTreeTech-BTT002
-- Prusa MK3S-BigTreeTech-BTT002 Klipper
-- Prusa Mini Plus
 - Prusa Research Mini
 - Prusa Research i3 MK2
 - Prusa Research i3 MK2 Klipper
@@ -1357,10 +1345,6 @@ Dessins originaux faits pour APslicer (libres de droit), utilisés tant qu'aucun
 - Sovol SV04 Single Mode 01 Klipper
 - Sovol SV04 Single Mode 02
 - Sovol SV04 Single Mode 02 Klipper
-- Sovol-SV01 Legacy
-- Sovol-SV01 Legacy Klipper
-- Sovol-SV02 Legacy
-- Sovol-SV02 Legacy Klipper
 - Sovol-SV03 Legacy
 - Sovol-SV03 Legacy Klipper
 - Stereotech STE320

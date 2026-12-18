@@ -477,13 +477,11 @@ bool is_associate_files(std::wstring extend)
 
 class SplashScreen : public wxSplashScreen
 {
+    // APslicer : écran de démarrage (logo et infos à gauche, image à droite, barre de progression en bas)
 public:
     SplashScreen(wxPoint pos = wxDefaultPosition)
-        // No wxSPLASH_TIMEOUT — the splash is closed explicitly once MainFrame
-        // is shown. The previous 1500 ms auto-timeout closed the splash long
-        // before init finished, leaving the user staring at a frozen blank
-        // screen during the slow load_presets / new MainFrame phases.
-        : wxSplashScreen(wxBitmap(FromDIP(wxSize(480,480),nullptr)), wxSPLASH_CENTRE_ON_SCREEN, 0, nullptr, wxID_ANY, wxDefaultPosition, wxDefaultSize,
+        // No wxSPLASH_TIMEOUT: the splash is closed explicitly once MainFrame is shown.
+        : wxSplashScreen(wxBitmap(FromDIP(wxSize(960, 540), nullptr)), wxSPLASH_CENTRE_ON_SCREEN, 0, nullptr, wxID_ANY, wxDefaultPosition, wxDefaultSize,
 #ifdef __APPLE__
             wxBORDER_NONE | wxFRAME_NO_TASKBAR | wxSTAY_ON_TOP
 #else
@@ -494,60 +492,104 @@ public:
 #if defined(__WXGTK__)
         Slic3r::GUI::remove_wayland_titlebar(this);
 #endif
-		
         this->SetPosition(pos);
         this->CenterOnScreen();
 
-        scale_font(m_font_version, 1.65f); // only scale this one since it hasnt a preloaded font like Label::Body_24;
+        scale_font(m_font_titre, 2.2f);
+        scale_font(m_font_version, 1.15f);
 
-        m_bg_color = StateColor::darkModeColorFor(wxColour("#FFFFFF"));
-        m_fg_color = StateColor::darkModeColorFor(wxColour("#6B6A6A"));
-        m_progress_bg_color = StateColor::darkModeColorFor(wxColour("#DFDFDF"));
-        m_progress_fg_color = StateColor::darkModeColorFor(::aptheme::accent());
-        m_progress_h = FromDIP(6);
-        bool dark_mode = m_fg_color != wxColour("#6B6A6A");
-        wxSize sz  = m_window->GetClientSize();
-        BitmapCache bmp_cache;
-        m_logo_bmp = *bmp_cache.load_svg(dark_mode ? "splash_logo_dark" : "splash_logo", sz.GetWidth(), sz.GetHeight());
+        const wxSize sz      = m_window->GetClientSize();
+        const int    gauche  = int(sz.GetWidth() * 0.40);
+        BitmapCache  bmp_cache;
+        const int    logo    = m_window->FromDIP(96);
+        if (wxBitmap* b = bmp_cache.load_svg("splash_logo", logo, logo)) m_logo_bmp = *b;
+
+        // image de droite : remplit toute la zone (recadrée au centre), sans déformer
+        wxImage photo;
+        const wxString fichier = from_u8(Slic3r::resources_dir() + "/images/apslicer_demarrage.jpg");
+        if (wxFileExists(fichier) && photo.LoadFile(fichier, wxBITMAP_TYPE_JPEG) && photo.IsOk()) {
+            const int    w = sz.GetWidth() - gauche, h = sz.GetHeight();
+            const double e = std::max(double(w) / photo.GetWidth(), double(h) / photo.GetHeight());
+            photo.Rescale(std::max(1, int(photo.GetWidth() * e + 0.5)), std::max(1, int(photo.GetHeight() * e + 0.5)), wxIMAGE_QUALITY_HIGH);
+            photo = photo.GetSubImage(wxRect((photo.GetWidth() - w) / 2, (photo.GetHeight() - h) / 2, w, h));
+            m_photo_bmp = wxBitmap(photo);
+        }
 
         m_window->Bind(wxEVT_PAINT, &SplashScreen::OnPaint, this);
         m_window->Refresh();
         m_window->Update();
     }
 
+    // texte coupé en lignes qui tiennent dans « largeur »
+    static wxArrayString couper(wxDC& dc, const wxString& texte, int largeur)
+    {
+        wxArrayString lignes;
+        wxString      ligne;
+        for (const wxString& mot : wxSplit(texte, ' ', 0)) {
+            const wxString essai = ligne.empty() ? mot : ligne + " " + mot;
+            if (!ligne.empty() && dc.GetTextExtent(essai).GetWidth() > largeur) { lignes.Add(ligne); ligne = mot; }
+            else ligne = essai;
+        }
+        if (!ligne.empty()) lignes.Add(ligne);
+        return lignes;
+    }
+
     void OnPaint(wxPaintEvent& evt)
     {
-        wxPaintDC dc(m_window);
-        wxSize c_sz = m_window->GetClientSize();
+        wxPaintDC    dc(m_window);
+        const wxSize c_sz   = m_window->GetClientSize();
+        const int    gauche = int(c_sz.GetWidth() * 0.40);
+        const int    marge  = m_window->FromDIP(28);
 
-        dc.SetBackground(wxBrush(m_bg_color));
+        dc.SetBackground(wxBrush(wxColour("#2B2D31")));
         dc.Clear();
-        if (m_logo_bmp.IsOk())
-            dc.DrawBitmap(m_logo_bmp, 0, 0, true);
+        if (m_photo_bmp.IsOk())
+            dc.DrawBitmap(m_photo_bmp, gauche, 0, false);
+        else {
+            dc.SetPen(*wxTRANSPARENT_PEN);
+            dc.SetBrush(wxBrush(wxColour("#1E2024")));
+            dc.DrawRectangle(gauche, 0, c_sz.GetWidth() - gauche, c_sz.GetHeight());
+        }
 
-        wxRect rc = wxRect(0, 0, c_sz.GetWidth(), 0);
-        dc.SetTextForeground(m_fg_color);
+        int y = marge;
+        if (m_logo_bmp.IsOk()) {
+            dc.DrawBitmap(m_logo_bmp, marge, y, true);
+            y += m_logo_bmp.GetHeight() + m_window->FromDIP(18);
+        }
+        dc.SetTextForeground(wxColour("#F2F2F2"));
+        dc.SetFont(m_font_titre);
+        dc.DrawText("APslicer", marge, y);
+        y += dc.GetTextExtent("APslicer").GetHeight() + m_window->FromDIP(2);
 
         dc.SetFont(m_font_version);
-        rc.y      = c_sz.GetHeight() * 0.72;
-        rc.height = dc.GetTextExtent(m_text_version).GetHeight();
-        dc.DrawLabel(m_text_version, rc, wxALIGN_CENTER);
+        dc.DrawText(m_text_version, marge, y);
+        y += dc.GetTextExtent(m_text_version).GetHeight() + m_window->FromDIP(14);
 
+        dc.SetTextForeground(::aptheme::accent());
         dc.SetFont(m_font_action);
-        rc.y      = c_sz.GetHeight() * 0.85;
-        rc.height = dc.GetTextExtent(m_text_action).GetHeight();
-        dc.DrawLabel(m_text_action, rc, wxALIGN_CENTER);
+        dc.DrawText(m_text_action, marge, y);
+        y += dc.GetTextExtent(m_text_action).GetHeight() + m_window->FromDIP(26);
 
-        const wxRect progress_rc(0, c_sz.GetHeight() - m_progress_h, c_sz.GetWidth(), m_progress_h);
-                
+        dc.SetTextForeground(wxColour("#C9CBD0"));
+        dc.SetFont(m_font_infos);
+        const int largeur = gauche - 2 * marge;
+        const int ligne_h = dc.GetTextExtent("Ag").GetHeight();
+        for (const wxString& para : { _L("Free and open-source slicer for every FDM 3D printer: more than 2,500 printers and their filaments, ready to use."),
+                                      format_wxstr(_L("Based on %1%, itself based on Bambu Studio, PrusaSlicer and Slic3r by Alessandro Ranellucci and the RepRap community."), "OrcaSlicer"),
+                                      _L("Made by AntPlayer. Licensed under the GNU AGPLv3.") }) {
+            for (const wxString& l : couper(dc, para, largeur)) { dc.DrawText(l, marge, y); y += ligne_h; }
+            y += m_window->FromDIP(10);
+        }
+
+        const int    progress_h = m_window->FromDIP(4);
+        const wxRect progress_rc(0, c_sz.GetHeight() - progress_h, c_sz.GetWidth(), progress_h);
         dc.SetPen(*wxTRANSPARENT_PEN);
-        dc.SetBrush(wxBrush(m_progress_bg_color));
+        dc.SetBrush(wxBrush(wxColour("#3A3D44")));
         dc.DrawRectangle(progress_rc);
-
-        const int fill_width = progress_rc.GetWidth() * m_progress * 0.01;
+        const int fill_width = progress_rc.GetWidth() * m_progress / 100;
         if (fill_width > 0) {
-            dc.SetBrush(wxBrush(m_progress_fg_color));
-            dc.DrawRectangle(0, progress_rc.GetTop(), fill_width, m_progress_h);
+            dc.SetBrush(wxBrush(::aptheme::accent()));
+            dc.DrawRectangle(0, progress_rc.GetTop(), fill_width, progress_h);
         }
     }
 
@@ -566,24 +608,13 @@ public:
         }
     }
 
-    // Orca: keep the splash alive until it is explicitly destroyed.
-    // wxSplashScreen installs an application-wide event filter that calls
-    // Close() (which Destroy()s the window) on ANY key press or mouse-button
-    // down. Since startup keeps the splash up across the whole load_presets()
-    // and main-window-creation phase, a single stray click/keypress would
-    // destroy it while on_init_inner() still holds the pointer, causing an
-    // intermittent use-after-free crash. Override the filter to a no-op so the
-    // splash can only be removed via the explicit Destroy() once the main frame
-    // is shown.
+    // Keep the splash alive until it is explicitly destroyed (see the Orca note: a stray click or key press
+    // must not destroy it while on_init_inner() still holds the pointer).
     int FilterEvent(wxEvent& /*event*/) override { return wxEventFilter::Event_Skip; }
 
     void scale_font(wxFont& font, float scale)
     {
 #ifdef __WXMSW__
-        // Workaround for the font scaling in respect to the current active display,
-        // not for the primary display, as it's implemented in Font.cpp
-        // See https://github.com/wxWidgets/wxWidgets/blob/master/src/msw/font.cpp
-        // void wxNativeFontInfo::SetFractionalPointSize(float pointSizeNew)
         wxNativeFontInfo nfi= *font.GetNativeFontInfo();
         float pointSizeNew  = scale * font.GetPointSize();
         nfi.lf.lfHeight     = nfi.GetLogFontHeightAtPPI(pointSizeNew, get_dpi_for_window(this));
@@ -596,18 +627,16 @@ public:
 
 private:
     wxBitmap m_logo_bmp;
-    wxColour m_fg_color;
-    wxColour m_bg_color;
-    wxColour m_progress_bg_color;
-    wxColour m_progress_fg_color;
+    wxBitmap m_photo_bmp;
 
     wxString m_text_version = GUI_App::format_display_version();
     wxString m_text_action  = _L("Loading configuration") + dots;
     int      m_progress     = 0;
-    int      m_progress_h   = 6;
 
-    wxFont m_font_version = Label::Body_16;
-    wxFont m_font_action  = Label::Body_16;
+    wxFont m_font_titre   = Label::Head_16;
+    wxFont m_font_version = Label::Body_14;
+    wxFont m_font_action  = Label::Head_14;
+    wxFont m_font_infos   = Label::Body_13;
 };
 
 #ifdef __linux__

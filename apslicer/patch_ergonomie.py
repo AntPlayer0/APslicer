@@ -9,6 +9,10 @@ import re
 FR = {
     "Drag to resize the window": "Glisser pour redimensionner la fenêtre",
     "Iso": "Iso",
+    "+ Add": "+ Ajouter",
+    "+ More filaments": "+ Filaments",
+    "Add another printer (brand and model)": "Ajouter une autre imprimante (marque et modèle)",
+    "Add other filaments (brands and types)": "Ajouter d'autres filaments (marques et types)",
     "Follow APslicer and its creator AntPlayer:": "Suivre APslicer et son créateur AntPlayer :",
     "Model downloaded": "Modèle téléchargé",
     "\"%1%\" is ready. What do you want to do?": "« %1% » est prêt. Que veux-tu faire ?",
@@ -48,6 +52,7 @@ def appliquer(patch):
     appliquer_colonnes(patch)
     appliquer_liens(patch)
     appliquer_vues_plateau(patch)
+    appliquer_ajout_visible(patch)
     patch('src/slic3r/GUI/GUI_Utils.hpp', [
         (": P(parent, id, title, pos, size, style, name)\n    {\n        int dpi = get_dpi_for_window(this);",
          ": P(parent, id, title, pos, size,\n"
@@ -566,4 +571,34 @@ static void aps_rendre_vues(GLCanvas3D& canvas, bool apercu)
 \2'''),
         ('    _render_paint_toolbar();\n\n    // The options window of a pressed toolbar item',
          '    _render_paint_toolbar();\n    if (m_canvas_type == ECanvasType::CanvasView3D || m_canvas_type == ECanvasType::CanvasPreview)\n        aps_rendre_vues(*this, m_canvas_type == ECanvasType::CanvasPreview); // APslicer\n\n    // The options window of a pressed toolbar item'),
+    ])
+
+
+def appliquer_ajout_visible(patch):
+    # Barre de gauche : un vrai bouton « + Ajouter » avec du texte, à côté de « Imprimante » et de « Filament »,
+    # pour ajouter une autre imprimante ou d'autres filaments sans chercher la petite roue dentée.
+    patch('src/slic3r/GUI/Plater.cpp', [
+        (re.compile(r'\A(?![\s\S]*aps_ajout_imprimante)([\s\S]*?)(        wxBoxSizer\* h_sizer_title = new wxBoxSizer\(wxHORIZONTAL\);\n        h_sizer_title->Add\(p->m_printer_icon)'),
+         r"""\1        // APslicer : bouton visible pour ajouter une autre imprimante
+        auto* aps_ajout_imprimante = new Button(p->m_panel_printer_title, _L("+ Add"));
+        aps_ajout_imprimante->SetStyle(ButtonStyle::Confirm, ButtonType::Compact);
+        aps_ajout_imprimante->SetToolTip(_L("Add another printer (brand and model)"));
+        aps_ajout_imprimante->Bind(wxEVT_BUTTON, [](wxCommandEvent&) {
+            wxGetApp().CallAfter([] { wxGetApp().run_wizard(RunReason::RR_USER, StartPage::SP_PRINTERS); });
+        });
+\2"""),
+        (re.compile(r'(        h_sizer_title->Add\(p->m_printer_bbl_sync, 0, wxALIGN_CENTER \| wxRIGHT, FromDIP\(SidebarProps::WideSpacing\(\)\)\);[^\n]*\n)(?!        h_sizer_title->Add\(aps_ajout_imprimante)'),
+         r"""\1        h_sizer_title->Add(aps_ajout_imprimante, 0, wxALIGN_CENTER | wxRIGHT, FromDIP(SidebarProps::WideSpacing())); // APslicer
+"""),
+        (re.compile(r'\A(?![\s\S]*aps_ajout_filaments)([\s\S]*?)(    ScalableButton\* set_btn = new ScalableButton\(p->m_panel_filament_title, wxID_ANY, "settings"\);\n)'),
+         r"""\1    // APslicer : bouton visible pour ajouter d'autres filaments (marques, types)
+    auto* aps_ajout_filaments = new Button(p->m_panel_filament_title, _L("+ More filaments"));
+    aps_ajout_filaments->SetStyle(ButtonStyle::Confirm, ButtonType::Compact);
+    aps_ajout_filaments->SetToolTip(_L("Add other filaments (brands and types)"));
+    aps_ajout_filaments->Bind(wxEVT_BUTTON, [this](wxCommandEvent&) {
+        p->editing_filament = -1;
+        wxGetApp().CallAfter([] { wxGetApp().run_wizard(RunReason::RR_USER, StartPage::SP_FILAMENTS); });
+    });
+    bSizer39->Add(aps_ajout_filaments, 0, wxALIGN_CENTER | wxLEFT, FromDIP(SidebarProps::WideSpacing()));
+\2"""),
     ])

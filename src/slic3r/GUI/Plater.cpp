@@ -2910,6 +2910,13 @@ Sidebar::Sidebar(Plater *parent)
             wxGetApp().run_wizard(RunReason::RR_USER, StartPage::SP_PRINTERS);
             });
 
+        // APslicer : bouton visible pour ajouter une autre imprimante
+        auto* aps_ajout_imprimante = new Button(p->m_panel_printer_title, _L("+ Add"));
+        aps_ajout_imprimante->SetStyle(ButtonStyle::Confirm, ButtonType::Compact);
+        aps_ajout_imprimante->SetToolTip(_L("Add another printer (brand and model)"));
+        aps_ajout_imprimante->Bind(wxEVT_BUTTON, [](wxCommandEvent&) {
+            wxGetApp().CallAfter([] { wxGetApp().run_wizard(RunReason::RR_USER, StartPage::SP_PRINTERS); });
+        });
         wxBoxSizer* h_sizer_title = new wxBoxSizer(wxHORIZONTAL);
         h_sizer_title->Add(p->m_printer_icon, 0, wxALIGN_CENTRE | wxLEFT, FromDIP(SidebarProps::TitlebarMargin()));
         h_sizer_title->AddSpacer(FromDIP(SidebarProps::ElementSpacing()));
@@ -2919,6 +2926,7 @@ Sidebar::Sidebar(Plater *parent)
         h_sizer_title->Add(apsl_suppr, 0, wxALIGN_CENTER | wxRIGHT, FromDIP(SidebarProps::WideSpacing())); // APslicer
         h_sizer_title->Add(p->m_printer_connect , 0, wxALIGN_CENTER | wxRIGHT, FromDIP(SidebarProps::WideSpacing())); // used larger margin to prevent accidental clicks
         h_sizer_title->Add(p->m_printer_bbl_sync, 0, wxALIGN_CENTER | wxRIGHT, FromDIP(SidebarProps::WideSpacing())); // used larger margin to prevent accidental clicks
+        h_sizer_title->Add(aps_ajout_imprimante, 0, wxALIGN_CENTER | wxRIGHT, FromDIP(SidebarProps::WideSpacing())); // APslicer
         h_sizer_title->Add(p->m_printer_setting, 0, wxALIGN_CENTER);
         h_sizer_title->AddSpacer(FromDIP(SidebarProps::TitlebarMargin()));
         h_sizer_title->SetMinSize(-1, 3 * em);
@@ -3433,6 +3441,15 @@ Sidebar::Sidebar(Plater *parent)
     bSizer39->Add(ams_btn, 0, wxALIGN_CENTER | wxLEFT, FromDIP(SidebarProps::WideSpacing()));
     //bSizer39->Add(FromDIP(10), 0, 0, 0, 0 );
 
+    // APslicer : bouton visible pour ajouter d'autres filaments (marques, types)
+    auto* aps_ajout_filaments = new Button(p->m_panel_filament_title, _L("+ More filaments"));
+    aps_ajout_filaments->SetStyle(ButtonStyle::Confirm, ButtonType::Compact);
+    aps_ajout_filaments->SetToolTip(_L("Add other filaments (brands and types)"));
+    aps_ajout_filaments->Bind(wxEVT_BUTTON, [this](wxCommandEvent&) {
+        p->editing_filament = -1;
+        wxGetApp().CallAfter([] { wxGetApp().run_wizard(RunReason::RR_USER, StartPage::SP_FILAMENTS); });
+    });
+    bSizer39->Add(aps_ajout_filaments, 0, wxALIGN_CENTER | wxLEFT, FromDIP(SidebarProps::WideSpacing()));
     ScalableButton* set_btn = new ScalableButton(p->m_panel_filament_title, wxID_ANY, "settings");
     set_btn->SetToolTip(_L("Set filaments to use"));
     set_btn->Bind(wxEVT_BUTTON, [this](wxCommandEvent &e) {

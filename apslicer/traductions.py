@@ -124,6 +124,8 @@ try:
     AJOUTS_FR.update(_FR7)
     from patch_connexion import FR as _FR8
     AJOUTS_FR.update(_FR8)
+    from patch_demarrage import FR as _FR9
+    AJOUTS_FR.update(_FR9)
 except ImportError:
     pass
 

@@ -1,14 +1,18 @@
-## APslicer 3.1.1
+## APslicer 3.2.0
 
 > **Pour télécharger : va sur la page [antplayer0.github.io/APslicer](https://antplayer0.github.io/APslicer/)**, elle reconnaît ton ordinateur. Ou prends dans « Assets » ci-dessous **`APslicer_Windows_x64_Installateur.exe`** (installation + mises à jour automatiques) ou la version portable `.zip`. Pas le bouton vert « Code », qui ne contient que le code source.
 >
 > **To download: go to [antplayer0.github.io/APslicer](https://antplayer0.github.io/APslicer/)**, it detects your computer. Or take **`APslicer_Windows_x64_Installateur.exe`** (installer + automatic updates) or the portable `.zip` under “Assets”. Not the green “Code” button (source code only).
 
+**Nouvelle identité** — nouveau logo AP (anneau orange, lignes de couches d'impression) et nouvel écran de démarrage : logo, version et infos à gauche, image d'imprimante à droite (créée avec ComfyUI pour APslicer).
+
+**Ajouter une imprimante ou des filaments, en un clic** — un bouton **« + Ajouter »** à côté de « Imprimante » et un bouton **« + Filaments »** à côté de « Filament », dans la barre de gauche.
+
+**Plus d'images d'imprimantes** — 9 nouveaux modèles ont maintenant leur vraie image (reprise des slicers libres Creality Print et ElegooSlicer) au lieu d'un dessin.
+
 **Installateur Windows** — APslicer s'installe maintenant comme un vrai logiciel (fichier `.exe`) et propose tout seul ses nouvelles versions.
 
-**Linux** — APslicer existe aussi pour Linux : AppImage (Ubuntu 24.04+, Mint 22+, Debian 13+, Kali, Fedora 40+…) et Flatpak (toutes les distributions).
-
-**Le mur d'imprimantes s'adapte** — les casiers suivent la largeur de la fenêtre : en dézoomant (curseur ou Ctrl + molette), les cases remontent à côté les unes des autres ; on fait défiler à la molette, et au-delà de 50 casiers il y a des pages. Il reste toujours un casier libre « + » à la fin, et le bouton **« + Ajouter une imprimante »** en ajoute une sans passer par les réglages.
+**Le mur d'imprimantes s'adapte** — les casiers suivent la largeur de la fenêtre : en dézoomant (curseur ou Ctrl + molette), les cases remontent à côté les unes des autres ; on fait défiler à la molette, et au-delà de 50 casiers il y a des pages. Il reste toujours un casier libre « + » à la fin (quand tu y mets une imprimante, un nouveau casier libre apparaît à côté), et le bouton **« + Ajouter une imprimante »** en ajoute une sans passer par les réglages.
 
 **Imprimante choisie bien visible** — elle est entourée en orange, et sa fiche s'ouvre dans un panneau à droite : caméra, températures, état, **« ▶ Voir dans l'aperçu avec cette imprimante »** (met ses réglages sur le plateau et ouvre l'aperçu), **déplacements** (origine, X/Y/Z avec un pas de 0,1 à 50 mm ; bloqués pendant une impression), **dernière impression** avec son image et **« ↻ Réimprimer »** (pour les impressions en série), pause et arrêt. Déplacements et réimpression : imprimantes Klipper et OctoPrint.
 

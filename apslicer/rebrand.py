@@ -519,6 +519,9 @@ patch_outils.appliquer(patch)
 # 5e) fenêtres redimensionnables, recherche toujours affichée (apslicer/patch_ergonomie.py)
 import patch_ergonomie
 patch_ergonomie.appliquer(patch)
+# 5e bis) écran de démarrage façon PrusaSlicer (apslicer/patch_demarrage.py)
+import patch_demarrage
+patch_demarrage.appliquer(patch)
 # 5f) projets 3MF d'une autre imprimante (apslicer/patch_projets.py)
 import patch_projets
 patch_projets.appliquer(patch)
@@ -554,7 +557,8 @@ for nom in ('logo.png', 'logo2.png'):
         changes.append(os.path.relpath(f, ROOT))
 logo_svg = open(os.path.join(BR, 'logo.svg'), encoding='utf-8').read()
 inner = logo_svg[logo_svg.index('>', logo_svg.index('<svg')) + 1: logo_svg.rindex('</svg>')]
-# le logo est l'icône d'AntPlayer (démon imprimeur 3D) ; logo.svg en est la version vectorielle
+# le logo est le monogramme AP (anneau orange, lignes de couches) ; logo.svg en est la version vectorielle
+# (l'ancien logo, le démon d'AntPlayer, est gardé dans branding/archives_demon)
 def wordmark(dark):
     ink = '#F2F2F2' if dark else '#1E1E1E'
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160">'
