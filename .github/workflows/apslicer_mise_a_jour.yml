@@ -31,9 +31,10 @@ jobs:
           git config user.email "apslicer-bot@users.noreply.github.com"
           git remote add upstream https://github.com/OrcaSlicer/OrcaSlicer.git || true
           git fetch --no-tags upstream main
-          # En cas de conflit, on garde la version d'OrcaSlicer : rebrand.py remet ensuite la marque APslicer.
-          # Si la fusion n'est pas possible toute seule, on la laisse de côté : les nouvelles imprimantes et filaments sont quand même mis à jour.
-          git merge --no-edit -X theirs upstream/main || { git merge --abort; echo "::warning::Fusion avec OrcaSlicer à faire à la main ; mise à jour des imprimantes et filaments seulement"; }
+          # Le dépôt APslicer ne contient pas l'historique d'OrcaSlicer : on reprend ses changements depuis le dernier
+          # point suivi (apslicer/BASE_ORCA). En cas de conflit, la version d'OrcaSlicer gagne et rebrand.py remet la
+          # marque APslicer. Si ça échoue, les nouvelles imprimantes et filaments sont quand même mis à jour.
+          bash apslicer/suivre_orca.sh || { git reset -q --hard; echo "::warning::Reprise d'OrcaSlicer à faire à la main ; mise à jour des imprimantes et filaments seulement"; }
 
       - uses: actions/setup-python@v6
         with:
