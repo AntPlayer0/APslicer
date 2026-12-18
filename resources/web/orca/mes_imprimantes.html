@@ -57,6 +57,16 @@
   #outilsAtelier .note { color: #999; font-size: 12px; margin: 4px 0; line-height: 1.35; }
   #outilsAtelier .croix { display: grid; grid-template-columns: repeat(3, 38px); gap: 4px; justify-content: center; margin: 6px 0; }
   #outilsAtelier .croix button { padding: 6px 0; }
+  #apsMenu { position: absolute; z-index: 5; width: 220px; background: #26272a; border: 1px solid #454545; border-radius: 10px; padding: 6px; box-shadow: 0 8px 30px rgba(0,0,0,.5); font-size: 13px; }
+  #apsMenu .titre { padding: 6px 8px 8px; font-weight: 600; color: #eee; border-bottom: 1px solid #3a3a3a; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #apsMenu > button { display: block; width: 100%; text-align: left; background: transparent; border: none; padding: 7px 8px; border-radius: 6px; color: #ddd; }
+  #apsMenu > button:hover { background: #34363b; }
+  #apsMenu > button.danger { color: #ffb38a; }
+  #apsMenu .note { color: #999; font-size: 11px; padding: 6px 8px 2px; }
+  #apsMenu .rangee { display: flex; gap: 4px; padding: 2px 6px; }
+  #apsMenu .rangee button { flex: 1; padding: 4px 0; font-size: 12px; }
+  #apsMenu input[type=range] { width: calc(100% - 16px); margin: 4px 8px; }
+  .fenetreAtelier select { background: #1b1b1b; color: #eee; border: 1px solid #444; border-radius: 4px; padding: 4px; }
   .fenetreAtelier { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 380px; max-width: calc(100% - 40px); z-index: 4;
                     background: #26272a; border: 1px solid #444; border-radius: 12px; padding: 18px 20px; box-shadow: 0 10px 40px rgba(0,0,0,.5); }
   .fenetreAtelier h3 { margin: 0 0 8px; font-size: 17px; }

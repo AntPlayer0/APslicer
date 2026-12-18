@@ -16,7 +16,9 @@ var choisie = null;
 var TA = (navigator.language || "").toLowerCase().indexOf("fr") === 0 ? {
   amenager: "\u270e Am\u00e9nager", fini: "\u2713 Terminer", piece: "La pi\u00e8ce", typePiece: { bureau: "Bureau", garage: "Garage", hangar: "Hangar" },
   nb: "Imprimantes pr\u00e9vues", longueur: "Longueur (cm)", largeur: "Largeur (cm)", ranger: "Tout ranger automatiquement",
-  ajouter: "Ajouter", meubles: { bureau: "Bureau", table: "Table", etabli: "\u00c9tabli", etagere: "\u00c9tag\u00e8re", armoire: "Armoire", chaise: "Chaise" },
+  ajouter: "Ajouter", meubles: { bureau: "Bureau", table: "Table", etabli: "\u00c9tabli", etagere: "\u00c9tag\u00e8re", armoire: "Armoire", chaise: "Chaise", plante: "Plante", pc: "Ordinateur" },
+  menuDeplacer: "D\u00e9placer", menuRedim: "Redimensionner (poign\u00e9es)", menuBasculer: "Basculer", menuRotLibre: "Rotation", menuAjoutImp: "Ajouter une imprimante ici",
+  choisirImp: "Quelle imprimante ?", nomImp: "Nom affich\u00e9", poser: "Poser ici", nouvelle: "Une nouvelle imprimante (la connecter)", annuler: "Annuler",
   selection: "Objet choisi", aucune: "Cliquez un objet pour le choisir, puis faites-le glisser.", tourner: "Tourner", deplacer: "D\u00e9placer",
   pas: "Pas", dimL: "Largeur (cm)", dimP: "Profondeur (cm)", dimH: "Hauteur (cm)", etages: "\u00c9tages", dupliquer: "Dupliquer", supprimer: "Supprimer",
   imprimante: "Imprimante", place: "Pas de place ici", aide: "Clic gauche + glisser : tourner \u00b7 molette : zoom \u00b7 clic droit + glisser : d\u00e9placer la vue \u00b7 clic sur une imprimante : sa fiche",
@@ -27,7 +29,9 @@ var TA = (navigator.language || "").toLowerCase().indexOf("fr") === 0 ? {
 } : {
   amenager: "\u270e Arrange", fini: "\u2713 Done", piece: "The room", typePiece: { bureau: "Office", garage: "Garage", hangar: "Warehouse" },
   nb: "Planned printers", longueur: "Length (cm)", largeur: "Width (cm)", ranger: "Arrange everything automatically",
-  ajouter: "Add", meubles: { bureau: "Desk", table: "Table", etabli: "Workbench", etagere: "Shelf", armoire: "Cabinet", chaise: "Chair" },
+  ajouter: "Add", meubles: { bureau: "Desk", table: "Table", etabli: "Workbench", etagere: "Shelf", armoire: "Cabinet", chaise: "Chair", plante: "Plant", pc: "Computer" },
+  menuDeplacer: "Move", menuRedim: "Resize (handles)", menuBasculer: "Tilt", menuRotLibre: "Rotation", menuAjoutImp: "Add a printer here",
+  choisirImp: "Which printer?", nomImp: "Displayed name", poser: "Place here", nouvelle: "A new printer (connect it)", annuler: "Cancel",
   selection: "Selected item", aucune: "Click an item to select it, then drag it.", tourner: "Rotate", deplacer: "Move",
   pas: "Step", dimL: "Width (cm)", dimP: "Depth (cm)", dimH: "Height (cm)", etages: "Levels", dupliquer: "Duplicate", supprimer: "Delete",
   imprimante: "Printer", place: "No room here", aide: "Left drag: rotate \u00b7 wheel: zoom \u00b7 right drag: pan \u00b7 click a printer: its card",
@@ -41,7 +45,7 @@ var TA = (navigator.language || "").toLowerCase().indexOf("fr") === 0 ? {
 var MEUBLES = {
   bureau:  { l: 140, p: 70, h: 75 },  table: { l: 120, p: 80, h: 75 }, etabli: { l: 180, p: 70, h: 90 },
   etagere: { l: 120, p: 60, h: 185, etages: 3 }, armoire: { l: 100, p: 50, h: 100 }, chaise: { l: 50, p: 50, h: 90 },
-  imprimante: { l: 50, p: 50, h: 50 }
+  imprimante: { l: 50, p: 50, h: 50 }, plante: { l: 40, p: 40, h: 110 }, pc: { l: 60, p: 30, h: 50 }
 };
 var SUR_SOL_SEULEMENT = { bureau: 1, table: 1, etabli: 1, etagere: 1, armoire: 1, chaise: 1 };
 var PIECES = { bureau: { l: 420, p: 360 }, garage: { l: 550, p: 450 }, hangar: { l: 900, p: 700 } };
@@ -62,7 +66,7 @@ function hauteurEtage(m, k) { var n = Math.max(1, m.etages || 1); return 4 + k *
 function surfaces() {
   var L = [{ id: "sol", z: 0, x0: 0, x1: amenagement.piece.l, y0: 0, y1: amenagement.piece.p }];
   amenagement.objets.forEach(function (m) {
-    if (m.type === "chaise" || m.type === "imprimante") return;
+    if (m.type === "chaise" || m.type === "imprimante" || m.type === "plante" || m.type === "pc") return;
     var e = emprise(m), base = m.z || 0;
     if (m.type === "etagere") for (var k = 0; k < (m.etages || 1); k++) L.push({ id: m.id + ":" + k, meuble: m, niveau: k, z: base + hauteurEtage(m, k) + 3, x0: e.x0 + 4, x1: e.x1 - 4, y0: e.y0 + 3, y1: e.y1 - 3 });
     else L.push({ id: m.id + ":0", meuble: m, niveau: 0, z: base + m.h, x0: e.x0, x1: e.x1, y0: e.y0, y1: e.y1 });
@@ -302,14 +306,57 @@ function meuble3D(o) {
     piece3D(g, new THREE.BoxGeometry(0.005, H - 0.1, 0.01), pieds, 0, H / 2, P / 2 + 0.005);
     [-0.06, 0.06].forEach(function (x) { piece3D(g, new THREE.BoxGeometry(0.02, 0.2, 0.03), mat(0xbfc3c8, 0.3, 0.8), x, H / 2, P / 2 + 0.02); });
   } else if (o.type === "chaise") {
-    var assise = Math.min(H - 0.1, 45 * K);
-    piece3D(g, boiteRonde(L * 0.9, 0.08, P * 0.9, 0.03), mat(0x2f3136, 0.8), 0, assise, 0);
-    piece3D(g, boiteRonde(L * 0.85, H - assise - 0.05, 0.07, 0.03), mat(0x2f3136, 0.8), 0, assise + (H - assise) / 2, -P * 0.42);
+    var assise = Math.max(0.3, H * 0.5);                          // assise à mi-hauteur : suit la taille de la chaise
+    piece3D(g, boiteRonde(L * 0.9, 0.08, P * 0.9, 0.03), mat(0x1d1f23, 0.85), 0, assise, 0);
+    piece3D(g, boiteRonde(L * 0.85, H - assise - 0.05, 0.07, 0.03), mat(0x1d1f23, 0.85), 0, assise + (H - assise) / 2, P * 0.42);  // dossier côté opposé au bureau
     piece3D(g, new THREE.CylinderGeometry(0.04, 0.04, assise - 0.1, 12), pieds, 0, (assise - 0.1) / 2 + 0.08, 0);
     for (var b = 0; b < 5; b++) { var bras = piece3D(g, new THREE.BoxGeometry(0.04, 0.03, P * 0.45), pieds, 0, 0.06, 0); bras.rotation.y = b * Math.PI * 2 / 5; bras.translateZ(P * 0.2); }
+  } else if (o.type === "plante") {
+    var pot = piece3D(g, new THREE.CylinderGeometry(Math.min(L, P) * 0.42, Math.min(L, P) * 0.32, H * 0.3, 24), mat(0xb8b2a7, 0.85), 0, H * 0.15, 0);
+    piece3D(g, new THREE.CylinderGeometry(Math.min(L, P) * 0.4, Math.min(L, P) * 0.4, 0.02, 24), mat(0x3b2a1c, 1), 0, H * 0.29, 0);
+    var feuille = mat(0x3f7d3a, 0.7), feuille2 = mat(0x2f6a33, 0.7);
+    for (var f = 0; f < 46; f++) {
+      var lf = piece3D(g, new THREE.SphereGeometry(1, 10, 8), f % 2 ? feuille : feuille2, 0, 0, 0);
+      var a = f * 2.4, r = 0.04 + (f / 46) * Math.min(L, P) * 0.5, hh = H * (0.36 + 0.6 * ((f * 7) % 46) / 46);
+      lf.scale.set(0.07, 0.014, 0.2); lf.position.set(Math.cos(a) * r, hh, Math.sin(a) * r); lf.rotation.set(0.5 - Math.random(), -a, 0.6);
+    }
+  } else if (o.type === "pc") {
+    // écran sur pied + tour ; l'écran montre APslicer (image animée)
+    var ecranL = L * 0.95, ecranH = Math.min(H * 0.62, ecranL * 0.6);
+    piece3D(g, boiteRonde(ecranL, ecranH, 0.04, 0.01), mat(0x111214, 0.4, 0.3), 0, H - ecranH / 2, -P * 0.1);
+    var dalle = new THREE.Mesh(new THREE.PlaneGeometry(ecranL - 0.03, ecranH - 0.03), new THREE.MeshBasicMaterial({ map: ecranApslicer() }));
+    dalle.position.set(0, H - ecranH / 2, -P * 0.1 + 0.021); g.add(dalle);
+    piece3D(g, new THREE.BoxGeometry(0.05, H - ecranH, 0.05), mat(0x222326, 0.5, 0.5), 0, (H - ecranH) / 2, -P * 0.15);
+    piece3D(g, boiteRonde(0.3, 0.02, 0.2, 0.01), mat(0x222326, 0.5, 0.5), 0, 0.01, -P * 0.1);
+    piece3D(g, boiteRonde(ecranL * 0.7, 0.02, 0.15, 0.008), mat(0x1a1b1d, 0.6), 0, 0.012, P * 0.3);  // clavier
   }
   var c = new THREE.Mesh(new THREE.BoxGeometry(L, H, P), new THREE.MeshBasicMaterial({ visible: false })); c.position.y = H / 2; g.add(c);
   return { groupe: g, cible: c };
+}
+
+/* Écran de l'ordinateur : une petite interface d'APslicer qui tourne (plateau, pièce qui se construit, barre). */
+var ecrans = [];
+function ecranApslicer() {
+  var c = document.createElement("canvas"); c.width = 512; c.height = 300;
+  var t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; ecrans.push({ c: c, t: t });
+  dessinerEcran(c, 0); return t;
+}
+function dessinerEcran(c, temps) {
+  var g = c.getContext("2d"), W = c.width, H = c.height;
+  g.fillStyle = "#1e1f22"; g.fillRect(0, 0, W, H);
+  g.fillStyle = "#2b2d31"; g.fillRect(0, 0, W, 24); g.fillStyle = "#E8590C"; g.font = "bold 14px Segoe UI, sans-serif"; g.fillText("APslicer", 10, 17);
+  g.fillStyle = "#8a8f98"; g.font = "12px Segoe UI, sans-serif"; ["Préparer", "Aperçu", "Appareil"].forEach(function (x, k) { g.fillText(x, 110 + k * 75, 17); });
+  g.fillStyle = "#26282c"; g.fillRect(W - 140, 24, 140, H - 24);
+  for (var k = 0; k < 9; k++) { g.fillStyle = "#3a3d43"; g.fillRect(W - 130, 40 + k * 26, 90, 8); g.fillStyle = "#4c5058"; g.fillRect(W - 35, 38 + k * 26, 25, 12); }
+  // plateau en perspective
+  var cx = (W - 140) / 2, cy = 190;
+  g.fillStyle = "#2f3237"; g.beginPath(); g.moveTo(cx - 150, cy + 60); g.lineTo(cx + 150, cy + 60); g.lineTo(cx + 100, cy - 40); g.lineTo(cx - 100, cy - 40); g.closePath(); g.fill();
+  g.strokeStyle = "#3c4047"; for (var l = -4; l <= 4; l++) { g.beginPath(); g.moveTo(cx + l * 33, cy + 60); g.lineTo(cx + l * 22, cy - 40); g.stroke(); }
+  // pièce qui monte couche par couche
+  var p = (temps * 0.08) % 1, h = 80 * p;
+  for (var y = 0; y < h; y += 3) { g.fillStyle = y % 6 ? "#2e78d6" : "#3d8bff"; g.fillRect(cx - 35, cy + 10 - y, 70, 3); }
+  g.fillStyle = "#E8590C"; g.fillRect(cx - 45 + Math.sin(temps * 6) * 40, cy + 3 - h - 10, 16, 10);
+  g.fillStyle = "#3a3d43"; g.fillRect(20, H - 22, W - 190, 8); g.fillStyle = "#3ccf6e"; g.fillRect(20, H - 22, (W - 190) * p, 8);
 }
 
 /* ---------- étiquettes compactes ---------- */
@@ -346,6 +393,15 @@ function preparerScene() {
   lampe = new THREE.DirectionalLight(0xfff1dc, 1.15); lampe.castShadow = true; lampe.shadow.mapSize.set(2048, 2048); lampe.shadow.bias = -0.0004;
   scene.add(lampe); scene.add(lampe.target);
   racine = new THREE.Group(); scene.add(racine);
+  // Reflets : une petite pièce lumineuse sert d'environnement (métal, vitres et plastiques plus réalistes)
+  try {
+    var envScene = new THREE.Scene(), envMat = new THREE.MeshBasicMaterial({ color: 0x303236, side: THREE.BackSide });
+    envScene.add(new THREE.Mesh(new THREE.BoxGeometry(20, 10, 20), envMat));
+    [[0, 4.9, 0, 8, 0.1, 8, 0xffffff], [-9.9, 3, 0, 0.1, 3, 10, 0xfff1dc], [9.9, 3, 3, 0.1, 2, 6, 0xdfe8ff], [0, 3, -9.9, 10, 3, 0.1, 0x9aa4b0]].forEach(function (l) {
+      var m = new THREE.Mesh(new THREE.BoxGeometry(l[3], l[4], l[5]), new THREE.MeshBasicMaterial({ color: l[6] })); m.position.set(l[0], l[1], l[2]); envScene.add(m);
+    });
+    var pm = new THREE.PMREMGenerator(rendu); scene.environment = pm.fromScene(envScene, 0.04).texture; pm.dispose();
+  } catch (e) {}
   souris(); clavier(); panneauEdition();
   new ResizeObserver(taille).observe(atelier);
 }
@@ -359,7 +415,7 @@ function construireAtelier() {
   // imprimantes qui ne sont plus dans la liste : on les retire de l'aménagement
   var bases = {}; liste.forEach(function (i) { bases[i.base] = true; });
   amenagement.objets = amenagement.objets.filter(function (o) { return o.type !== "imprimante" || bases[o.base]; });
-  vider(racine); vues = {};
+  vider(racine); vues = {}; ecrans = []; plusEtages = [];
   var P = amenagement.piece, Lx = P.l * K, Py = P.p * K;
   // sol, murs (deux murs pleins au fond, deux murets devant pour voir dedans)
   var sol = new THREE.Mesh(new THREE.BoxGeometry(Lx, 0.04, Py), new THREE.MeshStandardMaterial({ color: 0xffffff, map: texture(P.type === "bureau" ? "parquet" : "beton", Math.max(1, Math.round(P.l / 150))), roughness: 0.85 }));
@@ -386,7 +442,7 @@ function construireAtelier() {
       var i = liste.filter(function (x) { return x.base === o.base; })[0];
       if (!i || retirees.indexOf(i.base) >= 0) return;
       var im = imprimante3D(i.nom);
-      var nom = etiquette(i.nom, COUL[i.etat.code] || COUL.inconnu); nom.position.set(0, -0.05, 0.66); im.groupe.add(nom);
+      var nom = etiquette(o.nom || i.nom, COUL[i.etat.code] || COUL.inconnu); nom.position.set(0, -0.05, 0.66); im.groupe.add(nom);
       var c0 = COUL[i.etat.code] || COUL.inconnu; im.led.material.color.set(c0); im.led.material.emissive.set(c0);
       im.nom = nom; im.i = i; im.phase = Math.random() * 6; im.data = o;
       racine.add(im.groupe); vues[o.id] = im;
@@ -401,13 +457,17 @@ function construireAtelier() {
   lampe.position.set(Lx * 0.7, Math.max(Lx, Py) * 1.2 + 6, Py * 1.1 + 4); lampe.target.position.set(Lx / 2, 0, Py / 2);
   var cam = lampe.shadow.camera, r = Math.max(Lx, Py) * 0.8 + 2; cam.left = -r; cam.right = r; cam.top = r; cam.bottom = -r; cam.far = r * 6 + 40; cam.updateProjectionMatrix();
   if (!construireAtelier.cadre) { construireAtelier.cadre = true; cible.set(Lx / 2, 0.8, Py / 2); angle.d = Math.max(9, Math.max(Lx, Py) * 1.25); }
+  creerPlusEtages();
+  if (selection && trouver(selection.id)) { selection = trouver(selection.id); teinter(selection, 0x5a2a0a); } else selection = null;
   majAtelier(); taille(); outilsEdition();
 }
 // Position 3D d'un objet d'après l'aménagement
 function placer3D(o) {
   var v = vues[o.id]; if (!v) return;
   v.groupe.position.set(o.x * K, (o.z || 0) * K, o.y * K);
-  v.groupe.rotation.y = -o.rot * Math.PI / 180;
+  v.groupe.rotation.order = "YXZ";
+  v.groupe.rotation.set((o.rx || 0) * Math.PI / 180, -o.rot * Math.PI / 180, (o.rz || 0) * Math.PI / 180);
+  if (o.rx || o.rz) { var b = new THREE.Box3().setFromObject(v.groupe); v.groupe.position.y += (o.z || 0) * K - b.min.y; } // basculé : posé sur son côté
   if (o.type === "imprimante") { var s = Math.max(0.4, Math.min(2.5, Math.max(o.l, o.p) / 50)); v.groupe.scale.setScalar(s); }
 }
 
@@ -457,18 +517,24 @@ function souris() {
   var el = rendu.domElement, bas = null, bouge = false;
   el.addEventListener("contextmenu", function (e) { e.preventDefault(); });
   el.addEventListener("mousedown", function (e) {
+    fermerMenus();
+    if (glisse && glisse.suivi) { finirGlisse(); bas = null; return; }   // « Déplacer » du menu : le clic pose l'objet
     bas = { x: e.clientX, y: e.clientY, b: e.button }; bouge = false;
-    if (edition && (e.button === 0 || e.button === 2)) {
+    if (edition && e.button === 0) {
+      var p = poigneeSous(e); if (p) { commencerRedim(p, e); return; }
       var v = objetSous(e);
-      if (v && v.data.type !== "plus") { selectionner(v.data); if (e.button === 0) commencerGlisse(v.data, e); }
+      if (v && v.data.type !== "plus") { selectionner(v.data); commencerGlisse(v.data, e); }
     }
   });
   window.addEventListener("mouseup", function (e) {
-    if (glisse) { finirGlisse(); bas = null; return; }
+    if (redim) { finirRedim(); bas = null; return; }
+    if (glisse && !glisse.suivi) { finirGlisse(); bas = null; return; }
     if (bas && !bouge && bas.b === 0) cliquer(e);
+    if (bas && !bouge && bas.b === 2 && e.target === el) { var v = objetSous(e); if (v && v.data.type !== "plus") menuObjet(v.data, e); }
     bas = null;
   });
   window.addEventListener("mousemove", function (e) {
+    if (redim) { bougerRedim(e); return; }
     if (glisse) { bougerGlisse(e); return; }
     if (!bas) return; var dx = e.clientX - bas.x, dy = e.clientY - bas.y; if (Math.abs(dx) + Math.abs(dy) > 3) bouge = true;
     if (bas.b === 0) { angle.t -= dx * 0.006; angle.p = Math.min(1.45, Math.max(0.2, angle.p - dy * 0.006)); }
@@ -479,14 +545,15 @@ function souris() {
   el.addEventListener("wheel", function (e) { e.preventDefault(); angle.d = Math.min(200, Math.max(2.5, angle.d * (e.deltaY > 0 ? 1.1 : 0.9))); placerCamera(); }, { passive: false });
 }
 function cliquer(e) {
-  if (edition) { if (!objetSous(e)) selectionner(null); return; }
+  var pl = plusSous(e); if (pl) { fenetreAjoutImprimante(pl.surface); return; }
+  if (edition) { if (!objetSous(e)) { selectionner(null); montrerPoignees(false); } return; }
   var v = objetSous(e, true); if (!v) return;
   if (v.data.type === "plus") { connecter(); return; }
   choisie = v.i; ficheAtelier();
 }
 function commencerGlisse(o, e) {
   glisse = { o: o, avant: { x: o.x, y: o.y, z: o.z, sur: o.sur }, enfants: amenagement.objets.filter(function (x) { return x.sur && x.sur.split(":")[0] === o.id; }).map(function (x) { return { o: x, dx: x.x - o.x, dy: x.y - o.y, dz: x.z - o.z }; }), ok: true };
-  rendu.domElement.style.cursor = "grabbing";
+  rendu.domElement.style.cursor = "grabbing"; montrerPoignees(false);
 }
 function bougerGlisse(e) {
   var o = glisse.o, ray = rayon(e).ray, meilleure = null, point = new THREE.Vector3();
@@ -517,8 +584,9 @@ function finirGlisse() {
     dire(TA.place);
   }
   teinter(o, null); placer3D(o); contourSurface.visible = false; glisse = null; rendu.domElement.style.cursor = "";
-  garderAmenagement(); outilsEdition(); rendre();
+  garderAmenagement(); creerPlusEtagesApres(); montrerPoignees(edition && selection === o); outilsEdition(); rendre();
 }
+function creerPlusEtagesApres() { plusEtages.forEach(function (p) { racine.remove(p.sprite); racine.remove(p.rond); }); creerPlusEtages(); }
 function teinter(o, couleur) {
   var v = vues[o.id]; if (!v) return;
   v.groupe.traverse(function (m) {
@@ -536,6 +604,7 @@ function montrerSurface(s) {
 function selectionner(o) {
   if (selection && vues[selection.id] && selection !== o) teinter(selection, null);
   selection = o; if (o) teinter(o, 0x5a2a0a);
+  montrerPoignees(!!o && edition);
   outilsEdition(); rendre();
 }
 
@@ -577,11 +646,13 @@ function outilsEdition() {
   bouton(TA.ranger, function () { if (confirm(TA.confRanger)) { genererAmenagement(P.type, Math.max(visibles().length, 2)); construireAtelier.cadre = false; selection = null; construireAtelier(); } });
   h(TA.ajouter);
   var la = ligne();
-  ["bureau", "table", "etabli", "etagere", "armoire", "chaise"].forEach(function (t) {
+  ["bureau", "table", "etabli", "etagere", "armoire", "chaise", "plante", "pc"].forEach(function (t) {
     bouton("+ " + TA.meubles[t], function () {
       var m = MEUBLES[t], o = { id: nouvelId(), type: t, l: m.l, p: m.p, h: m.h, rot: 0, z: 0, sur: null, x: 0, y: 0 };
       if (m.etages) o.etages = m.etages;
-      if (!placerSur(o, surfaces()[0], 10)) { dire(TA.place); return; }
+      // un ordinateur ou une plante va d'abord sur un bureau ou une table, le reste au sol
+      var dessus = (t === "pc" || t === "plante") ? surfaces().filter(function (x) { return x.meuble && x.meuble.type !== "etagere" && x.meuble.type !== "armoire"; }) : [];
+      if (!dessus.some(function (x) { return placerSur(o, x, 5); }) && !placerSur(o, surfaces()[0], 10)) { dire(TA.place); return; }
       amenagement.objets.push(o); garderAmenagement(); construireAtelier(); selectionner(o);
     }, la);
   });
@@ -677,7 +748,7 @@ function majAtelier() {
     var o = vues[k]; if (!o.nom) return;
     var c = COUL[o.i.etat.code] || COUL.inconnu;
     if (o.nom.userData.couleur !== c) {
-      var nv = etiquette(o.i.nom, c); nv.position.copy(o.nom.position); o.groupe.remove(o.nom); o.groupe.add(nv); o.nom = nv;
+      var nv = etiquette((o.data && o.data.nom) || o.i.nom, c); nv.position.copy(o.nom.position); o.groupe.remove(o.nom); o.groupe.add(nv); o.nom = nv;
       o.led.material.color.set(c); o.led.material.emissive.set(c);
     }
     var p = o.i.etat.prog, code = o.i.etat.code;
@@ -702,6 +773,170 @@ function animer() {
     if (o.forme === "ouverte") { var hz = 0.62 + o.piece.scale.y; o.portique.position.y = hz; o.tete.position.y = hz - 0.04; }
     bouge = true;
   });
+  ecrans = ecrans.filter(function (e) { return e.c.isConnected !== false; });
+  if (ecrans.length && Math.floor(horloge * 10) !== Math.floor((horloge - 0.016) * 10)) { ecrans.forEach(function (e) { dessinerEcran(e.c, horloge); e.t.needsUpdate = true; }); }
+  if (ecrans.length) bouge = true;
   placerCamera();
   if (bouge) requestAnimationFrame(animer); else anime = false;
+}
+
+/* ---------- « + » flottants au-dessus des étages libres : ajouter une imprimante à cet endroit ---------- */
+var plusEtages = [];
+function creerPlusEtages() {
+  plusEtages = [];
+  surfaces().forEach(function (s) {
+    if (!s.meuble) return;
+    var essai = { id: "__essai", type: "imprimante", l: 50, p: 50, h: 50, rot: s.meuble.rot || 0, x: 0, y: 0 };
+    if (!placerSur(essai, s, 10)) return;                      // pas de place : pas de « + »
+    var sp = spritePlus(); sp.material = sp.material.clone(); sp.material.opacity = 0.85; sp.material.transparent = true;
+    sp.scale.set(0.34, 0.34, 1);                              // un sprite fait toujours face à la caméra
+    sp.position.set(essai.x * K, (s.z + 30) * K, essai.y * K); sp.userData = { surface: s.id };
+    var rond = new THREE.Sprite(new THREE.SpriteMaterial({ map: rondTexture(), depthTest: false, transparent: true, opacity: 0.9 }));
+    rond.scale.set(0.42, 0.42, 1); rond.position.copy(sp.position); rond.renderOrder = 6; sp.renderOrder = 7;
+    racine.add(rond); racine.add(sp); plusEtages.push({ sprite: sp, rond: rond, surface: s.id });
+  });
+}
+var rondTex = null;
+function rondTexture() {
+  if (rondTex) return rondTex;
+  var c = document.createElement("canvas"); c.width = c.height = 128; var g = c.getContext("2d");
+  g.fillStyle = "rgba(232,89,12,0.95)"; g.beginPath(); g.arc(64, 64, 58, 0, Math.PI * 2); g.fill();
+  return (rondTex = new THREE.CanvasTexture(c));
+}
+function plusSous(e) {
+  if (!plusEtages.length) return null;
+  var t = rayon(e).intersectObjects(plusEtages.map(function (p) { return p.rond; }))[0];
+  if (!t) return null;
+  return plusEtages.filter(function (p) { return p.rond === t.object; })[0];
+}
+// Petite fenêtre : quelle imprimante poser ici, et sous quel nom
+function fenetreAjoutImprimante(surfaceId) {
+  fermerMenus();
+  var d = document.createElement("div"); d.className = "fenetreAtelier"; d.id = "apsAjoutImp";
+  var h = document.createElement("h3"); h.textContent = TA.menuAjoutImp; d.appendChild(h);
+  var l1 = document.createElement("label"), s1 = document.createElement("span"), sel = document.createElement("select");
+  s1.textContent = TA.choisirImp; sel.style.width = "200px";
+  var placees = {}; amenagement.objets.forEach(function (o) { if (o.type === "imprimante") placees[o.base] = o; });
+  visibles().forEach(function (i) { var op = document.createElement("option"); op.value = i.base; op.textContent = i.nom + (placees[i.base] && placees[i.base].sur === surfaceId ? " \u2713" : ""); sel.appendChild(op); });
+  var opn = document.createElement("option"); opn.value = "__nouvelle"; opn.textContent = TA.nouvelle; sel.appendChild(opn);
+  l1.appendChild(s1); l1.appendChild(sel); d.appendChild(l1);
+  var l2 = document.createElement("label"), s2 = document.createElement("span"), nom = document.createElement("input");
+  s2.textContent = TA.nomImp; nom.type = "text"; nom.maxLength = 40; nom.style.width = "200px"; l2.appendChild(s2); l2.appendChild(nom); d.appendChild(l2);
+  function majNom() { var o = placees[sel.value]; var i = liste.filter(function (x) { return x.base === sel.value; })[0]; nom.value = (o && o.nom) || (i ? i.nom : ""); nom.disabled = sel.value === "__nouvelle"; }
+  sel.onchange = majNom; majNom();
+  var ok = document.createElement("button"); ok.className = "actif"; ok.textContent = TA.poser;
+  ok.onclick = function () {
+    if (sel.value === "__nouvelle") { d.remove(); connecter(); return; }
+    var s = surfaces().filter(function (x) { return x.id === surfaceId; })[0]; if (!s) { d.remove(); return; }
+    var o = placees[sel.value];
+    if (!o) { o = { id: nouvelId(), type: "imprimante", base: sel.value, l: 50, p: 50, h: 50, rot: 0, z: 0, sur: null, x: 0, y: 0 }; amenagement.objets.push(o); }
+    var avant = JSON.stringify(o); o.rot = s.meuble ? (s.meuble.rot || 0) : 0;
+    if (!placerSur(o, s, 5)) { Object.assign(o, JSON.parse(avant)); dire(TA.place); return; }
+    var i = liste.filter(function (x) { return x.base === sel.value; })[0];
+    o.nom = nom.value.trim() && (!i || nom.value.trim() !== i.nom) ? nom.value.trim() : undefined;
+    var k = retirees.indexOf(o.base); if (k >= 0) { retirees.splice(k, 1); garderRetirees(); }
+    d.remove(); garderAmenagement(); construireAtelier();
+  };
+  var non = document.createElement("button"); non.textContent = TA.annuler; non.style.marginTop = "6px"; non.onclick = function () { d.remove(); };
+  d.appendChild(ok); d.appendChild(non); atelier.appendChild(d);
+}
+
+/* ---------- clic droit : menu de l'objet ---------- */
+function fermerMenus() { var m = document.getElementById("apsMenu"); if (m) m.remove(); }
+function menuObjet(o, e) {
+  fermerMenus();
+  if (!edition) basculerEdition(true);
+  selectionner(o);
+  var m = document.createElement("div"); m.id = "apsMenu";
+  function item(t, f) { var b = document.createElement("button"); b.textContent = t; b.onclick = function () { fermerMenus(); f(); }; m.appendChild(b); return b; }
+  function rangee(boutons) { var r = document.createElement("div"); r.className = "rangee"; boutons.forEach(function (x) { var b = document.createElement("button"); b.textContent = x[0]; b.title = x[2] || ""; b.onclick = function (ev) { ev.stopPropagation(); x[1](); }; r.appendChild(b); }); m.appendChild(r); }
+  var titre = document.createElement("div"); titre.className = "titre";
+  if (o.type === "imprimante") { var i = liste.filter(function (x) { return x.base === o.base; })[0]; titre.textContent = o.nom || (i ? i.nom : TA.imprimante); }
+  else titre.textContent = TA.meubles[o.type] || o.type;
+  m.appendChild(titre);
+  item("\u2725 " + TA.menuDeplacer, function () { suivreSouris(o); });
+  var lr = document.createElement("div"); lr.className = "note"; lr.textContent = TA.menuRotLibre; m.appendChild(lr);
+  rangee([["\u27f2 90\u00b0", function () { tourner(o, -90); }], ["\u27f2 15\u00b0", function () { tourner(o, -15); }], ["15\u00b0 \u27f3", function () { tourner(o, 15); }], ["90\u00b0 \u27f3", function () { tourner(o, 90); }]]);
+  var curseur = document.createElement("input"); curseur.type = "range"; curseur.min = 0; curseur.max = 359; curseur.value = Math.round(o.rot);
+  curseur.oninput = function () { var av = o.rot; o.rot = +curseur.value; var s = surfaceDe(o); borner(o, s); if (!dansSurface(o, s) || !libre(o)) { o.rot = av; return; } placer3D(o); suivreEnfants(o, 0, 0); rendre(); };
+  curseur.onchange = function () { garderAmenagement(); };
+  m.appendChild(curseur);
+  var lb = document.createElement("div"); lb.className = "note"; lb.textContent = TA.menuBasculer; m.appendChild(lb);
+  rangee([["\u21bb X", function () { o.rx = ((o.rx || 0) + 90) % 360; placer3D(o); garderAmenagement(); rendre(); }, "X"], ["\u21bb Z", function () { o.rz = ((o.rz || 0) + 90) % 360; placer3D(o); garderAmenagement(); rendre(); }, "Z"], ["0", function () { o.rx = 0; o.rz = 0; placer3D(o); garderAmenagement(); rendre(); }]]);
+  if (o.type !== "imprimante") item("\u2922 " + TA.menuRedim, function () { selectionner(o); montrerPoignees(true); });
+  if (surfaces().some(function (s) { return s.meuble === o; })) item("+ " + TA.menuAjoutImp, function () {
+    var s = surfaces().filter(function (x) { return x.meuble === o; }).reverse().filter(function (x) { var t = { id: "__e", type: "imprimante", l: 50, p: 50, h: 50, rot: o.rot, x: 0, y: 0 }; return placerSur(t, x, 10); })[0];
+    if (s) fenetreAjoutImprimante(s.id); else dire(TA.place);
+  });
+  if (o.type !== "imprimante") item("\u29c9 " + TA.dupliquer, function () {
+    var c = JSON.parse(JSON.stringify(o)); c.id = nouvelId();
+    if (!placerSur(c, surfaceDe(o), 10)) { dire(TA.place); return; }
+    amenagement.objets.push(c); garderAmenagement(); construireAtelier(); selectionner(c);
+  });
+  var sup = item("\u2715 " + (o.type === "imprimante" ? TA.retirer : TA.supprimer), function () { supprimer(o); }); sup.className = "danger";
+  var r = atelier.getBoundingClientRect();
+  m.style.left = Math.min(e.clientX - r.left, r.width - 230) + "px"; m.style.top = Math.min(e.clientY - r.top, r.height - 360) + "px";
+  atelier.appendChild(m);
+}
+// « Déplacer » depuis le menu : l'objet suit la souris jusqu'au prochain clic
+function suivreSouris(o) {
+  commencerGlisse(o, null); glisse.suivi = true;
+}
+
+/* ---------- poignées de redimensionnement ---------- */
+var poignees = [], cadre = null, redim = null;
+function montrerPoignees(oui) {
+  poignees.forEach(function (p) { racine.remove(p); }); poignees = [];
+  if (cadre) { racine.remove(cadre); cadre = null; }
+  var o = selection; if (!oui || !o || !vues[o.id] || o.type === "imprimante") { rendre(); return; }
+  cadre = new THREE.BoxHelper(vues[o.id].groupe, 0xE8590C); racine.add(cadre);
+  var b = new THREE.Box3().setFromObject(vues[o.id].groupe), c = b.getCenter(new THREE.Vector3());
+  var r = o.rot * Math.PI / 180, ax = new THREE.Vector3(Math.cos(r), 0, Math.sin(r)), az = new THREE.Vector3(-Math.sin(r), 0, Math.cos(r));
+  var base = new THREE.Vector3(o.x * K, (o.z || 0) * K, o.y * K);
+  [["l", base.clone().addScaledVector(ax, o.l * K / 2).setY(c.y), ax], ["p", base.clone().addScaledVector(az, o.p * K / 2).setY(c.y), az], ["h", new THREE.Vector3(base.x, b.max.y, base.z), new THREE.Vector3(0, 1, 0)]].forEach(function (d) {
+    var m = new THREE.Mesh(new THREE.SphereGeometry(0.09, 16, 12), new THREE.MeshBasicMaterial({ color: 0xE8590C, depthTest: false }));
+    m.renderOrder = 8; m.position.copy(d[1]); m.userData = { dim: d[0], axe: d[2] }; racine.add(m); poignees.push(m);
+  });
+  rendre();
+}
+function poigneeSous(e) { if (!poignees.length) return null; var t = rayon(e).intersectObjects(poignees)[0]; return t ? t.object : null; }
+function commencerRedim(p, e) {
+  var o = selection, v = new THREE.Vector3();
+  // combien de pixels à l'écran pour 1 cm le long de l'axe de la poignée
+  var a = p.position.clone().project(camera), b2 = p.position.clone().addScaledVector(p.userData.axe, K * 10).project(camera);
+  var r = rendu.domElement.getBoundingClientRect(), dx = (b2.x - a.x) * r.width / 2, dy = -(b2.y - a.y) * r.height / 2, n = Math.hypot(dx, dy) / 10 || 1;
+  redim = { o: o, dim: p.userData.dim, x: e.clientX, y: e.clientY, ux: dx / (n * 10), uy: dy / (n * 10), parCm: n, avant: JSON.stringify(o), v0: o[p.userData.dim] };
+}
+function bougerRedim(e) {
+  var o = redim.o, d = ((e.clientX - redim.x) * redim.ux + (e.clientY - redim.y) * redim.uy) / redim.parCm;
+  var mini = { l: 20, p: 20, h: 20 }[redim.dim], maxi = { l: 1000, p: 500, h: 400 }[redim.dim];
+  // agrandir d'un côté : la moitié du changement décale le centre (le bord opposé ne bouge pas)
+  var nv = Math.max(mini, Math.min(maxi, Math.round(redim.v0 + d))), delta = nv - o[redim.dim];
+  if (!delta) return;
+  o[redim.dim] = nv;
+  if (redim.dim !== "h") { var r = o.rot * Math.PI / 180, ax = redim.dim === "l" ? [Math.cos(r), Math.sin(r)] : [-Math.sin(r), Math.cos(r)]; o.x += ax[0] * delta / 2; o.y += ax[1] * delta / 2; }
+  if (o.type === "etagere" && redim.dim === "h") o.etages = Math.max(1, Math.min(o.etages || 1, Math.floor((o.h - 4) / 52)));
+  redim.ok = dansSurface(o, surfaceDe(o)) && libre(o);
+  reconstruireUn(o); teinter(o, redim.ok ? 0x5a2a0a : 0xd93a2b);
+}
+function finirRedim() {
+  var o = redim.o;
+  if (!redim.ok && redim.ok !== undefined) { Object.assign(o, JSON.parse(redim.avant)); dire(TA.place); }
+  else if ((o.type === "bureau" || o.type === "table" || o.type === "etabli") && redim.dim === "h") adapterChaises(o);
+  redim = null; garderAmenagement(); construireAtelier(); selectionner(o); montrerPoignees(true);
+}
+// Une table plus basse ou plus haute : les chaises proches suivent (assise environ 30 cm sous le plateau)
+function adapterChaises(t) {
+  amenagement.objets.forEach(function (c) {
+    if (c.type !== "chaise" || c.sur) return;
+    if (Math.hypot(c.x - t.x, c.y - t.y) > Math.max(t.l, t.p) / 2 + 80) return;
+    c.h = Math.max(50, Math.min(140, Math.round((t.h - 30) * 2)));
+  });
+}
+function reconstruireUn(o) {
+  var v = vues[o.id]; if (!v) return;
+  racine.remove(v.groupe); var nv = meuble3D(o); nv.data = o; racine.add(nv.groupe); vues[o.id] = nv; placer3D(o);
+  amenagement.objets.forEach(function (x) { if (x.sur && x.sur.split(":")[0] === o.id) { x.z = surfaceDe(x).z; placer3D(x); } });
+  if (cadre) { racine.remove(cadre); cadre = new THREE.BoxHelper(nv.groupe, 0xE8590C); racine.add(cadre); }
+  rendre();
 }
