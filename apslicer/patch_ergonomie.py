@@ -7,6 +7,7 @@
 import re
 
 FR = {
+    "Drag to resize the window": "Glisser pour redimensionner la fenêtre",
     "Follow APslicer and its creator AntPlayer:": "Suivre APslicer et son créateur AntPlayer :",
     "Model downloaded": "Modèle téléchargé",
     "\"%1%\" is ready. What do you want to do?": "« %1% » est prêt. Que veux-tu faire ?",
@@ -42,6 +43,8 @@ def appliquer(patch):
     appliquer_scene(patch)
     appliquer_couleurs_partout(patch)
     appliquer_identite(patch)
+    appliquer_poignee(patch)
+    appliquer_colonnes(patch)
     patch('src/slic3r/GUI/GUI_Utils.hpp', [
         (": P(parent, id, title, pos, size, style, name)\n    {\n        int dpi = get_dpi_for_window(this);",
          ": P(parent, id, title, pos, size,\n"
@@ -409,4 +412,87 @@ def appliquer_identite(patch):
          lambda m: m.group(1) + ACCUEIL_JS),
         (re.compile(r'\A(?![\s\S]*#include "APslicerTheme\.hpp")([\s\S]*?#include "WebViewDialog\.hpp"\n)'),
          lambda m: m.group(1) + '#include "APslicerTheme.hpp"\n'),
+    ])
+
+
+def appliquer_poignee(patch):
+    # Fenêtre « Modifier le G-code » : poignée de redimensionnement en bas à droite (APslicerPoignee.hpp)
+    patch('src/slic3r/GUI/EditGCodeDialog.cpp', [
+        (re.compile(r'\A(?![\s\S]*#include "APslicerPoignee\.hpp")([\s\S]*?#include "EditGCodeDialog\.hpp"\n)'),
+         lambda m: m.group(1) + '#include "APslicerPoignee.hpp"\n'),
+        ('    topSizer->Add(dlg_btns            , 0, wxEXPAND);\n',
+         '    auto* bas = new wxBoxSizer(wxHORIZONTAL); // APslicer : boutons + poignée de redimensionnement\n'
+         '    bas->Add(dlg_btns, 1, wxEXPAND);\n'
+         '    bas->Add(new ApsPoignee(this), 0, wxALIGN_BOTTOM | wxRIGHT | wxBOTTOM, 2);\n'
+         '    topSizer->Add(bas                 , 0, wxEXPAND);\n'),
+    ])
+
+
+def appliquer_colonnes(patch):
+    # Pages de réglages (impression, filament, imprimante) : sur un écran assez large, les groupes de réglages
+    # se rangent sur 2 ou 3 colonnes au lieu d'une seule longue colonne ; les groupes pleine largeur
+    # (G-code, notes…) gardent toute la largeur. La largeur des colonnes suit la fenêtre.
+    patch('src/slic3r/GUI/Tab.hpp', [
+        (re.compile(r'\A(?![\s\S]*#include <wx/wrapsizer\.h>)([\s\S]*?)(#include <wx/panel\.h>\n)'),
+         lambda m: m.group(1) + m.group(2) + '#include <wx/wrapsizer.h>\n'),
+        (re.compile(r'(    bool            m_visibility_applied = false;\n)(?!    // APslicer : colonnes)'),
+         r'\1    // APslicer : colonnes de réglages sur les écrans larges\n'
+         r'    wxWrapSizer*    m_aps_rangee {nullptr};\n'
+         r'    std::vector<wxSizer*> m_aps_colonnes;\n'
+         r'    bool            m_aps_suivi_taille {false};\n'
+         r'    int             aps_largeur_colonne() const;\n'
+         r'    void            aps_ajuster_colonnes();\n'),
+    ])
+    patch('src/slic3r/GUI/Tab.cpp', [
+        (re.compile(r'\A(?![\s\S]*#include <wx/wrapsizer\.h>)([\s\S]*?#include "Tab\.hpp"\n)'),
+         lambda m: m.group(1) + '#include <wx/wrapsizer.h>\n'),
+        ('    m_vsizer->Add(group->sizer, 0, wxEXPAND | (group->is_legend_line() ? (wxLEFT|wxTOP) : wxALL), m_parent->FromDIP(5)); // ORCA use less margin on parameters section\n',
+         '    // APslicer : sur un écran large, les groupes se rangent en colonnes (sauf ceux qui prennent toute la largeur)\n'
+         '    bool pleine_largeur = group->is_legend_line();\n'
+         '    for (const Line& l : group->get_lines())\n'
+         '        if (l.full_width || l.widget) pleine_largeur = true;\n'
+         '    const int largeur = pleine_largeur ? 0 : aps_largeur_colonne();\n'
+         '    if (largeur <= 0) {\n'
+         '        m_aps_rangee = nullptr;\n'
+         '        m_vsizer->Add(group->sizer, 0, wxEXPAND | (group->is_legend_line() ? (wxLEFT|wxTOP) : wxALL), m_parent->FromDIP(5)); // une seule colonne\n'
+         '    } else {\n'
+         '        if (m_aps_rangee == nullptr) {\n'
+         '            m_aps_rangee = new wxWrapSizer(wxHORIZONTAL);\n'
+         '            m_vsizer->Add(m_aps_rangee, 0, wxEXPAND);\n'
+         '        }\n'
+         '        group->sizer->SetMinSize(wxSize(largeur, -1));\n'
+         '        m_aps_colonnes.push_back(group->sizer);\n'
+         '        m_aps_rangee->Add(group->sizer, 0, wxALL, m_parent->FromDIP(5));\n'
+         '    }\n'
+         '    if (!m_aps_suivi_taille) {\n'
+         '        m_aps_suivi_taille = true;\n'
+         '        m_parent->Bind(wxEVT_SIZE, [wp = std::weak_ptr<Page>(shared_from_this())](wxSizeEvent& e) {\n'
+         '            e.Skip();\n'
+         '            if (auto page = wp.lock()) page->aps_ajuster_colonnes();\n'
+         '        });\n'
+         '    }\n'),
+        ('void Page::clear()\n{\n    for (auto group : m_optgroups)\n        group->clear();\n',
+         'void Page::clear()\n{\n    m_aps_rangee = nullptr; // APslicer : la zone est vidée avec les groupes\n    m_aps_colonnes.clear();\n'
+         '    for (auto group : m_optgroups)\n        group->clear();\n'),
+        (re.compile(r'\A(?![\s\S]*int Page::aps_largeur_colonne)([\s\S]*?)(void Page::msw_rescale\(\)\n)'),
+         r'\1// APslicer : largeur d une colonne de réglages (0 = une seule colonne, comme avant)\n'
+         r'int Page::aps_largeur_colonne() const\n'
+         r'{\n'
+         r'    const int w = m_parent->GetClientSize().GetWidth() - m_parent->FromDIP(24);\n'
+         r'    const int colonnes = w >= m_parent->FromDIP(1560) ? 3 : (w >= m_parent->FromDIP(1000) ? 2 : 1);\n'
+         r'    if (colonnes < 2) return 0;\n'
+         r'    return w / colonnes - m_parent->FromDIP(10);\n'
+         r'}\n'
+         r'\n'
+         r'// APslicer : la fenêtre change de taille : les colonnes suivent (seulement pour la page affichée)\n'
+         r'void Page::aps_ajuster_colonnes()\n'
+         r'{\n'
+         r'    if (m_aps_rangee == nullptr || m_aps_colonnes.empty()) return;\n'
+         r'    const int largeur = aps_largeur_colonne();\n'
+         r'    const int voulue  = largeur > 0 ? largeur : m_parent->GetClientSize().GetWidth() - m_parent->FromDIP(24);\n'
+         r'    if (voulue <= 0 || m_aps_colonnes.front()->GetMinSize().GetWidth() == voulue) return;\n'
+         r'    for (wxSizer* s : m_aps_colonnes) s->SetMinSize(wxSize(voulue, -1));\n'
+         r'    m_parent->CallAfter([w = m_parent]() { w->Layout(); w->FitInside(); });\n'
+         r'}\n'
+         r'\n\2'),
     ])

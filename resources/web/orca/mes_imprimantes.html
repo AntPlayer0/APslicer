@@ -43,21 +43,28 @@
   .ajout:hover { border-color: #E8590C; color: #fff; }
   #atelier { flex: 1; position: relative; display: none; min-height: 0; }
   #atelier canvas { display: block; width: 100%; height: 100%; }
-  #aide3d { position: absolute; left: 10px; bottom: 10px; font-size: 12px; color: #aaa; background: rgba(0,0,0,.4); padding: 6px 10px; border-radius: 6px; }
+  #aide3d { position: absolute; left: 10px; bottom: 10px; font-size: 12px; color: #ddd; background: rgba(0,0,0,.35); padding: 6px 10px; border-radius: 6px; pointer-events: none; max-width: calc(100% - 20px); }
   #fiche { position: absolute; right: 12px; top: 12px; width: 300px; background: #262626; border: 1px solid #444; border-radius: 10px; padding: 12px; display: none; }
-  #plan { flex: 1; display: none; min-height: 0; }
-  #planOutils { width: 250px; background: #242424; border-right: 1px solid #333; padding: 10px; overflow: auto; font-size: 13px; }
-  #planOutils h4 { margin: 12px 0 6px; font-size: 13px; color: #bbb; font-weight: 600; }
-  #planOutils h4:first-child { margin-top: 0; }
-  #planOutils label { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin: 4px 0; color: #ccc; }
-  #planOutils input, #planOutils select { width: 90px; background: #1b1b1b; color: #eee; border: 1px solid #444; border-radius: 4px; padding: 4px; font-size: 13px; }
-  #planOutils input[type=text] { width: 130px; }
-  #planOutils .ligne { display: flex; flex-wrap: wrap; gap: 5px; }
-  #planOutils .ligne button { padding: 5px 8px; font-size: 12px; }
-  #planOutils .note { color: #888; font-size: 11px; margin-top: 4px; line-height: 1.35; }
-  #planZone { flex: 1; position: relative; min-width: 0; background: #1b1b1b; }
-  #planZone svg { width: 100%; height: 100%; display: block; user-select: none; }
-  #planZone .obj { cursor: move; }
+  #bAmenager { position: absolute; left: 12px; top: 12px; z-index: 3; }
+  #outilsAtelier { position: absolute; left: 12px; top: 54px; bottom: 50px; width: 270px; overflow: auto; z-index: 3; display: none;
+                   background: rgba(30,31,34,0.92); border: 1px solid #3c3c3c; border-radius: 10px; padding: 10px 12px; font-size: 13px; }
+  #outilsAtelier h4 { margin: 12px 0 6px; font-size: 13px; color: #bbb; font-weight: 600; }
+  #outilsAtelier h4:first-child { margin-top: 0; }
+  #outilsAtelier label { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin: 5px 0; color: #ccc; }
+  #outilsAtelier input, #outilsAtelier select, .fenetreAtelier input { width: 90px; background: #1b1b1b; color: #eee; border: 1px solid #444; border-radius: 4px; padding: 4px; font-size: 13px; }
+  #outilsAtelier .ligne { display: flex; flex-wrap: wrap; gap: 5px; margin: 4px 0; }
+  #outilsAtelier .ligne button { padding: 5px 8px; font-size: 12px; }
+  #outilsAtelier .note { color: #999; font-size: 12px; margin: 4px 0; line-height: 1.35; }
+  #outilsAtelier .croix { display: grid; grid-template-columns: repeat(3, 38px); gap: 4px; justify-content: center; margin: 6px 0; }
+  #outilsAtelier .croix button { padding: 6px 0; }
+  .fenetreAtelier { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 380px; max-width: calc(100% - 40px); z-index: 4;
+                    background: #26272a; border: 1px solid #444; border-radius: 12px; padding: 18px 20px; box-shadow: 0 10px 40px rgba(0,0,0,.5); }
+  .fenetreAtelier h3 { margin: 0 0 8px; font-size: 17px; }
+  .fenetreAtelier p { color: #bbb; font-size: 13px; line-height: 1.45; margin: 0 0 12px; }
+  .fenetreAtelier .choixPiece { display: flex; gap: 8px; margin-bottom: 12px; }
+  .fenetreAtelier .choixPiece button { flex: 1; padding: 10px 0; }
+  .fenetreAtelier label { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; color: #ccc; font-size: 13px; }
+  .fenetreAtelier > button { width: 100%; padding: 10px 0; }
   #stats { display: none; background: #262626; border-bottom: 1px solid #3a3a3a; padding: 8px 12px; font-size: 13px; color: #ccc; align-items: center; gap: 10px; flex-wrap: wrap; }
   #stats span { flex: 1; min-width: 260px; }
   .cam { margin-top: 8px; border-radius: 6px; overflow: hidden; background: #111; aspect-ratio: 16 / 9; }
@@ -72,7 +79,6 @@
     <b id="titre"></b>
     <button id="bGrille" class="actif"></button>
     <button id="b3d"></button>
-    <button id="bPlan"></button>
     <button id="bFerme"></button>
     <button id="bFenetre" style="display:none"></button>
     <span class="espace"></span>
@@ -81,10 +87,11 @@
   <div id="stats"><span id="statsTexte"></span><button id="statsOui"></button><button id="statsNon"></button></div>
   <div id="grille"></div>
   <div id="atelier"><div id="aide3d"></div><div id="fiche"></div></div>
-  <div id="plan"><div id="planOutils"></div><div id="planZone"></div></div>
   <iframe id="vue" allow="camera; microphone; autoplay; fullscreen"></iframe>
   <div id="message"></div>
 <script src="lib/three.min.js"></script>
+<script src="img/atelier/textures.js" onerror="void 0"></script>
+<script src="atelier3d.js"></script>
 <script>
 var fr = (navigator.language || "").toLowerCase().indexOf("fr") === 0;
 var T = fr ? {
@@ -97,16 +104,8 @@ var T = fr ? {
   aide3d: "Clic gauche + glisser : tourner \u00b7 molette : zoom \u00b7 clic droit + glisser : d\u00e9placer \u00b7 clic sur une imprimante : sa fiche",
   fermer: "Fermer", vide: "Aucune imprimante connect\u00e9e pour l'instant.", fenetre: "Ouvrir dans une fen\u00eatre", fermeFenetre: "Ferme dans une fen\u00eatre",
   type: { moonraker: "Klipper", octoprint: "OctoPrint", creality: "Creality" }, duree: "Temps d'impression", adresse: "Adresse",
-  planBouton: "Plan 2D", piece: "La pi\u00e8ce (en cm)", longueur: "Longueur", largeur: "Largeur", ajouterObj: "Ajouter un meuble",
-  types: { imprimante: "Imprimante", bureau: "Bureau", table: "Table", etagere: "\u00c9tag\u00e8re / armoire", chaise: "Chaise", porte: "Porte" },
-  aPlacer: "Imprimantes \u00e0 placer", remplir: "Tout ranger sur des \u00e9tag\u00e8res", remplirDos: "\u00c9tag\u00e8res dos \u00e0 dos",
-  planRien: "Toutes les imprimantes sont d\u00e9j\u00e0 sur le plan", nomObj: "Nom", laquelle: "Laquelle", dimL: "Largeur (cm)", dimP: "Profondeur (cm)",
-  dimH: "Hauteur (cm)", etages: "\u00c9tages", niveau: "Sur l'\u00e9tage", poseSur: "Pos\u00e9e sur :", auSol: "Pos\u00e9e au sol (glissez-la sur un meuble)",
-  tourner: "Tourner", dupliquer: "Dupliquer", supprimer: "Supprimer", planTitre: "Le plan", voir3d: "Valider le plan \u2192 3D", effacer: "Tout effacer",
-  confEffacer: "Effacer tout le plan ? Les imprimantes restent connect\u00e9es.",
-  statsQ: "Aider APslicer ? Envoyer de fa\u00e7on anonyme seulement le nombre d'imprimantes (par exemple \u00ab 2 \u00e0 3 \u00bb), au plus une fois par semaine. Ni nom, ni adresse, ni cookie.",
-  statsOui: "Oui, j'aide", statsNon: "Non merci",
-  notePlan: "Glissez les \u00e9l\u00e9ments pour les placer (vue de dessus, carr\u00e9s de 50 cm). D\u00e8s que le plan n'est pas vide, l'Atelier 3D le suit. Le plan reste sur cet ordinateur."
+  statsQ: "Aider APslicer \u00e0 s'am\u00e9liorer : envoyer une fois par semaine, de fa\u00e7on anonyme, seulement le nombre d'imprimantes que vous utilisez ?",
+  statsOui: "Oui, j'aide", statsNon: "Non merci"
 } : {
   titre: "My printers", retour: "\u2190 All my printers", grille: "Grid", atelier: "3D workshop",
   connecter: "+ Connect a printer", ajouter: "+ Connect a printer", actuelle: "on the plate",
@@ -117,16 +116,8 @@ var T = fr ? {
   aide3d: "Left drag: rotate \u00b7 wheel: zoom \u00b7 right drag: pan \u00b7 click a printer: its card",
   fermer: "Close", vide: "No printer connected yet.", fenetre: "Open in a window", fermeFenetre: "Farm in a window",
   type: { moonraker: "Klipper", octoprint: "OctoPrint", creality: "Creality" }, duree: "Print time", adresse: "Address",
-  planBouton: "2D plan", piece: "The room (in cm)", longueur: "Length", largeur: "Width", ajouterObj: "Add furniture",
-  types: { imprimante: "Printer", bureau: "Desk", table: "Table", etagere: "Shelf / cabinet", chaise: "Chair", porte: "Door" },
-  aPlacer: "Printers to place", remplir: "Put all on shelves", remplirDos: "Back-to-back shelves",
-  planRien: "All printers are already on the plan", nomObj: "Name", laquelle: "Which one", dimL: "Width (cm)", dimP: "Depth (cm)",
-  dimH: "Height (cm)", etages: "Levels", niveau: "On level", poseSur: "Placed on:", auSol: "On the floor (drag it onto furniture)",
-  tourner: "Rotate", dupliquer: "Duplicate", supprimer: "Delete", planTitre: "The plan", voir3d: "Confirm plan \u2192 3D", effacer: "Clear all",
-  confEffacer: "Clear the whole plan? Printers stay connected.",
-  statsQ: "Help APslicer? Anonymously send only the number of printers (for example \u201c2 to 3\u201d), at most once a week. No name, no address, no cookie.",
-  statsOui: "Yes, I'll help", statsNon: "No thanks",
-  notePlan: "Drag items to place them (top view, 50 cm squares). As soon as the plan is not empty, the 3D workshop follows it. The plan stays on this computer."
+  statsQ: "Help improve APslicer: anonymously send, once a week, only how many printers you use?",
+  statsOui: "Yes, I'll help", statsNon: "No thanks"
 };
 
 /* ---------- le pont vers APslicer ---------- */
@@ -251,7 +242,7 @@ var grille = document.getElementById("grille"), vue = document.getElementById("v
 var retour = document.getElementById("retour"), titre = document.getElementById("titre");
 var mode = "atelier";
 try { mode = localStorage.getItem("aps_vue") || "atelier"; } catch (e) {}
-if (["grille", "atelier", "plan"].indexOf(mode) < 0) mode = "atelier";
+if (["grille", "atelier"].indexOf(mode) < 0) mode = "atelier";
 
 function boutonsActions(i, zone) {
   var e = i.etat.code;
@@ -318,497 +309,6 @@ function dessinerGrille() {
   if (retirees.length) { var r = document.createElement("button"); r.textContent = T.remettre; r.onclick = function () { retirees = []; garderRetirees(); dessiner(); }; grille.appendChild(r); }
 }
 
-/* ---------- vue Atelier 3D ---------- */
-/* Les imprimantes sont dessinées par APslicer (aucun modèle téléchargé, donc aucun souci de droits) :
-   cadre, plateau, portique, tête qui fait des allers-retours quand elle imprime, pièce qui monte avec la
-   progression, bobine. Le nom est écrit dessous : blanc = libre, bleu = en impression, vert = terminé,
-   orange = en pause, gris = hors ligne, jaune = erreur. */
-var scene, camera, rendu, objets = [], choisie = null, angle = { t: 0.3, p: 1.2, d: 14 }, cible, horloge = 0, anime = false;
-var COUL = { libre: "#ffffff", impression: "#3d8bff", fini: "#3ccf6e", pause: "#ff9f1a", horsligne: "#8a8a8a", erreur: "#e0b400", inconnu: "#cfcfcf" };
-function texteSprite(txt, couleur, sansFond) {
-  var c = document.createElement("canvas"); c.width = 512; c.height = 96; var g = c.getContext("2d");
-  if (!sansFond) { g.fillStyle = "rgba(0,0,0,0.6)"; g.fillRect(0, 0, 512, 96); }
-  g.fillStyle = couleur || "#fff"; g.font = (sansFond ? "bold 90px" : "bold 40px") + " Segoe UI, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
-  g.fillText(txt.length > 22 ? txt.slice(0, 21) + "\u2026" : txt, 256, 48);
-  var s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false }));
-  s.scale.set(1.6, 0.3, 1); s.userData = { txt: txt, couleur: couleur }; return s;
-}
-// Étiquette compacte sous l'imprimante : un témoin rond + le nom, jamais plus large que l'imprimante
-// (le nom est raccourci avec « … »), pour ne pas chevaucher l'imprimante d'à côté.
-function etiquette(txt, couleur) {
-  var c = document.createElement("canvas"), g = c.getContext("2d"), H = 64, largeurMax = 420;
-  g.font = "600 34px Segoe UI, sans-serif";
-  var t = txt; while (t.length > 3 && g.measureText(t).width > largeurMax - 60) t = t.slice(0, -1);
-  if (t !== txt) t = t.replace(/\s+$/, "") + "\u2026";
-  var W = Math.ceil(g.measureText(t).width) + 70; c.width = W; c.height = H;
-  g = c.getContext("2d"); g.font = "600 34px Segoe UI, sans-serif";
-  g.fillStyle = "rgba(20,20,20,0.78)"; g.beginPath(); if (g.roundRect) g.roundRect(0, 0, W, H, 14); else g.rect(0, 0, W, H); g.fill();
-  g.fillStyle = couleur; g.beginPath(); g.arc(32, H / 2, 11, 0, Math.PI * 2); g.fill();
-  g.fillStyle = couleur === COUL.libre ? "#f2f2f2" : couleur; g.textBaseline = "middle"; g.fillText(t, 52, H / 2 + 1);
-  var tex = new THREE.CanvasTexture(c); tex.minFilter = THREE.LinearFilter;
-  var s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: false }));
-  var h = 0.2; s.scale.set(h * W / H, h, 1); s.renderOrder = 5; s.userData = { txt: txt, couleur: couleur }; return s;
-}
-// Pose une imprimante dans la scène (position, taille, rotation) avec son étiquette.
-function poserImprimante(i, x, y, z, echelle, rot) {
-  var im = imprimante3D(i.nom), e = echelle || 1;
-  im.groupe.scale.set(e, e, e); im.groupe.rotation.y = rot || 0; im.groupe.position.set(x, y, z);
-  var nom = etiquette(i.nom, COUL[i.etat.code] || COUL.inconnu); nom.scale.multiplyScalar(1 / e); nom.userData.echelle = 1 / e;
-  nom.position.set(0, -0.06, 0.62); im.groupe.add(nom);
-  var c0 = COUL[i.etat.code] || COUL.inconnu; im.led.material.color.set(c0); im.led.material.emissive.set(c0);
-  scene.add(im.groupe);
-  var o = { groupe: im.groupe, cible: im.cible, tete: im.tete, portique: im.portique, piece: im.piece, led: im.led, forme: im.forme,
-            base0: im.base0, haut0: im.haut0, nom: nom, i: i, phase: Math.random() * 6 };
-  objets.push(o); return o;
-}
-/* Quatre silhouettes d'imprimantes, choisies d'après le nom de l'imprimante :
-   « ouverte » (plateau qui avance et recule : Ender, Prusa MK, Bambu A1, Anet…),
-   « fermee » (caisson : K1, K2, Bambu X1/P1S, Qidi, Voron…),
-   « couleurs » (caisson + boîte de bobines au-dessus : AMS, CFS, MMU, Combo…),
-   « tetes » (plusieurs têtes : Prusa XL, IDEX, changeur d'outils, CR-X…). */
-function silhouette(nom) {
-  var n = (nom || "").toLowerCase();
-  if (/\b(ams|cfs|mmu\d?|combo|ace pro|multi.?colou?r|hi combo)\b/.test(n)) return "couleurs";
-  if (/\b(xl|idex|toolchanger|tool changer|stealthchanger|tapchanger|h2d|cr-x|crx|dual|tenlog|sv04|j1|snapmaker u1|e3d tool)\b/.test(n)) return "tetes";
-  if (/\b(k1|k1c|k1 max|k1se|k2|x1|x1c|x1e|p1s|p2s|h2s|qidi|x-plus|x-max|q1|plus4|voron 2|trident|v2\.4|core one|centauri|adventurer|ad5m pro|raise3d|ultimaker s|bambu lab p1s|sovol sv08 max|enclosed)\b/.test(n)) return "fermee";
-  return "ouverte";
-}
-function imprimante3D(nom) {
-  var forme = silhouette(nom);
-  var g = new THREE.Group();
-  var noir = new THREE.MeshStandardMaterial({ color: 0x26282b, roughness: 0.6, metalness: 0.2 });
-  var alu = new THREE.MeshStandardMaterial({ color: 0xb4b8bd, roughness: 0.35, metalness: 0.8 });
-  var vitre = new THREE.MeshStandardMaterial({ color: 0x9fb7c9, roughness: 0.05, metalness: 0.1, transparent: true, opacity: 0.18 });
-  var plaque = new THREE.MeshStandardMaterial({ color: 0x1a1a1a, roughness: 0.4, metalness: 0.5 });
-  var orange = new THREE.MeshStandardMaterial({ color: 0xE8590C, roughness: 0.45 });
-  function boite(w, h, d, m, x, y, z) { var b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, y, z); b.castShadow = true; b.receiveShadow = true; g.add(b); return b; }
-  var tetes = [], portique, plateau, hautPiece = 0.18;
-  if (forme === "ouverte") {
-    boite(1.25, 0.12, 0.95, noir, 0, 0.06, 0);
-    boite(0.07, 1.25, 0.07, alu, -0.58, 0.7, -0.1); boite(0.07, 1.25, 0.07, alu, 0.58, 0.7, -0.1);
-    boite(1.23, 0.07, 0.07, alu, 0, 1.33, -0.1);
-    plateau = boite(0.95, 0.04, 0.8, plaque, 0, 0.16, 0.05);
-    portique = boite(1.18, 0.06, 0.06, alu, 0, 0.55, -0.1);
-    tetes.push(boite(0.18, 0.2, 0.16, orange, 0, 0.5, -0.02));
-    boite(0.3, 0.18, 0.04, noir, 0.45, 0.2, 0.47);                // écran
-    var bob = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.12, 28), new THREE.MeshStandardMaterial({ color: 0x3ccf6e, roughness: 0.5 }));
-    bob.rotation.z = Math.PI / 2; bob.position.set(0, 1.55, -0.1); bob.castShadow = true; g.add(bob);
-  } else {
-    var H = 1.45;
-    boite(1.3, 0.1, 1.15, noir, 0, 0.05, 0); boite(1.3, 0.08, 1.15, noir, 0, H, 0);       // bas et toit
-    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (c) { boite(0.06, H, 0.06, noir, c[0] * 0.62, H / 2, c[1] * 0.545); });
-    boite(1.22, H - 0.1, 0.03, noir, 0, H / 2, -0.56);              // fond
-    boite(0.03, H - 0.1, 1.05, vitre, -0.635, H / 2, 0); boite(0.03, H - 0.1, 1.05, vitre, 0.635, H / 2, 0);
-    boite(1.18, H - 0.15, 0.03, vitre, 0, H / 2, 0.565);            // porte vitrée
-    plateau = boite(0.95, 0.04, 0.85, plaque, 0, 0.35, 0);
-    portique = boite(1.15, 0.05, 0.05, alu, 0, H - 0.25, 0);
-    if (forme === "tetes") {
-      tetes.push(boite(0.14, 0.18, 0.14, orange, -0.15, H - 0.32, 0.02));
-      tetes.push(boite(0.14, 0.18, 0.14, new THREE.MeshStandardMaterial({ color: 0x3d8bff, roughness: 0.45 }), 0.15, H - 0.32, 0.02));
-      [-0.45, -0.15, 0.15, 0.45].forEach(function (x) { boite(0.1, 0.12, 0.1, noir, x, H - 0.12, -0.42); });   // têtes rangées au fond
-    } else tetes.push(boite(0.18, 0.2, 0.16, orange, 0, H - 0.32, 0.02));
-    var ecran = boite(0.28, 0.16, 0.02, new THREE.MeshStandardMaterial({ color: 0x0d0d0d, emissive: 0x1d3a5a, emissiveIntensity: 0.6 }), 0.4, 0.22, 0.585);
-    if (forme === "couleurs") {                                     // boîte de bobines sur le toit
-      boite(1.25, 0.34, 0.75, new THREE.MeshStandardMaterial({ color: 0x303236, roughness: 0.5 }), 0, H + 0.21, 0);
-      boite(1.2, 0.02, 0.7, vitre, 0, H + 0.39, 0);
-      [0xE8590C, 0x3d8bff, 0x3ccf6e, 0xf2f2f2].forEach(function (c, k) {
-        var b = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.12, 24), new THREE.MeshStandardMaterial({ color: c, roughness: 0.5 }));
-        b.rotation.x = Math.PI / 2; b.position.set(-0.42 + k * 0.28, H + 0.24, 0.05); g.add(b);
-      });
-    }
-    hautPiece = 0.37;
-  }
-  var piece = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 1, 24), new THREE.MeshStandardMaterial({ color: 0x3d8bff, roughness: 0.5 }));
-  piece.position.set(0, hautPiece, 0.05); piece.scale.y = 0.001; piece.castShadow = true; g.add(piece);
-  // Témoin lumineux en façade : couleur de l'état
-  var led = new THREE.Mesh(new THREE.SphereGeometry(0.045, 16, 12), new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffffff, emissiveIntensity: 1 }));
-  led.position.set(-0.5, forme === "ouverte" ? 0.12 : 0.12, forme === "ouverte" ? 0.48 : 0.6); g.add(led);
-  var haut = forme === "couleurs" ? 1.9 : forme === "ouverte" ? 1.7 : 1.5;
-  return { groupe: g, tete: tetes[0], tetes: tetes, portique: portique, piece: piece, led: led, forme: forme, base0: hautPiece, haut0: portique.position.y,
-           cible: boite(1.35, haut, 1.2, new THREE.MeshBasicMaterial({ visible: false }), 0, haut / 2, 0) };
-}
-/* Textures : de vraies images (dossier img/atelier/, faites pour APslicer) si elles sont là, sinon dessinées ici. */
-var lampe = null, texCache = {};
-function texture(nom, rep) {
-  var cle = nom + rep; if (texCache[cle]) return texCache[cle];
-  var c = document.createElement("canvas"); c.width = c.height = 512; var g = c.getContext("2d");
-  function bruit(n, a, b) { for (var k = 0; k < n; k++) { g.fillStyle = "rgba(" + a + "," + (Math.random() * b).toFixed(3) + ")"; g.fillRect(Math.random() * 512, Math.random() * 512, 1 + Math.random() * 2, 1 + Math.random() * 2); } }
-  if (nom === "parquet") {
-    for (var r = 0; r < 8; r++) { var dec = (r % 2) * 160; for (var k = -1; k < 3; k++) {
-      var t = 120 + Math.floor(Math.random() * 40); g.fillStyle = "rgb(" + t + "," + Math.floor(t * 0.72) + "," + Math.floor(t * 0.48) + ")";
-      g.fillRect(k * 320 + dec, r * 64, 318, 62);
-      for (var l = 0; l < 6; l++) { g.strokeStyle = "rgba(60,35,15,0.18)"; g.beginPath(); var y = r * 64 + 6 + Math.random() * 50; g.moveTo(k * 320 + dec, y); g.bezierCurveTo(k * 320 + dec + 100, y + 4, k * 320 + dec + 200, y - 4, k * 320 + dec + 318, y + 2); g.stroke(); }
-    } }
-    bruit(3000, "40,25,10", 0.15);
-  } else if (nom === "bois") {
-    g.fillStyle = "#6b4f36"; g.fillRect(0, 0, 512, 512);
-    for (var l = 0; l < 60; l++) { g.strokeStyle = "rgba(40,25,12," + (0.08 + Math.random() * 0.12) + ")"; g.lineWidth = 1 + Math.random() * 2; g.beginPath(); var y = Math.random() * 512; g.moveTo(0, y); g.bezierCurveTo(170, y + 8, 340, y - 8, 512, y + 3); g.stroke(); }
-  } else if (nom === "mur") {
-    g.fillStyle = "#c9c4bb"; g.fillRect(0, 0, 512, 512); bruit(6000, "90,85,80", 0.12);
-  } else { // béton
-    g.fillStyle = "#5e5e5e"; g.fillRect(0, 0, 512, 512); bruit(9000, "30,30,30", 0.25); bruit(4000, "200,200,200", 0.08);
-  }
-  var t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep, rep); t.encoding = THREE.sRGBEncoding; t.anisotropy = 4;
-  // une vraie image d'atelier (si fournie) remplace le dessin dès qu'elle est chargée
-  new THREE.TextureLoader().load("img/atelier/" + nom + ".jpg", function (im) { t.image = im.image; t.needsUpdate = true; }, undefined, function () {});
-  texCache[cle] = t; return t;
-}
-function construireAtelier() {
-  if (typeof THREE === "undefined") return;
-  if (!rendu) {
-    rendu = new THREE.WebGLRenderer({ antialias: true }); atelier.appendChild(rendu.domElement);
-    rendu.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
-    rendu.shadowMap.enabled = true; rendu.shadowMap.type = THREE.PCFSoftShadowMap;
-    rendu.outputEncoding = THREE.sRGBEncoding; rendu.toneMapping = THREE.ACESFilmicToneMapping; rendu.toneMappingExposure = 1.05;
-    scene = new THREE.Scene(); scene.background = new THREE.Color(0x17181a); scene.fog = new THREE.Fog(0x17181a, 60, 220);
-    camera = new THREE.PerspectiveCamera(45, 1, 0.1, 400); cible = new THREE.Vector3(0, 1.5, 0);
-    // Éclairage d'atelier : lumière douce du plafond + une lampe chaude qui fait des ombres
-    scene.add(new THREE.HemisphereLight(0xdfe8ff, 0x2a2420, 0.75));
-    var dl = new THREE.DirectionalLight(0xfff1dc, 1.1); dl.position.set(8, 18, 10); dl.castShadow = true;
-    dl.shadow.mapSize.set(2048, 2048); dl.shadow.camera.left = -30; dl.shadow.camera.right = 30; dl.shadow.camera.top = 30; dl.shadow.camera.bottom = -30;
-    dl.shadow.camera.far = 80; dl.shadow.bias = -0.0005; scene.add(dl); lampe = dl;
-    var sol = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.MeshStandardMaterial({ color: 0x8a8a8a, map: texture("beton", 60), roughness: 0.9 }));
-    sol.rotation.x = -Math.PI / 2; sol.receiveShadow = true; scene.add(sol);
-    souris();
-    new ResizeObserver(taille).observe(atelier);
-  }
-  objets.forEach(function (o) { scene.remove(o.groupe); }); objets = [];
-  if (planUtilise()) { construireDepuisPlan(); majAtelier(); taille(); return; }   // phase 2 : l'atelier suit le plan 2D
-  var v = visibles().concat([{ ajout: true, nom: T.ajouter }]);
-  var parEtage = 4, etages = 3, parMeuble = parEtage * etages;
-  var meubles = Math.ceil(v.length / parMeuble), parRangee = 4;   // la ferme grandit : plusieurs rangées de meubles
-  function place(m) { var r = Math.floor(m / parRangee), c = m % parRangee, n = Math.min(parRangee, meubles - r * parRangee); return { x: (c - (n - 1) / 2) * 7.6, z: -r * 5 }; }
-  v.forEach(function (i, n) {
-    var m = Math.floor(n / parMeuble), k = n % parMeuble, etage = Math.floor(k / parEtage), col = k % parEtage, pm = place(m);
-    var x = pm.x + (col - 1.5) * 1.7, y = 0.4 + etage * 1.95, z = pm.z;
-    var g;
-    if (i.ajout) {
-      g = new THREE.Group();
-      var b = new THREE.Mesh(new THREE.BoxGeometry(1.3, 1.35, 1.0), new THREE.MeshLambertMaterial({ color: 0xE8590C, transparent: true, opacity: 0.25 }));
-      b.position.y = 0.68; g.add(b); var s = texteSprite("+", "#fff", true); s.position.set(0, 0.68, 0.55); s.scale.set(2.2, 0.42, 1); g.add(s);
-      g.position.set(x, y, z); scene.add(g); objets.push({ groupe: g, cible: b, i: i });
-    } else {
-      poserImprimante(i, x, y, z, 1, 0);
-    }
-  });
-  for (var m = 0; m < meubles; m++) { // étagères
-    var pm = place(m), mat = new THREE.MeshStandardMaterial({ color: 0x2a2c30, roughness: 0.5, metalness: 0.6 });
-    for (var e = 0; e <= etages; e++) { var pl = new THREE.Mesh(new THREE.BoxGeometry(7.0, 0.06, 1.5), mat); pl.position.set(pm.x, 0.37 + e * 1.95, pm.z - 0.05); scene.add(pl); objets.push({ groupe: pl }); }
-    [-3.5, 3.5].forEach(function (dx) { var h = etages * 1.95 + 0.4, mont = new THREE.Mesh(new THREE.BoxGeometry(0.08, h, 1.5), mat); mont.position.set(pm.x + dx, h / 2 + 0.2, pm.z - 0.05); scene.add(mont); objets.push({ groupe: mont }); });
-  }
-  angle.d = Math.max(10, Math.min(meubles, parRangee) * 7.5);
-  cible.set(0, 2.5, -Math.floor((meubles - 1) / parRangee) * 2.5);
-  majAtelier(); taille();
-}
-function placerCamera() {
-  camera.position.set(cible.x + angle.d * Math.sin(angle.t) * Math.sin(angle.p), cible.y + angle.d * Math.cos(angle.p), cible.z + angle.d * Math.cos(angle.t) * Math.sin(angle.p));
-  camera.lookAt(cible); if (rendu) rendu.render(scene, camera);
-}
-function taille() { if (!rendu) return; var w = atelier.clientWidth, h = atelier.clientHeight; if (!w || !h) return; rendu.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); placerCamera(); }
-function souris() {
-  var el = rendu.domElement, bas = null, bouge = false;
-  el.addEventListener("contextmenu", function (e) { e.preventDefault(); });
-  el.addEventListener("mousedown", function (e) { bas = { x: e.clientX, y: e.clientY, b: e.button }; bouge = false; });
-  window.addEventListener("mouseup", function (e) { if (bas && !bouge && bas.b === 0) cliquer(e); bas = null; });
-  window.addEventListener("mousemove", function (e) {
-    if (!bas) return; var dx = e.clientX - bas.x, dy = e.clientY - bas.y; if (Math.abs(dx) + Math.abs(dy) > 3) bouge = true;
-    if (bas.b === 0) { angle.t -= dx * 0.006; angle.p = Math.min(1.5, Math.max(0.25, angle.p - dy * 0.006)); }
-    else { var dr = new THREE.Vector3(Math.cos(angle.t), 0, -Math.sin(angle.t)); cible.addScaledVector(dr, -dx * 0.02); cible.y = Math.max(0.3, cible.y + dy * 0.02); }
-    bas.x = e.clientX; bas.y = e.clientY; placerCamera();
-  });
-  el.addEventListener("wheel", function (e) { e.preventDefault(); angle.d = Math.min(150, Math.max(3, angle.d * (e.deltaY > 0 ? 1.1 : 0.9))); placerCamera(); }, { passive: false });
-}
-function cliquer(e) {
-  var r = rendu.domElement.getBoundingClientRect(), v = new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
-  var ray = new THREE.Raycaster(); ray.setFromCamera(v, camera);
-  var cibles = objets.filter(function (o) { return o.cible; }).map(function (o) { return o.cible; });
-  var t = ray.intersectObjects(cibles)[0]; if (!t) return;
-  var o = objets.filter(function (x) { return x.cible === t.object; })[0]; if (!o) return;
-  if (o.i.ajout) { connecter(); return; }
-  choisie = o.i; ficheAtelier();
-}
-function ficheAtelier() {
-  var f = document.getElementById("fiche"); if (!choisie) { f.style.display = "none"; return; }
-  f.style.display = "block"; remplirFiche(choisie, f);
-  var ac = f.querySelector(".actions");
-  var r = document.createElement("button"); r.textContent = T.retirer; r.onclick = function () { retirees.push(choisie.base); garderRetirees(); choisie = null; dessiner(); }; ac.appendChild(r);
-  var x = document.createElement("button"); x.textContent = T.fermer; x.onclick = function () { choisie = null; ficheAtelier(); }; ac.appendChild(x);
-}
-function majAtelier() {
-  if (!rendu) return;
-  objets.forEach(function (o) {
-    if (!o.nom) return;
-    var c = COUL[o.i.etat.code] || COUL.inconnu;
-    if (o.nom.userData.couleur !== c) {
-      var nv = etiquette(o.i.nom, c); nv.scale.multiplyScalar(o.nom.userData.echelle || 1); nv.userData.echelle = o.nom.userData.echelle;
-      nv.position.copy(o.nom.position); o.groupe.remove(o.nom); o.groupe.add(nv); o.nom = nv;
-      o.led.material.color.set(c); o.led.material.emissive.set(c);
-    }
-    var p = o.i.etat.prog, code = o.i.etat.code;
-    o.piece.scale.y = (code === "impression" || code === "pause" || code === "fini") && p != null ? Math.max(0.001, p * 0.35) : 0.001;
-    o.piece.position.y = o.base0 + o.piece.scale.y / 2;
-    o.piece.visible = o.piece.scale.y > 0.01;
-    o.piece.material.color.setHex(code === "fini" ? 0x3ccf6e : 0x3d8bff);
-    if (code !== "impression") { o.tete.position.x = o.forme === "tetes" ? -0.15 : 0; o.tete.position.z = 0.02; }  // à l'arrêt : la tête ne bouge pas
-  });
-  ficheAtelier(); placerCamera();
-  if (!anime) { anime = true; requestAnimationFrame(animer); }
-}
-function animer() {
-  if (atelier.style.display === "none") { anime = false; return; }
-  horloge += 0.016;
-  var bouge = false;
-  objets.forEach(function (o) {
-    if (!o.tete || o.i.etat.code !== "impression") return;
-    // en impression : la tête va de gauche à droite (et un peu d'avant en arrière)
-    var dx = o.forme === "tetes" ? -0.15 : 0;
-    o.tete.position.x = dx + Math.sin(horloge * 3 + o.phase) * (o.forme === "tetes" ? 0.25 : 0.38);
-    o.tete.position.z = 0.02 + Math.cos(horloge * 1.7 + o.phase) * 0.18;
-    if (o.forme === "ouverte") { var hz = 0.5 + o.piece.scale.y; o.portique.position.y = hz + 0.05; o.tete.position.y = hz; }
-    bouge = true;
-  });
-  placerCamera();
-  if (bouge) requestAnimationFrame(animer); else anime = false;
-}
-
-/* ---------- plan 2D de l'atelier (vu de dessus) ---------- */
-/* On donne les dimensions de la pièce, puis on pose des meubles simples (bureau, table, étagère/armoire,
-   chaise, porte) et ses imprimantes, chacun avec ses propres dimensions en cm. Glisser = déplacer
-   (aimanté tous les 5 cm), bouton « Tourner » = quart de tour. Une imprimante posée sur un meuble est
-   posée dessus en 3D (sur l'étage choisi pour une étagère). Tant que le plan est vide, l'Atelier 3D garde
-   ses étagères automatiques ; dès qu'il y a quelque chose sur le plan, l'Atelier 3D suit le plan.
-   Le plan reste sur cet ordinateur (rien n'est envoyé). */
-var MODELES = {
-  imprimante: { l: 50, p: 50, h: 50 }, bureau: { l: 140, p: 70, h: 75 }, table: { l: 120, p: 80, h: 75 },
-  etagere: { l: 120, p: 50, h: 180, etages: 4 }, chaise: { l: 50, p: 50, h: 90 }, porte: { l: 90, p: 10, h: 210 }
-};
-var planGlisse = false;
-var plan = { piece: { l: 500, p: 400 }, objets: [] }, planChoix = null, planSvg = null;
-try { var pl0 = JSON.parse(localStorage.getItem("aps_plan") || "null"); if (pl0 && pl0.piece && Array.isArray(pl0.objets)) plan = pl0; } catch (e) {}
-function garderPlan() { try { localStorage.setItem("aps_plan", JSON.stringify(plan)); } catch (e) {} deja3d = false; }
-function planUtilise() { return plan.objets.length > 0; }
-function emprise(o) { return o.rot % 180 ? { l: o.p, p: o.l } : { l: o.l, p: o.p }; }
-function borner(o) { var e = emprise(o); o.x = Math.min(plan.piece.l - e.l / 2, Math.max(e.l / 2, o.x)); o.y = Math.min(plan.piece.p - e.p / 2, Math.max(e.p / 2, o.y)); }
-function nouvelId() { return "o" + Date.now().toString(36) + Math.floor(Math.random() * 1e4); }
-function ajouterObjet(type, base) {
-  var m = MODELES[type], o = { id: nouvelId(), type: type, x: plan.piece.l / 2, y: plan.piece.p / 2, l: m.l, p: m.p, h: m.h, rot: 0 };
-  if (m.etages) o.etages = m.etages;
-  if (type === "imprimante") { o.base = base || ""; o.niveau = 0; }
-  borner(o); plan.objets.push(o); planChoix = o.id; garderPlan(); dessinerPlan();
-}
-// « Remplir » : des étagères (4 imprimantes par étage) en rangées, dos à dos si demandé, et les imprimantes pas encore placées dessus.
-function remplirPlan(dosADos) {
-  var aPlacer = visibles().filter(function (i) { return !plan.objets.some(function (o) { return o.type === "imprimante" && o.base === i.base; }); });
-  if (!aPlacer.length) { dire(T.planRien); return; }
-  var parEtage = 4, etages = 3, parMeuble = parEtage * etages, nb = Math.ceil(aPlacer.length / parMeuble);
-  var L = 4 * 55 + 10, P = 55, x = 20 + L / 2, y = 20 + P / 2, rangee = 0;
-  for (var m = 0; m < nb; m++) {
-    if (x + L / 2 > plan.piece.l - 20) { x = 20 + L / 2; y += (dosADos && rangee % 2 === 0 ? P : P + 100); rangee++; }
-    var dos = dosADos && rangee % 2 === 1;
-    var et = { id: nouvelId(), type: "etagere", x: x, y: y, l: L, p: P, h: etages * 50 + 20, rot: dos ? 180 : 0, etages: etages };
-    plan.objets.push(et);
-    for (var k = 0; k < parMeuble && aPlacer.length; k++) {
-      var i = aPlacer.shift(), col = k % parEtage;
-      plan.objets.push({ id: nouvelId(), type: "imprimante", base: i.base, x: x + (col - 1.5) * 55, y: y, l: 45, p: 45, h: 45, rot: et.rot, niveau: Math.floor(k / parEtage) });
-    }
-    x += L + 30;
-  }
-  plan.piece.l = Math.max(plan.piece.l, Math.ceil(x)); plan.piece.p = Math.max(plan.piece.p, Math.ceil(y + P / 2 + 120));
-  garderPlan(); dessinerPlan();
-}
-// Le meuble sous une imprimante (le plus haut qui contient son centre).
-function support(o) {
-  var s = null;
-  plan.objets.forEach(function (m) {
-    if (m === o || m.type === "imprimante" || m.type === "chaise" || m.type === "porte") return;
-    var e = emprise(m); if (Math.abs(o.x - m.x) <= e.l / 2 && Math.abs(o.y - m.y) <= e.p / 2 && (!s || m.h > s.h)) s = m;
-  });
-  return s;
-}
-function hauteurPose(o) {
-  var s = support(o); if (!s) return 0;
-  if (s.type === "etagere") { var n = Math.max(1, s.etages || 1), pas = s.h / n; return Math.min(n - 1, Math.max(0, o.niveau || 0)) * pas + 3; }
-  return s.h;
-}
-function imprimanteDe(o) { return liste.filter(function (i) { return i.base === o.base; })[0]; }
-function svgEl(n, a, p) { var e = document.createElementNS("http://www.w3.org/2000/svg", n); for (var k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
-function dessinerPlan() {
-  var zone = document.getElementById("planZone"); zone.innerHTML = "";
-  var L = plan.piece.l, P = plan.piece.p, marge = 30;
-  var svg = planSvg = svgEl("svg", { viewBox: (-marge) + " " + (-marge) + " " + (L + 2 * marge) + " " + (P + 2 * marge), preserveAspectRatio: "xMidYMid meet" }, zone);
-  svgEl("rect", { x: 0, y: 0, width: L, height: P, fill: "#2b2824", stroke: "#bdb7ad", "stroke-width": 6 }, svg);
-  for (var gx = 50; gx < L; gx += 50) svgEl("line", { x1: gx, y1: 0, x2: gx, y2: P, stroke: gx % 100 ? "#2c2c2c" : "#333", "stroke-width": 1 }, svg);
-  for (var gy = 50; gy < P; gy += 50) svgEl("line", { x1: 0, y1: gy, x2: L, y2: gy, stroke: gy % 100 ? "#2c2c2c" : "#333", "stroke-width": 1 }, svg);
-  var cote = svgEl("text", { x: L / 2, y: -10, fill: "#999", "font-size": 14, "text-anchor": "middle" }, svg); cote.textContent = (L / 100).toFixed(2) + " m";
-  cote = svgEl("text", { x: -10, y: P / 2, fill: "#999", "font-size": 14, "text-anchor": "middle", transform: "rotate(-90 " + (-10) + " " + P / 2 + ")" }, svg); cote.textContent = (P / 100).toFixed(2) + " m";
-  var ordre = { porte: 0, table: 1, bureau: 1, etagere: 1, chaise: 2, imprimante: 3 };
-  plan.objets.slice().sort(function (a, b) { return ordre[a.type] - ordre[b.type]; }).forEach(function (o) {
-    var e = emprise(o), g = svgEl("g", { "class": "obj", transform: "translate(" + o.x + "," + o.y + ")" }, svg), sel = o.id === planChoix;
-    var bord = sel ? "#E8590C" : "#777", ep = sel ? 3 : 1.5, x0 = -e.l / 2, y0 = -e.p / 2;
-    if (o.type === "imprimante") {
-      var i = imprimanteDe(o), c = i ? (COUL[i.etat.code] || COUL.inconnu) : "#cfcfcf";
-      // vue de dessus selon la silhouette : ouverte (cadre + plateau), fermée (capot vitré), bobines (boîte en plus), plusieurs têtes
-      var forme = silhouette(i ? i.nom : ""), ferme = forme !== "ouverte";
-      svgEl("rect", { x: x0, y: y0, width: e.l, height: e.p, rx: 3, fill: ferme ? "#2b2d31" : "#26282b", stroke: sel ? "#E8590C" : c, "stroke-width": sel ? 3 : 2 }, g);
-      if (ferme) svgEl("rect", { x: x0 + e.l * 0.1, y: y0 + e.p * 0.1, width: e.l * 0.8, height: e.p * 0.8, rx: 2, fill: "#3a4651", opacity: 0.55 }, g);
-      else { svgEl("rect", { x: x0 + e.l * 0.15, y: y0 + e.p * 0.12, width: e.l * 0.7, height: e.p * 0.76, fill: "#1b1b1b" }, g);
-             svgEl("rect", { x: x0 + 2, y: y0 + e.p * 0.3, width: e.l - 4, height: 3, fill: "#9a9fa5" }, g); }
-      if (forme === "couleurs") [0, 1, 2, 3].forEach(function (k) { svgEl("circle", { cx: x0 + e.l * (0.2 + k * 0.2), cy: y0 + e.p * 0.22, r: Math.max(2, e.l * 0.07), fill: ["#E8590C", "#3d8bff", "#3ccf6e", "#eeeeee"][k] }, g); });
-      if (forme === "tetes") [0, 1].forEach(function (k) { svgEl("rect", { x: x0 + e.l * (0.3 + k * 0.25), y: y0 + e.p * 0.28, width: e.l * 0.12, height: e.p * 0.12, fill: k ? "#3d8bff" : "#E8590C" }, g); });
-      else if (forme !== "couleurs") svgEl("rect", { x: x0 + e.l * 0.44, y: y0 + e.p * 0.25, width: e.l * 0.12, height: e.p * 0.12, fill: "#E8590C" }, g);
-      svgEl("circle", { cx: x0 + 6, cy: y0 + e.p - 6, r: 3.5, fill: c }, g);   // témoin d'état
-      // nom sous l'imprimante, raccourci à sa largeur (jamais sur l'imprimante d'à côté)
-      var fs = Math.max(7, Math.min(11, e.l / 5)), maxc = Math.max(3, Math.floor(e.l / (fs * 0.58)));
-      var nm = i ? i.nom : "?"; if (nm.length > maxc) nm = nm.slice(0, maxc - 1) + "\u2026";
-      var t = svgEl("text", { x: 0, y: y0 + e.p + fs + 1, fill: c, "font-size": fs, "text-anchor": "middle", "font-weight": "600" }, g); t.textContent = nm;
-      if (o.niveau) { var nv = svgEl("text", { x: x0 + 3, y: y0 + 11, fill: "#aaa", "font-size": 9 }, g); nv.textContent = "\u00e9t. " + (o.niveau + 1); }
-    } else if (o.type === "chaise") {
-      svgEl("rect", { x: x0, y: y0, width: e.l, height: e.p, rx: 8, fill: "#3a3a3a", stroke: bord, "stroke-width": ep }, g);
-      var dos = { 0: [x0, y0 + e.p - 7, e.l, 7], 90: [x0, y0, 7, e.p], 180: [x0, y0, e.l, 7], 270: [x0 + e.l - 7, y0, 7, e.p] }[o.rot % 360];
-      svgEl("rect", { x: dos[0], y: dos[1], width: dos[2], height: dos[3], fill: "#555" }, g);
-    } else if (o.type === "porte") {
-      svgEl("rect", { x: x0, y: y0, width: e.l, height: e.p, fill: "#5a4a32", stroke: bord, "stroke-width": ep }, g);
-    } else {
-      svgEl("rect", { x: x0, y: y0, width: e.l, height: e.p, rx: o.type === "etagere" ? 1 : 3, fill: o.type === "etagere" ? "#2e3034" : "#6b4f36", stroke: bord, "stroke-width": ep }, g);
-      if (o.type !== "etagere") svgEl("rect", { x: x0 + 3, y: y0 + 3, width: e.l - 6, height: e.p - 6, rx: 2, fill: "none", stroke: "#86664a", "stroke-width": 1 }, g);
-      if (o.type === "etagere") for (var k = 1; k < 4; k++) svgEl("line", { x1: x0 + 4, y1: y0 + e.p * k / 4, x2: x0 + e.l - 4, y2: y0 + e.p * k / 4, stroke: "#444", "stroke-width": 1 }, g);
-      var lb = svgEl("text", { x: 0, y: y0 + 14, fill: "#888", "font-size": 11, "text-anchor": "middle" }, g); lb.textContent = o.nom || T.types[o.type];
-    }
-    g.addEventListener("mousedown", function (ev) { ev.stopPropagation(); planChoix = o.id; glisser(ev, o); });
-  });
-  svg.addEventListener("mousedown", function () { planChoix = null; dessinerPlan(); });
-  outilsPlan();
-}
-function versPlan(ev) { var pt = planSvg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY; return pt.matrixTransform(planSvg.getScreenCTM().inverse()); }
-function glisser(ev, o) {
-  if (ev.button !== 0) { dessinerPlan(); return; }
-  planGlisse = true;
-  var dep = versPlan(ev), x0 = o.x, y0 = o.y, bouge = false;
-  // Une étagère, une table ou un bureau emmène les imprimantes posées dessus.
-  var dessus = o.type === "imprimante" ? [] : plan.objets.filter(function (m) { return m.type === "imprimante" && support(m) === o; }).map(function (m) { return { m: m, x: m.x, y: m.y }; });
-  function mv(e) {
-    var p = versPlan(e), dx = Math.round((p.x - dep.x) / 5) * 5, dy = Math.round((p.y - dep.y) / 5) * 5;
-    if (dx || dy) bouge = true;
-    o.x = x0 + dx; o.y = y0 + dy; borner(o);
-    dessus.forEach(function (d) { d.m.x = d.x + (o.x - x0); d.m.y = d.y + (o.y - y0); borner(d.m); });
-    dessinerPlan();
-  }
-  function up() { planGlisse = false; window.removeEventListener("mousemove", mv); window.removeEventListener("mouseup", up); if (bouge) garderPlan(); dessinerPlan(); }
-  window.addEventListener("mousemove", mv); window.addEventListener("mouseup", up);
-  dessinerPlan();
-}
-function outilsPlan() {
-  var z = document.getElementById("planOutils"); z.innerHTML = "";
-  function h(t) { var e = document.createElement("h4"); e.textContent = t; z.appendChild(e); }
-  function champ(txt, val, min, max, change, pas) {
-    var l = document.createElement("label"), s = document.createElement("span"), i = document.createElement("input");
-    s.textContent = txt; i.type = "number"; i.min = min; i.max = max; i.step = pas || 5; i.value = val;
-    i.onchange = function () { var v = Math.round(Number(i.value)); if (isNaN(v)) return; change(Math.min(max, Math.max(min, v))); garderPlan(); dessinerPlan(); };
-    l.appendChild(s); l.appendChild(i); z.appendChild(l); return i;
-  }
-  function bouton(t, f, parent, cls) { var b = document.createElement("button"); b.textContent = t; if (cls) b.className = cls; b.onclick = f; (parent || z).appendChild(b); return b; }
-  function ligne() { var d = document.createElement("div"); d.className = "ligne"; z.appendChild(d); return d; }
-  h(T.piece);
-  champ(T.longueur, plan.piece.l, 100, 5000, function (v) { plan.piece.l = v; plan.objets.forEach(borner); });
-  champ(T.largeur, plan.piece.p, 100, 5000, function (v) { plan.piece.p = v; plan.objets.forEach(borner); });
-  h(T.ajouterObj);
-  var l1 = ligne();
-  ["bureau", "table", "etagere", "chaise", "porte"].forEach(function (t) { bouton("+ " + T.types[t], function () { ajouterObjet(t); }, l1); });
-  var restantes = visibles().filter(function (i) { return !plan.objets.some(function (o) { return o.type === "imprimante" && o.base === i.base; }); });
-  h(T.aPlacer + " (" + restantes.length + ")");
-  var l2 = ligne();
-  restantes.forEach(function (i) { bouton("+ " + i.nom, function () { ajouterObjet("imprimante", i.base); }, l2); });
-  if (restantes.length) {
-    var l3 = ligne();
-    bouton(T.remplir, function () { remplirPlan(false); }, l3); bouton(T.remplirDos, function () { remplirPlan(true); }, l3);
-  }
-  var o = plan.objets.filter(function (x) { return x.id === planChoix; })[0];
-  if (o) {
-    h(o.type === "imprimante" ? T.types.imprimante : T.types[o.type]);
-    if (o.type !== "imprimante") {
-      var ln = document.createElement("label"), sn = document.createElement("span"), inom = document.createElement("input");
-      sn.textContent = T.nomObj; inom.type = "text"; inom.maxLength = 30; inom.value = o.nom || "";
-      inom.onchange = function () { o.nom = inom.value.trim(); garderPlan(); dessinerPlan(); };
-      ln.appendChild(sn); ln.appendChild(inom); z.appendChild(ln);
-    } else {
-      var ls = document.createElement("label"), ss = document.createElement("span"), sel = document.createElement("select");
-      ss.textContent = T.laquelle; visibles().forEach(function (i) { var op = document.createElement("option"); op.value = i.base; op.textContent = i.nom; sel.appendChild(op); });
-      sel.value = o.base; sel.onchange = function () { o.base = sel.value; garderPlan(); dessinerPlan(); };
-      ls.appendChild(ss); ls.appendChild(sel); z.appendChild(ls);
-    }
-    champ(T.dimL, o.l, 10, 2000, function (v) { o.l = v; borner(o); });
-    champ(T.dimP, o.p, 5, 2000, function (v) { o.p = v; borner(o); });
-    champ(T.dimH, o.h, 5, 400, function (v) { o.h = v; });
-    if (o.type === "etagere") champ(T.etages, o.etages || 1, 1, 10, function (v) { o.etages = v; }, 1);
-    var s = o.type === "imprimante" ? support(o) : null;
-    if (s && s.type === "etagere") champ(T.niveau, (o.niveau || 0) + 1, 1, s.etages || 1, function (v) { o.niveau = v - 1; }, 1);
-    if (o.type === "imprimante") { var n = document.createElement("div"); n.className = "note"; n.textContent = s ? T.poseSur + " " + (s.nom || T.types[s.type]) : T.auSol; z.appendChild(n); }
-    var l4 = ligne();
-    bouton(T.tourner, function () { o.rot = (o.rot + 90) % 360; borner(o); garderPlan(); dessinerPlan(); }, l4);
-    bouton(T.dupliquer, function () { var c = JSON.parse(JSON.stringify(o)); c.id = nouvelId(); c.x += 20; c.y += 20; borner(c); plan.objets.push(c); planChoix = c.id; garderPlan(); dessinerPlan(); }, l4);
-    bouton(T.supprimer, function () { plan.objets = plan.objets.filter(function (x) { return x !== o; }); planChoix = null; garderPlan(); dessinerPlan(); }, l4, "danger");
-  }
-  h(T.planTitre);
-  var l5 = ligne();
-  bouton(T.voir3d, function () { mode = "atelier"; try { localStorage.setItem("aps_vue", mode); } catch (e) {} afficher(); }, l5);
-  bouton(T.effacer, function () { if (plan.objets.length && confirm(T.confEffacer)) { plan.objets = []; planChoix = null; garderPlan(); dessinerPlan(); } }, l5, "danger");
-  var note = document.createElement("div"); note.className = "note"; note.textContent = T.notePlan; z.appendChild(note);
-}
-
-/* L'atelier 3D construit d'après le plan (1 m = 2,6 unités : une imprimante de 50 cm fait la taille du modèle). */
-var K = 2.6 / 100;
-function meuble3D(o) {
-  var g = new THREE.Group(), e = emprise(o), L = e.l * K, P = e.p * K, H = o.h * K;
-  var bois = o.type === "etagere" ? new THREE.MeshStandardMaterial({ color: 0x2a2c30, roughness: 0.5, metalness: 0.6 })
-           : new THREE.MeshStandardMaterial({ color: 0xffffff, map: texture("bois", 1), roughness: 0.7 });
-  function boite(w, h, d, x, y, z, m) { var b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m || bois); b.position.set(x, y, z); b.castShadow = true; b.receiveShadow = true; g.add(b); return b; }
-  if (o.type === "bureau" || o.type === "table") {
-    boite(L, 0.08, P, 0, H - 0.04, 0);
-    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (c) { boite(0.08, H - 0.08, 0.08, c[0] * (L / 2 - 0.08), (H - 0.08) / 2, c[1] * (P / 2 - 0.08)); });
-  } else if (o.type === "etagere") {
-    var n = Math.max(1, o.etages || 1), pas = H / n;
-    for (var k = 0; k <= n; k++) boite(L, 0.06, P, 0, Math.min(H, k * pas) + 0.03, 0);
-    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (c) { boite(0.07, H, 0.07, c[0] * (L / 2 - 0.04), H / 2, c[1] * (P / 2 - 0.04)); });
-  } else if (o.type === "chaise") {
-    var assise = 0.45 * 100 * K; boite(L, 0.07, P, 0, assise, 0, new THREE.MeshStandardMaterial({ color: 0x2f3136, roughness: 0.8 }));
-    var dz = { 0: [0, P / 2], 90: [-L / 2, 0], 180: [0, -P / 2], 270: [L / 2, 0] }[o.rot % 360];
-    boite(dz[0] ? 0.07 : L, H - assise, dz[0] ? P : 0.07, dz[0], assise + (H - assise) / 2, dz[1], new THREE.MeshStandardMaterial({ color: 0x3a3d44, roughness: 0.8 }));
-    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (c) { boite(0.05, assise, 0.05, c[0] * (L / 2 - 0.05), assise / 2, c[1] * (P / 2 - 0.05)); });
-  } else boite(L, H, P, 0, H / 2, 0);
-  if (o.nom) { var s = texteSprite(o.nom, "#bbbbbb"); s.position.set(0, H + 0.3, 0); g.add(s); }
-  return g;
-}
-function construireDepuisPlan() {
-  var L = plan.piece.l * K, P = plan.piece.p * K, x0 = -L / 2, z0 = -P / 2;
-  var sol = new THREE.Mesh(new THREE.BoxGeometry(L, 0.04, P), new THREE.MeshStandardMaterial({ color: 0xffffff, map: texture("parquet", Math.max(1, Math.round(L / 6))), roughness: 0.75 }));
-  sol.position.set(0, 0.02, 0); sol.receiveShadow = true; scene.add(sol); objets.push({ groupe: sol });
-  // Murs façon maquette : deux murs pleins au fond (comme une maison de poupée), deux murets devant pour voir dedans
-  var murMat = new THREE.MeshStandardMaterial({ color: 0xffffff, map: texture("mur", 2), roughness: 0.95 });
-  var hm = 2.5 * 100 * K;
-  [[L, 0, -P / 2, hm], [P, 1, -L / 2, hm], [L, 0, P / 2, 0.25], [P, 1, L / 2, 0.25]].forEach(function (m) {
-    var w = new THREE.Mesh(new THREE.BoxGeometry(m[1] ? 0.12 : m[0] + 0.12, m[3], m[1] ? m[0] : 0.12), murMat);
-    w.position.set(m[1] ? m[2] : 0, m[3] / 2, m[1] ? 0 : m[2]); w.receiveShadow = true; w.castShadow = m[3] > 1; scene.add(w); objets.push({ groupe: w });
-  });
-  var places = {};
-  plan.objets.forEach(function (o) {
-    var x = x0 + o.x * K, z = z0 + o.y * K;
-    if (o.type !== "imprimante") { var g = meuble3D(o); g.position.set(x, 0, z); scene.add(g); objets.push({ groupe: g }); return; }
-    var i = imprimanteDe(o); if (!i || retirees.indexOf(i.base) >= 0 || places[i.base]) return;
-    places[i.base] = true;
-    var s = Math.max(0.3, Math.min(3, Math.max(o.l, o.p) / 50));
-    poserImprimante(i, x, hauteurPose(o) * K, z, s, -o.rot * Math.PI / 180);
-  });
-  // Les imprimantes pas encore placées sur le plan attendent devant la pièce.
-  visibles().filter(function (i) { return !places[i.base]; }).forEach(function (i, n) {
-    poserImprimante(i, x0 + 0.9 + n * 1.7, 0, P / 2 + 1.6, 1, 0);
-  });
-  // « + » au coin de la pièce pour connecter une autre imprimante
-  var ga = new THREE.Group(), b = new THREE.Mesh(new THREE.BoxGeometry(1.3, 1.35, 1.0), new THREE.MeshLambertMaterial({ color: 0xE8590C, transparent: true, opacity: 0.25 }));
-  b.position.y = 0.68; ga.add(b); var sp = texteSprite("+", "#fff", true); sp.position.set(0, 0.68, 0.55); sp.scale.set(2.2, 0.42, 1); ga.add(sp);
-  ga.position.set(x0 - 1.2, 0, z0 + 0.8); scene.add(ga); objets.push({ groupe: ga, cible: b, i: { ajout: true, nom: T.ajouter } });
-  angle.d = Math.max(9, Math.max(L, P) * 0.95); cible.set(0, 1.2, 0);
-}
-
 /* ---------- navigation ---------- */
 // Une seule imprimante : sa page d'origine (Klipper, Creality…) avec seulement « + Connecter une imprimante » en haut.
 // À partir de 2 : la ferme (Atelier 3D par défaut, ou Grille).
@@ -818,11 +318,10 @@ function dessiner() {
   if (simple) return;
   if (vue.style.display === "block") return;
   if (mode === "grille") dessinerGrille();
-  else if (mode === "plan") { var a = document.activeElement; if (!planGlisse && !(a && document.getElementById("planOutils").contains(a) && a.tagName !== "BUTTON")) dessinerPlan(); }
   else { var cle = visibles().map(function (i) { return i.base; }).join("|"); if (!deja3d || cle !== dessiner.cle) { dessiner.cle = cle; construireAtelier(); deja3d = true; } else majAtelier(); }
 }
 function boutonsVues(visible) {
-  ["bGrille", "b3d", "bPlan", "bFerme"].forEach(function (id) { document.getElementById(id).style.display = visible ? "" : "none"; });
+  ["bGrille", "b3d", "bFerme"].forEach(function (id) { document.getElementById(id).style.display = visible ? "" : "none"; });
 }
 function afficher() {
   simple = liste.length <= 1;
@@ -830,15 +329,13 @@ function afficher() {
   vue.src = "about:blank"; vue.style.display = "none";
   grille.style.display = mode === "grille" ? "" : "none";
   atelier.style.display = mode === "atelier" ? "block" : "none";
-  document.getElementById("plan").style.display = mode === "plan" ? "flex" : "none";
   retour.style.display = "none"; titre.textContent = T.titre; boutonsVues(true);
   document.getElementById("bGrille").className = mode === "grille" ? "actif" : "";
   document.getElementById("b3d").className = mode === "atelier" ? "actif" : "";
-  document.getElementById("bPlan").className = mode === "plan" ? "actif" : "";
   deja3d = false; dessiner();
 }
 function ouvrir(i, seule) {
-  grille.style.display = "none"; atelier.style.display = "none"; document.getElementById("plan").style.display = "none";
+  grille.style.display = "none"; atelier.style.display = "none";
   vue.style.display = "block"; vue.src = i.url;
   retour.style.display = seule ? "none" : ""; titre.textContent = i.nom; boutonsVues(false);
   document.getElementById("bFenetre").style.display = "";
@@ -857,8 +354,6 @@ document.getElementById("aide3d").textContent = T.aide3d;
 document.getElementById("bGrille").onclick = function () { mode = "grille"; try { localStorage.setItem("aps_vue", mode); } catch (e) {} afficher(); };
 document.getElementById("b3d").onclick = function () { mode = "atelier"; try { localStorage.setItem("aps_vue", mode); } catch (e) {} afficher(); };
 document.getElementById("bConnecter").onclick = connecter;
-document.getElementById("bPlan").textContent = T.planBouton;
-document.getElementById("bPlan").onclick = function () { mode = "plan"; try { localStorage.setItem("aps_vue", mode); } catch (e) {} afficher(); };
 document.getElementById("bFerme").onclick = function () { envoyer({ aps: "fenetre", url: location.href, titre: T.titre }); };
 document.getElementById("bFenetre").onclick = function () { if (courante) envoyer({ aps: "fenetre", url: courante.url, titre: courante.nom }); };
 retour.onclick = function () { courante = null; document.getElementById("bFenetre").style.display = "none"; afficher(); };

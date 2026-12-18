@@ -1,5 +1,6 @@
 //#include "slic3r/Utils/Serial.hpp"
 #include "Tab.hpp"
+#include <wx/wrapsizer.h>
 #include "slic3r/GUI/APslicerTheme.hpp"
 #include "PresetHints.hpp"
 #include "libslic3r/IMEXHelpers.hpp"
@@ -10226,7 +10227,30 @@ bool Page::activate_group(size_t i, ConfigOptionMode mode, std::function<void()>
     if (group->custom_ctrl)
         group->custom_ctrl->set_option_state_registry(&static_cast<Tab*>(m_tab_owner)->option_state_registry());
     m_visibility_applied = false;
-    m_vsizer->Add(group->sizer, 0, wxEXPAND | (group->is_legend_line() ? (wxLEFT|wxTOP) : wxALL), m_parent->FromDIP(5)); // ORCA use less margin on parameters section
+    // APslicer : sur un écran large, les groupes se rangent en colonnes (sauf ceux qui prennent toute la largeur)
+    bool pleine_largeur = group->is_legend_line();
+    for (const Line& l : group->get_lines())
+        if (l.full_width || l.widget) pleine_largeur = true;
+    const int largeur = pleine_largeur ? 0 : aps_largeur_colonne();
+    if (largeur <= 0) {
+        m_aps_rangee = nullptr;
+        m_vsizer->Add(group->sizer, 0, wxEXPAND | (group->is_legend_line() ? (wxLEFT|wxTOP) : wxALL), m_parent->FromDIP(5)); // une seule colonne
+    } else {
+        if (m_aps_rangee == nullptr) {
+            m_aps_rangee = new wxWrapSizer(wxHORIZONTAL);
+            m_vsizer->Add(m_aps_rangee, 0, wxEXPAND);
+        }
+        group->sizer->SetMinSize(wxSize(largeur, -1));
+        m_aps_colonnes.push_back(group->sizer);
+        m_aps_rangee->Add(group->sizer, 0, wxALL, m_parent->FromDIP(5));
+    }
+    if (!m_aps_suivi_taille) {
+        m_aps_suivi_taille = true;
+        m_parent->Bind(wxEVT_SIZE, [wp = std::weak_ptr<Page>(shared_from_this())](wxSizeEvent& e) {
+            e.Skip();
+            if (auto page = wp.lock()) page->aps_ajuster_colonnes();
+        });
+    }
     group->update_visibility(mode);
 #if HIDE_FIRST_SPLIT_LINE
     // BBS: no line spliter for first group
@@ -10257,10 +10281,32 @@ bool Page::build_step(ConfigOptionMode mode)
 
 void Page::clear()
 {
+    m_aps_rangee = nullptr; // APslicer : la zone est vidée avec les groupes
+    m_aps_colonnes.clear();
     for (auto group : m_optgroups)
         group->clear();
     m_page_title = NULL;
     m_visibility_applied = false;
+}
+
+// APslicer : largeur d une colonne de réglages (0 = une seule colonne, comme avant)
+int Page::aps_largeur_colonne() const
+{
+    const int w = m_parent->GetClientSize().GetWidth() - m_parent->FromDIP(24);
+    const int colonnes = w >= m_parent->FromDIP(1560) ? 3 : (w >= m_parent->FromDIP(1000) ? 2 : 1);
+    if (colonnes < 2) return 0;
+    return w / colonnes - m_parent->FromDIP(10);
+}
+
+// APslicer : la fenêtre change de taille : les colonnes suivent (seulement pour la page affichée)
+void Page::aps_ajuster_colonnes()
+{
+    if (m_aps_rangee == nullptr || m_aps_colonnes.empty()) return;
+    const int largeur = aps_largeur_colonne();
+    const int voulue  = largeur > 0 ? largeur : m_parent->GetClientSize().GetWidth() - m_parent->FromDIP(24);
+    if (voulue <= 0 || m_aps_colonnes.front()->GetMinSize().GetWidth() == voulue) return;
+    for (wxSizer* s : m_aps_colonnes) s->SetMinSize(wxSize(voulue, -1));
+    m_parent->CallAfter([w = m_parent]() { w->Layout(); w->FitInside(); });
 }
 
 void Page::msw_rescale()
