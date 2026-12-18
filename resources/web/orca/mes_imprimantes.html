@@ -19,11 +19,11 @@
   button { background: #3a3a3a; color: #fff; border: 0; border-radius: 6px; padding: 7px 12px; cursor: pointer; font-size: 13px; }
   button:hover { background: #4a4a4a; }
   button.actif { background: #E8590C; }
-  button.danger { background: #8a2b2b; }
-  button.danger:hover { background: #a33; }
+  button.danger { background: #8a5a12; }
+  button.danger:hover { background: #a86e16; }
   button:disabled { opacity: .4; cursor: default; }
   #grille { flex: 1; overflow: auto; padding: 16px; display: grid; gap: 16px;
-            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); align-content: start; }
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); grid-auto-rows: max-content; align-content: start; }
   .carte { background: #2a2a2a; border: 2px solid transparent; border-radius: 10px; overflow: hidden; }
   .carte:hover { border-color: #555; }
   .image { height: 140px; background: #111; display: flex; align-items: center; justify-content: center; color: #777; font-size: 40px; cursor: pointer; position: relative; }
@@ -32,11 +32,11 @@
   .nom { font-weight: 600; font-size: 15px; word-break: break-word; }
   .info { color: #aaa; font-size: 12px; margin-top: 3px; word-break: break-all; }
   .etat { display: inline-block; border-radius: 4px; font-size: 11px; padding: 2px 7px; margin-top: 6px; background: #444; }
-  .e-impression { background: #2f8f46; } .e-pause { background: #c47a0c; } .e-libre { background: #446; }
-  .e-horsligne { background: #555; color: #bbb; } .e-erreur { background: #a33; }
+  .e-impression { background: #2b6fd6; } .e-fini { background: #2f8f46; } .e-pause { background: #c47a0c; } .e-libre { background: #4a4a4a; }
+  .e-horsligne { background: #333; color: #999; } .e-erreur { background: #b08a00; }
   .temps { display: flex; gap: 14px; font-size: 13px; margin-top: 8px; color: #ddd; }
   .prog { height: 6px; background: #444; border-radius: 3px; margin-top: 8px; overflow: hidden; }
-  .prog div { height: 100%; background: #2f8f46; width: 0; }
+  .prog div { height: 100%; background: #2b6fd6; width: 0; }
   .fichier { font-size: 12px; color: #aaa; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .actions { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
   .ajout { border: 2px dashed #555; border-radius: 10px; display: flex; align-items: center; justify-content: center; min-height: 200px; cursor: pointer; color: #aaa; font-size: 15px; }
@@ -55,6 +55,8 @@
     <b id="titre"></b>
     <button id="bGrille" class="actif"></button>
     <button id="b3d"></button>
+    <button id="bFerme"></button>
+    <button id="bFenetre" style="display:none"></button>
     <span class="espace"></span>
     <button id="bConnecter"></button>
   </div>
@@ -68,21 +70,23 @@ var fr = (navigator.language || "").toLowerCase().indexOf("fr") === 0;
 var T = fr ? {
   titre: "Mes imprimantes", retour: "\u2190 Toutes mes imprimantes", grille: "Grille", atelier: "Atelier 3D",
   connecter: "+ Connecter une imprimante", ajouter: "+ Connecter une imprimante", actuelle: "sur le plateau",
-  impression: "En impression", pause: "En pause", libre: "Libre", horsligne: "Hors ligne", erreur: "Erreur", inconnu: "\u00c9tat inconnu",
+  impression: "En impression", fini: "Termin\u00e9", pause: "En pause", libre: "Libre", horsligne: "Hors ligne", erreur: "Erreur", inconnu: "\u00c9tat inconnu",
   buse: "Buse", plateau: "Plateau", ouvrir: "Ouvrir (contr\u00f4les, cam\u00e9ra)", bpause: "Pause", reprendre: "Reprendre", arreter: "Arr\u00eater",
   confArret: "Arr\u00eater l'impression de \u00ab %s \u00bb ?\nL'imprimante fait sa proc\u00e9dure d'arr\u00eat normale (sur la plupart des machines, la t\u00eate se l\u00e8ve et le chauffage s'arr\u00eate).",
   envoye: "Commande envoy\u00e9e", echec: "L'imprimante n'a pas r\u00e9pondu", retirer: "Retirer de l'atelier", remettre: "Afficher les imprimantes retir\u00e9es",
   aide3d: "Clic gauche + glisser : tourner \u00b7 molette : zoom \u00b7 clic droit + glisser : d\u00e9placer \u00b7 clic sur une imprimante : sa fiche",
-  fermer: "Fermer", vide: "Aucune imprimante connect\u00e9e pour l'instant."
+  fermer: "Fermer", vide: "Aucune imprimante connect\u00e9e pour l'instant.", fenetre: "Ouvrir dans une fen\u00eatre", fermeFenetre: "Ferme dans une fen\u00eatre",
+  type: { moonraker: "Klipper", octoprint: "OctoPrint", creality: "Creality" }, duree: "Temps d'impression", adresse: "Adresse"
 } : {
   titre: "My printers", retour: "\u2190 All my printers", grille: "Grid", atelier: "3D workshop",
   connecter: "+ Connect a printer", ajouter: "+ Connect a printer", actuelle: "on the plate",
-  impression: "Printing", pause: "Paused", libre: "Idle", horsligne: "Offline", erreur: "Error", inconnu: "Unknown state",
+  impression: "Printing", fini: "Finished", pause: "Paused", libre: "Idle", horsligne: "Offline", erreur: "Error", inconnu: "Unknown state",
   buse: "Nozzle", plateau: "Bed", ouvrir: "Open (controls, camera)", bpause: "Pause", reprendre: "Resume", arreter: "Stop",
   confArret: "Stop the print on \u00ab %s \u00bb?\nThe printer runs its normal stop procedure (on most machines the head lifts and heating stops).",
   envoye: "Command sent", echec: "The printer did not answer", retirer: "Remove from the workshop", remettre: "Show removed printers",
   aide3d: "Left drag: rotate \u00b7 wheel: zoom \u00b7 right drag: pan \u00b7 click a printer: its card",
-  fermer: "Close", vide: "No printer connected yet."
+  fermer: "Close", vide: "No printer connected yet.", fenetre: "Open in a window", fermeFenetre: "Farm in a window",
+  type: { moonraker: "Klipper", octoprint: "OctoPrint", creality: "Creality" }, duree: "Print time", adresse: "Address"
 };
 
 /* ---------- le pont vers APslicer ---------- */
@@ -124,7 +128,7 @@ function lireReseau(i) {
         if (r.statut !== 200 || !d || !d.result) return suivant();
         i.api = e;
         var s = d.result.status, ps = s.print_stats || {}, st = ps.state;
-        return { code: st === "printing" ? "impression" : st === "paused" ? "pause" : st === "error" ? "erreur" : "libre",
+        return { code: st === "printing" ? "impression" : st === "paused" ? "pause" : st === "error" ? "erreur" : st === "complete" ? "fini" : "libre", duree: ps.print_duration,
                  buse: s.extruder && s.extruder.temperature, buseC: s.extruder && s.extruder.target,
                  plateau: s.heater_bed && s.heater_bed.temperature, plateauC: s.heater_bed && s.heater_bed.target,
                  prog: s.display_status ? s.display_status.progress : null, fichier: ps.filename };
@@ -137,7 +141,9 @@ function lireReseau(i) {
       i.api = e;
       return requete("GET", e.b + "/api/job", null, h).then(function (r2) {
         var j = json(r2) || {}, st = (j.state || "").toLowerCase(), t = p.temperature || {};
-        return { code: st.indexOf("printing") === 0 ? "impression" : st.indexOf("paus") === 0 ? "pause" : st.indexOf("error") === 0 ? "erreur" : "libre",
+        var fini = j.progress && j.progress.completion >= 100;
+        return { code: st.indexOf("printing") === 0 ? "impression" : st.indexOf("paus") === 0 ? "pause" : st.indexOf("error") === 0 ? "erreur" : fini ? "fini" : "libre",
+                 duree: j.progress && j.progress.printTime,
                  buse: t.tool0 && t.tool0.actual, buseC: t.tool0 && t.tool0.target, plateau: t.bed && t.bed.actual, plateauC: t.bed && t.bed.target,
                  prog: j.progress && j.progress.completion != null ? j.progress.completion / 100 : null, fichier: j.job && j.job.file && j.job.file.name };
       });
@@ -162,6 +168,8 @@ function brancherCreality(i) {
     if (d.printFileName != null) e.fichier = String(d.printFileName).split("/").pop();
     if (d.state != null) e.code = +d.state === 1 ? "impression" : +d.state === 5 ? "pause" : "libre";
     if (e.code === "libre" && e.prog > 0 && e.prog < 1) e.code = "impression"; // progression en cours : elle imprime
+    if (e.code === "libre" && e.prog >= 1) e.code = "fini";
+    if (d.printJobTime != null) e.duree = +d.printJobTime;
     i.etat = e; dessiner();
   };
   i.ws.onclose = function () { i.ws = null; i.etat = { code: "horsligne" }; dessiner(); };
@@ -201,26 +209,33 @@ function deg(v, c) { return v == null || isNaN(v) ? "\u2013" : Math.round(v) + "
 /* ---------- vue Grille ---------- */
 var grille = document.getElementById("grille"), vue = document.getElementById("vue"), atelier = document.getElementById("atelier");
 var retour = document.getElementById("retour"), titre = document.getElementById("titre");
-var mode = "grille";
-try { mode = localStorage.getItem("aps_vue") || "grille"; } catch (e) {}
+var mode = "atelier";
+try { mode = localStorage.getItem("aps_vue") || "atelier"; } catch (e) {}
 
 function boutonsActions(i, zone) {
   var e = i.etat.code;
   function b(t, cls, quoi, actif) { var x = document.createElement("button"); x.textContent = t; if (cls) x.className = cls; x.disabled = !actif; x.onclick = function (ev) { ev.stopPropagation(); action(i, quoi); }; zone.appendChild(x); }
   var o = document.createElement("button"); o.textContent = T.ouvrir; o.onclick = function (ev) { ev.stopPropagation(); ouvrir(i); }; zone.appendChild(o);
+  var w = document.createElement("button"); w.textContent = T.fenetre; w.onclick = function (ev) { ev.stopPropagation(); envoyer({ aps: "fenetre", url: i.url, titre: i.nom }); }; zone.appendChild(w);
   if (e === "pause") b(T.reprendre, "", "reprendre", true); else b(T.bpause, "", "pause", e === "impression");
   b(T.arreter, "danger", "arreter", e === "impression" || e === "pause");
 }
+function hms(sec) { if (sec == null || isNaN(sec)) return "\u2013"; sec = Math.round(sec); var h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60); return (h ? h + " h " : "") + m + " min"; }
 function remplirFiche(i, zone) {
   zone.innerHTML = "";
   var n = document.createElement("div"); n.className = "nom"; n.textContent = i.nom; zone.appendChild(n);
-  var a = document.createElement("div"); a.className = "info"; a.textContent = hote(i) + (i.actuelle === "1" ? " \u00b7 " + T.actuelle : ""); zone.appendChild(a);
+  var a = document.createElement("div"); a.className = "info";
+  a.textContent = T.adresse + " : " + hote(i) + (i.api || i.type === "creality" ? " \u00b7 " + T.type[i.type === "creality" ? "creality" : i.api.t] : "") + (i.actuelle === "1" ? " \u00b7 " + T.actuelle : "");
+  zone.appendChild(a);
   var e = i.etat, st = document.createElement("span"); st.className = "etat e-" + e.code; st.textContent = T[e.code] || T.inconnu; zone.appendChild(st);
   var t = document.createElement("div"); t.className = "temps"; t.textContent = T.buse + " " + deg(e.buse, e.buseC) + "   " + T.plateau + " " + deg(e.plateau, e.plateauC); zone.appendChild(t);
-  if (e.prog != null && (e.code === "impression" || e.code === "pause")) {
-    var p = document.createElement("div"); p.className = "prog"; var pi = document.createElement("div"); pi.style.width = Math.round(e.prog * 100) + "%"; p.appendChild(pi); zone.appendChild(p);
+  if (e.prog != null && (e.code === "impression" || e.code === "pause" || e.code === "fini")) {
+    var p = document.createElement("div"); p.className = "prog"; var pi = document.createElement("div"); pi.style.width = Math.round(e.prog * 100) + "%";
+    if (e.code === "fini") pi.style.background = "#2f8f46";
+    p.appendChild(pi); zone.appendChild(p);
     var f = document.createElement("div"); f.className = "fichier"; f.textContent = Math.round(e.prog * 100) + " %" + (e.fichier ? " \u00b7 " + e.fichier : ""); zone.appendChild(f);
   }
+  if (e.duree != null) { var d = document.createElement("div"); d.className = "fichier"; d.textContent = T.duree + " : " + hms(e.duree); zone.appendChild(d); }
   var ac = document.createElement("div"); ac.className = "actions"; boutonsActions(i, ac); zone.appendChild(ac);
 }
 function dessinerGrille() {
@@ -240,60 +255,75 @@ function dessinerGrille() {
 }
 
 /* ---------- vue Atelier 3D ---------- */
-var scene, camera, rendu, objets = [], choisie = null, angle = { t: 0.3, p: 1.2, d: 14 }, cible;
-function texteSprite(txt, sansFond) {
+/* Les imprimantes sont dessinées par APslicer (aucun modèle téléchargé, donc aucun souci de droits) :
+   cadre, plateau, portique, tête qui fait des allers-retours quand elle imprime, pièce qui monte avec la
+   progression, bobine. Le nom est écrit dessous : blanc = libre, bleu = en impression, vert = terminé,
+   orange = en pause, gris = hors ligne, jaune = erreur. */
+var scene, camera, rendu, objets = [], choisie = null, angle = { t: 0.3, p: 1.2, d: 14 }, cible, horloge = 0, anime = false;
+var COUL = { libre: "#ffffff", impression: "#3d8bff", fini: "#3ccf6e", pause: "#ff9f1a", horsligne: "#8a8a8a", erreur: "#e0b400", inconnu: "#cfcfcf" };
+function texteSprite(txt, couleur, sansFond) {
   var c = document.createElement("canvas"); c.width = 512; c.height = 96; var g = c.getContext("2d");
-  if (!sansFond) { g.fillStyle = "rgba(0,0,0,0.55)"; g.fillRect(0, 0, 512, 96); } g.fillStyle = "#fff"; g.font = (sansFond ? "bold 90px" : "bold 40px") + " Segoe UI, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
+  if (!sansFond) { g.fillStyle = "rgba(0,0,0,0.6)"; g.fillRect(0, 0, 512, 96); }
+  g.fillStyle = couleur || "#fff"; g.font = (sansFond ? "bold 90px" : "bold 40px") + " Segoe UI, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
   g.fillText(txt.length > 22 ? txt.slice(0, 21) + "\u2026" : txt, 256, 48);
   var s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false }));
-  s.scale.set(1.6, 0.3, 1); return s;
+  s.scale.set(1.6, 0.3, 1); s.userData = { txt: txt, couleur: couleur }; return s;
 }
-function couleurEtat(code) { return { impression: 0x2f8f46, pause: 0xc47a0c, libre: 0x334466, erreur: 0xaa3333, horsligne: 0x333333 }[code] || 0x333333; }
+function imprimante3D() {
+  var g = new THREE.Group(), noir = new THREE.MeshLambertMaterial({ color: 0x2b2b2b }), alu = new THREE.MeshLambertMaterial({ color: 0x9a9a9a });
+  function boite(w, h, d, m, x, y, z) { var b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, y, z); g.add(b); return b; }
+  boite(1.3, 0.12, 1.0, noir, 0, 0.06, 0);                       // socle
+  boite(0.07, 1.25, 0.07, alu, -0.6, 0.7, -0.1); boite(0.07, 1.25, 0.07, alu, 0.6, 0.7, -0.1); // montants
+  boite(1.27, 0.07, 0.07, alu, 0, 1.33, -0.1);                   // traverse du haut
+  var plateau = boite(0.95, 0.04, 0.8, new THREE.MeshLambertMaterial({ color: 0x1d1d1d }), 0, 0.16, 0.05);
+  var portique = boite(1.2, 0.06, 0.06, alu, 0, 0.55, -0.1);     // axe X
+  var tete = boite(0.18, 0.2, 0.18, new THREE.MeshLambertMaterial({ color: 0xE8590C }), 0, 0.5, -0.02);
+  var piece = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 1, 24), new THREE.MeshLambertMaterial({ color: 0x3d8bff }));
+  piece.position.set(0, 0.18, 0.05); piece.scale.y = 0.001; g.add(piece);
+  var bobine = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.12, 24), new THREE.MeshLambertMaterial({ color: 0x3ccf6e }));
+  bobine.rotation.z = Math.PI / 2; bobine.position.set(0.75, 1.15, -0.1); g.add(bobine);
+  return { groupe: g, tete: tete, portique: portique, piece: piece, cible: boite(1.35, 1.4, 1.05, new THREE.MeshBasicMaterial({ visible: false }), 0, 0.7, 0) };
+}
 function construireAtelier() {
   if (typeof THREE === "undefined") return;
   if (!rendu) {
     rendu = new THREE.WebGLRenderer({ antialias: true }); atelier.appendChild(rendu.domElement);
     scene = new THREE.Scene(); scene.background = new THREE.Color(0x1b1b1b);
-    camera = new THREE.PerspectiveCamera(50, 1, 0.1, 200); cible = new THREE.Vector3(0, 1.5, 0);
+    camera = new THREE.PerspectiveCamera(50, 1, 0.1, 400); cible = new THREE.Vector3(0, 1.5, 0);
     scene.add(new THREE.HemisphereLight(0xffffff, 0x333333, 0.9));
     var dl = new THREE.DirectionalLight(0xffffff, 0.6); dl.position.set(5, 10, 7); scene.add(dl);
-    var sol = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.MeshLambertMaterial({ color: 0x2a2a2a })); sol.rotation.x = -Math.PI / 2; scene.add(sol);
+    var sol = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.MeshLambertMaterial({ color: 0x2a2a2a })); sol.rotation.x = -Math.PI / 2; scene.add(sol);
     souris();
     new ResizeObserver(taille).observe(atelier);
   }
   objets.forEach(function (o) { scene.remove(o.groupe); }); objets = [];
   var v = visibles().concat([{ ajout: true, nom: T.ajouter }]);
   var parEtage = 4, etages = 3, parMeuble = parEtage * etages;
-  var meubles = Math.ceil(v.length / parMeuble);
+  var meubles = Math.ceil(v.length / parMeuble), parRangee = 4;   // la ferme grandit : plusieurs rangées de meubles
+  function place(m) { var r = Math.floor(m / parRangee), c = m % parRangee, n = Math.min(parRangee, meubles - r * parRangee); return { x: (c - (n - 1) / 2) * 7.6, z: -r * 5 }; }
   v.forEach(function (i, n) {
-    var m = Math.floor(n / parMeuble), k = n % parMeuble, etage = Math.floor(k / parEtage), col = k % parEtage;
-    var x = (m - (meubles - 1) / 2) * 7.2 + (col - 1.5) * 1.7, y = 0.4 + etage * 1.55, z = 0;
-    var g = new THREE.Group(); g.position.set(x, y, z);
+    var m = Math.floor(n / parMeuble), k = n % parMeuble, etage = Math.floor(k / parEtage), col = k % parEtage, pm = place(m);
+    var x = pm.x + (col - 1.5) * 1.7, y = 0.4 + etage * 1.95, z = pm.z;
+    var g;
     if (i.ajout) {
-      var b = new THREE.Mesh(new THREE.BoxGeometry(1.3, 1.2, 1.1), new THREE.MeshLambertMaterial({ color: 0xE8590C, transparent: true, opacity: 0.25 }));
-      b.position.y = 0.6; g.add(b); var s = texteSprite("+", true); s.position.set(0, 0.6, 0.6); s.scale.set(2.2, 0.42, 1); g.add(s);
-      objets.push({ groupe: g, cible: b, i: i });
+      g = new THREE.Group();
+      var b = new THREE.Mesh(new THREE.BoxGeometry(1.3, 1.35, 1.0), new THREE.MeshLambertMaterial({ color: 0xE8590C, transparent: true, opacity: 0.25 }));
+      b.position.y = 0.68; g.add(b); var s = texteSprite("+", "#fff", true); s.position.set(0, 0.68, 0.55); s.scale.set(2.2, 0.42, 1); g.add(s);
+      g.position.set(x, y, z); scene.add(g); objets.push({ groupe: g, cible: b, i: i });
     } else {
-      var corps = new THREE.Mesh(new THREE.BoxGeometry(1.3, 1.2, 1.1), new THREE.MeshLambertMaterial({ color: 0x3a3a3a }));
-      corps.position.y = 0.6; g.add(corps);
-      var ecran = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 0.8), new THREE.MeshBasicMaterial({ color: couleurEtat(i.etat.code) }));
-      ecran.position.set(0, 0.62, 0.56); g.add(ecran);
-      var barre = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 0.08), new THREE.MeshBasicMaterial({ color: 0x7CFC9A }));
-      barre.position.set(0, 0.14, 0.565); g.add(barre);
-      var p = i.etat.prog != null && (i.etat.code === "impression" || i.etat.code === "pause") ? Math.max(0.02, i.etat.prog) : 0;
-      barre.scale.x = p || 0.0001; barre.position.x = -0.5 + p / 2;
-      var nom = texteSprite(i.nom); nom.position.set(0, 1.42, 0.3); g.add(nom);
-      objets.push({ groupe: g, cible: corps, ecran: ecran, i: i });
+      var im = imprimante3D(); g = im.groupe; g.position.set(x, y, z);
+      var nom = texteSprite(i.nom, COUL[i.etat.code]); nom.position.set(0, -0.12, 0.6); g.add(nom);
+      scene.add(g); objets.push({ groupe: g, cible: im.cible, tete: im.tete, portique: im.portique, piece: im.piece, nom: nom, i: i, phase: Math.random() * 6 });
     }
-    scene.add(g);
   });
   for (var m = 0; m < meubles; m++) { // étagères
-    var cx = (m - (meubles - 1) / 2) * 7.2, mat = new THREE.MeshLambertMaterial({ color: 0x151515 });
-    for (var e = 0; e <= etages; e++) { var pl = new THREE.Mesh(new THREE.BoxGeometry(7.0, 0.06, 1.5), mat); pl.position.set(cx, 0.37 + e * 1.55, -0.1); scene.add(pl); objets.push({ groupe: pl }); }
-    [-3.5, 3.5].forEach(function (dx) { var mont = new THREE.Mesh(new THREE.BoxGeometry(0.08, etages * 1.55 + 0.4, 1.5), mat); mont.position.set(cx + dx, (etages * 1.55 + 0.4) / 2 + 0.2, -0.1); scene.add(mont); objets.push({ groupe: mont }); });
+    var pm = place(m), mat = new THREE.MeshLambertMaterial({ color: 0x151515 });
+    for (var e = 0; e <= etages; e++) { var pl = new THREE.Mesh(new THREE.BoxGeometry(7.0, 0.06, 1.5), mat); pl.position.set(pm.x, 0.37 + e * 1.95, pm.z - 0.05); scene.add(pl); objets.push({ groupe: pl }); }
+    [-3.5, 3.5].forEach(function (dx) { var h = etages * 1.95 + 0.4, mont = new THREE.Mesh(new THREE.BoxGeometry(0.08, h, 1.5), mat); mont.position.set(pm.x + dx, h / 2 + 0.2, pm.z - 0.05); scene.add(mont); objets.push({ groupe: mont }); });
   }
-  angle.d = Math.max(9, meubles * 7);
-  placerCamera(); taille();
+  angle.d = Math.max(10, Math.min(meubles, parRangee) * 7.5);
+  cible.set(0, 2.5, -Math.floor((meubles - 1) / parRangee) * 2.5);
+  majAtelier(); taille();
 }
 function placerCamera() {
   camera.position.set(cible.x + angle.d * Math.sin(angle.t) * Math.sin(angle.p), cible.y + angle.d * Math.cos(angle.p), cible.z + angle.d * Math.cos(angle.t) * Math.sin(angle.p));
@@ -311,7 +341,7 @@ function souris() {
     else { var dr = new THREE.Vector3(Math.cos(angle.t), 0, -Math.sin(angle.t)); cible.addScaledVector(dr, -dx * 0.02); cible.y = Math.max(0.3, cible.y + dy * 0.02); }
     bas.x = e.clientX; bas.y = e.clientY; placerCamera();
   });
-  el.addEventListener("wheel", function (e) { e.preventDefault(); angle.d = Math.min(60, Math.max(3, angle.d * (e.deltaY > 0 ? 1.1 : 0.9))); placerCamera(); }, { passive: false });
+  el.addEventListener("wheel", function (e) { e.preventDefault(); angle.d = Math.min(150, Math.max(3, angle.d * (e.deltaY > 0 ? 1.1 : 0.9))); placerCamera(); }, { passive: false });
 }
 function cliquer(e) {
   var r = rendu.domElement.getBoundingClientRect(), v = new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
@@ -332,43 +362,81 @@ function ficheAtelier() {
 function majAtelier() {
   if (!rendu) return;
   objets.forEach(function (o) {
-    if (!o.ecran) return; o.ecran.material.color.setHex(couleurEtat(o.i.etat.code));
+    if (!o.nom) return;
+    var c = COUL[o.i.etat.code] || COUL.inconnu;
+    if (o.nom.userData.couleur !== c) { var nv = texteSprite(o.i.nom, c); nv.position.copy(o.nom.position); o.groupe.remove(o.nom); o.groupe.add(nv); o.nom = nv; }
+    var p = o.i.etat.prog, code = o.i.etat.code;
+    o.piece.scale.y = (code === "impression" || code === "pause" || code === "fini") && p != null ? Math.max(0.001, p * 0.35) : 0.001;
+    o.piece.position.y = 0.18 + o.piece.scale.y / 2;
+    o.piece.visible = o.piece.scale.y > 0.01;
+    o.piece.material.color.setHex(code === "fini" ? 0x3ccf6e : 0x3d8bff);
   });
   ficheAtelier(); placerCamera();
+  if (!anime) { anime = true; requestAnimationFrame(animer); }
+}
+function animer() {
+  if (atelier.style.display === "none") { anime = false; return; }
+  horloge += 0.016;
+  var bouge = false;
+  objets.forEach(function (o) {
+    if (!o.tete) return;
+    if (o.i.etat.code === "impression") { // la tête fait des allers-retours et le portique suit la hauteur de la pièce
+      o.tete.position.x = Math.sin(horloge * 3 + o.phase) * 0.38; o.tete.position.z = -0.02 + Math.cos(horloge * 1.7 + o.phase) * 0.2;
+      var hz = 0.5 + o.piece.scale.y; o.portique.position.y = hz + 0.05; o.tete.position.y = hz; bouge = true;
+    }
+  });
+  placerCamera();
+  if (bouge) requestAnimationFrame(animer); else anime = false;
 }
 
 /* ---------- navigation ---------- */
-var deja3d = false;
+// Une seule imprimante : sa page d'origine (Klipper, Creality…) avec seulement « + Connecter une imprimante » en haut.
+// À partir de 2 : la ferme (Atelier 3D par défaut, ou Grille).
+var deja3d = false, simple = false;
 function dessiner() {
+  simple = visibles().length <= 1 && liste.length <= 1;
+  if (simple) return;
   if (vue.style.display === "block") return;
   if (mode === "grille") dessinerGrille();
   else { if (!deja3d || objets.filter(function (o) { return o.i; }).length !== visibles().length + 1) { construireAtelier(); deja3d = true; } else majAtelier(); }
 }
+function boutonsVues(visible) {
+  ["bGrille", "b3d", "bFerme"].forEach(function (id) { document.getElementById(id).style.display = visible ? "" : "none"; });
+}
 function afficher() {
+  simple = liste.length <= 1;
+  if (simple && liste.length === 1) { ouvrir(liste[0], true); return; }
   vue.src = "about:blank"; vue.style.display = "none";
   grille.style.display = mode === "grille" ? "" : "none";
   atelier.style.display = mode === "grille" ? "none" : "block";
-  retour.style.display = "none"; titre.textContent = T.titre;
+  retour.style.display = "none"; titre.textContent = T.titre; boutonsVues(true);
   document.getElementById("bGrille").className = mode === "grille" ? "actif" : "";
   document.getElementById("b3d").className = mode === "grille" ? "" : "actif";
   deja3d = false; dessiner();
 }
-function ouvrir(i) {
+function ouvrir(i, seule) {
   grille.style.display = "none"; atelier.style.display = "none";
   vue.style.display = "block"; vue.src = i.url;
-  retour.style.display = ""; titre.textContent = i.nom;
+  retour.style.display = seule ? "none" : ""; titre.textContent = i.nom; boutonsVues(false);
+  document.getElementById("bFenetre").style.display = "";
+  courante = i;
 }
+var courante = null;
 function connecter() { if (!envoyer({ aps: "connecter" })) dire(T.echec); }
 
 retour.textContent = T.retour;
 document.getElementById("bGrille").textContent = T.grille;
 document.getElementById("b3d").textContent = T.atelier;
 document.getElementById("bConnecter").textContent = T.connecter;
+document.getElementById("bFerme").textContent = T.fermeFenetre;
+document.getElementById("bFenetre").textContent = T.fenetre;
 document.getElementById("aide3d").textContent = T.aide3d;
 document.getElementById("bGrille").onclick = function () { mode = "grille"; try { localStorage.setItem("aps_vue", mode); } catch (e) {} afficher(); };
 document.getElementById("b3d").onclick = function () { mode = "atelier"; try { localStorage.setItem("aps_vue", mode); } catch (e) {} afficher(); };
 document.getElementById("bConnecter").onclick = connecter;
-retour.onclick = afficher;
+document.getElementById("bFerme").onclick = function () { envoyer({ aps: "fenetre", url: location.href, titre: T.titre }); };
+document.getElementById("bFenetre").onclick = function () { if (courante) envoyer({ aps: "fenetre", url: courante.url, titre: courante.nom }); };
+retour.onclick = function () { courante = null; document.getElementById("bFenetre").style.display = "none"; afficher(); };
 afficher();
 actualiser();
 setInterval(function () { if (vue.style.display !== "block") actualiser(); }, 4000);

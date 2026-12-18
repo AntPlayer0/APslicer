@@ -539,7 +539,7 @@ def appliquer(patch):
 
     # « Imprimante modifiée » plus complète (tête, macros Klipper, mécanique, « Autre » + précision, notes) : nouvelles chaînes
     patch('src/slic3r/GUI/WebGuideDialog.cpp', [
-        (re.compile(r'(        \{"aps_step", _u8L\("Step %s of %s"\)\},\n)(?!        \{"aps_hotend")'),
+        (re.compile(r'(        \{"aps_step", _u8L\("Step %s of %s"\)\},\n)(?!        \{"aps_other")'),
          r'\1        {"aps_other", _u8L("Other")},\n'
          r'        {"aps_details", _u8L("Details or exact reference (optional, for \"Other\"):")},\n'
          r'        {"aps_hotend", _u8L("Hotend (print head)")},\n'

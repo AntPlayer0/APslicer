@@ -8,6 +8,8 @@
 //   {"aps":"http","id":N,"methode":"GET"|"POST","url":"http://…","corps":"…","entetes":{"X-Api-Key":"…"}}
 //     -> réponse : window.apsReponse(N, statut_http, "corps")  (statut 0 = injoignable)
 //   {"aps":"connecter"} -> ouvre la fenêtre de connexion de l'imprimante (adresse Wi-Fi + adresse câble)
+//   {"aps":"fenetre","url":"…","titre":"…"} -> ouvre la page dans une fenêtre à part (à poser sur un 2e écran) ;
+//     seulement les pages d'APslicer (file:// dans ses ressources) et les adresses du réseau local
 // Seules les adresses http(s) du réseau local sont acceptées (10.x, 172.16-31.x, 192.168.x, 169.254.x,
 // .local, noms sans point) : une page ne peut pas faire envoyer de requêtes vers Internet.
 
@@ -16,10 +18,16 @@
 #include "MainFrame.hpp"
 #include "PhysicalPrinterDialog.hpp"
 #include "slic3r/Utils/Http.hpp"
+#include "Widgets/WebView.hpp"
+#include "libslic3r/Utils.hpp"
+
+#include <wx/frame.h>
+#include <wx/sizer.h>
 
 #include <wx/webview.h>
 
 #include <boost/algorithm/string/predicate.hpp>
+#include <boost/filesystem.hpp>
 #include <nlohmann/json.hpp>
 
 #include <functional>
@@ -44,6 +52,26 @@ inline bool apslicer_adresse_locale(const std::string& url)
     return boost::iends_with(hote, ".local") || boost::iends_with(hote, ".lan") || hote.find('.') == std::string::npos;
 }
 
+bool apslicer_pont(std::function<wxWebView*()> navigateur, const wxString& texte, const std::shared_ptr<bool>& vivant);
+
+// Une fenêtre à part avec sa propre page (et son propre pont)
+inline void apslicer_fenetre(const std::string& url, const std::string& titre)
+{
+    auto* f = new wxFrame(nullptr, wxID_ANY, from_u8(titre.empty() ? std::string("APslicer") : "APslicer - " + titre), wxDefaultPosition,
+                          wxSize(1100, 760));
+    f->SetIcon(wxGetApp().mainframe ? wxGetApp().mainframe->GetIcon() : wxNullIcon);
+    auto* s = new wxBoxSizer(wxVERTICAL);
+    wxWebView* w = WebView::CreateWebView(f, from_u8(url));
+    if (w == nullptr) { f->Destroy(); return; }
+    auto vivant = std::make_shared<bool>(true);
+    w->Bind(wxEVT_WEBVIEW_SCRIPT_MESSAGE_RECEIVED, [w, vivant](wxWebViewEvent& e) { apslicer_pont([w]() { return w; }, e.GetString(), vivant); });
+    w->Bind(wxEVT_WEBVIEW_NEWWINDOW, [](wxWebViewEvent& e) { if (!e.GetURL().empty()) wxLaunchDefaultBrowser(e.GetURL()); e.Veto(); });
+    f->Bind(wxEVT_CLOSE_WINDOW, [vivant, f](wxCloseEvent&) { *vivant = false; f->Destroy(); });
+    s->Add(w, 1, wxEXPAND);
+    f->SetSizer(s);
+    f->Show();
+}
+
 // Traite un message du pont. Retourne true s'il était pour APslicer (sinon la page de l'imprimante le reçoit).
 // navigateur() rend le navigateur actuel de l'onglet (il peut être recréé pendant une requête).
 inline bool apslicer_pont(std::function<wxWebView*()> navigateur, const wxString& texte, const std::shared_ptr<bool>& vivant)
@@ -59,6 +87,15 @@ inline bool apslicer_pont(std::function<wxWebView*()> navigateur, const wxString
             if (dlg.ShowModal() == wxID_OK && wxGetApp().mainframe)
                 wxGetApp().mainframe->load_printer_url();
         });
+        return true;
+    }
+    if (quoi == "fenetre") {
+        const std::string url   = j.value("url", "");
+        const std::string titre = j.value("titre", "");
+        // une page d'APslicer (resources/web/orca) ou une imprimante du réseau local, rien d'autre
+        const bool page_aps = boost::istarts_with(url, "file:") && boost::icontains(url, "/web/orca/");
+        if (page_aps || apslicer_adresse_locale(url))
+            wxGetApp().CallAfter([url, titre]() { apslicer_fenetre(url, titre); });
         return true;
     }
     if (quoi != "http") return true;

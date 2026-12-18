@@ -92,6 +92,11 @@ def appliquer_pont(patch):
 
 def appliquer(patch):
     appliquer_pont(patch)
+    # l'icône Wi-Fi au-dessus de l'imprimante disparaît : on connecte les imprimantes dans l'onglet Appareil
+    patch('src/slic3r/GUI/Plater.cpp', [
+        ('    m_printer_connect->Show(!isBBL);\n', '    m_printer_connect->Show(false); // APslicer : connexion dans l onglet Appareil\n'),
+        ('        p->m_printer_connect->Show(!use_printer_agents);\n', '        p->m_printer_connect->Show(false); // APslicer : connexion dans l onglet Appareil\n'),
+    ])
     appliquer_ip_locale(patch)
     appliquer_camera(patch)
     patch('src/slic3r/GUI/PhysicalPrinterDialog.cpp', [
