@@ -6,7 +6,7 @@ name: APslicer - publier la version
 on:
   # APslicer 2 : chaque version de test réussie (compilation, tests, découpe de toutes les imprimantes) met à jour le brouillon
   workflow_run:
-    workflows: ["Build all", "APslicer 2 - version de test Windows (rapide)"]
+    workflows: ["Build all", "APslicer - construction Windows"]
     types: [completed]
     branches: [main, apslicer-2]
   # À la main : publier une compilation déjà terminée (numéro de la compilation "Build all")
@@ -29,7 +29,7 @@ jobs:
       github.repository != 'OrcaSlicer/OrcaSlicer' && (github.event_name == 'workflow_dispatch' ||
       (github.event.workflow_run.conclusion == 'success' &&
        ((github.event.workflow_run.name == 'Build all' && github.event.workflow_run.head_branch == 'main') ||
-        (github.event.workflow_run.name == 'APslicer 2 - version de test Windows (rapide)' && github.event.workflow_run.head_branch == 'apslicer-2'))))
+        (github.event.workflow_run.name == 'APslicer - construction Windows' && (github.event.workflow_run.head_branch == 'apslicer-2' || github.event.workflow_run.head_branch == 'main')))))
     runs-on: ubuntu-24.04
     env:
       RUN_ID: ${{ github.event.workflow_run.id || inputs.run_id }}
@@ -63,13 +63,17 @@ jobs:
           find art -maxdepth 1 -mindepth 1 -type d | while read d; do
             # nom clair : APslicer_<version>_Windows_x64_portable.zip (sans le numéro de version d'Orca)
             n=$(basename "$d" | sed 's/OrcaSlicer/APslicer/g; s/_V[0-9][0-9.]*\(-dev\)\?//; s/^APslicer_/APslicer_'"$(cat apslicer/VERSION)"'_/')
-            # APslicer 2 : Windows seulement
-            if [ "${{ github.event.workflow_run.head_branch || github.ref_name }}" = "apslicer-2" ]; then case "$n" in *Windows*) ;; *) continue;; esac; fi
+            # Windows seulement pour l'instant (version officielle et version de test)
+            case "$n" in *Windows*) ;; *) continue;; esac
             case "$n" in *profile_validator*|*profile-validator*|PDB|*system_cache*|*sweep*|*debug*|*Debug*|*test*|*fingerprint*) continue;; esac
             # Version portable : dossier data_dir vide, pour que les reglages restent a cote du logiciel
             case "$n" in *Windows*portable*) mkdir -p "$d/data_dir" && touch "$d/data_dir/.garder";; esac
             (cd "$d" && zip -qr "../../out/$n.zip" .)
           done
+          # Version officielle : une copie au nom fixe, pour le bouton « Télécharger » du README (lien qui ne change jamais)
+          if [ "${{ github.event.workflow_run.head_branch || github.ref_name }}" = "main" ]; then
+            for f in out/*_Windows_x64_portable.zip; do [ -f "$f" ] && cp "$f" out/APslicer_Windows_x64_portable.zip; done
+          fi
           ls -la out
 
       - name: Publier
@@ -81,7 +85,12 @@ jobs:
           # Si la version existe déjà (créée à la main sur GitHub), on y ajoute les fichiers.
           # version déjà là (publiée ou brouillon) : on remplace les fichiers et le texte
           # un brouillon n'a pas toujours le bon nom d'étiquette : on le cherche aussi par son titre, et on ne garde que le plus récent
-          IDS=$(gh api "repos/${{ github.repository }}/releases" --jq ".[] | select(.tag_name==\"v$V\" or (.draft and (.name | startswith(\"APslicer $V\")))) | .id")
+          if [ "${{ github.event.workflow_run.head_branch || github.ref_name }}" = "main" ]; then
+            # version officielle : seulement une version déjà publiée avec cette étiquette (jamais le brouillon de test)
+            IDS=$(gh api "repos/${{ github.repository }}/releases" --jq ".[] | select(.tag_name==\"v$V\" and (.draft | not)) | .id")
+          else
+            IDS=$(gh api "repos/${{ github.repository }}/releases" --jq ".[] | select(.draft and (.name | startswith(\"APslicer $V\"))) | .id")
+          fi
           ID=$(echo "$IDS" | head -1)
           for autre in $(echo "$IDS" | tail -n +2); do gh api -X DELETE "repos/${{ github.repository }}/releases/$autre"; done
           if [ -n "$ID" ]; then
@@ -99,10 +108,11 @@ jobs:
             gh api -X PATCH "repos/${{ github.repository }}/releases/$ID" -F body=@notes.md > /dev/null
             exit 0
           fi
-          git tag "v$V" "${{ steps.verif.outputs.sha }}" && git push origin "v$V" || echo "etiquette v$V : deja la ou refusee"
-          # APslicer 2 : brouillon en préversion, Antho le publie lui-même (pas de mise à jour poussée aux utilisateurs de la 1.x)
+          # version de test : brouillon privé, sans étiquette (l'étiquette v$V est réservée à la version officielle)
           if [ "${{ github.event.workflow_run.head_branch || github.ref_name }}" = "apslicer-2" ]; then
-            gh release create "v$V" out/* --verify-tag --draft --prerelease --title "APslicer $V (version de test)" --notes-file apslicer/NOTES_VERSION.md
+            gh release create "test-$V" out/* --draft --prerelease --target "${{ steps.verif.outputs.sha }}" --title "APslicer $V (version de test)" --notes-file apslicer/NOTES_VERSION.md
           else
+            # l'étiquette suit la version officielle (une ancienne étiquette v$V d'un essai est déplacée ici)
+            git tag -f "v$V" "${{ steps.verif.outputs.sha }}" && git push -f origin "v$V" || echo "etiquette v$V : refusee"
             gh release create "v$V" out/* --verify-tag --title "APslicer $V" --notes-file apslicer/NOTES_VERSION.md
           fi

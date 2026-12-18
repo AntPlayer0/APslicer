@@ -1,10 +1,10 @@
-name: APslicer 2 - version de test Windows (rapide)
+name: APslicer - construction Windows
 
-# Lancée à chaque changement du code sur la branche apslicer-2.
-# Seulement Windows x64, sans Linux, Mac, ARM ni tests : une version à essayer vite, pas une version publique.
+# Lancée à chaque changement du code : branche main (version officielle) et apslicer-2 (version de test).
+# Seulement Windows x64 pour l'instant (décision d'Antho, 18/12/2026) : sans Linux, Mac, ARM ni tests.
 on:
   push:
-    branches: [apslicer-2]
+    branches: [main, apslicer-2]
     paths:
       - 'src/**'
       - 'resources/**'

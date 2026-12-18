@@ -7,9 +7,13 @@
 **Le slicer gratuit et libre pour toutes les imprimantes 3D FDM.**
 *The free open-source slicer for every FDM 3D printer.*
 
-[**⬇️ Télécharger APslicer**](https://github.com/AntPlayer0/APslicer/releases/latest) · [Signaler une imprimante manquante](https://github.com/AntPlayer0/APslicer/issues/new?template=imprimante_manquante.yml) · [Signaler un problème](https://github.com/AntPlayer0/APslicer/issues/new/choose)
+[**⬇️ Télécharger APslicer pour Windows**](https://github.com/AntPlayer0/APslicer/releases/latest/download/APslicer_Windows_x64_portable.zip) · [Toutes les versions](https://github.com/AntPlayer0/APslicer/releases/latest) · [Signaler une imprimante manquante](https://github.com/AntPlayer0/APslicer/issues/new?template=imprimante_manquante.yml) · [Signaler un problème](https://github.com/AntPlayer0/APslicer/issues/new/choose)
 
 </div>
+
+> [!IMPORTANT]
+> **Pour installer APslicer, clique sur « ⬇️ Télécharger APslicer pour Windows » ci-dessus, pas sur le bouton vert « Code »** : « Code » ne donne que le code source, pas le logiciel.
+> *To install APslicer, click “⬇️ Télécharger APslicer pour Windows” above, not the green “Code” button (source code only).*
 
 ## Pourquoi APslicer ?
 
@@ -27,8 +31,8 @@
 
 | Système | Comment |
 |---|---|
-| **Windows** | Télécharge le fichier `Windows_portable` de la [dernière version](https://github.com/AntPlayer0/APslicer/releases/latest), décompresse-le, puis lance `APslicer.exe`. |
-| **Linux** | Télécharge le fichier `.AppImage`, clic droit > Propriétés > « Autoriser l'exécution », puis double-clic. |
+| **Windows** | [Télécharge APslicer](https://github.com/AntPlayer0/APslicer/releases/latest/download/APslicer_Windows_x64_portable.zip), décompresse le fichier, puis lance `APslicer.exe`. |
+| **Linux** | Bientôt. |
 | **Mac** | Bientôt. |
 
 Une version Microsoft Store arrive bientôt.

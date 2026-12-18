@@ -2,8 +2,9 @@ name: Build all
 
 on:
   push:
+    # APslicer (18/12/2026) : versions construites pour Windows seulement pour l'instant
+    # (apslicer_windows_rapide.yml) ; « Build all » ne se lance plus tout seul sur main.
     branches:
-     - main
      - release/*
     paths:
      - 'deps/**'

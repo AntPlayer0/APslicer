@@ -1,6 +1,9 @@
-## APslicer 3.1.0 (version de test)
+## APslicer 3.1.0
 
-**Nouveau : la ferme d'imprimantes (onglet Appareil)** — avec **une seule** imprimante, tu gardes sa page habituelle (Klipper, Creality…), avec juste « + Connecter une imprimante » en haut. **À partir de deux**, l'onglet devient une ferme : en **Atelier 3D** (des étagères, une imprimante dessinée par place ; quand elle imprime, la tête fait ses allers-retours et la pièce monte ; on tourne autour à la souris ; plus tu as d'imprimantes, plus l'atelier grandit) ou en **Grille**. Le nom sous chaque imprimante change de couleur : **blanc** = libre, **bleu** = en impression, **vert** = terminé, orange = en pause, gris = hors ligne. Un clic ouvre sa fiche : adresse, type (Klipper, OctoPrint, Creality), températures, progression, fichier, temps d'impression, boutons **Pause**, **Reprendre**, **Arrêter** (l'imprimante fait sa procédure d'arrêt normale : sur la plupart des machines la tête se lève et le chauffage s'arrête), **Ouvrir** (contrôles et caméra) et **Ouvrir dans une fenêtre** pour la poser sur un 2e écran ; « Ferme dans une fenêtre » fait pareil pour toute la ferme. L'imprimante du plateau ne change pas. Les Creality K1/K2 sont en version d'essai.
+> **Pour télécharger : prends le fichier `APslicer_3.1.0_Windows_x64_portable.zip` dans « Assets » ci-dessous** (pas le bouton vert « Code », qui ne contient que le code source). Décompresse-le, puis lance `APslicer.exe`. Pour l'instant, cette version existe pour Windows seulement.
+>
+> **To download: take `APslicer_3.1.0_Windows_x64_portable.zip` under “Assets” below** (not the green “Code” button, which only holds the source code). Windows only for now.
+
 
 **Nouveau : connecter une imprimante en un clic** — comme PrusaSlicer : un bouton **« + Connecter une imprimante »** (adresse Wi-Fi et/ou câble), dans l'onglet Appareil et dans l'atelier. L'ancienne icône Wi-Fi au-dessus de l'imprimante disparaît.
 
@@ -12,9 +15,9 @@
 
 **Supports faciles à enlever pour toutes les imprimantes** — les supports en arbres validés sur la K1 Max (posés seulement sur le plateau, 0,8 mm d'écart sur les côtés, 2 couches d'interface) sont maintenant les supports de toutes les marques. Seule leur forme change, les vitesses restent celles de chaque imprimante.
 
-**Nouveau : la vue « Mur » (par défaut à partir de 2 imprimantes)** — un grand mur de casiers éclairés, une imprimante par casier, comme une vraie ferme : bleu = imprime (la tête bouge), vert = fini, blanc = libre, gris = éteinte, orange = pause, rouge = erreur. Casiers libres avec un « + », rangement en faisant glisser une imprimante dans un autre casier, plusieurs panneaux côte à côte, zoom. **Recherche** en haut : propositions pendant la frappe, Entrée = le mur glisse jusqu'à l'imprimante, qui clignote, puis sa fiche s'ouvre.
+**Nouveau : l'Atelier (onglet Appareil, à partir de 2 imprimantes)** — un grand mur de casiers éclairés avec la vraie image de chaque imprimante, une imprimante par casier, comme une vraie ferme : bleu = imprime (la tête bouge), vert = fini, blanc = libre, gris = éteinte, orange = pause, rouge = erreur. Casiers libres avec un « + », rangement en faisant glisser une imprimante dans un autre casier, plusieurs panneaux côte à côte, zoom. **Recherche** en haut : propositions pendant la frappe, Entrée = le mur glisse jusqu'à l'imprimante, qui clignote, puis sa fiche s'ouvre. Boutons **📷 Caméras**, **⚙ Réglages** (couleur de chaque état, fond, image importée pour une imprimante) et **✦ Créer mon atelier personnalisé**. Avec **une seule** imprimante : sa page habituelle (Klipper, Creality…), sans rien de plus.
 
-**Nouveau : la vue « Surveillance »** — toutes les caméras en même temps avec l'état et les températures ; clic = en grand, « ← Retour » ; « Fenêtre à part » pour un 2e écran.
+**Caméras** — toutes les caméras en même temps avec l'état et les températures ; clic = en grand, « ← Retour » ; « Fenêtre à part » pour un 2e écran.
 
 **« Ouvrir dans OrcaSlicer » depuis Brave ou Chrome** — ouvre de nouveau OrcaSlicer (APslicer ne prend plus ce lien ; il garde ses propres liens apslicer://). Dans l'onglet Modèles d'APslicer, « Ouvrir dans… » s'ouvre toujours dans APslicer.
 
