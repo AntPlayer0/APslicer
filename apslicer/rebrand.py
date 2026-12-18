@@ -130,7 +130,10 @@ patch('CMakeLists.txt', [
     ('set (CPACK_NSIS_INSTALLED_ICON_NAME "orca-slicer.exe")', 'set (CPACK_NSIS_INSTALLED_ICON_NAME "APslicer.exe")'),
     ('set (CPACK_PACKAGE_INSTALL_REGISTRY_KEY "OrcaSlicer")', 'set (CPACK_PACKAGE_INSTALL_REGISTRY_KEY "APslicer")'),
     ('set(CPACK_PACKAGE_EXECUTABLES "orca-slicer;OrcaSlicer")', 'set(CPACK_PACKAGE_EXECUTABLES "APslicer;APslicer")'),
-    ('set(CPACK_CREATE_DESKTOP_LINKS "orca-slicer")', 'set(CPACK_CREATE_DESKTOP_LINKS "APslicer")')])
+    ('set(CPACK_CREATE_DESKTOP_LINKS "orca-slicer")', 'set(CPACK_CREATE_DESKTOP_LINKS "APslicer")'),
+    # installateur Windows : « Installation de APslicer », dossier « APslicer », menu Démarrer « APslicer »
+    ('set (CPACK_PACKAGE_NAME "OrcaSlicer")', 'set (CPACK_PACKAGE_NAME "APslicer")\nset (CPACK_NSIS_PACKAGE_NAME "APslicer")\nset (CPACK_NSIS_DISPLAY_NAME "APslicer")'),
+    ('set (CPACK_PACKAGE_VENDOR "SoftFever")', 'set (CPACK_PACKAGE_VENDOR "AntPlayer")')])
 
 # 3i) tests du sweep : les noms affichés sont ceux d'APslicer
 for f in glob.glob(os.path.join(ROOT, 'tools/mcp/**/*.py'), recursive=True):
