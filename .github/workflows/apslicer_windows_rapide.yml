@@ -1,9 +1,9 @@
 name: APslicer - construction Windows
 
 # Lancée à chaque changement du code : branche main (version officielle) et apslicer-2 (version de test).
-# Windows x64 seulement pour l'instant (décision d'Antho du 18/12/2026, le temps qu'il teste).
-# Pour Linux plus tard : ajouter un job « linux » (build_check_cache.yml, os ubuntu-24.04) et un job « flatpak »
-# (build_flatpak.yml) ; apslicer_publier.yml sait déjà publier l'AppImage et le Flatpak.
+# Windows x64 pour les deux branches. Pour la version officielle (main) aussi : Linux (AppImage + Flatpak,
+# toutes les distributions) et Mac (Apple Silicon + Intel réunis). Linux et Mac sont un bonus : s'ils échouent,
+# la version Windows est publiée quand même (décision d'Antho, 18/12/2026).
 on:
   push:
     branches: [main, apslicer-2]
@@ -35,3 +35,36 @@ jobs:
     secrets: inherit
   # Seulement Windows (décision d'Antho, 18/12/2026) : pas de Linux ni de tests automatiques sur les versions de test,
   # pour qu'elles soient prêtes plus vite. Les tests complets tournent sur la version principale (« Build all »).
+  linux:
+    if: github.repository != 'OrcaSlicer/OrcaSlicer' && github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/build_check_cache.yml
+    with:
+      os: ubuntu-24.04
+      arch: ""
+    secrets: inherit
+  # Flatpak : s'installe sur toutes les distributions Linux (Ubuntu, Mint, Debian, Kali, Fedora, Arch…)
+  flatpak:
+    if: github.repository != 'OrcaSlicer/OrcaSlicer' && github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/build_flatpak.yml
+    secrets: inherit
+  # Mac : une version pour les puces Apple et une pour Intel, réunies en un seul fichier .dmg
+  mac:
+    if: github.repository != 'OrcaSlicer/OrcaSlicer' && github.ref == 'refs/heads/main'
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [arm64, x86_64]
+    uses: ./.github/workflows/build_check_cache.yml
+    with:
+      os: macos-15
+      arch: ${{ matrix.arch }}
+    secrets: inherit
+  mac_universel:
+    needs: mac
+    if: ${{ !cancelled() && needs.mac.result == 'success' }}
+    uses: ./.github/workflows/build_orca.yml
+    with:
+      os: macos-15
+      arch: universal
+      macos-combine-only: true
+    secrets: inherit

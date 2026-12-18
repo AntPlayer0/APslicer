@@ -32,8 +32,8 @@
 | Système | Comment |
 |---|---|
 | **Windows** | [Installateur (.exe)](https://github.com/AntPlayer0/APslicer/releases/latest/download/APslicer_Windows_x64_Installateur.exe) : double-clic puis suivre l'installation (mises à jour proposées automatiquement). Ou [version portable (.zip)](https://github.com/AntPlayer0/APslicer/releases/latest/download/APslicer_Windows_x64_portable.zip). |
-| **Linux** | Bientôt (AppImage et Flatpak, pour toutes les distributions), sur [la page de téléchargement](https://antplayer0.github.io/APslicer/). |
-| **Mac** | Bientôt. |
+| **Linux** | AppImage ou Flatpak (toutes les distributions : Ubuntu, Mint, Debian, Kali, Fedora…), sur [la page de téléchargement](https://antplayer0.github.io/APslicer/). |
+| **Mac** | Fichier .dmg (puces Apple et Intel), sur [la page de téléchargement](https://antplayer0.github.io/APslicer/). |
 
 Une version Microsoft Store arrive bientôt.
 

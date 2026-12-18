@@ -1,14 +1,18 @@
 ## APslicer 3.2.0
 
-> **Pour télécharger : va sur la page [antplayer0.github.io/APslicer](https://antplayer0.github.io/APslicer/)**, elle reconnaît ton ordinateur. Ou prends dans « Assets » ci-dessous **`APslicer_Windows_x64_Installateur.exe`** (installation + mises à jour automatiques) ou la version portable `.zip`. Pas le bouton vert « Code », qui ne contient que le code source.
+> **Pour télécharger : va sur la page [antplayer0.github.io/APslicer](https://antplayer0.github.io/APslicer/)**, elle reconnaît ton ordinateur. Ou prends dans « Assets » ci-dessous **`APslicer_Windows_x64_Installateur.exe`** (Windows, installation + mises à jour automatiques), la version portable `.zip`, l'**AppImage** ou le **Flatpak** (Linux) ou le **.dmg** (Mac). Pas le bouton vert « Code », qui ne contient que le code source.
 >
-> **To download: go to [antplayer0.github.io/APslicer](https://antplayer0.github.io/APslicer/)**, it detects your computer. Or take **`APslicer_Windows_x64_Installateur.exe`** (installer + automatic updates) or the portable `.zip` under “Assets”. Not the green “Code” button (source code only).
+> **To download: go to [antplayer0.github.io/APslicer](https://antplayer0.github.io/APslicer/)**, it detects your computer. Or take under “Assets” **`APslicer_Windows_x64_Installateur.exe`** (Windows installer + automatic updates), the portable `.zip`, the **AppImage** or **Flatpak** (Linux) or the **.dmg** (Mac). Not the green “Code” button (source code only).
 
 **Nouvelle identité** — nouveau logo AP (anneau orange, lignes de couches d'impression) et nouvel écran de démarrage : logo, version et infos à gauche, et à droite un dragon japonais fait de centaines de vraies images d'imprimantes, devant une forêt dont les troncs sont des imprimantes et le feuillage des bobines de filament.
 
 **Ajouter une imprimante ou des filaments, en un clic** — un bouton **« + Ajouter »** à côté de « Imprimante » et un bouton **« + Filaments »** à côté de « Filament », dans la barre de gauche.
 
 **Plus d'images d'imprimantes** — 9 nouveaux modèles ont maintenant leur vraie image (reprise des slicers libres Creality Print et ElegooSlicer) au lieu d'un dessin.
+
+**Windows, Linux et Mac** — APslicer existe pour Windows (installateur ou version portable), Linux (AppImage pour les distributions récentes, Flatpak pour toutes : Ubuntu, Mint, Debian, Kali, Fedora…) et Mac (un seul fichier .dmg pour les puces Apple et Intel). La page de téléchargement reconnaît ton ordinateur.
+
+**Te faire entendre** — sur GitHub (onglet « Issues ») : « Signaler un problème », « Proposer une idée » ou « Il manque mon imprimante », en français ou en anglais, et un lien vers le Discord.
 
 **Installateur Windows** — APslicer s'installe maintenant comme un vrai logiciel (fichier `.exe`) et propose tout seul ses nouvelles versions.
 

@@ -77,6 +77,10 @@ jobs:
                   *.flatpak)          cp "$f" "out/APslicer_${V}_Linux_x64.flatpak";;
                 esac
                 continue;;
+              *Mac*)
+                f=$(find "$d" -maxdepth 1 -type f -name '*.dmg' | head -1); [ -n "$f" ] || continue
+                case "$f" in *universal*) cp "$f" "out/APslicer_${V}_Mac.dmg";; esac
+                continue;;
               *) continue;;
             esac
             case "$n" in *profile_validator*|*profile-validator*|PDB|*system_cache*|*sweep*|*debug*|*Debug*|*test*|*fingerprint*) continue;; esac
@@ -96,6 +100,7 @@ jobs:
             for f in out/*_Windows_x64_portable.zip; do [ -f "$f" ] && cp "$f" out/APslicer_Windows_x64_portable.zip; done
             for f in out/*_Windows_x64_Installateur.exe; do [ -f "$f" ] && cp "$f" out/APslicer_Windows_x64_Installateur.exe; done
             for f in out/APslicer_*_Linux_*; do [ -f "$f" ] && cp "$f" "out/APslicer_Linux_${f##*_Linux_}"; done
+            for f in out/APslicer_*_Mac.dmg; do [ -f "$f" ] && cp "$f" out/APslicer_Mac.dmg; done
           fi
           ls -la out
 
