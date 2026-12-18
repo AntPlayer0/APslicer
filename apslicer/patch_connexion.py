@@ -74,7 +74,24 @@ LIGNE2_BOUTONS = '''        Line ligne2 = m_optgroup->create_single_option_line(
 '''
 
 
+def appliquer_pont(patch):
+    # onglet Appareil : les pages locales passent par APslicer pour questionner les imprimantes (APslicerPont.hpp)
+    patch('src/slic3r/GUI/PrinterWebView.hpp', [
+        (re.compile(r'\A(?![\s\S]*m_vivant)([\s\S]*?)(    std::unique_ptr<PrinterWebViewHandler> m_handler;\n)'),
+         lambda m: m.group(1) + m.group(2) + '    std::shared_ptr<bool> m_vivant{std::make_shared<bool>(true)}; // APslicer : le pont ne répond plus après la fermeture\n'),
+    ])
+    patch('src/slic3r/GUI/PrinterWebView.cpp', [
+        (re.compile(r'\A(?![\s\S]*#include "APslicerPont\.hpp")([\s\S]*?#include "PrinterWebViewHandler\.hpp"\n)'),
+         lambda m: m.group(1) + '#include "APslicerPont.hpp"\n'),
+        (re.compile(r'(    SetEvtHandlerEnabled\(false\);\n)(?!    \*m_vivant = false;)'),
+         r'\1    *m_vivant = false; // APslicer\n'),
+        (re.compile(r'(void PrinterWebView::OnScriptMessage\(wxWebViewEvent& evt\)\n\{\n)(?!  if \(apslicer_pont)'),
+         r'\1  if (apslicer_pont([this]() { return m_browser; }, evt.GetString(), m_vivant)) // APslicer : demandes des pages locales\n    return;\n'),
+    ])
+
+
 def appliquer(patch):
+    appliquer_pont(patch)
     appliquer_ip_locale(patch)
     appliquer_camera(patch)
     patch('src/slic3r/GUI/PhysicalPrinterDialog.cpp', [

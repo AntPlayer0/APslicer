@@ -4,104 +4,374 @@
 <meta charset="utf-8" />
 <title>APslicer</title>
 <style>
-  /* APslicer : « Mes imprimantes ». Toutes les imprimantes qui ont une adresse réseau, en cartes.
-     Un clic ouvre les contrôles et la caméra de l'imprimante ; « Retour » ramène ici.
-     La liste vient d'APslicer (après le # de l'adresse). L'imprimante du plateau n'est pas changée. */
+  /* APslicer : « Mes imprimantes » (onglet Appareil).
+     Deux vues de la même flotte : « Grille » (cartes) et « Atelier 3D » (étagères, on tourne autour à la souris).
+     Pour chaque imprimante : état (en impression / en pause / libre / hors ligne), températures, progression,
+     Pause / Reprendre / Arrêter (arrêt normal de la machine : sa propre procédure d'arrêt, qui lève la tête
+     sur les configurations courantes), et « Ouvrir » pour ses contrôles et sa caméra.
+     La liste vient d'APslicer (après le # de l'adresse) ; les demandes réseau passent par APslicer (le pont,
+     APslicerPont.hpp) : Klipper/Moonraker, OctoPrint ; les Creality K1/K2 répondent sur leur port 9999. */
   html, body { margin: 0; height: 100%; font-family: system-ui, "Segoe UI", sans-serif; background: #1e1e1e; color: #eee; }
   body { display: flex; flex-direction: column; }
-  #barre { display: flex; gap: 10px; align-items: center; padding: 8px 10px; background: #2a2a2a; min-height: 34px; }
-  #barre b { font-size: 15px; }
-  button { background: #3a3a3a; color: #fff; border: 0; border-radius: 6px; padding: 7px 14px; cursor: pointer; font-size: 14px; }
+  #barre { display: flex; gap: 8px; align-items: center; padding: 8px 10px; background: #2a2a2a; min-height: 34px; flex-wrap: wrap; }
+  #barre b { font-size: 15px; margin-right: 8px; }
+  .espace { flex: 1; }
+  button { background: #3a3a3a; color: #fff; border: 0; border-radius: 6px; padding: 7px 12px; cursor: pointer; font-size: 13px; }
   button:hover { background: #4a4a4a; }
+  button.actif { background: #E8590C; }
+  button.danger { background: #8a2b2b; }
+  button.danger:hover { background: #a33; }
+  button:disabled { opacity: .4; cursor: default; }
   #grille { flex: 1; overflow: auto; padding: 16px; display: grid; gap: 16px;
-            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); align-content: start; }
-  .carte { background: #2a2a2a; border: 2px solid transparent; border-radius: 10px; overflow: hidden; cursor: pointer; }
-  .carte:hover { border-color: #E8590C; }
-  .carte.actuelle { border-color: #555; }
-  .image { height: 160px; background: #111; display: flex; align-items: center; justify-content: center; color: #777; font-size: 42px; }
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); align-content: start; }
+  .carte { background: #2a2a2a; border: 2px solid transparent; border-radius: 10px; overflow: hidden; }
+  .carte:hover { border-color: #555; }
+  .image { height: 140px; background: #111; display: flex; align-items: center; justify-content: center; color: #777; font-size: 40px; cursor: pointer; position: relative; }
   .image img { width: 100%; height: 100%; object-fit: cover; }
   .texte { padding: 10px 12px; }
   .nom { font-weight: 600; font-size: 15px; word-break: break-word; }
-  .info { color: #aaa; font-size: 12px; margin-top: 4px; word-break: break-all; }
-  .etiquette { display: inline-block; background: #E8590C; color: #fff; border-radius: 4px; font-size: 11px; padding: 1px 6px; margin-left: 6px; vertical-align: middle; }
+  .info { color: #aaa; font-size: 12px; margin-top: 3px; word-break: break-all; }
+  .etat { display: inline-block; border-radius: 4px; font-size: 11px; padding: 2px 7px; margin-top: 6px; background: #444; }
+  .e-impression { background: #2f8f46; } .e-pause { background: #c47a0c; } .e-libre { background: #446; }
+  .e-horsligne { background: #555; color: #bbb; } .e-erreur { background: #a33; }
+  .temps { display: flex; gap: 14px; font-size: 13px; margin-top: 8px; color: #ddd; }
+  .prog { height: 6px; background: #444; border-radius: 3px; margin-top: 8px; overflow: hidden; }
+  .prog div { height: 100%; background: #2f8f46; width: 0; }
+  .fichier { font-size: 12px; color: #aaa; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .actions { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+  .ajout { border: 2px dashed #555; border-radius: 10px; display: flex; align-items: center; justify-content: center; min-height: 200px; cursor: pointer; color: #aaa; font-size: 15px; }
+  .ajout:hover { border-color: #E8590C; color: #fff; }
+  #atelier { flex: 1; position: relative; display: none; min-height: 0; }
+  #atelier canvas { display: block; width: 100%; height: 100%; }
+  #aide3d { position: absolute; left: 10px; bottom: 10px; font-size: 12px; color: #aaa; background: rgba(0,0,0,.4); padding: 6px 10px; border-radius: 6px; }
+  #fiche { position: absolute; right: 12px; top: 12px; width: 300px; background: #262626; border: 1px solid #444; border-radius: 10px; padding: 12px; display: none; }
   #vue { flex: 1; border: 0; background: #1e1e1e; display: none; min-height: 0; }
+  #message { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: #333; padding: 8px 14px; border-radius: 6px; display: none; font-size: 13px; }
 </style>
 </head>
 <body>
   <div id="barre">
     <button id="retour" style="display:none"></button>
     <b id="titre"></b>
+    <button id="bGrille" class="actif"></button>
+    <button id="b3d"></button>
+    <span class="espace"></span>
+    <button id="bConnecter"></button>
   </div>
   <div id="grille"></div>
+  <div id="atelier"><div id="aide3d"></div><div id="fiche"></div></div>
   <iframe id="vue" allow="camera; microphone; autoplay; fullscreen"></iframe>
+  <div id="message"></div>
+<script src="lib/three.min.js"></script>
 <script>
-  var fr = (navigator.language || "").toLowerCase().indexOf("fr") === 0;
-  var T = fr ? { titre: "Mes imprimantes", retour: "← Toutes mes imprimantes", actuelle: "sur le plateau" }
-             : { titre: "My printers", retour: "← All my printers", actuelle: "on the plate" };
-  var liste = [];
-  try { liste = JSON.parse(decodeURIComponent(location.hash.slice(1))).imprimantes || []; } catch (e) {}
-  if (!Array.isArray(liste)) liste = [liste];
+var fr = (navigator.language || "").toLowerCase().indexOf("fr") === 0;
+var T = fr ? {
+  titre: "Mes imprimantes", retour: "\u2190 Toutes mes imprimantes", grille: "Grille", atelier: "Atelier 3D",
+  connecter: "+ Connecter une imprimante", ajouter: "+ Connecter une imprimante", actuelle: "sur le plateau",
+  impression: "En impression", pause: "En pause", libre: "Libre", horsligne: "Hors ligne", erreur: "Erreur", inconnu: "\u00c9tat inconnu",
+  buse: "Buse", plateau: "Plateau", ouvrir: "Ouvrir (contr\u00f4les, cam\u00e9ra)", bpause: "Pause", reprendre: "Reprendre", arreter: "Arr\u00eater",
+  confArret: "Arr\u00eater l'impression de \u00ab %s \u00bb ?\nL'imprimante fait sa proc\u00e9dure d'arr\u00eat normale (sur la plupart des machines, la t\u00eate se l\u00e8ve et le chauffage s'arr\u00eate).",
+  envoye: "Commande envoy\u00e9e", echec: "L'imprimante n'a pas r\u00e9pondu", retirer: "Retirer de l'atelier", remettre: "Afficher les imprimantes retir\u00e9es",
+  aide3d: "Clic gauche + glisser : tourner \u00b7 molette : zoom \u00b7 clic droit + glisser : d\u00e9placer \u00b7 clic sur une imprimante : sa fiche",
+  fermer: "Fermer", vide: "Aucune imprimante connect\u00e9e pour l'instant."
+} : {
+  titre: "My printers", retour: "\u2190 All my printers", grille: "Grid", atelier: "3D workshop",
+  connecter: "+ Connect a printer", ajouter: "+ Connect a printer", actuelle: "on the plate",
+  impression: "Printing", pause: "Paused", libre: "Idle", horsligne: "Offline", erreur: "Error", inconnu: "Unknown state",
+  buse: "Nozzle", plateau: "Bed", ouvrir: "Open (controls, camera)", bpause: "Pause", reprendre: "Resume", arreter: "Stop",
+  confArret: "Stop the print on \u00ab %s \u00bb?\nThe printer runs its normal stop procedure (on most machines the head lifts and heating stops).",
+  envoye: "Command sent", echec: "The printer did not answer", retirer: "Remove from the workshop", remettre: "Show removed printers",
+  aide3d: "Left drag: rotate \u00b7 wheel: zoom \u00b7 right drag: pan \u00b7 click a printer: its card",
+  fermer: "Close", vide: "No printer connected yet."
+};
 
-  var grille = document.getElementById("grille"), vue = document.getElementById("vue");
-  var retour = document.getElementById("retour"), titre = document.getElementById("titre");
-  retour.textContent = T.retour;
-
-  function adresse(u) { try { var x = new URL(u); return x.searchParams.get("ip") || x.host; } catch (e) { return ""; } }
-
-  function panneau() {
-    vue.src = "about:blank";           // ferme la caméra de l'imprimante quittée
-    vue.style.display = "none";
-    grille.style.display = "";
-    retour.style.display = "none";
-    titre.textContent = T.titre;
-  }
-
-  function ouvrir(i) {
-    grille.style.display = "none";
-    vue.style.display = "block";
-    vue.src = i.url;
-    retour.style.display = "";
-    titre.textContent = i.nom;
-  }
-
-  liste.forEach(function (i) {
-    var c = document.createElement("div");
-    c.className = "carte" + (i.actuelle === "1" ? " actuelle" : "");
-    var im = document.createElement("div");
-    im.className = "image";
-    im.textContent = "🖨";
-    if (i.apercu) {
-      var img = document.createElement("img");
-      img.onload = function () { im.textContent = ""; im.appendChild(img); };
-      img.onerror = function () { img.dataset.ko = "1"; };
-      img.dataset.src = i.apercu;
-      img.src = i.apercu + "&t=" + Date.now();
-    }
-    var t = document.createElement("div");
-    t.className = "texte";
-    var n = document.createElement("div");
-    n.className = "nom";
-    n.textContent = i.nom;
-    if (i.actuelle === "1") { var e = document.createElement("span"); e.className = "etiquette"; e.textContent = T.actuelle; n.appendChild(e); }
-    var a = document.createElement("div");
-    a.className = "info";
-    a.textContent = adresse(i.url);
-    t.appendChild(n); t.appendChild(a);
-    c.appendChild(im); c.appendChild(t);
-    c.onclick = function () { ouvrir(i); };
-    grille.appendChild(c);
+/* ---------- le pont vers APslicer ---------- */
+var attentes = {}, prochain = 1;
+window.apsReponse = function (id, statut, corps) { var f = attentes[id]; delete attentes[id]; if (f) f(statut, corps); };
+function envoyer(msg) { try { window.wx.postMessage(JSON.stringify(msg)); return true; } catch (e) { return false; } }
+function requete(methode, url, corps, entetes) {
+  return new Promise(function (ok) {
+    var id = prochain++;
+    attentes[id] = function (s, c) { ok({ statut: s, corps: c }); };
+    if (!envoyer({ aps: "http", id: id, methode: methode, url: url, corps: corps ? JSON.stringify(corps) : "", entetes: entetes || {} })) { delete attentes[id]; ok({ statut: 0, corps: "" }); }
+    setTimeout(function () { if (attentes[id]) { delete attentes[id]; ok({ statut: 0, corps: "" }); } }, 12000);
   });
+}
+function json(r) { try { return JSON.parse(r.corps); } catch (e) { return null; } }
 
-  // aperçus des caméras rafraîchis toutes les 5 s, seulement quand le panneau est affiché
-  setInterval(function () {
-    if (grille.style.display === "none") return;
-    grille.querySelectorAll("img").forEach(function (img) {
-      if (img.dataset.ko !== "1") img.src = img.dataset.src + "&t=" + Date.now();
+/* ---------- la flotte ---------- */
+var liste = [];
+try { liste = JSON.parse(decodeURIComponent(location.hash.slice(1))).imprimantes || []; } catch (e) {}
+if (!Array.isArray(liste)) liste = [liste];
+liste.forEach(function (i, n) { i.n = n; i.etat = { code: "inconnu" }; });
+var retirees = [];
+try { retirees = JSON.parse(localStorage.getItem("aps_retirees") || "[]"); } catch (e) {}
+function visibles() { return liste.filter(function (i) { return retirees.indexOf(i.base) < 0; }); }
+function garderRetirees() { try { localStorage.setItem("aps_retirees", JSON.stringify(retirees)); } catch (e) {} }
+
+function hote(i) { try { return new URL(i.base).host; } catch (e) { return i.base || ""; } }
+
+/* Klipper (Moonraker) puis OctoPrint, détectés tout seuls */
+function lireReseau(i) {
+  var essais = i.api ? [i.api] : [{ t: "moonraker", b: i.base }, { t: "moonraker", b: "http://" + new URL(i.base).hostname + ":7125" }, { t: "octoprint", b: i.base }];
+  var k = 0;
+  function suivant() {
+    if (k >= essais.length) return Promise.resolve({ code: "horsligne" });
+    var e = essais[k++];
+    if (e.t === "moonraker") {
+      return requete("GET", e.b + "/printer/objects/query?print_stats&extruder&heater_bed&display_status").then(function (r) {
+        var d = json(r);
+        if (r.statut !== 200 || !d || !d.result) return suivant();
+        i.api = e;
+        var s = d.result.status, ps = s.print_stats || {}, st = ps.state;
+        return { code: st === "printing" ? "impression" : st === "paused" ? "pause" : st === "error" ? "erreur" : "libre",
+                 buse: s.extruder && s.extruder.temperature, buseC: s.extruder && s.extruder.target,
+                 plateau: s.heater_bed && s.heater_bed.temperature, plateauC: s.heater_bed && s.heater_bed.target,
+                 prog: s.display_status ? s.display_status.progress : null, fichier: ps.filename };
+      });
+    }
+    var h = i.cle ? { "X-Api-Key": i.cle } : {};
+    return requete("GET", e.b + "/api/printer", null, h).then(function (r) {
+      var p = json(r);
+      if (r.statut !== 200 || !p) return suivant();
+      i.api = e;
+      return requete("GET", e.b + "/api/job", null, h).then(function (r2) {
+        var j = json(r2) || {}, st = (j.state || "").toLowerCase(), t = p.temperature || {};
+        return { code: st.indexOf("printing") === 0 ? "impression" : st.indexOf("paus") === 0 ? "pause" : st.indexOf("error") === 0 ? "erreur" : "libre",
+                 buse: t.tool0 && t.tool0.actual, buseC: t.tool0 && t.tool0.target, plateau: t.bed && t.bed.actual, plateauC: t.bed && t.bed.target,
+                 prog: j.progress && j.progress.completion != null ? j.progress.completion / 100 : null, fichier: j.job && j.job.file && j.job.file.name };
+      });
     });
-  }, 5000);
+  }
+  return suivant();
+}
 
-  retour.onclick = panneau;
-  panneau();
+/* Creality K1/K2 : messages sur le port 9999 (le format suit celui de Creality Print ; les champs absents restent vides) */
+function brancherCreality(i) {
+  if (i.ws) return;
+  var ip = hote(i).split(":")[0];
+  try { i.ws = new WebSocket("ws://" + ip + ":9999"); } catch (e) { i.etat = { code: "horsligne" }; return; }
+  i.ws.onmessage = function (m) {
+    var d; try { d = JSON.parse(m.data); } catch (e) { return; }
+    var e = i.etat.code === "horsligne" || i.etat.code === "inconnu" ? { code: "libre" } : i.etat;
+    if (d.nozzleTemp != null) e.buse = +d.nozzleTemp;
+    if (d.targetNozzleTemp != null) e.buseC = +d.targetNozzleTemp;
+    if (d.bedTemp0 != null) e.plateau = +d.bedTemp0;
+    if (d.targetBedTemp0 != null) e.plateauC = +d.targetBedTemp0;
+    if (d.printProgress != null) e.prog = +d.printProgress / 100;
+    if (d.printFileName != null) e.fichier = String(d.printFileName).split("/").pop();
+    if (d.state != null) e.code = +d.state === 1 ? "impression" : +d.state === 5 ? "pause" : "libre";
+    if (e.code === "libre" && e.prog > 0 && e.prog < 1) e.code = "impression"; // progression en cours : elle imprime
+    i.etat = e; dessiner();
+  };
+  i.ws.onclose = function () { i.ws = null; i.etat = { code: "horsligne" }; dessiner(); };
+  i.ws.onerror = function () { };
+}
+function envoyerCreality(i, params) {
+  if (i.ws && i.ws.readyState === 1) { i.ws.send(JSON.stringify({ method: "set", params: params })); return Promise.resolve(true); }
+  return Promise.resolve(false);
+}
+
+function actualiser() {
+  visibles().forEach(function (i) {
+    if (i.type === "creality") { brancherCreality(i); if (i.ws && i.ws.readyState === 1) try { i.ws.send(JSON.stringify({ ModeCode: "heart_beat" })); } catch (e) {} return; }
+    if (i.lecture) return;
+    i.lecture = true;
+    lireReseau(i).then(function (e) { i.etat = e; i.lecture = false; dessiner(); }, function () { i.lecture = false; });
+  });
+}
+
+function action(i, quoi) {
+  var fait;
+  if (quoi === "arreter" && !confirm(T.confArret.replace("%s", i.nom))) return;
+  if (i.type === "creality") {
+    fait = envoyerCreality(i, quoi === "pause" ? { pause: 1 } : quoi === "reprendre" ? { pause: 0 } : { stop: 1 });
+  } else if (i.api && i.api.t === "moonraker") {
+    fait = requete("POST", i.api.b + "/printer/print/" + (quoi === "pause" ? "pause" : quoi === "reprendre" ? "resume" : "cancel")).then(function (r) { return r.statut === 200; });
+  } else if (i.api) {
+    var corps = quoi === "arreter" ? { command: "cancel" } : { command: "pause", action: quoi === "pause" ? "pause" : "resume" };
+    fait = requete("POST", i.api.b + "/api/job", corps, i.cle ? { "X-Api-Key": i.cle } : {}).then(function (r) { return r.statut === 204 || r.statut === 200; });
+  } else fait = Promise.resolve(false);
+  fait.then(function (ok) { dire(ok ? T.envoye : T.echec); setTimeout(actualiser, 1500); });
+}
+
+function dire(t) { var m = document.getElementById("message"); m.textContent = t; m.style.display = "block"; clearTimeout(dire.t); dire.t = setTimeout(function () { m.style.display = "none"; }, 2500); }
+function deg(v, c) { return v == null || isNaN(v) ? "\u2013" : Math.round(v) + "\u00b0" + (c ? " / " + Math.round(c) + "\u00b0" : ""); }
+
+/* ---------- vue Grille ---------- */
+var grille = document.getElementById("grille"), vue = document.getElementById("vue"), atelier = document.getElementById("atelier");
+var retour = document.getElementById("retour"), titre = document.getElementById("titre");
+var mode = "grille";
+try { mode = localStorage.getItem("aps_vue") || "grille"; } catch (e) {}
+
+function boutonsActions(i, zone) {
+  var e = i.etat.code;
+  function b(t, cls, quoi, actif) { var x = document.createElement("button"); x.textContent = t; if (cls) x.className = cls; x.disabled = !actif; x.onclick = function (ev) { ev.stopPropagation(); action(i, quoi); }; zone.appendChild(x); }
+  var o = document.createElement("button"); o.textContent = T.ouvrir; o.onclick = function (ev) { ev.stopPropagation(); ouvrir(i); }; zone.appendChild(o);
+  if (e === "pause") b(T.reprendre, "", "reprendre", true); else b(T.bpause, "", "pause", e === "impression");
+  b(T.arreter, "danger", "arreter", e === "impression" || e === "pause");
+}
+function remplirFiche(i, zone) {
+  zone.innerHTML = "";
+  var n = document.createElement("div"); n.className = "nom"; n.textContent = i.nom; zone.appendChild(n);
+  var a = document.createElement("div"); a.className = "info"; a.textContent = hote(i) + (i.actuelle === "1" ? " \u00b7 " + T.actuelle : ""); zone.appendChild(a);
+  var e = i.etat, st = document.createElement("span"); st.className = "etat e-" + e.code; st.textContent = T[e.code] || T.inconnu; zone.appendChild(st);
+  var t = document.createElement("div"); t.className = "temps"; t.textContent = T.buse + " " + deg(e.buse, e.buseC) + "   " + T.plateau + " " + deg(e.plateau, e.plateauC); zone.appendChild(t);
+  if (e.prog != null && (e.code === "impression" || e.code === "pause")) {
+    var p = document.createElement("div"); p.className = "prog"; var pi = document.createElement("div"); pi.style.width = Math.round(e.prog * 100) + "%"; p.appendChild(pi); zone.appendChild(p);
+    var f = document.createElement("div"); f.className = "fichier"; f.textContent = Math.round(e.prog * 100) + " %" + (e.fichier ? " \u00b7 " + e.fichier : ""); zone.appendChild(f);
+  }
+  var ac = document.createElement("div"); ac.className = "actions"; boutonsActions(i, ac); zone.appendChild(ac);
+}
+function dessinerGrille() {
+  grille.innerHTML = "";
+  visibles().forEach(function (i) {
+    var c = document.createElement("div"); c.className = "carte";
+    var im = document.createElement("div"); im.className = "image"; im.textContent = "\uD83D\uDDA8"; im.onclick = function () { ouvrir(i); };
+    if (i.apercu && i.etat.code !== "horsligne") {
+      var img = document.createElement("img"); img.onload = function () { im.textContent = ""; im.appendChild(img); };
+      img.src = i.apercu + "&t=" + Math.floor(Date.now() / 5000);
+    }
+    var t = document.createElement("div"); t.className = "texte"; remplirFiche(i, t);
+    c.appendChild(im); c.appendChild(t); grille.appendChild(c);
+  });
+  var aj = document.createElement("div"); aj.className = "ajout"; aj.textContent = T.ajouter; aj.onclick = connecter; grille.appendChild(aj);
+  if (retirees.length) { var r = document.createElement("button"); r.textContent = T.remettre; r.onclick = function () { retirees = []; garderRetirees(); dessiner(); }; grille.appendChild(r); }
+}
+
+/* ---------- vue Atelier 3D ---------- */
+var scene, camera, rendu, objets = [], choisie = null, angle = { t: 0.3, p: 1.2, d: 14 }, cible;
+function texteSprite(txt, sansFond) {
+  var c = document.createElement("canvas"); c.width = 512; c.height = 96; var g = c.getContext("2d");
+  if (!sansFond) { g.fillStyle = "rgba(0,0,0,0.55)"; g.fillRect(0, 0, 512, 96); } g.fillStyle = "#fff"; g.font = (sansFond ? "bold 90px" : "bold 40px") + " Segoe UI, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.fillText(txt.length > 22 ? txt.slice(0, 21) + "\u2026" : txt, 256, 48);
+  var s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false }));
+  s.scale.set(1.6, 0.3, 1); return s;
+}
+function couleurEtat(code) { return { impression: 0x2f8f46, pause: 0xc47a0c, libre: 0x334466, erreur: 0xaa3333, horsligne: 0x333333 }[code] || 0x333333; }
+function construireAtelier() {
+  if (typeof THREE === "undefined") return;
+  if (!rendu) {
+    rendu = new THREE.WebGLRenderer({ antialias: true }); atelier.appendChild(rendu.domElement);
+    scene = new THREE.Scene(); scene.background = new THREE.Color(0x1b1b1b);
+    camera = new THREE.PerspectiveCamera(50, 1, 0.1, 200); cible = new THREE.Vector3(0, 1.5, 0);
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x333333, 0.9));
+    var dl = new THREE.DirectionalLight(0xffffff, 0.6); dl.position.set(5, 10, 7); scene.add(dl);
+    var sol = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.MeshLambertMaterial({ color: 0x2a2a2a })); sol.rotation.x = -Math.PI / 2; scene.add(sol);
+    souris();
+    new ResizeObserver(taille).observe(atelier);
+  }
+  objets.forEach(function (o) { scene.remove(o.groupe); }); objets = [];
+  var v = visibles().concat([{ ajout: true, nom: T.ajouter }]);
+  var parEtage = 4, etages = 3, parMeuble = parEtage * etages;
+  var meubles = Math.ceil(v.length / parMeuble);
+  v.forEach(function (i, n) {
+    var m = Math.floor(n / parMeuble), k = n % parMeuble, etage = Math.floor(k / parEtage), col = k % parEtage;
+    var x = (m - (meubles - 1) / 2) * 7.2 + (col - 1.5) * 1.7, y = 0.4 + etage * 1.55, z = 0;
+    var g = new THREE.Group(); g.position.set(x, y, z);
+    if (i.ajout) {
+      var b = new THREE.Mesh(new THREE.BoxGeometry(1.3, 1.2, 1.1), new THREE.MeshLambertMaterial({ color: 0xE8590C, transparent: true, opacity: 0.25 }));
+      b.position.y = 0.6; g.add(b); var s = texteSprite("+", true); s.position.set(0, 0.6, 0.6); s.scale.set(2.2, 0.42, 1); g.add(s);
+      objets.push({ groupe: g, cible: b, i: i });
+    } else {
+      var corps = new THREE.Mesh(new THREE.BoxGeometry(1.3, 1.2, 1.1), new THREE.MeshLambertMaterial({ color: 0x3a3a3a }));
+      corps.position.y = 0.6; g.add(corps);
+      var ecran = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 0.8), new THREE.MeshBasicMaterial({ color: couleurEtat(i.etat.code) }));
+      ecran.position.set(0, 0.62, 0.56); g.add(ecran);
+      var barre = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 0.08), new THREE.MeshBasicMaterial({ color: 0x7CFC9A }));
+      barre.position.set(0, 0.14, 0.565); g.add(barre);
+      var p = i.etat.prog != null && (i.etat.code === "impression" || i.etat.code === "pause") ? Math.max(0.02, i.etat.prog) : 0;
+      barre.scale.x = p || 0.0001; barre.position.x = -0.5 + p / 2;
+      var nom = texteSprite(i.nom); nom.position.set(0, 1.42, 0.3); g.add(nom);
+      objets.push({ groupe: g, cible: corps, ecran: ecran, i: i });
+    }
+    scene.add(g);
+  });
+  for (var m = 0; m < meubles; m++) { // étagères
+    var cx = (m - (meubles - 1) / 2) * 7.2, mat = new THREE.MeshLambertMaterial({ color: 0x151515 });
+    for (var e = 0; e <= etages; e++) { var pl = new THREE.Mesh(new THREE.BoxGeometry(7.0, 0.06, 1.5), mat); pl.position.set(cx, 0.37 + e * 1.55, -0.1); scene.add(pl); objets.push({ groupe: pl }); }
+    [-3.5, 3.5].forEach(function (dx) { var mont = new THREE.Mesh(new THREE.BoxGeometry(0.08, etages * 1.55 + 0.4, 1.5), mat); mont.position.set(cx + dx, (etages * 1.55 + 0.4) / 2 + 0.2, -0.1); scene.add(mont); objets.push({ groupe: mont }); });
+  }
+  angle.d = Math.max(9, meubles * 7);
+  placerCamera(); taille();
+}
+function placerCamera() {
+  camera.position.set(cible.x + angle.d * Math.sin(angle.t) * Math.sin(angle.p), cible.y + angle.d * Math.cos(angle.p), cible.z + angle.d * Math.cos(angle.t) * Math.sin(angle.p));
+  camera.lookAt(cible); if (rendu) rendu.render(scene, camera);
+}
+function taille() { if (!rendu) return; var w = atelier.clientWidth, h = atelier.clientHeight; if (!w || !h) return; rendu.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); placerCamera(); }
+function souris() {
+  var el = rendu.domElement, bas = null, bouge = false;
+  el.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+  el.addEventListener("mousedown", function (e) { bas = { x: e.clientX, y: e.clientY, b: e.button }; bouge = false; });
+  window.addEventListener("mouseup", function (e) { if (bas && !bouge && bas.b === 0) cliquer(e); bas = null; });
+  window.addEventListener("mousemove", function (e) {
+    if (!bas) return; var dx = e.clientX - bas.x, dy = e.clientY - bas.y; if (Math.abs(dx) + Math.abs(dy) > 3) bouge = true;
+    if (bas.b === 0) { angle.t -= dx * 0.006; angle.p = Math.min(1.5, Math.max(0.25, angle.p - dy * 0.006)); }
+    else { var dr = new THREE.Vector3(Math.cos(angle.t), 0, -Math.sin(angle.t)); cible.addScaledVector(dr, -dx * 0.02); cible.y = Math.max(0.3, cible.y + dy * 0.02); }
+    bas.x = e.clientX; bas.y = e.clientY; placerCamera();
+  });
+  el.addEventListener("wheel", function (e) { e.preventDefault(); angle.d = Math.min(60, Math.max(3, angle.d * (e.deltaY > 0 ? 1.1 : 0.9))); placerCamera(); }, { passive: false });
+}
+function cliquer(e) {
+  var r = rendu.domElement.getBoundingClientRect(), v = new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+  var ray = new THREE.Raycaster(); ray.setFromCamera(v, camera);
+  var cibles = objets.filter(function (o) { return o.cible; }).map(function (o) { return o.cible; });
+  var t = ray.intersectObjects(cibles)[0]; if (!t) return;
+  var o = objets.filter(function (x) { return x.cible === t.object; })[0]; if (!o) return;
+  if (o.i.ajout) { connecter(); return; }
+  choisie = o.i; ficheAtelier();
+}
+function ficheAtelier() {
+  var f = document.getElementById("fiche"); if (!choisie) { f.style.display = "none"; return; }
+  f.style.display = "block"; remplirFiche(choisie, f);
+  var ac = f.querySelector(".actions");
+  var r = document.createElement("button"); r.textContent = T.retirer; r.onclick = function () { retirees.push(choisie.base); garderRetirees(); choisie = null; dessiner(); }; ac.appendChild(r);
+  var x = document.createElement("button"); x.textContent = T.fermer; x.onclick = function () { choisie = null; ficheAtelier(); }; ac.appendChild(x);
+}
+function majAtelier() {
+  if (!rendu) return;
+  objets.forEach(function (o) {
+    if (!o.ecran) return; o.ecran.material.color.setHex(couleurEtat(o.i.etat.code));
+  });
+  ficheAtelier(); placerCamera();
+}
+
+/* ---------- navigation ---------- */
+var deja3d = false;
+function dessiner() {
+  if (vue.style.display === "block") return;
+  if (mode === "grille") dessinerGrille();
+  else { if (!deja3d || objets.filter(function (o) { return o.i; }).length !== visibles().length + 1) { construireAtelier(); deja3d = true; } else majAtelier(); }
+}
+function afficher() {
+  vue.src = "about:blank"; vue.style.display = "none";
+  grille.style.display = mode === "grille" ? "" : "none";
+  atelier.style.display = mode === "grille" ? "none" : "block";
+  retour.style.display = "none"; titre.textContent = T.titre;
+  document.getElementById("bGrille").className = mode === "grille" ? "actif" : "";
+  document.getElementById("b3d").className = mode === "grille" ? "" : "actif";
+  deja3d = false; dessiner();
+}
+function ouvrir(i) {
+  grille.style.display = "none"; atelier.style.display = "none";
+  vue.style.display = "block"; vue.src = i.url;
+  retour.style.display = ""; titre.textContent = i.nom;
+}
+function connecter() { if (!envoyer({ aps: "connecter" })) dire(T.echec); }
+
+retour.textContent = T.retour;
+document.getElementById("bGrille").textContent = T.grille;
+document.getElementById("b3d").textContent = T.atelier;
+document.getElementById("bConnecter").textContent = T.connecter;
+document.getElementById("aide3d").textContent = T.aide3d;
+document.getElementById("bGrille").onclick = function () { mode = "grille"; try { localStorage.setItem("aps_vue", mode); } catch (e) {} afficher(); };
+document.getElementById("b3d").onclick = function () { mode = "atelier"; try { localStorage.setItem("aps_vue", mode); } catch (e) {} afficher(); };
+document.getElementById("bConnecter").onclick = connecter;
+retour.onclick = afficher;
+afficher();
+actualiser();
+setInterval(function () { if (vue.style.display !== "block") actualiser(); }, 4000);
 </script>
 </body>
 </html>

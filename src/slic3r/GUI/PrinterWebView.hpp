@@ -76,6 +76,7 @@ private:
     // True once the page for m_url has finished loading in m_browser.
     bool m_url_loaded{false};
     std::unique_ptr<PrinterWebViewHandler> m_handler;
+    std::shared_ptr<bool> m_vivant{std::make_shared<bool>(true)}; // APslicer : le pont ne répond plus après la fermeture
     bool m_reset_on_show{false};
     bool m_agent_view{false};
     bool m_agent_loading{false};

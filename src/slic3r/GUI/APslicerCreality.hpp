@@ -44,13 +44,13 @@ inline wxString apslicer_url_une_imprimante(const DynamicPrintConfig& cfg, const
            (locale.empty() ? wxString() : "&local=" + from_u8(locale));
 }
 
-// « Mes imprimantes » : quand plusieurs imprimantes ont une adresse réseau (profils d'imprimante ou imprimantes
+// « Mes imprimantes » : dès qu'une imprimante a une adresse réseau (profils d'imprimante ou imprimantes
 // physiques), l'onglet Appareil montre d'abord un panneau avec toutes les imprimantes. Un clic ouvre les contrôles
 // et la caméra de celle choisie, un bouton « Retour » ramène au panneau, sans changer l'imprimante du plateau
 // (resources/web/orca/mes_imprimantes.html).
 inline wxString apslicer_url_appareil(const DynamicPrintConfig& cfg, const wxString& url)
 {
-    struct Imprimante { std::string nom, url, apercu; bool actuelle; };
+    struct Imprimante { std::string nom, url, apercu, type, base, cle; bool actuelle; };
     std::vector<Imprimante> liste;
     std::set<std::string>   hotes;
     auto ajouter = [&](const std::string& nom, DynamicPrintConfig c, bool actuelle) {
@@ -69,7 +69,11 @@ inline wxString apslicer_url_appareil(const DynamicPrintConfig& cfg, const wxStr
             while (!base.empty() && base.back() == '/') base.pop_back();
             apercu = base + "/webcam/?action=snapshot";
         }
-        liste.push_back({nom, into_u8(apslicer_url_une_imprimante(c, from_u8(web))), apercu, actuelle});
+        std::string base = hote.find("://") == std::string::npos ? "http://" + hote : hote;
+        while (!base.empty() && base.back() == '/') base.pop_back();
+        const std::string cle = c.has("printhost_apikey") ? c.opt_string("printhost_apikey") : std::string();
+        liste.push_back({nom, into_u8(apslicer_url_une_imprimante(c, from_u8(web))), apercu,
+                         type == htCrealityPrint ? "creality" : "reseau", base, cle, actuelle});
     };
 
     // l'imprimante du plateau en premier
@@ -84,7 +88,7 @@ inline wxString apslicer_url_appareil(const DynamicPrintConfig& cfg, const wxStr
         for (const PhysicalPrinter& pp : pb->physical_printers)
             ajouter(pp.name, pp.config, false);
     }
-    if (liste.size() < 2)
+    if (liste.empty())
         return apslicer_url_une_imprimante(cfg, url);
 
     boost::property_tree::ptree arbre, tableau;
@@ -94,6 +98,9 @@ inline wxString apslicer_url_appareil(const DynamicPrintConfig& cfg, const wxStr
         e.put("url", i.url);
         e.put("apercu", i.apercu);
         e.put("actuelle", i.actuelle ? "1" : "0");
+        e.put("type", i.type);
+        e.put("base", i.base);
+        e.put("cle", i.cle);
         tableau.push_back({"", e});
     }
     arbre.add_child("imprimantes", tableau);

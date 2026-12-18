@@ -1,6 +1,8 @@
 ## APslicer 3.1.0 (version de test)
 
-**Nouveau : « Mes imprimantes »** — si tu as plusieurs imprimantes reliées au réseau, l'onglet **Appareil** les montre toutes en cartes (avec l'aperçu caméra des imprimantes Klipper / OctoPrint). Un clic ouvre les contrôles et la caméra de l'imprimante choisie ; **« ← Toutes mes imprimantes »** ramène au panneau. L'imprimante du plateau ne change pas.
+**Nouveau : « Mes imprimantes », panneau de flotte** — l'onglet **Appareil** montre toutes tes imprimantes reliées au réseau, en **Grille** ou en **Atelier 3D** (des étagères, une imprimante par place, on tourne autour à la souris, clic = sa fiche). Pour chacune : en impression / en pause / libre / hors ligne, températures de la buse et du plateau, progression et nom du fichier, boutons **Pause**, **Reprendre**, **Arrêter** (l'imprimante fait sa procédure d'arrêt normale : sur la plupart des machines la tête se lève et le chauffage s'arrête) et **Ouvrir** (ses contrôles et sa caméra, puis « ← Toutes mes imprimantes »). Marche avec Klipper (Moonraker), OctoPrint et les Creality K1/K2 (version d'essai). L'imprimante du plateau ne change pas.
+
+**Nouveau : connecter une imprimante en un clic** — comme PrusaSlicer : un bouton **« + Connecter une imprimante »** (adresse Wi-Fi et/ou câble), dans l'onglet Appareil et dans l'atelier.
 
 **Nouveau : téléchargements de l'onglet Modèles** — après un téléchargement (Printables, Thingiverse, Cults3D, Creality Cloud), une petite fenêtre propose **« Ouvrir dans APslicer »**, **« Enregistrer sur mon PC »** ou **« Les deux »**. Coche « Retenir mon choix » pour ne plus la voir ; le choix se change en haut de l'onglet Modèles (« Après un téléchargement »).
 
