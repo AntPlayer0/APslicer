@@ -66,6 +66,13 @@ jobs:
             # Windows seulement pour l'instant (version officielle et version de test)
             case "$n" in *Windows*) ;; *) continue;; esac
             case "$n" in *profile_validator*|*profile-validator*|PDB|*system_cache*|*sweep*|*debug*|*Debug*|*test*|*fingerprint*) continue;; esac
+            # Paquet Microsoft Store : pas dans les téléchargements publics (il passe par le Store)
+            case "$n" in *MSIX*) continue;; esac
+            # Installateur : publié tel quel en .exe (pas dans un zip), pour l'installer d'un double-clic
+            exe=$(find "$d" -maxdepth 1 -name '*.exe' | head -1)
+            if [ -n "$exe" ] && [ "$(find "$d" -maxdepth 1 -type f | wc -l)" = "1" ]; then
+              cp "$exe" "out/APslicer_$(cat apslicer/VERSION)_Windows_x64_Installateur.exe"; continue
+            fi
             # Version portable : dossier data_dir vide, pour que les reglages restent a cote du logiciel
             case "$n" in *Windows*portable*) mkdir -p "$d/data_dir" && touch "$d/data_dir/.garder";; esac
             (cd "$d" && zip -qr "../../out/$n.zip" .)
@@ -73,6 +80,7 @@ jobs:
           # Version officielle : une copie au nom fixe, pour le bouton « Télécharger » du README (lien qui ne change jamais)
           if [ "${{ github.event.workflow_run.head_branch || github.ref_name }}" = "main" ]; then
             for f in out/*_Windows_x64_portable.zip; do [ -f "$f" ] && cp "$f" out/APslicer_Windows_x64_portable.zip; done
+            for f in out/*_Windows_x64_Installateur.exe; do [ -f "$f" ] && cp "$f" out/APslicer_Windows_x64_Installateur.exe; done
           fi
           ls -la out
 
@@ -98,7 +106,7 @@ jobs:
               old=$(gh api "repos/${{ github.repository }}/releases/$ID/assets" --jq ".[] | select(.name==\"$(basename "$f")\") | .id")
               [ -n "$old" ] && gh api -X DELETE "repos/${{ github.repository }}/releases/assets/$old"
               gh api -X POST "https://uploads.github.com/repos/${{ github.repository }}/releases/$ID/assets?name=$(basename "$f")" \
-                -H "Content-Type: application/zip" --input "$f" > /dev/null
+                -H "Content-Type: application/octet-stream" --input "$f" > /dev/null
             done
             # anciens fichiers qui ne font plus partie de la version (ancien nom, Linux sur APslicer 2) : retirés
             [ -n "$(ls out)" ] && for a in $(gh api "repos/${{ github.repository }}/releases/$ID/assets" --jq '.[] | "\(.id)=\(.name)"'); do
