@@ -22,6 +22,8 @@
 
 **Réglages sur toute la largeur** — sur un écran large, les pages de réglages (impression, filament, imprimante) rangent leurs groupes sur 2 ou 3 colonnes au lieu d'une longue colonne ; les colonnes suivent la taille de la fenêtre.
 
+**Plateau : boutons comme PrusaSlicer** — en bas à gauche du plateau : « Préparer » / « Aperçu » et les vues Iso, Dessus, Face, Gauche, Droite en un clic.
+
 **Fenêtre « Modifier le G-code »** — une poignée en bas à droite pour l'agrandir à la souris.
 
 **Voron : accélération 5000 au maximum et jerk 5** — réglages plus doux donnés par un testeur Voron (avant : jusqu'à 7000 en déplacement et jerk de 7 à 12). Rien n'est augmenté.

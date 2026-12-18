@@ -7,6 +7,7 @@
 // taille atteinte.
 
 #include "GUI_App.hpp"
+#include "I18N.hpp"
 
 #include <wx/dcbuffer.h>
 #include <wx/toplevel.h>

@@ -11293,6 +11293,46 @@ void GLCanvas3D::_check_and_update_toolbar_icon_scale()
 }
 
 // The ImGui half of the overlay, drawn by ImGui at the end of the frame.
+// APslicer : boutons Préparer / Aperçu et vues rapides, en bas à gauche du plateau
+static void aps_rendre_vues(GLCanvas3D& canvas, bool apercu)
+{
+    ImGuiWrapper& imgui = *wxGetApp().imgui();
+    const Size    taille = canvas.get_canvas_size();
+    const float   e      = imgui.get_style_scaling();
+    imgui.set_next_window_pos(10.f * e, float(taille.get_height()) - (apercu ? 64.f : 10.f) * e, ImGuiCond_Always, 0.f, 1.f);
+    ImGui::PushStyleVar(ImGuiStyleVar_WindowRounding, 8.f * e);
+    ImGui::PushStyleVar(ImGuiStyleVar_FrameRounding, 6.f * e);
+    ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, ImVec2(4.f * e, 4.f * e));
+    imgui.begin(std::string("##aps_vues"), ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoMove |
+                                         ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoFocusOnAppearing);
+    const ImVec4 orange(0.91f, 0.35f, 0.05f, 1.f);
+    auto onglet = [&](const std::string& texte, bool actif, const char* id) {
+        if (actif) ImGui::PushStyleColor(ImGuiCol_Button, orange);
+        const bool clic = ImGui::Button((texte + "##" + id).c_str());
+        if (actif) ImGui::PopStyleColor();
+        if (clic && !actif)
+            wxGetApp().CallAfter([id]() {
+                if (wxGetApp().is_closing() || wxGetApp().mainframe == nullptr) return;
+                wxGetApp().mainframe->select_tab(wxString(id));
+            });
+    };
+    onglet(_u8L("Prepare"), !apercu, TAB_ID_PREPARE);
+    ImGui::SameLine();
+    onglet(_u8L("Preview"), apercu, TAB_ID_PREVIEW);
+    ImGui::SameLine();
+    ImGui::TextUnformatted("|");
+    // TRN Quick camera views at the bottom left of the plate (Iso = perspective view)
+    for (const auto& v : std::vector<std::pair<std::string, const char*>>{{_u8L("Iso"), "iso"}, {_u8L("Top"), "top"}, {_u8L("Front"), "front"}, {_u8L("Left"), "left"}, {_u8L("Right"), "right"}}) {
+        ImGui::SameLine();
+        if (ImGui::Button((v.first + "##aps_" + v.second).c_str())) {
+            canvas.select_view(v.second);
+            canvas.set_as_dirty();
+        }
+    }
+    imgui.end();
+    ImGui::PopStyleVar(3);
+}
+
 void GLCanvas3D::_render_overlays()
 {
     _check_and_update_toolbar_icon_scale();
@@ -11307,6 +11347,8 @@ void GLCanvas3D::_render_overlays()
     // BBS
     //_render_view_toolbar();
     _render_paint_toolbar();
+    if (m_canvas_type == ECanvasType::CanvasView3D || m_canvas_type == ECanvasType::CanvasPreview)
+        aps_rendre_vues(*this, m_canvas_type == ECanvasType::CanvasPreview); // APslicer
 
     // The options window of a pressed toolbar item (arrange). Placed here too: the GL half places it later in the frame.
     _place_main_toolbar();
