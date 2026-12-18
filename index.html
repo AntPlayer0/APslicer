@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Télécharger APslicer — slicer gratuit pour imprimantes 3D</title>
+<meta name="description" content="APslicer : slicer gratuit et libre pour imprimantes 3D (basé sur OrcaSlicer). Téléchargement pour Windows et Linux. Free open-source 3D printing slicer.">
+<link rel="icon" href="logo_128.png">
+<style>
+  :root { --fond: #16181c; --carte: #1f2227; --bord: #30343b; --texte: #e8e8e8; --doux: #a0a4ab; --accent: #E8590C; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fond); color: var(--texte); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 20px 60px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 28px; }
+  header img { width: 64px; height: 64px; }
+  h1 { margin: 0; font-size: 28px; }
+  header p { margin: 2px 0 0; color: var(--doux); }
+  .principal { background: var(--carte); border: 1px solid var(--bord); border-radius: 10px; padding: 24px; }
+  .systeme { color: var(--doux); font-size: 14px; margin: 0 0 14px; }
+  a.bouton { display: block; text-align: center; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; font-size: 18px; padding: 14px 18px; border-radius: 8px; }
+  a.bouton:hover { filter: brightness(1.08); }
+  a.bouton small { display: block; font-weight: 400; font-size: 13px; opacity: .9; }
+  a.second { display: block; text-align: center; margin-top: 10px; color: var(--texte); border: 1px solid var(--bord); border-radius: 8px; padding: 10px; text-decoration: none; }
+  a.second:hover { border-color: #555; }
+  .bientot { opacity: .5; pointer-events: none; }
+  .note { color: var(--doux); font-size: 14px; margin: 14px 0 0; }
+  .etapes { margin: 12px 0 0; padding-left: 20px; color: var(--doux); font-size: 14px; }
+  .etapes code { background: #111; padding: 1px 5px; border-radius: 4px; color: #ddd; }
+  details { margin-top: 22px; background: var(--carte); border: 1px solid var(--bord); border-radius: 10px; padding: 14px 18px; }
+  summary { cursor: pointer; font-weight: 600; }
+  .liste { display: grid; gap: 8px; margin-top: 12px; }
+  .liste a { display: flex; justify-content: space-between; gap: 10px; color: var(--texte); text-decoration: none; border: 1px solid var(--bord); border-radius: 8px; padding: 10px 12px; }
+  .liste a:hover { border-color: #555; }
+  .liste a span:last-child { color: var(--doux); font-size: 13px; white-space: nowrap; }
+  footer { margin-top: 30px; color: var(--doux); font-size: 13px; text-align: center; }
+  footer a { color: var(--doux); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="logo_128.png" alt="">
+    <div><h1>APslicer</h1><p id="slogan">Slicer gratuit et libre pour imprimantes 3D</p></div>
+  </header>
+
+  <section class="principal">
+    <p class="systeme" id="systeme"></p>
+    <div id="choix"></div>
+  </section>
+
+  <details>
+    <summary id="tousTitre">Tous les téléchargements</summary>
+    <div class="liste" id="tous"></div>
+  </details>
+
+  <footer>
+    <span id="version"></span>
+    <a href="https://github.com/AntPlayer0/APslicer" id="lienCode">Code source</a> ·
+    <a href="https://github.com/AntPlayer0/APslicer/releases" id="lienVersions">Toutes les versions</a>
+  </footer>
+</main>
+<script>
+var FR = (navigator.language || "").toLowerCase().indexOf("fr") === 0;
+var T = FR ? {
+  slogan: "Slicer gratuit et libre pour imprimantes 3D",
+  vu: "Votre ordinateur : %s. Voici la bonne version :",
+  winInstal: "Télécharger APslicer pour Windows", winInstalPetit: "Installateur (.exe) · mises à jour automatiques",
+  winPortable: "Version portable (.zip, sans installation)",
+  store: "Microsoft Store (bientôt)",
+  winEtapes: ["Ouvrez le fichier téléchargé.", "Si Windows affiche « Windows a protégé votre ordinateur », cliquez « Informations complémentaires » puis « Exécuter quand même » (APslicer n'a pas encore de signature payante).", "Suivez l'installation. APslicer vous proposera tout seul les nouvelles versions."],
+  linAppImage: "Télécharger APslicer pour Linux", linAppImagePetit: "AppImage · Ubuntu 24.04+, Mint 22+, Debian 13+, Kali, Fedora 40+…",
+  linFlatpak: "Flatpak (toutes les distributions, même plus anciennes)",
+  linEtapes: ["AppImage : clic droit sur le fichier → Propriétés → « Autoriser l'exécution », puis double-clic.", "Flatpak : dans un terminal, <code>flatpak install APslicer_Linux_x64.flatpak</code>"],
+  linBientot: "La version Linux arrive avec la prochaine version d'APslicer.",
+  mac: "La version Mac n'est pas encore disponible. En attendant, APslicer fonctionne sur Windows et Linux.",
+  mobile: "APslicer s'installe sur un ordinateur (Windows ou Linux), pas sur un téléphone. Ouvrez cette page sur votre ordinateur.",
+  tous: "Tous les téléchargements", version: "Dernière version : %s", code: "Code source", versions: "Toutes les versions",
+  noms: { "Windows_x64_Installateur.exe": "Windows · installateur (.exe)", "Windows_x64_portable.zip": "Windows · portable (.zip)",
+          "Linux_x64.AppImage": "Linux · AppImage (x64)", "Linux_ARM64.AppImage": "Linux · AppImage (ARM64)",
+          "Linux_x64.flatpak": "Linux · Flatpak (x64)", "Linux_ARM64.flatpak": "Linux · Flatpak (ARM64)" }
+} : {
+  slogan: "Free open-source slicer for 3D printers",
+  vu: "Your computer: %s. Here is the right version:",
+  winInstal: "Download APslicer for Windows", winInstalPetit: "Installer (.exe) · automatic updates",
+  winPortable: "Portable version (.zip, no installation)",
+  store: "Microsoft Store (coming soon)",
+  winEtapes: ["Open the downloaded file.", "If Windows shows \"Windows protected your PC\", click \"More info\" then \"Run anyway\" (APslicer is not code-signed yet).", "Follow the installer. APslicer will offer new versions by itself."],
+  linAppImage: "Download APslicer for Linux", linAppImagePetit: "AppImage · Ubuntu 24.04+, Mint 22+, Debian 13+, Kali, Fedora 40+…",
+  linFlatpak: "Flatpak (every distribution, older ones too)",
+  linEtapes: ["AppImage: right-click the file → Properties → \"Allow executing\", then double-click.", "Flatpak: in a terminal, <code>flatpak install APslicer_Linux_x64.flatpak</code>"],
+  linBientot: "The Linux version comes with the next APslicer release.",
+  mac: "The Mac version is not available yet. APslicer runs on Windows and Linux.",
+  mobile: "APslicer is installed on a computer (Windows or Linux), not on a phone. Open this page on your computer.",
+  tous: "All downloads", version: "Latest version: %s", code: "Source code", versions: "All versions",
+  noms: { "Windows_x64_Installateur.exe": "Windows · installer (.exe)", "Windows_x64_portable.zip": "Windows · portable (.zip)",
+          "Linux_x64.AppImage": "Linux · AppImage (x64)", "Linux_ARM64.AppImage": "Linux · AppImage (ARM64)",
+          "Linux_x64.flatpak": "Linux · Flatpak (x64)", "Linux_ARM64.flatpak": "Linux · Flatpak (ARM64)" }
+};
+document.documentElement.lang = FR ? "fr" : "en";
+document.getElementById("slogan").textContent = T.slogan;
+document.getElementById("tousTitre").textContent = T.tous;
+document.getElementById("lienCode").textContent = T.code;
+document.getElementById("lienVersions").textContent = T.versions;
+
+var DEPOT = "AntPlayer0/APslicer";
+var BASE = "https://github.com/" + DEPOT + "/releases/latest/download/";
+
+function systeme() {
+  var ua = navigator.userAgent || "", p = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
+  if (/Android|iPhone|iPad|iPod/i.test(ua)) return "mobile";
+  if (/Win/i.test(p) || /Windows/i.test(ua)) return "windows";
+  if (/Mac/i.test(p) || /Mac OS X/i.test(ua)) return "mac";
+  if (/Linux|X11|CrOS/i.test(p + ua)) return "linux";
+  return "windows";
+}
+var NOMS_SYS = { windows: "Windows", linux: "Linux", mac: "Mac", mobile: FR ? "téléphone ou tablette" : "phone or tablet" };
+
+function lien(cls, href, texte, petit) {
+  var a = document.createElement("a"); a.className = cls; a.href = href; a.textContent = texte;
+  if (petit) { var s = document.createElement("small"); s.textContent = petit; a.appendChild(s); }
+  return a;
+}
+function etapes(liste) {
+  var ol = document.createElement("ol"); ol.className = "etapes";
+  liste.forEach(function (t) { var li = document.createElement("li"); li.innerHTML = t; ol.appendChild(li); });
+  return ol;
+}
+function texte(t) { var p = document.createElement("p"); p.className = "note"; p.textContent = t; return p; }
+
+// fichiers présents dans la dernière version publiée (les boutons Linux s'allument tout seuls quand ils existent)
+function afficher(fichiers) {
+  var sys = systeme(), zone = document.getElementById("choix"); zone.innerHTML = "";
+  document.getElementById("systeme").textContent = T.vu.replace("%s", NOMS_SYS[sys]);
+  var a = function (n) { return !fichiers || fichiers.indexOf("APslicer_" + n) >= 0; };
+  if (sys === "windows") {
+    zone.appendChild(lien("bouton", BASE + "APslicer_Windows_x64_Installateur.exe", T.winInstal, T.winInstalPetit));
+    zone.appendChild(lien("second", BASE + "APslicer_Windows_x64_portable.zip", T.winPortable));
+    zone.appendChild(lien("second bientot", "#", T.store));
+    zone.appendChild(etapes(T.winEtapes));
+  } else if (sys === "linux") {
+    if (fichiers && !a("Linux_x64.AppImage") && !a("Linux_x64.flatpak")) { zone.appendChild(texte(T.linBientot)); }
+    else {
+      var arm = /aarch64|arm/i.test(navigator.userAgent + (navigator.platform || "")) ? "ARM64" : "x64";
+      zone.appendChild(lien("bouton", BASE + "APslicer_Linux_" + arm + ".AppImage", T.linAppImage, T.linAppImagePetit));
+      zone.appendChild(lien("second", BASE + "APslicer_Linux_" + arm + ".flatpak", T.linFlatpak));
+      zone.appendChild(etapes(T.linEtapes));
+    }
+  } else zone.appendChild(texte(sys === "mac" ? T.mac : T.mobile));
+
+  var tous = document.getElementById("tous"); tous.innerHTML = "";
+  Object.keys(T.noms).forEach(function (n) {
+    if (!a(n)) return;
+    var l = document.createElement("a"); l.href = BASE + "APslicer_" + n;
+    var x = document.createElement("span"); x.textContent = T.noms[n]; l.appendChild(x);
+    var y = document.createElement("span"); y.textContent = "APslicer_" + n; l.appendChild(y);
+    tous.appendChild(l);
+  });
+}
+afficher(null);
+fetch("https://api.github.com/repos/" + DEPOT + "/releases/latest").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+  if (!d || !d.assets) return;
+  document.getElementById("version").textContent = T.version.replace("%s", (d.tag_name || "").replace(/^v/, "")) + " · ";
+  afficher(d.assets.map(function (x) { return x.name; }));
+}).catch(function () {});
+</script>
+</body>
+</html>
