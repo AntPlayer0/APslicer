@@ -75,6 +75,67 @@
   .fenetreAtelier .choixPiece button { flex: 1; padding: 10px 0; }
   .fenetreAtelier label { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; color: #ccc; font-size: 13px; }
   .fenetreAtelier > button { width: 100%; padding: 10px 0; }
+  /* ---------- vue Mur ---------- */
+  #mur { flex: 1; display: none; flex-direction: column; min-height: 0; position: relative; background: radial-gradient(ellipse at 50% 0%, #1d2230 0%, #0d0f14 70%); }
+  .murHaut { display: flex; align-items: center; gap: 16px; padding: 10px 16px; justify-content: center; position: relative; z-index: 3; }
+  .recherche { position: relative; width: min(520px, 60%); }
+  .recherche input { width: 100%; box-sizing: border-box; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.16); color: #f0f0f0; border-radius: 22px; padding: 9px 16px 9px 38px; font-size: 14px; outline: none;
+                     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23aaa' stroke-width='2'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='M11 11l4 4'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: 13px 50%; }
+  .recherche input:focus { border-color: #E8590C; background-color: rgba(255,255,255,.1); }
+  .propositions { display: none; position: absolute; left: 0; right: 0; top: 42px; background: #1f2126; border: 1px solid #3a3d44; border-radius: 12px; overflow: hidden; box-shadow: 0 12px 40px rgba(0,0,0,.55); }
+  .propositions .prop { display: flex; align-items: center; gap: 10px; padding: 9px 14px; cursor: pointer; font-size: 14px; }
+  .propositions .prop small { margin-left: auto; color: #999; }
+  .propositions .prop:hover, .propositions .prop.choisi { background: #2d3037; }
+  .propositions .rien { padding: 10px 14px; color: #999; font-size: 13px; }
+  .point { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex: none; box-shadow: 0 0 8px currentColor; }
+  .zoom { color: #aaa; font-size: 12px; display: flex; align-items: center; gap: 6px; position: absolute; right: 16px; }
+  .panneaux { flex: 1; display: flex; gap: 34px; overflow: auto; padding: 18px 40px 30px; scroll-snap-type: x proximity; --zoom: 1; scroll-behavior: smooth; }
+  .panneau { flex: none; scroll-snap-align: center; background: linear-gradient(#15181e, #101217); border: 1px solid #2a2e36; border-radius: 6px; padding: 10px 12px 14px; box-shadow: inset 0 0 60px rgba(0,0,0,.6), 0 20px 50px rgba(0,0,0,.5); height: fit-content; }
+  .nomPanneau { color: #6d7480; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 8px 2px; }
+  .casiers { display: grid; grid-template-columns: repeat(4, calc(210px * var(--zoom))); gap: calc(10px * var(--zoom)); }
+  .casier { position: relative; height: calc(200px * var(--zoom)); background: linear-gradient(#090a0d, #14171c); border: 2px solid #2b2f37; border-radius: 4px; overflow: hidden; cursor: pointer; transition: transform .15s, box-shadow .3s; --lumiere: #3a3d42; }
+  .casier:hover { transform: translateY(-2px); border-color: #444a55; }
+  .casier .lampe { position: absolute; left: 6px; right: 6px; top: 3px; height: 4px; border-radius: 3px; background: var(--lumiere); box-shadow: 0 0 14px 3px var(--lumiere); opacity: .95; }
+  .casier::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 0%, var(--lumiere) 0%, transparent 62%); opacity: .2; pointer-events: none; }
+  .casier[data-etat="horsligne"]::before, .casier.libre::before { opacity: .05; }
+  .casier[data-etat="erreur"] .lampe { animation: clignote 1s steps(2) infinite; }
+  .casier .contenu { position: absolute; left: 6%; right: 6%; top: 9%; bottom: 30%; display: flex; align-items: center; justify-content: center; }
+  .casier .dessin { width: 100%; height: 100%; filter: drop-shadow(0 6px 8px rgba(0,0,0,.6)); }
+  .casier[data-etat="impression"] .tete { animation: tete 1.7s ease-in-out infinite alternate; }
+  .casier[data-etat="impression"] .portique { animation: portique 9s linear infinite alternate; }
+  @keyframes tete { from { transform: translateX(-34px); } to { transform: translateX(34px); } }
+  @keyframes portique { from { transform: translateY(0); } to { transform: translateY(-8px); } }
+  @keyframes clignote { 50% { opacity: .25; } }
+  .casier .plaque { position: absolute; left: 8px; right: 6px; bottom: 27px; display: flex; align-items: center; gap: 6px; font-size: calc(12px * max(var(--zoom), .8)); color: #eee; white-space: nowrap; }
+  .casier .plaque .nom { overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+  .casier .etatTxt { position: absolute; left: 21px; right: 6px; bottom: 10px; color: #9aa0a8; font-size: calc(11px * max(var(--zoom), .8)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .casier.libre .plaque, .casier.libre .barre, .casier.libre .etatTxt { display: none; }
+  .casier .barre { position: absolute; left: 6px; right: 6px; bottom: 5px; height: 3px; background: rgba(255,255,255,.08); border-radius: 2px; }
+  .casier .barre i { display: block; height: 100%; width: 0; background: var(--lumiere); border-radius: 2px; transition: width .6s; }
+  .casier.libre { cursor: copy; border-style: dashed; border-color: #2a2d33; }
+  .casier .plus { color: #5c6370; font-size: calc(46px * var(--zoom)); line-height: 1; }
+  .casier .videTexte { position: absolute; bottom: -18px; color: #4f5560; font-size: 11px; }
+  .casier.libre .contenu { flex-direction: column; }
+  .casier.libre:hover .plus { color: #E8590C; }
+  .casier.survol { border-color: #E8590C; }
+  .casier.trouve { animation: trouve 1.2s ease-out 2; }
+  @keyframes trouve { 0% { box-shadow: 0 0 0 0 rgba(232,89,12,.9); transform: scale(1.06); } 100% { box-shadow: 0 0 0 26px rgba(232,89,12,0); transform: scale(1); } }
+  #murFiche { display: none; position: absolute; right: 16px; top: 60px; width: 330px; max-height: calc(100% - 80px); overflow: auto; z-index: 4; background: #202226; border: 1px solid #3c3c3c; border-radius: 12px; padding: 14px; box-shadow: 0 12px 40px rgba(0,0,0,.6); }
+  .listeChoix { display: flex; flex-direction: column; gap: 6px; max-height: 260px; overflow: auto; margin-bottom: 10px; }
+  .listeChoix button { text-align: left; }
+  /* ---------- vue Surveillance ---------- */
+  #surv { flex: 1; display: none; overflow: auto; padding: 12px; background: #0f1013; }
+  .survGrille { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
+  .tuile { position: relative; aspect-ratio: 16 / 9; background: #000; border: 2px solid var(--lumiere, #333); border-radius: 8px; overflow: hidden; cursor: zoom-in; }
+  .tuile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tuile.sansImage img { visibility: hidden; }
+  .tuile.sansImage::after { content: "\1F4F7"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 34px; opacity: .3; }
+  .tuile .bas { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 10px 7px; background: linear-gradient(transparent, rgba(0,0,0,.85)); display: flex; flex-direction: column; gap: 2px; font-size: 12px; }
+  .tuile .bas b { font-size: 13px; }
+  .tuile .bas .infos { color: #cfd3d8; }
+  .tuile.grande { cursor: default; max-height: calc(100vh - 140px); margin: 0 auto; }
+  .survHaut { display: flex; gap: 8px; margin-bottom: 10px; }
+  .survSans { color: #888; font-size: 12px; margin-top: 12px; }
   #stats { display: none; background: #262626; border-bottom: 1px solid #3a3a3a; padding: 8px 12px; font-size: 13px; color: #ccc; align-items: center; gap: 10px; flex-wrap: wrap; }
   #stats span { flex: 1; min-width: 260px; }
   .cam { margin-top: 8px; border-radius: 6px; overflow: hidden; background: #111; aspect-ratio: 16 / 9; }
@@ -87,7 +148,8 @@
   <div id="barre">
     <button id="retour" style="display:none"></button>
     <b id="titre"></b>
-    <button id="bGrille" class="actif"></button>
+    <button id="bMur" class="actif"></button>
+    <button id="bSurv"></button>
     <button id="b3d"></button>
     <button id="bFerme"></button>
     <button id="bFenetre" style="display:none"></button>
@@ -95,13 +157,15 @@
     <button id="bConnecter"></button>
   </div>
   <div id="stats"><span id="statsTexte"></span><button id="statsOui"></button><button id="statsNon"></button></div>
-  <div id="grille"></div>
+  <div id="mur"></div>
+  <div id="surv"></div>
   <div id="atelier"><div id="aide3d"></div><div id="fiche"></div></div>
   <iframe id="vue" allow="camera; microphone; autoplay; fullscreen"></iframe>
   <div id="message"></div>
 <script src="lib/three.min.js"></script>
 <script src="img/atelier/textures.js" onerror="void 0"></script>
 <script src="atelier3d.js"></script>
+<script src="mur.js"></script>
 <script>
 var fr = (navigator.language || "").toLowerCase().indexOf("fr") === 0;
 var T = fr ? {
@@ -250,9 +314,9 @@ function deg(v, c) { return v == null || isNaN(v) ? "\u2013" : Math.round(v) + "
 /* ---------- vue Grille ---------- */
 var grille = document.getElementById("grille"), vue = document.getElementById("vue"), atelier = document.getElementById("atelier");
 var retour = document.getElementById("retour"), titre = document.getElementById("titre");
-var mode = "atelier";
-try { mode = localStorage.getItem("aps_vue") || "atelier"; } catch (e) {}
-if (["grille", "atelier"].indexOf(mode) < 0) mode = "atelier";
+var mode = "mur";
+try { mode = localStorage.getItem("aps_vue") || "mur"; } catch (e) {}
+if (["mur", "surv", "atelier"].indexOf(mode) < 0) mode = "mur";
 
 function boutonsActions(i, zone) {
   var e = i.etat.code;
@@ -320,32 +384,34 @@ function dessinerGrille() {
 }
 
 /* ---------- navigation ---------- */
-// Une seule imprimante : sa page d'origine (Klipper, Creality…) avec seulement « + Connecter une imprimante » en haut.
-// À partir de 2 : la ferme (Atelier 3D par défaut, ou Grille).
+// Une seule imprimante : sa page d'origine (Klipper, Creality…), rien d'autre, avec « + Connecter une imprimante » en haut.
+// À partir de 2 : le Mur (par défaut), la Surveillance (toutes les caméras) ou l'Atelier personnalisé en 3D.
 var deja3d = false, simple = false;
 function dessiner() {
   simple = visibles().length <= 1 && liste.length <= 1;
   if (simple) return;
   if (vue.style.display === "block") return;
-  if (mode === "grille") dessinerGrille();
+  if (mode === "mur") { dessinerMur(); majFicheMur(); }
+  else if (mode === "surv") dessinerSurveillance();
   else { var cle = visibles().map(function (i) { return i.base; }).join("|"); if (!deja3d || cle !== dessiner.cle) { dessiner.cle = cle; construireAtelier(); deja3d = true; } else majAtelier(); }
 }
 function boutonsVues(visible) {
-  ["bGrille", "b3d", "bFerme"].forEach(function (id) { document.getElementById(id).style.display = visible ? "" : "none"; });
+  ["bMur", "bSurv", "b3d", "bFerme"].forEach(function (id) { document.getElementById(id).style.display = visible ? "" : "none"; });
 }
+function choisirMode(m) { mode = m; try { localStorage.setItem("aps_vue", mode); } catch (e) {} afficher(); }
 function afficher() {
   simple = liste.length <= 1;
   if (simple && liste.length === 1) { ouvrir(liste[0], true); return; }
   vue.src = "about:blank"; vue.style.display = "none";
-  grille.style.display = mode === "grille" ? "" : "none";
+  document.getElementById("mur").style.display = mode === "mur" ? "flex" : "none";
+  document.getElementById("surv").style.display = mode === "surv" ? "block" : "none";
   atelier.style.display = mode === "atelier" ? "block" : "none";
   retour.style.display = "none"; titre.textContent = T.titre; boutonsVues(true);
-  document.getElementById("bGrille").className = mode === "grille" ? "actif" : "";
-  document.getElementById("b3d").className = mode === "atelier" ? "actif" : "";
+  ["bMur", "mur", "bSurv", "surv", "b3d", "atelier"].forEach(function (x, k, a) { if (k % 2 === 0) document.getElementById(x).className = mode === a[k + 1] ? "actif" : ""; });
   deja3d = false; dessiner();
 }
 function ouvrir(i, seule) {
-  grille.style.display = "none"; atelier.style.display = "none";
+  document.getElementById("mur").style.display = "none"; document.getElementById("surv").style.display = "none"; atelier.style.display = "none";
   vue.style.display = "block"; vue.src = i.url;
   retour.style.display = seule ? "none" : ""; titre.textContent = i.nom; boutonsVues(false);
   document.getElementById("bFenetre").style.display = "";
@@ -355,14 +421,16 @@ var courante = null;
 function connecter() { if (!envoyer({ aps: "connecter" })) dire(T.echec); }
 
 retour.textContent = T.retour;
-document.getElementById("bGrille").textContent = T.grille;
-document.getElementById("b3d").textContent = T.atelier;
+document.getElementById("bMur").textContent = TM.mur;
+document.getElementById("bSurv").textContent = TM.surveillance;
+document.getElementById("b3d").textContent = TM.perso;
 document.getElementById("bConnecter").textContent = T.connecter;
 document.getElementById("bFerme").textContent = T.fermeFenetre;
 document.getElementById("bFenetre").textContent = T.fenetre;
 document.getElementById("aide3d").textContent = T.aide3d;
-document.getElementById("bGrille").onclick = function () { mode = "grille"; try { localStorage.setItem("aps_vue", mode); } catch (e) {} afficher(); };
-document.getElementById("b3d").onclick = function () { mode = "atelier"; try { localStorage.setItem("aps_vue", mode); } catch (e) {} afficher(); };
+document.getElementById("bMur").onclick = function () { choisirMode("mur"); };
+document.getElementById("bSurv").onclick = function () { choisirMode("surv"); };
+document.getElementById("b3d").onclick = function () { choisirMode("atelier"); };
 document.getElementById("bConnecter").onclick = connecter;
 document.getElementById("bFerme").onclick = function () { envoyer({ aps: "fenetre", url: location.href, titre: T.titre }); };
 document.getElementById("bFenetre").onclick = function () { if (courante) envoyer({ aps: "fenetre", url: courante.url, titre: courante.nom }); };

@@ -12,6 +12,7 @@
 #include "libslic3r/Technologies.hpp"
 #include "libslic3r/Platform.hpp"
 #include "GUI_App.hpp"
+#include "APslicerUrl.hpp"
 #include "APslicerMods.hpp"
 #include "BBLTopbar.hpp"
 #include "Shortcuts.hpp"
@@ -3588,7 +3589,8 @@ bool GUI_App::on_init_inner()
             associate_files(L"step");
             associate_files(L"stp");
         }
-        associate_url(L"orcaslicer");
+        associate_url(L"apslicer"); // APslicer : ses propres liens seulement
+        apslicer_liberer_url(L"orcaslicer");
 
         if (app_config->get("associate_gcode") == "true")
             associate_files(L"gcode");
@@ -9528,7 +9530,8 @@ void GUI_App::open_preferences(PreferencesTab tab, const std::string& highlight_
                     associate_files(L"step");
                     associate_files(L"stp");
                 }
-                associate_url(L"orcaslicer");
+                associate_url(L"apslicer"); // APslicer : ses propres liens seulement
+                apslicer_liberer_url(L"orcaslicer");
             }
             else {
                 if (app_config->get("associate_gcode") == "true")

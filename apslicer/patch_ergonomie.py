@@ -45,6 +45,7 @@ def appliquer(patch):
     appliquer_identite(patch)
     appliquer_poignee(patch)
     appliquer_colonnes(patch)
+    appliquer_liens(patch)
     patch('src/slic3r/GUI/GUI_Utils.hpp', [
         (": P(parent, id, title, pos, size, style, name)\n    {\n        int dpi = get_dpi_for_window(this);",
          ": P(parent, id, title, pos, size,\n"
@@ -495,4 +496,21 @@ def appliquer_colonnes(patch):
          r'    m_parent->CallAfter([w = m_parent]() { w->Layout(); w->FitInside(); });\n'
          r'}\n'
          r'\n\2'),
+    ])
+
+
+def appliquer_liens(patch):
+    # « Ouvrir dans OrcaSlicer » depuis Brave/Chrome doit ouvrir OrcaSlicer : APslicer s'inscrit pour apslicer://
+    # et rend orcaslicer:// s'il l'avait pris (APslicerUrl.hpp).
+    patch('src/slic3r/GUI/GUI_App.cpp', [
+        (re.compile(r'\A(?![\s\S]*#include "APslicerUrl\.hpp")([\s\S]*?#include "GUI_App\.hpp"\n)'),
+         lambda m: m.group(1) + '#include "APslicerUrl.hpp"\n'),
+        (re.compile(r'( +)associate_url\(L"orcaslicer"\);\n'),
+         r'\1associate_url(L"apslicer"); // APslicer : ses propres liens seulement\n\1apslicer_liberer_url(L"orcaslicer");\n'),
+    ])
+    patch('src/slic3r/GUI/Downloader.cpp', [
+        ('R"(^(orcaslicer|prusaslicer|bambustudio|cura):', 'R"(^(apslicer|orcaslicer|prusaslicer|bambustudio|cura):'),
+    ])
+    patch('src/slic3r/GUI/InstanceCheck.cpp', [
+        ('R"(^(orcaslicer|prusaslicer|cura|bambustudio):', 'R"(^(apslicer|orcaslicer|prusaslicer|cura|bambustudio):'),
     ])

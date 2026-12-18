@@ -10,7 +10,7 @@
    L'aménagement reste sur cet ordinateur (localStorage « aps_atelier »).
    Utilise de la page : liste, visibles(), retirees, garderRetirees(), remplirFiche(), connecter(), dire(), dessiner(). */
 
-var COUL = { libre: "#ffffff", impression: "#3d8bff", fini: "#3ccf6e", pause: "#ff9f1a", horsligne: "#8a8a8a", erreur: "#e0b400", inconnu: "#cfcfcf" };
+var COUL = { libre: "#ffffff", impression: "#3d8bff", fini: "#3ccf6e", pause: "#ff9f1a", horsligne: "#8a8a8a", erreur: "#ff4d4f", inconnu: "#cfcfcf" };
 var choisie = null;
 
 var TA = (navigator.language || "").toLowerCase().indexOf("fr") === 0 ? {
