@@ -45,6 +45,21 @@
   #atelier canvas { display: block; width: 100%; height: 100%; }
   #aide3d { position: absolute; left: 10px; bottom: 10px; font-size: 12px; color: #aaa; background: rgba(0,0,0,.4); padding: 6px 10px; border-radius: 6px; }
   #fiche { position: absolute; right: 12px; top: 12px; width: 300px; background: #262626; border: 1px solid #444; border-radius: 10px; padding: 12px; display: none; }
+  #plan { flex: 1; display: none; min-height: 0; }
+  #planOutils { width: 250px; background: #242424; border-right: 1px solid #333; padding: 10px; overflow: auto; font-size: 13px; }
+  #planOutils h4 { margin: 12px 0 6px; font-size: 13px; color: #bbb; font-weight: 600; }
+  #planOutils h4:first-child { margin-top: 0; }
+  #planOutils label { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin: 4px 0; color: #ccc; }
+  #planOutils input, #planOutils select { width: 90px; background: #1b1b1b; color: #eee; border: 1px solid #444; border-radius: 4px; padding: 4px; font-size: 13px; }
+  #planOutils input[type=text] { width: 130px; }
+  #planOutils .ligne { display: flex; flex-wrap: wrap; gap: 5px; }
+  #planOutils .ligne button { padding: 5px 8px; font-size: 12px; }
+  #planOutils .note { color: #888; font-size: 11px; margin-top: 4px; line-height: 1.35; }
+  #planZone { flex: 1; position: relative; min-width: 0; background: #1b1b1b; }
+  #planZone svg { width: 100%; height: 100%; display: block; user-select: none; }
+  #planZone .obj { cursor: move; }
+  #stats { display: none; background: #262626; border-bottom: 1px solid #3a3a3a; padding: 8px 12px; font-size: 13px; color: #ccc; align-items: center; gap: 10px; flex-wrap: wrap; }
+  #stats span { flex: 1; min-width: 260px; }
   #vue { flex: 1; border: 0; background: #1e1e1e; display: none; min-height: 0; }
   #message { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: #333; padding: 8px 14px; border-radius: 6px; display: none; font-size: 13px; }
 </style>
@@ -55,13 +70,16 @@
     <b id="titre"></b>
     <button id="bGrille" class="actif"></button>
     <button id="b3d"></button>
+    <button id="bPlan"></button>
     <button id="bFerme"></button>
     <button id="bFenetre" style="display:none"></button>
     <span class="espace"></span>
     <button id="bConnecter"></button>
   </div>
+  <div id="stats"><span id="statsTexte"></span><button id="statsOui"></button><button id="statsNon"></button></div>
   <div id="grille"></div>
   <div id="atelier"><div id="aide3d"></div><div id="fiche"></div></div>
+  <div id="plan"><div id="planOutils"></div><div id="planZone"></div></div>
   <iframe id="vue" allow="camera; microphone; autoplay; fullscreen"></iframe>
   <div id="message"></div>
 <script src="lib/three.min.js"></script>
@@ -76,7 +94,17 @@ var T = fr ? {
   envoye: "Commande envoy\u00e9e", echec: "L'imprimante n'a pas r\u00e9pondu", retirer: "Retirer de l'atelier", remettre: "Afficher les imprimantes retir\u00e9es",
   aide3d: "Clic gauche + glisser : tourner \u00b7 molette : zoom \u00b7 clic droit + glisser : d\u00e9placer \u00b7 clic sur une imprimante : sa fiche",
   fermer: "Fermer", vide: "Aucune imprimante connect\u00e9e pour l'instant.", fenetre: "Ouvrir dans une fen\u00eatre", fermeFenetre: "Ferme dans une fen\u00eatre",
-  type: { moonraker: "Klipper", octoprint: "OctoPrint", creality: "Creality" }, duree: "Temps d'impression", adresse: "Adresse"
+  type: { moonraker: "Klipper", octoprint: "OctoPrint", creality: "Creality" }, duree: "Temps d'impression", adresse: "Adresse",
+  planBouton: "Plan 2D", piece: "La pi\u00e8ce (en cm)", longueur: "Longueur", largeur: "Largeur", ajouterObj: "Ajouter un meuble",
+  types: { imprimante: "Imprimante", bureau: "Bureau", table: "Table", etagere: "\u00c9tag\u00e8re / armoire", chaise: "Chaise", porte: "Porte" },
+  aPlacer: "Imprimantes \u00e0 placer", remplir: "Tout ranger sur des \u00e9tag\u00e8res", remplirDos: "\u00c9tag\u00e8res dos \u00e0 dos",
+  planRien: "Toutes les imprimantes sont d\u00e9j\u00e0 sur le plan", nomObj: "Nom", laquelle: "Laquelle", dimL: "Largeur (cm)", dimP: "Profondeur (cm)",
+  dimH: "Hauteur (cm)", etages: "\u00c9tages", niveau: "Sur l'\u00e9tage", poseSur: "Pos\u00e9e sur :", auSol: "Pos\u00e9e au sol (glissez-la sur un meuble)",
+  tourner: "Tourner", dupliquer: "Dupliquer", supprimer: "Supprimer", planTitre: "Le plan", voir3d: "Voir en 3D", effacer: "Tout effacer",
+  confEffacer: "Effacer tout le plan ? Les imprimantes restent connect\u00e9es.",
+  statsQ: "Aider APslicer ? Envoyer de fa\u00e7on anonyme seulement le nombre d'imprimantes (par exemple \u00ab 2 \u00e0 3 \u00bb), au plus une fois par semaine. Ni nom, ni adresse, ni cookie.",
+  statsOui: "Oui, j'aide", statsNon: "Non merci",
+  notePlan: "Glissez les \u00e9l\u00e9ments pour les placer (vue de dessus, carr\u00e9s de 50 cm). D\u00e8s que le plan n'est pas vide, l'Atelier 3D le suit. Le plan reste sur cet ordinateur."
 } : {
   titre: "My printers", retour: "\u2190 All my printers", grille: "Grid", atelier: "3D workshop",
   connecter: "+ Connect a printer", ajouter: "+ Connect a printer", actuelle: "on the plate",
@@ -86,7 +114,17 @@ var T = fr ? {
   envoye: "Command sent", echec: "The printer did not answer", retirer: "Remove from the workshop", remettre: "Show removed printers",
   aide3d: "Left drag: rotate \u00b7 wheel: zoom \u00b7 right drag: pan \u00b7 click a printer: its card",
   fermer: "Close", vide: "No printer connected yet.", fenetre: "Open in a window", fermeFenetre: "Farm in a window",
-  type: { moonraker: "Klipper", octoprint: "OctoPrint", creality: "Creality" }, duree: "Print time", adresse: "Address"
+  type: { moonraker: "Klipper", octoprint: "OctoPrint", creality: "Creality" }, duree: "Print time", adresse: "Address",
+  planBouton: "2D plan", piece: "The room (in cm)", longueur: "Length", largeur: "Width", ajouterObj: "Add furniture",
+  types: { imprimante: "Printer", bureau: "Desk", table: "Table", etagere: "Shelf / cabinet", chaise: "Chair", porte: "Door" },
+  aPlacer: "Printers to place", remplir: "Put all on shelves", remplirDos: "Back-to-back shelves",
+  planRien: "All printers are already on the plan", nomObj: "Name", laquelle: "Which one", dimL: "Width (cm)", dimP: "Depth (cm)",
+  dimH: "Height (cm)", etages: "Levels", niveau: "On level", poseSur: "Placed on:", auSol: "On the floor (drag it onto furniture)",
+  tourner: "Rotate", dupliquer: "Duplicate", supprimer: "Delete", planTitre: "The plan", voir3d: "View in 3D", effacer: "Clear all",
+  confEffacer: "Clear the whole plan? Printers stay connected.",
+  statsQ: "Help APslicer? Anonymously send only the number of printers (for example \u201c2 to 3\u201d), at most once a week. No name, no address, no cookie.",
+  statsOui: "Yes, I'll help", statsNon: "No thanks",
+  notePlan: "Drag items to place them (top view, 50 cm squares). As soon as the plan is not empty, the 3D workshop follows it. The plan stays on this computer."
 };
 
 /* ---------- le pont vers APslicer ---------- */
@@ -211,6 +249,7 @@ var grille = document.getElementById("grille"), vue = document.getElementById("v
 var retour = document.getElementById("retour"), titre = document.getElementById("titre");
 var mode = "atelier";
 try { mode = localStorage.getItem("aps_vue") || "atelier"; } catch (e) {}
+if (["grille", "atelier", "plan"].indexOf(mode) < 0) mode = "atelier";
 
 function boutonsActions(i, zone) {
   var e = i.etat.code;
@@ -297,6 +336,7 @@ function construireAtelier() {
     new ResizeObserver(taille).observe(atelier);
   }
   objets.forEach(function (o) { scene.remove(o.groupe); }); objets = [];
+  if (planUtilise()) { construireDepuisPlan(); majAtelier(); taille(); return; }   // phase 2 : l'atelier suit le plan 2D
   var v = visibles().concat([{ ajout: true, nom: T.ajouter }]);
   var parEtage = 4, etages = 3, parMeuble = parEtage * etages;
   var meubles = Math.ceil(v.length / parMeuble), parRangee = 4;   // la ferme grandit : plusieurs rangées de meubles
@@ -364,7 +404,7 @@ function majAtelier() {
   objets.forEach(function (o) {
     if (!o.nom) return;
     var c = COUL[o.i.etat.code] || COUL.inconnu;
-    if (o.nom.userData.couleur !== c) { var nv = texteSprite(o.i.nom, c); nv.position.copy(o.nom.position); o.groupe.remove(o.nom); o.groupe.add(nv); o.nom = nv; }
+    if (o.nom.userData.couleur !== c) { var nv = texteSprite(o.i.nom, c); nv.position.copy(o.nom.position); nv.scale.copy(o.nom.scale); nv.userData.echelle = o.nom.userData.echelle; o.groupe.remove(o.nom); o.groupe.add(nv); o.nom = nv; }
     var p = o.i.etat.prog, code = o.i.etat.code;
     o.piece.scale.y = (code === "impression" || code === "pause" || code === "fini") && p != null ? Math.max(0.001, p * 0.35) : 0.001;
     o.piece.position.y = 0.18 + o.piece.scale.y / 2;
@@ -389,6 +429,235 @@ function animer() {
   if (bouge) requestAnimationFrame(animer); else anime = false;
 }
 
+/* ---------- plan 2D de l'atelier (vu de dessus) ---------- */
+/* On donne les dimensions de la pièce, puis on pose des meubles simples (bureau, table, étagère/armoire,
+   chaise, porte) et ses imprimantes, chacun avec ses propres dimensions en cm. Glisser = déplacer
+   (aimanté tous les 5 cm), bouton « Tourner » = quart de tour. Une imprimante posée sur un meuble est
+   posée dessus en 3D (sur l'étage choisi pour une étagère). Tant que le plan est vide, l'Atelier 3D garde
+   ses étagères automatiques ; dès qu'il y a quelque chose sur le plan, l'Atelier 3D suit le plan.
+   Le plan reste sur cet ordinateur (rien n'est envoyé). */
+var MODELES = {
+  imprimante: { l: 50, p: 50, h: 50 }, bureau: { l: 140, p: 70, h: 75 }, table: { l: 120, p: 80, h: 75 },
+  etagere: { l: 120, p: 50, h: 180, etages: 4 }, chaise: { l: 50, p: 50, h: 90 }, porte: { l: 90, p: 10, h: 210 }
+};
+var planGlisse = false;
+var plan = { piece: { l: 500, p: 400 }, objets: [] }, planChoix = null, planSvg = null;
+try { var pl0 = JSON.parse(localStorage.getItem("aps_plan") || "null"); if (pl0 && pl0.piece && Array.isArray(pl0.objets)) plan = pl0; } catch (e) {}
+function garderPlan() { try { localStorage.setItem("aps_plan", JSON.stringify(plan)); } catch (e) {} deja3d = false; }
+function planUtilise() { return plan.objets.length > 0; }
+function emprise(o) { return o.rot % 180 ? { l: o.p, p: o.l } : { l: o.l, p: o.p }; }
+function borner(o) { var e = emprise(o); o.x = Math.min(plan.piece.l - e.l / 2, Math.max(e.l / 2, o.x)); o.y = Math.min(plan.piece.p - e.p / 2, Math.max(e.p / 2, o.y)); }
+function nouvelId() { return "o" + Date.now().toString(36) + Math.floor(Math.random() * 1e4); }
+function ajouterObjet(type, base) {
+  var m = MODELES[type], o = { id: nouvelId(), type: type, x: plan.piece.l / 2, y: plan.piece.p / 2, l: m.l, p: m.p, h: m.h, rot: 0 };
+  if (m.etages) o.etages = m.etages;
+  if (type === "imprimante") { o.base = base || ""; o.niveau = 0; }
+  borner(o); plan.objets.push(o); planChoix = o.id; garderPlan(); dessinerPlan();
+}
+// « Remplir » : des étagères (4 imprimantes par étage) en rangées, dos à dos si demandé, et les imprimantes pas encore placées dessus.
+function remplirPlan(dosADos) {
+  var aPlacer = visibles().filter(function (i) { return !plan.objets.some(function (o) { return o.type === "imprimante" && o.base === i.base; }); });
+  if (!aPlacer.length) { dire(T.planRien); return; }
+  var parEtage = 4, etages = 3, parMeuble = parEtage * etages, nb = Math.ceil(aPlacer.length / parMeuble);
+  var L = 4 * 55 + 10, P = 55, x = 20 + L / 2, y = 20 + P / 2, rangee = 0;
+  for (var m = 0; m < nb; m++) {
+    if (x + L / 2 > plan.piece.l - 20) { x = 20 + L / 2; y += (dosADos && rangee % 2 === 0 ? P : P + 100); rangee++; }
+    var dos = dosADos && rangee % 2 === 1;
+    var et = { id: nouvelId(), type: "etagere", x: x, y: y, l: L, p: P, h: etages * 50 + 20, rot: dos ? 180 : 0, etages: etages };
+    plan.objets.push(et);
+    for (var k = 0; k < parMeuble && aPlacer.length; k++) {
+      var i = aPlacer.shift(), col = k % parEtage;
+      plan.objets.push({ id: nouvelId(), type: "imprimante", base: i.base, x: x + (col - 1.5) * 55, y: y, l: 45, p: 45, h: 45, rot: et.rot, niveau: Math.floor(k / parEtage) });
+    }
+    x += L + 30;
+  }
+  plan.piece.l = Math.max(plan.piece.l, Math.ceil(x)); plan.piece.p = Math.max(plan.piece.p, Math.ceil(y + P / 2 + 120));
+  garderPlan(); dessinerPlan();
+}
+// Le meuble sous une imprimante (le plus haut qui contient son centre).
+function support(o) {
+  var s = null;
+  plan.objets.forEach(function (m) {
+    if (m === o || m.type === "imprimante" || m.type === "chaise" || m.type === "porte") return;
+    var e = emprise(m); if (Math.abs(o.x - m.x) <= e.l / 2 && Math.abs(o.y - m.y) <= e.p / 2 && (!s || m.h > s.h)) s = m;
+  });
+  return s;
+}
+function hauteurPose(o) {
+  var s = support(o); if (!s) return 0;
+  if (s.type === "etagere") { var n = Math.max(1, s.etages || 1), pas = s.h / n; return Math.min(n - 1, Math.max(0, o.niveau || 0)) * pas + 3; }
+  return s.h;
+}
+function imprimanteDe(o) { return liste.filter(function (i) { return i.base === o.base; })[0]; }
+function svgEl(n, a, p) { var e = document.createElementNS("http://www.w3.org/2000/svg", n); for (var k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
+function dessinerPlan() {
+  var zone = document.getElementById("planZone"); zone.innerHTML = "";
+  var L = plan.piece.l, P = plan.piece.p, marge = 30;
+  var svg = planSvg = svgEl("svg", { viewBox: (-marge) + " " + (-marge) + " " + (L + 2 * marge) + " " + (P + 2 * marge), preserveAspectRatio: "xMidYMid meet" }, zone);
+  svgEl("rect", { x: 0, y: 0, width: L, height: P, fill: "#262626", stroke: "#888", "stroke-width": 4 }, svg);
+  for (var gx = 50; gx < L; gx += 50) svgEl("line", { x1: gx, y1: 0, x2: gx, y2: P, stroke: gx % 100 ? "#2c2c2c" : "#333", "stroke-width": 1 }, svg);
+  for (var gy = 50; gy < P; gy += 50) svgEl("line", { x1: 0, y1: gy, x2: L, y2: gy, stroke: gy % 100 ? "#2c2c2c" : "#333", "stroke-width": 1 }, svg);
+  var cote = svgEl("text", { x: L / 2, y: -10, fill: "#999", "font-size": 14, "text-anchor": "middle" }, svg); cote.textContent = (L / 100).toFixed(2) + " m";
+  cote = svgEl("text", { x: -10, y: P / 2, fill: "#999", "font-size": 14, "text-anchor": "middle", transform: "rotate(-90 " + (-10) + " " + P / 2 + ")" }, svg); cote.textContent = (P / 100).toFixed(2) + " m";
+  var ordre = { porte: 0, table: 1, bureau: 1, etagere: 1, chaise: 2, imprimante: 3 };
+  plan.objets.slice().sort(function (a, b) { return ordre[a.type] - ordre[b.type]; }).forEach(function (o) {
+    var e = emprise(o), g = svgEl("g", { "class": "obj", transform: "translate(" + o.x + "," + o.y + ")" }, svg), sel = o.id === planChoix;
+    var bord = sel ? "#E8590C" : "#777", ep = sel ? 3 : 1.5, x0 = -e.l / 2, y0 = -e.p / 2;
+    if (o.type === "imprimante") {
+      var i = imprimanteDe(o), c = i ? (COUL[i.etat.code] || COUL.inconnu) : "#cfcfcf";
+      svgEl("rect", { x: x0, y: y0, width: e.l, height: e.p, rx: 3, fill: "#333", stroke: sel ? "#E8590C" : c, "stroke-width": sel ? 3 : 2 }, g);
+      svgEl("rect", { x: x0 + e.l * 0.18, y: y0 + e.p * 0.18, width: e.l * 0.64, height: e.p * 0.64, fill: "#1d1d1d" }, g);
+      var t = svgEl("text", { x: 0, y: 4, fill: c, "font-size": Math.max(9, Math.min(14, e.l / 5)), "text-anchor": "middle", "font-weight": "bold" }, g);
+      t.textContent = i ? (i.nom.length > 14 ? i.nom.slice(0, 13) + "\u2026" : i.nom) : "?";
+      if (o.niveau) { var nv = svgEl("text", { x: x0 + 3, y: y0 + 11, fill: "#aaa", "font-size": 9 }, g); nv.textContent = "\u00e9t. " + (o.niveau + 1); }
+    } else if (o.type === "chaise") {
+      svgEl("rect", { x: x0, y: y0, width: e.l, height: e.p, rx: 8, fill: "#3a3a3a", stroke: bord, "stroke-width": ep }, g);
+      var dos = { 0: [x0, y0 + e.p - 7, e.l, 7], 90: [x0, y0, 7, e.p], 180: [x0, y0, e.l, 7], 270: [x0 + e.l - 7, y0, 7, e.p] }[o.rot % 360];
+      svgEl("rect", { x: dos[0], y: dos[1], width: dos[2], height: dos[3], fill: "#555" }, g);
+    } else if (o.type === "porte") {
+      svgEl("rect", { x: x0, y: y0, width: e.l, height: e.p, fill: "#5a4a32", stroke: bord, "stroke-width": ep }, g);
+    } else {
+      svgEl("rect", { x: x0, y: y0, width: e.l, height: e.p, fill: o.type === "etagere" ? "#2e2e2e" : "#3b352d", stroke: bord, "stroke-width": ep }, g);
+      if (o.type === "etagere") for (var k = 1; k < 4; k++) svgEl("line", { x1: x0 + 4, y1: y0 + e.p * k / 4, x2: x0 + e.l - 4, y2: y0 + e.p * k / 4, stroke: "#444", "stroke-width": 1 }, g);
+      var lb = svgEl("text", { x: 0, y: y0 + 14, fill: "#888", "font-size": 11, "text-anchor": "middle" }, g); lb.textContent = o.nom || T.types[o.type];
+    }
+    g.addEventListener("mousedown", function (ev) { ev.stopPropagation(); planChoix = o.id; glisser(ev, o); });
+  });
+  svg.addEventListener("mousedown", function () { planChoix = null; dessinerPlan(); });
+  outilsPlan();
+}
+function versPlan(ev) { var pt = planSvg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY; return pt.matrixTransform(planSvg.getScreenCTM().inverse()); }
+function glisser(ev, o) {
+  if (ev.button !== 0) { dessinerPlan(); return; }
+  planGlisse = true;
+  var dep = versPlan(ev), x0 = o.x, y0 = o.y, bouge = false;
+  // Une étagère, une table ou un bureau emmène les imprimantes posées dessus.
+  var dessus = o.type === "imprimante" ? [] : plan.objets.filter(function (m) { return m.type === "imprimante" && support(m) === o; }).map(function (m) { return { m: m, x: m.x, y: m.y }; });
+  function mv(e) {
+    var p = versPlan(e), dx = Math.round((p.x - dep.x) / 5) * 5, dy = Math.round((p.y - dep.y) / 5) * 5;
+    if (dx || dy) bouge = true;
+    o.x = x0 + dx; o.y = y0 + dy; borner(o);
+    dessus.forEach(function (d) { d.m.x = d.x + (o.x - x0); d.m.y = d.y + (o.y - y0); borner(d.m); });
+    dessinerPlan();
+  }
+  function up() { planGlisse = false; window.removeEventListener("mousemove", mv); window.removeEventListener("mouseup", up); if (bouge) garderPlan(); dessinerPlan(); }
+  window.addEventListener("mousemove", mv); window.addEventListener("mouseup", up);
+  dessinerPlan();
+}
+function outilsPlan() {
+  var z = document.getElementById("planOutils"); z.innerHTML = "";
+  function h(t) { var e = document.createElement("h4"); e.textContent = t; z.appendChild(e); }
+  function champ(txt, val, min, max, change, pas) {
+    var l = document.createElement("label"), s = document.createElement("span"), i = document.createElement("input");
+    s.textContent = txt; i.type = "number"; i.min = min; i.max = max; i.step = pas || 5; i.value = val;
+    i.onchange = function () { var v = Math.round(Number(i.value)); if (isNaN(v)) return; change(Math.min(max, Math.max(min, v))); garderPlan(); dessinerPlan(); };
+    l.appendChild(s); l.appendChild(i); z.appendChild(l); return i;
+  }
+  function bouton(t, f, parent, cls) { var b = document.createElement("button"); b.textContent = t; if (cls) b.className = cls; b.onclick = f; (parent || z).appendChild(b); return b; }
+  function ligne() { var d = document.createElement("div"); d.className = "ligne"; z.appendChild(d); return d; }
+  h(T.piece);
+  champ(T.longueur, plan.piece.l, 100, 5000, function (v) { plan.piece.l = v; plan.objets.forEach(borner); });
+  champ(T.largeur, plan.piece.p, 100, 5000, function (v) { plan.piece.p = v; plan.objets.forEach(borner); });
+  h(T.ajouterObj);
+  var l1 = ligne();
+  ["bureau", "table", "etagere", "chaise", "porte"].forEach(function (t) { bouton("+ " + T.types[t], function () { ajouterObjet(t); }, l1); });
+  var restantes = visibles().filter(function (i) { return !plan.objets.some(function (o) { return o.type === "imprimante" && o.base === i.base; }); });
+  h(T.aPlacer + " (" + restantes.length + ")");
+  var l2 = ligne();
+  restantes.forEach(function (i) { bouton("+ " + i.nom, function () { ajouterObjet("imprimante", i.base); }, l2); });
+  if (restantes.length) {
+    var l3 = ligne();
+    bouton(T.remplir, function () { remplirPlan(false); }, l3); bouton(T.remplirDos, function () { remplirPlan(true); }, l3);
+  }
+  var o = plan.objets.filter(function (x) { return x.id === planChoix; })[0];
+  if (o) {
+    h(o.type === "imprimante" ? T.types.imprimante : T.types[o.type]);
+    if (o.type !== "imprimante") {
+      var ln = document.createElement("label"), sn = document.createElement("span"), inom = document.createElement("input");
+      sn.textContent = T.nomObj; inom.type = "text"; inom.maxLength = 30; inom.value = o.nom || "";
+      inom.onchange = function () { o.nom = inom.value.trim(); garderPlan(); dessinerPlan(); };
+      ln.appendChild(sn); ln.appendChild(inom); z.appendChild(ln);
+    } else {
+      var ls = document.createElement("label"), ss = document.createElement("span"), sel = document.createElement("select");
+      ss.textContent = T.laquelle; visibles().forEach(function (i) { var op = document.createElement("option"); op.value = i.base; op.textContent = i.nom; sel.appendChild(op); });
+      sel.value = o.base; sel.onchange = function () { o.base = sel.value; garderPlan(); dessinerPlan(); };
+      ls.appendChild(ss); ls.appendChild(sel); z.appendChild(ls);
+    }
+    champ(T.dimL, o.l, 10, 2000, function (v) { o.l = v; borner(o); });
+    champ(T.dimP, o.p, 5, 2000, function (v) { o.p = v; borner(o); });
+    champ(T.dimH, o.h, 5, 400, function (v) { o.h = v; });
+    if (o.type === "etagere") champ(T.etages, o.etages || 1, 1, 10, function (v) { o.etages = v; }, 1);
+    var s = o.type === "imprimante" ? support(o) : null;
+    if (s && s.type === "etagere") champ(T.niveau, (o.niveau || 0) + 1, 1, s.etages || 1, function (v) { o.niveau = v - 1; }, 1);
+    if (o.type === "imprimante") { var n = document.createElement("div"); n.className = "note"; n.textContent = s ? T.poseSur + " " + (s.nom || T.types[s.type]) : T.auSol; z.appendChild(n); }
+    var l4 = ligne();
+    bouton(T.tourner, function () { o.rot = (o.rot + 90) % 360; borner(o); garderPlan(); dessinerPlan(); }, l4);
+    bouton(T.dupliquer, function () { var c = JSON.parse(JSON.stringify(o)); c.id = nouvelId(); c.x += 20; c.y += 20; borner(c); plan.objets.push(c); planChoix = c.id; garderPlan(); dessinerPlan(); }, l4);
+    bouton(T.supprimer, function () { plan.objets = plan.objets.filter(function (x) { return x !== o; }); planChoix = null; garderPlan(); dessinerPlan(); }, l4, "danger");
+  }
+  h(T.planTitre);
+  var l5 = ligne();
+  bouton(T.voir3d, function () { mode = "atelier"; try { localStorage.setItem("aps_vue", mode); } catch (e) {} afficher(); }, l5);
+  bouton(T.effacer, function () { if (plan.objets.length && confirm(T.confEffacer)) { plan.objets = []; planChoix = null; garderPlan(); dessinerPlan(); } }, l5, "danger");
+  var note = document.createElement("div"); note.className = "note"; note.textContent = T.notePlan; z.appendChild(note);
+}
+
+/* L'atelier 3D construit d'après le plan (1 m = 2,6 unités : une imprimante de 50 cm fait la taille du modèle). */
+var K = 2.6 / 100;
+function meuble3D(o) {
+  var g = new THREE.Group(), e = emprise(o), L = e.l * K, P = e.p * K, H = o.h * K;
+  var bois = new THREE.MeshLambertMaterial({ color: o.type === "etagere" ? 0x151515 : o.type === "porte" ? 0x5a4a32 : 0x4a4036 });
+  function boite(w, h, d, x, y, z, m) { var b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m || bois); b.position.set(x, y, z); g.add(b); return b; }
+  if (o.type === "bureau" || o.type === "table") {
+    boite(L, 0.08, P, 0, H - 0.04, 0);
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (c) { boite(0.08, H - 0.08, 0.08, c[0] * (L / 2 - 0.08), (H - 0.08) / 2, c[1] * (P / 2 - 0.08)); });
+  } else if (o.type === "etagere") {
+    var n = Math.max(1, o.etages || 1), pas = H / n;
+    for (var k = 0; k <= n; k++) boite(L, 0.06, P, 0, Math.min(H, k * pas) + 0.03, 0);
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (c) { boite(0.07, H, 0.07, c[0] * (L / 2 - 0.04), H / 2, c[1] * (P / 2 - 0.04)); });
+  } else if (o.type === "chaise") {
+    var assise = 0.45 * 100 * K; boite(L, 0.07, P, 0, assise, 0, new THREE.MeshLambertMaterial({ color: 0x3a3a3a }));
+    var dz = { 0: [0, P / 2], 90: [-L / 2, 0], 180: [0, -P / 2], 270: [L / 2, 0] }[o.rot % 360];
+    boite(dz[0] ? 0.07 : L, H - assise, dz[0] ? P : 0.07, dz[0], assise + (H - assise) / 2, dz[1], new THREE.MeshLambertMaterial({ color: 0x555555 }));
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (c) { boite(0.05, assise, 0.05, c[0] * (L / 2 - 0.05), assise / 2, c[1] * (P / 2 - 0.05)); });
+  } else boite(L, H, P, 0, H / 2, 0);
+  if (o.nom) { var s = texteSprite(o.nom, "#bbbbbb"); s.position.set(0, H + 0.3, 0); g.add(s); }
+  return g;
+}
+function construireDepuisPlan() {
+  var L = plan.piece.l * K, P = plan.piece.p * K, x0 = -L / 2, z0 = -P / 2;
+  var sol = new THREE.Mesh(new THREE.BoxGeometry(L, 0.04, P), new THREE.MeshLambertMaterial({ color: 0x333333 }));
+  sol.position.set(0, 0.02, 0); scene.add(sol); objets.push({ groupe: sol });
+  var murMat = new THREE.MeshLambertMaterial({ color: 0x3a3a3a, transparent: true, opacity: 0.55 });
+  [[L, 0, -P / 2], [L, 0, P / 2], [P, 1, -L / 2], [P, 1, L / 2]].forEach(function (m) { // murs bas, pour voir dedans
+    var w = new THREE.Mesh(new THREE.BoxGeometry(m[1] ? 0.08 : m[0], 0.6, m[1] ? m[0] : 0.08), murMat);
+    w.position.set(m[1] ? m[2] : 0, 0.3, m[1] ? 0 : m[2]); scene.add(w); objets.push({ groupe: w });
+  });
+  var places = {};
+  plan.objets.forEach(function (o) {
+    var x = x0 + o.x * K, z = z0 + o.y * K;
+    if (o.type !== "imprimante") { var g = meuble3D(o); g.position.set(x, 0, z); scene.add(g); objets.push({ groupe: g }); return; }
+    var i = imprimanteDe(o); if (!i || retirees.indexOf(i.base) >= 0 || places[i.base]) return;
+    places[i.base] = true;
+    var im = imprimante3D(), s = Math.max(0.3, Math.min(3, Math.max(o.l, o.p) / 50));
+    im.groupe.scale.set(s, s, s); im.groupe.rotation.y = -o.rot * Math.PI / 180;
+    im.groupe.position.set(x - 0, hauteurPose(o) * K, z);
+    var nom = texteSprite(i.nom, COUL[i.etat.code]); nom.position.set(0, -0.12, 0.6); nom.scale.set(1.6 * 1.3 / s, 0.3 * 1.3 / s, 1); nom.userData.echelle = 1.3 / s; im.groupe.add(nom);
+    scene.add(im.groupe); objets.push({ groupe: im.groupe, cible: im.cible, tete: im.tete, portique: im.portique, piece: im.piece, nom: nom, i: i, phase: Math.random() * 6 });
+  });
+  // Les imprimantes pas encore placées sur le plan attendent devant la pièce.
+  visibles().filter(function (i) { return !places[i.base]; }).forEach(function (i, n) {
+    var im = imprimante3D(); im.groupe.position.set(x0 + 0.9 + n * 1.7, 0, P / 2 + 1.6);
+    var nom = texteSprite(i.nom, COUL[i.etat.code]); nom.position.set(0, -0.12, 0.6); im.groupe.add(nom);
+    scene.add(im.groupe); objets.push({ groupe: im.groupe, cible: im.cible, tete: im.tete, portique: im.portique, piece: im.piece, nom: nom, i: i, phase: Math.random() * 6 });
+  });
+  // « + » au coin de la pièce pour connecter une autre imprimante
+  var ga = new THREE.Group(), b = new THREE.Mesh(new THREE.BoxGeometry(1.3, 1.35, 1.0), new THREE.MeshLambertMaterial({ color: 0xE8590C, transparent: true, opacity: 0.25 }));
+  b.position.y = 0.68; ga.add(b); var sp = texteSprite("+", "#fff", true); sp.position.set(0, 0.68, 0.55); sp.scale.set(2.2, 0.42, 1); ga.add(sp);
+  ga.position.set(x0 - 1.2, 0, z0 + 0.8); scene.add(ga); objets.push({ groupe: ga, cible: b, i: { ajout: true, nom: T.ajouter } });
+  angle.d = Math.max(9, Math.max(L, P) * 0.95); cible.set(0, 1.2, 0);
+}
+
 /* ---------- navigation ---------- */
 // Une seule imprimante : sa page d'origine (Klipper, Creality…) avec seulement « + Connecter une imprimante » en haut.
 // À partir de 2 : la ferme (Atelier 3D par défaut, ou Grille).
@@ -398,24 +667,27 @@ function dessiner() {
   if (simple) return;
   if (vue.style.display === "block") return;
   if (mode === "grille") dessinerGrille();
-  else { if (!deja3d || objets.filter(function (o) { return o.i; }).length !== visibles().length + 1) { construireAtelier(); deja3d = true; } else majAtelier(); }
+  else if (mode === "plan") { var a = document.activeElement; if (!planGlisse && !(a && document.getElementById("planOutils").contains(a) && a.tagName !== "BUTTON")) dessinerPlan(); }
+  else { var cle = visibles().map(function (i) { return i.base; }).join("|"); if (!deja3d || cle !== dessiner.cle) { dessiner.cle = cle; construireAtelier(); deja3d = true; } else majAtelier(); }
 }
 function boutonsVues(visible) {
-  ["bGrille", "b3d", "bFerme"].forEach(function (id) { document.getElementById(id).style.display = visible ? "" : "none"; });
+  ["bGrille", "b3d", "bPlan", "bFerme"].forEach(function (id) { document.getElementById(id).style.display = visible ? "" : "none"; });
 }
 function afficher() {
   simple = liste.length <= 1;
   if (simple && liste.length === 1) { ouvrir(liste[0], true); return; }
   vue.src = "about:blank"; vue.style.display = "none";
   grille.style.display = mode === "grille" ? "" : "none";
-  atelier.style.display = mode === "grille" ? "none" : "block";
+  atelier.style.display = mode === "atelier" ? "block" : "none";
+  document.getElementById("plan").style.display = mode === "plan" ? "flex" : "none";
   retour.style.display = "none"; titre.textContent = T.titre; boutonsVues(true);
   document.getElementById("bGrille").className = mode === "grille" ? "actif" : "";
-  document.getElementById("b3d").className = mode === "grille" ? "" : "actif";
+  document.getElementById("b3d").className = mode === "atelier" ? "actif" : "";
+  document.getElementById("bPlan").className = mode === "plan" ? "actif" : "";
   deja3d = false; dessiner();
 }
 function ouvrir(i, seule) {
-  grille.style.display = "none"; atelier.style.display = "none";
+  grille.style.display = "none"; atelier.style.display = "none"; document.getElementById("plan").style.display = "none";
   vue.style.display = "block"; vue.src = i.url;
   retour.style.display = seule ? "none" : ""; titre.textContent = i.nom; boutonsVues(false);
   document.getElementById("bFenetre").style.display = "";
@@ -434,10 +706,33 @@ document.getElementById("aide3d").textContent = T.aide3d;
 document.getElementById("bGrille").onclick = function () { mode = "grille"; try { localStorage.setItem("aps_vue", mode); } catch (e) {} afficher(); };
 document.getElementById("b3d").onclick = function () { mode = "atelier"; try { localStorage.setItem("aps_vue", mode); } catch (e) {} afficher(); };
 document.getElementById("bConnecter").onclick = connecter;
+document.getElementById("bPlan").textContent = T.planBouton;
+document.getElementById("bPlan").onclick = function () { mode = "plan"; try { localStorage.setItem("aps_vue", mode); } catch (e) {} afficher(); };
 document.getElementById("bFerme").onclick = function () { envoyer({ aps: "fenetre", url: location.href, titre: T.titre }); };
 document.getElementById("bFenetre").onclick = function () { if (courante) envoyer({ aps: "fenetre", url: courante.url, titre: courante.nom }); };
 retour.onclick = function () { courante = null; document.getElementById("bFenetre").style.display = "none"; afficher(); };
+/* ---------- statistique anonyme (seulement si l'utilisateur dit oui) ---------- */
+// Sert à savoir combien de gens ont 1, 2-3, 4-5… imprimantes (et s'il y a des fermes), sans savoir qui.
+// APslicer n'envoie qu'une tranche, jamais les noms ni les adresses (voir APslicerPont.hpp, « stat »).
+function stats() {
+  var choix = null; try { choix = localStorage.getItem("aps_stats"); } catch (e) {}
+  var bandeau = document.getElementById("stats");
+  if (choix === null) {
+    document.getElementById("statsTexte").textContent = T.statsQ;
+    document.getElementById("statsOui").textContent = T.statsOui;
+    document.getElementById("statsNon").textContent = T.statsNon;
+    document.getElementById("statsOui").onclick = function () { try { localStorage.setItem("aps_stats", "oui"); } catch (e) {} bandeau.style.display = "none"; stats(); };
+    document.getElementById("statsNon").onclick = function () { try { localStorage.setItem("aps_stats", "non"); } catch (e) {} bandeau.style.display = "none"; };
+    bandeau.style.display = "flex"; return;
+  }
+  if (choix !== "oui" || !liste.length) return;
+  var der = 0; try { der = Number(localStorage.getItem("aps_stats_date") || 0); } catch (e) {}
+  if (Date.now() - der < 7 * 24 * 3600 * 1000) return;
+  if (envoyer({ aps: "stat", n: liste.length })) { try { localStorage.setItem("aps_stats_date", String(Date.now())); } catch (e) {} }
+}
+
 afficher();
+stats();
 actualiser();
 setInterval(function () { if (vue.style.display !== "block") actualiser(); }, 4000);
 </script>

@@ -10,6 +10,9 @@
 //   {"aps":"connecter"} -> ouvre la fenêtre de connexion de l'imprimante (adresse Wi-Fi + adresse câble)
 //   {"aps":"fenetre","url":"…","titre":"…"} -> ouvre la page dans une fenêtre à part (à poser sur un 2e écran) ;
 //     seulement les pages d'APslicer (file:// dans ses ressources) et les adresses du réseau local
+//   {"aps":"stat","n":N} -> statistique anonyme, seulement si l'utilisateur a dit oui dans la page : APslicer
+//     envoie une tranche (« 1 », « 2-3 », « 4-5 », « 6-10 », « 11-20 », « 21+ » imprimantes) au compteur
+//     APSLICER_STATS_URL. Ni nom, ni adresse d'imprimante, ni identifiant, ni cookie. Vide = rien n'est envoyé.
 // Seules les adresses http(s) du réseau local sont acceptées (10.x, 172.16-31.x, 192.168.x, 169.254.x,
 // .local, noms sans point) : une page ne peut pas faire envoyer de requêtes vers Internet.
 
@@ -36,6 +39,19 @@
 #include <string>
 
 namespace Slic3r::GUI {
+
+// Compteur anonyme (GoatCounter, sans cookie). Vide tant que le compteur n'est pas créé : rien n'est envoyé.
+inline const char* APSLICER_STATS_URL = "";
+
+inline std::string apslicer_tranche(long n)
+{
+    if (n <= 1) return "1";
+    if (n <= 3) return "2-3";
+    if (n <= 5) return "4-5";
+    if (n <= 10) return "6-10";
+    if (n <= 20) return "11-20";
+    return "21-plus";
+}
 
 inline bool apslicer_adresse_locale(const std::string& url)
 {
@@ -96,6 +112,20 @@ inline bool apslicer_pont(std::function<wxWebView*()> navigateur, const wxString
         const bool page_aps = boost::istarts_with(url, "file:") && boost::icontains(url, "/web/orca/");
         if (page_aps || apslicer_adresse_locale(url))
             wxGetApp().CallAfter([url, titre]() { apslicer_fenetre(url, titre); });
+        return true;
+    }
+    if (quoi == "stat") {
+        const std::string base = APSLICER_STATS_URL;
+        if (base.empty() || !boost::istarts_with(base, "https://")) return true;
+        const long n = j.value("n", 0L);
+        if (n < 1) return true;
+        // seule la tranche part : l'adresse est construite ici, la page ne choisit rien d'autre
+        Http::get(base + "/count?p=%2Fimprimantes%2F" + apslicer_tranche(n) + "&t=APslicer")
+            .timeout_connect(5)
+            .timeout_max(10)
+            .on_complete([](std::string, unsigned) {})
+            .on_error([](std::string, std::string, unsigned) {})
+            .perform();
         return true;
     }
     if (quoi != "http") return true;

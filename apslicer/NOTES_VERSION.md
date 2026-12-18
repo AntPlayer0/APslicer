@@ -12,6 +12,12 @@
 
 **Supports faciles à enlever pour toutes les imprimantes** — les supports en arbres validés sur la K1 Max (posés seulement sur le plateau, 0,8 mm d'écart sur les côtés, 2 couches d'interface) sont maintenant les supports de toutes les marques. Seule leur forme change, les vitesses restent celles de chaque imprimante.
 
+**Nouveau : le plan 2D de ton atelier** — bouton **« Plan 2D »** dans l'onglet Appareil : tu donnes les dimensions de ta pièce, tu poses tes meubles (bureau, table, étagère/armoire, chaise, porte), chacun avec ses dimensions, et tes imprimantes (posées sur un meuble, ou sur l'étage choisi d'une étagère). Glisser pour déplacer, « Tourner » pour un quart de tour, « Tout ranger sur des étagères » (ou dos à dos) pour placer d'un coup les imprimantes. Le nom de chaque imprimante a la couleur de son état. Dès que le plan n'est pas vide, l'**Atelier 3D** devient ta pièce en 3D, avec tes meubles et tes imprimantes au bon endroit ; plan vide = les étagères automatiques comme avant. Le plan reste sur ton ordinateur.
+
+**Voron : accélération 5000 au maximum et jerk 5** — réglages plus doux donnés par un testeur Voron (avant : jusqu'à 7000 en déplacement et jerk de 7 à 12). Rien n'est augmenté.
+
+**Statistique anonyme (au choix)** — APslicer te demande une fois si tu veux aider en envoyant seulement le nombre d'imprimantes (« 1 », « 2 à 3 », « 4 à 5 »…), au plus une fois par semaine. Ni nom, ni adresse, ni cookie. « Non merci » = rien n'est jamais envoyé.
+
 **À propos d'APslicer** — liens vers Discord, YouTube, Twitch, TikTok, Instagram et GitHub.
 
 ---
