@@ -45,9 +45,10 @@
   #atelier canvas { display: block; width: 100%; height: 100%; }
   #aide3d { position: absolute; left: 10px; bottom: 10px; font-size: 12px; color: #ddd; background: rgba(0,0,0,.35); padding: 6px 10px; border-radius: 6px; pointer-events: none; max-width: calc(100% - 20px); }
   #fiche { position: absolute; right: 12px; top: 12px; width: 300px; background: #262626; border: 1px solid #444; border-radius: 10px; padding: 12px; display: none; }
-  #bAmenager { position: absolute; left: 12px; top: 12px; z-index: 3; }
-  #bVisite { position: absolute; left: 130px; top: 12px; z-index: 3; }
-  #outilsAtelier { position: absolute; left: 12px; top: 54px; bottom: 50px; width: 270px; overflow: auto; z-index: 3; display: none;
+  #bRetourMur { position: absolute; left: 12px; top: 12px; z-index: 3; }
+  #bAmenager { position: absolute; left: 196px; top: 12px; z-index: 3; }
+  #bVisite { position: absolute; left: 318px; top: 12px; z-index: 3; }
+  #outilsAtelier { position: absolute; left: 12px; top: 56px; bottom: 50px; width: 270px; overflow: auto; z-index: 3; display: none;
                    background: rgba(30,31,34,0.92); border: 1px solid #3c3c3c; border-radius: 10px; padding: 10px 12px; font-size: 13px; }
   #outilsAtelier h4 { margin: 12px 0 6px; font-size: 13px; color: #bbb; font-weight: 600; }
   #outilsAtelier h4:first-child { margin-top: 0; }
@@ -89,7 +90,7 @@
   .propositions .prop:hover, .propositions .prop.choisi { background: #2d3037; }
   .propositions .rien { padding: 10px 14px; color: #999; font-size: 13px; }
   .point { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex: none; box-shadow: 0 0 8px currentColor; }
-  .zoom { color: #aaa; font-size: 12px; display: flex; align-items: center; gap: 6px; position: absolute; right: 16px; }
+  .zoom { color: #aaa; font-size: 12px; display: flex; align-items: center; gap: 6px; }
   .panneaux { flex: 1; display: flex; gap: 34px; overflow: auto; padding: 18px 40px 30px; scroll-snap-type: x proximity; --zoom: 1; scroll-behavior: smooth; }
   .panneau { flex: none; scroll-snap-align: center; background: linear-gradient(#15181e, #101217); border: 1px solid #2a2e36; border-radius: 6px; padding: 10px 12px 14px; box-shadow: inset 0 0 60px rgba(0,0,0,.6), 0 20px 50px rgba(0,0,0,.5); height: fit-content; }
   .nomPanneau { color: #6d7480; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 8px 2px; }
@@ -102,6 +103,24 @@
   .casier[data-etat="erreur"] .lampe { animation: clignote 1s steps(2) infinite; }
   .casier .contenu { position: absolute; left: 6%; right: 6%; top: 9%; bottom: 30%; display: flex; align-items: center; justify-content: center; }
   .casier .dessin { width: 100%; height: 100%; filter: drop-shadow(0 6px 8px rgba(0,0,0,.6)); }
+  .casier .photo { position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+  .casier .photo img { max-width: 100%; max-height: 100%; object-fit: contain; filter: drop-shadow(0 10px 12px rgba(0,0,0,.7)) brightness(.97); }
+  .casier .photo .reflet { position: absolute; inset: 0; background: linear-gradient(115deg, transparent 40%, rgba(255,255,255,.05) 50%, transparent 60%); pointer-events: none; }
+  .casier .photo .activite { position: absolute; left: 18%; right: 18%; bottom: -4px; height: 3px; display: none; }
+  .casier[data-etat="impression"] .photo .activite { display: block; }
+  .casier .photo .activite i { position: absolute; width: 22%; height: 100%; border-radius: 3px; background: var(--lumiere); box-shadow: 0 0 10px var(--lumiere); animation: navette 1.7s ease-in-out infinite alternate; }
+  @keyframes navette { from { left: 0; } to { left: 78%; } }
+  .casier[data-etat="impression"] .photo img { animation: vibre 0.35s steps(2) infinite; }
+  @keyframes vibre { 50% { transform: translateY(-0.4px); } }
+  .murBoutons { display: flex; gap: 8px; }
+  .murBoutons .accent { background: #E8590C; border-color: #E8590C; color: #fff; }
+  .murHaut { flex-wrap: wrap; }
+  .sousTitre { color: #bbb; font-weight: 600; font-size: 13px; margin: 14px 0 8px; }
+  .grilleCouleurs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; }
+  .grilleCouleurs label { display: flex; align-items: center; gap: 8px; color: #ccc; font-size: 13px; margin: 0; justify-content: flex-start; }
+  .grilleCouleurs input[type=color], .ligneFonds input[type=color] { width: 34px; height: 26px; padding: 0; border: 1px solid #555; border-radius: 6px; background: none; cursor: pointer; }
+  .ligneFonds { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 6px; }
+  .ligneFonds button { padding: 6px 10px; font-size: 12px; }
   .casier[data-etat="impression"] .tete { animation: tete 1.7s ease-in-out infinite alternate; }
   .casier[data-etat="impression"] .portique { animation: portique 9s linear infinite alternate; }
   @keyframes tete { from { transform: translateX(-34px); } to { transform: translateX(34px); } }
@@ -177,7 +196,7 @@ var T = fr ? {
   confArret: "Arr\u00eater l'impression de \u00ab %s \u00bb ?\nL'imprimante fait sa proc\u00e9dure d'arr\u00eat normale (sur la plupart des machines, la t\u00eate se l\u00e8ve et le chauffage s'arr\u00eate).",
   envoye: "Commande envoy\u00e9e", echec: "L'imprimante n'a pas r\u00e9pondu", retirer: "Retirer de l'atelier", remettre: "Afficher les imprimantes retir\u00e9es",
   aide3d: "Clic gauche + glisser : tourner \u00b7 molette : zoom \u00b7 clic droit + glisser : d\u00e9placer \u00b7 clic sur une imprimante : sa fiche",
-  fermer: "Fermer", vide: "Aucune imprimante connect\u00e9e pour l'instant.", fenetre: "Ouvrir dans une fen\u00eatre", fermeFenetre: "Ferme dans une fen\u00eatre",
+  fermer: "Fermer", vide: "Aucune imprimante connect\u00e9e pour l'instant.", fenetre: "Ouvrir dans une fen\u00eatre", fermeFenetre: "\u29c9 Ouvrir dans une fen\u00eatre \u00e0 part",
   type: { moonraker: "Klipper", octoprint: "OctoPrint", creality: "Creality" }, duree: "Temps d'impression", adresse: "Adresse",
   statsQ: "Aider APslicer \u00e0 s'am\u00e9liorer : envoyer une fois par semaine, de fa\u00e7on anonyme, seulement le nombre d'imprimantes que vous utilisez ?",
   statsOui: "Oui, j'aide", statsNon: "Non merci"
@@ -189,7 +208,7 @@ var T = fr ? {
   confArret: "Stop the print on \u00ab %s \u00bb?\nThe printer runs its normal stop procedure (on most machines the head lifts and heating stops).",
   envoye: "Command sent", echec: "The printer did not answer", retirer: "Remove from the workshop", remettre: "Show removed printers",
   aide3d: "Left drag: rotate \u00b7 wheel: zoom \u00b7 right drag: pan \u00b7 click a printer: its card",
-  fermer: "Close", vide: "No printer connected yet.", fenetre: "Open in a window", fermeFenetre: "Farm in a window",
+  fermer: "Close", vide: "No printer connected yet.", fenetre: "Open in a window", fermeFenetre: "\u29c9 Open in a separate window",
   type: { moonraker: "Klipper", octoprint: "OctoPrint", creality: "Creality" }, duree: "Print time", adresse: "Address",
   statsQ: "Help improve APslicer: anonymously send, once a week, only how many printers you use?",
   statsOui: "Yes, I'll help", statsNon: "No thanks"
@@ -397,7 +416,8 @@ function dessiner() {
   else { var cle = visibles().map(function (i) { return i.base; }).join("|"); if (!deja3d || cle !== dessiner.cle) { dessiner.cle = cle; construireAtelier(); deja3d = true; } else majAtelier(); }
 }
 function boutonsVues(visible) {
-  ["bMur", "bSurv", "b3d", "bFerme"].forEach(function (id) { document.getElementById(id).style.display = visible ? "" : "none"; });
+  ["bMur", "bSurv", "b3d"].forEach(function (id) { document.getElementById(id).style.display = "none"; });   // un seul menu : les choix sont dans l'atelier
+  document.getElementById("bFerme").style.display = visible ? "" : "none";
 }
 function choisirMode(m) { mode = m; try { localStorage.setItem("aps_vue", mode); } catch (e) {} afficher(); }
 function afficher() {

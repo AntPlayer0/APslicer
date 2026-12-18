@@ -15,14 +15,34 @@ var TM = (navigator.language || "").toLowerCase().indexOf("fr") === 0 ? {
   mur: "Mur", surveillance: "Surveillance", perso: "Atelier personnalis\u00e9", chercher: "Chercher une imprimante\u2026",
   zoom: "Zoom", ajouter: "Ajouter", vide: "Casier libre", aucune: "Aucune imprimante ne correspond",
   pasCamera: "Pas de cam\u00e9ra", retour: "\u2190 Retour", fenetre: "Fen\u00eatre \u00e0 part", panneau: "Panneau", sansCam: "Imprimantes sans cam\u00e9ra",
-  choisir: "Quelle imprimante mettre ici ?", nouvelle: "+ Connecter une nouvelle imprimante", annuler: "Annuler", fermer: "Fermer"
+  choisir: "Quelle imprimante mettre ici ?", nouvelle: "+ Connecter une nouvelle imprimante", annuler: "Annuler", fermer: "Fermer",
+  cameras: "\uD83D\uDCF7 Cam\u00e9ras", reglages: "\u2699 R\u00e9glages", creerPerso: "\u2726 Cr\u00e9er mon atelier personnalis\u00e9", ouvrirPerso: "\u2726 Mon atelier personnalis\u00e9",
+  retourAtelier: "\u2190 Retour \u00e0 l'atelier", reglagesTitre: "Apparence de l'atelier", couleursEtat: "Couleur de chaque \u00e9tat",
+  etats: { impression: "En impression", fini: "Termin\u00e9", libre: "Libre", pause: "En pause", horsligne: "Hors ligne", erreur: "Erreur" },
+  fond: "Fond du mur", fondDefaut: "Par d\u00e9faut", imageTitre: "Image d'une imprimante", imageTexte: "Si ton imprimante n'a pas d'image, ou pour mettre ta propre photo :",
+  importer: "Importer une image\u2026", retirerImage: "Remettre l'image d'origine", toutRemettre: "Tout remettre par d\u00e9faut", tropGros: "Image trop lourde pour \u00eatre gard\u00e9e"
 } : {
   mur: "Wall", surveillance: "Monitoring", perso: "Custom workshop", chercher: "Find a printer\u2026",
   zoom: "Zoom", ajouter: "Add", vide: "Free slot", aucune: "No printer matches",
   pasCamera: "No camera", retour: "\u2190 Back", fenetre: "Separate window", panneau: "Panel", sansCam: "Printers without a camera",
-  choisir: "Which printer goes here?", nouvelle: "+ Connect a new printer", annuler: "Cancel", fermer: "Close"
+  choisir: "Which printer goes here?", nouvelle: "+ Connect a new printer", annuler: "Cancel", fermer: "Close",
+  cameras: "\uD83D\uDCF7 Cameras", reglages: "\u2699 Settings", creerPerso: "\u2726 Create my custom workshop", ouvrirPerso: "\u2726 My custom workshop",
+  retourAtelier: "\u2190 Back to the workshop", reglagesTitre: "Workshop appearance", couleursEtat: "Colour of each state",
+  etats: { impression: "Printing", fini: "Finished", libre: "Idle", pause: "Paused", horsligne: "Offline", erreur: "Error" },
+  fond: "Wall background", fondDefaut: "Default", imageTitre: "Picture of a printer", imageTexte: "If your printer has no picture, or to use your own photo:",
+  importer: "Import a picture\u2026", retirerImage: "Back to the original picture", toutRemettre: "Reset everything", tropGros: "Picture too heavy to be kept"
 };
-var LUMIERE = { impression: "#3d8bff", fini: "#3ccf6e", libre: "#f4f4f4", horsligne: "#7d7d7d", pause: "#ff9f1a", erreur: "#ff4d4f", inconnu: "#bdbdbd" };
+var LUMIERE_ORIGINE = { impression: "#3d8bff", fini: "#3ccf6e", libre: "#f4f4f4", horsligne: "#7d7d7d", pause: "#ff9f1a", erreur: "#ff4d4f", inconnu: "#bdbdbd" };
+var LUMIERE = Object.assign({}, LUMIERE_ORIGINE);
+// Réglages d'apparence (couleur de chaque état, fond du mur, images importées) : sur cet ordinateur seulement
+var apparence = { couleurs: {}, fond: "", images: {} };
+try { var ap0 = JSON.parse(localStorage.getItem("aps_apparence") || "null"); if (ap0) apparence = Object.assign(apparence, ap0); } catch (e) {}
+function appliquerApparence() {
+  Object.keys(LUMIERE_ORIGINE).forEach(function (k) { LUMIERE[k] = apparence.couleurs[k] || LUMIERE_ORIGINE[k]; if (typeof COUL === "object" && k !== "inconnu") COUL[k] = LUMIERE[k]; });
+  var m = document.getElementById("mur"); if (m) m.style.background = apparence.fond || "";
+}
+function garderApparence() { try { localStorage.setItem("aps_apparence", JSON.stringify(apparence)); } catch (e) { dire(TM.tropGros); } appliquerApparence(); }
+appliquerApparence();
 var COLS = 4, LIGNES = 3, PAR_PANNEAU = COLS * LIGNES;
 
 /* ---------- rangement : quelle imprimante dans quel casier ---------- */
@@ -76,6 +96,14 @@ function svgImprimante(nom) {
   return s + "</svg>";
 }
 
+// Le visuel du casier : l'image importée par l'utilisateur, sinon celle de l'assistant de choix d'imprimante,
+// sinon un dessin. La tête animée et la pièce qui monte se posent par-dessus.
+function visuelImprimante(i) {
+  var src = apparence.images[i.base] || i.image;
+  if (!src) return svgImprimante(i.nom);
+  return '<div class="photo"><img src="' + String(src).replace(/"/g, "&quot;") + '" alt="" onerror="this.parentNode.outerHTML=svgImprimante(\'' + i.nom.replace(/[\\'"]/g, "") + '\')"><div class="reflet"></div><div class="activite"><i></i></div></div>';
+}
+
 /* ---------- le mur ---------- */
 var murZoom = 0.85;
 try { murZoom = Math.min(1.4, Math.max(0.35, +localStorage.getItem("aps_mur_zoom") || 0.85)); } catch (e) {}
@@ -102,6 +130,11 @@ function construireMur(zone) {
   var inp = document.createElement("input"); inp.type = "search"; inp.placeholder = TM.chercher; inp.id = "murRecherche"; inp.autocomplete = "off";
   var props = document.createElement("div"); props.className = "propositions";
   rech.appendChild(inp); rech.appendChild(props); haut.appendChild(rech);
+  var droite = document.createElement("div"); droite.className = "murBoutons";
+  [["cameras", function () { choisirMode("surv"); }], ["reglages", reglagesApparence], [amenagement ? "ouvrirPerso" : "creerPerso", function () { choisirMode("atelier"); }]].forEach(function (b) {
+    var x = document.createElement("button"); x.textContent = TM[b[0]]; x.onclick = b[1]; if (b[0].indexOf("Perso") > 0) x.className = "accent"; droite.appendChild(x);
+  });
+  haut.appendChild(droite);
   var z = document.createElement("label"); z.className = "zoom"; z.textContent = TM.zoom + " ";
   var r = document.createElement("input"); r.type = "range"; r.min = 35; r.max = 140; r.value = Math.round(murZoom * 100);
   r.oninput = function () { murZoom = r.value / 100; try { localStorage.setItem("aps_mur_zoom", murZoom); } catch (e) {} zone.querySelector(".panneaux").style.setProperty("--zoom", murZoom); };
@@ -163,7 +196,7 @@ function remplirCasier(el, i) {
   el.classList.toggle("libre", !i);
   if (el.dataset.cle !== cle) {
     el.dataset.cle = cle;
-    cont.innerHTML = i ? svgImprimante(i.nom) : '<div class="plus">+</div><div class="videTexte">' + TM.vide + "</div>";
+    cont.innerHTML = i ? visuelImprimante(i) : '<div class="plus">+</div><div class="videTexte">' + TM.vide + "</div>";
     el.draggable = !!i;
     el.ondragstart = i ? function (e) { e.dataTransfer.setData("text/aps-base", i.base); } : null;
     el.onclick = i ? function () { ficheMur(i); } : function () { choisirPourCasier(+el.dataset.n); };
@@ -226,6 +259,8 @@ function dessinerSurveillance() {
       zone.appendChild(hb);
       zone.appendChild(tuileCamera(survGrand, true));
     } else {
+      var hb2 = document.createElement("div"); hb2.className = "survHaut";
+      var ra = document.createElement("button"); ra.textContent = TM.retourAtelier; ra.onclick = function () { choisirMode("mur"); }; hb2.appendChild(ra); zone.appendChild(hb2);
       var g = document.createElement("div"); g.className = "survGrille"; zone.appendChild(g);
       avec.forEach(function (i) { g.appendChild(tuileCamera(i, false)); });
       if (sans.length) {
@@ -257,4 +292,62 @@ function tuileCamera(i, grand) {
   };
   setTimeout(suivante, 10);
   return el;
+}
+
+
+/* ---------- réglages d'apparence ---------- */
+function reglagesApparence() {
+  var ancien = document.getElementById("murReglages"); if (ancien) { ancien.remove(); return; }
+  var d = document.createElement("div"); d.className = "fenetreAtelier"; d.id = "murReglages"; d.style.width = "420px";
+  var h = document.createElement("h3"); h.textContent = TM.reglagesTitre; d.appendChild(h);
+  var st = document.createElement("div"); st.className = "sousTitre"; st.textContent = TM.couleursEtat; d.appendChild(st);
+  var grille = document.createElement("div"); grille.className = "grilleCouleurs";
+  Object.keys(TM.etats).forEach(function (k) {
+    var l = document.createElement("label"), s = document.createElement("span"), c = document.createElement("input");
+    s.textContent = TM.etats[k]; c.type = "color"; c.value = LUMIERE[k];
+    c.oninput = function () { apparence.couleurs[k] = c.value; garderApparence(); dessiner(); };
+    l.appendChild(c); l.appendChild(s); grille.appendChild(l);
+  });
+  d.appendChild(grille);
+  var st2 = document.createElement("div"); st2.className = "sousTitre"; st2.textContent = TM.fond; d.appendChild(st2);
+  var fonds = document.createElement("div"); fonds.className = "ligneFonds";
+  [["", TM.fondDefaut], ["radial-gradient(ellipse at 50% 0%, #2a2f3a 0%, #121418 70%)", "Graphite"], ["radial-gradient(ellipse at 50% 0%, #10304a 0%, #05080d 70%)", "Nuit"], ["linear-gradient(#3a3631, #1b1917)", "Atelier"], ["linear-gradient(#e9ecef, #c9ced4)", "Clair"]].forEach(function (f) {
+    var b = document.createElement("button"); b.textContent = f[1]; b.style.background = f[0] || ""; if (f[1] === "Clair") b.style.color = "#222";
+    if (apparence.fond === f[0]) b.className = "actif";
+    b.onclick = function () { apparence.fond = f[0]; garderApparence(); d.remove(); reglagesApparence(); };
+    fonds.appendChild(b);
+  });
+  var perso = document.createElement("input"); perso.type = "color"; perso.title = "#";
+  perso.oninput = function () { apparence.fond = perso.value; garderApparence(); };
+  fonds.appendChild(perso); d.appendChild(fonds);
+  var st3 = document.createElement("div"); st3.className = "sousTitre"; st3.textContent = TM.imageTitre; d.appendChild(st3);
+  var tx = document.createElement("p"); tx.textContent = TM.imageTexte; d.appendChild(tx);
+  var sel = document.createElement("select"); sel.style.width = "100%";
+  visibles().forEach(function (i) { var o = document.createElement("option"); o.value = i.base; o.textContent = i.nom; sel.appendChild(o); });
+  d.appendChild(sel);
+  var lb = document.createElement("div"); lb.className = "ligneFonds";
+  var fichier = document.createElement("input"); fichier.type = "file"; fichier.accept = "image/*"; fichier.style.display = "none";
+  fichier.onchange = function () {
+    var f = fichier.files && fichier.files[0]; if (!f) return;
+    var lecteur = new FileReader();
+    lecteur.onload = function () {
+      var im = new Image();
+      im.onload = function () {   // réduite à 480 px pour rester légère
+        var e = Math.min(1, 480 / Math.max(im.width, im.height)), c = document.createElement("canvas");
+        c.width = Math.round(im.width * e); c.height = Math.round(im.height * e); c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+        apparence.images[sel.value] = c.toDataURL("image/png"); garderApparence();
+        Array.prototype.forEach.call(document.querySelectorAll(".casier"), function (x) { x.dataset.cle = ""; }); dessiner();
+      };
+      im.src = lecteur.result;
+    };
+    lecteur.readAsDataURL(f);
+  };
+  var bi = document.createElement("button"); bi.textContent = TM.importer; bi.onclick = function () { fichier.click(); }; lb.appendChild(bi);
+  var br = document.createElement("button"); br.textContent = TM.retirerImage; br.onclick = function () { delete apparence.images[sel.value]; garderApparence(); Array.prototype.forEach.call(document.querySelectorAll(".casier"), function (x) { x.dataset.cle = ""; }); dessiner(); }; lb.appendChild(br);
+  d.appendChild(lb); d.appendChild(fichier);
+  var bas = document.createElement("div"); bas.className = "ligneFonds"; bas.style.marginTop = "14px";
+  var tout = document.createElement("button"); tout.textContent = TM.toutRemettre; tout.onclick = function () { apparence = { couleurs: {}, fond: "", images: {} }; garderApparence(); d.remove(); Array.prototype.forEach.call(document.querySelectorAll(".casier"), function (x) { x.dataset.cle = ""; }); dessiner(); }; bas.appendChild(tout);
+  var fe = document.createElement("button"); fe.className = "actif"; fe.textContent = TM.fermer; fe.onclick = function () { d.remove(); }; bas.appendChild(fe);
+  d.appendChild(bas);
+  document.getElementById("mur").appendChild(d);
 }

@@ -515,10 +515,14 @@ function construireAtelier() {
   // sol, murs (deux murs pleins au fond, deux murets devant pour voir dedans)
   var sol = new THREE.Mesh(new THREE.BoxGeometry(Lx, 0.04, Py), new THREE.MeshStandardMaterial({ color: 0xffffff, map: texture(P.type === "bureau" ? "parquet" : "beton", Math.max(1, Math.round(P.l / 150))), roughness: 0.85 }));
   sol.position.set(Lx / 2, -0.02, Py / 2); sol.receiveShadow = true; racine.add(sol);
-  var murMat = new THREE.MeshStandardMaterial({ color: 0xffffff, map: texture("mur", 2), roughness: 0.95 }), hm = (P.type === "hangar" ? 400 : 250) * K;
-  [[Lx / 2, Py, -0.06, hm, Lx + 0.12, 0.12], [-0.06, Py / 2, 0, hm, 0.12, Py], [Lx / 2, Py, Py + 0.06, 0.2, Lx + 0.12, 0.12], [Lx + 0.06, Py / 2, 0, 0.2, 0.12, Py]].forEach(function (m, k) {
-    var w = new THREE.Mesh(new THREE.BoxGeometry(m[4], m[3], m[5]), murMat);
-    w.position.set(m[0], m[3] / 2, k === 0 ? -0.06 : k === 2 ? Py + 0.06 : m[1]); w.receiveShadow = true; w.castShadow = m[3] > 1; racine.add(w);
+  // Pièce fermée : 4 murs pleins avec plinthes ; le mur entre la caméra et la pièce devient transparent (on voit dedans)
+  var hm = (P.type === "hangar" ? 400 : 260) * K; murs = [];
+  [[Lx / 2, -0.06, Lx + 0.24, 0.12, 0, 1], [Lx / 2, Py + 0.06, Lx + 0.24, 0.12, 0, -1], [-0.06, Py / 2, 0.12, Py, 1, 0], [Lx + 0.06, Py / 2, 0.12, Py, -1, 0]].forEach(function (m) {
+    var mm = new THREE.MeshStandardMaterial({ color: 0xffffff, map: texture("mur", 2), roughness: 0.95, transparent: true, envMapIntensity: 0.4 });
+    var w = new THREE.Mesh(new THREE.BoxGeometry(m[2], hm, m[3]), mm); w.position.set(m[0], hm / 2, m[1]); w.receiveShadow = true; racine.add(w);
+    var plinthe = new THREE.Mesh(new THREE.BoxGeometry(m[2] === 0.12 ? 0.04 : m[2] - 0.24, 0.22, m[3] === 0.12 ? 0.04 : m[3]), new THREE.MeshStandardMaterial({ color: 0x2b2420, roughness: 0.7, transparent: true }));
+    plinthe.position.set(m[0] + m[4] * 0.08, 0.11, m[1] + m[5] * 0.08); racine.add(plinthe);
+    murs.push({ mur: w, plinthe: plinthe, normale: new THREE.Vector3(m[4], 0, m[5]), centre: new THREE.Vector3(m[0], hm / 2, m[1]) });
   });
   // quadrillage (visible en mode Aménager)
   quadrillage = new THREE.Group();
@@ -544,10 +548,6 @@ function construireAtelier() {
     } else { var mb = meuble3D(o); mb.data = o; racine.add(mb.groupe); vues[o.id] = mb; }
     placer3D(o);
   });
-  // « + » : connecter une imprimante, posé sur le sol devant le mur de gauche
-  var plus = new THREE.Group(), bp = new THREE.Mesh(boiteRonde(1.2, 1.2, 1.1, 0.08), new THREE.MeshStandardMaterial({ color: 0xE8590C, transparent: true, opacity: 0.22, depthWrite: false }));
-  bp.position.y = 0.6; plus.add(bp); var sp = spritePlus(); sp.position.set(0, 0.6, 0.6); plus.add(sp);
-  plus.position.set(-1.1, 0, Py - 0.9); racine.add(plus); vues.__plus = { groupe: plus, cible: bp, data: { type: "plus" } };
   // lumière cadrée sur la pièce
   lampe.position.set(Lx * 0.7, Math.max(Lx, Py) * 1.2 + 6, Py * 1.1 + 4); lampe.target.position.set(Lx / 2, 0, Py / 2);
   var cam = lampe.shadow.camera, r = Math.max(Lx, Py) * 0.8 + 2; cam.left = -r; cam.right = r; cam.top = r; cam.bottom = -r; cam.far = r * 6 + 40; cam.updateProjectionMatrix();
@@ -589,12 +589,20 @@ function bienvenue() {
 }
 
 /* ---------- caméra et rendu ---------- */
+var murs = [];
+function effacerMurs() {   // un mur qui cache l'intérieur (la caméra est derrière lui) devient presque transparent
+  murs.forEach(function (m) {
+    var cache = camera.position.clone().sub(m.centre).dot(m.normale) < 0 && !visite;
+    var o = cache ? 0.08 : 1; m.mur.material.opacity = o; m.mur.material.depthWrite = !cache; m.mur.castShadow = !cache;
+    m.plinthe.material.opacity = cache ? 0.15 : 1;
+  });
+}
 function placerCamera() {
   if (visite) { rendre(); return; }
   camera.position.set(cible.x + angle.d * Math.sin(angle.t) * Math.sin(angle.p), cible.y + angle.d * Math.cos(angle.p), cible.z + angle.d * Math.cos(angle.t) * Math.sin(angle.p));
   camera.lookAt(cible); rendre();
 }
-function rendre() { if (rendu && camera) rendu.render(scene, camera); }
+function rendre() { if (rendu && camera) { effacerMurs(); rendu.render(scene, camera); } }
 function taille() { if (!rendu) return; var w = atelier.clientWidth, h = atelier.clientHeight; if (!w || !h) return; rendu.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); placerCamera(); }
 function rayon(e) {
   var r = rendu.domElement.getBoundingClientRect(), v = new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
@@ -719,6 +727,7 @@ function panneauEdition() {
   var bt = document.createElement("button"); bt.id = "bAmenager"; bt.textContent = TA.amenager;
   bt.onclick = function () { basculerEdition(!edition); };
   atelier.appendChild(bt);
+  var br = document.createElement("button"); br.id = "bRetourMur"; br.textContent = (typeof TM === "object" ? TM.retourAtelier : "\u2190"); br.onclick = function () { if (visite) basculerVisite(false); if (edition) basculerEdition(false); choisirMode("mur"); }; atelier.appendChild(br);
   var bv = document.createElement("button"); bv.id = "bVisite"; bv.textContent = TA.visite; bv.onclick = function () { basculerVisite(!visite); }; atelier.appendChild(bv);
   var p = document.createElement("div"); p.id = "outilsAtelier"; atelier.appendChild(p);
 }
