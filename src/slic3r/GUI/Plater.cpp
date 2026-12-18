@@ -8294,6 +8294,8 @@ Plater::priv::priv(Plater *q, MainFrame *main_frame)
 
             sidebar_layout.is_collapsed = !sidebar.IsShown();
         }
+        // APslicer : côté du panneau choisi dans les préférences (à droite par défaut)
+        if (wxGetApp().app_config->get("aps_panneau") == "gauche") sidebar.Left(); else sidebar.Right();
 
         // Keep tracking the current sidebar size, by storing it using `best_size`, which will be stored
         // in the config and re-applied when the app is opened again.

@@ -10,6 +10,7 @@
 #include "I18N.hpp"
 
 #include <wx/dcbuffer.h>
+#include <wx/scrolwin.h>
 #include <wx/toplevel.h>
 #include <wx/window.h>
 
@@ -87,6 +88,57 @@ private:
     wxPoint m_depart;
     wxSize  m_taille_depart;
     bool    m_actif{false};
+};
+
+// APslicer : poignée sous un champ de texte (G-code, notes) : glisser vers le bas ou le haut change la hauteur
+// de ce champ seulement. La page qui le contient se remet en place et sa barre de défilement suit.
+class ApsPoigneeHauteur : public wxWindow
+{
+public:
+    ApsPoigneeHauteur(wxWindow* parent, wxWindow* cible)
+        : wxWindow(parent, wxID_ANY, wxDefaultPosition, parent->FromDIP(wxSize(16, 12)), wxBORDER_NONE), m_cible(cible)
+    {
+        SetBackgroundStyle(wxBG_STYLE_PAINT);
+        SetCursor(wxCursor(wxCURSOR_SIZENS));
+        SetToolTip(_L("Drag to change the height of this field"));
+        Bind(wxEVT_PAINT, [this](wxPaintEvent&) {
+            wxAutoBufferedPaintDC dc(this);
+            dc.SetBackground(wxBrush(GetParent()->GetBackgroundColour()));
+            dc.Clear();
+            const wxSize s = GetClientSize();
+            dc.SetPen(wxPen(wxGetApp().dark_mode() ? wxColour(150, 150, 150) : wxColour(120, 120, 120), std::max(1, FromDIP(1))));
+            for (int k = 0; k < 3; ++k) {
+                const int y = s.y / 2 - FromDIP(3) + k * FromDIP(3);
+                dc.DrawLine(FromDIP(2), y, s.x - FromDIP(2), y);
+            }
+        });
+        Bind(wxEVT_LEFT_DOWN, [this](wxMouseEvent& e) {
+            if (m_cible == nullptr) return;
+            m_depart = ClientToScreen(e.GetPosition()).y;
+            m_h0     = m_cible->GetSize().GetHeight();
+            m_actif  = true;
+            if (!HasCapture()) CaptureMouse();
+        });
+        Bind(wxEVT_MOTION, [this](wxMouseEvent& e) {
+            if (!m_actif || m_cible == nullptr) return;
+            const int h = std::max(FromDIP(60), m_h0 + ClientToScreen(e.GetPosition()).y - m_depart);
+            m_cible->SetMinSize(wxSize(m_cible->GetMinSize().GetWidth(), h));
+            m_cible->SetSize(wxSize(m_cible->GetSize().GetWidth(), h));
+            for (wxWindow* w = GetParent(); w != nullptr; w = w->GetParent()) {
+                w->Layout();
+                if (auto* sc = dynamic_cast<wxScrolledWindow*>(w)) { sc->FitInside(); break; }
+                if (w->IsTopLevel()) break;
+            }
+        });
+        Bind(wxEVT_LEFT_UP, [this](wxMouseEvent&) { m_actif = false; if (HasCapture()) ReleaseMouse(); });
+        Bind(wxEVT_MOUSE_CAPTURE_LOST, [this](wxMouseCaptureLostEvent&) { m_actif = false; });
+    }
+
+private:
+    wxWindow* m_cible{nullptr};
+    int       m_depart{0};
+    int       m_h0{0};
+    bool      m_actif{false};
 };
 
 } // namespace Slic3r::GUI

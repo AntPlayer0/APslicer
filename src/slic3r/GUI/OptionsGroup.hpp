@@ -177,7 +177,7 @@ public:
     const wxString  icon;
     const wxString  title;
     bool            m_labels_hidden{false};
-    size_t			label_width = 20 ;// {200};
+    size_t			label_width = 32 ;// APslicer : libellés sur une seule ligne (avant : 20)
     wxSizer*		sizer {nullptr};
 	OG_CustomCtrl*  custom_ctrl{ nullptr };
 	int				ctrl_horiz_alignment{ wxALIGN_LEFT};

@@ -10292,6 +10292,7 @@ void Page::clear()
 // APslicer : largeur d une colonne de réglages (0 = une seule colonne, comme avant)
 int Page::aps_largeur_colonne() const
 {
+    return 0; // APslicer : une seule colonne (les colonnes mélangeaient les groupes de pages différentes)
     const int w = m_parent->GetClientSize().GetWidth() - m_parent->FromDIP(24);
     const int colonnes = w >= m_parent->FromDIP(1560) ? 3 : (w >= m_parent->FromDIP(1000) ? 2 : 1);
     if (colonnes < 2) return 0;

@@ -214,16 +214,20 @@ function FilterModelList(keyword) {
 
 	let nTotal = pModel.length;
 	let ModelHtml = {};
-	let kwSplit = keyword.toLowerCase().match(/\S+/g) || [];
+	// APslicer : recherche tolérante (« crx », « cr x » et « CR-X » trouvent la même imprimante, accents ignorés)
+	const compact = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '');
+	let kwSplit = (keyword.toLowerCase().match(/\S+/g) || []).map(compact).filter(k => k);
+	let kwTout = compact(keyword);
 
 	$('#Content').empty();
 	for (let n = 0; n < nTotal; n++) {
 		let OneModel = pModel[n];
 
 		let strVendor = MarqueDe(OneModel); // APslicer : catégorie = marque
-		let search = (OneModel['name'] + '\0' + strVendor + '\0' + (OneModel['family'] || '')).toLowerCase();
+		let search = compact(OneModel['name'] + ' ' + strVendor + ' ' + (OneModel['family'] || ''));
+		let searchNom = compact(strVendor + ' ' + OneModel['name']);
 
-		if (!kwSplit.every(s => search.includes(s)))
+		if (!kwSplit.every(s => search.includes(s)) && !searchNom.includes(kwTout))
 			continue;
 
 		//Add Vendor Html Node

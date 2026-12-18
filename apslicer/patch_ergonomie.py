@@ -10,6 +10,11 @@ FR = {
     "Drag to resize the window": "Glisser pour redimensionner la fenêtre",
     "Iso": "Iso",
     "+ Add": "+ Ajouter",
+    "Settings panel side": "Côté du panneau des réglages",
+    "Drag to change the height of this field": "Glisser pour changer la hauteur de ce champ",
+    "Right side": "À droite",
+    "Left side": "À gauche",
+    "Side of the plater where the printer, filament and print settings panel is shown.": "Côté du plateau où s'affiche le panneau des réglages d'imprimante, de filament et d'impression.",
     "+ More filaments": "+ Filaments",
     "Add another printer (brand and model)": "Ajouter une autre imprimante (marque et modèle)",
     "Add other filaments (brands and types)": "Ajouter d'autres filaments (marques et types)",
@@ -51,8 +56,10 @@ def appliquer(patch):
     appliquer_poignee(patch)
     appliquer_colonnes(patch)
     appliquer_liens(patch)
-    appliquer_vues_plateau(patch)
     appliquer_ajout_visible(patch)
+    appliquer_libelles_larges(patch)
+    appliquer_panneau_cote(patch)
+    appliquer_poignee_champs(patch)
     patch('src/slic3r/GUI/GUI_Utils.hpp', [
         (": P(parent, id, title, pos, size, style, name)\n    {\n        int dpi = get_dpi_for_window(this);",
          ": P(parent, id, title, pos, size,\n"
@@ -486,6 +493,7 @@ def appliquer_colonnes(patch):
          r'\1// APslicer : largeur d une colonne de réglages (0 = une seule colonne, comme avant)\n'
          r'int Page::aps_largeur_colonne() const\n'
          r'{\n'
+         r'    return 0; // APslicer : une seule colonne (les colonnes mélangeaient les groupes de pages différentes)\n'
          r'    const int w = m_parent->GetClientSize().GetWidth() - m_parent->FromDIP(24);\n'
          r'    const int colonnes = w >= m_parent->FromDIP(1560) ? 3 : (w >= m_parent->FromDIP(1000) ? 2 : 1);\n'
          r'    if (colonnes < 2) return 0;\n'
@@ -601,4 +609,57 @@ def appliquer_ajout_visible(patch):
     });
     bSizer39->Add(aps_ajout_filaments, 0, wxALIGN_CENTER | wxLEFT, FromDIP(SidebarProps::WideSpacing()));
 \2"""),
+    ])
+
+
+def appliquer_libelles_larges(patch):
+    # Pages de réglages : colonne des libellés plus large, pour que chaque libellé tienne sur une seule ligne
+    # (« Volumes de collision de la tête d'outil » sur une ligne au lieu de deux) : les pages sont moins hautes.
+    patch('src/slic3r/GUI/OptionsGroup.hpp', [
+        ('    size_t\t\t\tlabel_width = 20 ;// {200};', '    size_t\t\t\tlabel_width = 32 ;// APslicer : libellés sur une seule ligne (avant : 20)'),
+    ])
+
+
+def appliquer_panneau_cote(patch):
+    # Préférences : le panneau de réglages du plateau à droite (par défaut) ou à gauche.
+    patch('src/slic3r/GUI/Operations/PreferenceOps.cpp', [
+        (re.compile(r'(    t\.checkbox\("show_splash_screen", L\("Show splash screen"\), \{L\("Show the splash screen during startup\."\)\}\);\n)(?!    // APslicer : côté du panneau)'),
+         r'''\1    // APslicer : côté du panneau des réglages, à côté du plateau
+    t.choice("aps_panneau", L("Settings panel side"), {{"droite", L("Right side")}, {"gauche", L("Left side")}},
+             {L("Side of the plater where the printer, filament and print settings panel is shown.")});
+    table.back().restart_needed = true;
+'''),
+    ])
+    patch('src/slic3r/GUI/Plater.cpp', [
+        (re.compile(r'(            sidebar_layout\.is_collapsed = !sidebar\.IsShown\(\);\n        \}\n)(?!        // APslicer : côté du panneau)'),
+         r'''\1        // APslicer : côté du panneau choisi dans les préférences (à droite par défaut)
+        if (wxGetApp().app_config->get("aps_panneau") == "gauche") sidebar.Left(); else sidebar.Right();
+'''),
+    ])
+
+
+def appliquer_poignee_champs(patch):
+    # Champs de texte en pleine largeur (G-code de la machine, notes…) : une poignée sous chaque champ pour
+    # changer sa hauteur à la souris, champ par champ.
+    patch('src/slic3r/GUI/OptionsGroup.cpp', [
+        (re.compile(r'\A(?![\s\S]*#include "APslicerPoignee\.hpp")([\s\S]*?#include "OptionsGroup\.hpp"\n)'),
+         lambda m: m.group(1) + '#include "APslicerPoignee.hpp"\n'),
+        ('''        if (is_window_field(field)) {
+            int flags = wxEXPAND;
+            if (left_padding > 0)
+                flags |= wxLEFT;
+            h_sizer->Add(field->getWindow(), 1, flags, left_padding);
+        }''', '''        if (is_window_field(field)) {
+            int flags = wxEXPAND;
+            if (left_padding > 0)
+                flags |= wxLEFT;
+            if (option.opt.multiline) {
+                // APslicer : poignée sous le champ pour changer sa hauteur
+                auto* colonne = new wxBoxSizer(wxVERTICAL);
+                colonne->Add(field->getWindow(), 1, wxEXPAND);
+                colonne->Add(new ApsPoigneeHauteur(field->getWindow()->GetParent(), field->getWindow()), 0, wxALIGN_CENTER_HORIZONTAL | wxTOP, 1);
+                h_sizer->Add(colonne, 1, flags, left_padding);
+            } else
+                h_sizer->Add(field->getWindow(), 1, flags, left_padding);
+        }'''),
     ])

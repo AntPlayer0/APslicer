@@ -155,6 +155,10 @@ std::vector<Preference> build_table()
                   "instance will be reactivated instead.")});
 #endif
     t.checkbox("show_splash_screen", L("Show splash screen"), {L("Show the splash screen during startup.")});
+    // APslicer : côté du panneau des réglages, à côté du plateau
+    t.choice("aps_panneau", L("Settings panel side"), {{"droite", L("Right side")}, {"gauche", L("Left side")}},
+             {L("Side of the plater where the printer, filament and print settings panel is shown.")});
+    table.back().restart_needed = true;
 #ifdef __linux__
     t.checkbox("window_buttons_on_left", L("Use window buttons on left side")).note = L("(Requires restart)");
     table.back().restart_needed = true;

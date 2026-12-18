@@ -8,6 +8,8 @@
 
 **Ajouter une imprimante ou des filaments, en un clic** — un bouton **« + Ajouter »** à côté de « Imprimante » et un bouton **« + Filaments »** à côté de « Filament », dans la barre de gauche.
 
+**Recherche d'imprimante plus tolérante** — « crx », « cr x » ou « CR-X Pro » trouvent la même imprimante.
+
 **Plus d'images d'imprimantes** — 9 nouveaux modèles ont maintenant leur vraie image (reprise des slicers libres Creality Print et ElegooSlicer) au lieu d'un dessin.
 
 **Windows, Linux et Mac** — APslicer existe pour Windows (installateur ou version portable), Linux (AppImage pour les distributions récentes, Flatpak pour toutes : Ubuntu, Mint, Debian, Kali, Fedora…) et Mac (un seul fichier .dmg pour les puces Apple et Intel). La page de téléchargement reconnaît ton ordinateur.
@@ -40,9 +42,9 @@
 
 **« Ouvrir dans OrcaSlicer » depuis Brave ou Chrome** — ouvre de nouveau OrcaSlicer (APslicer ne prend plus ce lien ; il garde ses propres liens apslicer://). Dans l'onglet Modèles d'APslicer, « Ouvrir dans… » s'ouvre toujours dans APslicer.
 
-**Réglages sur toute la largeur** — sur un écran large, les pages de réglages (impression, filament, imprimante) rangent leurs groupes sur 2 ou 3 colonnes au lieu d'une longue colonne ; les colonnes suivent la taille de la fenêtre.
+**Réglages plus lisibles** — dans les pages de réglages (impression, filament, imprimante), chaque nom de réglage tient sur une seule ligne. Les champs de G-code et de notes ont une poignée en dessous pour changer leur hauteur à la souris, un par un.
 
-**Plateau : boutons comme PrusaSlicer** — en bas à gauche du plateau : « Préparer » / « Aperçu » et les vues Iso, Dessus, Face, Gauche, Droite en un clic.
+**Panneau à droite ou à gauche** — le panneau des réglages est à droite du plateau par défaut ; Préférences → « Côté du panneau des réglages » pour le mettre à gauche.
 
 **Fenêtre « Modifier le G-code »** — une poignée en bas à droite pour l'agrandir à la souris.
 
