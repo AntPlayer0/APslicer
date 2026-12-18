@@ -1,0 +1,35 @@
+name: "💥 Plantage / Crash"
+description: "APslicer se ferme tout seul, se fige ou ne répond plus. / APslicer closes, freezes or stops responding."
+title: "[Plantage] "
+labels: ["plantage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Désolé pour ce plantage ! Ces infos nous aident à le corriger vite.
+        *Sorry about the crash! This information helps us fix it quickly.*
+  - type: input
+    id: version
+    attributes:
+      label: "Version d'APslicer / APslicer version"
+      placeholder: "ex. 3.0.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: systeme
+    attributes:
+      label: "Système / Operating system"
+      options: ["Windows", "Linux", "macOS"]
+    validations:
+      required: true
+  - type: textarea
+    id: etapes
+    attributes:
+      label: "Que faisais-tu juste avant ? / What were you doing just before?"
+    validations:
+      required: true
+  - type: textarea
+    id: journaux
+    attributes:
+      label: "Journaux (facultatif) / Logs (optional)"
+      description: "Aide > Afficher le dossier de configuration, puis le dossier « log » : glisse le fichier le plus récent ici. / Help > Show configuration folder, then the « log » folder: drag the newest file here."

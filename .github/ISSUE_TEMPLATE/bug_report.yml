@@ -1,0 +1,44 @@
+name: "🐞 Signaler un problème / Report a problem"
+description: "Quelque chose ne marche pas comme prévu dans APslicer. / Something does not work as expected."
+title: "[Problème] "
+labels: ["probleme"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Merci de prendre le temps de signaler un problème ! Écris en français ou en anglais.
+        *Thanks for reporting a problem! You can write in French or English.*
+
+        Si APslicer se ferme tout seul ou se bloque, utilise plutôt le formulaire **« Plantage »**.
+  - type: input
+    id: version
+    attributes:
+      label: "Version d'APslicer / APslicer version"
+      description: "Aide > À propos d'APslicer"
+      placeholder: "ex. 3.0.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: systeme
+    attributes:
+      label: "Système / Operating system"
+      options: ["Windows", "Linux", "macOS"]
+    validations:
+      required: true
+  - type: input
+    id: imprimante
+    attributes:
+      label: "Imprimante / Printer"
+      placeholder: "ex. Creality K1 Max"
+  - type: textarea
+    id: probleme
+    attributes:
+      label: "Que se passe-t-il ? / What happens?"
+      description: "Ce que tu as fait, ce que tu attendais, ce qui s'est passé. / What you did, what you expected, what happened."
+    validations:
+      required: true
+  - type: textarea
+    id: images
+    attributes:
+      label: "Captures ou fichier 3MF (facultatif) / Screenshots or 3MF file (optional)"
+      description: "Glisse tes images ou ton projet .3mf zippé ici. / Drag your pictures or zipped .3mf project here."

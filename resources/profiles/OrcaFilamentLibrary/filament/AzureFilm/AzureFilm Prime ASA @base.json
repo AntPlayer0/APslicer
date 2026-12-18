@@ -1,0 +1,51 @@
+{
+    "type": "filament",
+    "name": "AzureFilm Prime ASA @base",
+    "inherits": "fdm_filament_asa",
+    "from": "system",
+    "filament_id": "OFc6MGmV",
+    "instantiation": "false",
+    "filament_vendor": [
+        "AzureFilm"
+    ],
+    "filament_type": [
+        "ASA"
+    ],
+    "nozzle_temperature": [
+        "245"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "245"
+    ],
+    "nozzle_temperature_range_low": [
+        "230"
+    ],
+    "nozzle_temperature_range_high": [
+        "260"
+    ],
+    "filament_density": [
+        "1.15"
+    ],
+    "default_filament_colour": [
+        "#EFEFEF"
+    ],
+    "description": "APslicer - réglages repris de SpoolmanDB (base libre, licence MIT).",
+    "hot_plate_temp": [
+        "90"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "90"
+    ],
+    "textured_plate_temp": [
+        "90"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "90"
+    ],
+    "eng_plate_temp": [
+        "90"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "90"
+    ]
+}

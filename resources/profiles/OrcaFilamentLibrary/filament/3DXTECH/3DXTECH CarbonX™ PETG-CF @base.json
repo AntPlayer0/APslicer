@@ -1,0 +1,51 @@
+{
+    "type": "filament",
+    "name": "3DXTECH CarbonX™ PETG-CF @base",
+    "inherits": "fdm_filament_pet",
+    "from": "system",
+    "filament_id": "OFDdf272",
+    "instantiation": "false",
+    "filament_vendor": [
+        "3DXTECH"
+    ],
+    "filament_type": [
+        "PETG-CF"
+    ],
+    "nozzle_temperature": [
+        "245"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "245"
+    ],
+    "nozzle_temperature_range_low": [
+        "230"
+    ],
+    "nozzle_temperature_range_high": [
+        "260"
+    ],
+    "filament_density": [
+        "1.34"
+    ],
+    "default_filament_colour": [
+        "#000000"
+    ],
+    "description": "APslicer - réglages repris de SpoolmanDB (base libre, licence MIT).",
+    "hot_plate_temp": [
+        "80"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "80"
+    ],
+    "textured_plate_temp": [
+        "80"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "80"
+    ],
+    "eng_plate_temp": [
+        "80"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "80"
+    ]
+}

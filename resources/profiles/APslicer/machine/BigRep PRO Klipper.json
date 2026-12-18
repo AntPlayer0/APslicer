@@ -1,0 +1,12 @@
+{
+    "type": "machine_model",
+    "name": "BigRep PRO Klipper",
+    "model_id": "apslicer-bigrep-pro-klipper",
+    "nozzle_diameter": "0.4;0.6;0.8;1",
+    "machine_tech": "FFF",
+    "family": "BigRep",
+    "bed_model": "apslicer_plaque_rect_1020x970.stl",
+    "bed_texture": "apslicer_tex_BigRep_1020x970.png",
+    "hotend_model": "",
+    "default_materials": "Generic PLA @System;Generic PETG @System;Generic ABS @System;Generic ASA @System;Generic TPU @System"
+}

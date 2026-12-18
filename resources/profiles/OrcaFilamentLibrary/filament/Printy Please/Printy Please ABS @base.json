@@ -1,0 +1,51 @@
+{
+    "type": "filament",
+    "name": "Printy Please ABS @base",
+    "inherits": "fdm_filament_abs",
+    "from": "system",
+    "filament_id": "OFCXSBY3",
+    "instantiation": "false",
+    "filament_vendor": [
+        "Printy Please"
+    ],
+    "filament_type": [
+        "ABS"
+    ],
+    "nozzle_temperature": [
+        "260"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "260"
+    ],
+    "nozzle_temperature_range_low": [
+        "245"
+    ],
+    "nozzle_temperature_range_high": [
+        "275"
+    ],
+    "filament_density": [
+        "1.09"
+    ],
+    "default_filament_colour": [
+        "#984983"
+    ],
+    "description": "APslicer - réglages repris de SpoolmanDB (base libre, licence MIT).",
+    "hot_plate_temp": [
+        "105"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "105"
+    ],
+    "textured_plate_temp": [
+        "105"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "105"
+    ],
+    "eng_plate_temp": [
+        "105"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "105"
+    ]
+}

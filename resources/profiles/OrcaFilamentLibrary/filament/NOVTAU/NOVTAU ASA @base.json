@@ -1,0 +1,51 @@
+{
+    "type": "filament",
+    "name": "NOVTAU ASA @base",
+    "inherits": "fdm_filament_asa",
+    "from": "system",
+    "filament_id": "OFRpIj0g",
+    "instantiation": "false",
+    "filament_vendor": [
+        "NOVTAU"
+    ],
+    "filament_type": [
+        "ASA"
+    ],
+    "nozzle_temperature": [
+        "260"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "260"
+    ],
+    "nozzle_temperature_range_low": [
+        "245"
+    ],
+    "nozzle_temperature_range_high": [
+        "275"
+    ],
+    "filament_density": [
+        "1.04"
+    ],
+    "default_filament_colour": [
+        "#E2E0DD"
+    ],
+    "description": "APslicer - réglages repris de SpoolmanDB (base libre, licence MIT).",
+    "hot_plate_temp": [
+        "100"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "100"
+    ],
+    "textured_plate_temp": [
+        "100"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "100"
+    ],
+    "eng_plate_temp": [
+        "100"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "100"
+    ]
+}

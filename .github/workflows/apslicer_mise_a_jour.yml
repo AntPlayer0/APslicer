@@ -1,0 +1,117 @@
+name: APslicer - mise a jour automatique
+
+# Chaque lundi : reprend la derniere version d'OrcaSlicer, recupere les nouvelles imprimantes
+# et les nouveaux filaments de tous les slicers, verifie tout, puis publie une nouvelle version.
+on:
+  schedule:
+    - cron: '17 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: apslicer-mise-a-jour
+  cancel-in-progress: false
+
+jobs:
+  mise_a_jour:
+    if: github.repository != 'OrcaSlicer/OrcaSlicer'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Reprendre la derniere version d'OrcaSlicer
+        run: |
+          git config user.name  "APslicer (robot)"
+          git config user.email "apslicer-bot@users.noreply.github.com"
+          git remote add upstream https://github.com/OrcaSlicer/OrcaSlicer.git || true
+          git fetch --no-tags upstream main
+          # En cas de conflit, on garde la version d'OrcaSlicer : rebrand.py remet ensuite la marque APslicer.
+          # Si la fusion n'est pas possible toute seule, on la laisse de côté : les nouvelles imprimantes et filaments sont quand même mis à jour.
+          git merge --no-edit -X theirs upstream/main || { git merge --abort; echo "::warning::Fusion avec OrcaSlicer à faire à la main ; mise à jour des imprimantes et filaments seulement"; }
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+
+      - name: Outils
+        run: |
+          # mêmes versions que celles qui ont servi à vérifier APslicer 2 (sinon les plateaux et images changent)
+          python -m pip install --quiet pillow==13.0.0 polib==1.2.0 numpy==2.5.3 trimesh==5.2.4 shapely==2.2.0 fast_simplification==0.2.0 mapbox_earcut==2.1.0 cairocffi==1.7.1 networkx==3.7 lxml==6.1.3 scipy==1.18.1
+          # police libre pour écrire la marque sur les plaques et les dessins
+          [ -f /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf ] || { sudo apt-get update -q || true; sudo apt-get install -y -q fonts-dejavu-core; }
+
+      - name: Imprimantes et filaments de tous les slicers
+        run: bash apslicer/pipeline.sh resources/profiles
+
+      - name: Marque APslicer (nom, logo, couleur, mises a jour)
+        run: python apslicer/rebrand.py
+
+      - name: Test officiel OrcaSlicer (chargement et tranchage des profils)
+        continue-on-error: true
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -fsSL -o validator https://github.com/OrcaSlicer/OrcaSlicer/releases/download/nightly-builds/OrcaSlicer_profile_validator_Linux_Ubuntu2404_nightly || exit 0
+          chmod +x validator
+          ./validator -p "$GITHUB_WORKSPACE/resources/profiles" -l 2 2>&1 | tail -20
+          ./validator -p "$GITHUB_WORKSPACE/resources/profiles" -s -l 2 2>&1 | tail -20
+
+      - name: Garde-fou (rien ne doit disparaitre)
+        run: |
+          # On compare avec la version d'avant : si des imprimantes, filaments ou vrais plateaux disparaissent, on n'enregistre rien.
+          avant() { git ls-tree -r --name-only HEAD "$1" | grep -c "$2" || true; }
+          apres() { find "$1" -type f | grep -c "$2" || true; }
+          ok=1
+          for x in "resources/profiles/APslicer/machine:.json" "resources/profiles/OrcaFilamentLibrary/filament:.json" "resources/profiles/APslicer:cura_.*\.stl"; do
+            d=${x%%:*}; m=${x#*:}; a=$(avant "$d" "$m"); b=$(apres "$d" "$m")
+            echo "$d ($m) : $a avant, $b après"
+            [ "$b" -lt $(( a * 98 / 100 )) ] && ok=0
+          done
+          [ $ok = 1 ] || { echo "::error::Des imprimantes, filaments ou plateaux disparaitraient : rien n'est enregistré"; exit 1; }
+          # Windows ne distingue pas majuscules et minuscules : deux fichiers ou dossiers « eSun » / « eSUN » s'écraseraient
+          dbl=$(find resources -print | tr 'A-Z' 'a-z' | sort | uniq -d | head -5)
+          [ -z "$dbl" ] || { echo "::error::Noms en double pour Windows : $dbl"; exit 1; }
+          # contrôle officiel de tous les profils
+          python scripts/orca_profile_tool.py check --profiles resources/profiles | tee /tmp/verif.log | tail -4
+          grep -q "Files with errors   : 0" /tmp/verif.log || { echo "::error::Des profils ont des erreurs : rien n'est enregistré"; exit 1; }
+
+      - name: Nouvelle version si quelque chose a change
+        run: |
+          git add -A resources/profiles version.inc src CMakeLists.txt scripts resources apslicer
+          if git diff --cached --quiet && [ "$(git rev-list --count HEAD ^origin/${GITHUB_REF_NAME})" = "0" ]; then
+            echo "Rien de nouveau cette semaine."; exit 0
+          fi
+          V=$(cat apslicer/VERSION); IFS=. read -r A B C <<< "$V"; NV="$A.$B.$((C+1))"
+          # APslicer 2 (version de test) : même numéro, le brouillon est mis à jour
+          [ "${GITHUB_REF_NAME}" = "apslicer-2" ] && NV="$V"
+          echo "$NV" > apslicer/VERSION
+          python apslicer/rebrand.py
+          git add -A resources/profiles version.inc src CMakeLists.txt scripts resources apslicer
+          git commit -m "APslicer $NV : mise a jour automatique (OrcaSlicer, imprimantes, filaments)"
+          git push origin HEAD:${GITHUB_REF_NAME}
+
+      - name: Lancer la compilation (Windows, Linux, Mac)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # APslicer 2 : version de test Windows (compilation, tests, découpe de toutes les imprimantes) ;
+          # si tout réussit, le brouillon de la version est mis à jour tout seul
+          if [ "${GITHUB_REF_NAME}" = "apslicer-2" ]; then
+            gh workflow run apslicer_windows_rapide.yml -R ${{ github.repository }} --ref apslicer-2
+          else
+            gh workflow run build_all.yml -R ${{ github.repository }} --ref ${GITHUB_REF_NAME}
+          fi
+
+  # Chaque lundi, la même mise à jour est faite aussi sur APslicer 2 (les lancements programmés ne partent que de main)
+  apslicer2:
+    if: github.event_name == 'schedule' && github.repository != 'OrcaSlicer/OrcaSlicer'
+    runs-on: ubuntu-24.04
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run apslicer_mise_a_jour.yml -R ${{ github.repository }} --ref apslicer-2

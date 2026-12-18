@@ -1,0 +1,55 @@
+name: APslicer 2 - version de test Windows (rapide)
+
+# Lancée à chaque changement du code sur la branche apslicer-2.
+# Seulement Windows x64, sans Linux, Mac, ARM ni tests : une version à essayer vite, pas une version publique.
+on:
+  push:
+    branches: [apslicer-2]
+    paths:
+      - 'src/**'
+      - 'resources/**'
+      - 'localization/**'
+      - 'version.inc'
+      - '.github/workflows/apslicer_windows_rapide.yml'
+      - '.github/workflows/apslicer_test_decoupe.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: apslicer-windows-rapide-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    if: github.repository != 'OrcaSlicer/OrcaSlicer'
+    permissions:
+      actions: write
+      contents: write
+      id-token: write
+    uses: ./.github/workflows/build_check_cache.yml
+    with:
+      os: windows-latest
+      arch: x64
+      compiler: clang
+    secrets: inherit
+  # Linux seulement pour les captures d'écran de contrôle (apslicer_captures.yml avec ce run_id)
+  linux:
+    if: github.repository != 'OrcaSlicer/OrcaSlicer'
+    uses: ./.github/workflows/build_check_cache.yml
+    with:
+      os: ubuntu-24.04
+      arch: ""
+    secrets: inherit
+  # Contrôles automatiques de chaque version de test : tests unitaires et découpe de toutes les imprimantes
+  tests_unitaires:
+    needs: linux
+    if: ${{ !cancelled() && needs.linux.result == 'success' }}
+    uses: ./.github/workflows/unit_tests.yml
+    with:
+      os: ubuntu-24.04
+      artifact: ${{ github.sha }}-tests-linux-x86_64
+  decoupe:
+    needs: linux
+    if: ${{ !cancelled() && needs.linux.result == 'success' }}
+    uses: ./.github/workflows/apslicer_test_decoupe.yml
+    with:
+      meme_run: true

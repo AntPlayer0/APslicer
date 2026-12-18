@@ -1,0 +1,51 @@
+{
+    "type": "filament",
+    "name": "Prusament (NFC) PA11-CF @base",
+    "inherits": "fdm_filament_pa",
+    "from": "system",
+    "filament_id": "OFzygtx3",
+    "instantiation": "false",
+    "filament_vendor": [
+        "Prusament"
+    ],
+    "filament_type": [
+        "PA"
+    ],
+    "nozzle_temperature": [
+        "285"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "285"
+    ],
+    "nozzle_temperature_range_low": [
+        "270"
+    ],
+    "nozzle_temperature_range_high": [
+        "300"
+    ],
+    "filament_density": [
+        "1.11"
+    ],
+    "default_filament_colour": [
+        "#0D250D"
+    ],
+    "description": "APslicer - réglages repris de SpoolmanDB (base libre, licence MIT).",
+    "hot_plate_temp": [
+        "110"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "110"
+    ],
+    "textured_plate_temp": [
+        "110"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "110"
+    ],
+    "eng_plate_temp": [
+        "110"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "110"
+    ]
+}

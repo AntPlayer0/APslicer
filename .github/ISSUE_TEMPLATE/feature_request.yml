@@ -1,0 +1,16 @@
+name: "💡 Proposer une idée / Suggest an idea"
+description: "Une idée pour améliorer APslicer. / An idea to make APslicer better."
+title: "[Idée] "
+labels: ["idee"]
+body:
+  - type: textarea
+    id: idee
+    attributes:
+      label: "Ton idée / Your idea"
+      description: "Ce que tu aimerais, et pourquoi. / What you would like, and why."
+    validations:
+      required: true
+  - type: textarea
+    id: images
+    attributes:
+      label: "Exemple ou image (facultatif) / Example or picture (optional)"

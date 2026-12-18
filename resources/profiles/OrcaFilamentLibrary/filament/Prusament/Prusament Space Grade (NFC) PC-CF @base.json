@@ -1,0 +1,51 @@
+{
+    "type": "filament",
+    "name": "Prusament Space Grade (NFC) PC-CF @base",
+    "inherits": "fdm_filament_pc",
+    "from": "system",
+    "filament_id": "OF4boMjL",
+    "instantiation": "false",
+    "filament_vendor": [
+        "Prusament"
+    ],
+    "filament_type": [
+        "PC-CF"
+    ],
+    "nozzle_temperature": [
+        "290"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "290"
+    ],
+    "nozzle_temperature_range_low": [
+        "275"
+    ],
+    "nozzle_temperature_range_high": [
+        "305"
+    ],
+    "filament_density": [
+        "1.21"
+    ],
+    "default_filament_colour": [
+        "#000000"
+    ],
+    "description": "APslicer - réglages repris de SpoolmanDB (base libre, licence MIT).",
+    "hot_plate_temp": [
+        "120"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "120"
+    ],
+    "textured_plate_temp": [
+        "120"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "120"
+    ],
+    "eng_plate_temp": [
+        "120"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "120"
+    ]
+}

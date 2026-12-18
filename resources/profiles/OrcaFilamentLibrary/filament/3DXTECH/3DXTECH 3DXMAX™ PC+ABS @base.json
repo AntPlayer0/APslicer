@@ -1,0 +1,51 @@
+{
+    "type": "filament",
+    "name": "3DXTECH 3DXMAX™ PC+ABS @base",
+    "inherits": "fdm_filament_pc",
+    "from": "system",
+    "filament_id": "OFConQZu",
+    "instantiation": "false",
+    "filament_vendor": [
+        "3DXTECH"
+    ],
+    "filament_type": [
+        "PC"
+    ],
+    "nozzle_temperature": [
+        "280"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "280"
+    ],
+    "nozzle_temperature_range_low": [
+        "265"
+    ],
+    "nozzle_temperature_range_high": [
+        "295"
+    ],
+    "filament_density": [
+        "1.14"
+    ],
+    "default_filament_colour": [
+        "#000000"
+    ],
+    "description": "APslicer - réglages repris de SpoolmanDB (base libre, licence MIT).",
+    "hot_plate_temp": [
+        "115"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "115"
+    ],
+    "textured_plate_temp": [
+        "115"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "115"
+    ],
+    "eng_plate_temp": [
+        "115"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "115"
+    ]
+}

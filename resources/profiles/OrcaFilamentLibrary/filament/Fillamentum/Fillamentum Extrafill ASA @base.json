@@ -1,0 +1,51 @@
+{
+    "type": "filament",
+    "name": "Fillamentum Extrafill ASA @base",
+    "inherits": "fdm_filament_asa",
+    "from": "system",
+    "filament_id": "OFpZK5lR",
+    "instantiation": "false",
+    "filament_vendor": [
+        "Fillamentum"
+    ],
+    "filament_type": [
+        "ASA"
+    ],
+    "nozzle_temperature": [
+        "250"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "250"
+    ],
+    "nozzle_temperature_range_low": [
+        "235"
+    ],
+    "nozzle_temperature_range_high": [
+        "265"
+    ],
+    "filament_density": [
+        "1.07"
+    ],
+    "default_filament_colour": [
+        "#5A5964"
+    ],
+    "description": "APslicer - réglages repris de SpoolmanDB (base libre, licence MIT).",
+    "hot_plate_temp": [
+        "95"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "95"
+    ],
+    "textured_plate_temp": [
+        "95"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "95"
+    ],
+    "eng_plate_temp": [
+        "95"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "95"
+    ]
+}

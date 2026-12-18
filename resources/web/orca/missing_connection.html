@@ -1,0 +1,37 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Printer Connection Required</title>
+<link rel="stylesheet" type="text/css" href="../include/global.css" />
+<link rel="stylesheet" type="text/css" href="css/home.css" />
+<script type="text/javascript" src="../include/i18n.js"></script>	
+<script type="text/javascript" src="../include/jquery-3.6.0.min.js"></script>
+<script type="text/javascript" src="../homepage/js/json2.js"></script>
+<script type="text/javascript" src="../homepage/js/globalapi.js"></script>
+<script type="text/javascript" src="../homepage/js/home.js"></script>
+</head>
+<body onLoad="OnInit()">
+    <div class="container" style="max-width:720px;margin:0 auto;">
+        <h1 data-i18n="printer_connection">Printer Connection</h1>
+        <p data-i18n="printer_connection_setup">Please set up your printer connection to view the device.</p>
+        <!-- APslicer : tutoriel en 3 étapes, avec des captures d'APslicer -->
+        <ol style="text-align:left;line-height:1.5;padding-left:1.2em;">
+            <li style="margin:14px 0;">
+                <b data-i18n="aps_conn_step1">In the Prepare tab, click the Wi-Fi icon next to your printer.</b>
+                <img src="etape1_wifi.png" alt="" style="max-width:100%;display:block;margin-top:8px;border:1px solid #ccc;border-radius:6px;"/>
+            </li>
+            <li style="margin:14px 0;">
+                <b data-i18n="aps_conn_step2">Enter the printer's IP address: Wi-Fi, cable (RJ45), or both. APslicer uses whichever answers.</b>
+                <div data-i18n="aps_conn_step2_help" style="color:#666;margin-top:4px;">The IP address is shown on the printer's screen, in its network or Wi-Fi settings.</div>
+                <img src="etape2_adresses.png" alt="" style="max-width:100%;display:block;margin-top:8px;border:1px solid #ccc;border-radius:6px;"/>
+            </li>
+            <li style="margin:14px 0;">
+                <b data-i18n="aps_conn_step3">Click OK: this Device tab then shows your printer.</b>
+                <div data-i18n="aps_conn_delay" style="color:#666;margin-top:4px;">A printer that has just been switched on can take up to a minute to answer: wait a little, then click Refresh.</div>
+            </li>
+        </ol>
+    </div>
+</body>
+</html>

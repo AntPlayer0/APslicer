@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catalogue imprimantes 3D</title>
+<meta name="claude:search" content="Catalogue de près de 1 500 imprimantes 3D FDM de plus de 240 marques, réunies depuis onze slicers et une recherche web. On cherche un modèle, on filtre par marque, type de mécanique, taille et firmware, et on voit si un profil existe dans OrcaSlicer ou dans APslicer. Liste sombre façon plateau d'impression, accent couleur filament orange.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: atelier, précis, calme — un outil qu'on utilise vite.
+   IDEA: le plateau d'impression (PEI texturé noir) sur lequel on pose chaque imprimante.
+   PICTURE: la liste elle-même, filtrable, avec une barre de répartition par type.
+   COLOUR and TYPE: noir plateau, filament orange #ff6a1a, vert « déjà dans Orca », Chakra Petch + Inter.
+   LAYOUT: titre modeste, recherche + filtres, compteurs, puis la liste. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f2ee,#121214);--panel:light-dark(#fff,#1b1b1f);--ink:light-dark(#18181b,#ececef);--mute:light-dark(#62626b,#9a9aa4);--line:light-dark(#e2dfd8,#2a2a31);--acc:#ff6a1a;--ok:light-dark(#18794e,#4cc38a);--pk:light-dark(#b4500f,#ff9a5c);--no:light-dark(#9a9aa4,#6b6b75)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Chakra Petch",Inter,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+.band{padding:clamp(20px,3.5vw,48px) max(5vw,16px);max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:radial-gradient(circle at 1px 1px,light-dark(#0000000f,#ffffff0d) 1px,transparent 1.4px) 0 0/9px 9px,var(--bg)}
+.top h1{font-size:clamp(30px,5vw,48px)}
+.top p{color:var(--mute);margin:8px 0 0;max-width:68ch}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:22px}
+.st{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.st b{display:block;font:700 clamp(24px,3vw,32px)/1.1 "Chakra Petch",sans-serif}
+.st span{color:var(--mute);font-size:14px}
+.st.ok b{color:var(--ok)}.st.pk b{color:var(--pk)}
+.mix{display:flex;height:12px;border-radius:6px;overflow:hidden;margin-top:18px;background:var(--line)}
+.mix i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-size:14px;color:var(--mute)}
+.legend s{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;text-decoration:none;vertical-align:-1px}
+</style>
+<header class="band top">
+  <h1>Toutes les imprimantes 3D, au même endroit</h1>
+  <p>Réunies depuis 11 slicers (OrcaSlicer, Bambu Studio, Creality Print, ElegooSlicer, Anycubic Slicer Next, QIDI Studio, PrusaSlicer, SuperSlicer, Cura, MatterControl, Kiri:Moto) et une recherche web, des plus anciennes aux géantes de 2 m. La colonne « Profil » te dit où trouver les réglages.</p>
+  <div class="stats" id="stats"></div>
+  <div class="mix" id="mix" aria-label="Répartition par type de mécanique"></div>
+  <div class="legend" id="legend"></div>
+</header>
+
+<style>
+.tools{background:var(--bg);border-bottom:1px solid var(--line);padding-block:14px}
+@media(min-width:900px){.tools{position:sticky;top:0;z-index:2}}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input[type=search],select{font:16px Inter,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 12px}
+input[type=search]{flex:1 1 260px}
+select{flex:0 1 210px}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips button{font:500 14px Inter,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;min-height:36px;padding:0 12px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.count{color:var(--mute);font-size:14px;margin-top:10px}
+#reset{font:500 14px Inter,sans-serif;background:none;border:0;color:var(--acc);cursor:pointer;min-height:44px;padding:0 8px}
+</style>
+<section class="band tools" aria-label="Recherche et filtres">
+  <div class="row">
+    <input type="search" id="q" placeholder="Chercher : Ender-3, A8, Voron, K1…" aria-label="Chercher une imprimante">
+    <select id="brand" aria-label="Marque"></select>
+    <select id="size" aria-label="Taille">
+      <option value="">Toutes les tailles</option><option value="mini">Mini (≤ 15 cm)</option><option value="std">Standard (≤ 26 cm)</option><option value="big">Grande (≤ 40 cm)</option><option value="xl">Très grande (> 40 cm)</option><option value="giga">Géante (≥ 1 m)</option>
+    </select>
+    <select id="fw" aria-label="Firmware"></select>
+    <button id="reset" type="button">Tout effacer</button>
+  </div>
+  <div class="chips" id="types" aria-label="Type de mécanique"></div>
+  <div class="chips" id="prof" aria-label="Profil"></div>
+  <div class="count" id="count"></div>
+</section>
+
+<style>
+.list{padding-top:8px}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px Inter,sans-serif;color:var(--mute)}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.br{color:var(--mute);font-size:14px}
+.tag{display:inline-block;font-size:13px;font-weight:600;border-radius:6px;padding:2px 8px;white-space:nowrap}
+.t0{background:light-dark(#e3f5eb,#173326);color:var(--ok)}.t1{background:light-dark(#fdeadd,#3a2214);color:var(--pk)}.t2{background:var(--line);color:var(--no)}
+.src{color:var(--mute);font-size:13px;white-space:nowrap}
+[hidden]{display:none!important}
+.empty{padding:40px 16px;text-align:center;color:var(--mute)}
+.more{display:block;margin:16px auto 0;font:600 15px Inter,sans-serif;background:var(--acc);color:#fff;border:0;border-radius:10px;min-height:44px;padding:0 20px;cursor:pointer}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute);white-space:normal}.stack td:empty{display:none}td.n{text-align:start}}
+</style>
+<main class="band list">
+  <table class="stack">
+    <thead><tr><th>Imprimante</th><th>Type</th><th>Volume (L × P × H mm)</th><th>Firmware</th><th>Profil</th><th>Vue dans</th></tr></thead>
+    <tbody id="tb"></tbody>
+  </table>
+  <div class="empty" id="empty" hidden>Aucune imprimante ne correspond. Essaie un autre mot ou efface les filtres.</div>
+  <button class="more" id="more" type="button" hidden>Afficher plus</button>
+</main>
+
+<style>
+footer.band{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+footer p{margin:0 0 6px;max-width:80ch}
+</style>
+<footer class="band">
+  <p>Sources : profils libres de 11 slicers, récupérés le __DATE__, et fiches de grand format et de nouveautés 2026 (All3DP, 3Dnatives, Aniwaa). « APslicer » = profil créé pour OrcaSlicer : dans le dossier APslicer, ou dans le ZIP de la marque.</p>
+  <p>Le type de mécanique est déduit du nom quand le slicer ne le donne pas : il peut être faux sur quelques modèles.</p>
+</footer>
+
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>
+{
+const D=__DATA__;
+const TYPES={corexy:['CoreXY (cube, rapide)','#ff6a1a'],i3:['Lit mobile (type i3)','#3b82f6'],delta:['Delta (bras)','#a855f7'],hbot:['H-Bot','#14b8a6'],'?':['Non précisé','#8a8a94']};
+const PROF=[['0','Déjà dans OrcaSlicer','t0'],['1','Ajoutée par APslicer','t1'],['2','Pas de profil','t2']];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9+]/g,'');
+const rows=D.map(r=>({b:r[0],m:r[1],t:r[2],s:r[3],f:r[4],w:r[5],d:r[6],h:r[7],p:String(r[8]),src:r[9],why:r[10]||'',k:norm(r[0]+' '+r[1])}));
+const $=id=>document.getElementById(id);
+const st={q:'',b:'',s:'',f:'',t:new Set(),p:new Set(),n:150};
+const cnt=(f)=>rows.filter(f).length;
+$('stats').innerHTML=[
+ [rows.length,'imprimantes',''],[new Set(rows.map(r=>r.b)).size,'marques',''],
+ [cnt(r=>r.p==='0'),'déjà dans OrcaSlicer','ok'],[cnt(r=>r.p==='1'),'ajoutées par APslicer','pk'],[cnt(r=>Math.max(r.w,r.d,r.h)>=1000),'géantes (≥ 1 m)','']
+].map(([v,l,c])=>`<div class="st ${c}"><b>${v}</b><span>${l}</span></div>`).join('');
+const tc=Object.keys(TYPES).map(k=>[k,cnt(r=>r.t===k)]);
+$('mix').innerHTML=tc.map(([k,v])=>`<i title="${esc(TYPES[k][0])} : ${v}" style="width:${v/rows.length*100}%;background:${TYPES[k][1]}"></i>`).join('');
+$('legend').innerHTML=tc.map(([k,v])=>`<span><s style="background:${TYPES[k][1]}"></s>${esc(TYPES[k][0])} · ${v}</span>`).join('');
+const brands=[...new Set(rows.map(r=>r.b))].sort((a,b)=>a.localeCompare(b,'fr',{sensitivity:'base'}));
+$('brand').innerHTML='<option value="">Toutes les marques ('+brands.length+')</option>'+brands.map(b=>`<option>${esc(b)}</option>`).join('');
+const fws=[...new Set(rows.map(r=>r.f))].sort();
+$('fw').innerHTML='<option value="">Tous les firmwares</option>'+fws.map(f=>`<option>${esc(f)}</option>`).join('');
+$('types').innerHTML=Object.keys(TYPES).map(k=>`<button type="button" data-k="${k}" aria-pressed="false">${esc(TYPES[k][0])}</button>`).join('');
+$('prof').innerHTML=PROF.map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="false">${l}</button>`).join('');
+const SRC={O:'Orca',B:'Bambu Studio',C:'Creality Print',E:'Elegoo',A:'Anycubic',Q:'QIDI',N:'Snapmaker',P:'Prusa',S:'SuperSlicer',U:'Cura',M:'MatterControl',K:'Kiri:Moto',W:'Recherche web',L:'Marlin',R:'Klipper'};
+function render(){
+  const q=norm(st.q);
+  const f=rows.filter(r=>(!q||r.k.includes(q))&&(!st.b||r.b===st.b)&&(!st.s||(st.s==='giga'?Math.max(r.w,r.d,r.h)>=1000:r.s===st.s))&&(!st.f||r.f===st.f)&&(!st.t.size||st.t.has(r.t))&&(!st.p.size||st.p.has(r.p)));
+  $('count').textContent=f.length+' imprimante'+(f.length>1?'s':'')+' affichée'+(f.length>1?'s':'');
+  $('tb').innerHTML=f.slice(0,st.n).map(r=>{
+    const P=PROF[+r.p];
+    const vol=r.w?`${r.w} × ${r.d} × ${r.h}`:'—';
+    const prof=r.p==='1'?'APslicer':P[1];
+    return `<tr><td><b>${esc(r.m)}</b><div class="br">${esc(r.b)}</div></td><td>${esc(TYPES[r.t][0])}</td><td class="n">${vol}</td><td>${esc(r.f)}</td><td><span class="tag ${P[2]}">${prof}</span>${r.why?`<div class="br">${esc(r.why)}</div>`:''}</td><td class="src">${[...r.src].map(c=>SRC[c]).join(', ')}</td></tr>`}).join('');
+  $('empty').hidden=f.length>0;
+  $('more').hidden=f.length<=st.n;
+  try{localStorage.setItem('catImp',JSON.stringify({q:st.q,b:st.b,s:st.s,f:st.f}))}catch(e){}
+}
+const reset=()=>{st.n=150};
+$('q').addEventListener('input',e=>{st.q=e.target.value;reset();render()});
+for(const id of ['brand','size','fw'])$(id).addEventListener('change',e=>{st[{brand:'b',size:'s',fw:'f'}[id]]=e.target.value;reset();render()});
+for(const [box,set] of [['types',st.t],['prof',st.p]])$(box).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;set.has(k)?set.delete(k):set.add(k);b.setAttribute('aria-pressed',set.has(k));reset();render()});
+$('more').addEventListener('click',()=>{st.n+=300;render()});
+$('reset').addEventListener('click',()=>{st.q=st.b=st.s=st.f='';st.t.clear();st.p.clear();for(const id of['q','brand','size','fw'])$(id).value='';document.querySelectorAll('.chips button').forEach(b=>b.setAttribute('aria-pressed','false'));reset();render()});
+try{const s=JSON.parse(localStorage.getItem('catImp')||'{}');for(const [k,id] of [['q','q'],['b','brand'],['s','size'],['f','fw']])if(s[k]){st[k]=s[k];$(id).value=s[k]}}catch(e){}
+render();
+}
+</script>
+</body>
+</html>
