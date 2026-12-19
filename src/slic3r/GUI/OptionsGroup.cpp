@@ -442,7 +442,7 @@ void OptionsGroup::activate_line(Line& line)
                 // APslicer : poignée sous le champ pour changer sa hauteur
                 auto* colonne = new wxBoxSizer(wxVERTICAL);
                 colonne->Add(field->getWindow(), 1, wxEXPAND);
-                colonne->Add(new ApsPoigneeHauteur(field->getWindow()->GetParent(), field->getWindow()), 0, wxALIGN_CENTER_HORIZONTAL | wxTOP, 1);
+                colonne->Add(new ApsPoigneeHauteur(field->getWindow()->GetParent(), field->getWindow()), 0, wxEXPAND | wxTOP, 1);
                 h_sizer->Add(colonne, 1, flags, left_padding);
             } else
                 h_sizer->Add(field->getWindow(), 1, flags, left_padding);

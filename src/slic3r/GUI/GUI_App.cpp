@@ -4775,9 +4775,23 @@ void GUI_App::init_label_colours()
     m_color_window_default          = is_dark_mode ? wxColour(43, 43, 43)   : wxSystemSettings::GetColour(wxSYS_COLOUR_WINDOW);
     // APslicer texte et fond : couleurs choisies dans les Paramètres (Apparence)
     if (app_config != nullptr) {
-        ::aptheme::set_user_colours(app_config->get("apslicer_text_color"), app_config->get("apslicer_bg_color"));
+        ::aptheme::set_user_colours(app_config->get("apslicer_text_color"), app_config->get("apslicer_bg_color"), is_dark_mode);
         if (::aptheme::user_colours().has_text) m_color_label_default = ::aptheme::user_colours().text;
         if (::aptheme::user_colours().has_bg) m_color_window_default = ::aptheme::user_colours().bg;
+        // APslicer : libellés lisibles sur le fond choisi
+        {
+            const auto& uc = ::aptheme::user_colours();
+            wxColour texte;
+            if (uc.has_text)
+                texte = uc.text;
+            else if (uc.has_bg)
+                texte = (0.299 * uc.bg.Red() + 0.587 * uc.bg.Green() + 0.114 * uc.bg.Blue()) < 128. ? wxColour(0xE5, 0xE5, 0xE5) : wxColour(0x26, 0x2E, 0x30);
+            if (texte.IsOk()) {
+                m_color_label_default           = texte;
+                m_color_label_sys               = texte;
+                m_color_highlight_label_default = texte;
+            }
+        }
     }
     StateColor::SetDarkMode(is_dark_mode);
 }

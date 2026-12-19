@@ -104,7 +104,7 @@ inline UserColours& user_colours()
     return u;
 }
 
-inline void set_user_colours(const std::string& text, const std::string& bg)
+inline void set_user_colours(const std::string& text, const std::string& bg, bool sombre = false)
 {
     auto ok = [](const std::string& h) { return h.size() == 7 && h[0] == '#' && wxColour(h).IsOk(); };
     UserColours& u = user_colours();
@@ -118,6 +118,15 @@ inline void set_user_colours(const std::string& text, const std::string& bg)
         const double lum = 0.299 * u.bg.Red() + 0.587 * u.bg.Green() + 0.114 * u.bg.Blue();
         u.has_text = true;
         u.text     = lum < 128. ? wxColour(0xE5, 0xE5, 0xE5) : wxColour(0x26, 0x2E, 0x30);
+    }
+    // Le texte doit TOUJOURS rester lisible, quelles que soient les couleurs choisies (ex. texte blanc avec le fond
+    // clair d'origine, ou texte noir sur fond violet) : si le texte est trop proche du fond, on prend à la place
+    // un texte clair ou foncé.
+    if (u.has_text) {
+        const wxColour fond = u.has_bg ? u.bg : (sombre ? wxColour(0x2B, 0x2B, 0x2B) : wxColour(0xFF, 0xFF, 0xFF));
+        auto lum = [](const wxColour& c) { return 0.299 * c.Red() + 0.587 * c.Green() + 0.114 * c.Blue(); };
+        if (std::abs(lum(u.text) - lum(fond)) < 110.)
+            u.text = lum(fond) < 128. ? wxColour(0xF0, 0xF0, 0xF0) : wxColour(0x1E, 0x1E, 0x1E);
     }
     ++generation();
 }

@@ -314,6 +314,14 @@ void Tab::create_page_tree()
     m_tabctrl = new TabCtrl(this, wxID_ANY, wxDefaultPosition, wxSize(20 * m_em_unit, -1),
         wxTR_NO_BUTTONS | wxTR_HIDE_ROOT | wxTR_SINGLE | wxTR_NO_LINES | wxBORDER_NONE | wxWANTS_CHARS | wxTR_FULL_ROW_HIGHLIGHT);
     m_tabctrl->Bind(wxEVT_RIGHT_DOWN, [](auto &e) {}); // disable right select
+    // APslicer : molette sur la liste des catégories → la page de réglages défile
+    m_tabctrl->Bind(wxEVT_MOUSEWHEEL, [this](wxMouseEvent& e) {
+        if (m_page_view == nullptr || e.GetWheelAxis() != wxMOUSE_WHEEL_VERTICAL) { e.Skip(); return; }
+        int x = 0, y = 0;
+        m_page_view->GetViewStart(&x, &y);
+        const int lignes = -e.GetWheelRotation() / std::max(1, e.GetWheelDelta()) * std::max(1, e.GetLinesPerAction());
+        m_page_view->Scroll(x, std::max(0, y + lignes));
+    });
     m_tabctrl->SetFont(Label::Body_14);
     m_tabctrl->SetVerticalMode(true); // APslicer : catégories en liste à gauche, comme PrusaSlicer
     const int img_sz = int(32 * em_unit(this) * 0.1f + 0.5f);
@@ -671,7 +679,7 @@ void Tab::create_preset_tab()
     m_top_sizer->Add(m_btn_search       , 0, wxALIGN_CENTER_VERTICAL | wxLEFT, FromDIP(SidebarProps::WideSpacing()));
     m_top_sizer->Add(m_search_item      , 2, wxALIGN_CENTER_VERTICAL | wxLEFT | wxRIGHT, FromDIP(SidebarProps::ContentMargin())); // APslicer : toujours affichée
 
-    if (dynamic_cast<TabPrint*>(this) == nullptr) {
+    { // APslicer : menu Simple / Avancé / Expert dans les trois onglets de réglages
         m_mode_icon = new ScalableButton(m_top_panel, wxID_ANY, "advanced"); // ORCA
         m_mode_icon->SetToolTip(_L("Cycle settings visibility"));
         m_mode_icon->Hide(); // APslicer : le menu déroulant suffit
