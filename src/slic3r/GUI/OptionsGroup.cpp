@@ -444,6 +444,8 @@ void OptionsGroup::activate_line(Line& line)
                 colonne->Add(field->getWindow(), 1, wxEXPAND);
                 colonne->Add(new ApsPoigneeHauteur(field->getWindow()->GetParent(), field->getWindow()), 0, wxEXPAND | wxTOP, 1);
                 h_sizer->Add(colonne, 1, flags, left_padding);
+                // APslicer : bord droit du champ pour changer sa largeur
+                h_sizer->Add(new ApsPoigneeLargeur(field->getWindow()->GetParent(), field->getWindow(), h_sizer, colonne), 0, wxEXPAND | wxLEFT, 1);
             } else
                 h_sizer->Add(field->getWindow(), 1, flags, left_padding);
         }

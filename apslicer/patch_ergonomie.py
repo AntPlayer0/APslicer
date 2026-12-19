@@ -29,6 +29,11 @@ FR = {
     "Add a new empty plate": "Ajouter une nouvelle plaque vide",
     "Slice the current plate": "Découper la plaque actuelle",
     "Drag to change the height of this field": "Glisser pour changer la hauteur de ce champ",
+    "Drag to change the width of this field": "Glisser pour changer la largeur de ce champ",
+    "Search a printer": "Rechercher une imprimante",
+    "Edit printer settings": "Modifier les réglages de l'imprimante",
+    "+ Create": "+ Créer",
+    "Create a custom printer (your own settings)": "Créer une imprimante personnalisée (tes propres réglages)",
     "Right side": "À droite",
     "Left side": "À gauche",
     "Side of the plater where the printer, filament and print settings panel is shown.": "Côté du plateau où s'affiche le panneau des réglages d'imprimante, de filament et d'impression.",
@@ -91,6 +96,10 @@ def appliquer(patch):
     appliquer_plateau_devine(patch)
     appliquer_menu_mode_visible(patch)
     appliquer_sombre_filet(patch)
+    appliquer_defilement_reglages(patch)
+    appliquer_installateur_icones(patch)
+    appliquer_panneau_cote_direct(patch)
+    appliquer_liste_imprimantes(patch)
     patch('src/slic3r/GUI/GUI_Utils.hpp', [
         (": P(parent, id, title, pos, size, style, name)\n    {\n        int dpi = get_dpi_for_window(this);",
          ": P(parent, id, title, pos, size,\n"
@@ -658,7 +667,6 @@ def appliquer_panneau_cote(patch):
          r'''\1    // APslicer : côté du panneau des réglages, à côté du plateau
     t.choice("aps_panneau", L("Settings panel side"), {{"droite", L("Right side")}, {"gauche", L("Left side")}},
              {L("Side of the plater where the printer, filament and print settings panel is shown.")});
-    table.back().restart_needed = true;
 '''),
     ])
     patch('src/slic3r/GUI/Plater.cpp', [
@@ -690,6 +698,8 @@ def appliquer_poignee_champs(patch):
                 colonne->Add(field->getWindow(), 1, wxEXPAND);
                 colonne->Add(new ApsPoigneeHauteur(field->getWindow()->GetParent(), field->getWindow()), 0, wxEXPAND | wxTOP, 1);
                 h_sizer->Add(colonne, 1, flags, left_padding);
+                // APslicer : bord droit du champ pour changer sa largeur
+                h_sizer->Add(new ApsPoigneeLargeur(field->getWindow()->GetParent(), field->getWindow(), h_sizer, colonne), 0, wxEXPAND | wxLEFT, 1);
             } else
                 h_sizer->Add(field->getWindow(), 1, flags, left_padding);
         }'''),
@@ -931,7 +941,7 @@ def appliquer_plateau_devine(patch):
                         }
                         // APslicer : imprimante perso (importée, cloud) : plateau d'origine retrouvé d'après son nom
                         if (model_filename.empty()) {
-                            const ApsModeleDevine devine = apslicer_modele_devine(*curr);
+                            const ApsModeleDevine devine = apslicer_modele_devine(*curr, shape);
                             model_filename   = devine.bed_model;
                             texture_filename = devine.bed_texture;
                         }
@@ -977,4 +987,102 @@ def appliquer_sombre_filet(patch):
     if (wxColour teinte; ::aptheme::dark_light_tint(color, teinte)) return ::aptheme::user_colour_for(teinte); // APslicer : filet de sécurité
     return ::aptheme::user_colour_for(color);
 }'''),
+    ])
+
+
+def appliquer_defilement_reglages(patch):
+    # Molette n'importe où dans la colonne de gauche (liste des catégories ET l'espace vide dessous) :
+    # la page des réglages défile.
+    patch('src/slic3r/GUI/Tab.cpp', [
+        (re.compile(r'\A(?![\s\S]*// APslicer : molette aussi sur le reste)([\s\S]*?        m_page_view->Scroll\(x, std::max\(0, y \+ lignes\)\);\n    \}\);\n)'),
+         r'''\1    // APslicer : molette aussi sur le reste de la colonne de gauche (sous la liste des catégories)
+    Bind(wxEVT_MOUSEWHEEL, [this](wxMouseEvent& e) {
+        if (m_page_view == nullptr || e.GetWheelAxis() != wxMOUSE_WHEEL_VERTICAL) { e.Skip(); return; }
+        int x = 0, y = 0;
+        m_page_view->GetViewStart(&x, &y);
+        const int lignes = -e.GetWheelRotation() / std::max(1, e.GetWheelDelta()) * std::max(1, e.GetLinesPerAction());
+        m_page_view->Scroll(x, std::max(0, y + lignes));
+    });
+'''),
+    ])
+    # Page des réglages plus large que la fenêtre (noms longs sur une ligne) : barre de défilement horizontale.
+    patch('src/slic3r/GUI/ParamsPanel.cpp', [
+        ('                               wxVSCROLL            // hide hori-bar will cause hidden field mis-position\n',
+         '                               wxVSCROLL | wxHSCROLL // APslicer : défilement horizontal si la page est plus large que la fenêtre\n'),
+    ])
+
+
+def appliquer_installateur_icones(patch):
+    # Installateur Windows : raccourci sur le bureau + rafraîchissement du cache d'icônes de Windows
+    # (sinon la barre des tâches et le menu Démarrer peuvent garder l'ancien logo après une mise à jour).
+    bloc = ('# APslicer : raccourci bureau et icônes à jour après installation\n'
+            'set (CPACK_NSIS_CREATE_ICONS_EXTRA "CreateShortCut \'$DESKTOP\\\\\\\\APslicer.lnk\' \'$INSTDIR\\\\\\\\APslicer.exe\'")\n'
+            'set (CPACK_NSIS_DELETE_ICONS_EXTRA "Delete \'$DESKTOP\\\\\\\\APslicer.lnk\'")\n'
+            'set (CPACK_NSIS_EXTRA_INSTALL_COMMANDS "ExecWait \'$SYSDIR\\\\\\\\ie4uinit.exe -show\'")\n')
+    patch('CMakeLists.txt', [
+        (re.compile(r'(set \(CPACK_NSIS_DISPLAY_NAME "APslicer"\)\n)(?!# APslicer : raccourci bureau)'),
+         lambda m: m.group(1) + bloc),
+    ])
+
+
+def appliquer_panneau_cote_direct(patch):
+    # Côté du panneau des réglages : changé tout de suite, sans redémarrer le logiciel.
+    patch('src/slic3r/GUI/Plater.hpp', [
+        (re.compile(r'(    bool is_sidebar_floating\(\) const;\n)(?!    void apslicer_panneau_cote\(\);)'),
+         r'\1    void apslicer_panneau_cote(); // APslicer : applique tout de suite le côté choisi (droite / gauche)\n'),
+    ])
+    patch('src/slic3r/GUI/Plater.cpp', [
+        (re.compile(r'(bool Plater::is_sidebar_floating\(\) const \{[^\n]*\}\n)(?!void Plater::apslicer_panneau_cote)'),
+         r'''\1void Plater::apslicer_panneau_cote()
+{
+    wxAuiPaneInfo& pane = p->m_aui_mgr.GetPane(p->sidebar);
+    if (!pane.IsOk() || pane.IsFloating()) return;
+    if (wxGetApp().app_config->get("aps_panneau") == "gauche") pane.Left(); else pane.Right();
+    p->m_aui_mgr.Update();
+}
+'''),
+    ])
+    patch('src/slic3r/GUI/Preferences.cpp', [
+        (re.compile(r'\A(?![\s\S]*if \(param == "aps_panneau")([\s\S]*?        app_config->set\(param, config_name_index\[e\.GetSelection\(\)\]\);\n)'),
+         r'''\1        if (param == "aps_panneau" && wxGetApp().plater() != nullptr) // APslicer : sans redémarrer
+            wxGetApp().CallAfter([] { if (wxGetApp().plater() != nullptr) wxGetApp().plater()->apslicer_panneau_cote(); });
+'''),
+    ])
+    patch('src/slic3r/GUI/Operations/PreferenceOps.cpp', [
+        ('''             {L("Side of the plater where the printer, filament and print settings panel is shown.")});
+    table.back().restart_needed = true;
+''', '''             {L("Side of the plater where the printer, filament and print settings panel is shown.")});
+'''),
+    ])
+
+
+def appliquer_liste_imprimantes(patch):
+    # Panneau de gauche : liste des imprimantes (5 visibles, puis défilement + recherche) au lieu du menu déroulant ;
+    # les lignes « Ajouter ou enlever / Créer / Supprimer » du menu disparaissent (boutons dédiés à la place).
+    patch('src/slic3r/GUI/Plater.cpp', [
+        (re.compile(r'\A(?![\s\S]*#include "APslicerListeImprimantes\.hpp")([\s\S]*?#include "Plater\.hpp"\n)'),
+         lambda m: m.group(1) + '#include "APslicerListeImprimantes.hpp"\n'),
+        (re.compile(r'(    StaticBox \* panel_printer_preset = nullptr;\n)(?!    ApsListeImprimantes\*)'),
+         r'\1    ApsListeImprimantes* aps_liste_imprimantes = nullptr; // APslicer\n'),
+        (re.compile(r'(        vsizer_printer->Add\(hsizer_printer, 0, wxEXPAND \| wxLEFT \| wxRIGHT, FromDIP\(SidebarProps::ContentMargin\(\)\)\);\n)(?!        // APslicer : liste des imprimantes)'),
+         r'''\1        // APslicer : liste des imprimantes sous l'imprimante choisie
+        aps_liste_imprimantes = new ApsListeImprimantes(m_panel_printer_content, combo_printer);
+        vsizer_printer->Add(aps_liste_imprimantes, 0, wxEXPAND | wxLEFT | wxRIGHT | wxTOP, FromDIP(SidebarProps::ContentMargin()));
+'''),
+        # bouton « + Créer » à côté de « + Ajouter »
+        (re.compile(r'\A(?![\s\S]*// APslicer : créer une imprimante)([\s\S]*?)(        h_sizer_title->Add\(aps_ajout_imprimante, 0, wxALIGN_CENTER \| wxRIGHT, FromDIP\(SidebarProps::WideSpacing\(\)\)\); // APslicer\n)'),
+         r'''\1        // APslicer : créer une imprimante (réglages entièrement personnalisés)
+        auto* aps_creer_imprimante = new Button(p->m_panel_printer_title, _L("+ Create"));
+        aps_creer_imprimante->SetStyle(ButtonStyle::Regular, ButtonType::Compact);
+        aps_creer_imprimante->SetToolTip(_L("Create a custom printer (your own settings)"));
+        aps_creer_imprimante->Bind(wxEVT_BUTTON, [this](wxCommandEvent&) { wxGetApp().CallAfter([this] { create_printer_preset(); }); });
+        h_sizer_title->Add(aps_creer_imprimante, 0, wxALIGN_CENTER | wxRIGHT, FromDIP(SidebarProps::ElementSpacing()));
+\2'''),
+    ])
+    patch('src/slic3r/GUI/PresetComboBoxes.cpp', [
+        ('''            set_label_marker(Append(separator(L("Add or remove printers")), *bmp), LABEL_ITEM_WIZARD_PRINTERS); // APslicer
+            set_label_marker(Append(separator(L("Create printer")), *bmp), LABEL_ITEM_WIZARD_ADD_PRINTERS);
+            set_label_marker(Append(separator(L("Delete this printer")), *bmp), LABEL_ITEM_APSLICER_DELETE_PRINTER); // APslicer
+''', '''            // APslicer : « Ajouter », « Créer » et la corbeille sont des boutons à côté de « Imprimante »
+'''),
     ])

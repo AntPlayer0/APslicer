@@ -9,6 +9,7 @@
 #include "libslic3r/Utils.hpp"
 
 #include <boost/filesystem.hpp>
+#include <boost/log/trivial.hpp>
 #include <boost/property_tree/json_parser.hpp>
 #include <boost/property_tree/ptree.hpp>
 
@@ -70,7 +71,7 @@ inline std::pair<double, double> apslicer_taille_stl(const std::string& chemin)
     return cache[chemin] = res;
 }
 
-inline ApsModeleDevine apslicer_modele_devine(const Preset& preset)
+inline ApsModeleDevine apslicer_modele_devine(const Preset& preset, const Pointfs& forme = Pointfs())
 {
     struct Modele { std::string compact, vendeur, fichier; };
     static std::vector<Modele> index;
@@ -92,15 +93,17 @@ inline ApsModeleDevine apslicer_modele_devine(const Preset& preset)
                         const std::string nom = m.second.get<std::string>("name", ""), sous = m.second.get<std::string>("sub_path", "");
                         if (apslicer_compact(nom).size() >= 6 && !sous.empty()) index.push_back({apslicer_compact(nom), vendeur, sous});
                     }
-            } catch (...) {}
+            } catch (const std::exception& e) { BOOST_LOG_TRIVIAL(warning) << "APslicer plateau devine : " << it->path().string() << " illisible : " << e.what(); }
         }
     }
 
     // taille du plateau de CETTE imprimante (zone imprimable)
     double lx = 0., ly = 0.;
-    if (const auto* zone = preset.config.option<ConfigOptionPoints>("printable_area"); zone != nullptr && !zone->values.empty()) {
+    const auto* zone = preset.config.option<ConfigOptionPoints>("printable_area");
+    const Pointfs& points = !forme.empty() ? forme : (zone != nullptr ? zone->values : forme);
+    if (!points.empty()) {
         double x0 = 1e30, x1 = -1e30, y0 = 1e30, y1 = -1e30;
-        for (const Vec2d& q : zone->values) { x0 = std::min(x0, q.x()); x1 = std::max(x1, q.x()); y0 = std::min(y0, q.y()); y1 = std::max(y1, q.y()); }
+        for (const Vec2d& q : points) { x0 = std::min(x0, q.x()); x1 = std::max(x1, q.x()); y0 = std::min(y0, q.y()); y1 = std::max(y1, q.y()); }
         lx = x1 - x0; ly = y1 - y0;
     }
 
@@ -149,6 +152,8 @@ inline ApsModeleDevine apslicer_modele_devine(const Preset& preset)
             }
         } catch (...) {}
     }
+    BOOST_LOG_TRIVIAL(info) << "APslicer plateau devine : \"" << preset.name << "\" " << lx << "x" << ly << " -> " << index.size() << " modeles, "
+                            << candidats.size() << " candidats, plateau=\"" << res.bed_model << "\"";
     return cache[cle_cache] = res;
 }
 

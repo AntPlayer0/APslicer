@@ -77,17 +77,13 @@ inline wxString apslicer_url_appareil(const DynamicPrintConfig& cfg, const wxStr
         std::string hote = c.has("print_host") && c.has("host_type") ? c.opt_string("print_host") : std::string();
         if (const auto pos = hote.find(';'); pos != std::string::npos) hote.resize(pos);
         boost::trim(hote);
-        // APslicer : une imprimante sans adresse réseau compte quand même (case « hors ligne » sur le mur)
-        auto sans_reseau = [&]() {
-            const std::string base = "local:" + (modele.empty() ? nom : modele);
-            if (!hotes.insert(base).second) return;
-            liste.push_back({nom, std::string(), std::string(), "local", base, std::string(), apslicer_image_modele(modele), profil, actuelle, modele});
-        };
-        if (hote.empty()) { sans_reseau(); return; }
+        // APslicer : une imprimante sans adresse réseau n'est pas connectée : elle n'apparaît pas dans Appareil
+        // (le mur ne montre que les imprimantes connectées, et seulement à partir de 2)
+        if (hote.empty()) return;
         if (!hotes.insert(hote).second) return;
         c.opt_string("print_host") = hote;
         const std::string web = PrintHost::get_print_host_webui(&c);
-        if (web.empty()) { sans_reseau(); return; }
+        if (web.empty()) return;
         const auto type = c.option<ConfigOptionEnum<PrintHostType>>("host_type")->value;
         std::string apercu; // image fixe de la caméra (Klipper / OctoPrint) ; les Creality K1/K2 n'en ont pas
         if (type != htCrealityPrint) {

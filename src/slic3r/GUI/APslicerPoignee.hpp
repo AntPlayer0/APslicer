@@ -11,6 +11,7 @@
 
 #include <wx/dcbuffer.h>
 #include <wx/scrolwin.h>
+#include <wx/sizer.h>
 #include <wx/toplevel.h>
 #include <wx/window.h>
 
@@ -144,6 +145,67 @@ private:
     wxWindow* m_cible{nullptr};
     int       m_depart{0};
     int       m_h0{0};
+    bool      m_actif{false};
+};
+
+// APslicer : bord droit d'un champ de texte (G-code, notes) : glisser à gauche ou à droite change sa largeur.
+// Au premier geste, le champ cesse de prendre toute la largeur disponible et garde celle choisie.
+class ApsPoigneeLargeur : public wxWindow
+{
+public:
+    ApsPoigneeLargeur(wxWindow* parent, wxWindow* cible, wxSizer* rangee, wxSizer* colonne)
+        : wxWindow(parent, wxID_ANY, wxDefaultPosition, parent->FromDIP(wxSize(8, 16)), wxBORDER_NONE)
+        , m_cible(cible), m_rangee(rangee), m_colonne(colonne)
+    {
+        SetBackgroundStyle(wxBG_STYLE_PAINT);
+        SetCursor(wxCursor(wxCURSOR_SIZEWE)); // flèche gauche/droite sur toute la hauteur, à droite du champ
+        if (m_cible != nullptr) {
+            Show(m_cible->IsShown());
+            m_cible->Bind(wxEVT_SHOW, [this](wxShowEvent& e) { Show(e.IsShown()); e.Skip(); });
+        }
+        SetToolTip(_L("Drag to change the width of this field"));
+        Bind(wxEVT_PAINT, [this](wxPaintEvent&) {
+            wxAutoBufferedPaintDC dc(this);
+            dc.SetBackground(wxBrush(GetParent()->GetBackgroundColour()));
+            dc.Clear();
+            const wxSize s = GetClientSize();
+            dc.SetPen(wxPen(wxGetApp().dark_mode() ? wxColour(150, 150, 150) : wxColour(120, 120, 120), std::max(1, FromDIP(1))));
+            const int cy = s.y / 2;
+            for (int k = 0; k < 2; ++k) {
+                const int x = s.x / 2 - FromDIP(2) + k * FromDIP(3);
+                dc.DrawLine(x, cy - FromDIP(10), x, cy + FromDIP(10));
+            }
+        });
+        Bind(wxEVT_LEFT_DOWN, [this](wxMouseEvent& e) {
+            if (m_cible == nullptr) return;
+            m_depart = ClientToScreen(e.GetPosition()).x;
+            m_l0     = m_cible->GetSize().GetWidth();
+            m_actif  = true;
+            if (!HasCapture()) CaptureMouse();
+        });
+        Bind(wxEVT_MOTION, [this](wxMouseEvent& e) {
+            if (!m_actif || m_cible == nullptr) return;
+            const int l = std::max(FromDIP(120), m_l0 + ClientToScreen(e.GetPosition()).x - m_depart);
+            if (m_rangee != nullptr && m_colonne != nullptr)
+                if (wxSizerItem* it = m_rangee->GetItem(m_colonne)) it->SetProportion(0); // largeur libre, plus forcée
+            m_cible->SetMinSize(wxSize(l, m_cible->GetMinSize().GetHeight()));
+            m_cible->SetSize(wxSize(l, m_cible->GetSize().GetHeight()));
+            for (wxWindow* w = GetParent(); w != nullptr; w = w->GetParent()) {
+                w->Layout();
+                if (auto* sc = dynamic_cast<wxScrolledWindow*>(w)) { sc->FitInside(); break; }
+                if (w->IsTopLevel()) break;
+            }
+        });
+        Bind(wxEVT_LEFT_UP, [this](wxMouseEvent&) { m_actif = false; if (HasCapture()) ReleaseMouse(); });
+        Bind(wxEVT_MOUSE_CAPTURE_LOST, [this](wxMouseCaptureLostEvent&) { m_actif = false; });
+    }
+
+private:
+    wxWindow* m_cible{nullptr};
+    wxSizer*  m_rangee{nullptr};
+    wxSizer*  m_colonne{nullptr};
+    int       m_depart{0};
+    int       m_l0{0};
     bool      m_actif{false};
 };
 

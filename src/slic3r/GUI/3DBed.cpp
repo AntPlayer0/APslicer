@@ -474,7 +474,7 @@ std::tuple<Bed3D::Type, std::string, std::string> Bed3D::detect_type(const Point
                         }
                         // APslicer : imprimante perso (importée, cloud) : plateau d'origine retrouvé d'après son nom
                         if (model_filename.empty()) {
-                            const ApsModeleDevine devine = apslicer_modele_devine(*curr);
+                            const ApsModeleDevine devine = apslicer_modele_devine(*curr, shape);
                             model_filename   = devine.bed_model;
                             texture_filename = devine.bed_texture;
                         }

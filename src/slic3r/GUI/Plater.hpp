@@ -611,6 +611,7 @@ public:
     // again. A drag of its edge sets it, and so does set_sidebar_width(), which a floating sidebar does not take: its
     // window's size is its own.
     bool is_sidebar_floating() const;
+    void apslicer_panneau_cote(); // APslicer : applique tout de suite le côté choisi (droite / gauche)
     int  sidebar_width() const;
     void set_sidebar_width(int width);
     // The sidebar's width in the default window layout, which reset_window_layout() restores.
