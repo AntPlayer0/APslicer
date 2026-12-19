@@ -12,6 +12,7 @@ FR = {
     "+ Add": "+ Ajouter",
     "Settings panel side": "Côté du panneau des réglages",
     "Add plate": "Ajouter une plaque",
+    "Rarely used setting: switch to Expert mode to see it.": "Réglage rarement utilisé : passe en mode Expert pour le voir.",
     "Tab bar position": "Position de la barre des onglets",
     "At the top": "En haut",
     "At the bottom": "En bas",
@@ -71,6 +72,7 @@ def appliquer(patch):
     appliquer_bouton_tester(patch)
     appliquer_clic_droit_plateau(patch)
     appliquer_onglets_bas(patch)
+    appliquer_reglages_rares(patch)
     patch('src/slic3r/GUI/GUI_Utils.hpp', [
         (": P(parent, id, title, pos, size, style, name)\n    {\n        int dpi = get_dpi_for_window(this);",
          ": P(parent, id, title, pos, size,\n"
@@ -745,4 +747,23 @@ def appliquer_onglets_bas(patch):
              {L("Where the bar with Prepare, Preview, Device… is shown.")});
     table.back().restart_needed = true;
 '''),
+    ])
+
+
+def appliquer_reglages_rares(patch):
+    # Imprimante → Informations de base : les réglages qui ne servent qu'à quelques imprimantes (imprimante à
+    # pellets, impression sur tapis, 3MF au lieu du G-code, bloc de configuration omis) ne s'affichent qu'en mode
+    # Expert, ou quand ils sont déjà activés pour cette imprimante. Rien ne change dans les profils.
+    patch('src/slic3r/GUI/Tab.cpp', [
+        (re.compile(r'(        bool gcf_is_marlin_firmware = m_config->option<ConfigOptionEnum<GCodeFlavor>>\("gcode_flavor"\)->value == GCodeFlavor::gcfMarlinFirmware;\n)(?!        // APslicer : réglages rares)'),
+         r'''        // APslicer : réglages rares, visibles en mode Expert ou s'ils sont déjà activés
+        {
+            const bool     aps_expert = m_mode >= comExpert;
+            const wxString aps_raison = _L("Rarely used setting: switch to Expert mode to see it.");
+            toggle_line("pellet_modded_printer", !is_BBL_printer && (aps_expert || m_config->opt_bool("pellet_modded_printer")), -1, aps_raison);
+            toggle_line("belt_printer", aps_expert || m_config->opt_bool("belt_printer"), -1, aps_raison);
+            toggle_line("use_3mf", aps_expert || m_config->opt_bool("use_3mf"), -1, aps_raison);
+            toggle_line("gcode_skip_config_block", aps_expert || m_config->opt_bool("gcode_skip_config_block"), -1, aps_raison);
+        }
+\1'''),
     ])
