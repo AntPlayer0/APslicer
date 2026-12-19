@@ -73,6 +73,7 @@ def appliquer(patch):
     appliquer_clic_droit_plateau(patch)
     appliquer_onglets_bas(patch)
     appliquer_reglages_rares(patch)
+    appliquer_champs_larges(patch)
     patch('src/slic3r/GUI/GUI_Utils.hpp', [
         (": P(parent, id, title, pos, size, style, name)\n    {\n        int dpi = get_dpi_for_window(this);",
          ": P(parent, id, title, pos, size,\n"
@@ -766,4 +767,13 @@ def appliquer_reglages_rares(patch):
             toggle_line("gcode_skip_config_block", aps_expert || m_config->opt_bool("gcode_skip_config_block"), -1, aps_raison);
         }
 \2'''),
+    ])
+
+
+def appliquer_champs_larges(patch):
+    # Pages de réglages : champs plus larges (il y a de la place à droite) pour que les listes ne soient plus
+    # coupées (« Ligne mon… », « Vers l'intéri… ») et que les valeurs se lisent en entier.
+    patch('src/slic3r/GUI/Field.cpp', [
+        ('int Field::def_width()\t\t\t{ return 8; }', 'int Field::def_width()\t\t\t{ return 11; } // APslicer : avant 8'),
+        ('int Field::def_width_wider()\t{ return 12; }', 'int Field::def_width_wider()\t{ return 18; } // APslicer : avant 12'),
     ])
