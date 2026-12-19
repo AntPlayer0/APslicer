@@ -322,6 +322,14 @@ void Tab::create_page_tree()
         const int lignes = -e.GetWheelRotation() / std::max(1, e.GetWheelDelta()) * std::max(1, e.GetLinesPerAction());
         m_page_view->Scroll(x, std::max(0, y + lignes));
     });
+    // APslicer : molette aussi sur le reste de la colonne de gauche (sous la liste des catégories)
+    Bind(wxEVT_MOUSEWHEEL, [this](wxMouseEvent& e) {
+        if (m_page_view == nullptr || e.GetWheelAxis() != wxMOUSE_WHEEL_VERTICAL) { e.Skip(); return; }
+        int x = 0, y = 0;
+        m_page_view->GetViewStart(&x, &y);
+        const int lignes = -e.GetWheelRotation() / std::max(1, e.GetWheelDelta()) * std::max(1, e.GetLinesPerAction());
+        m_page_view->Scroll(x, std::max(0, y + lignes));
+    });
     m_tabctrl->SetFont(Label::Body_14);
     m_tabctrl->SetVerticalMode(true); // APslicer : catégories en liste à gauche, comme PrusaSlicer
     const int img_sz = int(32 * em_unit(this) * 0.1f + 0.5f);

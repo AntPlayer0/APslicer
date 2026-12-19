@@ -465,6 +465,8 @@ wxBoxSizer *PreferencesDialog::create_item_combobox(wxString title, wxString too
     //// save config
     combobox->GetDropDown().Bind(wxEVT_COMBOBOX, [this, param, config_name_index, onchange](wxCommandEvent& e) {
         app_config->set(param, config_name_index[e.GetSelection()]);
+        if (param == "aps_panneau" && wxGetApp().plater() != nullptr) // APslicer : sans redémarrer
+            wxGetApp().CallAfter([] { if (wxGetApp().plater() != nullptr) wxGetApp().plater()->apslicer_panneau_cote(); });
         if (onchange != nullptr) onchange(config_name_index[e.GetSelection()]);
         e.Skip();
     });

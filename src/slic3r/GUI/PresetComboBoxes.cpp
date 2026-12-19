@@ -1607,9 +1607,7 @@ void PlaterPresetComboBox::update()
         else if (m_type == Preset::TYPE_SLA_MATERIAL)
             set_label_marker(Append(separator(L("Add/Remove materials")), *bmp), LABEL_ITEM_WIZARD_MATERIALS);
         else {
-            set_label_marker(Append(separator(L("Add or remove printers")), *bmp), LABEL_ITEM_WIZARD_PRINTERS); // APslicer
-            set_label_marker(Append(separator(L("Create printer")), *bmp), LABEL_ITEM_WIZARD_ADD_PRINTERS);
-            set_label_marker(Append(separator(L("Delete this printer")), *bmp), LABEL_ITEM_APSLICER_DELETE_PRINTER); // APslicer
+            // APslicer : « Ajouter », « Créer » et la corbeille sont des boutons à côté de « Imprimante »
         }
     }
 

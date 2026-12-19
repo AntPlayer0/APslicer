@@ -1,4 +1,5 @@
 #include "Plater.hpp"
+#include "APslicerListeImprimantes.hpp"
 #include "APslicerModeleDevine.hpp"
 #include "APslicerCreality.hpp"
 #include "APslicerSupprimer.hpp"
@@ -908,6 +909,7 @@ struct Sidebar::priv
     wxBoxSizer *          extruder_single_sizer = nullptr;
     // Printer - preset
     StaticBox * panel_printer_preset = nullptr;
+    ApsListeImprimantes* aps_liste_imprimantes = nullptr; // APslicer
     wxStaticBitmap *      image_printer       = nullptr;
     PlaterPresetComboBox *combo_printer       = nullptr;
     ScalableButton *      btn_edit_printer    = nullptr;
@@ -1089,6 +1091,9 @@ void Sidebar::priv::layout_printer(bool isBBL, bool isDual)
         //hsizer_printer->Add(btn_sync_printer , 0, wxLEFT, FromDIP(4));
         vsizer_printer->AddSpacer(FromDIP(SidebarProps::ContentMarginV()));
         vsizer_printer->Add(hsizer_printer, 0, wxEXPAND | wxLEFT | wxRIGHT, FromDIP(SidebarProps::ContentMargin()));
+        // APslicer : liste des imprimantes sous l'imprimante choisie
+        aps_liste_imprimantes = new ApsListeImprimantes(m_panel_printer_content, combo_printer);
+        vsizer_printer->Add(aps_liste_imprimantes, 0, wxEXPAND | wxLEFT | wxRIGHT | wxTOP, FromDIP(SidebarProps::ContentMargin()));
 
         // Printer - extruder
 
@@ -2927,6 +2932,13 @@ Sidebar::Sidebar(Plater *parent)
         h_sizer_title->Add(apsl_suppr, 0, wxALIGN_CENTER | wxRIGHT, FromDIP(SidebarProps::WideSpacing())); // APslicer
         h_sizer_title->Add(p->m_printer_connect , 0, wxALIGN_CENTER | wxRIGHT, FromDIP(SidebarProps::WideSpacing())); // used larger margin to prevent accidental clicks
         h_sizer_title->Add(p->m_printer_bbl_sync, 0, wxALIGN_CENTER | wxRIGHT, FromDIP(SidebarProps::WideSpacing())); // used larger margin to prevent accidental clicks
+        h_sizer_title->Add(aps_ajout_imprimante, 0, wxALIGN_CENTER | wxRIGHT, FromDIP(SidebarProps::WideSpacing())); // APslicer
+        // APslicer : créer une imprimante (réglages entièrement personnalisés)
+        auto* aps_creer_imprimante = new Button(p->m_panel_printer_title, _L("+ Create"));
+        aps_creer_imprimante->SetStyle(ButtonStyle::Regular, ButtonType::Compact);
+        aps_creer_imprimante->SetToolTip(_L("Create a custom printer (your own settings)"));
+        aps_creer_imprimante->Bind(wxEVT_BUTTON, [this](wxCommandEvent&) { wxGetApp().CallAfter([this] { create_printer_preset(); }); });
+        h_sizer_title->Add(aps_creer_imprimante, 0, wxALIGN_CENTER | wxRIGHT, FromDIP(SidebarProps::ElementSpacing()));
         h_sizer_title->Add(aps_ajout_imprimante, 0, wxALIGN_CENTER | wxRIGHT, FromDIP(SidebarProps::WideSpacing())); // APslicer
         h_sizer_title->Add(p->m_printer_setting, 0, wxALIGN_CENTER);
         p->m_printer_setting->Hide(); // APslicer : remplacée par « + Ajouter »
@@ -20149,6 +20161,13 @@ void Plater::collapse_sidebar(bool collapse) { p->collapse_sidebar(collapse); }
 Sidebar::DockingState Plater::get_sidebar_docking_state() const { return p->get_sidebar_docking_state(); }
 
 bool Plater::is_sidebar_floating() const { return p->m_aui_mgr.GetPane(p->sidebar).IsFloating(); }
+void Plater::apslicer_panneau_cote()
+{
+    wxAuiPaneInfo& pane = p->m_aui_mgr.GetPane(p->sidebar);
+    if (!pane.IsOk() || pane.IsFloating()) return;
+    if (wxGetApp().app_config->get("aps_panneau") == "gauche") pane.Left(); else pane.Right();
+    p->m_aui_mgr.Update();
+}
 
 int Plater::sidebar_width() const
 {

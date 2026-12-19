@@ -1381,6 +1381,10 @@ configure_file(${LIBDIR}/dev-utils/platform/unix/fhs.hpp.in ${LIBDIR_BIN}/dev-ut
 set (CPACK_PACKAGE_NAME "APslicer")
 set (CPACK_NSIS_PACKAGE_NAME "APslicer")
 set (CPACK_NSIS_DISPLAY_NAME "APslicer")
+# APslicer : raccourci bureau et icônes à jour après installation
+set (CPACK_NSIS_CREATE_ICONS_EXTRA "CreateShortCut '$DESKTOP\\\\APslicer.lnk' '$INSTDIR\\\\APslicer.exe'")
+set (CPACK_NSIS_DELETE_ICONS_EXTRA "Delete '$DESKTOP\\\\APslicer.lnk'")
+set (CPACK_NSIS_EXTRA_INSTALL_COMMANDS "ExecWait '$SYSDIR\\\\ie4uinit.exe -show'")
 set (CPACK_PACKAGE_VENDOR "AntPlayer")
 set (CPACK_PACKAGE_VERSION_MAJOR "${ORCA_VERSION_MAJOR}")
 set (CPACK_PACKAGE_VERSION_MINOR "${ORCA_VERSION_MINOR}")

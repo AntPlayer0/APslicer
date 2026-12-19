@@ -348,7 +348,7 @@ ParamsPanel::ParamsPanel( wxWindow* parent, wxWindowID id, const wxPoint& pos, c
                                wxID_ANY,
                                wxDefaultPosition,
                                wxDefaultSize,
-                               wxVSCROLL            // hide hori-bar will cause hidden field mis-position
+                               wxVSCROLL | wxHSCROLL // APslicer : défilement horizontal si la page est plus large que la fenêtre
                                | wxTAB_TRAVERSAL    // Allows for traversal via tab key
                             ) 
         {
