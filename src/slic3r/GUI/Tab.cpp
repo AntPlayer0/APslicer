@@ -7257,15 +7257,6 @@ void TabPrinter::toggle_options()
             toggle_line("use_3mf", aps_expert || m_config->opt_bool("use_3mf"), -1, aps_raison);
             toggle_line("gcode_skip_config_block", aps_expert || m_config->opt_bool("gcode_skip_config_block"), -1, aps_raison);
         }
-        // APslicer : réglages rares, visibles en mode Expert ou s'ils sont déjà activés
-        {
-            const bool     aps_expert = m_mode >= comExpert;
-            const wxString aps_raison = _L("Rarely used setting: switch to Expert mode to see it.");
-            toggle_line("pellet_modded_printer", !is_BBL_printer && (aps_expert || m_config->opt_bool("pellet_modded_printer")), -1, aps_raison);
-            toggle_line("belt_printer", aps_expert || m_config->opt_bool("belt_printer"), -1, aps_raison);
-            toggle_line("use_3mf", aps_expert || m_config->opt_bool("use_3mf"), -1, aps_raison);
-            toggle_line("gcode_skip_config_block", aps_expert || m_config->opt_bool("gcode_skip_config_block"), -1, aps_raison);
-        }
         bool gcf_is_marlin_firmware = m_config->option<ConfigOptionEnum<GCodeFlavor>>("gcode_flavor")->value == GCodeFlavor::gcfMarlinFirmware;
         toggle_line("enable_power_loss_recovery", is_BBL_printer || gcf_is_marlin_firmware, -1,
             _L("Power loss recovery requires a Bambu Lab printer or the Marlin firmware G-code flavor."));
