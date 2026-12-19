@@ -1,4 +1,5 @@
 #pragma once
+#include <algorithm>
 
 // APslicer : onglet « Appareil » des imprimantes Creality (hôte « Creality Print ») : au lieu de la seule page web
 // de l'imprimante, une page APslicer avec la caméra en direct au-dessus et la page de l'imprimante en dessous
@@ -68,19 +69,25 @@ inline std::string apslicer_image_modele(const std::string& modele)
 
 inline wxString apslicer_url_appareil(const DynamicPrintConfig& cfg, const wxString& url)
 {
-    struct Imprimante { std::string nom, url, apercu, type, base, cle, image, profil; bool actuelle; };
+    struct Imprimante { std::string nom, url, apercu, type, base, cle, image, profil; bool actuelle; std::string modele; };
     std::vector<Imprimante> liste;
     std::set<std::string>   hotes;
     auto ajouter = [&](const std::string& nom, DynamicPrintConfig c, bool actuelle, std::string modele = {}, std::string profil = {}) {
         if (modele.empty() && c.has("printer_model")) modele = c.opt_string("printer_model");
-        if (!c.has("print_host") || !c.has("host_type")) return;
-        std::string hote = c.opt_string("print_host");
+        std::string hote = c.has("print_host") && c.has("host_type") ? c.opt_string("print_host") : std::string();
         if (const auto pos = hote.find(';'); pos != std::string::npos) hote.resize(pos);
         boost::trim(hote);
-        if (hote.empty() || !hotes.insert(hote).second) return;
+        // APslicer : une imprimante sans adresse réseau compte quand même (case « hors ligne » sur le mur)
+        auto sans_reseau = [&]() {
+            const std::string base = "local:" + (modele.empty() ? nom : modele);
+            if (!hotes.insert(base).second) return;
+            liste.push_back({nom, std::string(), std::string(), "local", base, std::string(), apslicer_image_modele(modele), profil, actuelle, modele});
+        };
+        if (hote.empty()) { sans_reseau(); return; }
+        if (!hotes.insert(hote).second) return;
         c.opt_string("print_host") = hote;
         const std::string web = PrintHost::get_print_host_webui(&c);
-        if (web.empty()) return;
+        if (web.empty()) { sans_reseau(); return; }
         const auto type = c.option<ConfigOptionEnum<PrintHostType>>("host_type")->value;
         std::string apercu; // image fixe de la caméra (Klipper / OctoPrint) ; les Creality K1/K2 n'en ont pas
         if (type != htCrealityPrint) {
@@ -92,7 +99,7 @@ inline wxString apslicer_url_appareil(const DynamicPrintConfig& cfg, const wxStr
         while (!base.empty() && base.back() == '/') base.pop_back();
         const std::string cle = c.has("printhost_apikey") ? c.opt_string("printhost_apikey") : std::string();
         liste.push_back({nom, into_u8(apslicer_url_une_imprimante(c, from_u8(web))), apercu,
-                         type == htCrealityPrint ? "creality" : "reseau", base, cle, apslicer_image_modele(modele), profil, actuelle});
+                         type == htCrealityPrint ? "creality" : "reseau", base, cle, apslicer_image_modele(modele), profil, actuelle, modele});
     };
 
     // l'imprimante du plateau en premier
@@ -109,7 +116,14 @@ inline wxString apslicer_url_appareil(const DynamicPrintConfig& cfg, const wxStr
             ajouter(pp.name, pp.config, false, pr && pr->config.has("printer_model") ? pr->config.opt_string("printer_model") : std::string(), pr ? pr->name : std::string());
         }
     }
-    if (liste.empty())
+    // un modèle déjà présent avec son adresse réseau n'a pas besoin de sa case « hors ligne »
+    {
+        std::set<std::string> en_reseau;
+        for (const Imprimante& i : liste) if (i.type != "local" && !i.modele.empty()) en_reseau.insert(i.modele);
+        liste.erase(std::remove_if(liste.begin(), liste.end(), [&](const Imprimante& i) { return i.type == "local" && en_reseau.count(i.modele); }), liste.end());
+    }
+    // Une seule imprimante (ou aucune joignable) : l'onglet Appareil d'origine. À partir de 2 : « Mes imprimantes ».
+    if (liste.size() < 2 || std::all_of(liste.begin(), liste.end(), [](const Imprimante& i) { return i.type == "local"; }))
         return apslicer_url_une_imprimante(cfg, url);
 
     boost::property_tree::ptree arbre, tableau;
