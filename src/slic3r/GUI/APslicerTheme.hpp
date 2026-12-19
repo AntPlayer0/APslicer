@@ -100,7 +100,7 @@ inline bool dark_accent_shade(const wxColour& c, wxColour& out)
         const wxColour t(shade(i));
         if (t.Red() == c.Red() && t.Green() == c.Green() && t.Blue() == c.Blue()) {
             const Palette& p = palette();
-            out = wxColour(mix_hex(p.r, p.g, p.b, 0x2D, 0x2F, 0x33, 1.0 - force[i - 3]));
+            out = wxColour(mix_hex(p.r, p.g, p.b, 0x2D, 0x2F, 0x33, 1.0 - force[i - 3]).c_str());
             return true;
         }
     }
