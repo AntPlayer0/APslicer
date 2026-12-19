@@ -11,6 +11,13 @@ FR = {
     "Iso": "Iso",
     "+ Add": "+ Ajouter",
     "Settings panel side": "Côté du panneau des réglages",
+    "Add plate": "Ajouter une plaque",
+    "Tab bar position": "Position de la barre des onglets",
+    "At the top": "En haut",
+    "At the bottom": "En bas",
+    "Where the bar with Prepare, Preview, Device… is shown.": "Où s'affiche la barre avec Préparer, Aperçu, Appareil…",
+    "Add a new empty plate": "Ajouter une nouvelle plaque vide",
+    "Slice the current plate": "Découper la plaque actuelle",
     "Drag to change the height of this field": "Glisser pour changer la hauteur de ce champ",
     "Right side": "À droite",
     "Left side": "À gauche",
@@ -62,6 +69,8 @@ def appliquer(patch):
     appliquer_poignee_champs(patch)
     appliquer_couleurs_preferences(patch)
     appliquer_bouton_tester(patch)
+    appliquer_clic_droit_plateau(patch)
+    appliquer_onglets_bas(patch)
     patch('src/slic3r/GUI/GUI_Utils.hpp', [
         (": P(parent, id, title, pos, size, style, name)\n    {\n        int dpi = get_dpi_for_window(this);",
          ": P(parent, id, title, pos, size,\n"
@@ -682,4 +691,58 @@ def appliquer_bouton_tester(patch):
     patch('src/slic3r/GUI/PhysicalPrinterDialog.cpp', [
         ('        m_printhost_test_btn->Enable(!m_config->opt_string("print_host").empty() && host->can_test());',
          '        m_printhost_test_btn->Enable(host->can_test()); // APslicer : cliquable tout de suite'),
+    ])
+
+
+def appliquer_clic_droit_plateau(patch):
+    # Clic droit dans le vide (sur le plateau) : en plus des options d'Orca, coller, ajouter une plaque,
+    # découper, et ouvrir directement les réglages d'impression, de filament et d'imprimante.
+    patch('src/slic3r/GUI/GUI_Factories.cpp', [
+        (re.compile(r'\A(?![\s\S]*#include "MainFrame\.hpp")([\s\S]*?#include "Plater\.hpp"\n)'),
+         lambda m: m.group(1) + '#include "MainFrame.hpp"\n#include "Tab.hpp"\n'),
+        (re.compile(r'(    menu->AppendSeparator\(\);\n    append_menu_item_replace_all_with_stl\(menu\);\n)(?!    // APslicer : plus d options)'),
+         r'''\1    // APslicer : plus d options au clic droit dans le vide
+    menu->AppendSeparator();
+    append_menu_item(menu, wxID_ANY, _L("Paste"), _L("Paste clipboard"),
+        [](wxCommandEvent&) { plater()->paste_from_clipboard(); }, "", nullptr,
+        []() { return plater()->can_paste_from_clipboard(); }, m_parent);
+    append_menu_item(menu, wxID_ANY, _L("Add plate"), _L("Add a new empty plate"),
+        [](wxCommandEvent&) { plater()->add_plate(); }, "", nullptr, []() { return true; }, m_parent);
+    append_menu_item(menu, wxID_ANY, _L("Slice plate"), _L("Slice the current plate"),
+        [](wxCommandEvent&) { plater()->reslice(); }, "", nullptr,
+        []() { return !plater()->get_partplate_list().get_selected_plate()->empty(); }, m_parent);
+    menu->AppendSeparator();
+    const std::vector<std::pair<Preset::Type, wxString>> reglages = {
+        {Preset::TYPE_PRINT, _L("Print settings")}, {Preset::TYPE_FILAMENT, _L("Filament settings")}, {Preset::TYPE_PRINTER, _L("Printer settings")}};
+    for (const auto& r : reglages) {
+        const Preset::Type type = r.first;
+        append_menu_item(menu, wxID_ANY, r.second + dots, "",
+            [type](wxCommandEvent&) {
+                if (Tab* tab = wxGetApp().get_tab(type); tab != nullptr && wxGetApp().mainframe != nullptr)
+                    wxGetApp().mainframe->select_tab(static_cast<wxPanel*>(tab));
+            }, "", nullptr, []() { return true; }, m_parent);
+    }
+'''),
+    ])
+
+
+def appliquer_onglets_bas(patch):
+    # Préférences : la barre des onglets (Préparer, Aperçu, Appareil…) en haut (par défaut) ou en bas.
+    patch('src/slic3r/GUI/Notebook.hpp', [
+        ('        if (!wxBookCtrlBase::Create(parent, winid, pos, size, style | wxBK_TOP))',
+         '        if (!wxBookCtrlBase::Create(parent, winid, pos, size, (style & wxBK_BOTTOM) ? style : (style | wxBK_TOP))) // APslicer : onglets en bas possibles'),
+    ])
+    patch('src/slic3r/GUI/MainFrame.cpp', [
+        ('''    m_tabpanel = new Notebook(this, wxID_ANY, wxDefaultPosition, wxDefaultSize, side_tools,
+                              wxNB_TOP | wxTAB_TRAVERSAL | wxNB_NOPAGETHEME);''',
+         '''    m_tabpanel = new Notebook(this, wxID_ANY, wxDefaultPosition, wxDefaultSize, side_tools,
+                              (wxGetApp().app_config->get("aps_onglets") == "bas" ? wxNB_BOTTOM : wxNB_TOP) | wxTAB_TRAVERSAL | wxNB_NOPAGETHEME); // APslicer'''),
+    ])
+    patch('src/slic3r/GUI/Operations/PreferenceOps.cpp', [
+        (re.compile(r'(    table\.back\(\)\.restart_needed = true;\n)(?=#ifdef __linux__\n    t\.checkbox\("window_buttons_on_left")(?![\s\S]{0,10}aps_onglets)'),
+         r'''\1    // APslicer : barre des onglets en haut ou en bas de la fenêtre
+    t.choice("aps_onglets", L("Tab bar position"), {{"haut", L("At the top")}, {"bas", L("At the bottom")}},
+             {L("Where the bar with Prepare, Preview, Device… is shown.")});
+    table.back().restart_needed = true;
+'''),
     ])

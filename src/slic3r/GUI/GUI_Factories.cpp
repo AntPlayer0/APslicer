@@ -9,6 +9,8 @@
 #include "Shortcuts.hpp"
 #include "I18N.hpp"
 #include "Plater.hpp"
+#include "MainFrame.hpp"
+#include "Tab.hpp"
 #include "ObjectDataViewModel.hpp"
 
 #include "OptionsGroup.hpp"
@@ -2152,6 +2154,27 @@ void MenuFactory::create_plate_menu()
         "", nullptr, []() { return !plater()->get_partplate_list().get_selected_plate()->get_objects().empty(); }, m_parent);
     menu->AppendSeparator();
     append_menu_item_replace_all_with_stl(menu);
+    // APslicer : plus d options au clic droit dans le vide
+    menu->AppendSeparator();
+    append_menu_item(menu, wxID_ANY, _L("Paste"), _L("Paste clipboard"),
+        [](wxCommandEvent&) { plater()->paste_from_clipboard(); }, "", nullptr,
+        []() { return plater()->can_paste_from_clipboard(); }, m_parent);
+    append_menu_item(menu, wxID_ANY, _L("Add plate"), _L("Add a new empty plate"),
+        [](wxCommandEvent&) { plater()->add_plate(); }, "", nullptr, []() { return true; }, m_parent);
+    append_menu_item(menu, wxID_ANY, _L("Slice plate"), _L("Slice the current plate"),
+        [](wxCommandEvent&) { plater()->reslice(); }, "", nullptr,
+        []() { return !plater()->get_partplate_list().get_selected_plate()->empty(); }, m_parent);
+    menu->AppendSeparator();
+    const std::vector<std::pair<Preset::Type, wxString>> reglages = {
+        {Preset::TYPE_PRINT, _L("Print settings")}, {Preset::TYPE_FILAMENT, _L("Filament settings")}, {Preset::TYPE_PRINTER, _L("Printer settings")}};
+    for (const auto& r : reglages) {
+        const Preset::Type type = r.first;
+        append_menu_item(menu, wxID_ANY, r.second + dots, "",
+            [type](wxCommandEvent&) {
+                if (Tab* tab = wxGetApp().get_tab(type); tab != nullptr && wxGetApp().mainframe != nullptr)
+                    wxGetApp().mainframe->select_tab(static_cast<wxPanel*>(tab));
+            }, "", nullptr, []() { return true; }, m_parent);
+    }
 
     return;
 }
