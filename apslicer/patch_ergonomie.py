@@ -755,8 +755,8 @@ def appliquer_reglages_rares(patch):
     # pellets, impression sur tapis, 3MF au lieu du G-code, bloc de configuration omis) ne s'affichent qu'en mode
     # Expert, ou quand ils sont déjà activés pour cette imprimante. Rien ne change dans les profils.
     patch('src/slic3r/GUI/Tab.cpp', [
-        (re.compile(r'(        bool gcf_is_marlin_firmware = m_config->option<ConfigOptionEnum<GCodeFlavor>>\("gcode_flavor"\)->value == GCodeFlavor::gcfMarlinFirmware;\n)(?!        // APslicer : réglages rares)'),
-         r'''        // APslicer : réglages rares, visibles en mode Expert ou s'ils sont déjà activés
+        (re.compile(r'\A(?![\s\S]*APslicer : réglages rares)([\s\S]*?)(        bool gcf_is_marlin_firmware = m_config->option<ConfigOptionEnum<GCodeFlavor>>\("gcode_flavor"\)->value == GCodeFlavor::gcfMarlinFirmware;\n)'),
+         r'''\1        // APslicer : réglages rares, visibles en mode Expert ou s'ils sont déjà activés
         {
             const bool     aps_expert = m_mode >= comExpert;
             const wxString aps_raison = _L("Rarely used setting: switch to Expert mode to see it.");
@@ -765,5 +765,5 @@ def appliquer_reglages_rares(patch):
             toggle_line("use_3mf", aps_expert || m_config->opt_bool("use_3mf"), -1, aps_raison);
             toggle_line("gcode_skip_config_block", aps_expert || m_config->opt_bool("gcode_skip_config_block"), -1, aps_raison);
         }
-\1'''),
+\2'''),
     ])
