@@ -539,6 +539,13 @@ DPIFrame(NULL, wxID_ANY, "", wxDefaultPosition, wxDefaultSize, BORDERLESS_FRAME_
 
     // Load the icon either from the exe, or from the ico file.
     SetIcon(main_frame_icon(wxGetApp().get_app_mode()));
+#ifdef _WIN32 // APslicer : icônes de la fenêtre depuis le logo, toutes tailles
+    {
+        const wxString ico = from_u8((boost::filesystem::path(resources_dir()) / "images" / "OrcaSlicer.ico").string());
+        wxIconBundle icones(ico, wxBITMAP_TYPE_ICO);
+        if (!icones.IsEmpty()) SetIcons(icones);
+    }
+#endif
 
     // initialize tabpanel and menubar
     init_tabpanel();
