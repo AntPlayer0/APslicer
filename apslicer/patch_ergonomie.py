@@ -739,7 +739,7 @@ def appliquer_onglets_bas(patch):
                               (wxGetApp().app_config->get("aps_onglets") == "bas" ? wxNB_BOTTOM : wxNB_TOP) | wxTAB_TRAVERSAL | wxNB_NOPAGETHEME); // APslicer'''),
     ])
     patch('src/slic3r/GUI/Operations/PreferenceOps.cpp', [
-        (re.compile(r'(    table\.back\(\)\.restart_needed = true;\n)(?=#ifdef __linux__\n    t\.checkbox\("window_buttons_on_left")(?![\s\S]{0,10}aps_onglets)'),
+        (re.compile(r'\A(?![\s\S]*"aps_onglets")([\s\S]*?    table\.back\(\)\.restart_needed = true;\n)(?=#ifdef __linux__\n    t\.checkbox\("window_buttons_on_left")'),
          r'''\1    // APslicer : barre des onglets en haut ou en bas de la fenêtre
     t.choice("aps_onglets", L("Tab bar position"), {{"haut", L("At the top")}, {"bas", L("At the bottom")}},
              {L("Where the bar with Prepare, Preview, Device… is shown.")});
