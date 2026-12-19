@@ -122,6 +122,10 @@ jobs:
           fi
           ID=$(echo "$IDS" | head -1)
           for autre in $(echo "$IDS" | tail -n +2); do gh api -X DELETE "repos/${{ github.repository }}/releases/$autre"; done
+          # texte de la page : NOTES_TEST.md pour une version de test (court, sans mélange avec l'officielle), sinon NOTES_VERSION.md
+          BR="${{ github.event.workflow_run.head_branch || github.ref_name }}"
+          git fetch -q origin "$BR"
+          { [ "$BR" = "apslicer-2" ] && git show "FETCH_HEAD:apslicer/NOTES_TEST.md" 2>/dev/null || git show "FETCH_HEAD:apslicer/NOTES_VERSION.md"; } > notes.md
           if [ -n "$ID" ]; then
             for f in out/*; do
               old=$(gh api "repos/${{ github.repository }}/releases/$ID/assets" --jq ".[] | select(.name==\"$(basename "$f")\") | .id")
@@ -133,13 +137,12 @@ jobs:
             [ -n "$(ls out)" ] && for a in $(gh api "repos/${{ github.repository }}/releases/$ID/assets" --jq '.[] | "\(.id)=\(.name)"'); do
               [ -f "out/${a#*=}" ] || gh api -X DELETE "repos/${{ github.repository }}/releases/assets/${a%%=*}"
             done
-            git fetch -q origin "${{ github.event.workflow_run.head_branch || github.ref_name }}" && git show "FETCH_HEAD:apslicer/NOTES_VERSION.md" > notes.md
             gh api -X PATCH "repos/${{ github.repository }}/releases/$ID" -F body=@notes.md > /dev/null
             exit 0
           fi
           # version de test : brouillon privé, sans étiquette (l'étiquette v$V est réservée à la version officielle)
           if [ "${{ github.event.workflow_run.head_branch || github.ref_name }}" = "apslicer-2" ]; then
-            gh release create "test-$V" out/* --draft --prerelease --target "${{ steps.verif.outputs.sha }}" --title "APslicer $V (version de test)" --notes-file apslicer/NOTES_VERSION.md
+            gh release create "test-$V" out/* --draft --prerelease --target "${{ steps.verif.outputs.sha }}" --title "APslicer $V (version de test)" --notes-file notes.md
           else
             # l'étiquette suit la version officielle (une ancienne étiquette v$V d'un essai est déplacée ici)
             git tag -f "v$V" "${{ steps.verif.outputs.sha }}" && git push -f origin "v$V" || echo "etiquette v$V : refusee"
