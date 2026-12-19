@@ -12,6 +12,10 @@ FR = {
     "+ Add": "+ Ajouter",
     "Settings panel side": "Côté du panneau des réglages",
     "Add plate": "Ajouter une plaque",
+    "Add Primitive": "Ajouter une forme",
+    "Add primitive": "Ajouter une forme",
+    "Show options when adding a primitive": "Afficher les options lors de l'ajout d'une forme",
+    "If enabled, a dialog asks for the dimensions of a primitive shape before it is added.": "Si activé, une fenêtre demande les dimensions d'une forme (cube, cylindre…) avant de l'ajouter.",
     "Touch mode": "Mode tactile",
     "Automatic (tablet mode)": "Automatique (mode tablette)",
     "Always": "Toujours",
@@ -80,6 +84,9 @@ def appliquer(patch):
     appliquer_reglages_rares(patch)
     appliquer_champs_larges(patch)
     appliquer_mode_tactile(patch)
+    appliquer_retours_3_2(patch)
+    appliquer_libelles_couleurs(patch)
+    appliquer_contraste_texte(patch)
     patch('src/slic3r/GUI/GUI_Utils.hpp', [
         (": P(parent, id, title, pos, size, style, name)\n    {\n        int dpi = get_dpi_for_window(this);",
          ": P(parent, id, title, pos, size,\n"
@@ -636,7 +643,7 @@ def appliquer_libelles_larges(patch):
     # Pages de réglages : colonne des libellés plus large, pour que chaque libellé tienne sur une seule ligne
     # (« Volumes de collision de la tête d'outil » sur une ligne au lieu de deux) : les pages sont moins hautes.
     patch('src/slic3r/GUI/OptionsGroup.hpp', [
-        ('    size_t\t\t\tlabel_width = 20 ;// {200};', '    size_t\t\t\tlabel_width = 32 ;// APslicer : libellés sur une seule ligne (avant : 20)'),
+        ('    size_t\t\t\tlabel_width = 20 ;// {200};', '    size_t\t\t\tlabel_width = 52 ;// APslicer : libellés sur une seule ligne (avant : 20)'),
     ])
 
 
@@ -677,7 +684,7 @@ def appliquer_poignee_champs(patch):
                 // APslicer : poignée sous le champ pour changer sa hauteur
                 auto* colonne = new wxBoxSizer(wxVERTICAL);
                 colonne->Add(field->getWindow(), 1, wxEXPAND);
-                colonne->Add(new ApsPoigneeHauteur(field->getWindow()->GetParent(), field->getWindow()), 0, wxALIGN_CENTER_HORIZONTAL | wxTOP, 1);
+                colonne->Add(new ApsPoigneeHauteur(field->getWindow()->GetParent(), field->getWindow()), 0, wxEXPAND | wxTOP, 1);
                 h_sizer->Add(colonne, 1, flags, left_padding);
             } else
                 h_sizer->Add(field->getWindow(), 1, flags, left_padding);
@@ -815,4 +822,61 @@ void GUI_App::set_auto_toolbar_icon_scale'''),
     t.choice("aps_tactile", L("Touch mode"), {{"auto", L("Automatic (tablet mode)")}, {"oui", L("Always")}, {"non", L("Never")}},
              {L("Bigger toolbar icons on the plate, for fingers. Automatic: on when a hybrid PC switches to tablet mode.")});
 '''),
+    ])
+
+
+def appliquer_retours_3_2(patch):
+    # Retours d'Antho sur la 3.2.0
+    patch('src/slic3r/GUI/Tab.cpp', [
+        # 1) menu Simple / Avancé / Expert aussi dans « Réglages d'impression »
+        ('    if (dynamic_cast<TabPrint*>(this) == nullptr) {\n        m_mode_icon = new ScalableButton(m_top_panel, wxID_ANY, "advanced"); // ORCA',
+         '    { // APslicer : menu Simple / Avancé / Expert dans les trois onglets de réglages\n        m_mode_icon = new ScalableButton(m_top_panel, wxID_ANY, "advanced"); // ORCA'),
+        # 2) molette sur la liste des catégories (à gauche) : fait défiler la page de réglages
+        (re.compile(r'(    m_tabctrl->Bind\(wxEVT_RIGHT_DOWN, \[\]\(auto &e\) \{\}\); // disable right select\n)(?!    // APslicer : molette)'),
+         r'''\1    // APslicer : molette sur la liste des catégories → la page de réglages défile
+    m_tabctrl->Bind(wxEVT_MOUSEWHEEL, [this](wxMouseEvent& e) {
+        if (m_page_view == nullptr || e.GetWheelAxis() != wxMOUSE_WHEEL_VERTICAL) { e.Skip(); return; }
+        int x = 0, y = 0;
+        m_page_view->GetViewStart(&x, &y);
+        const int lignes = -e.GetWheelRotation() / std::max(1, e.GetWheelDelta()) * std::max(1, e.GetLinesPerAction());
+        m_page_view->Scroll(x, std::max(0, y + lignes));
+    });
+'''),
+    ])
+    # 3) un peu d'espace en haut des pages de réglages (le premier groupe en face de la première catégorie)
+    patch('src/slic3r/GUI/ParamsPanel.cpp', [
+        ('    apsl_row->Add( m_page_view, 1, wxEXPAND );', '    apsl_row->Add( m_page_view, 1, wxEXPAND | wxTOP, FromDIP(12) ); // APslicer : moins collé en haut'),
+    ])
+
+
+def appliquer_libelles_couleurs(patch):
+    # Couleurs choisies : tous les noms de réglages (y compris ceux « valeur d'origine », écrits en gris) prennent
+    # la couleur du texte ; si seul le fond est choisi, le texte devient clair ou foncé pour rester lisible.
+    patch('src/slic3r/GUI/GUI_App.cpp', [
+        (re.compile(r'(        if \(::aptheme::user_colours\(\)\.has_bg\) m_color_window_default = ::aptheme::user_colours\(\)\.bg;\n)(?!        // APslicer : libellés lisibles)'),
+         r'''\1        // APslicer : libellés lisibles sur le fond choisi
+        {
+            const auto& uc = ::aptheme::user_colours();
+            wxColour texte;
+            if (uc.has_text)
+                texte = uc.text;
+            else if (uc.has_bg)
+                texte = (0.299 * uc.bg.Red() + 0.587 * uc.bg.Green() + 0.114 * uc.bg.Blue()) < 128. ? wxColour(0xE5, 0xE5, 0xE5) : wxColour(0x26, 0x2E, 0x30);
+            if (texte.IsOk()) {
+                m_color_label_default           = texte;
+                m_color_label_sys               = texte;
+                m_color_highlight_label_default = texte;
+            }
+        }
+'''),
+    ])
+
+
+def appliquer_contraste_texte(patch):
+    # La couleur du texte est vérifiée contre le fond réel (clair ou sombre d'origine si aucun fond n'est choisi).
+    patch('src/slic3r/GUI/GUI_App.cpp', [
+        ('''        ::aptheme::set_user_colours(app_config->get("apslicer_text_color"), app_config->get("apslicer_bg_color"));
+        if (::aptheme::user_colours().has_text) m_color_label_default = ::aptheme::user_colours().text;''',
+         '''        ::aptheme::set_user_colours(app_config->get("apslicer_text_color"), app_config->get("apslicer_bg_color"), is_dark_mode);
+        if (::aptheme::user_colours().has_text) m_color_label_default = ::aptheme::user_colours().text;'''),
     ])

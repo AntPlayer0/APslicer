@@ -96,10 +96,15 @@ class ApsPoigneeHauteur : public wxWindow
 {
 public:
     ApsPoigneeHauteur(wxWindow* parent, wxWindow* cible)
-        : wxWindow(parent, wxID_ANY, wxDefaultPosition, parent->FromDIP(wxSize(16, 12)), wxBORDER_NONE), m_cible(cible)
+        : wxWindow(parent, wxID_ANY, wxDefaultPosition, parent->FromDIP(wxSize(16, 10)), wxBORDER_NONE), m_cible(cible)
     {
         SetBackgroundStyle(wxBG_STYLE_PAINT);
-        SetCursor(wxCursor(wxCURSOR_SIZENS));
+        SetCursor(wxCursor(wxCURSOR_SIZENS)); // flèche haut/bas sur toute la largeur, sous le champ
+        // la poignée suit le champ : cachée quand le champ est caché (réglage masqué, autre mode…)
+        if (m_cible != nullptr) {
+            Show(m_cible->IsShown());
+            m_cible->Bind(wxEVT_SHOW, [this](wxShowEvent& e) { Show(e.IsShown()); e.Skip(); });
+        }
         SetToolTip(_L("Drag to change the height of this field"));
         Bind(wxEVT_PAINT, [this](wxPaintEvent&) {
             wxAutoBufferedPaintDC dc(this);
@@ -107,9 +112,10 @@ public:
             dc.Clear();
             const wxSize s = GetClientSize();
             dc.SetPen(wxPen(wxGetApp().dark_mode() ? wxColour(150, 150, 150) : wxColour(120, 120, 120), std::max(1, FromDIP(1))));
-            for (int k = 0; k < 3; ++k) {
-                const int y = s.y / 2 - FromDIP(3) + k * FromDIP(3);
-                dc.DrawLine(FromDIP(2), y, s.x - FromDIP(2), y);
+            const int cx = s.x / 2;
+            for (int k = 0; k < 2; ++k) {
+                const int y = s.y / 2 - FromDIP(2) + k * FromDIP(3);
+                dc.DrawLine(cx - FromDIP(10), y, cx + FromDIP(10), y);
             }
         });
         Bind(wxEVT_LEFT_DOWN, [this](wxMouseEvent& e) {
