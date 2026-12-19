@@ -3,6 +3,8 @@
 // APslicer : imprimante perso (créée dans OrcaSlicer, Creality Print, Bambu Studio, PrusaSlicer… puis importée ou
 // récupérée par le cloud) sans modèle connu : on retrouve le vrai modèle d'après son nom pour afficher son plateau
 // d'origine (forme 3D + image). Seul l'affichage change : les réglages de l'imprimante restent exactement les siens.
+#include "libslic3r/Config.hpp"
+#include "libslic3r/Point.hpp"
 #include "libslic3r/Preset.hpp"
 #include "libslic3r/Utils.hpp"
 
@@ -10,7 +12,15 @@
 #include <boost/property_tree/json_parser.hpp>
 #include <boost/property_tree/ptree.hpp>
 
+#include <algorithm>
 #include <cctype>
+#include <cmath>
+#include <cstdint>
+#include <cstring>
+#include <fstream>
+#include <iterator>
+#include <sstream>
+#include <utility>
 #include <map>
 #include <string>
 #include <vector>
@@ -29,6 +39,35 @@ inline std::string apslicer_compact(const std::string& s)
     for (unsigned char c : s)
         if (std::isalnum(c)) out += char(std::tolower(c));
     return out;
+}
+
+// Taille (X, Y) en mm d'un fichier STL (binaire ou texte) ; {0, 0} s'il est illisible.
+inline std::pair<double, double> apslicer_taille_stl(const std::string& chemin)
+{
+    static std::map<std::string, std::pair<double, double>> cache;
+    if (auto it = cache.find(chemin); it != cache.end()) return it->second;
+    std::pair<double, double> res{0., 0.};
+    std::ifstream f(chemin, std::ios::binary);
+    std::string d((std::istreambuf_iterator<char>(f)), std::istreambuf_iterator<char>());
+    double x0 = 1e30, x1 = -1e30, y0 = 1e30, y1 = -1e30;
+    auto point = [&](double x, double y) { x0 = std::min(x0, x); x1 = std::max(x1, x); y0 = std::min(y0, y); y1 = std::max(y1, y); };
+    uint32_t n = 0;
+    if (d.size() >= 84) std::memcpy(&n, d.data() + 80, 4);
+    if (d.size() >= 84 && d.size() == 84 + size_t(n) * 50) {
+        for (uint32_t i = 0; i < n; ++i)
+            for (int k = 1; k <= 3; ++k) {
+                float v[3];
+                std::memcpy(v, d.data() + 84 + size_t(i) * 50 + k * 12, 12);
+                point(v[0], v[1]);
+            }
+    } else {
+        std::istringstream in(d);
+        std::string mot;
+        while (in >> mot)
+            if (mot == "vertex") { double x, y, z; if (in >> x >> y >> z) point(x, y); }
+    }
+    if (x1 > x0 && y1 > y0) res = {x1 - x0, y1 - y0};
+    return cache[chemin] = res;
 }
 
 inline ApsModeleDevine apslicer_modele_devine(const Preset& preset)
@@ -57,29 +96,60 @@ inline ApsModeleDevine apslicer_modele_devine(const Preset& preset)
         }
     }
 
-    // nom de l'imprimante + nom de son modèle (s'il y en a un), sans la partie « - Copie », « 0.4 nozzle »…
+    // taille du plateau de CETTE imprimante (zone imprimable)
+    double lx = 0., ly = 0.;
+    if (const auto* zone = preset.config.option<ConfigOptionPoints>("printable_area"); zone != nullptr && !zone->values.empty()) {
+        double x0 = 1e30, x1 = -1e30, y0 = 1e30, y1 = -1e30;
+        for (const Vec2d& q : zone->values) { x0 = std::min(x0, q.x()); x1 = std::max(x1, q.x()); y0 = std::min(y0, q.y()); y1 = std::max(y1, q.y()); }
+        lx = x1 - x0; ly = y1 - y0;
+    }
+
     std::string nom = preset.name;
     if (preset.config.has("printer_model")) nom += " " + preset.config.opt_string("printer_model");
     const std::string cle = apslicer_compact(nom);
-    if (auto it = cache.find(cle); it != cache.end()) return it->second;
+    const std::string cle_cache = cle + "|" + std::to_string(int(lx)) + "x" + std::to_string(int(ly));
+    if (auto it = cache.find(cle_cache); it != cache.end()) return it->second;
 
-    const Modele* choisi = nullptr;
+    // Modèles candidats : leur nom (ou au moins son début, ex. « voron24 » pour une « Voron 2.4 perso »)
+    // se retrouve dans le nom de l'imprimante. Le plus précis d'abord.
+    std::vector<std::pair<size_t, const Modele*>> candidats;
     for (const Modele& m : index)
-        if (cle.find(m.compact) != std::string::npos && (choisi == nullptr || m.compact.size() > choisi->compact.size()))
-            choisi = &m; // le nom le plus précis gagne (« CR-X Pro » plutôt que « CR-X »)
+        for (size_t l = m.compact.size(); l >= 6; --l)
+            if (cle.find(m.compact.substr(0, l)) != std::string::npos) {
+                candidats.push_back({l, &m});
+                break;
+            }
+    std::stable_sort(candidats.begin(), candidats.end(), [](const auto& a, const auto& b) { return a.first > b.first; });
 
+    // Le plateau 3D d'origine n'est gardé que s'il a la taille de celui de l'imprimante (un peu plus grand à cause
+    // du bord) : jamais un petit plateau sur une grande imprimante, jamais de plateau de travers.
+    auto taille_ok = [&](const std::string& stl) {
+        if (lx <= 0. || ly <= 0.) return false;
+        const auto [sx, sy] = apslicer_taille_stl(stl);
+        return sx >= lx - 3. && sy >= ly - 3. && sx <= lx * 1.2 + 25. && sy <= ly * 1.2 + 25.;
+    };
     ApsModeleDevine res;
-    if (choisi != nullptr) {
+    size_t          meilleur = 0;
+    double          ecart    = 1e30;
+    for (const auto& [score, m] : candidats) {
+        if (score < meilleur) break; // un nom moins précis ne passe qu'à défaut d'un plus précis
         try {
             boost::property_tree::ptree pt;
-            boost::property_tree::read_json((profils / choisi->vendeur / choisi->fichier).string(), pt);
+            boost::property_tree::read_json((profils / m->vendeur / m->fichier).string(), pt);
             const std::string bm = pt.get<std::string>("bed_model", ""), bt = pt.get<std::string>("bed_texture", "");
             boost::system::error_code ec;
-            if (!bm.empty() && boost::filesystem::exists(profils / choisi->vendeur / bm, ec)) res.bed_model = (profils / choisi->vendeur / bm).string();
-            if (!bt.empty() && boost::filesystem::exists(profils / choisi->vendeur / bt, ec)) res.bed_texture = (profils / choisi->vendeur / bt).string();
+            const boost::filesystem::path stl = profils / m->vendeur / bm, tex = profils / m->vendeur / bt;
+            if (bm.empty() || !boost::filesystem::exists(stl, ec) || !taille_ok(stl.string())) continue;
+            const auto [sx, sy] = apslicer_taille_stl(stl.string());
+            const double e = std::abs(sx - lx) + std::abs(sy - ly);
+            if (meilleur == 0 || e < ecart) {
+                meilleur = score; ecart = e;
+                res.bed_model   = stl.string();
+                res.bed_texture = !bt.empty() && boost::filesystem::exists(tex, ec) ? tex.string() : std::string();
+            }
         } catch (...) {}
     }
-    return cache[cle] = res;
+    return cache[cle_cache] = res;
 }
 
 } // namespace Slic3r::GUI
