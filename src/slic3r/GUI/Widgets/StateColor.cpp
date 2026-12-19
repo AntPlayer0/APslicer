@@ -201,6 +201,7 @@ inline wxColour darkModeColorFor2(wxColour const &color)
     if (wxColour teinte; ::aptheme::dark_accent_shade(color, teinte)) return ::aptheme::user_colour_for(teinte); // APslicer
     auto iter = gDarkColors.find(color);
     if (iter != gDarkColors.end()) return ::aptheme::user_colour_for(iter->second);
+    if (wxColour teinte; ::aptheme::dark_light_tint(color, teinte)) return ::aptheme::user_colour_for(teinte); // APslicer : filet de sécurité
     return ::aptheme::user_colour_for(color);
 }
 

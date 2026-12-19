@@ -107,6 +107,21 @@ inline bool dark_accent_shade(const wxColour& c, wxColour& out)
     return false;
 }
 
+// Mode sombre, filet de sécurité : toute couleur très claire et colorée (fond de sélection, champ actif…)
+// qui n'a pas d'équivalent sombre devient une teinte sombre de la même couleur. Le blanc et les gris
+// purs ne sont pas touchés (ils ont leurs propres équivalents).
+inline bool dark_light_tint(const wxColour& c, wxColour& out)
+{
+    if (!c.IsOk()) return false;
+    const int mx = std::max({int(c.Red()), int(c.Green()), int(c.Blue())}), mn = std::min({int(c.Red()), int(c.Green()), int(c.Blue())});
+    if (mn < 185 || mx - mn < 10) return false;
+    // remonter à la couleur pure (la teinte claire = couleur mêlée de blanc), puis la poser sur le fond sombre
+    const double t = mn / 255.0; // part de blanc
+    auto pur = [t](int v) { return std::clamp(int((v - 255.0 * t) / std::max(0.05, 1.0 - t) + 0.5), 0, 255); };
+    out = wxColour(mix_hex(pur(c.Red()), pur(c.Green()), pur(c.Blue()), 0x2D, 0x2F, 0x33, 0.62).c_str());
+    return true;
+}
+
 // Couleurs du texte et du fond choisies par l'utilisateur (Préférences > Apparence).
 // Vide = couleurs d'origine. Elles remplacent les teintes de texte et de fond de fenêtre
 // des deux modes (clair et sombre) partout où l'interface passe par StateColor.
