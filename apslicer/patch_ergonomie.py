@@ -60,6 +60,8 @@ def appliquer(patch):
     appliquer_libelles_larges(patch)
     appliquer_panneau_cote(patch)
     appliquer_poignee_champs(patch)
+    appliquer_couleurs_preferences(patch)
+    appliquer_bouton_tester(patch)
     patch('src/slic3r/GUI/GUI_Utils.hpp', [
         (": P(parent, id, title, pos, size, style, name)\n    {\n        int dpi = get_dpi_for_window(this);",
          ": P(parent, id, title, pos, size,\n"
@@ -662,4 +664,22 @@ def appliquer_poignee_champs(patch):
             } else
                 h_sizer->Add(field->getWindow(), 1, flags, left_padding);
         }'''),
+    ])
+
+
+def appliquer_couleurs_preferences(patch):
+    # Fenêtre des préférences : elle prend aussi la couleur de fond et de texte choisies (sinon un texte clair
+    # se retrouvait sur le fond blanc d'origine et devenait illisible).
+    patch('src/slic3r/GUI/Preferences.cpp', [
+        (re.compile(r'(    SetMinSize\(DESIGN_WINDOW_SIZE\);\n    create\(\);\n    wxGetApp\(\)\.UpdateDlgDarkUI\(this\);\n)(?!    ::aptheme::recolour_tree\(this\);)'),
+         r'\1    ::aptheme::recolour_tree(this); // APslicer : couleurs de texte et de fond choisies, lisibles\n'),
+    ])
+
+
+def appliquer_bouton_tester(patch):
+    # Connexion d'une imprimante : le bouton « Tester » est cliquable tout de suite, sans devoir d'abord cliquer
+    # ailleurs (l'adresse tapée est prise en compte au moment du clic).
+    patch('src/slic3r/GUI/PhysicalPrinterDialog.cpp', [
+        ('        m_printhost_test_btn->Enable(!m_config->opt_string("print_host").empty() && host->can_test());',
+         '        m_printhost_test_btn->Enable(host->can_test()); // APslicer : cliquable tout de suite'),
     ])

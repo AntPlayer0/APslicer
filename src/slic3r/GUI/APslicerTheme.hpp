@@ -1,4 +1,6 @@
 #pragma once
+
+#include <cmath>
 // APslicer : couleur principale choisie par l'utilisateur (Préférences > Apparence).
 // Toutes les teintes d'accent de l'interface (boutons, survols, icônes, vue 3D) viennent d'ici.
 // La couleur est lue au démarrage (GUI_App) ; un changement s'applique au prochain lancement.
@@ -153,7 +155,13 @@ inline void recolour_tree(wxWindow* w)
     // Texte : seulement s'il a été choisi exprès, ou pour un texte simple. Les boutons dessinés à la main
     // (bouton Découper…) prennent SetForegroundColour comme couleur de leur texte : on n'y touche pas.
     if (w->UseForegroundColour() || dynamic_cast<wxStaticText*>(w) != nullptr) {
-        const wxColour fg = user_colour_for(w->GetForegroundColour(), 2);
+        wxColour fg = user_colour_for(w->GetForegroundColour(), 2);
+        // Le texte doit rester lisible sur le fond de CETTE fenêtre (certaines fenêtres, comme les préférences,
+        // gardent leur fond d'origine) : si l'écart de clarté est trop faible, on prend un texte clair ou foncé.
+        const wxColour fond = w->GetBackgroundColour();
+        auto clarte = [](const wxColour& c) { return 0.299 * c.Red() + 0.587 * c.Green() + 0.114 * c.Blue(); };
+        if (fg != w->GetForegroundColour() && fond.IsOk() && std::abs(clarte(fg) - clarte(fond)) < 90.)
+            fg = clarte(fond) < 128. ? wxColour(0xE5, 0xE5, 0xE5) : wxColour(0x26, 0x2E, 0x30);
         if (fg != w->GetForegroundColour()) w->SetForegroundColour(fg);
     }
     for (wxWindow* child : w->GetChildren())

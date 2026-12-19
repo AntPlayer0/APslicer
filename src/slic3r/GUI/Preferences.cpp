@@ -1897,6 +1897,7 @@ PreferencesDialog::PreferencesDialog(wxWindow *parent, wxWindowID id, const wxSt
     SetMinSize(DESIGN_WINDOW_SIZE);
     create();
     wxGetApp().UpdateDlgDarkUI(this);
+    ::aptheme::recolour_tree(this); // APslicer : couleurs de texte et de fond choisies, lisibles
 }
 
 void PreferencesDialog::create()
