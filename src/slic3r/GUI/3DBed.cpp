@@ -1,6 +1,7 @@
 #include "libslic3r/libslic3r.h"
 
 #include "3DBed.hpp"
+#include "APslicerModeleDevine.hpp"
 
 #include "libslic3r/Polygon.hpp"
 #include "libslic3r/ClipperUtils.hpp"
@@ -470,6 +471,12 @@ std::tuple<Bed3D::Type, std::string, std::string> Bed3D::detect_type(const Point
                         auto *printer_model = curr->config.opt<ConfigOptionString>("printer_model");
                         if (printer_model != nullptr && ! printer_model->value.empty()) {
                             model_filename = bundle->get_stl_model_for_printer_model(printer_model->value);
+                        }
+                        // APslicer : imprimante perso (importée, cloud) : plateau d'origine retrouvé d'après son nom
+                        if (model_filename.empty()) {
+                            const ApsModeleDevine devine = apslicer_modele_devine(*curr);
+                            model_filename   = devine.bed_model;
+                            texture_filename = devine.bed_texture;
                         }
                     }
                     //std::string model_filename = PresetUtils::system_printer_bed_model(*curr);

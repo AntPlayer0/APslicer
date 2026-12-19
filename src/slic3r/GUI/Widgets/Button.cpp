@@ -303,6 +303,10 @@ wxString btn_disabled[10] = {"#DFDFDF", "#DFDFDF", "#DFDFDF", "#DFDFDF", "#DFDFD
 
 void Button::SetStyle(const ButtonStyle style, const ButtonType type)
 {
+    // APslicer : couleur principale actuelle (les tableaux ci-dessus gardent celle du lancement)
+    btn_confirm[1] = btn_confirm[3] = btn_confirm[4] = ::aptheme::accent_cstr();
+    btn_confirm[2] = ::aptheme::shade(3);
+    btn_regular[8] = btn_regular[9] = btn_alert[8] = btn_alert[9] = ::aptheme::accent_cstr();
     if (type == ButtonType::Compact) {
         this->SetPaddingSize(FromDIP(wxSize(8, 3)));
         this->SetCornerRadius(this->FromDIP(8));

@@ -1,4 +1,5 @@
 #include "Plater.hpp"
+#include "APslicerModeleDevine.hpp"
 #include "APslicerCreality.hpp"
 #include "APslicerSupprimer.hpp"
 #include "slic3r/GUI/APslicerTheme.hpp"
@@ -2928,6 +2929,7 @@ Sidebar::Sidebar(Plater *parent)
         h_sizer_title->Add(p->m_printer_bbl_sync, 0, wxALIGN_CENTER | wxRIGHT, FromDIP(SidebarProps::WideSpacing())); // used larger margin to prevent accidental clicks
         h_sizer_title->Add(aps_ajout_imprimante, 0, wxALIGN_CENTER | wxRIGHT, FromDIP(SidebarProps::WideSpacing())); // APslicer
         h_sizer_title->Add(p->m_printer_setting, 0, wxALIGN_CENTER);
+        p->m_printer_setting->Hide(); // APslicer : remplacée par « + Ajouter »
         h_sizer_title->AddSpacer(FromDIP(SidebarProps::TitlebarMargin()));
         h_sizer_title->SetMinSize(-1, 3 * em);
 
@@ -3461,6 +3463,7 @@ Sidebar::Sidebar(Plater *parent)
     p->m_bpButton_set_filament = set_btn;
 
     bSizer39->Add(set_btn, 0, wxALIGN_CENTER | wxLEFT, FromDIP(SidebarProps::WideSpacing()));
+    set_btn->Hide(); // APslicer : remplacée par « + Filaments »
     bSizer39->AddSpacer(FromDIP(SidebarProps::TitlebarMargin()));
 
     // ---- Wrapper panel for collapse/expand of all filament content ----
@@ -22893,6 +22896,7 @@ void Plater::set_bed_shape() const
             if (printer_model != nullptr && ! printer_model->value.empty()) {
                 texture_filename = bundle->get_texture_for_printer_model(printer_model->value);
             }
+            if (texture_filename.empty()) texture_filename = apslicer_modele_devine(*curr).bed_texture; // APslicer
         }
     }
     // A printer asset reference resolves to the installed pack's file; a missing pack leaves the value

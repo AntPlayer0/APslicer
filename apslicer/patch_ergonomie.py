@@ -87,6 +87,8 @@ def appliquer(patch):
     appliquer_retours_3_2(patch)
     appliquer_libelles_couleurs(patch)
     appliquer_contraste_texte(patch)
+    appliquer_retours_sombre(patch)
+    appliquer_plateau_devine(patch)
     patch('src/slic3r/GUI/GUI_Utils.hpp', [
         (": P(parent, id, title, pos, size, style, name)\n    {\n        int dpi = get_dpi_for_window(this);",
          ": P(parent, id, title, pos, size,\n"
@@ -879,4 +881,66 @@ def appliquer_contraste_texte(patch):
         if (::aptheme::user_colours().has_text) m_color_label_default = ::aptheme::user_colours().text;''',
          '''        ::aptheme::set_user_colours(app_config->get("apslicer_text_color"), app_config->get("apslicer_bg_color"), is_dark_mode);
         if (::aptheme::user_colours().has_text) m_color_label_default = ::aptheme::user_colours().text;'''),
+    ])
+
+
+def appliquer_retours_sombre(patch):
+    # Mode sombre : élément choisi et champ actif lisibles avec n'importe quelle couleur principale.
+    patch('src/slic3r/GUI/Widgets/StateColor.cpp', [
+        ('''    if (!gDarkMode)
+        return ::aptheme::user_colour_for(color);
+    auto iter = gDarkColors.find(color);''',
+         '''    if (!gDarkMode)
+        return ::aptheme::user_colour_for(color);
+    if (wxColour teinte; ::aptheme::dark_accent_shade(color, teinte)) return ::aptheme::user_colour_for(teinte); // APslicer
+    auto iter = gDarkColors.find(color);'''),
+    ])
+    # Boutons : la couleur principale choisie (et pas celle du lancement) à chaque mise en forme.
+    patch('src/slic3r/GUI/Widgets/Button.cpp', [
+        (re.compile(r'(void Button::SetStyle\(const ButtonStyle style, const ButtonType type\)\n\{\n)(?!    // APslicer : couleur principale)'),
+         r'''\1    // APslicer : couleur principale actuelle (les tableaux ci-dessus gardent celle du lancement)
+    btn_confirm[1] = btn_confirm[3] = btn_confirm[4] = ::aptheme::accent_cstr();
+    btn_confirm[2] = ::aptheme::shade(3);
+    btn_regular[8] = btn_regular[9] = btn_alert[8] = btn_alert[9] = ::aptheme::accent_cstr();
+'''),
+    ])
+    # Barre de gauche : l'icône à deux traits fait la même chose que « + Ajouter » / « + Filaments » : cachée.
+    patch('src/slic3r/GUI/Plater.cpp', [
+        (re.compile(r'(        h_sizer_title->Add\(p->m_printer_setting, 0, wxALIGN_CENTER\);\n)(?!        p->m_printer_setting->Hide)'),
+         r'\1        p->m_printer_setting->Hide(); // APslicer : remplacée par « + Ajouter »\n'),
+        (re.compile(r'(    bSizer39->Add\(set_btn, 0, wxALIGN_CENTER \| wxLEFT, FromDIP\(SidebarProps::WideSpacing\(\)\)\);\n)(?!    set_btn->Hide)'),
+         r'\1    set_btn->Hide(); // APslicer : remplacée par « + Filaments »\n'),
+    ])
+
+
+def appliquer_plateau_devine(patch):
+    # Imprimante perso importée ou venue du cloud : plateau d'origine retrouvé d'après le nom (affichage seulement).
+    patch('src/slic3r/GUI/3DBed.cpp', [
+        (re.compile(r'\A(?![\s\S]*APslicerModeleDevine\.hpp)([\s\S]*?#include "3DBed\.hpp"\n)'),
+         lambda m: m.group(1) + '#include "APslicerModeleDevine.hpp"\n'),
+        ('''                            model_filename = bundle->get_stl_model_for_printer_model(printer_model->value);
+                        }
+                    }
+''', '''                            model_filename = bundle->get_stl_model_for_printer_model(printer_model->value);
+                        }
+                        // APslicer : imprimante perso (importée, cloud) : plateau d'origine retrouvé d'après son nom
+                        if (model_filename.empty()) {
+                            const ApsModeleDevine devine = apslicer_modele_devine(*curr);
+                            model_filename   = devine.bed_model;
+                            texture_filename = devine.bed_texture;
+                        }
+                    }
+'''),
+    ])
+    patch('src/slic3r/GUI/Plater.cpp', [
+        (re.compile(r'\A(?![\s\S]*APslicerModeleDevine\.hpp)([\s\S]*?#include "Plater\.hpp"\n)'),
+         lambda m: m.group(1) + '#include "APslicerModeleDevine.hpp"\n'),
+        ('''                texture_filename = bundle->get_texture_for_printer_model(printer_model->value);
+            }
+        }
+    }''', '''                texture_filename = bundle->get_texture_for_printer_model(printer_model->value);
+            }
+            if (texture_filename.empty()) texture_filename = apslicer_modele_devine(*curr).bed_texture; // APslicer
+        }
+    }'''),
     ])
