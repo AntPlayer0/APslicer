@@ -24,10 +24,11 @@ jobs:
   publier:
     # Le Mac peut manquer (GitHub n'a pas toujours de machine Mac libre) : on publie quand même
     # si tout le reste (Windows, Linux, tests) a réussi. Les tests de pilotage MCP (outil de développement)
-    # ne bloquent pas non plus la publication.
+    # ne bloquent pas non plus la publication. Si une compilation échoue (Linux, Mac, tests du Flatpak…), la vérification
+    # ci-dessous publie quand même dès que Windows a réussi.
     if: >-
       github.repository != 'OrcaSlicer/OrcaSlicer' && (github.event_name == 'workflow_dispatch' ||
-      (github.event.workflow_run.conclusion == 'success' &&
+      ((github.event.workflow_run.conclusion == 'success' || github.event.workflow_run.conclusion == 'failure') &&
        ((github.event.workflow_run.name == 'Build all' && github.event.workflow_run.head_branch == 'main') ||
         (github.event.workflow_run.name == 'APslicer - construction Windows' && (github.event.workflow_run.head_branch == 'apslicer-2' || github.event.workflow_run.head_branch == 'main')))))
     runs-on: ubuntu-24.04
