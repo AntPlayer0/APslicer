@@ -1592,7 +1592,7 @@ void MainFrame::init_tabpanel() {
     // BBS
     wxBoxSizer *side_tools = create_side_tools();
     m_tabpanel = new Notebook(this, wxID_ANY, wxDefaultPosition, wxDefaultSize, side_tools,
-                              wxNB_TOP | wxTAB_TRAVERSAL | wxNB_NOPAGETHEME);
+                              (wxGetApp().app_config->get("aps_onglets") == "bas" ? wxNB_BOTTOM : wxNB_TOP) | wxTAB_TRAVERSAL | wxNB_NOPAGETHEME); // APslicer
     m_tabpanel->SetBackgroundColour(*wxWHITE);
 
 #ifndef __WXOSX__ // Don't call SetFont under OSX to avoid name cutting in ObjectList

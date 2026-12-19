@@ -95,7 +95,7 @@ public:
                 wxBoxSizer* side_tools = NULL,
                 long style = 0)
     {
-        if (!wxBookCtrlBase::Create(parent, winid, pos, size, style | wxBK_TOP))
+        if (!wxBookCtrlBase::Create(parent, winid, pos, size, (style & wxBK_BOTTOM) ? style : (style | wxBK_TOP))) // APslicer : onglets en bas possibles
             return false;
 
         m_bookctrl = new ButtonsListCtrl(this, side_tools);
