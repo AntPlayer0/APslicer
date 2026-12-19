@@ -64,9 +64,7 @@ inline bool apslicer_couleur_acceptee(wxWindow* parent, const std::string& key, 
     const wxColour f = fond.empty() ? (dark ? wxColour(0x2B, 0x2B, 0x2B) : wxColour(0xFF, 0xFF, 0xFF)) : wxColour(wxString::FromUTF8(fond));
     if (!t.IsOk() || !f.IsOk() || apslicer_contraste(t, f) >= 3.) return true;
     MessageDialog dlg(parent,
-                      _L("The text colour and the background colour are too close: the text will be hard or impossible to read.
-
-Apply anyway?"),
+                      _L("The text colour and the background colour are too close: the text will be hard or impossible to read.\n\nApply anyway?"),
                       _L("Colours hard to read"), wxYES_NO | wxNO_DEFAULT | wxICON_WARNING);
     return dlg.ShowModal() == wxID_YES;
 }
