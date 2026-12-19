@@ -90,6 +90,7 @@ def appliquer(patch):
     appliquer_retours_sombre(patch)
     appliquer_plateau_devine(patch)
     appliquer_menu_mode_visible(patch)
+    appliquer_sombre_filet(patch)
     patch('src/slic3r/GUI/GUI_Utils.hpp', [
         (": P(parent, id, title, pos, size, style, name)\n    {\n        int dpi = get_dpi_for_window(this);",
          ": P(parent, id, title, pos, size,\n"
@@ -965,4 +966,15 @@ def appliquer_menu_mode_visible(patch):
     patch('src/slic3r/GUI/ParamsPanel.cpp', [
         ('apsl_row->Add( m_page_view, 1, wxEXPAND | wxTOP, FromDIP(12) ); // APslicer : moins collé en haut',
          'apsl_row->Add( m_page_view, 1, wxEXPAND | wxTOP, 3 * em_unit(this) + 2 * FromDIP(SidebarProps::ContentMarginV()) + FromDIP(4) ); // APslicer : aligné sur la 1re catégorie'),
+    ])
+
+
+def appliquer_sombre_filet(patch):
+    patch('src/slic3r/GUI/Widgets/StateColor.cpp', [
+        ('''    if (iter != gDarkColors.end()) return ::aptheme::user_colour_for(iter->second);
+    return ::aptheme::user_colour_for(color);
+}''', '''    if (iter != gDarkColors.end()) return ::aptheme::user_colour_for(iter->second);
+    if (wxColour teinte; ::aptheme::dark_light_tint(color, teinte)) return ::aptheme::user_colour_for(teinte); // APslicer : filet de sécurité
+    return ::aptheme::user_colour_for(color);
+}'''),
     ])
