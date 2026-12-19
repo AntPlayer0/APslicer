@@ -15,6 +15,7 @@
 #include "Operations/InstallOps.hpp"
 #include "ConfigWizardTypes.hpp"
 #include "MainFrame.hpp"
+#include "Plater.hpp"
 #include "libslic3r/AppConfig.hpp"
 #include "libslic3r/Preset.hpp"
 #include "libslic3r/PresetBundle.hpp"
@@ -29,6 +30,17 @@ inline void apslicer_supprimer_imprimante()
 {
     PresetBundle* bundle = wxGetApp().preset_bundle;
     if (bundle == nullptr) return;
+    // imprimante réseau (connectée) choisie : on enlève la connexion de la liste, pas le modèle
+    if (bundle->physical_printers.has_selection()) {
+        const wxString nom_pp = from_u8(bundle->physical_printers.get_selected_printer_name());
+        if (MessageDialog(wxGetApp().mainframe, format_wxstr(_L("Delete the printer \"%1%\" from your list?"), nom_pp),
+                          _L("Delete this printer"), wxYES_NO | wxICON_QUESTION).ShowModal() != wxID_YES)
+            return;
+        bundle->physical_printers.delete_selected_printer();
+        wxGetApp().get_tab(Preset::TYPE_PRINTER)->update_preset_choice();
+        wxGetApp().plater()->sidebar().update_presets(Preset::TYPE_PRINTER);
+        return;
+    }
     const Preset& pr = bundle->printers.get_selected_preset();
     if (pr.is_default) return;
     const wxString nom = from_u8(pr.label(false));

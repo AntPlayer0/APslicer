@@ -34,6 +34,7 @@ FR = {
     "Edit printer settings": "Modifier les réglages de l'imprimante",
     "+ Create": "+ Créer",
     "My printers": "Mes imprimantes",
+    "Delete the printer \"%1%\" from your list?": "Enlever l'imprimante « %1% » de ta liste ?",
     "Choose what this button does: print, send or export": "Choisir ce que fait ce bouton : imprimer, envoyer ou exporter",
     "Choose what to slice: this plate or all plates": "Choisir quoi découper : cette plaque ou toutes les plaques",
     "Create a custom printer (your own settings)": "Créer une imprimante personnalisée (tes propres réglages)",
@@ -106,6 +107,7 @@ def appliquer(patch):
     appliquer_onglet_mes_imprimantes(patch)
     appliquer_recherche_reglages_large(patch)
     appliquer_boutons_bas(patch)
+    appliquer_icone_fenetre(patch)
     patch('src/slic3r/GUI/GUI_Utils.hpp', [
         (": P(parent, id, title, pos, size, style, name)\n    {\n        int dpi = get_dpi_for_window(this);",
          ": P(parent, id, title, pos, size,\n"
@@ -1198,5 +1200,22 @@ bool MainFrame::apslicer_bouton_actif(bool imprimer) const
         (re.compile(r'(    auto \*sizer = new wxBoxSizer\(wxVERTICAL\);\n    sizer->Add\(p->scrolled, 1, wxEXPAND\);\n)(?!    // APslicer : boutons du bas)'),
          r'''\1    // APslicer : boutons du bas (Découper / Exporter-Envoyer), comme Creality Print
     sizer->Add(new ApsBoutonsBas(this), 0, wxEXPAND | wxLEFT | wxRIGHT | wxTOP | wxBOTTOM, FromDIP(8));
+'''),
+    ])
+
+
+def appliquer_icone_fenetre(patch):
+    # Windows : l'icône de la fenêtre (barre des tâches, Alt+Tab) est prise directement dans le fichier .ico
+    # du logo, en toutes tailles, au lieu d'être extraite de l'exécutable : Windows garde parfois en mémoire
+    # l'icône de l'ancien exécutable installé au même endroit (ancien logo dans la barre des tâches).
+    patch('src/slic3r/GUI/MainFrame.cpp', [
+        (re.compile(r'(    SetIcon\(main_frame_icon\(wxGetApp\(\)\.get_app_mode\(\)\)\);\n)(?!#ifdef _WIN32 // APslicer : icônes de la fenêtre)'),
+         r'''\1#ifdef _WIN32 // APslicer : icônes de la fenêtre depuis le logo, toutes tailles
+    {
+        const wxString ico = from_u8((boost::filesystem::path(resources_dir()) / "images" / "OrcaSlicer.ico").string());
+        wxIconBundle icones(ico, wxBITMAP_TYPE_ICO);
+        if (!icones.IsEmpty()) SetIcons(icones);
+    }
+#endif
 '''),
     ])
