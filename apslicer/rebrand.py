@@ -525,6 +525,9 @@ patch_ergonomie.appliquer(patch)
 # 5e bis) écran de démarrage façon PrusaSlicer (apslicer/patch_demarrage.py)
 import patch_demarrage
 patch_demarrage.appliquer(patch)
+# 5e ter) filament restant sur la bobine (apslicer/patch_bobine.py)
+import patch_bobine
+patch_bobine.appliquer(patch)
 # 5f) projets 3MF d'une autre imprimante (apslicer/patch_projets.py)
 import patch_projets
 patch_projets.appliquer(patch)

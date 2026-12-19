@@ -3912,6 +3912,15 @@ void PrintConfigDef::init_fff_params()
     def->mode = comAdvanced;
     def->set_default_value(new ConfigOptionFloats { 0. });
 
+    // APslicer : filament restant sur la bobine (avertissement après le découpage)
+    def = this->add("filament_remaining_weight", coFloats);
+    def->label = L("Filament left on spool");
+    def->tooltip = L("Weight of filament still on the spool. After slicing, APslicer warns you if the print needs more. 0 = unknown.");
+    def->sidetext = "g";
+    def->min = 0;
+    def->mode = comSimple;
+    def->set_default_value(new ConfigOptionFloats { 0. });
+
     def = this->add("filament_settings_id", coStrings);
     def->set_default_value(new ConfigOptionStrings { "" });
     //BBS: open this option to command line
