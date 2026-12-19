@@ -517,7 +517,7 @@ void ParamsPanel::create_layout()
     apsl_row->Add(m_tmp_panel, 1, wxEXPAND | wxALL, 0);
     m_tmp_panel->GetSizer()->Add( m_page_view, 1, wxEXPAND );
 #else
-    apsl_row->Add( m_page_view, 1, wxEXPAND | wxTOP, FromDIP(12) ); // APslicer : moins collé en haut
+    apsl_row->Add( m_page_view, 1, wxEXPAND | wxTOP, 3 * em_unit(this) + 2 * FromDIP(SidebarProps::ContentMarginV()) + FromDIP(4) ); // APslicer : aligné sur la 1re catégorie
 #endif
 
     //this->SetSizer( m_top_sizer );
