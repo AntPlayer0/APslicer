@@ -4,6 +4,9 @@ et toutes les couleurs rangées dans Paramètres > Graphisme > Couleurs."""
 import re
 
 FR = {
+    "The text colour and the background colour are too close: the text will be hard or impossible to read.\n\nApply anyway?":
+        "La couleur du texte et celle du fond se ressemblent trop : le texte sera difficile, voire impossible, à lire.\n\nAppliquer quand même ?",
+    "Colours hard to read": "Couleurs difficiles à lire",
     'Main colour': 'Couleur principale',
     'Plate colour': 'Couleur du plateau',
     'Text colour': 'Couleur du texte',

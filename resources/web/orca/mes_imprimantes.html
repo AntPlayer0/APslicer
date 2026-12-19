@@ -324,6 +324,7 @@ function envoyerCreality(i, params) {
 
 function actualiser() {
   visibles().forEach(function (i) {
+    if (i.type === "local") { i.etat = { code: "horsligne" }; return; }   // pas d'adresse réseau : case hors ligne
     if (i.type === "creality") { brancherCreality(i); if (i.ws && i.ws.readyState === 1) try { i.ws.send(JSON.stringify({ ModeCode: "heart_beat" })); } catch (e) {} return; }
     if (i.lecture) return;
     i.lecture = true;
@@ -421,10 +422,12 @@ function dessinerGrille() {
 }
 
 /* ---------- navigation ---------- */
-// Toujours le Mur (même avec une seule imprimante) ; la Surveillance montre toutes les caméras.
+// Une seule imprimante : sa page d'origine (Klipper, Creality…), rien d'autre, avec « + Connecter une imprimante » en haut.
+// À partir de 2 : le Mur (par défaut), la Surveillance (toutes les caméras) ou l'Atelier personnalisé en 3D.
 var deja3d = false, simple = false;
 function dessiner() {
-  simple = false;
+  simple = visibles().length <= 1 && liste.length <= 1;
+  if (simple) return;
   if (vue.style.display === "block") return;
   if (mode === "mur") { dessinerMur(); majFicheMur(); }
   else if (mode === "surv") dessinerSurveillance();
@@ -436,8 +439,8 @@ function boutonsVues(visible) {
 }
 function choisirMode(m) { mode = m; try { localStorage.setItem("aps_vue", mode); } catch (e) {} afficher(); }
 function afficher() {
-  simple = false;
-  // APslicer : le mur s'affiche toujours (même avec une seule imprimante connectée : les autres s'ajoutent avec le « + »)
+  simple = liste.length <= 1;
+  if (simple && liste.length === 1) { ouvrir(liste[0], true); return; }
   vue.src = "about:blank"; vue.style.display = "none";
   document.getElementById("mur").style.display = mode === "mur" ? "flex" : "none";
   document.getElementById("surv").style.display = mode === "surv" ? "block" : "none";
