@@ -33,6 +33,7 @@ FR = {
     "Search a printer": "Rechercher une imprimante",
     "Edit printer settings": "Modifier les réglages de l'imprimante",
     "+ Create": "+ Créer",
+    "My printers": "Mes imprimantes",
     "Create a custom printer (your own settings)": "Créer une imprimante personnalisée (tes propres réglages)",
     "Right side": "À droite",
     "Left side": "À gauche",
@@ -100,6 +101,7 @@ def appliquer(patch):
     appliquer_installateur_icones(patch)
     appliquer_panneau_cote_direct(patch)
     appliquer_liste_imprimantes(patch)
+    appliquer_onglet_mes_imprimantes(patch)
     patch('src/slic3r/GUI/GUI_Utils.hpp', [
         (": P(parent, id, title, pos, size, style, name)\n    {\n        int dpi = get_dpi_for_window(this);",
          ": P(parent, id, title, pos, size,\n"
@@ -1085,4 +1087,27 @@ def appliquer_liste_imprimantes(patch):
             set_label_marker(Append(separator(L("Delete this printer")), *bmp), LABEL_ITEM_APSLICER_DELETE_PRINTER); // APslicer
 ''', '''            // APslicer : « Ajouter », « Créer » et la corbeille sont des boutons à côté de « Imprimante »
 '''),
+    ])
+
+
+def appliquer_onglet_mes_imprimantes(patch):
+    # L'onglet « Appareil » s'appelle « Mes imprimantes » dès qu'au moins 2 imprimantes sont connectées.
+    patch('src/slic3r/GUI/MainFrame.hpp', [
+        (re.compile(r'(    void        load_printer_url\(\);\n)(?!    void        apslicer_nom_onglet_appareil)'),
+         r'\1    void        apslicer_nom_onglet_appareil(); // APslicer : « Appareil » ou « Mes imprimantes »\n'),
+    ])
+    patch('src/slic3r/GUI/MainFrame.cpp', [
+        (re.compile(r'\A(?![\s\S]*void MainFrame::apslicer_nom_onglet_appareil)([\s\S]*?)(void MainFrame::set_printer_url\(wxString url, wxString apikey\)\n)'),
+         lambda m: m.group(1) + '''void MainFrame::apslicer_nom_onglet_appareil()
+{
+    if (m_tabpanel == nullptr) return;
+    const wxString nom = apslicer_mur_actif() ? _L("My printers") : _L("Device");
+    for (wxWindow* page : {static_cast<wxWindow*>(m_printer_view_page), static_cast<wxWindow*>(m_monitor_page)}) {
+        if (page == nullptr) continue;
+        const int idx = m_tabpanel->FindPage(page);
+        if (idx != wxNOT_FOUND) m_tabpanel->SetPageText(idx, nom);
+    }
+}
+
+''' + m.group(2)),
     ])

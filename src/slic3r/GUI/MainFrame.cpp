@@ -4982,6 +4982,17 @@ void MainFrame::load_printer_url()
     });
 }
 
+void MainFrame::apslicer_nom_onglet_appareil()
+{
+    if (m_tabpanel == nullptr) return;
+    const wxString nom = apslicer_mur_actif() ? _L("My printers") : _L("Device");
+    for (wxWindow* page : {static_cast<wxWindow*>(m_printer_view_page), static_cast<wxWindow*>(m_monitor_page)}) {
+        if (page == nullptr) continue;
+        const int idx = m_tabpanel->FindPage(page);
+        if (idx != wxNOT_FOUND) m_tabpanel->SetPageText(idx, nom);
+    }
+}
+
 void MainFrame::set_printer_url(wxString url, wxString apikey)
 {
     m_printer_url = std::move(url);
