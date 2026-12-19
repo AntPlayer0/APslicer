@@ -198,6 +198,7 @@ inline wxColour darkModeColorFor2(wxColour const &color)
     // APslicer texte et fond : la couleur choisie par l'utilisateur remplace celle d'origine
     if (!gDarkMode)
         return ::aptheme::user_colour_for(color);
+    if (wxColour teinte; ::aptheme::dark_accent_shade(color, teinte)) return ::aptheme::user_colour_for(teinte); // APslicer
     auto iter = gDarkColors.find(color);
     if (iter != gDarkColors.end()) return ::aptheme::user_colour_for(iter->second);
     return ::aptheme::user_colour_for(color);

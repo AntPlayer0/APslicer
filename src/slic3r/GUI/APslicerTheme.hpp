@@ -89,6 +89,24 @@ inline unsigned long hexl(int i)
     std::sscanf(shade(i) + 1, "%02x%02x%02x", &r, &g, &b);
     return (r << 16) | (g << 8) | b;
 }
+// Mode sombre : les teintes claires de la couleur principale (fond d'un élément choisi, d'un champ actif…)
+// deviennent une teinte sombre de cette couleur, pour que le texte clair reste lisible. Marche avec
+// n'importe quelle couleur principale, même choisie après le lancement.
+inline bool dark_accent_shade(const wxColour& c, wxColour& out)
+{
+    if (!c.IsOk()) return false;
+    static const double force[] = {0.85, 0.70, 0.55, 0.42, 0.32, 0.25}; // part de couleur principale, teintes 3 à 8
+    for (int i = 3; i <= 8; ++i) {
+        const wxColour t(shade(i));
+        if (t.Red() == c.Red() && t.Green() == c.Green() && t.Blue() == c.Blue()) {
+            const Palette& p = palette();
+            out = wxColour(mix_hex(p.r, p.g, p.b, 0x2D, 0x2F, 0x33, 1.0 - force[i - 3]));
+            return true;
+        }
+    }
+    return false;
+}
+
 // Couleurs du texte et du fond choisies par l'utilisateur (Préférences > Apparence).
 // Vide = couleurs d'origine. Elles remplacent les teintes de texte et de fond de fenêtre
 // des deux modes (clair et sombre) partout où l'interface passe par StateColor.
