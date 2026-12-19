@@ -14132,6 +14132,24 @@ void Plater::priv::on_process_completed(SlicingProcessCompletedEvent &evt)
         this->background_process.get_current_plate()->update_slice_result_valid_state(slice_valid);
     }
 
+    // APslicer : filament restant sur la bobine → avertir si l'impression en demande plus
+    if (evt.success() && printer_technology == ptFFF && !this->background_process.empty()) {
+        const GCodeProcessorResult* res = this->background_process.get_current_plate()->get_slice_result();
+        if (res != nullptr) {
+            const DynamicPrintConfig plein = wxGetApp().preset_bundle->full_config();
+            const auto* restes = plein.option<ConfigOptionFloats>("filament_remaining_weight");
+            for (const auto& [id, volume] : res->print_statistics.total_volumes_per_extruder) {
+                if (restes == nullptr || id >= restes->values.size() || id >= res->filament_densities.size()) continue;
+                const double r = restes->values[id];
+                const double g = volume * res->filament_densities[id] * 0.001;
+                if (r > 0. && g > r)
+                    this->notification_manager->push_plater_warning_notification(
+                        format(_u8L("Filament %1%: this print needs %2% g, but only %3% g are left on the spool."),
+                               id + 1, int(std::ceil(g)), int(std::floor(r))));
+            }
+        }
+    }
+
     //BBS: update the action button according to the current plate's status
     bool ready_to_slice = !this->partplate_list.get_curr_plate()->is_slice_result_valid();
 

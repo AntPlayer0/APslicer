@@ -126,6 +126,8 @@ try:
     AJOUTS_FR.update(_FR8)
     from patch_demarrage import FR as _FR9
     AJOUTS_FR.update(_FR9)
+    from patch_bobine import FR as _FR10
+    AJOUTS_FR.update(_FR10)
 except ImportError:
     pass
 
