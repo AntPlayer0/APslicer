@@ -9,6 +9,7 @@
 // adresse de l'ordinateur sur le réseau de l'imprimante (comme le fait Creality Print).
 #include "GUI.hpp"
 #include "GUI_App.hpp"
+#include "MainFrame.hpp"
 #include "libslic3r/PrintConfig.hpp"
 #include "libslic3r/Utils.hpp"
 #include "slic3r/Utils/Http.hpp"
@@ -67,6 +68,21 @@ inline std::string apslicer_image_modele(const std::string& modele)
     return cache[modele] = trouve;
 }
 
+// Vrai quand l'onglet montre le mur « Mes imprimantes » (au moins 2 imprimantes connectées).
+inline bool& apslicer_mur_actif()
+{
+    static bool actif = false;
+    return actif;
+}
+
+// Nom de l'onglet : « Appareil » avec 0 ou 1 imprimante connectée, « Mes imprimantes » à partir de 2.
+inline void apslicer_signaler_mur(bool actif)
+{
+    if (apslicer_mur_actif() == actif) return;
+    apslicer_mur_actif() = actif;
+    wxGetApp().CallAfter([] { if (wxGetApp().mainframe != nullptr) wxGetApp().mainframe->apslicer_nom_onglet_appareil(); });
+}
+
 inline wxString apslicer_url_appareil(const DynamicPrintConfig& cfg, const wxString& url)
 {
     struct Imprimante { std::string nom, url, apercu, type, base, cle, image, profil; bool actuelle; std::string modele; };
@@ -119,8 +135,11 @@ inline wxString apslicer_url_appareil(const DynamicPrintConfig& cfg, const wxStr
         liste.erase(std::remove_if(liste.begin(), liste.end(), [&](const Imprimante& i) { return i.type == "local" && en_reseau.count(i.modele); }), liste.end());
     }
     // Une seule imprimante (ou aucune joignable) : l'onglet Appareil d'origine. À partir de 2 : « Mes imprimantes ».
-    if (liste.size() < 2 || std::all_of(liste.begin(), liste.end(), [](const Imprimante& i) { return i.type == "local"; }))
+    if (liste.size() < 2 || std::all_of(liste.begin(), liste.end(), [](const Imprimante& i) { return i.type == "local"; })) {
+        apslicer_signaler_mur(false);
         return apslicer_url_une_imprimante(cfg, url);
+    }
+    apslicer_signaler_mur(true);
 
     boost::property_tree::ptree arbre, tableau;
     for (const Imprimante& i : liste) {

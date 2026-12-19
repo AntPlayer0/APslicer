@@ -536,6 +536,7 @@ public:
     void        load_url(wxString url);
     void        load_printer_url(wxString url, wxString apikey = "");
     void        load_printer_url();
+    void        apslicer_nom_onglet_appareil(); // APslicer : « Appareil » ou « Mes imprimantes »
     bool        is_printer_view() const;
     void        refresh_plugin_tips();
     void RunScript(wxString js);
