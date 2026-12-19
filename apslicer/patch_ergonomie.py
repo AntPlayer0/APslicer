@@ -34,6 +34,8 @@ FR = {
     "Edit printer settings": "Modifier les réglages de l'imprimante",
     "+ Create": "+ Créer",
     "My printers": "Mes imprimantes",
+    "Choose what this button does: print, send or export": "Choisir ce que fait ce bouton : imprimer, envoyer ou exporter",
+    "Choose what to slice: this plate or all plates": "Choisir quoi découper : cette plaque ou toutes les plaques",
     "Create a custom printer (your own settings)": "Créer une imprimante personnalisée (tes propres réglages)",
     "Right side": "À droite",
     "Left side": "À gauche",
@@ -102,6 +104,8 @@ def appliquer(patch):
     appliquer_panneau_cote_direct(patch)
     appliquer_liste_imprimantes(patch)
     appliquer_onglet_mes_imprimantes(patch)
+    appliquer_recherche_reglages_large(patch)
+    appliquer_boutons_bas(patch)
     patch('src/slic3r/GUI/GUI_Utils.hpp', [
         (": P(parent, id, title, pos, size, style, name)\n    {\n        int dpi = get_dpi_for_window(this);",
          ": P(parent, id, title, pos, size,\n"
@@ -1110,4 +1114,89 @@ def appliquer_onglet_mes_imprimantes(patch):
 }
 
 ''' + m.group(2)),
+    ])
+
+
+def appliquer_recherche_reglages_large(patch):
+    # Case de recherche des réglages plus large (au moins 16 caractères) ; le nom du profil se raccourcit à la place.
+    patch('src/slic3r/GUI/Tab.cpp', [
+        (re.compile(r'(    m_top_sizer->Add\(m_search_item      , 1, wxALIGN_CENTER_VERTICAL \| wxLEFT \| wxRIGHT, FromDIP\(SidebarProps::ContentMargin\(\)\)\); // APslicer : toujours affichée\n)(?!    m_search_item->SetMinSize)'),
+         r'''\1    m_search_item->SetMinSize(wxSize(16 * m_em_unit, -1)); // APslicer : recherche assez large pour lire ce qu'on tape
+    if (m_presets_choice != nullptr) m_presets_choice->SetMinSize(wxSize(8 * m_em_unit, -1));
+'''),
+    ])
+
+
+def appliquer_boutons_bas(patch):
+    # Boutons « Découper » et « Exporter / Envoyer » aussi en bas du panneau de gauche (comme Creality Print),
+    # en plus de ceux du haut : mêmes actions, même choix (flèche ▲ pour changer d'action).
+    patch('src/slic3r/GUI/MainFrame.hpp', [
+        (re.compile(r'(    void        apslicer_nom_onglet_appareil\(\);[^\n]*\n)(?!    // APslicer : boutons du bas)'),
+         r'''\1    // APslicer : boutons du bas du panneau, reliés à ceux du haut
+    void        apslicer_bouton_haut(bool imprimer);
+    void        apslicer_menu_bouton(bool imprimer, wxWindow* ancre);
+    wxString    apslicer_libelle_bouton(bool imprimer) const;
+    bool        apslicer_bouton_actif(bool imprimer) const;
+'''),
+    ])
+    patch('src/slic3r/GUI/MainFrame.cpp', [
+        (re.compile(r'\A(?![\s\S]*void MainFrame::apslicer_bouton_haut)([\s\S]*?)(void MainFrame::select_print_action\(PrintSelectType select_type\)\n)'),
+         lambda m: m.group(1) + '''void MainFrame::apslicer_bouton_haut(bool imprimer)
+{
+    SideButton* b = imprimer ? m_print_btn : m_slice_btn;
+    if (b == nullptr || !b->IsEnabled()) return;
+    wxCommandEvent ev(wxEVT_BUTTON, b->GetId());
+    ev.SetEventObject(b);
+    b->GetEventHandler()->ProcessEvent(ev);
+}
+
+void MainFrame::apslicer_menu_bouton(bool imprimer, wxWindow* ancre)
+{
+    if (ancre == nullptr) return;
+    wxMenu menu;
+    if (imprimer) {
+        for (PrintSelectType type : available_print_actions()) {
+            const int id = wxWindow::NewControlId();
+            menu.Append(id, print_select_type_label(type));
+            menu.Bind(wxEVT_MENU, [this, type](wxCommandEvent&) { select_print_action(type); }, id);
+        }
+    } else {
+        const int id_tout = wxWindow::NewControlId(), id_plaque = wxWindow::NewControlId();
+        menu.Append(id_plaque, _L("Slice plate"));
+        menu.Append(id_tout, _L("Slice all"));
+        auto choisir = [this](SliceSelectType type, const wxString& libelle) {
+            m_slice_btn->SetLabel(libelle);
+            m_slice_select = type;
+            m_slice_enable = get_enable_slice_status();
+            m_slice_btn->Enable(m_slice_enable);
+            Layout();
+            fit_tab_labels();
+        };
+        menu.Bind(wxEVT_MENU, [choisir](wxCommandEvent&) { choisir(eSlicePlate, _L("Slice plate")); }, id_plaque);
+        menu.Bind(wxEVT_MENU, [choisir](wxCommandEvent&) { choisir(eSliceAll, _L("Slice all")); }, id_tout);
+    }
+    ancre->PopupMenu(&menu, wxPoint(0, 0));
+}
+
+wxString MainFrame::apslicer_libelle_bouton(bool imprimer) const
+{
+    const SideButton* b = imprimer ? m_print_btn : m_slice_btn;
+    return b != nullptr ? b->GetLabel() : wxString();
+}
+
+bool MainFrame::apslicer_bouton_actif(bool imprimer) const
+{
+    const SideButton* b = imprimer ? m_print_btn : m_slice_btn;
+    return b != nullptr && b->IsEnabled();
+}
+
+''' + m.group(2)),
+    ])
+    patch('src/slic3r/GUI/Plater.cpp', [
+        (re.compile(r'\A(?![\s\S]*#include "APslicerBoutonsBas\.hpp")([\s\S]*?#include "Plater\.hpp"\n)'),
+         lambda m: m.group(1) + '#include "APslicerBoutonsBas.hpp"\n'),
+        (re.compile(r'(    auto \*sizer = new wxBoxSizer\(wxVERTICAL\);\n    sizer->Add\(p->scrolled, 1, wxEXPAND\);\n)(?!    // APslicer : boutons du bas)'),
+         r'''\1    // APslicer : boutons du bas (Découper / Exporter-Envoyer), comme Creality Print
+    sizer->Add(new ApsBoutonsBas(this), 0, wxEXPAND | wxLEFT | wxRIGHT | wxTOP | wxBOTTOM, FromDIP(8));
+'''),
     ])

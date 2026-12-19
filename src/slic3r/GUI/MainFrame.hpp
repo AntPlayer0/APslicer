@@ -537,6 +537,11 @@ public:
     void        load_printer_url(wxString url, wxString apikey = "");
     void        load_printer_url();
     void        apslicer_nom_onglet_appareil(); // APslicer : « Appareil » ou « Mes imprimantes »
+    // APslicer : boutons du bas du panneau, reliés à ceux du haut
+    void        apslicer_bouton_haut(bool imprimer);
+    void        apslicer_menu_bouton(bool imprimer, wxWindow* ancre);
+    wxString    apslicer_libelle_bouton(bool imprimer) const;
+    bool        apslicer_bouton_actif(bool imprimer) const;
     bool        is_printer_view() const;
     void        refresh_plugin_tips();
     void RunScript(wxString js);

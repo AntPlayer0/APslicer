@@ -709,6 +709,8 @@ void Tab::create_preset_tab()
     // APslicer : recherche après le menu (elle se rétrécit si la place manque)
     m_top_sizer->Add(m_btn_search       , 0, wxALIGN_CENTER_VERTICAL | wxLEFT, FromDIP(SidebarProps::WideSpacing()));
     m_top_sizer->Add(m_search_item      , 1, wxALIGN_CENTER_VERTICAL | wxLEFT | wxRIGHT, FromDIP(SidebarProps::ContentMargin())); // APslicer : toujours affichée
+    m_search_item->SetMinSize(wxSize(16 * m_em_unit, -1)); // APslicer : recherche assez large pour lire ce qu'on tape
+    if (m_presets_choice != nullptr) m_presets_choice->SetMinSize(wxSize(8 * m_em_unit, -1));
 
     m_top_sizer->AddSpacer(FromDIP(SidebarProps::ContentMargin()));
 

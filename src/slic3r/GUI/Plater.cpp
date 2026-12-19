@@ -1,4 +1,5 @@
 #include "Plater.hpp"
+#include "APslicerBoutonsBas.hpp"
 #include "APslicerListeImprimantes.hpp"
 #include "APslicerModeleDevine.hpp"
 #include "APslicerCreality.hpp"
@@ -3733,6 +3734,8 @@ Sidebar::Sidebar(Plater *parent)
 
     auto *sizer = new wxBoxSizer(wxVERTICAL);
     sizer->Add(p->scrolled, 1, wxEXPAND);
+    // APslicer : boutons du bas (Découper / Exporter-Envoyer), comme Creality Print
+    sizer->Add(new ApsBoutonsBas(this), 0, wxEXPAND | wxLEFT | wxRIGHT | wxTOP | wxBOTTOM, FromDIP(8));
     SetSizer(sizer);
 }
 

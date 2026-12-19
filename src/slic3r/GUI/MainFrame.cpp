@@ -2398,6 +2398,55 @@ std::vector<MainFrame::PrintSelectType> MainFrame::available_print_actions() con
     return actions;
 }
 
+void MainFrame::apslicer_bouton_haut(bool imprimer)
+{
+    SideButton* b = imprimer ? m_print_btn : m_slice_btn;
+    if (b == nullptr || !b->IsEnabled()) return;
+    wxCommandEvent ev(wxEVT_BUTTON, b->GetId());
+    ev.SetEventObject(b);
+    b->GetEventHandler()->ProcessEvent(ev);
+}
+
+void MainFrame::apslicer_menu_bouton(bool imprimer, wxWindow* ancre)
+{
+    if (ancre == nullptr) return;
+    wxMenu menu;
+    if (imprimer) {
+        for (PrintSelectType type : available_print_actions()) {
+            const int id = wxWindow::NewControlId();
+            menu.Append(id, print_select_type_label(type));
+            menu.Bind(wxEVT_MENU, [this, type](wxCommandEvent&) { select_print_action(type); }, id);
+        }
+    } else {
+        const int id_tout = wxWindow::NewControlId(), id_plaque = wxWindow::NewControlId();
+        menu.Append(id_plaque, _L("Slice plate"));
+        menu.Append(id_tout, _L("Slice all"));
+        auto choisir = [this](SliceSelectType type, const wxString& libelle) {
+            m_slice_btn->SetLabel(libelle);
+            m_slice_select = type;
+            m_slice_enable = get_enable_slice_status();
+            m_slice_btn->Enable(m_slice_enable);
+            Layout();
+            fit_tab_labels();
+        };
+        menu.Bind(wxEVT_MENU, [choisir](wxCommandEvent&) { choisir(eSlicePlate, _L("Slice plate")); }, id_plaque);
+        menu.Bind(wxEVT_MENU, [choisir](wxCommandEvent&) { choisir(eSliceAll, _L("Slice all")); }, id_tout);
+    }
+    ancre->PopupMenu(&menu, wxPoint(0, 0));
+}
+
+wxString MainFrame::apslicer_libelle_bouton(bool imprimer) const
+{
+    const SideButton* b = imprimer ? m_print_btn : m_slice_btn;
+    return b != nullptr ? b->GetLabel() : wxString();
+}
+
+bool MainFrame::apslicer_bouton_actif(bool imprimer) const
+{
+    const SideButton* b = imprimer ? m_print_btn : m_slice_btn;
+    return b != nullptr && b->IsEnabled();
+}
+
 void MainFrame::select_print_action(PrintSelectType select_type)
 {
     m_print_btn->SetLabel(print_select_type_label(select_type));
