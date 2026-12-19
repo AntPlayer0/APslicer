@@ -14,6 +14,9 @@
 #include "Widgets/Label.hpp"
 #include "Widgets/StateColor.hpp"
 #include "Widgets/TextInput.hpp"
+#include "wxExtensions.hpp"
+#include "libslic3r/PresetBundle.hpp"
+#include "libslic3r/Utils.hpp"
 #include "APslicerSupprimer.hpp"
 #include "APslicerTheme.hpp"
 
@@ -21,7 +24,10 @@
 #include <wx/panel.h>
 #include <wx/scrolwin.h>
 #include <wx/sizer.h>
+#include <wx/statbmp.h>
 #include <wx/stattext.h>
+
+#include <boost/filesystem.hpp>
 
 #include <functional>
 #include <string>
@@ -54,11 +60,40 @@ public:
         SetSizer(sizer);
         // la liste suit le menu déroulant (ajout, suppression, autre choix) sans rien brancher ailleurs
         Bind(wxEVT_IDLE, [this](wxIdleEvent& e) { rafraichir(); e.Skip(); });
+        // quand la liste est affichée, l'imprimante choisie au-dessus ne s'ouvre plus en menu déroulant
+        if (m_combo != nullptr) {
+            std::vector<wxWindow*> zones{m_combo};
+            for (wxWindow* w : m_combo->GetChildren()) zones.push_back(w);
+            for (wxWindow* w : zones)
+                for (auto type : {wxEVT_LEFT_DOWN, wxEVT_LEFT_DCLICK})
+                    w->Bind(type, [this](wxMouseEvent& e) { if (!IsShown()) e.Skip(); });
+        }
         rafraichir();
     }
 
 private:
     static constexpr int VISIBLES = 5;
+
+    // image de l'imprimante (photo du modèle si elle existe, sinon l'image par défaut)
+    static std::string image_de(const wxString& libelle)
+    {
+        PresetBundle* pb = wxGetApp().preset_bundle;
+        if (pb == nullptr) return "printer_placeholder";
+        const Preset* pr = pb->printers.find_preset(into_u8(libelle), false);
+        if (pr == nullptr)
+            for (const Preset& p : pb->printers)
+                if (from_u8(p.label(false)) == libelle || from_u8(p.name) == libelle) { pr = &p; break; }
+        if (pr == nullptr || !pr->config.has("printer_model")) return "printer_placeholder";
+        const std::string modele = pr->config.opt_string("printer_model");
+        for (const auto& [id, vendeur] : pb->vendors)
+            for (const auto& m : vendeur.models)
+                if (m.name == modele) {
+                    const boost::filesystem::path f = boost::filesystem::path(resources_dir()) / "profiles" / id / (modele + "_cover.png");
+                    boost::system::error_code ec;
+                    if (boost::filesystem::exists(f, ec)) return f.string();
+                }
+        return "printer_placeholder";
+    }
 
     bool est_imprimante(int i) const
     {
@@ -89,7 +124,7 @@ private:
         const wxColour fond   = GetBackgroundColour();
         const wxColour choisi = sombre ? wxColour(::aptheme::shade(1)) : wxColour(::aptheme::shade(7));
         const wxColour texte  = StateColor::darkModeColorFor(wxColour("#262E30"));
-        const int      haut   = FromDIP(28);
+        const int      haut   = FromDIP(44);
         for (int i : index) {
             const bool sel   = i == m_combo->GetSelection();
             auto*      ligne = new wxPanel(m_liste, wxID_ANY, wxDefaultPosition, wxSize(-1, haut));
@@ -98,13 +133,20 @@ private:
             nom->SetFont(sel ? Label::Head_13 : Label::Body_13);
             nom->SetForegroundColour(sel && !sombre ? wxColour("#1E1E1E") : (sel ? *wxWHITE : texte));
             auto* hs = new wxBoxSizer(wxHORIZONTAL);
+            wxStaticBitmap* image = nullptr;
+            try {
+                image = new wxStaticBitmap(ligne, wxID_ANY, create_scaled_bitmap(image_de(m_combo->GetString(i)), this, 36));
+            } catch (...) { image = nullptr; }
+            if (image != nullptr) hs->Add(image, 0, wxALIGN_CENTER_VERTICAL | wxLEFT, FromDIP(6));
             hs->Add(nom, 1, wxALIGN_CENTER_VERTICAL | wxLEFT, FromDIP(8));
             ligne->SetSizer(hs);
             ligne->SetCursor(wxCursor(wxCURSOR_HAND));
             nom->SetCursor(wxCursor(wxCURSOR_HAND));
             auto clic   = [this, i](wxMouseEvent&) { CallAfter([this, i] { choisir(i); }); };
             auto droit  = [this, i](wxMouseEvent&) { CallAfter([this, i] { choisir(i); menu(); }); };
-            for (wxWindow* w : {static_cast<wxWindow*>(ligne), static_cast<wxWindow*>(nom)}) {
+            std::vector<wxWindow*> cibles{ligne, nom};
+            if (image != nullptr) { image->SetCursor(wxCursor(wxCURSOR_HAND)); cibles.push_back(image); }
+            for (wxWindow* w : cibles) {
                 w->Bind(wxEVT_LEFT_DOWN, clic);
                 w->Bind(wxEVT_RIGHT_DOWN, droit);
                 w->Bind(wxEVT_MOUSEWHEEL, [this](wxMouseEvent& e) { // la molette fait défiler la liste

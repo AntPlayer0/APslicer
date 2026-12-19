@@ -6,6 +6,8 @@
 #include "libslic3r/Config.hpp"
 #include "libslic3r/Point.hpp"
 #include "libslic3r/Preset.hpp"
+#include "libslic3r/PresetBundle.hpp"
+#include "GUI_App.hpp"
 #include "libslic3r/Utils.hpp"
 
 #include <boost/filesystem.hpp>
@@ -73,29 +75,7 @@ inline std::pair<double, double> apslicer_taille_stl(const std::string& chemin)
 
 inline ApsModeleDevine apslicer_modele_devine(const Preset& preset, const Pointfs& forme = Pointfs())
 {
-    struct Modele { std::string compact, vendeur, fichier; };
-    static std::vector<Modele> index;
-    static bool                pret = false;
     static std::map<std::string, ApsModeleDevine> cache;
-
-    const boost::filesystem::path profils = boost::filesystem::path(resources_dir()) / "profiles";
-    if (!pret) {
-        pret = true;
-        boost::system::error_code ec;
-        for (boost::filesystem::directory_iterator it(profils, ec), fin; !ec && it != fin; it.increment(ec)) {
-            if (it->path().extension() != ".json") continue;
-            try {
-                boost::property_tree::ptree pt;
-                boost::property_tree::read_json(it->path().string(), pt);
-                const std::string vendeur = it->path().stem().string();
-                if (auto liste = pt.get_child_optional("machine_model_list"))
-                    for (const auto& m : *liste) {
-                        const std::string nom = m.second.get<std::string>("name", ""), sous = m.second.get<std::string>("sub_path", "");
-                        if (apslicer_compact(nom).size() >= 6 && !sous.empty()) index.push_back({apslicer_compact(nom), vendeur, sous});
-                    }
-            } catch (const std::exception& e) { BOOST_LOG_TRIVIAL(warning) << "APslicer plateau devine : " << it->path().string() << " illisible : " << e.what(); }
-        }
-    }
 
     // taille du plateau de CETTE imprimante (zone imprimable)
     double lx = 0., ly = 0.;
@@ -112,6 +92,16 @@ inline ApsModeleDevine apslicer_modele_devine(const Preset& preset, const Pointf
     const std::string cle = apslicer_compact(nom);
     const std::string cle_cache = cle + "|" + std::to_string(int(lx)) + "x" + std::to_string(int(ly));
     if (auto it = cache.find(cle_cache); it != cache.end()) return it->second;
+
+    // Les modèles des marques installées (dans le logiciel livré, les fiches des marques sont empaquetées :
+    // on passe par la liste déjà chargée en mémoire, qui sait où sont leurs plateaux 3D et leurs images).
+    PresetBundle* bundle = wxGetApp().preset_bundle;
+    struct Modele { std::string compact, nom; };
+    std::vector<Modele> index;
+    if (bundle != nullptr)
+        for (const auto& [id, vendeur] : bundle->vendors)
+            for (const auto& m : vendeur.models)
+                if (apslicer_compact(m.name).size() >= 6) index.push_back({apslicer_compact(m.name), m.name});
 
     // Modèles candidats : leur nom (ou au moins son début, ex. « voron24 » pour une « Voron 2.4 perso »)
     // se retrouve dans le nom de l'imprimante. Le plus précis d'abord.
@@ -136,25 +126,21 @@ inline ApsModeleDevine apslicer_modele_devine(const Preset& preset, const Pointf
     double          ecart    = 1e30;
     for (const auto& [score, m] : candidats) {
         if (score < meilleur) break; // un nom moins précis ne passe qu'à défaut d'un plus précis
-        try {
-            boost::property_tree::ptree pt;
-            boost::property_tree::read_json((profils / m->vendeur / m->fichier).string(), pt);
-            const std::string bm = pt.get<std::string>("bed_model", ""), bt = pt.get<std::string>("bed_texture", "");
-            boost::system::error_code ec;
-            const boost::filesystem::path stl = profils / m->vendeur / bm, tex = profils / m->vendeur / bt;
-            if (bm.empty() || !boost::filesystem::exists(stl, ec) || !taille_ok(stl.string())) continue;
-            const auto [sx, sy] = apslicer_taille_stl(stl.string());
-            const double e = std::abs(sx - lx) + std::abs(sy - ly);
-            if (meilleur == 0 || e < ecart) {
-                meilleur = score; ecart = e;
-                res.bed_model   = stl.string();
-                res.bed_texture = !bt.empty() && boost::filesystem::exists(tex, ec) ? tex.string() : std::string();
-            }
-        } catch (...) {}
+        const std::string stl = bundle->get_stl_model_for_printer_model(m->nom);
+        boost::system::error_code ec;
+        if (stl.empty() || !boost::filesystem::exists(stl, ec) || !taille_ok(stl)) continue;
+        const auto [sx, sy] = apslicer_taille_stl(stl);
+        const double e = std::abs(sx - lx) + std::abs(sy - ly);
+        if (meilleur == 0 || e < ecart) {
+            meilleur = score; ecart = e;
+            res.bed_model   = stl;
+            res.bed_texture = bundle->get_texture_for_printer_model(m->nom);
+        }
     }
     BOOST_LOG_TRIVIAL(info) << "APslicer plateau devine : \"" << preset.name << "\" " << lx << "x" << ly << " -> " << index.size() << " modeles, "
                             << candidats.size() << " candidats, plateau=\"" << res.bed_model << "\"";
-    return cache[cle_cache] = res;
+    if (!res.bed_model.empty()) cache[cle_cache] = res; // un échec n'est pas gardé (marques pas encore chargées)
+    return res;
 }
 
 } // namespace Slic3r::GUI

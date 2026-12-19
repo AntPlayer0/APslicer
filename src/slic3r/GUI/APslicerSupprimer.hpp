@@ -19,6 +19,7 @@
 #include "libslic3r/Preset.hpp"
 #include "libslic3r/PresetBundle.hpp"
 
+#include <algorithm>
 #include <string>
 #include <vector>
 
@@ -40,7 +41,13 @@ inline void apslicer_supprimer_imprimante()
     if (pr.vendor == nullptr) return;
     const std::string modele  = pr.config.opt_string("printer_model");
     const std::string variant = pr.config.opt_string("printer_variant");
-    const std::vector<Ops::ModelNozzles> enlever{{pr.vendor->id, modele, {variant}}};
+    // toutes les buses de ce modèle : sinon l'imprimante reste dans la liste avec une autre buse
+    std::vector<std::string> buses{variant};
+    for (const auto& m : pr.vendor->models)
+        if (m.id == modele)
+            for (const auto& v : m.variants)
+                if (std::find(buses.begin(), buses.end(), v.name) == buses.end()) buses.push_back(v.name);
+    const std::vector<Ops::ModelNozzles> enlever{{pr.vendor->id, modele, buses}};
     const Ops::InstallSet installe = Ops::installed_set();
     if (Ops::uninstall_refusal(installe, enlever)) {
         MessageDialog(wxGetApp().mainframe,
