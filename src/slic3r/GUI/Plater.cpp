@@ -2930,6 +2930,8 @@ Sidebar::Sidebar(Plater *parent)
         h_sizer_title->Add(aps_ajout_imprimante, 0, wxALIGN_CENTER | wxRIGHT, FromDIP(SidebarProps::WideSpacing())); // APslicer
         h_sizer_title->Add(p->m_printer_setting, 0, wxALIGN_CENTER);
         p->m_printer_setting->Hide(); // APslicer : remplacée par « + Ajouter »
+        p->m_printer_setting->SetMinSize(wxSize(0, 0)); // reste invisible même si quelque chose la réaffiche
+        p->m_printer_setting->Bind(wxEVT_SHOW, [b = p->m_printer_setting](wxShowEvent& e) { e.Skip(); if (e.IsShown()) b->CallAfter([b] { b->Hide(); }); });
         h_sizer_title->AddSpacer(FromDIP(SidebarProps::TitlebarMargin()));
         h_sizer_title->SetMinSize(-1, 3 * em);
 
@@ -3464,6 +3466,8 @@ Sidebar::Sidebar(Plater *parent)
 
     bSizer39->Add(set_btn, 0, wxALIGN_CENTER | wxLEFT, FromDIP(SidebarProps::WideSpacing()));
     set_btn->Hide(); // APslicer : remplacée par « + Filaments »
+    set_btn->SetMinSize(wxSize(0, 0)); // reste invisible même si quelque chose la réaffiche
+    set_btn->Bind(wxEVT_SHOW, [set_btn](wxShowEvent& e) { e.Skip(); if (e.IsShown()) set_btn->CallAfter([set_btn] { set_btn->Hide(); }); });
     bSizer39->AddSpacer(FromDIP(SidebarProps::TitlebarMargin()));
 
     // ---- Wrapper panel for collapse/expand of all filament content ----

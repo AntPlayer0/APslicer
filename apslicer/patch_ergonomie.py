@@ -89,6 +89,7 @@ def appliquer(patch):
     appliquer_contraste_texte(patch)
     appliquer_retours_sombre(patch)
     appliquer_plateau_devine(patch)
+    appliquer_menu_mode_visible(patch)
     patch('src/slic3r/GUI/GUI_Utils.hpp', [
         (": P(parent, id, title, pos, size, style, name)\n    {\n        int dpi = get_dpi_for_window(this);",
          ": P(parent, id, title, pos, size,\n"
@@ -907,9 +908,13 @@ def appliquer_retours_sombre(patch):
     # Barre de gauche : l'icône à deux traits fait la même chose que « + Ajouter » / « + Filaments » : cachée.
     patch('src/slic3r/GUI/Plater.cpp', [
         (re.compile(r'(        h_sizer_title->Add\(p->m_printer_setting, 0, wxALIGN_CENTER\);\n)(?!        p->m_printer_setting->Hide)'),
-         r'\1        p->m_printer_setting->Hide(); // APslicer : remplacée par « + Ajouter »\n'),
+         r'\1        p->m_printer_setting->Hide(); // APslicer : remplacée par « + Ajouter »\n'
+         r'        p->m_printer_setting->SetMinSize(wxSize(0, 0)); // reste invisible même si quelque chose la réaffiche\n'
+         r'        p->m_printer_setting->Bind(wxEVT_SHOW, [b = p->m_printer_setting](wxShowEvent& e) { e.Skip(); if (e.IsShown()) b->CallAfter([b] { b->Hide(); }); });\n'),
         (re.compile(r'(    bSizer39->Add\(set_btn, 0, wxALIGN_CENTER \| wxLEFT, FromDIP\(SidebarProps::WideSpacing\(\)\)\);\n)(?!    set_btn->Hide)'),
-         r'\1    set_btn->Hide(); // APslicer : remplacée par « + Filaments »\n'),
+         r'\1    set_btn->Hide(); // APslicer : remplacée par « + Filaments »\n'
+         r'    set_btn->SetMinSize(wxSize(0, 0)); // reste invisible même si quelque chose la réaffiche\n'
+         r'    set_btn->Bind(wxEVT_SHOW, [set_btn](wxShowEvent& e) { e.Skip(); if (e.IsShown()) set_btn->CallAfter([set_btn] { set_btn->Hide(); }); });\n'),
     ])
 
 
@@ -943,4 +948,21 @@ def appliquer_plateau_devine(patch):
             if (texture_filename.empty()) texture_filename = apslicer_modele_devine(*curr).bed_texture; // APslicer
         }
     }'''),
+    ])
+
+
+def appliquer_menu_mode_visible(patch):
+    # Le menu Simple / Avancé / Expert passe AVANT la recherche : dans la colonne étroite des réglages
+    # d'impression, la recherche se rétrécit au lieu de pousser le menu hors de la fenêtre.
+    patch('src/slic3r/GUI/Tab.cpp', [
+        (re.compile(r'(    m_top_sizer->Add\(m_btn_search       ,[^\n]*\n    m_top_sizer->Add\(m_search_item      ,[^\n]*\n)\n'
+                    r'(    \{ // APslicer : menu Simple / Avancé / Expert dans les trois onglets de réglages\n[\s\S]*?\n    \}\n)'),
+         lambda m: m.group(2) + '    // APslicer : recherche après le menu (elle se rétrécit si la place manque)\n'
+                   + m.group(1).replace('m_search_item      , 2,', 'm_search_item      , 1,')),
+    ])
+    # Réglages : le premier groupe commence à la hauteur de la première catégorie de gauche
+    # (sous la ligne « profil / enregistrer / recherche »).
+    patch('src/slic3r/GUI/ParamsPanel.cpp', [
+        ('apsl_row->Add( m_page_view, 1, wxEXPAND | wxTOP, FromDIP(12) ); // APslicer : moins collé en haut',
+         'apsl_row->Add( m_page_view, 1, wxEXPAND | wxTOP, 3 * em_unit(this) + 2 * FromDIP(SidebarProps::ContentMarginV()) + FromDIP(4) ); // APslicer : aligné sur la 1re catégorie'),
     ])
