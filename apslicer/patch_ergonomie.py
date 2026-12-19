@@ -12,6 +12,11 @@ FR = {
     "+ Add": "+ Ajouter",
     "Settings panel side": "Côté du panneau des réglages",
     "Add plate": "Ajouter une plaque",
+    "Touch mode": "Mode tactile",
+    "Automatic (tablet mode)": "Automatique (mode tablette)",
+    "Always": "Toujours",
+    "Never": "Jamais",
+    "Bigger toolbar icons on the plate, for fingers. Automatic: on when a hybrid PC switches to tablet mode.": "Icônes plus grandes sur le plateau, pour les doigts. Automatique : s'active quand un PC hybride passe en mode tablette.",
     "Rarely used setting: switch to Expert mode to see it.": "Réglage rarement utilisé : passe en mode Expert pour le voir.",
     "Tab bar position": "Position de la barre des onglets",
     "At the top": "En haut",
@@ -74,6 +79,7 @@ def appliquer(patch):
     appliquer_onglets_bas(patch)
     appliquer_reglages_rares(patch)
     appliquer_champs_larges(patch)
+    appliquer_mode_tactile(patch)
     patch('src/slic3r/GUI/GUI_Utils.hpp', [
         (": P(parent, id, title, pos, size, style, name)\n    {\n        int dpi = get_dpi_for_window(this);",
          ": P(parent, id, title, pos, size,\n"
@@ -776,4 +782,37 @@ def appliquer_champs_larges(patch):
     patch('src/slic3r/GUI/Field.cpp', [
         ('int Field::def_width()\t\t\t{ return 8; }', 'int Field::def_width()\t\t\t{ return 11; } // APslicer : avant 8'),
         ('int Field::def_width_wider()\t{ return 12; }', 'int Field::def_width_wider()\t{ return 18; } // APslicer : avant 12'),
+    ])
+
+
+def appliquer_mode_tactile(patch):
+    # C : mode tactile (PC hybrides Windows). Voir src/slic3r/GUI/APslicerTactile.hpp.
+    patch('src/slic3r/GUI/GUI_App.cpp', [
+        (re.compile(r'\A(?![\s\S]*#include "APslicerTactile\.hpp")([\s\S]*?#include "GUI_App\.hpp"\n)'),
+         lambda m: m.group(1) + '#include "APslicerTactile.hpp"\n'),
+        (re.compile(r'(float GUI_App::toolbar_icon_scale\(const bool is_limited/\* = false\*/\) const\n\{\n)(?!    // APslicer : mode tactile)'),
+         r'''\1    // APslicer : mode tactile → icônes 1,5 fois plus grandes (calculé à chaque affichage : suit le passage PC ↔ tablette)
+    const float aps_tactile = apslicer_mode_tactile(app_config) ? 1.5f : 1.f;
+'''),
+        ('''    if (auto_val.empty())
+        return icon_sc;
+
+    int int_val =  100;''', '''    if (auto_val.empty())
+        return icon_sc * aps_tactile;
+
+    int int_val =  100;'''),
+        ('''    return 0.01f * int_val * icon_sc;
+}
+
+void GUI_App::set_auto_toolbar_icon_scale''', '''    return 0.01f * int_val * icon_sc * aps_tactile;
+}
+
+void GUI_App::set_auto_toolbar_icon_scale'''),
+    ])
+    patch('src/slic3r/GUI/Operations/PreferenceOps.cpp', [
+        (re.compile(r'\A(?![\s\S]*"aps_tactile")([\s\S]*?    t\.choice\("aps_panneau"[^\n]*\n[^\n]*\n    table\.back\(\)\.restart_needed = true;\n)'),
+         r'''\1    // APslicer : mode tactile (PC hybrides)
+    t.choice("aps_tactile", L("Touch mode"), {{"auto", L("Automatic (tablet mode)")}, {"oui", L("Always")}, {"non", L("Never")}},
+             {L("Bigger toolbar icons on the plate, for fingers. Automatic: on when a hybrid PC switches to tablet mode.")});
+'''),
     ])

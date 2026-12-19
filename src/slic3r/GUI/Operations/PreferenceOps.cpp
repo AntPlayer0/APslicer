@@ -159,6 +159,9 @@ std::vector<Preference> build_table()
     t.choice("aps_panneau", L("Settings panel side"), {{"droite", L("Right side")}, {"gauche", L("Left side")}},
              {L("Side of the plater where the printer, filament and print settings panel is shown.")});
     table.back().restart_needed = true;
+    // APslicer : mode tactile (PC hybrides)
+    t.choice("aps_tactile", L("Touch mode"), {{"auto", L("Automatic (tablet mode)")}, {"oui", L("Always")}, {"non", L("Never")}},
+             {L("Bigger toolbar icons on the plate, for fingers. Automatic: on when a hybrid PC switches to tablet mode.")});
     // APslicer : barre des onglets en haut ou en bas de la fenêtre
     t.choice("aps_onglets", L("Tab bar position"), {{"haut", L("At the top")}, {"bas", L("At the bottom")}},
              {L("Where the bar with Prepare, Preview, Device… is shown.")});

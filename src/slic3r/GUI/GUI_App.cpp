@@ -12,6 +12,7 @@
 #include "libslic3r/Technologies.hpp"
 #include "libslic3r/Platform.hpp"
 #include "GUI_App.hpp"
+#include "APslicerTactile.hpp"
 #include "APslicerUrl.hpp"
 #include "APslicerMods.hpp"
 #include "BBLTopbar.hpp"
@@ -5137,6 +5138,8 @@ wxSize GUI_App::get_min_size() const
 
 float GUI_App::toolbar_icon_scale(const bool is_limited/* = false*/) const
 {
+    // APslicer : mode tactile → icônes 1,5 fois plus grandes (calculé à chaque affichage : suit le passage PC ↔ tablette)
+    const float aps_tactile = apslicer_mode_tactile(app_config) ? 1.5f : 1.f;
 #ifdef __APPLE__
     const float icon_sc = 1.0f; // for Retina display will be used its own scale
 #else
@@ -5148,7 +5151,7 @@ float GUI_App::toolbar_icon_scale(const bool is_limited/* = false*/) const
     const std::string& auto_val = app_config->get("toolkit_size");
 
     if (auto_val.empty())
-        return icon_sc;
+        return icon_sc * aps_tactile;
 
     int int_val =  100;
     // correct value in respect to toolkit_size
@@ -5157,7 +5160,7 @@ float GUI_App::toolbar_icon_scale(const bool is_limited/* = false*/) const
     if (is_limited && int_val < 50)
         int_val = 50;
 
-    return 0.01f * int_val * icon_sc;
+    return 0.01f * int_val * icon_sc * aps_tactile;
 }
 
 void GUI_App::set_auto_toolbar_icon_scale(float scale) const
