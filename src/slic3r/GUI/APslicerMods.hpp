@@ -65,7 +65,7 @@ inline std::vector<ApslicerQuestion> apslicer_questions()
          {_L("Original (unchanged)"), _L("Linear rails"), _L("Reinforced frame"), _L("Linear rails and reinforced frame"), _L("Other")}, &ApslicerMods::motion, &ApslicerMods::motion_txt},
         {_L("Levelling probe"), _L("A probe (BLTouch, CR Touch…) measures the bed before each print."),
          {_L("Original (unchanged)"), _L("Added (BLTouch, CR Touch…)"), _L("Other")}, &ApslicerMods::probe, &ApslicerMods::probe_txt},
-        {_L("Nozzle diameter"), _L("Layer heights follow the nozzle: from 20 % to 75 % of its diameter."),
+        {_L("Nozzle diameter"), _L("Layer heights follow the nozzle: from 20 to 75 percent of its diameter."),
          {_L("Original (unchanged)"), "0.2", "0.25", "0.3", "0.4", "0.5", "0.6", "0.8", "1.0"}, &ApslicerMods::nozzle, nullptr},
         {_L("Start and end G-code"),
          _L("The commands sent before and after each print. If you changed them on your printer, or if the print does not start, choose the universal start: it works on every firmware, without macros."),

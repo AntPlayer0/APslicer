@@ -109,7 +109,7 @@ static json guide_strings()
         {"aps_probe_help", _u8L("A probe (BLTouch, CR Touch…) measures the bed before each print.")},
         {"aps_added", _u8L("Added")},
         {"aps_nozzle", _u8L("Nozzle diameter")},
-        {"aps_nozzle_help", _u8L("Layer heights follow the nozzle: from 25 % to 75 % of its diameter.")},
+        {"aps_nozzle_help", _u8L("Layer heights follow the nozzle: from 25 to 75 percent of its diameter.")},
         // TRN %s are the step number and the number of steps
         {"aps_step", _u8L("Step %s of %s")},
         {"aps_other", _u8L("Other")},
@@ -130,7 +130,7 @@ static json guide_strings()
         {"aps_frame", _u8L("Reinforced frame")},
         {"aps_rails_frame", _u8L("Linear rails and reinforced frame")},
         {"aps_probe_added", _u8L("Added (BLTouch, CR Touch…)")},
-        {"aps_nozzle_help2", _u8L("Layer heights follow the nozzle: from 20 % to 75 % of its diameter.")},
+        {"aps_nozzle_help2", _u8L("Layer heights follow the nozzle: from 20 to 75 percent of its diameter.")},
         {"aps_gcode", _u8L("Start and end G-code")},
         {"aps_gcode_help", _u8L("The commands sent before and after each print. If you changed them on your printer, or if the print does not start, choose the universal start: it works on every firmware, without macros.")},
         {"aps_gcode_universal", _u8L("Universal start and end (no macro needed)")},

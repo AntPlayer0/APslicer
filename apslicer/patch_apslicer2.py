@@ -34,7 +34,7 @@ FR = {
     'Reinforced frame': 'Châssis renforcé',
     'Linear rails and reinforced frame': 'Rails linéaires et châssis renforcé',
     'Added (BLTouch, CR Touch…)': 'Ajouté (BLTouch, CR Touch…)',
-    'Layer heights follow the nozzle: from 20 % to 75 % of its diameter.': 'Les hauteurs de couche suivent la buse : de 20 % à 75 % de son diamètre.',
+    'Layer heights follow the nozzle: from 20 to 75 percent of its diameter.': 'Les hauteurs de couche suivent la buse : de 20 % à 75 % de son diamètre.',
     'Anything else?': 'Autre chose ?',
     "Optional: other modifications or exact part references. They are saved in the printer's notes.": "Facultatif : autres modifications ou références exactes des pièces. Elles sont gardées dans les notes de l'imprimante.",
     'Details or exact reference (optional, for "Other"):': 'Précision ou référence exacte (facultatif, pour « Autre ») :',
@@ -54,7 +54,7 @@ FR = {
     "The program inside the printer's board. Klipper also needs a small computer (Raspberry Pi, Sonic Pad…).": "Le programme dans la carte de l'imprimante. Klipper a aussi besoin d'un petit ordinateur (Raspberry Pi, Sonic Pad…).",
     'Levelling probe': 'Palpeur de nivellement',
     'A probe (BLTouch, CR Touch…) measures the bed before each print.': 'Un palpeur (BLTouch, CR Touch…) mesure le plateau avant chaque impression.',
-    'Layer heights follow the nozzle: from 25 % to 75 % of its diameter.': 'La hauteur de couche suit la buse : de 25 % à 75 % de son diamètre.',
+    'Layer heights follow the nozzle: from 25 to 75 percent of its diameter.': 'La hauteur de couche suit la buse : de 25 % à 75 % de son diamètre.',
     'Summary': 'Résumé',
     'Step %1% of %2%': 'Étape %1% sur %2%',
     'Nozzle diameter: %1% mm': 'Diamètre de buse : %1% mm',
@@ -496,7 +496,7 @@ def appliquer(patch):
          r'        {"aps_probe_help", _u8L("A probe (BLTouch, CR Touch…) measures the bed before each print.")},\n'
          r'        {"aps_added", _u8L("Added")},\n'
          r'        {"aps_nozzle", _u8L("Nozzle diameter")},\n'
-         r'        {"aps_nozzle_help", _u8L("Layer heights follow the nozzle: from 25 % to 75 % of its diameter.")},\n'
+         r'        {"aps_nozzle_help", _u8L("Layer heights follow the nozzle: from 25 to 75 percent of its diameter.")},\n'
          r'        // TRN %s are the step number and the number of steps\n'
          r'        {"aps_step", _u8L("Step %s of %s")},\n'),
         (re.compile(r'\A(?![\s\S]*strCmd == "apslicer_mods")([\s\S]*?)(        else if \(strCmd == "save_stealth_mode"\) \{\n)'),
@@ -558,7 +558,7 @@ def appliquer(patch):
          r'        {"aps_frame", _u8L("Reinforced frame")},\n'
          r'        {"aps_rails_frame", _u8L("Linear rails and reinforced frame")},\n'
          r'        {"aps_probe_added", _u8L("Added (BLTouch, CR Touch…)")},\n'
-         r'        {"aps_nozzle_help2", _u8L("Layer heights follow the nozzle: from 20 % to 75 % of its diameter.")},\n'
+         r'        {"aps_nozzle_help2", _u8L("Layer heights follow the nozzle: from 20 to 75 percent of its diameter.")},\n'
          r'        {"aps_notes_title", _u8L("Anything else?")},\n'
          r'        {"aps_notes_help", _u8L("Optional: other modifications or exact part references. They are saved in the printer\'s notes.")},\n'),
     ])

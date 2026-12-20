@@ -1278,7 +1278,7 @@ def appliquer_question_gcode(patch):
          r'\1                        m.gcode = c.value("gcode", 0); // APslicer : G-code d\'origine, universel ou le mien\n'),
     ])
     patch('src/slic3r/GUI/WebGuideDialog.cpp', [
-        (re.compile(r'(        \{"aps_nozzle_help2", _u8L\("Layer heights follow the nozzle: from 20 % to 75 % of its diameter\."\)\},\n)(?!        \{"aps_gcode")'),
+        (re.compile(r'(        \{"aps_nozzle_help2", _u8L\("Layer heights follow the nozzle: from 20 to 75 percent of its diameter\."\)\},\n)(?!        \{"aps_gcode")'),
          r'''\1        {"aps_gcode", _u8L("Start and end G-code")},
         {"aps_gcode_help", _u8L("The commands sent before and after each print. If you changed them on your printer, or if the print does not start, choose the universal start: it works on every firmware, without macros.")},
         {"aps_gcode_universal", _u8L("Universal start and end (no macro needed)")},
