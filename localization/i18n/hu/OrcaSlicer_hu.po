@@ -475,8 +475,9 @@ msgstr "Ecset mérete"
 msgid "Smart fill angle"
 msgstr "Okos kitöltési szög"
 
+# AI Translated
 msgid "Plane offset"
-msgstr ""
+msgstr "Sík eltolása"
 
 msgid "Gap area"
 msgstr "Rés területe"
@@ -666,14 +667,16 @@ msgstr "Kilépés a barázdált felület festő módjából"
 msgid "Paint-on fuzzy skin editing"
 msgstr "Festett barázdált felület szerkesztése"
 
+# AI Translated
 msgid "Painted modifier"
-msgstr ""
+msgstr "Festett módosító"
 
 msgid "Modifier"
 msgstr "Módosító"
 
+# AI Translated
 msgid "New painted modifier"
-msgstr ""
+msgstr "Új festett módosító"
 
 #. TRN - Input label. Be short as possible
 #. Size in emboss direction
@@ -681,31 +684,41 @@ msgstr ""
 msgid "Depth"
 msgstr "Mélység"
 
+# AI Translated
 msgid ""
 "How far the painted area reaches into the part, measured from the painted surface.\n"
 "0 reaches across the whole part, up to the nearest unpainted surface."
 msgstr ""
+"Milyen mélyre ér a festett terület a tárgyba, a festett felülettől mérve.\n"
+"0 esetén az egész tárgyon átér, a legközelebbi festetlen felületig."
 
+# AI Translated
 msgid "The part this modifier was painted on has been removed."
-msgstr ""
+msgstr "Az a tárgy, amelyre ezt a módosítót festették, el lett távolítva."
 
+# AI Translated
 msgid "Paint the modifier area"
-msgstr ""
+msgstr "A módosító területének festése"
 
+# AI Translated
 msgid "Erase the modifier area"
-msgstr ""
+msgstr "A módosító területének törlése"
 
+# AI Translated
 msgid "Change painted modifier depth"
-msgstr ""
+msgstr "Festett módosító mélységének módosítása"
 
+# AI Translated
 msgid "Entering painted modifier"
-msgstr ""
+msgstr "Belépés a festett módosító módba"
 
+# AI Translated
 msgid "Leaving painted modifier"
-msgstr ""
+msgstr "Kilépés a festett módosító módból"
 
+# AI Translated
 msgid "Painted modifier editing"
-msgstr ""
+msgstr "Festett módosító szerkesztése"
 
 msgid "Move"
 msgstr "Mozgatás"
@@ -735,9 +748,10 @@ msgstr "Gizmo-Átméretezés"
 msgid "Error: Please close all toolbar menus first"
 msgstr "Hiba: Kérlek, először zárd be az összes eszköztár menüt"
 
+# AI Translated
 msgctxt "Paint stroke direction"
 msgid "Free"
-msgstr ""
+msgstr "Szabad"
 
 msgid "Vertical"
 msgstr "Függőleges"
@@ -745,41 +759,52 @@ msgstr "Függőleges"
 msgid "Horizontal"
 msgstr "Vízszintes"
 
+# AI Translated
 msgid "Free: paint in any direction."
-msgstr ""
+msgstr "Szabad: festés bármely irányban."
 
+# AI Translated
 msgid "Vertical: keep the stroke on a vertical line."
-msgstr ""
+msgstr "Függőleges: a vonás egy függőleges vonalon marad."
 
+# AI Translated
 msgid "Horizontal: keep the stroke on a horizontal line."
-msgstr ""
+msgstr "Vízszintes: a vonás egy vízszintes vonalon marad."
 
+# AI Translated
 msgctxt "Fill mode"
 msgid "Connected"
-msgstr ""
+msgstr "Összefüggő"
 
+# AI Translated
 msgctxt "Fill mode"
 msgid "Smart"
-msgstr ""
+msgstr "Okos"
 
+# AI Translated
 msgctxt "Fill mode"
 msgid "Planar"
-msgstr ""
+msgstr "Síkbeli"
 
+# AI Translated
 msgid "Connected: fill all connected faces with the same color as the clicked face, whatever the angle between them."
-msgstr ""
+msgstr "Összefüggő: az összes összefüggő felületet a kattintott felülettel azonos színnel tölti ki, a köztük lévő szögtől függetlenül."
 
+# AI Translated
 msgid "Smart: fill connected faces until the angle between them exceeds the threshold."
-msgstr ""
+msgstr "Okos: az összefüggő felületeket addig tölti ki, amíg a köztük lévő szög nem lépi túl a küszöbértéket."
 
+# AI Translated
 msgid "Planar: fill faces on the plane of the clicked face, or up to the plane offset away from it."
-msgstr ""
+msgstr "Síkbeli: a kattintott felület síkjában lévő felületeket tölti ki, vagy azokat, amelyek legfeljebb a sík eltolásának távolságára vannak tőle."
 
+# AI Translated
 msgid "Include connected faces"
-msgstr ""
+msgstr "Összefüggő felületek bevonása"
 
+# AI Translated
 msgid "Fill only the parallel faces connected to the clicked face, together with the faces between them and the parallel faces they enclose."
-msgstr ""
+msgstr "Csak a kattintott felülethez kapcsolódó párhuzamos felületeket tölti ki, a köztük lévő felületekkel és az általuk közrezárt párhuzamos felületekkel együtt."
 
 # AI Translated
 msgctxt "inches"
@@ -941,8 +966,9 @@ msgstr "A kijelölés mozgatása Z mentén úgy, hogy a legalacsonyabb pontja é
 msgid "Center"
 msgstr "Közép"
 
+# AI Translated
 msgid "Move the selection in X and Y to the center of the current plate, even if it is on another plate."
-msgstr ""
+msgstr "A kijelölést X és Y irányban az aktuális tálca közepére mozgatja, még ha másik tálcán van is."
 
 # AI Translated
 msgid "Absolute"
@@ -1171,9 +1197,10 @@ msgstr "Vágás után"
 msgid "Cut to parts"
 msgstr "Részekre darabolás"
 
+# AI Translated
 #. TRN: Part assignments are the upper/lower cut groups changed by right-clicking parts.
 msgid "Reset the cutting plane, remove connectors, and clear part assignments."
-msgstr ""
+msgstr "Visszaállítja a vágósíkot, eltávolítja a csatlakozókat, és törli a tárgyak hozzárendelését."
 
 # AI Translated
 msgid "Reset Cut"
@@ -1645,23 +1672,28 @@ msgstr "Sorköz visszaállítása"
 msgid "Distance between lines"
 msgstr "Sorok közötti távolság"
 
+# AI Translated
 #. TRN - Tooltip of the Curve and Radius rows while they are disabled. "Per glyph" is the label of the checkbox above them.
 msgid "Curve does not apply to letters placed one by one (Per glyph)."
-msgstr ""
+msgstr "A görbítés nem vonatkozik az egyenként elhelyezett betűkre (Karakterenként)."
 
+# AI Translated
 msgid "Bend the text along a circle. 0 keeps it straight, 100 closes it into a ring, negative values bend it the other way."
-msgstr ""
+msgstr "Kör mentén meghajlítja a szöveget. 0 esetén egyenes marad, 100 esetén gyűrűvé zárul, negatív értékek a másik irányba hajlítják."
 
+# AI Translated
 msgid "Revert the curve."
-msgstr ""
+msgstr "Görbítés visszaállítása."
 
+# AI Translated
 msgid "The radius of that circle. A negative radius bends the text the other way."
-msgstr ""
+msgstr "A kör sugara. Negatív sugár a másik irányba hajlítja a szöveget."
 
+# AI Translated
 #. TRN - %1% is a length with its unit, as "12.4 mm" or "0.49 in"
 #, boost-format
 msgid "The text does not fit on this circle. The smallest radius is %1%."
-msgstr ""
+msgstr "A szöveg nem fér el ezen a körön. A legkisebb sugár %1%."
 
 msgid "Undo boldness"
 msgstr "Félkövérség visszavonása"
@@ -1754,10 +1786,11 @@ msgstr "Karakterköz"
 msgid "Line gap"
 msgstr "Sorköz"
 
+# AI Translated
 #. TRN - Input label. Be short as possible
 #. How far the text is bent along a circle, from straight to a closed ring
 msgid "Curve"
-msgstr ""
+msgstr "Görbület"
 
 #. TRN - Input label. Be short as possible
 #. Radius of the circle the text is bent along
@@ -2272,15 +2305,18 @@ msgstr ""
 msgid "Open attachment"
 msgstr "Melléklet megnyitása"
 
+# AI Translated
 msgid "Free and open-source slicer for every FDM 3D printer: more than 2,500 printers and their filaments, ready to use."
-msgstr ""
+msgstr "Ingyenes, nyílt forráskódú szeletelő minden FDM 3D nyomtatóhoz: több mint 2500 nyomtató és filamentjeik, használatra készen."
 
+# AI Translated
 #, boost-format
 msgid "Based on %1%, itself based on Bambu Studio, PrusaSlicer and Slic3r by Alessandro Ranellucci and the RepRap community."
-msgstr ""
+msgstr "Alapja: %1%, amely maga a Bambu Studio, a PrusaSlicer és az Alessandro Ranellucci és a RepRap közösség által készített Slic3r alapján készült."
 
+# AI Translated
 msgid "Made by AntPlayer. Licensed under the GNU AGPLv3."
-msgstr ""
+msgstr "Készítette: AntPlayer. Licenc: GNU AGPLv3."
 
 msgid "Loading configuration"
 msgstr "Konfiguráció betöltése"
@@ -2854,8 +2890,9 @@ msgstr "Bővítményterminál"
 msgid "Changing application language"
 msgstr "Alkalmazás nyelvének megváltoztatása"
 
+# AI Translated
 msgid "Applying the colours"
-msgstr ""
+msgstr "Színek alkalmazása"
 
 msgid "The uploads are still ongoing"
 msgstr "Még folyamatban van a feltöltés"
@@ -2872,45 +2909,59 @@ msgstr "Válassz egy G-code fájlt:"
 msgid "Could not start URL download. Destination folder is not set. Please choose destination folder in Configuration Wizard."
 msgstr "Az URL letöltése nem indítható. A célmappa nincs beállítva. Válassz célmappát a Konfigurációs varázslóban."
 
+# AI Translated
 msgid "Choose where to save the backup of your settings"
-msgstr ""
+msgstr "Válaszd ki a beállítások biztonsági mentésének helyét"
 
+# AI Translated
 msgid "The backup could not be written in this folder."
-msgstr ""
+msgstr "A biztonsági mentést nem sikerült ebbe a mappába írni."
 
+# AI Translated
 msgid "Back up my settings"
-msgstr ""
+msgstr "Beállításaim biztonsági mentése"
 
+# AI Translated
 #. TRN %1% is the full path of the backup file.
 #, boost-format
 msgid ""
 "Your settings are saved in:\n"
 "%1%"
 msgstr ""
+"A beállításaid mentési helye:\n"
+"%1%"
 
+# AI Translated
 msgid "Do you want to save a backup of your printers, filaments, profiles and settings before updating? If something goes wrong, you can restore them with File > Import > Restore my settings."
-msgstr ""
+msgstr "Szeretnél frissítés előtt biztonsági mentést készíteni a nyomtatóidról, filamentjeidről, profiljaidról és beállításaidról? Ha valami elromlik, visszaállíthatod őket a Fájl > Importálás > Beállításaim visszaállítása menüponttal."
 
+# AI Translated
 msgid "Back up"
-msgstr ""
+msgstr "Biztonsági mentés"
 
+# AI Translated
 msgid "Update without backup"
-msgstr ""
+msgstr "Frissítés biztonsági mentés nélkül"
 
+# AI Translated
 msgid "Choose a backup of your settings"
-msgstr ""
+msgstr "Válaszd ki a beállítások biztonsági mentését"
 
+# AI Translated
 msgid "Your current printers, filaments, profiles and settings will be replaced by the backup. Continue?"
-msgstr ""
+msgstr "A jelenlegi nyomtatóidat, filamentjeidet, profiljaidat és beállításaidat felülírja a biztonsági mentés. Folytatod?"
 
+# AI Translated
 msgid "Restore my settings"
-msgstr ""
+msgstr "Beállításaim visszaállítása"
 
+# AI Translated
 msgid "The backup could not be restored."
-msgstr ""
+msgstr "A biztonsági mentést nem sikerült visszaállítani."
 
+# AI Translated
 msgid "Your settings are restored. APslicer will now close: start it again to use them."
-msgstr ""
+msgstr "A beállításaid visszaállítva. Az APslicer most bezárul: a használatukhoz indítsd el újra."
 
 msgid "Import File"
 msgstr "Fájl importálása"
@@ -3013,8 +3064,9 @@ msgstr "Támasz kényszerítő hozzáadása"
 msgid "Add Precise Seam"
 msgstr "Pontos varrat hozzáadása"
 
+# AI Translated
 msgid "Add Painted Modifier"
-msgstr ""
+msgstr "Festett módosító hozzáadása"
 
 msgid "Add text"
 msgstr "Szöveg hozzáadása"
@@ -3112,8 +3164,9 @@ msgstr "Javaslat"
 msgid "Text"
 msgstr "Szöveg"
 
+# AI Translated
 msgid "Add a modifier whose shape is painted on the part"
-msgstr ""
+msgstr "Olyan módosítót ad hozzá, amelynek alakját a tárgyra fested"
 
 msgid "Height Range Modifier"
 msgstr "Magasságtartomány módosító"
@@ -3372,14 +3425,17 @@ msgstr "Az objektum automatikus tájolása a nyomtatási minőség javítása é
 msgid "Paste Process Settings"
 msgstr "Folyamatbeállítások beillesztése"
 
+# AI Translated
 msgid "Edit Painting"
-msgstr ""
+msgstr "Festés szerkesztése"
 
+# AI Translated
 msgid "Paint the area of the selected painted modifier"
-msgstr ""
+msgstr "A kijelölt festett módosító területének festése"
 
+# AI Translated
 msgid "Delete the selected painted modifier"
-msgstr ""
+msgstr "A kijelölt festett módosító törlése"
 
 msgid "Edit"
 msgstr "Szerkesztés"
@@ -3465,14 +3521,17 @@ msgstr "Beillesztés vágólapról"
 msgid "Add plate"
 msgstr "Tálca hozzáadása"
 
+# AI Translated
 msgid "Add a new empty plate"
-msgstr ""
+msgstr "Új üres tálca hozzáadása"
 
 msgid "Slice plate"
 msgstr "Tálca szeletelése"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: different command (slice, not duplicate); only the shared words match
 msgid "Slice the current plate"
-msgstr ""
+msgstr "Az aktuális tálca szeletelése"
 
 msgid "Print settings"
 msgstr "Nyomtatási beállítások"
@@ -3822,12 +3881,14 @@ msgstr "Ha az első kiválasztott elem egy objektum, akkor a másodiknak is obje
 msgid "If the first selected item is a part, the second should be a part in the same object."
 msgstr "Ha az első kiválasztott elem egy tárgy, akkor a másodiknak is tárgynak kell lennie."
 
+# AI Translated
 #, boost-format
 msgid "Painted modifier %1%"
-msgstr ""
+msgstr "Festett módosító %1%"
 
+# AI Translated
 msgid "Add painted modifier"
-msgstr ""
+msgstr "Festett módosító hozzáadása"
 
 msgid "The type of the last solid object part cannot be changed."
 msgstr "Az utolsó tömör objektumrész típusa nem módosítható."
@@ -3838,8 +3899,9 @@ msgstr "Típus:"
 msgid "Choose part type"
 msgstr "Alkatrésztípus kiválasztása"
 
+# AI Translated
 msgid "A text or SVG part can only be a part, a negative part or a modifier."
-msgstr ""
+msgstr "Egy szöveg- vagy SVG-tárgy csak tárgy, negatív tárgy vagy módosító lehet."
 
 # AI Translated
 msgid "Instances to Separated Objects"
@@ -3883,28 +3945,33 @@ msgstr "A(z) \"%s\" rész hálója hibákat tartalmaz. Előbb javítsd ki."
 msgid "Change Filaments"
 msgstr "Filamentek cseréje"
 
+# AI Translated
 msgid "The project has no objects."
-msgstr ""
+msgstr "A projektben nincsenek objektumok."
 
+# AI Translated
 #. TRN %1% is the object index asked for, %2% the last object's.
 #, boost-format
 msgid "Object %1% does not exist: the project has objects 0 to %2%."
-msgstr ""
+msgstr "A(z) %1%. objektum nem létezik: a projekt objektumai 0-tól %2%-ig számozottak."
 
+# AI Translated
 #. TRN %1% is an object's index, %2% a plate's.
 #, boost-format
 msgid "Object %1% is not on plate %2%."
-msgstr ""
+msgstr "A(z) %1%. objektum nincs a(z) %2%. tálcán."
 
+# AI Translated
 #. TRN %1% is an object's index.
 #, boost-format
 msgid "The order names object %1% twice."
-msgstr ""
+msgstr "A sorrend kétszer tartalmazza a(z) %1%. objektumot."
 
+# AI Translated
 #. TRN %1% is a plate's index, %2% the indices of the objects left out, separated by commas.
 #, boost-format
 msgid "The order leaves out objects of plate %1%: %2%. Name each of its objects once."
-msgstr ""
+msgstr "A sorrendből kimaradnak a(z) %1%. tálca objektumai: %2%. Minden objektumát pontosan egyszer add meg."
 
 msgid "Additional process preset"
 msgstr "További folyamatbeállítások"
@@ -4357,11 +4424,13 @@ msgstr "Fejlesztői mód"
 msgid "Launch troubleshoot center"
 msgstr "Hibaelhárító központ megnyitása"
 
+# AI Translated
 msgid "Simple"
-msgstr ""
+msgstr "Egyszerű"
 
+# AI Translated
 msgid "Expert"
-msgstr ""
+msgstr "Szakértő"
 
 # AI Translated
 msgid "Set nozzle count"
@@ -4820,9 +4889,10 @@ msgstr "%s névjegye"
 msgid "Build %s"
 msgstr "Összeállítás: %s"
 
+# AI Translated
 #, boost-format
 msgid "APslicer is based on %1%, a free and open-source slicer. Thanks to its authors and contributors."
-msgstr ""
+msgstr "Az APslicer alapja a(z) %1%, egy ingyenes, nyílt forráskódú szeletelő. Köszönjük a szerzőinek és közreműködőinek."
 
 msgid "Open-source slicing stands on a tradition of collaboration and attribution. Slic3r, created by Alessandro Ranellucci and the RepRap community, laid the foundation. PrusaSlicer by Prusa Research built on that work, Bambu Studio forked from PrusaSlicer, and SuperSlicer extended it with community-driven enhancements. Each project carried the work of its predecessors forward, crediting those who came before."
 msgstr "A nyílt forráskódú szeletelés az együttműködés és a hozzárendelés hagyományán alapul. Az Alessandro Ranellucci és a RepRap közösség által létrehozott Slic3r lerakta az alapot. A Prusa Research által készített PrusaSlicer erre a munkára épült, a Bambu Studio a PrusaSlicerből született, a SuperSlicer pedig közösségvezérelt fejlesztésekkel bővítette ki. Mindegyik projekt az elődök munkáját vitte előre, elismerését fejezve ki az előbbieknek."
@@ -4833,8 +4903,9 @@ msgstr "Az APslicer ugyanebben a szellemben indult, a PrusaSlicer, a BambuStudio
 msgid "Today, OrcaSlicer is the most widely used and actively developed open-source slicer in the 3D printing community. Many of its innovations have been adopted by other slicers, making it a driving force for the entire industry."
 msgstr "Ma az APslicer a legszélesebb körben használt és legaktívabban fejlesztett nyílt forráskódú szeletelő a 3D nyomtatási közösségben. Sok újítását más szeletelők is átvették, így az egész iparág hajtóereje."
 
+# AI Translated
 msgid "Follow APslicer and its creator AntPlayer:"
-msgstr ""
+msgstr "Kövesd az APslicert és alkotóját, AntPlayert:"
 
 # AI Translated
 msgid "Copyright(C) 2026 OrcaSlicer Pte Ltd All Rights Reserved"
@@ -4874,219 +4945,273 @@ msgstr "Nyomtató (Web)"
 msgid "Multi-device"
 msgstr "Több eszköz"
 
+# AI Translated
 msgid "Replay files"
-msgstr ""
+msgstr "Visszajátszási fájlok"
 
+# AI Translated
 msgid "All files"
-msgstr ""
+msgstr "Minden fájl"
 
+# AI Translated
 msgid "Current plate"
-msgstr ""
+msgstr "Aktuális tálca"
 
+# AI Translated
 msgid "All plates"
-msgstr ""
+msgstr "Összes tálca"
 
+# AI Translated
 #. TRN %1% is a plate number, counted from 1.
 #, boost-format
 msgid "Plate %1%"
-msgstr ""
+msgstr "%1%. tálca"
 
+# AI Translated
 #. TRN A step that runs another replay; %1% is how many steps that replay has.
 #, boost-format
 msgid "A replay of %1% step"
 msgid_plural "A replay of %1% steps"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1% lépésből álló visszajátszás"
+msgstr[1] "%1% lépésből álló visszajátszás"
 
+# AI Translated
 #, boost-format
 msgid "Checks that %1% is %2%."
-msgstr ""
+msgstr "Ellenőrzi, hogy %1% értéke %2%."
 
+# AI Translated
 #, boost-format
 msgid "Checks that %1% is not %2%."
-msgstr ""
+msgstr "Ellenőrzi, hogy %1% értéke nem %2%."
 
+# AI Translated
 #, boost-format
 msgid "Checks that %1% is more than %2%."
-msgstr ""
+msgstr "Ellenőrzi, hogy %1% nagyobb-e, mint %2%."
 
+# AI Translated
 #, boost-format
 msgid "Checks that %1% is at least %2%."
-msgstr ""
+msgstr "Ellenőrzi, hogy %1% legalább %2%-e."
 
+# AI Translated
 #, boost-format
 msgid "Checks that %1% is less than %2%."
-msgstr ""
+msgstr "Ellenőrzi, hogy %1% kisebb-e, mint %2%."
 
+# AI Translated
 #, boost-format
 msgid "Checks that %1% is at most %2%."
-msgstr ""
+msgstr "Ellenőrzi, hogy %1% legfeljebb %2%-e."
 
+# AI Translated
 #, boost-format
 msgid "Checks that %1% contains %2%."
-msgstr ""
+msgstr "Ellenőrzi, hogy %1% tartalmazza-e ezt: %2%."
 
+# AI Translated
 #, boost-format
 msgid "Checks that %1% matches %2%."
-msgstr ""
+msgstr "Ellenőrzi, hogy %1% illeszkedik-e erre a mintára: %2%."
 
+# AI Translated
 #, boost-format
 msgid "Checks that %1% is missing."
-msgstr ""
+msgstr "Ellenőrzi, hogy %1% hiányzik-e."
 
+# AI Translated
 #, boost-format
 msgid "Checks that %1% is there."
-msgstr ""
+msgstr "Ellenőrzi, hogy %1% létezik-e."
 
+# AI Translated
 #, boost-format
 msgid "Checks that %1% is not empty."
-msgstr ""
+msgstr "Ellenőrzi, hogy %1% nem üres-e."
 
+# AI Translated
 #, boost-format
 msgid "Checks that %1% is empty."
-msgstr ""
+msgstr "Ellenőrzi, hogy %1% üres-e."
 
+# AI Translated
 #, boost-format
 msgid "The step finished, but %1% was missing."
-msgstr ""
+msgstr "A lépés befejeződött, de %1% hiányzott."
 
+# AI Translated
 #, boost-format
 msgid "The step finished, but %1% was there, which the replay did not expect."
-msgstr ""
+msgstr "A lépés befejeződött, de %1% létezett, amire a visszajátszás nem számított."
 
+# AI Translated
 #, boost-format
 msgid "The step finished, but %1% was %2%, not %3%."
-msgstr ""
+msgstr "A lépés befejeződött, de %1% értéke %2% volt, nem %3%."
 
+# AI Translated
 #, boost-format
 msgid "The step finished, but %1% was %2%, which the replay did not expect."
-msgstr ""
+msgstr "A lépés befejeződött, de %1% értéke %2% volt, amire a visszajátszás nem számított."
 
+# AI Translated
 #, boost-format
 msgid "The step finished, but %1% was %2%, not more than %3%."
-msgstr ""
+msgstr "A lépés befejeződött, de %1% értéke %2% volt, nem több, mint %3%."
 
+# AI Translated
 #, boost-format
 msgid "The step finished, but %1% was %2%, not at least %3%."
-msgstr ""
+msgstr "A lépés befejeződött, de %1% értéke %2% volt, nem legalább %3%."
 
+# AI Translated
 #, boost-format
 msgid "The step finished, but %1% was %2%, not less than %3%."
-msgstr ""
+msgstr "A lépés befejeződött, de %1% értéke %2% volt, nem kevesebb, mint %3%."
 
+# AI Translated
 #, boost-format
 msgid "The step finished, but %1% was %2%, not at most %3%."
-msgstr ""
+msgstr "A lépés befejeződött, de %1% értéke %2% volt, nem legfeljebb %3%."
 
+# AI Translated
 #, boost-format
 msgid "The step finished, but %1% was %2%, which does not contain %3%."
-msgstr ""
+msgstr "A lépés befejeződött, de %1% értéke %2% volt, amely nem tartalmazza ezt: %3%."
 
+# AI Translated
 #, boost-format
 msgid "The step finished, but %1% was %2%, which does not match %3%."
-msgstr ""
+msgstr "A lépés befejeződött, de %1% értéke %2% volt, amely nem illeszkedik erre a mintára: %3%."
 
+# AI Translated
 #, boost-format
 msgid "The step finished, but %1% was %2%, not empty."
-msgstr ""
+msgstr "A lépés befejeződött, de %1% értéke %2% volt, nem üres."
 
+# AI Translated
 #, boost-format
 msgid "The step finished, but %1% was empty."
-msgstr ""
+msgstr "A lépés befejeződött, de %1% üres volt."
 
+# AI Translated
 msgid "Writes a file"
-msgstr ""
+msgstr "Fájlt ír"
 
+# AI Translated
 msgid "Changes presets"
-msgstr ""
+msgstr "Módosítja a beállításokat"
 
+# AI Translated
 msgid "Replaces the project"
-msgstr ""
+msgstr "Lecseréli a projektet"
 
+# AI Translated
 msgid "Sends to a printer"
-msgstr ""
+msgstr "Nyomtatóra küld"
 
+# AI Translated
 msgid "Can run a program"
-msgstr ""
+msgstr "Programot futtathat"
 
+# AI Translated
 msgid "The script was stopped."
-msgstr ""
+msgstr "A szkript leállt."
 
+# AI Translated
 msgid "The script ran out of time."
-msgstr ""
+msgstr "A szkript futási ideje lejárt."
 
 msgid "Python is not available in this OrcaSlicer."
 msgstr "Python is not available in this APslicer."
 
+# AI Translated
 msgid "The script could not run."
-msgstr ""
+msgstr "A szkriptet nem sikerült futtatni."
 
+# AI Translated
 msgid "The script raised an exception."
-msgstr ""
+msgstr "A szkript kivételt váltott ki."
 
+# AI Translated
 msgid "Action Replay"
-msgstr ""
+msgstr "Művelet-visszajátszás"
 
+# AI Translated
 msgid "Open replay…"
-msgstr ""
+msgstr "Visszajátszás megnyitása…"
 
 msgid "Save"
 msgstr "Mentés"
 
+# AI Translated
 #. TRN Saves a new replay file: the button opens a file dialog.
 msgid "Save…"
-msgstr ""
+msgstr "Mentés…"
 
+# AI Translated
 msgid "Save as…"
-msgstr ""
+msgstr "Mentés másként…"
 
+# AI Translated
 #. TRN Shown for a moment after a replay file is saved.
 msgid "Saved"
-msgstr ""
+msgstr "Mentve"
 
+# AI Translated
 msgid "(edited)"
-msgstr ""
+msgstr "(módosítva)"
 
+# AI Translated
 #. TRN The name a new replay starts with, in the editor of the Action Replay window.
 msgid "Untitled replay"
-msgstr ""
+msgstr "Névtelen visszajátszás"
 
 # AI Translated
 msgid "Steps"
 msgstr "Lépések"
 
+# AI Translated
 msgid "Steps appear here as you write them."
-msgstr ""
+msgstr "A lépések itt jelennek meg, ahogy megírod őket."
 
+# AI Translated
 msgid "Replay file"
-msgstr ""
+msgstr "Visszajátszási fájl"
 
+# AI Translated
 msgid "Write a replay here, or open one."
-msgstr ""
+msgstr "Írj ide egy visszajátszást, vagy nyiss meg egyet."
 
 #. TRN The first comment line a new replay starts with. MCP is the protocol AI agents use to drive OrcaSlicer.
 msgid "A replay file runs OrcaSlicer's tools in order, the way an AI agent does through MCP."
 msgstr "A replay file runs APslicer's tools in order, the way an AI agent does through MCP."
 
+# AI Translated
 #. TRN A comment line a new replay starts with. "tool", "args" and "expect" are the file's keys and stay in English.
 msgid "Each step names a \"tool\" and its \"args\"; \"expect\" checks the result before the next step."
-msgstr ""
+msgstr "Minden lépés megad egy \"tool\" eszközt és annak \"args\" argumentumait; az \"expect\" a következő lépés előtt ellenőrzi az eredményt."
 
+# AI Translated
 #. TRN %s is the placeholder ${out_dir}, written as is in the replay file.
 #, c-format, boost-format
 msgid "%s is this run's output folder."
-msgstr ""
+msgstr "%s ennek a futtatásnak a kimeneti mappája."
 
+# AI Translated
 #. TRN The first %s is a key such as Ctrl+Space, the second one such as Ctrl+Enter.
 #, c-format, boost-format
 msgid "%s shows suggestions, %s replays the file."
-msgstr ""
+msgstr "%s: javaslatok megjelenítése, %s: a fájl visszajátszása."
 
+# AI Translated
 msgid "Replay"
-msgstr ""
+msgstr "Visszajátszás"
 
+# AI Translated
 msgid "Replay again"
-msgstr ""
+msgstr "Visszajátszás újra"
 
 msgid "Stop"
 msgstr "Állj"
@@ -5094,44 +5219,53 @@ msgstr "Állj"
 msgid "Close"
 msgstr "Bezárás"
 
+# AI Translated
 msgid "Open output folder"
-msgstr ""
+msgstr "Kimeneti mappa megnyitása"
 
+# AI Translated
 msgid "Run this step"
-msgstr ""
+msgstr "Lépés futtatása"
 
+# AI Translated
 msgid "Show raw result"
-msgstr ""
+msgstr "Nyers eredmény megjelenítése"
 
+# AI Translated
 msgid "Hide raw result"
-msgstr ""
+msgstr "Nyers eredmény elrejtése"
 
 # AI Translated
 msgid "Show in folder"
 msgstr "Megjelenítés mappában"
 
+# AI Translated
 msgid "Skipped"
-msgstr ""
+msgstr "Kihagyva"
 
+# AI Translated
 msgid "Checks the result"
-msgstr ""
+msgstr "Ellenőrzi az eredményt"
 
+# AI Translated
 #. TRN A duration; %s is a number of seconds such as 0.8.
 #. TRN A duration under a minute. %s is the seconds, with one decimal under ten.
 #. TRN A duration; %s is a number of seconds such as 0.8.
 #, c-format, boost-format
 msgid "%s s"
-msgstr ""
+msgstr "%s mp"
 
+# AI Translated
 #. TRN %s is the number of the step that is running.
 #, c-format, boost-format
 msgid "Running step %s"
-msgstr ""
+msgstr "%s. lépés fut"
 
+# AI Translated
 #. TRN The first %s is the number of the step that is running, the second how many steps there are.
 #, c-format, boost-format
 msgid "Running step %s of %s"
-msgstr ""
+msgstr "%s. lépés fut (összesen %s)"
 
 msgid "Don't use OrcaSlicer until the replay finishes."
 msgstr "Don't use APslicer until the replay finishes."
@@ -5139,23 +5273,28 @@ msgstr "Don't use APslicer until the replay finishes."
 msgid "OrcaSlicer is still starting…"
 msgstr "APslicer is still starting…"
 
+# AI Translated
 msgid "Open a replay file"
-msgstr ""
+msgstr "Visszajátszási fájl megnyitása"
 
+# AI Translated
 #, boost-format
 msgid "Can't read %1%."
-msgstr ""
+msgstr "Nem olvasható: %1%."
 
+# AI Translated
 #. TRN %1% is a file name.
 #, boost-format
 msgid "%1% is a Python script. Python scripts run in the Run Script panel."
-msgstr ""
+msgstr "A(z) %1% egy Python-szkript. A Python-szkriptek a Szkript futtatása panelen futnak."
 
+# AI Translated
 msgid "Open in Run Script"
-msgstr ""
+msgstr "Megnyitás a Szkript futtatásában"
 
+# AI Translated
 msgid "Save the replay file"
-msgstr ""
+msgstr "Visszajátszási fájl mentése"
 
 # AI Translated
 #, c-format, boost-format
@@ -5169,15 +5308,20 @@ msgstr ""
 msgid "Confirm Save As"
 msgstr "Mentés másként megerősítése"
 
+# AI Translated
 #, boost-format
 msgid "Can't save %1%."
-msgstr ""
+msgstr "Nem menthető: %1%."
 
+# AI Translated
 msgid ""
 "Save this replay file?\n"
 "If you don't, your changes are lost."
 msgstr ""
+"Mented ezt a visszajátszási fájlt?\n"
+"Ha nem, a módosításaid elvesznek."
 
+# AI Translated
 #. TRN %1% is a replay file's name.
 #. TRN %1% is a script's file name.
 #, boost-format
@@ -5185,6 +5329,8 @@ msgid ""
 "Save the changes to %1%?\n"
 "If you don't, your changes are lost."
 msgstr ""
+"Mented a(z) %1% módosításait?\n"
+"Ha nem, a módosításaid elvesznek."
 
 msgid "Don't save"
 msgstr "Ne mentsd"
@@ -5197,265 +5343,326 @@ msgstr "Replays can't run while APslicer is starting or closing."
 msgid "Step %1% uses a tool this version of OrcaSlicer doesn't have: %2%"
 msgstr "Step %1% uses a tool this version of APslicer doesn't have: %2%"
 
+# AI Translated
 #, boost-format
 msgid "%1% step"
 msgid_plural "%1% steps"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1% lépés"
+msgstr[1] "%1% lépés"
 
+# AI Translated
 msgid "The replay could not run."
-msgstr ""
+msgstr "A visszajátszást nem sikerült elindítani."
 
+# AI Translated
 msgid "This replay replaces the current project, which has unsaved changes. Save them before replaying it?"
-msgstr ""
+msgstr "Ez a visszajátszás lecseréli az aktuális projektet, amelyben nem mentett módosítások vannak. Mented őket a visszajátszás előtt?"
 
+# AI Translated
 #. TRN %1% is the step the run stopped at, %2% how many steps the replay has.
 msgid "Stopped."
-msgstr ""
+msgstr "Leállítva."
 
+# AI Translated
 #, boost-format
 msgid "The step didn't finish within %1% second."
 msgid_plural "The step didn't finish within %1% seconds."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "A lépés nem fejeződött be %1% másodpercen belül."
+msgstr[1] "A lépés nem fejeződött be %1% másodpercen belül."
 
+# AI Translated
 msgid "The step's result was not what the replay expected."
-msgstr ""
+msgstr "A lépés eredménye nem az volt, amire a visszajátszás számított."
 
+# AI Translated
 msgid "The replay's check of this step's result isn't valid."
-msgstr ""
+msgstr "A visszajátszás ellenőrzése ennek a lépésnek az eredményére érvénytelen."
 
+# AI Translated
 #. TRN %1% is a placeholder such as ${vars.model} that the replay uses.
 #, boost-format
 msgid "The replay refers to %1%, which has no value."
-msgstr ""
+msgstr "A visszajátszás a(z) %1% értékre hivatkozik, amelynek nincs értéke."
 
+# AI Translated
 #. TRN %1% is the number of the step that saves the job this step needs.
 #, boost-format
 msgid "This step needs the job saved by step %1%. Run that step first."
-msgstr ""
+msgstr "Ehhez a lépéshez a(z) %1%. lépés által mentett feladat kell. Először azt a lépést futtasd."
 
+# AI Translated
 msgid "This step needs a job that no step of this replay saves."
-msgstr ""
+msgstr "Ehhez a lépéshez olyan feladat kell, amelyet ennek a visszajátszásnak egyik lépése sem ment."
 
+# AI Translated
 msgid "This step failed."
-msgstr ""
+msgstr "Ez a lépés sikertelen."
 
+# AI Translated
 #. TRN %1% is how many more lines of a script's output there are.
 #, boost-format
 msgid "(%1% more line)"
 msgid_plural "(%1% more lines)"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "(még %1% sor)"
+msgstr[1] "(még %1% sor)"
 
+# AI Translated
 #. TRN %1% is the value a Python script returned, as JSON.
 #, boost-format
 msgid "Result: %1%"
-msgstr ""
+msgstr "Eredmény: %1%"
 
+# AI Translated
 #, boost-format
 msgid "%1% object"
 msgid_plural "%1% objects"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1% objektum"
+msgstr[1] "%1% objektum"
 
+# AI Translated
 #, boost-format
 msgid "%1% plate sliced"
 msgid_plural "%1% plates sliced"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1% tálca szeletelve"
+msgstr[1] "%1% tálca szeletelve"
 
+# AI Translated
 #, boost-format
 msgid "%1% plate did not slice"
 msgid_plural "%1% plates did not slice"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1% tálca szeletelése nem sikerült"
+msgstr[1] "%1% tálca szeletelése nem sikerült"
 
+# AI Translated
 #. TRN %1% is the number of the step of the nested replay that failed.
 #, boost-format
 msgid "The nested replay failed at step %1%."
-msgstr ""
+msgstr "A beágyazott visszajátszás a(z) %1%. lépésnél meghiúsult."
 
+# AI Translated
 #, boost-format
 msgid "Stopped at step %1% of %2%"
-msgstr ""
+msgstr "Leállítva a(z) %1%. lépésnél (összesen %2%)"
 
+# AI Translated
 #. TRN %1% is the step that failed, %2% how many steps the replay has.
 msgid "The step failed."
-msgstr ""
+msgstr "A lépés sikertelen."
 
+# AI Translated
 #, boost-format
 msgid "Failed at step %1% of %2%"
-msgstr ""
+msgstr "Hiba a(z) %1%. lépésnél (összesen %2%)"
 
+# AI Translated
 msgid "Finished, but a nested replay failed."
-msgstr ""
+msgstr "Befejeződött, de egy beágyazott visszajátszás meghiúsult."
 
+# AI Translated
 msgid "The step passed."
-msgstr ""
+msgstr "A lépés sikeres."
 
+# AI Translated
 #, boost-format
 msgid "Passed, %1% step in %2% s"
 msgid_plural "Passed, %1% steps in %2% s"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Sikeres, %1% lépés %2% mp alatt"
+msgstr[1] "Sikeres, %1% lépés %2% mp alatt"
 
+# AI Translated
 msgid "A replay is running. Stop it and close this window?"
-msgstr ""
+msgstr "Egy visszajátszás fut. Leállítod, és bezárod ezt az ablakot?"
 
+# AI Translated
 msgid "Agent Activity"
-msgstr ""
+msgstr "Ügynökök tevékenysége"
 
+# AI Translated
 #. TRN A button of the Agent Activity pane: it empties the list of calls.
 msgid "Clear list"
-msgstr ""
+msgstr "Lista törlése"
 
+# AI Translated
 #. TRN Agent Activity pane: show every call, reads included.
 msgid "Everything"
-msgstr ""
+msgstr "Minden"
 
 # AI Translated
 #. TRN Agent Activity pane: show only the calls that change something.
 msgid "Changes"
 msgstr "Változások"
 
+# AI Translated
 #. TRN Agent Activity pane: show only the calls that failed.
 msgid "Failures"
-msgstr ""
+msgstr "Hibák"
 
+# AI Translated
 #. TRN Agent Activity pane, before who made the calls listed, such as "Everyone" or "Claude Code".
 msgid "From:"
-msgstr ""
+msgstr "Forrás:"
 
+# AI Translated
 msgid "Everyone"
-msgstr ""
+msgstr "Mindenki"
 
+# AI Translated
 msgid "Find a call"
-msgstr ""
+msgstr "Hívás keresése"
 
+# AI Translated
 msgid "Calls from agents, Action Replay, Run Script and plugins appear here as they run."
-msgstr ""
+msgstr "Az ügynökök, a Művelet-visszajátszás, a Szkript futtatása és a bővítmények hívásai futás közben itt jelennek meg."
 
+# AI Translated
 msgid "No call matches."
-msgstr ""
+msgstr "Nincs egyező hívás."
 
+# AI Translated
 #. TRN Agent Activity pane, while a call runs. %s is who made it, such as "Claude Code" or "Action Replay".
 #, c-format, boost-format
 msgid "%s is working"
-msgstr ""
+msgstr "%s dolgozik"
 
+# AI Translated
 msgid "Nothing yet"
-msgstr ""
+msgstr "Még semmi"
 
+# AI Translated
 #. TRN Agent Activity pane: how many calls are listed. %s is the number.
 #, c-format, boost-format
 msgid "Calls: %s"
-msgstr ""
+msgstr "Hívások: %s"
 
+# AI Translated
 #. TRN Agent Activity pane: how many listed calls failed. %s is the number.
 #, c-format, boost-format
 msgid "Failed: %s"
-msgstr ""
+msgstr "Sikertelen: %s"
 
+# AI Translated
 #. TRN Agent Activity pane: a button that scrolls to calls that came while the person read further up. %s is their number.
 #, c-format, boost-format
 msgid "New calls: %s"
-msgstr ""
+msgstr "Új hívások: %s"
 
+# AI Translated
 #. TRN A duration of a minute or more: the minutes, then the seconds.
 #, c-format, boost-format
 msgid "%s min %s s"
-msgstr ""
+msgstr "%s perc %s mp"
 
+# AI Translated
 #. TRN Agent Activity pane, after a running call. %s is its job, such as "j4".
 #, c-format, boost-format
 msgid "running as job %s"
-msgstr ""
+msgstr "%s feladatként fut"
 
+# AI Translated
 msgid "A call that only reads"
-msgstr ""
+msgstr "Csak olvasó hívás"
 
+# AI Translated
 msgid "A call that changes something"
-msgstr ""
+msgstr "Valamit módosító hívás"
 
+# AI Translated
 msgid "A dialog a rule answered"
-msgstr ""
+msgstr "Szabály által megválaszolt párbeszédablak"
 
+# AI Translated
 msgid "Request"
-msgstr ""
+msgstr "Kérés"
 
+# AI Translated
 msgid "Response"
-msgstr ""
+msgstr "Válasz"
 
+# AI Translated
 msgid "Copy request"
-msgstr ""
+msgstr "Kérés másolása"
 
+# AI Translated
 msgid "Copy response"
-msgstr ""
+msgstr "Válasz másolása"
 
+# AI Translated
 msgid "Copied"
-msgstr ""
+msgstr "Másolva"
 
+# AI Translated
 #. TRN Agent Activity pane: a call that has no response yet.
 msgid "Nothing yet."
-msgstr ""
+msgstr "Még semmi."
 
+# AI Translated
 #. TRN Agent Activity pane: a request or response left out for its size. %s is its size in bytes.
 #, c-format, boost-format
 msgid "Too large to show here (%s bytes)."
-msgstr ""
+msgstr "Túl nagy ahhoz, hogy itt megjelenjen (%s bájt)."
 
+# AI Translated
 #. TRN Agent Activity pane, beside an agent's request. The first %s is the agent, such as "Claude Code"; the second the time.
 #, c-format, boost-format
 msgid "tools/call from %s at %s"
-msgstr ""
+msgstr "tools/call – küldő: %s, időpont: %s"
 
+# AI Translated
 #. TRN Agent Activity pane, beside an agent's request sent through tool_call (keep both names). The first %s is the agent; the second the time.
 #, c-format, boost-format
 msgid "tools/call from %s through tool_call, at %s"
-msgstr ""
+msgstr "tools/call – küldő: %s, tool_call útján, időpont: %s"
 
+# AI Translated
 #. TRN Agent Activity pane, beside a step's request. %s is the title of the run that made it, such as "Run a replay".
 #, c-format, boost-format
 msgid "made by %s"
-msgstr ""
+msgstr "létrehozta: %s"
 
+# AI Translated
 #. TRN Agent Activity pane, beside the code of a cell or console line. %s is the time.
 #, c-format, boost-format
 msgid "run in the Run Script panel at %s"
-msgstr ""
+msgstr "futtatva a Szkript futtatása panelen, időpont: %s"
 
+# AI Translated
 #. TRN Agent Activity pane, beside a request. %s is the time.
 #, c-format, boost-format
 msgid "sent at %s"
-msgstr ""
+msgstr "elküldve: %s"
 
+# AI Translated
 #. TRN Agent Activity pane, beside a response. %s is a duration.
 #, c-format, boost-format
 msgid "answered in %s"
-msgstr ""
+msgstr "válaszidő: %s"
 
+# AI Translated
 #. TRN Agent Activity pane, beside a response. The first %s is the job, such as "j4"; the second a duration.
 #, c-format, boost-format
 msgid "ran as job %s; finished after %s"
-msgstr ""
+msgstr "%s feladatként futott; befejeződött ennyi idő után: %s"
 
+# AI Translated
 #. TRN Agent Activity pane, while a call runs. %s is its job, such as "j4".
 #, c-format, boost-format
 msgid "running as job %s; no result yet"
-msgstr ""
+msgstr "%s feladatként fut; még nincs eredmény"
 
+# AI Translated
 msgid "waiting for the reply"
-msgstr ""
+msgstr "várakozás a válaszra"
 
+# AI Translated
 #. TRN Agent Activity pane, beside a failed call's response. %s is a duration.
 #, c-format, boost-format
 msgid "failed after %s"
-msgstr ""
+msgstr "sikertelen ennyi idő után: %s"
 
+# AI Translated
 #. TRN Agent Activity pane: a dialog an auto-answer rule answered.
 msgid "Dialog"
-msgstr ""
+msgstr "Párbeszédablak"
 
 msgid "Title"
 msgstr "Cím"
@@ -5463,83 +5670,101 @@ msgstr "Cím"
 msgid "Message"
 msgstr "Üzenet"
 
+# AI Translated
 #. TRN Agent Activity pane: the button an auto-answer rule pressed in a dialog.
 msgid "Pressed"
-msgstr ""
+msgstr "Megnyomva"
 
+# AI Translated
 #. TRN Agent Activity pane: the auto-answer rule that answered a dialog.
 msgid "Rule"
-msgstr ""
+msgstr "Szabály"
 
+# AI Translated
 #. TRN Agent Activity pane, beside a rule. The first %s is the number of the call that set it; the second its title.
 #, c-format, boost-format
 msgid "set by call %s, %s"
-msgstr ""
+msgstr "beállította a(z) %s. hívás: %s"
 
+# AI Translated
 msgid "Show that call"
-msgstr ""
+msgstr "Hívás megjelenítése"
 
+# AI Translated
 #. TRN Agent Activity pane, beside the rule that answered a dialog, when the call that set it isn't in the list.
 msgid "the call that set it isn't listed"
-msgstr ""
+msgstr "a beállító hívás nincs a listában"
 
+# AI Translated
 #. TRN Agent Activity pane: in place of a response that repeats an earlier call's result the pane can't mask.
 msgid "Can't be shown: it repeats a call whose record the pane no longer has."
-msgstr ""
+msgstr "Nem jeleníthető meg: egy olyan hívást ismétel, amelynek rekordja már nincs meg a panelen."
 
+# AI Translated
 #. TRN Agent Activity pane: an AI agent whose name the app doesn't know.
 msgid "Agent"
-msgstr ""
+msgstr "Ügynök"
 
 # AI Translated
 msgid "Run Script"
 msgstr "Szkript futtatása"
 
+# AI Translated
 #. TRN Agent Activity pane: a replay or script OrcaSlicer was started with (--run).
 msgid "Command line"
-msgstr ""
+msgstr "Parancssor"
 
+# AI Translated
 #. TRN Agent Activity pane: automation whose source the app doesn't know.
 msgid "Automation"
-msgstr ""
+msgstr "Automatizálás"
 
+# AI Translated
 #. TRN Agent Activity pane: the title of a step where an auto-answer rule answered a dialog.
 msgid "Answered a dialog"
-msgstr ""
+msgstr "Párbeszédablak megválaszolva"
 
+# AI Translated
 msgid "Run all"
-msgstr ""
+msgstr "Összes futtatása"
 
+# AI Translated
 #. TRN Agent Activity pane: the title of a step where a person ran a line in the Run Script panel's console.
 msgid "Run a console line"
-msgstr ""
+msgstr "Konzolsor futtatása"
 
+# AI Translated
 #. TRN Agent Activity pane: the title of a step where a person ran a cell in the Run Script panel.
 msgid "Run a cell"
-msgstr ""
+msgstr "Cella futtatása"
 
+# AI Translated
 #. TRN Agent Activity pane: the cell a person ran. %1% is the script's file name, %2% the cell's number, %3% its title.
 #, boost-format
 msgid "%1%, cell %2%"
-msgstr ""
+msgstr "%1%, %2%. cella"
 
+# AI Translated
 #, boost-format
 msgid "%1%, cell %2%: %3%"
-msgstr ""
+msgstr "%1%, %2%. cella: %3%"
 
+# AI Translated
 #. TRN Agent Activity pane: why a replay failed. %1% is the number of the step that failed, %2% that step's
 #. error, in English.
 #, boost-format
 msgid "Step %1% failed"
-msgstr ""
+msgstr "A(z) %1%. lépés sikertelen"
 
+# AI Translated
 #, boost-format
 msgid "Step %1% failed: %2%"
-msgstr ""
+msgstr "A(z) %1%. lépés sikertelen: %2%"
 
+# AI Translated
 #. TRN Agent Activity pane: a replay failed without saying which step.
 msgid "The replay failed."
-msgstr ""
+msgstr "A visszajátszás sikertelen."
 
 msgid "AMS Materials Setting"
 msgstr "AMS anyagok beállítása"
@@ -6074,8 +6299,9 @@ msgstr "Forma betöltése STL-ből..."
 msgid "Settings"
 msgstr "Beállítások"
 
+# AI Translated
 msgid "From asset pack..."
-msgstr ""
+msgstr "Erőforráscsomagból..."
 
 msgid "Remove"
 msgstr "Eltávolítás"
@@ -6113,8 +6339,9 @@ msgstr "No installed printer asset pack has a bed model (.stl). Subscribe to a R
 msgid "No installed printer asset pack has a bed texture (.png or .svg). Subscribe to a Resource printer assets plugin on Orca Cloud first."
 msgstr "No installed printer asset pack has a bed texture (.png or .svg). Subscribe to a Resource printer assets plugin on Cloud first."
 
+# AI Translated
 msgid "From asset pack"
-msgstr ""
+msgstr "Erőforráscsomagból"
 
 msgid "Bed Shape"
 msgstr "Asztal alakja"
@@ -6346,8 +6573,9 @@ msgstr "Kapcsold be az „Adaptív sűrűség (kísérleti)” beállítást „
 msgid "Select Gyroid infill with nonzero sparse infill density and disable adaptive density to use this setting."
 msgstr "A beállítás használatához válaszd a „Gyroid” kitöltési mintázatot nullánál nagyobb „Kitöltés sűrűsége” értékkel, és kapcsold ki az „Adaptív sűrűség (kísérleti)” beállítást."
 
+# AI Translated
 msgid "Select the Grid, Triangles, Tri-hexagon, Cubic, Quarter Cubic, Adaptive Cubic or Support Cubic sparse infill pattern with nonzero sparse infill density to use this setting."
-msgstr ""
+msgstr "A beállítás használatához válaszd a Rács, Háromszögek, Háromszögletű, Kockás, Negyed kocka, Adaptív kocka vagy Támasz kocka kitöltési mintázatot, nem nulla kitöltési sűrűséggel."
 
 # AI Translated
 msgid "The selected sparse infill pattern does not support multiline infill."
@@ -6397,8 +6625,9 @@ msgstr "Ehhez a beállításhoz felső héj szükséges, nullánál nagyobb „F
 msgid "Set bottom shell layers above zero to use this setting."
 msgstr "A beállítás használatához állítsd az „Alsó héj rétegek” értékét nullánál nagyobbra."
 
+# AI Translated
 msgid "Use nonzero sparse infill density and an infill pattern, multiline and strategy setting that support infill smoothing."
-msgstr ""
+msgstr "Használj nem nulla kitöltési sűrűséget, valamint olyan kitöltési mintázatot, többvonalas és stratégia-beállítást, amely támogatja a kitöltés simítását."
 
 # AI Translated
 msgid "Set top surface expansion above zero to use this setting."
@@ -6432,11 +6661,13 @@ msgstr "A „Felső héj vastagság” szerkesztéséhez kapcsold ki a „Spirá
 msgid "Disable spiral vase mode and set bottom shell layers above zero to edit bottom shell thickness."
 msgstr "Az „Alsó héj vastagság” szerkesztéséhez kapcsold ki a „Spirál (váza)” módot, és állítsd az „Alsó héj rétegek” értékét nullánál nagyobbra."
 
+# AI Translated
 msgid "Disable volumetric speeds to use this setting."
-msgstr ""
+msgstr "A beállítás használatához kapcsold ki a volumetrikus sebességeket."
 
+# AI Translated
 msgid "Enable volumetric speeds to use this setting."
-msgstr ""
+msgstr "A beállítás használatához kapcsold be a volumetrikus sebességeket."
 
 # AI Translated
 msgid "Set default acceleration above zero to edit acceleration for individual extrusion roles."
@@ -6702,8 +6933,9 @@ msgstr "A beállítás használatához válaszd a „Ciklikus” értéket a „
 msgid "Enable the prime tower and either disable purging in the prime tower or disable single extruder multimaterial mode."
 msgstr "Kapcsold be a törlőtornyot, és kapcsold ki vagy az „Öblítés a törlőtoronyban” lehetőséget, vagy az „Egyextruder Többanyag” módot."
 
+# AI Translated
 msgid "The Type 1 prime tower takes the prime volume from each filament, on its Multimaterial page."
-msgstr ""
+msgstr "Az 1. típusú törlőtorony az előkészítési mennyiséget az egyes filamentek Többanyagú nyomtatás oldaláról veszi."
 
 # AI Translated
 msgid "Enable the prime tower to use this setting."
@@ -7350,8 +7582,9 @@ msgstr "Érvénytelen minta. Használj N, N#K formátumot, vagy vesszővel elvá
 msgid "Invalid format. Expected vector format: \"%1%\""
 msgstr "Érvénytelen formátum. Elvárt vektor formátum: \"%1%\""
 
+# AI Translated
 msgid "The excluded bed area is invalid. It must be a simple, non-self-intersecting polygon."
-msgstr ""
+msgstr "Az asztal kizárási területe érvénytelen. Egyszerű, önmagát nem metsző sokszögnek kell lennie."
 
 # AI Translated
 msgid "System agents"
@@ -7782,15 +8015,17 @@ msgstr "Simítás"
 msgid "Keep min"
 msgstr "Maradjon min."
 
+# AI Translated
 #. TRN Variable layer height tool, checkbox shown with several objects selected: give each object its own
 #. layer heights instead of one profile they all share.
 msgid "Each object separately"
-msgstr ""
+msgstr "Minden objektum külön"
 
+# AI Translated
 #. TRN Variable layer height tool: each selected object has a layer height bar at the right edge of the 3D view.
 #. Painting over an object in the 3D view, or over its bar, edits the layer heights of that object.
 msgid "Paint over an object or its bar to edit its layers."
-msgstr ""
+msgstr "Egy objektum rétegeinek szerkesztéséhez fess az objektumra vagy a sávjára."
 
 msgid "Add detail"
 msgstr "Részlet hozzáadása"
@@ -7807,12 +8042,14 @@ msgstr "Simítás"
 msgid "Increase/decrease edit area"
 msgstr "Szerkesztési terület növelése/csökkentése"
 
+# AI Translated
 msgid "Increase/decrease edit area on the bar"
-msgstr ""
+msgstr "Szerkesztési terület növelése/csökkentése a sávon"
 
+# AI Translated
 #. TRN "Adaptive", "Smooth" and "Reset" are the buttons of the variable layer height tool.
 msgid "Variable layer height: only the three tallest selected objects have a bar. The others still take Adaptive, Smooth and Reset."
-msgstr ""
+msgstr "Változó rétegmagasság: csak a három legmagasabb kijelölt objektumnak van sávja. A többire továbbra is hat az Adaptív, a Sima és a Visszaállítás."
 
 msgid "Sequence"
 msgstr "Sorrend"
@@ -8003,8 +8240,9 @@ msgstr "Jobb"
 msgid "Split to objects"
 msgstr "Felosztás objektumokra"
 
+# AI Translated
 msgid "Delete all"
-msgstr ""
+msgstr "Összes törlése"
 
 msgid "Undo"
 msgstr "Visszavonás"
@@ -8113,19 +8351,23 @@ msgstr "Címkék"
 msgid "Center of mass"
 msgstr "Tömegközéppont"
 
+# AI Translated
 #. TRN View menu toggle: what the sliced preview draws while the camera or a slider is dragged.
 msgid "Solid model while dragging"
-msgstr ""
+msgstr "Tömör modell húzás közben"
 
+# AI Translated
 msgid "While you drag the camera or a preview slider, or zoom, the sliced objects are drawn as solid shapes. The full toolpaths return when you let go. A print made object by object, or one on a belt printer, keeps its full toolpaths."
-msgstr ""
+msgstr "Amíg a kamerát vagy egy előnézeti csúszkát húzod, vagy nagyítasz, a szeletelt objektumok tömör alakzatként jelennek meg. A teljes szerszámutak az elengedéskor visszatérnek. Az objektumonként készülő nyomtatás, illetve a szalagos nyomtatón készülő nyomtatás megtartja a teljes szerszámutakat."
 
+# AI Translated
 #. TRN View menu toggle: what the sliced preview draws while the camera or a slider is dragged.
 msgid "Shell only while dragging"
-msgstr ""
+msgstr "Csak héj húzás közben"
 
+# AI Translated
 msgid "While you drag the camera or a preview slider, or zoom, the toolpaths are drawn without the infill hidden under the walls. The full toolpaths return when you let go."
-msgstr ""
+msgstr "Amíg a kamerát vagy egy előnézeti csúszkát húzod, vagy nagyítasz, a szerszámutak a falak alatt rejtett kitöltés nélkül jelennek meg. A teljes szerszámutak az elengedéskor visszatérnek."
 
 # AI Translated
 msgid "Show raw G-code (belt only)"
@@ -8155,8 +8397,9 @@ msgstr "Középső kattintás az ikonon"
 msgid "Set viewing angle"
 msgstr "Nézési szög beállítása"
 
+# AI Translated
 msgid "Follow camera"
-msgstr ""
+msgstr "Kamera követése"
 
 msgid "Paint Toolbar"
 msgstr "Festés eszköztár"
@@ -8374,8 +8617,9 @@ msgstr "Nyomtatók"
 msgid "Project"
 msgstr "Projekt"
 
+# AI Translated
 msgid "Models"
-msgstr ""
+msgstr "Modellek"
 
 msgid "Yes"
 msgstr "Igen"
@@ -8427,11 +8671,13 @@ msgstr "Gyorsgombok listájának megjelenítése"
 msgid "Setup Wizard"
 msgstr "Beállítás varázsló"
 
+# AI Translated
 msgid "My printer is modified"
-msgstr ""
+msgstr "A nyomtatóm módosítva van"
 
+# AI Translated
 msgid "Tell APslicer what you changed on your printer"
-msgstr ""
+msgstr "Mondd el az APslicernek, mit módosítottál a nyomtatódon"
 
 msgid "Show Configuration Folder"
 msgstr "Konfigurációs mappa megjelenítése"
@@ -8455,41 +8701,53 @@ msgstr "3D jelenet teljesítménymérése"
 msgid "Measure how fast the 3D scene renders in Prepare and Preview"
 msgstr "Méri, milyen gyorsan jelenik meg a 3D jelenet az Előkészítés és az Előnézet fülön"
 
+# AI Translated
 msgid "Take Screenshot"
-msgstr ""
+msgstr "Képernyőkép készítése"
 
+# AI Translated
 msgid "Save a picture of the main window"
-msgstr ""
+msgstr "A főablak képének mentése"
 
+# AI Translated
 msgid "Start Recording"
-msgstr ""
+msgstr "Felvétel indítása"
 
+# AI Translated
 msgid "Record a video of the main window"
-msgstr ""
+msgstr "Videó rögzítése a főablakról"
 
+# AI Translated
 msgid "Stop Recording"
-msgstr ""
+msgstr "Felvétel leállítása"
 
+# AI Translated
 msgid "Stop the recording and save it"
-msgstr ""
+msgstr "A felvétel leállítása és mentése"
 
+# AI Translated
 msgid "Suggest an improvement to APslicer"
-msgstr ""
+msgstr "Fejlesztési javaslat az APslicerhez"
 
+# AI Translated
 msgid "Open the APslicer page where everyone can propose an idea, a change or a fix"
-msgstr ""
+msgstr "Megnyitja az APslicer oldalát, ahol bárki javasolhat ötletet, módosítást vagy javítást"
 
+# AI Translated
 msgid "Ask for a missing printer"
-msgstr ""
+msgstr "Hiányzó nyomtató kérése"
 
+# AI Translated
 msgid "Open the APslicer page to ask for a printer that is not in the list"
-msgstr ""
+msgstr "Megnyitja az APslicer oldalát, ahol kérhetsz egy olyan nyomtatót, amely nincs a listában"
 
+# AI Translated
 msgid "Report a problem"
-msgstr ""
+msgstr "Probléma bejelentése"
 
+# AI Translated
 msgid "Open the APslicer page to report a problem"
-msgstr ""
+msgstr "Megnyitja az APslicer oldalát, ahol bejelenthetsz egy problémát"
 
 msgid "Show Tip of the Day"
 msgstr "A nap tippjének megjelenítése"
@@ -8586,14 +8844,16 @@ msgstr "Konfigurációk importálása"
 msgid "Load configs"
 msgstr "Konfigurációk betöltése"
 
+# AI Translated
 msgid "Restore printers, filaments, profiles and settings from a backup"
-msgstr ""
+msgstr "Nyomtatók, filamentek, profilok és beállítások visszaállítása biztonsági mentésből"
 
 msgid "Import"
 msgstr "Importálás"
 
+# AI Translated
 msgid "Save printers, filaments, profiles and settings in one file"
-msgstr ""
+msgstr "Nyomtatók, filamentek, profilok és beállítások mentése egyetlen fájlba"
 
 msgid "Export all objects as one STL"
 msgstr "Az összes objektum exportálása egy STL-ként"
@@ -8639,11 +8899,13 @@ msgstr "Aktuális konfiguráció exportálása fájlokba"
 msgid "Export"
 msgstr "Exportálás"
 
+# AI Translated
 msgid "Show or hide the Run Script panel"
-msgstr ""
+msgstr "A Szkript futtatása panel megjelenítése vagy elrejtése"
 
+# AI Translated
 msgid "Open a replay file and replay its steps"
-msgstr ""
+msgstr "Visszajátszási fájl megnyitása és lépéseinek visszajátszása"
 
 msgid "Quit"
 msgstr "Kilépés"
@@ -8721,14 +8983,17 @@ msgstr "IDEX/IQEX szerszámfej megjelenítése"
 msgid "Show the IDEX/IQEX toolhead representation around each active nozzle in the G-code preview."
 msgstr "Megjeleníti az IDEX/IQEX szerszámfej ábrázolását minden aktív fúvóka körül a G-code előnézetben."
 
+# AI Translated
 msgid "Show or hide the Agent Activity pane, which lists what automation does in the app"
-msgstr ""
+msgstr "Az Ügynökök tevékenysége panel megjelenítése vagy elrejtése, amely azt mutatja, mit végez az automatizálás az alkalmazásban"
 
+# AI Translated
 msgid "Customize Toolbar..."
-msgstr ""
+msgstr "Eszköztár testreszabása..."
 
+# AI Translated
 msgid "Choose which toolbar icons are shown and in what order."
-msgstr ""
+msgstr "Válaszd ki, mely eszköztárikonok jelenjenek meg, és milyen sorrendben."
 
 msgid "Reset Window Layout"
 msgstr "Ablakelrendezés visszaállítása"
@@ -8913,15 +9178,18 @@ msgstr "Exportálás eredménye"
 msgid "Select profile to load:"
 msgstr "Válaszd ki a betölteni kívánt profilt:"
 
+# AI Translated
 msgid "Config files (*.json;*.zip;*.orca_printer;*.orca_bundle;*.orca_filament;*.ini;*.curaprofile)|*.json;*.zip;*.orca_printer;*.orca_bundle;*.orca_filament;*.ini;*.curaprofile"
-msgstr ""
+msgstr "Konfigurációs fájlok (*.json;*.zip;*.orca_printer;*.orca_bundle;*.orca_filament;*.ini;*.curaprofile)|*.json;*.zip;*.orca_printer;*.orca_bundle;*.orca_filament;*.ini;*.curaprofile"
 
+# AI Translated
 #, c-format, boost-format
 msgid "Settings converted from the other slicer: %d. Settings without an equivalent in APslicer, left out: %d. The original file is not changed."
-msgstr ""
+msgstr "Másik szeletelőből átalakított beállítások: %d. Kihagyott beállítások, amelyeknek nincs megfelelője az APslicerben: %d. Az eredeti fájl nem változik."
 
+# AI Translated
 msgid "Import from another slicer"
-msgstr ""
+msgstr "Importálás másik szeletelőből"
 
 #, c-format, boost-format
 msgid "There is %d config imported. (Only non-system and compatible configs)"
@@ -8936,11 +9204,12 @@ msgstr ""
 "\n"
 "Tipp: ellenőrizd, hogy a megfelelő nyomtató hozzá van adva a konfigurációk importálása előtt."
 
+# AI Translated
 #, boost-format
 msgid "%1% setting came from another slicer: it was attached to the closest APslicer preset for your printer, all its values are kept."
 msgid_plural "%1% settings came from another slicer: they were attached to the closest APslicer preset for your printer, all their values are kept."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1% beállítás másik szeletelőből származik: a nyomtatód legközelebbi APslicer-beállításához lett csatolva, minden értéke megmaradt."
+msgstr[1] "%1% beállítás másik szeletelőből származik: a nyomtatód legközelebbi APslicer-beállításához lett csatolva, minden értéke megmaradt."
 
 msgid "Import result"
 msgstr "Importálás eredménye"
@@ -8951,8 +9220,9 @@ msgstr "Hiányzik a fájl"
 msgid "The project is no longer available."
 msgstr "A projekt már nem elérhető."
 
+# AI Translated
 msgid "My printers"
-msgstr ""
+msgstr "Nyomtatóim"
 
 msgid ""
 "Do you want to synchronize your personal data from Orca Cloud?\n"
@@ -8970,31 +9240,37 @@ msgstr ""
 msgid "Synchronization"
 msgstr "Szinkronizálás"
 
+# AI Translated
 #. TRN %1% is the title of a command a person started, which ran on in the background.
 #, boost-format
 msgid "Finished: %1%"
-msgstr ""
+msgstr "Befejezve: %1%"
 
+# AI Translated
 #. TRN %1% is the title of a command a person started, which runs on in the background.
 #, boost-format
 msgid "Started: %1%"
-msgstr ""
+msgstr "Elindítva: %1%"
 
+# AI Translated
 msgid "Get app state"
-msgstr ""
+msgstr "Alkalmazás állapotának lekérése"
 
+# AI Translated
 msgid "Wait for a condition"
-msgstr ""
+msgstr "Várakozás egy feltételre"
 
+# AI Translated
 msgid "Read the log"
-msgstr ""
+msgstr "Napló olvasása"
 
 # AI Translated
 msgid "Commands"
 msgstr "Parancsok"
 
+# AI Translated
 msgid "Open a web page"
-msgstr ""
+msgstr "Weboldal megnyitása"
 
 # AI Translated
 msgid "Open Wiki"
@@ -9008,29 +9284,37 @@ msgstr "YouTube-csatorna megnyitása"
 msgid "Install Plugin"
 msgstr "Bővítmény telepítése"
 
+# AI Translated
 msgid "Read preferences"
-msgstr ""
+msgstr "Beállítások olvasása"
 
+# AI Translated
 msgid "Change preferences"
-msgstr ""
+msgstr "Beállítások módosítása"
 
+# AI Translated
 msgid "Cancel a job"
-msgstr ""
+msgstr "Feladat megszakítása"
 
+# AI Translated
 msgid "List more tools"
-msgstr ""
+msgstr "További eszközök listázása"
 
+# AI Translated
 msgid "Describe a tool"
-msgstr ""
+msgstr "Eszköz leírása"
 
+# AI Translated
 msgid "Call a tool or plugin operation"
-msgstr ""
+msgstr "Eszköz vagy bővítményművelet hívása"
 
+# AI Translated
 msgid "List Speed Dial actions"
-msgstr ""
+msgstr "A Gyorsindító műveleteinek listázása"
 
+# AI Translated
 msgid "Run a Speed Dial action"
-msgstr ""
+msgstr "Gyorsindító-művelet futtatása"
 
 # AI Translated
 msgid "Axis"
@@ -9188,37 +9472,45 @@ msgstr "A(z) '%s' változót nem sikerült eltávolítani (valószínűleg még 
 msgid "Commit to Plate"
 msgstr "Tálcára küldés"
 
+# AI Translated
 #. TRN Refusal of a Design tab tool picked for a selection its right-click menu item is greyed for (Constrain
 #. sketch with a face selected).
 msgid "This tool does not apply to what is selected"
-msgstr ""
+msgstr "Ez az eszköz nem alkalmazható a kijelölésre"
 
+# AI Translated
 #. TRN Refusal of a Design tab tool picked outside a sketch, when it is a sketch tool (a line, a rectangle).
 msgid "This tool works in a sketch: open a sketch first"
-msgstr ""
+msgstr "Ez az eszköz vázlatban működik: először nyiss meg egy vázlatot"
 
+# AI Translated
 #. TRN Refusal of a Design tab tool picked while a sketch is open, when it works on the model (Extrude, Shell).
 msgid "This tool works on the model: finish or cancel the sketch first"
-msgstr ""
+msgstr "Ez az eszköz a modellen dolgozik: először fejezd be vagy vesd el a vázlatot"
 
+# AI Translated
 #. TRN %1% is a filament slot number.
 #, boost-format
 msgid "Added filament slot %1%."
-msgstr ""
+msgstr "%1%. filament-férőhely hozzáadva."
 
+# AI Translated
 #. TRN %1% is a filament slot number.
 #, boost-format
 msgid "Deleted filament slot %1%."
-msgstr ""
+msgstr "%1%. filament-férőhely törölve."
 
+# AI Translated
 msgid "List the filaments"
-msgstr ""
+msgstr "Filamentek listázása"
 
+# AI Translated
 msgid "Add Filament Slot"
-msgstr ""
+msgstr "Filament-férőhely hozzáadása"
 
+# AI Translated
 msgid "Delete Filament Slot"
-msgstr ""
+msgstr "Filament-férőhely törlése"
 
 # AI Translated
 msgid "Add Mixed Filament"
@@ -9228,67 +9520,85 @@ msgstr "Kevert filament hozzáadása"
 msgid "Edit Mixed Filament"
 msgstr "Kevert filament szerkesztése"
 
+# AI Translated
 msgid "Set a filament's colour"
-msgstr ""
+msgstr "Filament színének beállítása"
 
+# AI Translated
 msgid "Set the flushing"
-msgstr ""
+msgstr "Öblítés beállítása"
 
 # AI Translated
 msgid "Synchronize Filament List from AMS"
 msgstr "Filamentlista szinkronizálása az AMS-ből"
 
+# AI Translated
 msgid "Install system filaments"
-msgstr ""
+msgstr "Rendszerfilamentek telepítése"
 
+# AI Translated
 msgid "Uninstall system filaments"
-msgstr ""
+msgstr "Rendszerfilamentek eltávolítása"
 
+# AI Translated
 msgid "List the widgets"
-msgstr ""
+msgstr "Vezérlők listázása"
 
+# AI Translated
 msgid "Click an element"
-msgstr ""
+msgstr "Kattintás egy elemre"
 
+# AI Translated
 msgid "Set a widget's value"
-msgstr ""
+msgstr "Vezérlő értékének beállítása"
 
+# AI Translated
 msgid "Press keys"
-msgstr ""
+msgstr "Billentyűk lenyomása"
 
+# AI Translated
 msgid "Mouse gesture on a 3D view or page element"
-msgstr ""
+msgstr "Egérmozdulat a 3D nézetben vagy egy oldalelemen"
 
+# AI Translated
 msgid "Load or save the open gizmo's SVG or texture file"
-msgstr ""
+msgstr "A megnyitott gizmo SVG- vagy textúrafájljának betöltése vagy mentése"
 
+# AI Translated
 msgid "Answer a dialog"
-msgstr ""
+msgstr "Párbeszédablak megválaszolása"
 
+# AI Translated
 msgid "Answer dialogs automatically"
-msgstr ""
+msgstr "Párbeszédablakok automatikus megválaszolása"
 
+# AI Translated
 msgid "Run JavaScript in a web view"
-msgstr ""
+msgstr "JavaScript futtatása webes nézetben"
 
+# AI Translated
 msgid "Add a primitive"
-msgstr ""
+msgstr "Primitív hozzáadása"
 
+# AI Translated
 msgid "Add a handy model"
-msgstr ""
+msgstr "Hasznos modell hozzáadása"
 
+# AI Translated
 msgid "Delete objects"
-msgstr ""
+msgstr "Objektumok törlése"
 
 # AI Translated
 msgid "Delete All Objects"
 msgstr "Összes objektum törlése"
 
+# AI Translated
 msgid "Set the number of instances"
-msgstr ""
+msgstr "Példányszám beállítása"
 
+# AI Translated
 msgid "Set Number of Instances"
-msgstr ""
+msgstr "Példányszám beállítása"
 
 # AI Translated
 msgid "Increase Instances"
@@ -9298,8 +9608,9 @@ msgstr "Példányszám növelése"
 msgid "Decrease Instances"
 msgstr "Példányszám csökkentése"
 
+# AI Translated
 msgid "Split an object"
-msgstr ""
+msgstr "Objektum felosztása"
 
 # AI Translated
 msgid "Split to Objects"
@@ -9309,27 +9620,33 @@ msgstr "Felosztás objektumokra"
 msgid "Split to Parts"
 msgstr "Felosztás tárgyakra"
 
+# AI Translated
 msgid "Order by Name"
-msgstr ""
+msgstr "Rendezés név szerint"
 
+# AI Translated
 msgid "Order by Filament"
-msgstr ""
+msgstr "Rendezés filament szerint"
 
+# AI Translated
 msgid "Order by Height"
-msgstr ""
+msgstr "Rendezés magasság szerint"
 
+# AI Translated
 msgid "Order by Size"
-msgstr ""
+msgstr "Rendezés méret szerint"
 
+# AI Translated
 msgid "Order objects"
-msgstr ""
+msgstr "Objektumok rendezése"
 
 # AI Translated
 msgid "Drop to Bed"
 msgstr "Asztalra ejtés"
 
+# AI Translated
 msgid "Mirror objects"
-msgstr ""
+msgstr "Objektumok tükrözése"
 
 # AI Translated
 msgid "Mirror X"
@@ -9355,23 +9672,29 @@ msgstr "Átméretezés a nyomtatótérhez"
 msgid "Auto-Orient"
 msgstr "Automatikus tájolás"
 
+# AI Translated
 msgid "Change Type to Part"
-msgstr ""
+msgstr "Típus módosítása tárgyra"
 
+# AI Translated
 msgid "Change Type to Negative Part"
-msgstr ""
+msgstr "Típus módosítása negatív tárgyra"
 
+# AI Translated
 msgid "Change Type to Modifier"
-msgstr ""
+msgstr "Típus módosítása módosítóra"
 
+# AI Translated
 msgid "Change Type to Support Blocker"
-msgstr ""
+msgstr "Típus módosítása támasz blokkolóra"
 
+# AI Translated
 msgid "Change Type to Support Enforcer"
-msgstr ""
+msgstr "Típus módosítása támasz kényszerítőre"
 
+# AI Translated
 msgid "Change Type to Precise Seam"
-msgstr ""
+msgstr "Típus módosítása pontos varratra"
 
 msgid "Change a part's type"
 msgstr ""

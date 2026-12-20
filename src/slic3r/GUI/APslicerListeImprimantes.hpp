@@ -129,7 +129,12 @@ private:
             const bool sel   = i == m_combo->GetSelection();
             auto*      ligne = new wxPanel(m_liste, wxID_ANY, wxDefaultPosition, wxSize(-1, haut));
             ligne->SetBackgroundColour(sel ? choisi : fond);
-            auto* nom = new wxStaticText(ligne, wxID_ANY, (sel ? wxString::FromUTF8("\xE2\x9C\x93 ") : wxString("   ")) + m_combo->GetString(i));
+            // Un nom long ne doit pas élargir le panneau ni déborder : il est coupé au milieu (« … »),
+            // ce qui garde la fin du nom (la buse), et le nom complet reste dans l'info-bulle.
+            auto* nom = new wxStaticText(ligne, wxID_ANY, (sel ? wxString::FromUTF8("\xE2\x9C\x93 ") : wxString("   ")) + m_combo->GetString(i),
+                                         wxDefaultPosition, wxDefaultSize, wxST_ELLIPSIZE_MIDDLE | wxST_NO_AUTORESIZE);
+            nom->SetMinSize(wxSize(FromDIP(40), -1));
+            nom->SetToolTip(m_combo->GetString(i));
             nom->SetFont(sel ? Label::Head_13 : Label::Body_13);
             nom->SetForegroundColour(sel && !sombre ? wxColour("#1E1E1E") : (sel ? *wxWHITE : texte));
             auto* hs = new wxBoxSizer(wxHORIZONTAL);

@@ -50,7 +50,14 @@ public:
             for (int k = 0; k < 2; ++k) {
                 const wxString libelle = mf->apslicer_libelle_bouton(k == 1);
                 const bool     actif   = mf->apslicer_bouton_actif(k == 1);
-                if (m_boutons[k]->GetLabel() != libelle) { m_boutons[k]->SetLabel(libelle); Layout(); }
+                if (m_boutons[k]->GetLabel() != libelle) {
+                    m_boutons[k]->SetLabel(libelle);
+                    // Un libellé long (certaines langues) ne doit pas élargir le panneau : le bouton
+                    // peut rétrécir, le texte est alors coupé (« … ») et l'info-bulle le montre en entier.
+                    m_boutons[k]->wxWindow::SetMinSize(wxSize(FromDIP(60), m_boutons[k]->GetMinSize().GetHeight()));
+                    m_boutons[k]->SetToolTip(libelle);
+                    Layout();
+                }
                 if (m_boutons[k]->IsEnabled() != actif) m_boutons[k]->Enable(actif);
             }
         });
