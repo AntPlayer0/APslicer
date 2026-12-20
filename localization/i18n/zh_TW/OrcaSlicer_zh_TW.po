@@ -14004,13 +14004,15 @@ msgstr "無法混合不同的線材類型"
 msgid "Give one ratio per filament, as percentages that add up to 100."
 msgstr "請為每種線材提供一個比例，以百分比表示，總和為 100。"
 
+# AI Translated
 msgid "No mixed filament was added."
-msgstr ""
+msgstr "未新增混合線材。"
 
+# AI Translated
 #. TRN %1% is a filament slot number.
 #, boost-format
 msgid "Filament slot %1% is not a mixed filament."
-msgstr ""
+msgstr "線材槽位 %1% 不是混合線材。"
 
 # AI Translated
 msgid "Connect a printer to synchronize the AMS filament list."
@@ -14039,87 +14041,110 @@ msgstr "列印裝置上的線材均為未知類型。請前往列印裝置螢幕
 msgid "The currently connected printer on the device page is not %s. Please switch to %s before syncing."
 msgstr "裝置頁面上目前連線的列印裝置不是 %s。請在同步前切換到 %s。"
 
+# AI Translated
 msgid "Map takes a project with objects on a plate; with none, the filament list is overwritten."
-msgstr ""
+msgstr "映射需要專案中有位於列印板上的物件；若沒有，線材清單將被覆寫。"
 
 msgid "There are no compatible filaments, and sync is not performed."
 msgstr "沒有任何相容的線材，同步操作未執行。"
 
+# AI Translated
 msgid "This printer has no print host. Set one in the printer's connection settings."
-msgstr ""
+msgstr "此列印裝置沒有列印主機。請在列印裝置的連線設定中設定。"
 
+# AI Translated
 msgid "Not every plate is sliced and ready to print. Slice all plates first."
-msgstr ""
+msgstr "並非所有列印板都已切片並可列印。請先切片所有列印板。"
 
+# AI Translated
 msgid "The plate is not sliced and ready to print. Slice it first."
-msgstr ""
+msgstr "該列印板尚未切片，無法列印。請先切片。"
 
+# AI Translated
 msgid "For this printer the Print button offers no action on all plates. Name one plate."
-msgstr ""
+msgstr "對於此列印裝置，「列印」按鈕不提供針對所有列印板的操作。請指定一個列印板。"
 
+# AI Translated
 msgid "This printer's kind of print host has no connection test."
-msgstr ""
+msgstr "此列印裝置所用類型的列印主機不支援連線測試。"
 
+# AI Translated
 msgid "No printer is connected. Connect one on the Device tab."
-msgstr ""
+msgstr "未連線列印裝置。請在「裝置」分頁中連線列印裝置。"
 
+# AI Translated
 #, boost-format
 msgid "The printer's state is %1%, in which its print cannot be paused."
-msgstr ""
+msgstr "列印裝置狀態為 %1%，此狀態下無法暫停列印。"
 
+# AI Translated
 #, boost-format
 msgid "The printer's state is %1%, in which no print is paused to resume."
-msgstr ""
+msgstr "列印裝置狀態為 %1%，此狀態下沒有可繼續的已暫停列印。"
 
+# AI Translated
 #, boost-format
 msgid "The printer's state is %1%, in which no print runs to stop."
-msgstr ""
+msgstr "列印裝置狀態為 %1%，此狀態下沒有可停止的列印。"
 
+# AI Translated
 msgid "The printer does not support this command."
-msgstr ""
+msgstr "列印裝置不支援此指令。"
 
+# AI Translated
 #, boost-format
 msgid "The command was not sent to the printer (error %1%)."
-msgstr ""
+msgstr "指令未傳送到列印裝置（錯誤 %1%）。"
 
+# AI Translated
 msgid "A cut object keeps its number of instances."
-msgstr ""
+msgstr "切割後的物件保持其實例數量。"
 
+# AI Translated
 msgid "The project has unsaved changes."
-msgstr ""
+msgstr "專案有未儲存的變更。"
 
+# AI Translated
 #. TRN %1% is a file's path inside a ZIP archive.
 #, boost-format
 msgid "The archive holds no model file %1%."
-msgstr ""
+msgstr "壓縮檔中沒有模型檔案 %1%。"
 
+# AI Translated
 #. TRN %1% is a file's path.
 #, boost-format
 msgid "%1% could not be read as a ZIP archive."
-msgstr ""
+msgstr "無法將 %1% 作為 ZIP 壓縮檔讀取。"
 
+# AI Translated
 msgid "Nothing was imported."
-msgstr ""
+msgstr "未匯入任何內容。"
 
+# AI Translated
 msgid "A project is saved without G-code, so its file name cannot end in .gcode.3mf. Export the sliced file instead."
-msgstr ""
+msgstr "專案儲存時不包含 G-code，因此其檔名不能以 .gcode.3mf 結尾。請改為匯出切片檔案。"
 
+# AI Translated
 msgid "The project was not saved."
-msgstr ""
+msgstr "專案未儲存。"
 
+# AI Translated
 msgid "Make every instance of the object printable first."
-msgstr ""
+msgstr "請先將該物件的所有實例設為可列印。"
 
+# AI Translated
 #. TRN %1% is an object's name.
 #, boost-format
 msgid "\"%1%\" has one instance, and an object keeps at least one."
-msgstr ""
+msgstr "「%1%」只有一個實例，而物件至少要保留一個實例。"
 
+# AI Translated
 msgid "The number of instances is a whole number from 1 to 1000."
-msgstr ""
+msgstr "實例數量為 1 到 1000 之間的整數。"
 
+# AI Translated
 msgid "Close the gizmo that is editing the object first."
-msgstr ""
+msgstr "請先關閉正在編輯該物件的工具。"
 
 msgctxt "Layers"
 msgid "Top"
@@ -14457,8 +14482,9 @@ msgctxt "IDEX/IQEX role"
 msgid "Span"
 msgstr "Span"
 
+# AI Translated
 msgid "Drives every sliced path. Always tool 1 — use Tool 1 Position above to choose which corner of the bed it occupies. It cannot be moved from the grid."
-msgstr ""
+msgstr "驅動所有切片路徑。始終為工具 1——使用上方的「工具 1 位置」選擇它佔用列印板的哪個角落。它不能在網格中移動。"
 
 # AI Translated
 msgid "Follows the Primary at the firmware level, printing the same paths offset into its own zone."
@@ -14657,23 +14683,28 @@ msgstr "有未設定的噴嘴類型。請在同步前設定所有擠出機的噴
 msgid "Sync extruder infomation"
 msgstr "同步擠出機資訊"
 
+# AI Translated
 msgid "Delete this printer"
-msgstr ""
+msgstr "刪除此列印裝置"
 
 msgid "Synchronize nozzle information and the number of AMS"
 msgstr "同步噴嘴資訊和 AMS 數量"
 
+# AI Translated
 msgid "+ Add"
-msgstr ""
+msgstr "+ 新增"
 
+# AI Translated
 msgid "Add another printer (brand and model)"
-msgstr ""
+msgstr "新增另一台列印裝置（品牌和型號）"
 
+# AI Translated
 msgid "+ Create"
-msgstr ""
+msgstr "+ 建立"
 
+# AI Translated
 msgid "Create a custom printer (your own settings)"
-msgstr ""
+msgstr "建立自訂列印裝置（您自己的設定）"
 
 # AI Translated
 msgid "Click to edit preset"
@@ -14707,11 +14738,13 @@ msgstr "刪除最後一個線材"
 msgid "Synchronize filament list from AMS"
 msgstr "從 AMS 同步線材清單"
 
+# AI Translated
 msgid "+ More filaments"
-msgstr ""
+msgstr "+ 更多線材"
 
+# AI Translated
 msgid "Add other filaments (brands and types)"
-msgstr ""
+msgstr "新增其他線材（品牌和類型）"
 
 msgid "Set filaments to use"
 msgstr "設定可選擇的線材"
@@ -14742,8 +14775,9 @@ msgstr "搜尋列印板、物件和零件。"
 msgid "Pellets"
 msgstr "顆粒"
 
+# AI Translated
 msgid "The settings of this printer come from a single source (firmware or web search). Check the bed size, the first layer and the retraction before a long print."
-msgstr ""
+msgstr "此列印裝置的設定來自單一來源（韌體或網路搜尋）。長時間列印前，請檢查列印板尺寸、首層和回抽。"
 
 # AI Translated
 msgid "Mixed filament has broken component references"
@@ -14759,8 +14793,9 @@ msgid "Remove %1% mixed filament?"
 msgid_plural "Remove all %1% mixed filaments?"
 msgstr[0] "要移除 %1% 個混合線材嗎？"
 
+# AI Translated
 msgid "Removing this filament will shift the tool numbers of later filament slots. Check that the filament assignments still match your printer's physical tools. Continue?"
-msgstr ""
+msgstr "移除此線材會使其後線材槽位的工具編號前移。請檢查線材分配是否仍與列印裝置的實際工具一致。是否繼續？"
 
 # AI Translated
 msgid "The target mixed filament uses this physical filament as a component. Merging will remove this physical filament and may invalidate the mixed filament. Continue?"
@@ -14991,8 +15026,9 @@ msgstr "要同步列印裝置資訊並自動切換預設嗎？"
 msgid "This project contains a model made in the Design tab and no other geometry. Enable \"CAD feature (experimental)\" in Preferences and restart to see and edit it; it is kept when the project is saved."
 msgstr "此專案包含一個在「設計」分頁中建立的模型，且沒有其他幾何。請在偏好設定中啟用「CAD 功能（實驗性）」並重新啟動，以檢視及編輯該模型；儲存專案時會保留該模型。"
 
+# AI Translated
 msgid "The invalid area has been removed, so please define it again using a valid polygon."
-msgstr ""
+msgstr "無效區域已被移除，請使用有效的多邊形重新定義。"
 
 # AI Translated
 msgid "Your object appears to be too large, do you want to scale it down to fit the print bed automatically?"
@@ -15120,9 +15156,10 @@ msgstr "無效資料"
 msgid "Slicing Canceled"
 msgstr "切片已取消"
 
+# AI Translated
 #, boost-format
 msgid "Filament %1%: this print needs %2% g, but only %3% g are left on the spool."
-msgstr ""
+msgstr "線材 %1%：此次列印需要 %2% g，但料盤上只剩 %3% g。"
 
 # AI Translated
 # Needs human review: Uses 熱床 (as in the existing 熱床溫度 label) instead of the glossary's 列印板 for 'bed'; confirm which the bed-temperature sense should use.
@@ -15399,9 +15436,10 @@ msgstr "作為專案開啟"
 msgid "Import geometry only"
 msgstr "僅匯入幾何資料"
 
+# AI Translated
 #, boost-format
 msgid "This project was made for another printer (%1%): only the parts were loaded, your printer and settings are kept."
-msgstr ""
+msgstr "此專案是為另一台列印裝置（%1%）製作的：僅載入了零件，您的列印裝置和設定保持不變。"
 
 msgid "Only one G-code file can be opened at a time."
 msgstr "只能同時開啟一個 G-code 檔案。"
@@ -15518,10 +15556,13 @@ msgstr ""
 "逐件列印：\n"
 "建議使用自動擺放避免列印時發生碰撞。"
 
+# AI Translated
 msgid ""
 "Arrange is not available when printing by object with a per-object skirt and Skirt minimum extrusion length is not zero.\n"
 "Please set Skirt minimum extrusion length to zero or change the print sequence or skirt type to use Arrange."
 msgstr ""
+"逐件列印且使用逐物件 Skirt 時，如果「Skirt 最小擠出長度」不為零，則無法使用「自動擺放」。\n"
+"請將「Skirt 最小擠出長度」設為零，或變更列印順序或 Skirt 類型，以使用「自動擺放」。"
 
 msgid "Send G-code"
 msgstr "傳送 G-code"
@@ -15641,10 +15682,11 @@ msgstr "三角形：%1%\n"
 msgid "Use \"Fix Model\" to repair the mesh."
 msgstr "使用「修復模型」來修復網格。"
 
+# AI Translated
 #. TRN %1%: plate number, %2%: filament number, %3%: filament preset name, %4%: build plate type, such as "Textured PEI Plate"
 #, boost-format
 msgid "Plate %1%: filament %2% (%3%) has a bed temperature of 0 on the %4%. Filament presets use 0 for plates that do not suit the filament; if you did not set it on purpose, choose another plate."
-msgstr ""
+msgstr "列印板 %1%：線材 %2%（%3%）在 %4% 上的熱床溫度為 0。線材預設對不適合該線材的列印板使用 0；如果不是您有意設定的，請選擇其他列印板。"
 
 #, c-format, boost-format
 msgid "Plate %d: %s is not suggested for use printing filament %s (%s). If you still want to do this print job, please set this filament's bed temperature to a number that is not zero."
@@ -15760,11 +15802,13 @@ msgstr "選擇下載資料夾"
 msgid "Another OrcaSlicer window is serving agents. This window takes over when it closes."
 msgstr "Another APslicer window is serving agents. This window takes over when it closes."
 
+# AI Translated
 msgid "Not running"
-msgstr ""
+msgstr "未執行"
 
+# AI Translated
 msgid "The port must be between 1024 and 65535"
-msgstr ""
+msgstr "連接埠必須介於 1024 和 65535 之間"
 
 msgid "The agent connects to the open OrcaSlicer while the MCP server is on. The setup holds the access token, so don't share it."
 msgstr "The agent connects to the open APslicer while the MCP server is on. The setup holds the access token, so don't share it."
@@ -15772,37 +15816,47 @@ msgstr "The agent connects to the open APslicer while the MCP server is on. The 
 msgid "The agent starts this copy of OrcaSlicer when it isn't open, so set the agent up again after OrcaSlicer moves."
 msgstr "The agent starts this copy of APslicer when it isn't open, so set the agent up again after APslicer moves."
 
+# AI Translated
 msgid "Run the copied command in a terminal, then start a new Claude Code session."
-msgstr ""
+msgstr "在終端機中執行複製的指令，然後啟動新的 Claude Code 工作階段。"
 
+# AI Translated
 msgid "Add the copied lines to config.toml in the .codex folder of your home folder, then start a new Codex session."
-msgstr ""
+msgstr "將複製的內容新增到主資料夾中 .codex 資料夾下的 config.toml，然後啟動新的 Codex 工作階段。"
 
+# AI Translated
 msgid "Add the copied setting to opencode.json in the .config/opencode folder of your home folder, then restart opencode."
-msgstr ""
+msgstr "將複製的設定新增到主資料夾中 .config/opencode 資料夾下的 opencode.json，然後重新啟動 opencode。"
 
+# AI Translated
 msgid "Add the copied entry to cordis.patch.yml in the .dsh folder of your home folder, then restart DeepSeek Harness."
-msgstr ""
+msgstr "將複製的項目新增到主資料夾中 .dsh 資料夾下的 cordis.patch.yml，然後重新啟動 DeepSeek Harness。"
 
+# AI Translated
 msgid "Other apps"
-msgstr ""
+msgstr "其他應用程式"
 
+# AI Translated
 msgid "Add the copied settings to the app's MCP configuration file. For an app that can't connect over HTTP, choose stdio."
-msgstr ""
+msgstr "將複製的設定新增到該應用程式的 MCP 設定檔中。對於無法透過 HTTP 連線的應用程式，請選擇 stdio。"
 
+# AI Translated
 #. TRN Preferences, after a setting that a command line option turned on until OrcaSlicer closes. The row
 #. shows the saved setting, which the option does not change.
 msgid "(on for this run by the command line)"
-msgstr ""
+msgstr "（本次執行由命令列開啟）"
 
+# AI Translated
 msgid "Unrestricted"
-msgstr ""
+msgstr "不受限制"
 
+# AI Translated
 msgid "Restricted"
-msgstr ""
+msgstr "受限制"
 
+# AI Translated
 msgid "Change"
-msgstr ""
+msgstr "變更"
 
 # AI Translated
 #, c-format, boost-format
@@ -15921,32 +15975,38 @@ msgstr "英制"
 msgid "Let AI agents such as Claude Code and Codex open and slice models, change settings and take screenshots while OrcaSlicer is open. Only programs on this computer can connect."
 msgstr "Let AI agents such as Claude Code and Codex open and slice models, change settings and take screenshots while APslicer is open. Only programs on this computer can connect."
 
+# AI Translated
 msgid "Toolbar"
-msgstr ""
+msgstr "工具列"
 
 msgid "Customize"
 msgstr "自訂"
 
+# AI Translated
 msgid "Server address"
-msgstr ""
+msgstr "伺服器位址"
 
+# AI Translated
 msgid "The address agents connect to over HTTP, with the access token."
-msgstr ""
+msgstr "代理程式透過 HTTP 連線時使用的位址，附帶存取權杖。"
 
+# AI Translated
 msgid "Connection type"
-msgstr ""
+msgstr "連線類型"
 
 msgid "How the agent you set up below connects to OrcaSlicer."
 msgstr "How the agent you set up below connects to APslicer."
 
+# AI Translated
 msgid "Add to an agent"
-msgstr ""
+msgstr "新增到代理程式"
 
 msgid "Copy the setup that connects the chosen agent to OrcaSlicer."
 msgstr "Copy the setup that connects the chosen agent to APslicer."
 
+# AI Translated
 msgid "Whether Python scripts are subject to the same permission checks as plugins, or bypass them."
-msgstr ""
+msgstr "Python 指令碼是像外掛一樣接受權限檢查，還是略過檢查。"
 
 msgid "File associations for the Microsoft Store version are managed by Windows Settings."
 msgstr "Microsoft Store 版本的檔案關聯由 Windows 設定管理。"
@@ -15957,20 +16017,25 @@ msgstr "開啟 Windows 預設應用程式設定"
 msgid "Associate web links to OrcaSlicer"
 msgstr "將網頁連結關聯到 APslicer"
 
+# AI Translated
 msgid "The configured outline color is invalid."
-msgstr ""
+msgstr "設定的輪廓線顏色無效。"
 
+# AI Translated
 msgid "Persistent color"
-msgstr ""
+msgstr "常駐顏色"
 
+# AI Translated
 msgid "Choose the color of the persistent outlines of unselected objects."
-msgstr ""
+msgstr "選擇未選取物件的常駐輪廓線顏色。"
 
+# AI Translated
 msgid "Selection color"
-msgstr ""
+msgstr "選取顏色"
 
+# AI Translated
 msgid "Choose the color of the outlines of selected objects."
-msgstr ""
+msgstr "選擇已選取物件的輪廓線顏色。"
 
 # AI Translated
 msgid "3D scene benchmark"
@@ -16225,8 +16290,9 @@ msgstr "線材 %d（混合）"
 msgid "%1% needs %2%, whose material will not be published."
 msgstr "%1% 需要 %2%，但其材料不會被發布。"
 
+# AI Translated
 msgid "To publish a mixed filament, publish every filament it uses."
-msgstr ""
+msgstr "要發布混合線材，請發布它所使用的每一種線材。"
 
 # AI Translated
 msgid "Publish anyway"
@@ -16257,23 +16323,28 @@ msgstr "完整發布"
 msgid "Embed the entire filament of this slot in the 3MF file"
 msgstr "將此槽位線材的完整設定內嵌到 3MF 檔案中"
 
+# AI Translated
 msgctxt "Publish"
 msgid "Color"
-msgstr ""
+msgstr "顏色"
 
+# AI Translated
 msgid "Publish this filament slot's color in the 3MF file"
-msgstr ""
+msgstr "在 3MF 檔案中發布此線材槽位的顏色"
 
+# AI Translated
 msgctxt "Publish"
 msgid "Type"
-msgstr ""
+msgstr "類型"
 
+# AI Translated
 msgid "Publish this filament slot's material type in the 3MF file"
-msgstr ""
+msgstr "在 3MF 檔案中發布此線材槽位的材料類型"
 
+# AI Translated
 #, c-format, boost-format
 msgid "Slot %d uses \"%s\". Select that filament in the sidebar first to edit its settings."
-msgstr ""
+msgstr "槽位 %d 使用「%s」。請先在側邊欄中選擇該線材以編輯其設定。"
 
 # AI Translated
 msgid "Filter non-selected"
@@ -16331,10 +16402,13 @@ msgstr "預設「%1%」已存在，並且和目前列印裝置不相容。"
 msgid "Please note that saving will overwrite the current preset."
 msgstr "請注意，儲存將會覆蓋此預設。"
 
+# AI Translated
 msgid ""
 "Name is invalid;\n"
 "control characters are not allowed."
 msgstr ""
+"名稱無效；\n"
+"不允許使用控制字元。"
 
 # AI Translated
 msgid "The name is a reserved system name."
@@ -17487,8 +17561,9 @@ msgstr "完整設定檔名稱"
 msgid "symbolic profile name"
 msgstr "簡易設定檔名稱"
 
+# AI Translated
 msgid "Layers and perimeters"
-msgstr ""
+msgstr "層和牆"
 
 msgid "Walls"
 msgstr "牆"
@@ -17505,8 +17580,9 @@ msgstr "牆與表面"
 msgid "Bridging"
 msgstr "橋接"
 
+# AI Translated
 msgid "Skirt and brim"
-msgstr ""
+msgstr "Skirt 和 Brim"
 
 msgid "Raft"
 msgstr "筏層"
@@ -17521,8 +17597,9 @@ msgstr "支撐熨燙"
 msgid "Tree supports"
 msgstr "樹狀支撐"
 
+# AI Translated
 msgid "Speed definition"
-msgstr ""
+msgstr "速度定義"
 
 msgid "First layer speed"
 msgstr "首層速度"
@@ -17536,8 +17613,10 @@ msgstr "懸空列印速度"
 msgid "Set speed for external and internal bridges"
 msgstr "設定外部和內部橋接的速度"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: new string (volumetric speed); glossary term 體積流量
 msgid "Set volumetric speed for external and internal bridges"
-msgstr ""
+msgstr "設定外部和內部橋接的體積流量"
 
 msgid "Travel speed"
 msgstr "空駛速度"
@@ -17571,8 +17650,9 @@ msgstr "Z 輪廓處理"
 msgid "Special mode"
 msgstr "特殊模式"
 
+# AI Translated
 msgid "Output options"
-msgstr ""
+msgstr "輸出選項"
 
 msgid "G-code output"
 msgstr "G-code 輸出"
@@ -17606,8 +17686,9 @@ msgstr "常用"
 msgid "Custom filament print order is unavailable while the plate contains mixed-color filaments."
 msgstr "列印板上有混合線材時，無法自訂線材列印順序。"
 
+# AI Translated
 msgid "Fuzzy Skin"
-msgstr ""
+msgstr "絨毛表面"
 
 #, c-format, boost-format
 msgid ""
@@ -17850,11 +17931,13 @@ msgstr "所選列印裝置不支援腔體溫度控制。"
 msgid "Set nonzero volumetric speed coefficients before enabling adaptive volumetric speed."
 msgstr "請先將「最大體積流量多項式係數」設為非零值，再啟用適應性體積流量。"
 
+# AI Translated
 msgid "Select wipe tower Type 1 in the printer settings to use this setting."
-msgstr ""
+msgstr "在列印裝置設定中將換料塔類型設為「類型 1」後，才能使用此設定。"
 
+# AI Translated
 msgid "Select wipe tower Type 1 on a printer whose extruder holds more than one nozzle to use this setting."
-msgstr ""
+msgstr "在擠出機裝有多個噴嘴的列印裝置上將換料塔類型設為「類型 1」後，才能使用此設定。"
 
 # AI Translated
 msgid "Enable multitool ramming to edit this setting."
@@ -18033,8 +18116,9 @@ msgstr "層高限制"
 msgid "Z-Hop"
 msgstr "Z 抬升"
 
+# AI Translated
 msgid "Rarely used setting: switch to Expert mode to see it."
-msgstr ""
+msgstr "不常用的設定：切換到專家模式即可查看。"
 
 # AI Translated
 msgid "Power loss recovery requires a Bambu Lab printer or the Marlin firmware G-code flavor."
@@ -18383,10 +18467,11 @@ msgctxt "Nozzle flow type"
 msgid "XHF"
 msgstr "超高流量"
 
+# AI Translated
 #. TRN Printer settings extruder tab: the extruder's name, e.g. "Extruder 2", and its nozzle flow tag, e.g. "HF".
 #, c-format, boost-format
 msgid "%s: %s"
-msgstr ""
+msgstr "%s：%s"
 
 # AI Translated
 msgid "No modifications need to be copied."
@@ -18406,10 +18491,11 @@ msgstr "修改 %s 的參數"
 msgid "Do you want to modify the following parameters of the %s to that of the %s?"
 msgstr "您要將 %s 的下列參數修改為 %s 的參數嗎？"
 
+# AI Translated
 #. TRN %1% is the extruder (or nozzle variant) the values are copied from, %2% the list of those they are copied to, as the switch names them, e.g. "T2 HF, T3 HF".
 #, boost-format
 msgid "Do you want to copy the following parameters of %1% to %2%?"
-msgstr ""
+msgstr "您要將 %1% 的下列參數複製到 %2% 嗎？"
 
 msgid "Click to reset current value and attach to the global value."
 msgstr "點選該圖示，還原到全域的設定數值，並與全域設定同步變化。"
@@ -18561,14 +18647,17 @@ msgstr ""
 "\n"
 "您可以放棄您在預設中修改的數值，或選擇將修改的數值遷移到新專案"
 
+# AI Translated
 msgid "Click the compare button to see the full value."
-msgstr ""
+msgstr "點擊比較按鈕以查看完整值。"
 
+# AI Translated
 msgid "Process settings"
-msgstr ""
+msgstr "列印參數設定"
 
+# AI Translated
 msgid "Compare the full values"
-msgstr ""
+msgstr "比較完整值"
 
 msgid "Others"
 msgstr "其他"
@@ -18940,122 +19029,159 @@ msgctxt "Printer vendor"
 msgid "Custom"
 msgstr "自訂"
 
+# AI Translated
 msgid "All brands"
-msgstr ""
+msgstr "所有品牌"
 
+# AI Translated
 msgid "Is your printer modified?"
-msgstr ""
+msgstr "您的列印裝置是否經過改裝？"
 
+# AI Translated
 msgid "For example another extruder, Klipper firmware, a levelling probe or another nozzle. APslicer then adapts the settings."
-msgstr ""
+msgstr "例如更換了擠出機、Klipper 韌體、調平探針或其他噴嘴。APslicer 會據此調整設定。"
 
+# AI Translated
 msgid "No, it is original"
-msgstr ""
+msgstr "否，是原廠的"
 
+# AI Translated
 msgid "Yes, it is modified"
-msgstr ""
+msgstr "是，已改裝"
 
+# AI Translated
 msgid "Direct drive: the motor sits on the print head. Bowden: the motor is on the frame and pushes the filament through a tube."
-msgstr ""
+msgstr "近程擠出：馬達位於列印頭上。遠程擠出：馬達位於機架上，透過導管推送線材。"
 
+# AI Translated
 msgid "Original (unchanged)"
-msgstr ""
+msgstr "原廠（未改動）"
 
 # AI Translated
 msgid "Firmware"
 msgstr "韌體"
 
+# AI Translated
 msgid "The program inside the printer's board. Klipper also needs a small computer (Raspberry Pi, Sonic Pad…)."
-msgstr ""
+msgstr "列印裝置主機板中的程式。Klipper 還需要一台小型電腦（Raspberry Pi、Sonic Pad…）。"
 
+# AI Translated
 msgid "Levelling probe"
-msgstr ""
+msgstr "調平探針"
 
+# AI Translated
 msgid "A probe (BLTouch, CR Touch…) measures the bed before each print."
-msgstr ""
+msgstr "探針（BLTouch、CR Touch…）會在每次列印前測量列印板。"
 
+# AI Translated
 msgid "Added"
-msgstr ""
+msgstr "已新增"
 
+# AI Translated
 msgid "Layer heights follow the nozzle: from 25 to 75 percent of its diameter."
-msgstr ""
+msgstr "層高取決於噴嘴：為其直徑的 25% 到 75%。"
 
+# AI Translated
 #. TRN %s are the step number and the number of steps
 #, c-format, boost-format
 msgid "Step %s of %s"
-msgstr ""
+msgstr "第 %s 步，共 %s 步"
 
+# AI Translated
 msgid "Details or exact reference (optional, for \"Other\"):"
-msgstr ""
+msgstr "詳細資訊或確切型號（選填，用於「其他」）："
 
+# AI Translated
 msgid "Hotend (print head)"
-msgstr ""
+msgstr "熱端（列印頭）"
 
+# AI Translated
 msgid "The part that melts the filament. A high-flow hotend can print faster; its limit is set in the filament settings."
-msgstr ""
+msgstr "熔化線材的部件。高流量熱端可以列印得更快；其上限在線材設定中設定。"
 
+# AI Translated
 msgid "Standard (V6, MK8…)"
-msgstr ""
+msgstr "標準（V6、MK8…）"
 
+# AI Translated
 msgid "High flow (Volcano, CHT, Rapido…)"
-msgstr ""
+msgstr "高流量（Volcano、CHT、Rapido…）"
 
+# AI Translated
 msgid "Klipper start and end macros"
-msgstr ""
+msgstr "Klipper 開始和結束巨集"
 
+# AI Translated
 msgid "Only for Klipper. Many profiles start with PRINT_START and end with PRINT_END. If your printer.cfg does not have these macros, the print cannot start: choose the universal start."
-msgstr ""
+msgstr "僅適用於 Klipper。許多設定檔以 PRINT_START 開始、以 PRINT_END 結束。如果您的 printer.cfg 中沒有這些巨集，列印將無法開始：請選擇通用開始。"
 
+# AI Translated
 msgid "Do not change"
-msgstr ""
+msgstr "不變更"
 
+# AI Translated
 msgid "My printer.cfg has PRINT_START and PRINT_END"
-msgstr ""
+msgstr "我的 printer.cfg 中有 PRINT_START 和 PRINT_END"
 
+# AI Translated
 msgid "I don't know / no macros: universal start"
-msgstr ""
+msgstr "不知道 / 沒有巨集：通用開始"
 
+# AI Translated
 msgid "My macro has another name"
-msgstr ""
+msgstr "我的巨集名稱不同"
 
+# AI Translated
 msgid "Frame and motion"
-msgstr ""
+msgstr "機架和運動系統"
 
+# AI Translated
 msgid "For example linear rails, or a reinforced frame (Anet A8 to AM8, aluminium extrusions). Noted in the printer's notes; speeds are not raised automatically."
-msgstr ""
+msgstr "例如線性滑軌，或加固的機架（Anet A8 改為 AM8、鋁擠型）。會記錄在列印裝置的備註中；速度不會自動提高。"
 
+# AI Translated
 msgid "Linear rails"
-msgstr ""
+msgstr "線性滑軌"
 
+# AI Translated
 msgid "Reinforced frame"
-msgstr ""
+msgstr "加固機架"
 
+# AI Translated
 msgid "Linear rails and reinforced frame"
-msgstr ""
+msgstr "線性滑軌和加固機架"
 
+# AI Translated
 msgid "Added (BLTouch, CR Touch…)"
-msgstr ""
+msgstr "已加裝（BLTouch、CR Touch…）"
 
+# AI Translated
 msgid "Layer heights follow the nozzle: from 20 to 75 percent of its diameter."
-msgstr ""
+msgstr "層高取決於噴嘴：為其直徑的 20% 到 75%。"
 
+# AI Translated
 msgid "Start and end G-code"
-msgstr ""
+msgstr "開始和結束 G-code"
 
+# AI Translated
 msgid "The commands sent before and after each print. If you changed them on your printer, or if the print does not start, choose the universal start: it works on every firmware, without macros."
-msgstr ""
+msgstr "每次列印前後傳送的指令。如果您在列印裝置上變更過它們，或者列印無法開始，請選擇通用開始：它適用於所有韌體，無需巨集。"
 
+# AI Translated
 msgid "Universal start and end (no macro needed)"
-msgstr ""
+msgstr "通用開始和結束（無需巨集）"
 
+# AI Translated
 msgid "My own: I will paste them in Printer settings > Machine G-code"
-msgstr ""
+msgstr "我自己的：我會將其貼到「列印裝置設定 > 機器 G-code」中"
 
+# AI Translated
 msgid "Anything else?"
-msgstr ""
+msgstr "還有其他嗎？"
 
+# AI Translated
 msgid "Optional: other modifications or exact part references. They are saved in the printer's notes."
-msgstr ""
+msgstr "選填：其他改裝或確切的部件型號。它們會儲存在列印裝置的備註中。"
 
 msgid "Welcome to Orca Slicer"
 msgstr "歡迎使用 APslicer"
@@ -20077,8 +20203,9 @@ msgstr "換料塔離淨空區域太近，列印時可能會發生碰撞。"
 msgid "Prime tower is too close to the clumping detection area. There may be collisions when printing."
 msgstr "換料塔離結塊偵測區域太近，列印時可能會發生碰撞。"
 
+# AI Translated
 msgid "The extruder printable areas share no common area, so the prime tower cannot be printed.\n"
-msgstr ""
+msgstr "各擠出機的可列印區域沒有共同區域，因此無法列印換料塔。\n"
 
 # AI Translated
 msgid "Prime tower is partially outside the printable area, and it cannot be printed.\n"
@@ -20119,10 +20246,11 @@ msgstr "只有在所有物件的可變層高都相同時，才支援換料塔。
 msgid "No extrusions under current settings."
 msgstr "根據目前設定，不會進行任何列印。"
 
+# AI Translated
 #. TRN %1% is a comma-separated list of 1-based filament slots, %2% the configured tool count.
 #, boost-format
 msgid "The print uses filament slots past the configured tool count (used: %1%; configured: %2%). The generated G-code may use a tool the printer does not have."
-msgstr ""
+msgstr "此次列印使用了超出所設定工具數量的線材槽位（使用：%1%；設定：%2%）。產生的 G-code 可能會使用列印裝置上不存在的工具。"
 
 # AI Translated
 #. TRN %1% is the filament number as shown in the filament list, starting from 1.
@@ -20206,9 +20334,10 @@ msgstr "已啟用輸送帶清理塔，但專案中沒有清理塔物件；線材
 msgid "The project contains multiple managed belt purge towers. Reload the plate or toggle the belt purge tower off and on to regenerate it."
 msgstr "專案中包含多個自動管理的輸送帶清理塔。請重新載入列印板，或將輸送帶清理塔關閉後再開啟，以重新產生。"
 
+# AI Translated
 #. TRN "Precise Z height" is a print setting, "prime tower" the tower that purges the nozzle between filaments.
 msgid "Precise Z height is not applied: with the prime tower, objects of different heights that use variable layer height have to share their layers."
-msgstr ""
+msgstr "未套用精確 Z 高度：使用換料塔時，使用可變層高的不同高度物件必須共用層。"
 
 # AI Translated
 msgid "Enabling both precise Z height and the prime tower may cause slicing errors."
@@ -20228,10 +20357,12 @@ msgstr "若要在螺旋花瓶模式下列印多個物件，請選擇「逐件」
 msgid "Spiral vase mode needs no sparse infill, one wall loop and no top shell layers, but the object %1% uses other values, so it will not print as a continuous spiral."
 msgstr "螺旋花瓶模式要求稀疏填充密度為 0、牆層數為 1、頂部外殼層數為 0，但物件 %1% 使用了其他值，因此不會以連續螺旋的方式列印。"
 
+# AI Translated
+# Needs human review: check the Crossing / Non-crossing option labels match the multiline infill strategy choices
 #. TRN %1% is the object name.
 #, boost-format
 msgid "The sparse infill of the object %1% uses the Crossing strategy with more than 3 lines. Its walls overlap over a large area at every crossing, which can over-extrude there and make the nozzle scrape the infill. Use the Non-crossing strategy or fewer lines."
-msgstr ""
+msgstr "物件 %1% 的稀疏填充使用了超過 3 條線的「交叉」策略。每個交叉處的線壁會大面積重疊，可能造成該處過擠出，並使噴嘴刮擦填充。請使用「不交叉」策略或減少線數。"
 
 # AI Translated
 #, boost-format
@@ -20256,8 +20387,9 @@ msgstr "物件 %1% 超出了列印空間的最大高度。"
 msgid "Variable layer height is not supported with Organic supports."
 msgstr "有機樹狀支撐不支援可變層高。"
 
+# AI Translated
 msgid "The brim filament cannot be a mixed filament."
-msgstr ""
+msgstr "Brim 線材不能是混合線材。"
 
 # AI Translated
 msgid "The wipe tower filament cannot be a mixed filament."
@@ -20448,10 +20580,11 @@ msgstr "正在匯出 G-code"
 msgid "Generating G-code"
 msgstr "正在產生 G-code"
 
+# AI Translated
 #. TRN %1% is the object name.
 #, boost-format
 msgid "The prime tower is printed at the height of a spiral vase height range of the object %1%. These layers will not print as a continuous spiral."
-msgstr ""
+msgstr "換料塔列印到了物件 %1% 的螺旋花瓶高度範圍所在的高度。這些層將無法作為連續螺旋列印。"
 
 # AI Translated
 #. TRN %1% is a file path.
@@ -20547,17 +20680,21 @@ msgstr "自訂列印板紋理"
 msgid "Bed custom model"
 msgstr "自訂列印板模型"
 
+# AI Translated
 msgid "Printer asset plugins"
-msgstr ""
+msgstr "列印裝置資源外掛"
 
+# AI Translated
 msgid "Resource printer asset plugins whose bed model or texture this printer uses."
-msgstr ""
+msgstr "此列印裝置所使用的列印板模型或紋理來自的列印裝置資源外掛。"
 
+# AI Translated
 msgid "Printer plugins used"
-msgstr ""
+msgstr "使用的列印裝置外掛"
 
+# AI Translated
 msgid "Plugin capabilities referenced by this printer preset, stored as name;uuid;capability."
-msgstr ""
+msgstr "此列印裝置預設所參照的外掛功能，以 name;uuid;capability 儲存。"
 
 msgid "Elephant foot compensation"
 msgstr "象腳補償"
@@ -20822,8 +20959,9 @@ msgstr "底部繪製滲透層數"
 msgid "The number of layers, including the bottom surface layer, that take the color painted on a bottom surface. Set to 0 to use the bottom shell layers. A value larger than the bottom shell also colors the sparse infill above the painted area."
 msgstr "採用底面上所繪製顏色的層數，包含底面。設為 0 時使用底部外殼層數。若此值大於底部外殼層數，繪製區域上方的稀疏填充也會上色。"
 
+# AI Translated
 msgid "When enabled on a height range modifier, this Z band is printed in spiral vase mode (single continuous wall, no infill or top solid layers). Use with wall loops = 1 and zero infill. Global Spiral vase in print settings overrides this. Unlike global Spiral vase, there are no solid bottom layers inside the band: spiral slicing starts on the first layer of the modifier. Place solid floors and walls in the print settings below the band; the slicer adds top solid layers on the last normal layer before the band."
-msgstr ""
+msgstr "在高度範圍修改器上啟用時，此 Z 區段以螺旋花瓶模式列印（單層連續牆，無填充和頂部實心層）。請搭配牆層數 = 1 和零填充使用。列印設定中的全域「螺旋花瓶模式」優先於此設定。與全域「螺旋花瓶模式」不同，區段內沒有實心底層：螺旋切片從修改器的第一層開始。請在區段下方的列印設定中設定實心底面和牆；切片軟體會在區段前最後一個一般層上加入頂部實心層。"
 
 msgid "Smooth Spiral"
 msgstr "平滑螺旋"
@@ -21381,6 +21519,7 @@ msgstr "啟用此選項可在列印懸空時降低速度。不同懸空百分比
 msgid "Slow down for curled perimeters"
 msgstr "翹邊處降速"
 
+# AI Translated
 #, no-c-format, no-boost-format
 msgid ""
 "Enable this option to slow down printing in areas where perimeters may have curled upwards.\n"
@@ -21398,17 +21537,36 @@ msgid ""
 "Note: When this option is enabled, overhang perimeters are treated like overhangs, meaning the overhang speed is applied even if the overhanging perimeter is part of a bridge.\n"
 "For example, when the perimeters are 100% overhanging, with no wall supporting them from underneath, the 75-87% overhang speed will be applied, limited by the bridge speed."
 msgstr ""
+"啟用此選項可在牆可能向上翹曲的區域降低列印速度。\n"
+"例如，在尖角處列印懸空（如 Benchy 船體前部）時會額外降速，以減少在多層上逐漸累積的翹曲。\n"
+"\n"
+"一般建議開啟此選項，除非列印裝置冷卻足夠強，或列印速度足夠慢，不會出現牆翹曲。\n"
+"如果外牆列印速度較高，降速時此參數可能會在牆上造成缺陷，因為列印速度變化幅度可能很大，擠出機跟不上所要求的流量變化。\n"
+"這些缺陷的根本原因很可能是 PA 調校略有偏差，尤其是在 PA 平滑時間較長時。\n"
+"\n"
+"啟用此選項時的建議：\n"
+"1. 將 Pressure Advance 平滑時間降至 0.015 - 0.02，使擠出機能快速回應速度變化。\n"
+"2. 提高最低列印速度，以限制降速幅度並減小快慢段之間的差異。\n"
+"3. 如果仍有缺陷，請啟用平滑擠出率 (ERS)，進一步平滑流量過渡。\n"
+"\n"
+"注意：啟用此選項後，懸空的牆會被視為懸空，即使懸空的牆屬於橋接的一部分，也會採用懸空速度。\n"
+"例如，當牆 100% 懸空、下方沒有牆支撐時，將採用 75-87% 懸空速度，並受橋接速度限制。"
 
+# AI Translated
 #, no-c-format, no-boost-format
 msgid ""
 "Speeds for walls that overhang the layer below, by how much of their line width overhangs. The speed blends from the wall speed at 10% to each speed in turn, and reaches each one at the top of its range.\n"
 "Above 87%, the last speed holds while \"Slow down for curled perimeters\" is on. Otherwise the speed blends into the external bridge speed at 100%.\n"
 "A percentage is taken of the outer wall speed for outer walls, and of the inner wall speed for inner walls. 0 keeps the wall speed at that point."
 msgstr ""
+"懸空於下層之上的牆的速度，按其線寬懸空的比例劃分。速度從 10% 時的牆速度依次過渡到各檔速度，並在各自範圍的上限處達到該速度。\n"
+"超過 87% 時，若「翹邊處降速」開啟，則保持最後一檔速度；否則在 100% 時過渡到外部橋接速度。\n"
+"百分比對外牆按外牆速度計算，對內牆按內牆速度計算。0 表示在該點保持牆速度。"
 
 msgid "mm/s or %"
 msgstr "mm/s 或 %"
 
+# AI Translated
 msgid ""
 "Speed of the externally visible bridge extrusions.\n"
 "\n"
@@ -21416,12 +21574,21 @@ msgid ""
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and \"Max external volumetric speed\"."
 msgstr ""
+"外部可見的橋接擠出的速度。\n"
+"\n"
+"此外，如果停用「翹邊處降速」，則支撐不足 13% 的懸空牆也將以此速度列印，無論它們屬於橋接還是懸空。\n"
+"\n"
+"最終速度受線材的「最大體積流量」和「最大外部體積流量」限制。"
 
+# AI Translated
 msgid ""
 "Speed of internal bridges. If the value is expressed as a percentage, it will be calculated based on the bridge_speed. Default value is 150%.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"內部橋接的速度。如果以百分比表示，則基於 bridge_speed 計算。預設值為 150%。\n"
+"\n"
+"最終速度受線材的「最大體積流量」限制。"
 
 # AI Translated
 msgid "This is the distance from the model to the outermost brim line."
@@ -21528,10 +21695,13 @@ msgstr "合併 Brim"
 msgid "Combine multiple brims into one when they are close to each other. This can improve brim adhesion."
 msgstr "當多個 Brim 彼此靠近時，將它們合併為一個。這可以改善 Brim 附著力。"
 
+# AI Translated
 msgid ""
 "Filament to print the brim.\n"
 "\"Default\" prints it with the first filament that prints the object on the first layer."
 msgstr ""
+"用於列印 Brim 的線材。\n"
+"「預設」使用在首層列印該物件的第一個線材列印。"
 
 # AI Translated
 msgid "Only draw brim over the sharp edges of the model."
@@ -21552,11 +21722,15 @@ msgstr ""
 msgid "Brim ear detection radius"
 msgstr "耳狀 Brim 偵測半徑"
 
+# AI Translated
 msgid ""
 "The direction change at a corner is measured over a window of this length along the outline.\n"
 "The window grows while the outline keeps curving, so a rounded corner counts as one corner once its whole turn is seen.\n"
 "0 to measure the angle at every vertex without smoothing."
 msgstr ""
+"轉角處的方向變化在沿輪廓的這段長度視窗內測量。\n"
+"輪廓持續彎曲時視窗會延長，因此圓角在完整轉彎被識別後算作一個轉角。\n"
+"設為 0 則在每個頂點測量角度，不做平滑。"
 
 # AI Translated
 msgid "Brim ears outer only"
@@ -22019,20 +22193,28 @@ msgstr "內部實心填充的線型圖案。若啟用「識別狹窄內部實心
 msgid "Line width of outer wall. If expressed as a %, it will be computed over the nozzle diameter."
 msgstr "外牆的線寬。如果以 % 表示，將以噴嘴直徑為基準計算。"
 
+# AI Translated
 msgid ""
 "This is the printing speed for the outer walls of parts. These are generally printed slower than inner walls for higher quality.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and \"Max external volumetric speed\"."
 msgstr ""
+"零件外牆的列印速度。為獲得更高品質，外牆通常比內牆列印得慢。\n"
+"\n"
+"最終速度受線材的「最大體積流量」和「最大外部體積流量」限制。"
 
 msgid "Small perimeters"
 msgstr "微小部位"
 
+# AI Translated
 msgid ""
 "This separate setting will affect the speed of perimeters having radius <= small_perimeter_threshold (usually holes). If expressed as percentage (for example: 80%) it will be calculated on the outer wall speed setting above.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and, on outer walls, \"Max external volumetric speed\"."
 msgstr ""
+"此獨立設定會影響半徑 <= small_perimeter_threshold 的牆（通常是孔）的速度。如果以百分比表示（例如：80%），則基於上方的外牆速度設定計算。\n"
+"\n"
+"最終速度受線材的「最大體積流量」限制，外牆還受「最大外部體積流量」限制。"
 
 msgid "Small perimeters threshold"
 msgstr "微小部位周長臨界值"
@@ -22045,11 +22227,15 @@ msgstr "設定微小部位周長的臨界值。預設臨界值為 0mm。"
 msgid "Small support perimeters"
 msgstr "支撐微小部位"
 
+# AI Translated
 msgid ""
 "Same as \"Small perimeters\", but for supports. This separate setting will affect the speed of support for areas <= `small_support_perimeter_threshold`. If expressed as a percentage (for example: 80%), it will be calculated on the support or support interface speed setting above.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"與「微小部位」相同，但用於支撐。此獨立設定會影響面積 <= `small_support_perimeter_threshold` 的支撐的速度。如果以百分比表示（例如：80%），則基於上方的支撐或支撐面速度設定計算。\n"
+"\n"
+"最終速度受線材的「最大體積流量」限制。"
 
 # AI Translated
 msgid "Small support perimeters threshold"
@@ -22059,50 +22245,74 @@ msgstr "支撐微小部位臨界值"
 msgid "This sets the threshold for small support perimeter length. The default threshold is 0mm."
 msgstr "設定支撐微小部位周長的臨界值。預設臨界值為 0mm。"
 
+# AI Translated
 msgid "Volumetric speeds"
-msgstr ""
+msgstr "體積流量"
 
+# AI Translated
 msgid ""
 "Set the speed of each feature as a volumetric flow (mm³/s) instead of a linear speed (mm/s). Each line is then printed at its feature's flow divided by the line's cross section, so lines of different width or height extrude the same flow. A volumetric speed expressed as a percentage is calculated on the filament's \"Max volumetric speed\", which still limits every speed, as \"Max external volumetric speed\" does for the visible features.\n"
 "\n"
 "Small perimeter, overhang, ironing and travel speeds keep their own settings, applied over the resulting speeds. Calibration prints ignore this option."
 msgstr ""
+"以體積流量 (mm³/s) 而非線速度 (mm/s) 設定每種走線類型的速度。每條線的列印速度等於其走線類型的流量除以該線的橫截面積，因此不同寬度或高度的線擠出相同的流量。以百分比表示的體積流量基於線材的「最大體積流量」計算，該值仍限制所有速度，「最大外部體積流量」同樣限制可見的走線類型。\n"
+"\n"
+"微小部位、懸空、熨燙和空駛速度保留各自的設定，並作用於所得速度之上。校正列印會忽略此選項。"
 
+# AI Translated
 msgid ""
 "Volumetric flow of this feature when volumetric speeds are enabled. If expressed as a percentage, it is calculated on the filament's \"Max volumetric speed\".\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"啟用體積流量時此走線類型的體積流量。如果以百分比表示，則基於線材的「最大體積流量」計算。\n"
+"\n"
+"最終速度受線材的「最大體積流量」限制。"
 
+# AI Translated
 msgid ""
 "Volumetric flow of this feature when volumetric speeds are enabled. If expressed as a percentage, it is calculated on the filament's \"Max volumetric speed\".\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and, on outer walls, \"Max external volumetric speed\"."
 msgstr ""
+"啟用體積流量時此走線類型的體積流量。如果以百分比表示，則基於線材的「最大體積流量」計算。\n"
+"\n"
+"最終速度受線材的「最大體積流量」限制，外牆還受「最大外部體積流量」限制。"
 
+# AI Translated
 msgid ""
 "Volumetric flow of this feature when volumetric speeds are enabled. If expressed as a percentage, it is calculated on the filament's \"Max volumetric speed\".\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and \"Max external volumetric speed\"."
 msgstr ""
+"啟用體積流量時此走線類型的體積流量。如果以百分比表示，則基於線材的「最大體積流量」計算。\n"
+"\n"
+"最終速度受線材的「最大體積流量」和「最大外部體積流量」限制。"
 
+# AI Translated
 msgid ""
 "Volumetric flow of this feature when volumetric speeds are enabled. If expressed as a percentage, it is calculated on the filament's \"Max volumetric speed\".\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and, unless the surface is ironed, \"Max external volumetric speed\"."
 msgstr ""
+"啟用體積流量時此走線類型的體積流量。如果以百分比表示，則基於線材的「最大體積流量」計算。\n"
+"\n"
+"最終速度受線材的「最大體積流量」限制；除非該表面經過熨燙，還受「最大外部體積流量」限制。"
 
+# AI Translated
 msgid "First layer volumetric speed"
-msgstr ""
+msgstr "首層體積流量"
 
+# AI Translated
 msgid "mm³/s or %"
-msgstr ""
+msgstr "mm³/s 或 %"
 
 msgid "First layer infill"
 msgstr "首層填充"
 
+# AI Translated
 msgid "First layer infill volumetric speed"
-msgstr ""
+msgstr "首層填充體積流量"
 
 # AI Translated
 msgid "Outer wall volumetric speed"

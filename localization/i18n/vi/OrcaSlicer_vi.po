@@ -10447,364 +10447,461 @@ msgstr "Liệt kê cửa sổ"
 msgid "Size, move or raise a window"
 msgstr "Đổi kích thước, di chuyển hoặc đưa cửa sổ lên trên"
 
+# AI Translated
 msgid "Python scripts"
-msgstr ""
+msgstr "Script Python"
 
+# AI Translated
 msgid "Python scripts are subject to the same permission checks as plugins: the scripts you run in the Run Script panel or with --run, and the ones AI agents send through the MCP server. When this option is on, they bypass the permission checks, which is useful for fully automated workflows."
-msgstr ""
+msgstr "Script Python chịu cùng kiểm tra quyền như plugin: các script bạn chạy trong bảng Chạy script hoặc bằng --run, và các script mà agent AI gửi qua máy chủ MCP. Khi bật tùy chọn này, chúng bỏ qua kiểm tra quyền, hữu ích cho quy trình tự động hoàn toàn."
 
+# AI Translated
 msgid "Run Python scripts unrestricted"
-msgstr ""
+msgstr "Chạy script Python không giới hạn"
 
 #. TRN Python scripts window. --unrestricted-scripts is a command line option: keep it as it is.
 msgid "OrcaSlicer was started with --unrestricted-scripts, so scripts run unrestricted until it closes, whatever this setting says."
 msgstr "APslicer was started with --unrestricted-scripts, so scripts run unrestricted until it closes, whatever this setting says."
 
+# AI Translated
 msgid "Small file"
-msgstr ""
+msgstr "File nhỏ"
 
 # AI Translated
 msgid "Balanced"
 msgstr "Cân bằng"
 
+# AI Translated
 msgid "High quality"
-msgstr ""
+msgstr "Chất lượng cao"
 
+# AI Translated
 msgid "Most compatible"
-msgstr ""
+msgstr "Tương thích nhất"
 
+# AI Translated
 msgid "Record"
-msgstr ""
+msgstr "Quay"
 
+# AI Translated
 msgid "MJPEG in .mkv"
-msgstr ""
+msgstr "MJPEG trong .mkv"
 
+# AI Translated
 msgid "Each frame is kept as a JPEG while you work, so recording stays light on the app."
-msgstr ""
+msgstr "Mỗi khung hình được giữ dưới dạng JPEG trong khi bạn làm việc, nên việc quay không làm ứng dụng nặng."
 
+# AI Translated
 msgid "JPEG quality"
-msgstr ""
+msgstr "Chất lượng JPEG"
 
+# AI Translated
 msgid "30 to 95. Higher is sharper and makes a larger file."
-msgstr ""
+msgstr "30 đến 95. Càng cao càng nét và file càng lớn."
 
+# AI Translated
 msgid "Highlight the pointer"
-msgstr ""
+msgstr "Làm nổi con trỏ"
 
+# AI Translated
 msgid "A ring follows the pointer, and its clicks ripple."
-msgstr ""
+msgstr "Một vòng tròn đi theo con trỏ, và mỗi cú nhấp tạo gợn sóng."
 
+# AI Translated
 msgid "Caption each step"
-msgstr ""
+msgstr "Chú thích từng bước"
 
+# AI Translated
 msgid "Names each step an agent or script takes, at the bottom."
-msgstr ""
+msgstr "Hiện tên từng bước mà agent hoặc script thực hiện, ở phía dưới."
 
+# AI Translated
 msgid "Encode to MP4"
-msgstr ""
+msgstr "Mã hóa sang MP4"
 
+# AI Translated
 msgid "When the recording ends, ffmpeg turns it into an MP4 that is easy to share."
-msgstr ""
+msgstr "Khi kết thúc quay, ffmpeg chuyển nó thành MP4 dễ chia sẻ."
 
+# AI Translated
 msgid "ffmpeg wasn't found, so recordings can't be encoded. Install ffmpeg with libx265 and libx264, or set ORCA_FFMPEG to one, then open this dialog again."
-msgstr ""
+msgstr "Không tìm thấy ffmpeg nên không thể mã hóa bản quay. Hãy cài ffmpeg có libx265 và libx264, hoặc đặt ORCA_FFMPEG trỏ tới một bản như vậy, rồi mở lại hộp thoại này."
 
 msgid "Preset"
 msgstr "Cài đặt sẵn"
 
+# AI Translated
 msgid "Codec"
-msgstr ""
+msgstr "Codec"
 
+# AI Translated
 msgid "Profile"
-msgstr ""
+msgstr "Profile"
 
+# AI Translated
 msgid "Quality (CRF), lower is sharper"
-msgstr ""
+msgstr "Chất lượng (CRF), càng thấp càng nét"
 
+# AI Translated
 msgid "Speed, slower is smaller"
-msgstr ""
+msgstr "Tốc độ, càng chậm file càng nhỏ"
 
+# AI Translated
 msgid "Keep the raw video file"
-msgstr ""
+msgstr "Giữ file video thô"
 
+# AI Translated
 msgid "The .mkv stays beside the MP4; off, it is deleted once encoded."
-msgstr ""
+msgstr "File .mkv được giữ cạnh MP4; nếu tắt, nó bị xóa sau khi mã hóa."
 
+# AI Translated
 #, boost-format
 msgid "Uses %1%"
-msgstr ""
+msgstr "Dùng %1%"
 
+# AI Translated
 msgid "Change..."
-msgstr ""
+msgstr "Thay đổi..."
 
+# AI Translated
 msgid "Use the default folder"
-msgstr ""
+msgstr "Dùng thư mục mặc định"
 
+# AI Translated
 msgid "Recordings, their MP4s and screenshots are saved here."
-msgstr ""
+msgstr "Bản quay, file MP4 và ảnh chụp màn hình được lưu ở đây."
 
+# AI Translated
 msgid "Save in"
-msgstr ""
+msgstr "Lưu vào"
 
+# AI Translated
 msgid "Start recording"
-msgstr ""
+msgstr "Bắt đầu quay"
 
+# AI Translated
 msgid "Choose where recordings and screenshots are saved"
-msgstr ""
+msgstr "Chọn nơi lưu bản quay và ảnh chụp màn hình"
 
+# AI Translated
 #. TRN %1% is a codec's name, such as H.265.
 #, boost-format
 msgid "%1% in .mp4"
-msgstr ""
+msgstr "%1% trong .mp4"
 
+# AI Translated
 #. TRN Short label of the indicator the main window shows while a recording runs, as on a camera.
 msgid "REC"
-msgstr ""
+msgstr "REC"
 
+# AI Translated
 msgid "Recording. Click to stop."
-msgstr ""
+msgstr "Đang quay. Nhấp để dừng."
 
+# AI Translated
 #. TRN The title of the one cell a new script starts with, which lists the objects of the project.
 msgid "List the objects"
-msgstr ""
+msgstr "Liệt kê vật thể"
 
 #. TRN A comment line of a new script in the Run Script panel. orca.host is the name of OrcaSlicer's Python API.
 msgid "Run Script runs Python with OrcaSlicer's tools and the orca.host API."
 msgstr "Run Script runs Python with APslicer's tools and the orca.host API."
 
+# AI Translated
 #. TRN A comment line of a new script. %1% is the cell marker "# %%", written as is; %2% and %3% are keys, such as
 #. Shift+Enter and Ctrl+Enter.
 #, boost-format
 msgid "A line that starts with %1% starts a cell. %2% runs the cell at the cursor, %3% all of them."
-msgstr ""
+msgstr "Dòng bắt đầu bằng %1% mở đầu một ô. %2% chạy ô tại con trỏ, %3% chạy tất cả các ô."
 
+# AI Translated
 #. TRN A button of the Run Script panel that starts a new script.
 msgctxt "Script"
 msgid "New"
-msgstr ""
+msgstr "Mới"
 
+# AI Translated
 msgid "Start a new script"
-msgstr ""
+msgstr "Bắt đầu script mới"
 
+# AI Translated
 msgid "Open…"
-msgstr ""
+msgstr "Mở…"
 
+# AI Translated
 msgid "Open a Python script"
-msgstr ""
+msgstr "Mở script Python"
 
+# AI Translated
 msgid "Recent scripts"
-msgstr ""
+msgstr "Script gần đây"
 
+# AI Translated
 msgid "No recent scripts"
-msgstr ""
+msgstr "Không có script gần đây"
 
+# AI Translated
 msgid "Close script"
-msgstr ""
+msgstr "Đóng script"
 
+# AI Translated
 #. TRN %s is a key, such as Ctrl+S.
 #, c-format, boost-format
 msgid "Save the script (%s)"
-msgstr ""
+msgstr "Lưu script (%s)"
 
+# AI Translated
 #. TRN %s is a key, such as Ctrl+Enter.
 #, c-format, boost-format
 msgid "Restart the session and run every cell (%s)"
-msgstr ""
+msgstr "Khởi động lại phiên và chạy mọi ô (%s)"
 
+# AI Translated
 msgid "Run cell"
-msgstr ""
+msgstr "Chạy ô"
 
+# AI Translated
 #. TRN %s is a key, such as Shift+Enter.
 #, c-format, boost-format
 msgid "Run the cell at the cursor (%s)"
-msgstr ""
+msgstr "Chạy ô tại con trỏ (%s)"
 
+# AI Translated
 msgid "Interrupt the code that runs now and the threads the session started"
-msgstr ""
+msgstr "Ngắt mã đang chạy và các luồng mà phiên đã khởi tạo"
 
+# AI Translated
 msgid "Restart session"
-msgstr ""
+msgstr "Khởi động lại phiên"
 
+# AI Translated
 msgid "End the session: its variables, imports and threads go"
-msgstr ""
+msgstr "Kết thúc phiên: biến, import và luồng của phiên sẽ mất"
 
+# AI Translated
 msgid "Untitled script"
-msgstr ""
+msgstr "Script chưa đặt tên"
 
+# AI Translated
 #. TRN The first item of the Run Script panel's session line, before the number of cells run and of variables.
 msgid "Session"
-msgstr ""
+msgstr "Phiên"
 
+# AI Translated
 msgid "No session yet"
-msgstr ""
+msgstr "Chưa có phiên"
 
+# AI Translated
 msgid "Running"
-msgstr ""
+msgstr "Đang chạy"
 
+# AI Translated
 msgid "Threads are running"
-msgstr ""
+msgstr "Các luồng đang chạy"
 
+# AI Translated
 msgid "Ending the session…"
-msgstr ""
+msgstr "Đang kết thúc phiên…"
 
+# AI Translated
 #. TRN The first %s is the number of the cell that runs, the second how many cells the file has.
 #, c-format, boost-format
 msgid "Running cell %s of %s"
-msgstr ""
+msgstr "Đang chạy ô %s/%s"
 
+# AI Translated
 msgid "Running the file"
-msgstr ""
+msgstr "Đang chạy file"
 
 msgid "Don't use OrcaSlicer until the script finishes."
 msgstr "Don't use APslicer until the script finishes."
 
+# AI Translated
 #. TRN The heading of the console's block for a cell; %s is its number.
 #, c-format, boost-format
 msgid "Cell %s"
-msgstr ""
+msgstr "Ô %s"
 
+# AI Translated
 msgid "(no output)"
-msgstr ""
+msgstr "(không có đầu ra)"
 
+# AI Translated
 #. TRN A link in the heading of Run all's block in the Run Script console: opens every cell's row to show its output.
 msgid "Expand all"
-msgstr ""
+msgstr "Mở rộng tất cả"
 
+# AI Translated
 #. TRN A link in the heading of Run all's block in the Run Script console: folds every cell's row to its heading.
 msgid "Collapse all"
-msgstr ""
+msgstr "Thu gọn tất cả"
 
+# AI Translated
 #. TRN The + below the last line of the Run Script editor, which adds a "# %%" cell at the end of the script.
 msgid "Add a cell"
-msgstr ""
+msgstr "Thêm ô"
 
+# AI Translated
 msgid "Add a cell at the end of the script"
-msgstr ""
+msgstr "Thêm một ô vào cuối script"
 
+# AI Translated
 msgid "Python, run in the session"
-msgstr ""
+msgstr "Python, chạy trong phiên"
 
 msgid "Clear"
 msgstr "Xóa"
 
+# AI Translated
 msgid "Clear the console: the session and its variables stay"
-msgstr ""
+msgstr "Xóa console: phiên và các biến vẫn được giữ"
 
+# AI Translated
 #. TRN A menu of the Run Script panel: how the editor shows the script's cells, the parts that start with "# %%".
 msgid "Cells"
-msgstr ""
+msgstr "Ô"
 
+# AI Translated
 msgid "How the editor shows the script's cells"
-msgstr ""
+msgstr "Cách trình soạn thảo hiển thị các ô của script"
 
+# AI Translated
 #. TRN The heading of the Run Script panel's Cells menu, above its styles: Margin bars only, Dividers, Header bands...
 msgid "Show cells with"
-msgstr ""
+msgstr "Hiện ô bằng"
 
+# AI Translated
 #. TRN A style of the Run Script panel's Cells menu: only the coloured bar beside each cell's line numbers.
 msgid "Margin bars only"
-msgstr ""
+msgstr "Chỉ thanh lề"
 
+# AI Translated
 #. TRN A style of the Run Script panel's Cells menu: a line across the editor above each cell.
 msgid "Dividers"
-msgstr ""
+msgstr "Đường phân cách"
 
+# AI Translated
 #. TRN A style of the Run Script panel's Cells menu: each cell's first line, "# %% title", drawn as a shaded band.
 msgid "Header bands"
-msgstr ""
+msgstr "Dải tiêu đề"
 
+# AI Translated
 #. TRN A style of the Run Script panel's Cells menu: every other cell has a shaded background.
 msgid "Shaded cells"
-msgstr ""
+msgstr "Ô tô bóng"
 
+# AI Translated
 msgid "Highlight the cell at the cursor"
-msgstr ""
+msgstr "Làm nổi ô tại con trỏ"
 
+# AI Translated
 #. TRN For a screen reader: the divider between the Run Script panel's editor and its console, whose value is the
 #. editor's share of the panel's width.
 msgid "Width of the editor"
-msgstr ""
+msgstr "Độ rộng trình soạn thảo"
 
+# AI Translated
 msgid "Drag to share the width between the editor and the console. Double-click to reset it."
-msgstr ""
+msgstr "Kéo để chia độ rộng giữa trình soạn thảo và console. Nhấp đúp để đặt lại."
 
+# AI Translated
 #. TRN The arrows on the divider between the Run Script panel's editor and console, and the strip a hidden side leaves at
 #. the panel's edge.
 msgid "Hide the editor"
-msgstr ""
+msgstr "Ẩn trình soạn thảo"
 
+# AI Translated
 msgid "Hide the console"
-msgstr ""
+msgstr "Ẩn console"
 
+# AI Translated
 msgid "Show the editor"
-msgstr ""
+msgstr "Hiện trình soạn thảo"
 
+# AI Translated
 msgid "Show the console"
-msgstr ""
+msgstr "Hiện console"
 
+# AI Translated
 #. TRN The strip a hidden console leaves at the Run Script panel's edge, while a script runs or after one ran.
 msgid "Show the console: a script is running"
-msgstr ""
+msgstr "Hiện console: một script đang chạy"
 
+# AI Translated
 msgid "Show the console: it has new output"
-msgstr ""
+msgstr "Hiện console: có đầu ra mới"
 
+# AI Translated
 msgid "Show the console: the last run failed"
-msgstr ""
+msgstr "Hiện console: lần chạy cuối thất bại"
 
+# AI Translated
 #. TRN The label of the strip a hidden console leaves at the Run Script panel's edge.
 msgid "Console"
-msgstr ""
+msgstr "Console"
 
+# AI Translated
 msgid "New script"
-msgstr ""
+msgstr "Script mới"
 
+# AI Translated
 msgid "Open a script…"
-msgstr ""
+msgstr "Mở script…"
 
+# AI Translated
 msgid "Open a script, or start a new one."
-msgstr ""
+msgstr "Mở một script, hoặc bắt đầu script mới."
 
+# AI Translated
 msgid "Start a script"
-msgstr ""
+msgstr "Bắt đầu script"
 
 #. TRN %s is the cell marker "# %%", written as is. orca.host is the name of OrcaSlicer's Python API.
 #, c-format, boost-format
 msgid "A Python script runs inside OrcaSlicer and can call every tool an AI agent can, plus the whole orca.host API. Split it into cells with %s and try one cell at a time."
 msgstr "A Python script runs inside APslicer and can call every tool an AI agent can, plus the whole orca.host API. Split it into cells with %s and try one cell at a time."
 
+# AI Translated
 #. TRN A line in the console of the Run Script panel, where Run all started a new session.
 msgid "Session restarted for Run all"
-msgstr ""
+msgstr "Đã khởi động lại phiên cho Chạy tất cả"
 
+# AI Translated
 #. TRN The session line of the Run Script panel: how many cells ran in the session.
 #, boost-format
 msgid "%1% cell run"
 msgid_plural "%1% cells run"
-msgstr[0] ""
+msgstr[0] "Đã chạy %1% ô"
 
+# AI Translated
 #. TRN The session line of the Run Script panel: how many variables the session holds.
 #, boost-format
 msgid "%1% variable"
 msgid_plural "%1% variables"
-msgstr[0] ""
+msgstr[0] "%1% biến"
 
+# AI Translated
 msgid ""
 "Save this script?\n"
 "If you don't, your changes are lost."
 msgstr ""
+"Lưu script này?\n"
+"Nếu không lưu, các thay đổi sẽ bị mất."
 
+# AI Translated
 msgid "Save the script"
-msgstr ""
+msgstr "Lưu script"
 
+# AI Translated
 #. TRN %1% is a file name, %2% the text encoding it is in (such as cp1252), %3% why the text doesn't fit it.
 #, boost-format
 msgid "Can't save %1% in its encoding, %2%: %3%"
-msgstr ""
+msgstr "Không thể lưu %1% theo bảng mã của nó, %2%: %3%"
 
+# AI Translated
 #, boost-format
 msgid "%1% can't be read as Python source: %2%"
-msgstr ""
+msgstr "Không thể đọc %1% dưới dạng mã nguồn Python: %2%"
 
 msgid "Scripts can't run while OrcaSlicer is starting or closing."
 msgstr "Scripts can't run while APslicer is starting or closing."
@@ -11539,8 +11636,9 @@ msgstr "Trợ lý(HMS)"
 msgid "Network plug-in v%s"
 msgstr "Plug-in mạng v%s"
 
+# AI Translated
 msgid "Web interface"
-msgstr ""
+msgstr "Giao diện web"
 
 # AI Translated
 #, c-format, boost-format
@@ -11643,71 +11741,88 @@ msgstr "Plate là tính năng dành cho in filament (FFF)."
 msgid "Open the 3D view first."
 msgstr "Hãy mở chế độ xem 3D trước."
 
+# AI Translated
 #. TRN %1% is why, in English.
 #, boost-format
 msgid "The recording was saved, but could not be encoded: %1%"
-msgstr ""
+msgstr "Bản quay đã được lưu nhưng không thể mã hóa: %1%"
 
+# AI Translated
 msgid "Recording encoded"
-msgstr ""
+msgstr "Đã mã hóa bản quay"
 
+# AI Translated
 msgid "A recording is already running."
-msgstr ""
+msgstr "Đang có một bản quay chạy."
 
+# AI Translated
 msgid "Recording cancelled."
-msgstr ""
+msgstr "Đã hủy quay."
 
+# AI Translated
 msgid "Recording saved. Encoding it to MP4..."
-msgstr ""
+msgstr "Đã lưu bản quay. Đang mã hóa sang MP4..."
 
+# AI Translated
 msgid "Recording saved"
-msgstr ""
+msgstr "Đã lưu bản quay"
 
+# AI Translated
 #. TRN %1% is why, in English.
 #, boost-format
 msgid "The recording could not start: %1%"
-msgstr ""
+msgstr "Không thể bắt đầu quay: %1%"
 
+# AI Translated
 #. TRN "Stop Recording" is the command that ends the recording.
 msgid "Recording started. Stop Recording saves it."
-msgstr ""
+msgstr "Đã bắt đầu quay. Dừng quay sẽ lưu bản quay."
 
+# AI Translated
 msgid "No recording is running."
-msgstr ""
+msgstr "Không có bản quay nào đang chạy."
 
+# AI Translated
 #. TRN %1% is a comma-separated list of preset names.
 #, boost-format
 msgid "Imported presets: %1%."
-msgstr ""
+msgstr "Cài đặt sẵn đã nhập: %1%."
 
+# AI Translated
 #. TRN %1% is a comma-separated list of preset names.
 #, boost-format
 msgid "Replaced presets: %1%."
-msgstr ""
+msgstr "Cài đặt sẵn đã thay thế: %1%."
 
+# AI Translated
 #. TRN %1% is a comma-separated list of preset names.
 #, boost-format
 msgid "Kept the existing presets: %1%."
-msgstr ""
+msgstr "Giữ các cài đặt sẵn hiện có: %1%."
 
+# AI Translated
 msgid "Add a model to the plate first."
-msgstr ""
+msgstr "Hãy thêm mô hình vào plate trước."
 
+# AI Translated
 msgid "Nothing was published."
-msgstr ""
+msgstr "Không có gì được xuất bản."
 
+# AI Translated
 msgid "The SVG file could not be added."
-msgstr ""
+msgstr "Không thể thêm file SVG."
 
 # AI Translated
 msgid "Cannot add another plate (maximum reached)."
 msgstr "Không thể thêm plate (đã đạt tối đa)."
 
+# AI Translated
 msgid "The configuration was not loaded."
-msgstr ""
+msgstr "Cấu hình chưa được tải."
 
+# AI Translated
 msgid "Nothing was exported."
-msgstr ""
+msgstr "Không có gì được xuất."
 
 # AI Translated
 msgid "Developer mode enabled."
@@ -11717,16 +11832,19 @@ msgstr "Đã bật chế độ phát triển."
 msgid "Developer mode disabled."
 msgstr "Đã tắt chế độ phát triển."
 
+# AI Translated
 #. TRN %1% is why, in English.
 #, boost-format
 msgid "The screenshot could not be taken: %1%"
-msgstr ""
+msgstr "Không thể chụp màn hình: %1%"
 
+# AI Translated
 msgid "The screenshot could not be saved."
-msgstr ""
+msgstr "Không thể lưu ảnh chụp màn hình."
 
+# AI Translated
 msgid "Screenshot saved"
-msgstr ""
+msgstr "Đã lưu ảnh chụp màn hình"
 
 # AI Translated
 msgid "Select plugin package"
@@ -11736,8 +11854,9 @@ msgstr "Chọn gói plugin"
 msgid "Plugin files (*.py;*.whl)|*.py;*.whl"
 msgstr "File plugin (*.py;*.whl)|*.py;*.whl"
 
+# AI Translated
 msgid "The plugin was not installed."
-msgstr ""
+msgstr "Plugin chưa được cài đặt."
 
 # AI Translated
 msgid "Unknown command."
@@ -11846,12 +11965,14 @@ msgstr "Xuất thành công"
 msgid "Model file downloaded."
 msgstr "File model đã được tải xuống."
 
+# AI Translated
 #. TRN Links in the slow preview notification. "Shell only" and "Solid model" are options of "Simplify preview while dragging" in Preferences.
 msgid "Use Solid model"
-msgstr ""
+msgstr "Dùng Khối đặc"
 
+# AI Translated
 msgid "Use Shell only"
-msgstr ""
+msgstr "Dùng Chỉ vỏ"
 
 # AI Translated
 msgid "Pull"
@@ -11869,15 +11990,17 @@ msgstr "Có thể có hồ sơ chia sẻ dành cho máy in này."
 msgid "Browse shared profiles"
 msgstr "Duyệt hồ sơ chia sẻ"
 
+# AI Translated
 #. TRN %1% is the measured frame rate. "Solid model" is an option of "Simplify preview while dragging" in Preferences.
 #, boost-format
 msgid "The preview is rendering slowly (about %1% fps) while you move it. Solid model draws the objects as solid shapes while dragging so the view moves faster."
-msgstr ""
+msgstr "Bản xem trước đang hiển thị chậm (khoảng %1% fps) khi bạn di chuyển. Khối đặc vẽ các vật thể thành khối đặc khi kéo để khung nhìn di chuyển nhanh hơn."
 
+# AI Translated
 #. TRN %1% is the measured frame rate. "Shell only" is an option of "Simplify preview while dragging" in Preferences.
 #, boost-format
 msgid "The preview is rendering slowly (about %1% fps) while you move it. Shell only hides the infill while dragging so the view moves faster."
-msgstr ""
+msgstr "Bản xem trước đang hiển thị chậm (khoảng %1% fps) khi bạn di chuyển. Chỉ vỏ ẩn phần infill khi kéo để khung nhìn di chuyển nhanh hơn."
 
 msgid "Serious warning:"
 msgstr "Cảnh báo nghiêm trọng:"
@@ -11939,111 +12062,139 @@ msgstr ""
 msgid "Error loading shaders"
 msgstr "Lỗi tải shader"
 
+# AI Translated
 #. TRN The OpenGL context could not be made current, so nothing can be drawn in the 3D view.
 msgid "OpenGL could not be activated for the 3D view, so it cannot be shown."
-msgstr ""
+msgstr "Không thể kích hoạt OpenGL cho khung nhìn 3D nên không thể hiển thị."
 
+# AI Translated
 #. TRN %1% is the name of a graphics card or display adapter as Windows reports it, such as "Microsoft Basic Display Adapter".
 #, boost-format
 msgid "The window is on a display driven by \"%1%\"."
-msgstr ""
+msgstr "Cửa sổ nằm trên màn hình do \"%1%\" điều khiển."
 
+# AI Translated
 msgid "Make sure the display adapter driving this window's display is enabled and its driver is installed and up to date."
-msgstr ""
+msgstr "Hãy chắc chắn bộ điều hợp hiển thị điều khiển màn hình của cửa sổ này đã được bật và driver đã được cài đặt, cập nhật mới nhất."
 
+# AI Translated
 msgid "If the computer has more than one graphics card, connecting the monitor to another one may help."
-msgstr ""
+msgstr "Nếu máy tính có nhiều card đồ họa, cắm màn hình vào card khác có thể giúp ích."
 
+# AI Translated
 msgid "If the problem remains, close any overlay or screen capture software and try again."
-msgstr ""
+msgstr "Nếu vẫn còn lỗi, hãy đóng mọi phần mềm overlay hoặc quay màn hình rồi thử lại."
 
+# AI Translated
 msgid "The file was not written."
-msgstr ""
+msgstr "File chưa được ghi."
 
 msgid "Another export job is running."
 msgstr "Một tác vụ xuất khác đang chạy."
 
+# AI Translated
 msgid "Slicing is in progress. Wait for it to finish and export again."
-msgstr ""
+msgstr "Đang slice. Hãy chờ hoàn tất rồi xuất lại."
 
+# AI Translated
 msgid "The plate's slice ended with an error. Fix what it reports and slice again before exporting."
-msgstr ""
+msgstr "Lần slice plate kết thúc với lỗi. Hãy sửa lỗi được báo và slice lại trước khi xuất."
 
+# AI Translated
 msgid "The plate is not sliced. Slice it first."
-msgstr ""
+msgstr "Plate chưa được slice. Hãy slice trước."
 
+# AI Translated
 msgid "The export did not start."
-msgstr ""
+msgstr "Quá trình xuất chưa bắt đầu."
 
+# AI Translated
 msgid "The sliced file was not written. Slice first and check for slicing errors."
-msgstr ""
+msgstr "File đã slice chưa được ghi. Hãy slice trước và kiểm tra lỗi slice."
 
+# AI Translated
 #. TRN %1% is a file format, as project_export names it: gcode, sliced_3mf, 3mf or toolpaths_obj.
 #, boost-format
 msgid "Only an STL or a DRC export takes objects, not %1%."
-msgstr ""
+msgstr "Chỉ xuất STL hoặc DRC mới nhận vật thể, %1% thì không."
 
+# AI Translated
 #. TRN %1% is the object index asked for, %2% the index of the project's last object.
 #, boost-format
 msgid "Object %1% does not exist (the project has objects 0..%2%)"
-msgstr ""
+msgstr "Vật thể %1% không tồn tại (dự án có các vật thể 0..%2%)"
 
+# AI Translated
 msgid "The Preview shows no toolpaths. Slice the plate and show it in the Preview first."
-msgstr ""
+msgstr "Xem trước không có đường công cụ nào. Hãy slice plate và hiển thị nó trong Xem trước trước."
 
+# AI Translated
 #, boost-format
 msgid "No printer vendor is called \"%1%\"."
-msgstr ""
+msgstr "Không có nhà sản xuất máy in nào tên \"%1%\"."
 
+# AI Translated
 msgid "The presets have unsaved changes, which reloading the presets would drop."
-msgstr ""
+msgstr "Các cài đặt sẵn có thay đổi chưa lưu, sẽ bị mất nếu tải lại cài đặt sẵn."
 
+# AI Translated
 msgid "The printer profiles could not be installed, so the installed printers are as they were, but the presets' unsaved changes were discarded. Vendor profiles copied before the failure stay in the configuration folder."
-msgstr ""
+msgstr "Không thể cài đặt hồ sơ máy in nên các máy in đã cài vẫn như cũ, nhưng các thay đổi chưa lưu của cài đặt sẵn đã bị hủy. Hồ sơ nhà sản xuất đã sao chép trước khi lỗi vẫn nằm trong thư mục cấu hình."
 
+# AI Translated
 msgid "The printer profiles could not be installed, so the installed printers are as they were. Vendor profiles copied before the failure stay in the configuration folder."
-msgstr ""
+msgstr "Không thể cài đặt hồ sơ máy in nên các máy in đã cài vẫn như cũ. Hồ sơ nhà sản xuất đã sao chép trước khi lỗi vẫn nằm trong thư mục cấu hình."
 
+# AI Translated
 #. TRN %1% is the error's own text.
 #, boost-format
 msgid "The installed printers were changed, but reloading the presets failed: %1%"
-msgstr ""
+msgstr "Các máy in đã cài đã được thay đổi, nhưng tải lại cài đặt sẵn thất bại: %1%"
 
+# AI Translated
 msgid "No printer profiles were found."
-msgstr ""
+msgstr "Không tìm thấy hồ sơ máy in nào."
 
+# AI Translated
 msgid "Reading the printer profiles was cancelled."
-msgstr ""
+msgstr "Đã hủy việc đọc hồ sơ máy in."
 
+# AI Translated
 #, boost-format
 msgid "These printer vendors could not be loaded: %1%."
-msgstr ""
+msgstr "Không thể tải các nhà sản xuất máy in sau: %1%."
 
+# AI Translated
 #. TRN %1% is the error's own text.
 #, boost-format
 msgid "The printer profiles could not be read: %1%"
-msgstr ""
+msgstr "Không thể đọc hồ sơ máy in: %1%"
 
+# AI Translated
 msgid "At least one printer model must stay installed."
-msgstr ""
+msgstr "Phải giữ lại ít nhất một model máy in đã cài."
 
+# AI Translated
 #, boost-format
 msgid "No printer model is called \"%1%\"."
-msgstr ""
+msgstr "Không có model máy in nào tên \"%1%\"."
 
+# AI Translated
 #. TRN %1% is a printer vendor, %2% the printer model asked for.
 #, boost-format
 msgid "%1% has no printer model called \"%2%\"."
-msgstr ""
+msgstr "%1% không có model máy in nào tên \"%2%\"."
 
+# AI Translated
 #, boost-format
 msgid "\"%1%\" is a printer model of several vendors: name its vendor."
-msgstr ""
+msgstr "\"%1%\" là model máy in của nhiều nhà sản xuất: hãy nêu nhà sản xuất."
 
+# AI Translated
 #. TRN %1% is a printer model, %2% the nozzle asked for ("0.4").
 #, boost-format
 msgid "%1% has no nozzle \"%2%\"."
-msgstr ""
+msgstr "%1% không có đầu phun \"%2%\"."
 
 msgid "The configuration package is changed in previous Config Guide"
 msgstr "Gói cấu hình đã được thay đổi trong hướng dẫn cấu hình trước"
@@ -12051,85 +12202,108 @@ msgstr "Gói cấu hình đã được thay đổi trong hướng dẫn cấu h�
 msgid "Configuration package changed"
 msgstr "Gói cấu hình đã thay đổi"
 
+# AI Translated
 msgid "The question about the unsaved changes was cancelled."
-msgstr ""
+msgstr "Câu hỏi về các thay đổi chưa lưu đã bị hủy."
 
+# AI Translated
 msgid "The printer profiles could not be installed."
-msgstr ""
+msgstr "Không thể cài đặt hồ sơ máy in."
 
+# AI Translated
 #, boost-format
 msgid "No system filament is of the vendor \"%1%\"."
-msgstr ""
+msgstr "Không có filament hệ thống nào của nhà sản xuất \"%1%\"."
 
+# AI Translated
 #. TRN %1% is a filament vendor ("Bambu Lab"), %2% a filament type ("PLA").
 #, boost-format
 msgid "No system filament of %1% of type %2% fits an installed printer."
-msgstr ""
+msgstr "Không có filament hệ thống nào của %1% loại %2% phù hợp với máy in đã cài."
 
+# AI Translated
 #, boost-format
 msgid "No installed printer fits the filament \"%1%\"."
-msgstr ""
+msgstr "Không có máy in đã cài nào phù hợp với filament \"%1%\"."
 
+# AI Translated
 #, boost-format
 msgid "No system filament is called \"%1%\"."
-msgstr ""
+msgstr "Không có filament hệ thống nào tên \"%1%\"."
 
+# AI Translated
 #. TRN %1% is a filament slot's number, %2% the filament preset it uses.
 #, boost-format
 msgid "Filament slot %1% uses %2%."
-msgstr ""
+msgstr "Khe filament %1% đang dùng %2%."
 
+# AI Translated
 msgid "Close the variable layer height editing first: the Cut gizmo does not open while it is on."
-msgstr ""
+msgstr "Hãy đóng chỉnh sửa chiều cao lớp biến đổi trước: gizmo Cắt không mở khi nó đang bật."
 
+# AI Translated
 msgid "A cut object left as a single dowel connector cannot be cut: the Cut gizmo does not open on it."
-msgstr ""
+msgstr "Vật thể đã cắt chỉ còn một khớp nối chốt gỗ thì không thể cắt: gizmo Cắt không mở trên nó."
 
+# AI Translated
 msgid "Painting on the model is for FFF printers only."
-msgstr ""
+msgstr "Vẽ lên mô hình chỉ dành cho máy in FFF."
 
+# AI Translated
 msgid "Color Painting needs at least two filaments."
-msgstr ""
+msgstr "Vẽ màu cần ít nhất hai filament."
 
+# AI Translated
 msgid "Select a single instance or a single part to paint in color."
-msgstr ""
+msgstr "Chọn một instance hoặc một phần duy nhất để vẽ màu."
 
+# AI Translated
 msgid "Mesh Boolean needs an object of two parts or more."
-msgstr ""
+msgstr "Boolean lưới cần một vật thể có từ hai phần trở lên."
 
+# AI Translated
 msgid "Select an object or a part to measure."
-msgstr ""
+msgstr "Chọn một vật thể hoặc một phần để đo."
 
+# AI Translated
 msgid "Select a single instance of one object: the gizmo opens on one instance."
-msgstr ""
+msgstr "Chọn một instance duy nhất của một vật thể: gizmo mở trên một instance."
 
+# AI Translated
 #. TRN %1% is an object's name, %2% an instance's index.
 #, boost-format
 msgid "\"%1%\" has no instance %2%."
-msgstr ""
+msgstr "\"%1%\" không có instance %2%."
 
+# AI Translated
 msgid "The gizmo did not open."
-msgstr ""
+msgstr "Gizmo không mở."
 
+# AI Translated
 msgid "The object has cut connectors, which only the Cut gizmo cuts: cut it there."
-msgstr ""
+msgstr "Vật thể có khớp nối cắt, chỉ gizmo Cắt mới cắt được: hãy cắt ở đó."
 
+# AI Translated
 msgid "The cut plane does not cross the object: all of it lies on one side of the plane."
-msgstr ""
+msgstr "Mặt phẳng cắt không cắt qua vật thể: toàn bộ vật thể nằm về một phía của mặt phẳng."
 
+# AI Translated
 msgid "The normal is zero: give the direction the face to lay on the bed points to."
-msgstr ""
+msgstr "Pháp tuyến bằng 0: hãy cho hướng mà mặt cần đặt lên bàn in hướng tới."
 
+# AI Translated
 #. TRN %1% and %2% are the smallest and the largest radius of a brim ear, in mm.
 #, boost-format
 msgid "A brim ear's radius is from %1% to %2% mm."
-msgstr ""
+msgstr "Bán kính tai brim từ %1% đến %2% mm."
 
+# AI Translated
 msgid "The Brim Ears gizmo is not available."
-msgstr ""
+msgstr "Gizmo Tai brim không khả dụng."
 
+# AI Translated
 msgid "Set brim ears"
-msgstr ""
+msgstr "Đặt tai brim"
 
 msgid ""
 "You are trying to delete an object which is a part of a cut object.\n"
@@ -12140,163 +12314,206 @@ msgstr ""
 "Hành động này sẽ phá vỡ sự tương ứng cắt.\n"
 "Sau đó tính nhất quán của model không thể được đảm bảo."
 
+# AI Translated
 msgid "The object list does not show this part, so it cannot be renamed."
-msgstr ""
+msgstr "Danh sách vật thể không hiển thị phần này nên không thể đổi tên."
 
 msgid "Unable to replace with more than one volume"
 msgstr "Không thể thay thế bằng nhiều hơn một khối"
 
+# AI Translated
 msgid "Nothing is selected: name the objects, or select them first."
-msgstr ""
+msgstr "Chưa chọn gì: hãy nêu các vật thể, hoặc chọn chúng trước."
 
+# AI Translated
 msgid "This does not act on what is selected: name its targets, or select them first."
-msgstr ""
+msgstr "Lệnh này không tác động lên vùng chọn: hãy nêu mục tiêu, hoặc chọn chúng trước."
 
+# AI Translated
 msgid "This acts on one object or part at a time: name one, or select only one."
-msgstr ""
+msgstr "Lệnh này tác động lên từng vật thể hoặc phần một: hãy nêu một cái, hoặc chỉ chọn một cái."
 
+# AI Translated
 msgid "Close the open gizmo first: while it is open, Select All selects nothing."
-msgstr ""
+msgstr "Hãy đóng gizmo đang mở trước: khi nó đang mở, Chọn tất cả không chọn gì cả."
 
+# AI Translated
 msgid "There are no objects to delete."
-msgstr ""
+msgstr "Không có vật thể nào để xóa."
 
+# AI Translated
 msgid "Nothing was deleted."
-msgstr ""
+msgstr "Không có gì bị xóa."
 
 msgid "The name cannot be empty."
 msgstr "Tên không thể để trống."
 
+# AI Translated
 #. TRN %1% is the characters a name cannot hold.
 #, boost-format
 msgid "Invalid name, the following characters are not allowed: %1%"
-msgstr ""
+msgstr "Tên không hợp lệ, các ký tự sau không được phép: %1%"
 
+# AI Translated
 msgid "Select one object or part first."
-msgstr ""
+msgstr "Hãy chọn một vật thể hoặc một phần trước."
 
+# AI Translated
 #. TRN %1% is an object's name.
 #, boost-format
 msgid "\"%1%\" has one instance: there are no instances to separate."
-msgstr ""
+msgstr "\"%1%\" chỉ có một instance: không có instance nào để tách riêng."
 
+# AI Translated
 #. TRN %1% is an object's or a part's name.
 #, boost-format
 msgid "\"%1%\" is one piece: its mesh has one shell, so it cannot be split."
-msgstr ""
+msgstr "\"%1%\" là một khối liền: lưới của nó chỉ có một vỏ nên không thể tách."
 
 msgid "The selected object couldn't be split."
 msgstr "Đối tượng đã chọn không thể được tách."
 
+# AI Translated
 msgid "Object with floating parts was detected: disable Auto-Drop to preserve Z positioning?"
-msgstr ""
+msgstr "Phát hiện vật thể có phần lơ lửng: tắt Tự động thả để giữ vị trí Z?"
 
+# AI Translated
 #. TRN %1% is an object's name.
 #, boost-format
 msgid "\"%1%\" has several parts: select the part to split into parts."
-msgstr ""
+msgstr "\"%1%\" có nhiều phần: hãy chọn phần cần tách thành các phần."
 
+# AI Translated
 msgid "Select two or more objects first."
-msgstr ""
+msgstr "Hãy chọn từ hai vật thể trở lên trước."
 
+# AI Translated
 msgid "Cut objects can't be assembled."
-msgstr ""
+msgstr "Không thể lắp ráp vật thể đã cắt."
 
+# AI Translated
 #. TRN "precise_seam" is a value of the command's type argument: keep it as it is.
 msgid "A subtype is a precise seam's: give it with the type precise_seam."
-msgstr ""
+msgstr "Kiểu con chỉ dành cho đường nối chính xác: hãy cho nó cùng loại precise_seam."
 
+# AI Translated
 msgid "Select a part first."
-msgstr ""
+msgstr "Hãy chọn một phần trước."
 
+# AI Translated
 msgid "The parts kept their type: the object list refused the change."
-msgstr ""
+msgstr "Các phần vẫn giữ loại cũ: danh sách vật thể đã từ chối thay đổi."
 
+# AI Translated
 msgid "There are no objects to order."
-msgstr ""
+msgstr "Không có vật thể nào để sắp xếp."
 
+# AI Translated
 msgid "Cut objects can't be mirrored."
-msgstr ""
+msgstr "Không thể lật vật thể đã cắt."
 
+# AI Translated
 msgid "Mirror takes one instance, or parts of one: select only one."
-msgstr ""
+msgstr "Lật chỉ nhận một instance, hoặc các phần của một instance: hãy chỉ chọn một."
 
+# AI Translated
 msgid "Cut objects can't be scaled to fit the print volume."
-msgstr ""
+msgstr "Không thể co giãn vật thể đã cắt cho vừa thể tích in."
 
+# AI Translated
 msgid "Scale to fit needs a rectangular or circular bed."
-msgstr ""
+msgstr "Co giãn cho vừa cần bàn in hình chữ nhật hoặc hình tròn."
 
+# AI Translated
 msgid "Nothing to drop: it already rests on the bed."
-msgstr ""
+msgstr "Không cần thả: nó đã nằm trên bàn in."
 
+# AI Translated
 msgid "There are no objects to orient."
-msgstr ""
+msgstr "Không có vật thể nào để định hướng."
 
+# AI Translated
 #. TRN %1% is a plate index.
 #, boost-format
 msgid "Plate %1% has no objects to orient."
-msgstr ""
+msgstr "Plate %1% không có vật thể nào để định hướng."
 
+# AI Translated
 msgid "Auto-Orient can turn none of these objects: they are not printable, or stand on a locked plate."
-msgstr ""
+msgstr "Tự động định hướng không xoay được vật thể nào trong số này: chúng không in được, hoặc nằm trên plate bị khóa."
 
+# AI Translated
 msgid "Deselect all objects to add a primitive object. To add a shape to the selected object, use its Add Part menu."
-msgstr ""
+msgstr "Bỏ chọn tất cả vật thể để thêm một vật thể hình nguyên thủy. Để thêm hình vào vật thể đã chọn, dùng menu Thêm phần của nó."
 
+# AI Translated
 msgid "No object was added."
-msgstr ""
+msgstr "Không có vật thể nào được thêm."
 
+# AI Translated
 msgid "There are no objects to repair."
-msgstr ""
+msgstr "Không có vật thể nào để sửa."
 
+# AI Translated
 msgid "Cloning was cancelled: the copies were taken back."
-msgstr ""
+msgstr "Đã hủy nhân bản: các bản sao đã được thu hồi."
 
+# AI Translated
 msgid "There are no objects to reload."
-msgstr ""
+msgstr "Không có vật thể nào để tải lại."
 
+# AI Translated
 msgid "Cut objects can't be reloaded from disk."
-msgstr ""
+msgstr "Không thể tải lại vật thể đã cắt từ đĩa."
 
+# AI Translated
 msgid "None of these parts was loaded from a file, so none can be reloaded."
-msgstr ""
+msgstr "Không phần nào trong số này được tải từ file nên không thể tải lại."
 
+# AI Translated
 #. TRN %1% is an object's name.
 #, boost-format
 msgid "\"%1%\" has several parts: name the part to replace."
-msgstr ""
+msgstr "\"%1%\" có nhiều phần: hãy nêu phần cần thay thế."
 
+# AI Translated
 msgid "A part of a cut object can't be replaced."
-msgstr ""
+msgstr "Không thể thay thế phần của vật thể đã cắt."
 
+# AI Translated
 #. TRN %1% is a file's path.
 #, boost-format
 msgid "%1% could not be loaded."
-msgstr ""
+msgstr "Không thể tải %1%."
 
+# AI Translated
 msgid "The STEP file's mesh options were cancelled, so nothing was replaced."
-msgstr ""
+msgstr "Tùy chọn lưới của file STEP đã bị hủy nên không có gì được thay thế."
 
+# AI Translated
 #, boost-format
 msgid "Plate %1% could not be selected."
-msgstr ""
+msgstr "Không thể chọn plate %1%."
 
+# AI Translated
 msgid "The preview has no layers. Slice the plate first."
-msgstr ""
+msgstr "Xem trước không có lớp nào. Hãy slice plate trước."
 
+# AI Translated
 #. TRN %1% is the plate index asked for.
 #, boost-format
 msgid "Plate %1% does not exist (the project has plate 0 only)"
-msgstr ""
+msgstr "Plate %1% không tồn tại (dự án chỉ có plate 0)"
 
+# AI Translated
 #. TRN %1% is the plate index asked for, %2% the last plate's index.
 #, boost-format
 msgid "Plate %1% does not exist (the project has plates 0..%2%)"
-msgstr ""
+msgstr "Plate %1% không tồn tại (dự án có các plate 0..%2%)"
 
+# AI Translated
 msgid "Wait for the running background job to finish."
-msgstr ""
+msgstr "Hãy đợi tác vụ nền đang chạy hoàn tất."
 
 # AI Translated
 msgid "Cannot delete the only plate."
@@ -12306,44 +12523,53 @@ msgstr "Không thể xóa plate duy nhất."
 msgid "Cannot duplicate a plate (maximum reached)."
 msgstr "Không thể nhân đôi plate (đã đạt tối đa)."
 
+# AI Translated
 msgid "Wait for the slicing to finish."
-msgstr ""
+msgstr "Hãy đợi quá trình slice hoàn tất."
 
+# AI Translated
 msgid "The plate was not renamed."
-msgstr ""
+msgstr "Plate chưa được đổi tên."
 
+# AI Translated
 msgid "There are no objects to arrange."
-msgstr ""
+msgstr "Không có vật thể nào để sắp xếp."
 
+# AI Translated
 #. TRN %1% is what a call named a plugin by.
 #, boost-format
 msgid "No plugin is named \"%1%\"."
-msgstr ""
+msgstr "Không có plugin nào tên \"%1%\"."
 
+# AI Translated
 #. TRN %1% is a plugin's name.
 #, boost-format
 msgid "\"%1%\" is loading; try again when its load has ended."
-msgstr ""
+msgstr "\"%1%\" đang tải; hãy thử lại khi tải xong."
 
+# AI Translated
 #. TRN %1% is a plugin's name.
 #, boost-format
 msgid "Several plugins are named \"%1%\": name one by its key."
-msgstr ""
+msgstr "Có nhiều plugin tên \"%1%\": hãy nêu một plugin bằng khóa của nó."
 
+# AI Translated
 #. TRN %1% is a plugin's name.
 #, boost-format
 msgid "\"%1%\" is not enabled, so its capabilities are not loaded: enable it first."
-msgstr ""
+msgstr "\"%1%\" chưa được bật nên các khả năng của nó chưa được tải: hãy bật nó trước."
 
+# AI Translated
 #. TRN %1% is a capability's name, %2% a plugin's.
 #, boost-format
 msgid "\"%2%\" has no capability named \"%1%\"."
-msgstr ""
+msgstr "\"%2%\" không có khả năng nào tên \"%1%\"."
 
+# AI Translated
 #. TRN %1% is a capability's name.
 #, boost-format
 msgid "Several capabilities are named \"%1%\"."
-msgstr ""
+msgstr "Có nhiều khả năng tên \"%1%\"."
 
 # AI Translated
 msgid "Failed to unload plugin."
@@ -12353,10 +12579,11 @@ msgstr "Dỡ tải plugin thất bại."
 msgid "Unauthorized cloud plugins cannot be installed."
 msgstr "Không thể cài đặt plugin đám mây chưa được cấp phép."
 
+# AI Translated
 #. TRN %1% is a plugin's name.
 #, boost-format
 msgid "\"%1%\" is no longer available from the cloud, and it is not installed."
-msgstr ""
+msgstr "\"%1%\" không còn trên đám mây và cũng chưa được cài đặt."
 
 # AI Translated
 msgid "Plugin manifest was not found."
@@ -12366,10 +12593,11 @@ msgstr "Không tìm thấy tệp kê khai (manifest) của plugin."
 msgid "Plugin download failed."
 msgstr "Tải xuống plugin thất bại."
 
+# AI Translated
 #. TRN %1% is a plugin's name.
 #, boost-format
 msgid "\"%1%\" is not installed, and no subscription keeps it listed."
-msgstr ""
+msgstr "\"%1%\" chưa được cài đặt, và không có gói đăng ký nào giữ nó trong danh sách."
 
 # AI Translated
 msgid "Failed to unsubscribe plugin."
@@ -12379,15 +12607,17 @@ msgstr "Hủy đăng ký plugin thất bại."
 msgid "Failed to delete plugin."
 msgstr "Xóa plugin thất bại."
 
+# AI Translated
 #. TRN %1% is a plugin's name.
 #, boost-format
 msgid "\"%1%\" is a cloud plugin, which is installed again with its cache; leave clear_cache out."
-msgstr ""
+msgstr "\"%1%\" là plugin đám mây, được cài lại cùng bộ nhớ đệm; hãy bỏ clear_cache."
 
+# AI Translated
 #. TRN %1% is a plugin's name.
 #, boost-format
 msgid "\"%1%\" is no longer available from the cloud, so it cannot be installed or loaded again."
-msgstr ""
+msgstr "\"%1%\" không còn trên đám mây nên không thể cài đặt hoặc tải lại."
 
 # AI Translated
 msgid "Plugin failed to load."
@@ -12445,44 +12675,57 @@ msgstr "Hiển thị màn hình khởi động"
 msgid "Show the splash screen during startup."
 msgstr "Hiển thị màn hình khởi động trong khi khởi động."
 
+# AI Translated
 msgid "Settings panel side"
-msgstr ""
+msgstr "Phía bảng cài đặt"
 
+# AI Translated
 msgid "Right side"
-msgstr ""
+msgstr "Bên phải"
 
+# AI Translated
 msgid "Left side"
-msgstr ""
+msgstr "Bên trái"
 
+# AI Translated
 msgid "Side of the plater where the printer, filament and print settings panel is shown."
-msgstr ""
+msgstr "Phía của khu vực bàn in nơi hiển thị bảng cài đặt máy in, filament và in."
 
+# AI Translated
 msgid "Touch mode"
-msgstr ""
+msgstr "Chế độ cảm ứng"
 
+# AI Translated
 msgid "Automatic (tablet mode)"
-msgstr ""
+msgstr "Tự động (chế độ máy tính bảng)"
 
+# AI Translated
 msgid "Always"
-msgstr ""
+msgstr "Luôn luôn"
 
+# AI Translated
 msgid "Never"
-msgstr ""
+msgstr "Không bao giờ"
 
+# AI Translated
 msgid "Bigger toolbar icons on the plate, for fingers. Automatic: on when a hybrid PC switches to tablet mode."
-msgstr ""
+msgstr "Biểu tượng thanh công cụ trên plate lớn hơn, cho ngón tay. Tự động: bật khi PC lai chuyển sang chế độ máy tính bảng."
 
+# AI Translated
 msgid "Tab bar position"
-msgstr ""
+msgstr "Vị trí thanh thẻ"
 
+# AI Translated
 msgid "At the top"
-msgstr ""
+msgstr "Ở trên"
 
+# AI Translated
 msgid "At the bottom"
-msgstr ""
+msgstr "Ở dưới"
 
+# AI Translated
 msgid "Where the bar with Prepare, Preview, Device… is shown."
-msgstr ""
+msgstr "Nơi hiển thị thanh chứa Chuẩn bị, Xem trước, Thiết bị…"
 
 # AI Translated
 msgid "Use window buttons on left side"
@@ -12506,26 +12749,33 @@ msgstr "Trên máy tính có hai GPU, chạy APslicer trên GPU rời thay vì G
 msgid "Features"
 msgstr "Tính năng"
 
+# AI Translated
 msgid "Split an object with floating parts"
-msgstr ""
+msgstr "Tách vật thể có phần lơ lửng"
 
+# AI Translated
 msgid "Ask each time"
-msgstr ""
+msgstr "Hỏi mỗi lần"
 
+# AI Translated
 msgid "Keep the parts at their height"
-msgstr ""
+msgstr "Giữ các phần ở độ cao của chúng"
 
+# AI Translated
 msgid "Drop the parts on the plate"
-msgstr ""
+msgstr "Thả các phần xuống plate"
 
+# AI Translated
 msgid "What to do when an object split to objects has parts above the plate."
-msgstr ""
+msgstr "Việc cần làm khi một vật thể được tách thành vật thể có phần nằm phía trên plate."
 
+# AI Translated
 msgid "Show the plate name"
-msgstr ""
+msgstr "Hiện tên plate"
 
+# AI Translated
 msgid "Show the name of each plate above it, with the button to rename it."
-msgstr ""
+msgstr "Hiện tên của mỗi plate phía trên nó, kèm nút đổi tên."
 
 # AI Translated
 msgid "Multi device management"
@@ -12542,30 +12792,37 @@ msgstr "Tính năng CAD (thử nghiệm)"
 msgid "With this option enabled, the Design tab is shown, where models can be built and edited parametrically. This feature is experimental and still under development."
 msgstr "Khi bật tùy chọn này, tab Thiết kế sẽ được hiển thị, nơi có thể dựng và chỉnh sửa mô hình theo tham số. Tính năng này đang thử nghiệm và vẫn đang được phát triển."
 
+# AI Translated
 msgid "AI features"
-msgstr ""
+msgstr "Tính năng AI"
 
+# AI Translated
 msgid "MCP server"
-msgstr ""
+msgstr "Máy chủ MCP"
 
+# AI Translated
 msgid "Run a local server that AI agents connect to through the Model Context Protocol (MCP)."
-msgstr ""
+msgstr "Chạy một máy chủ cục bộ mà agent AI kết nối qua Model Context Protocol (MCP)."
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: turning the MCP server off ends the connection of the agents that use it."
-msgstr ""
+msgstr "%1%: tắt máy chủ MCP sẽ ngắt kết nối của các agent đang dùng nó."
 
+# AI Translated
 msgid "Server port"
-msgstr ""
+msgstr "Cổng máy chủ"
 
+# AI Translated
 msgid "Local port of the MCP server."
-msgstr ""
+msgstr "Cổng cục bộ của máy chủ MCP."
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: changing the port moves the MCP server the agents connect to."
-msgstr ""
+msgstr "%1%: đổi cổng sẽ chuyển máy chủ MCP mà các agent kết nối tới."
 
 # AI Translated
 msgid "Load behavior"
@@ -12751,10 +13008,11 @@ msgstr "bits"
 msgid "Associate files to OrcaSlicer"
 msgstr "Liên kết file với APslicer"
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: a file association is a setting of Windows."
-msgstr ""
+msgstr "%1%: liên kết file là một cài đặt của Windows."
 
 msgid "Associate 3MF files to OrcaSlicer"
 msgstr "Liên kết file 3MF với APslicer"
@@ -12821,10 +13079,11 @@ msgstr "Bỏ hạn chế trộn lẫn nhiệt độ"
 msgid "With this option enabled, you can print materials with a large temperature difference together."
 msgstr "Khi bật tùy chọn này, bạn có thể in cùng lúc các vật liệu có chênh lệch nhiệt độ lớn."
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: turning it on asks to confirm a warning first."
-msgstr ""
+msgstr "%1%: bật nó cần xác nhận một cảnh báo trước."
 
 # AI Translated
 msgid "Remember last print action"
@@ -12852,15 +13111,19 @@ msgstr ""
 "Các giá trị khác luôn mở đúng kiểu xem đó.\n"
 "Bạn vẫn có thể đổi kiểu xem trong bản xem trước sau đó."
 
+# AI Translated
 msgid "Simplify preview while dragging"
-msgstr ""
+msgstr "Đơn giản hóa xem trước khi kéo"
 
+# AI Translated
 msgid "Solid model"
-msgstr ""
+msgstr "Khối đặc"
 
+# AI Translated
 msgid "Shell only"
-msgstr ""
+msgstr "Chỉ vỏ"
 
+# AI Translated
 msgid ""
 "What the sliced preview draws while you drag the camera or a preview slider, or zoom with the mouse wheel, so that large prints stay responsive. The full toolpaths are restored as soon as you let go.\n"
 "Off: the full toolpaths.\n"
@@ -12868,13 +13131,20 @@ msgid ""
 "Shell only: every layer without its sparse infill, internal solid infill, internal bridges and gap fill, which lie under the walls and skins. Walls, top and bottom surfaces, bridges, supports and the prime tower are drawn whole, so the print looks the same from outside.\n"
 "The bottom and top layers of the visible range are always drawn whole; a layer with no infill of its own, as with infill combination, takes the layers down to the nearest one with infill along."
 msgstr ""
+"Những gì bản xem trước đã slice vẽ khi bạn kéo camera hoặc thanh trượt xem trước, hoặc thu phóng bằng con lăn chuột, để các bản in lớn vẫn phản hồi nhanh. Toàn bộ đường công cụ được khôi phục ngay khi bạn thả ra.\n"
+"Tắt: toàn bộ đường công cụ.\n"
+"Khối đặc: các vật thể đã slice và prime tower dưới dạng khối đặc theo màu của chế độ xem hiện tại, cắt theo phạm vi lớp đang hiển thị, với lớp dưới cùng, lớp trên cùng của phạm vi và support được vẽ thành đường công cụ. Thể tích âm không được cắt bỏ. Bản in theo từng vật thể, hoặc trên máy in băng chuyền, vẫn giữ toàn bộ đường công cụ.\n"
+"Chỉ vỏ: mọi lớp không có infill thưa, infill đặc bên trong, cầu bên trong và lấp khe, vốn nằm dưới thành và lớp da. Thành, bề mặt trên và dưới, cầu, support và prime tower được vẽ đầy đủ nên bản in trông giống hệt từ bên ngoài.\n"
+"Lớp dưới cùng và trên cùng của phạm vi hiển thị luôn được vẽ đầy đủ; một lớp không có infill riêng, như khi kết hợp infill, sẽ vẽ kèm các lớp bên dưới tới lớp gần nhất có infill."
 
+# AI Translated
 msgid "Warn when the preview renders slowly"
-msgstr ""
+msgstr "Cảnh báo khi xem trước hiển thị chậm"
 
+# AI Translated
 #. TRN "Shell only" and "Solid model" are values of "Simplify preview while dragging" above; keep them as translated there.
 msgid "Show a notification when the sliced preview draws slower than 15 frames per second for 5 seconds while you drag it. It suggests Shell only, or Solid model when Shell only is already on or would not help."
-msgstr ""
+msgstr "Hiện thông báo khi bản xem trước đã slice vẽ chậm hơn 15 khung hình/giây trong 5 giây khi bạn kéo. Nó gợi ý Chỉ vỏ, hoặc Khối đặc khi Chỉ vỏ đã bật hoặc không giúp ích."
 
 # AI Translated
 msgid "Dim lower layers"
