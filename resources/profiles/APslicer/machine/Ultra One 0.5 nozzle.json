@@ -91,5 +91,6 @@
         "2"
     ],
     "default_print_profile": "0.20mm Standard @APslicer",
-    "before_layer_change_gcode": ";BEFORE_LAYER_CHANGE\n;[layer_z]\n"
+    "before_layer_change_gcode": ";BEFORE_LAYER_CHANGE\n;[layer_z]\n",
+    "machine_pause_gcode": "M226"
 }

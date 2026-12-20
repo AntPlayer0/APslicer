@@ -42,7 +42,7 @@ namespace Slic3r::GUI {
 // Les réponses (0 = d'origine / ne rien changer ; le dernier choix de chaque question = « Autre »)
 struct ApslicerMods
 {
-    int         extruder = 0, hotend = 0, firmware = 0, macros = 0, motion = 0, probe = 0, nozzle = 0;
+    int         extruder = 0, hotend = 0, firmware = 0, macros = 0, motion = 0, probe = 0, nozzle = 0, gcode = 0;
     std::string extruder_txt, hotend_txt, firmware_txt, macros_txt, motion_txt, probe_txt, notes;
 };
 
@@ -67,6 +67,9 @@ inline std::vector<ApslicerQuestion> apslicer_questions()
          {_L("Original (unchanged)"), _L("Added (BLTouch, CR Touch…)"), _L("Other")}, &ApslicerMods::probe, &ApslicerMods::probe_txt},
         {_L("Nozzle diameter"), _L("Layer heights follow the nozzle: from 20 % to 75 % of its diameter."),
          {_L("Original (unchanged)"), "0.2", "0.25", "0.3", "0.4", "0.5", "0.6", "0.8", "1.0"}, &ApslicerMods::nozzle, nullptr},
+        {_L("Start and end G-code"),
+         _L("The commands sent before and after each print. If you changed them on your printer, or if the print does not start, choose the universal start: it works on every firmware, without macros."),
+         {_L("Original (unchanged)"), _L("Universal start and end (no macro needed)"), _L("My own: I will paste them in Printer settings > Machine G-code")}, &ApslicerMods::gcode, nullptr},
     };
 }
 
@@ -274,9 +277,9 @@ public:
                     "M190 S[bed_temperature_initial_layer_single]\n"
                     "M109 S[nozzle_temperature_initial_layer]\n"
                     "G90\nM83\nG92 E0\n"
-                    "G1 Z5 F600\nG1 X10 Y10 F6000\nG1 Z0.3 F600\n"
-                    "G1 X70 E9 F1200 ; ligne de purge\n"
-                    "G1 X100 F6000\nG92 E0\n"));
+                    "G1 Z5 F600\nG1 X{print_bed_min[0]+5} Y{print_bed_min[1]+5} F6000\nG1 Z0.3 F600\n"
+                    "G1 X{print_bed_min[0]+55} E7.5 F1200 ; ligne de purge (depuis le coin du plateau)\n"
+                    "G1 X{print_bed_min[0]+75} F6000\nG92 E0\n"));
                 cfg->set_key_value("machine_end_gcode", new ConfigOptionString(
                     "; APslicer : fin universelle Klipper (sans macro PRINT_END)\n"
                     "M400\nG91\nG1 E-2 F2700\nG1 Z10 F600\nG90\n"
@@ -328,6 +331,31 @@ public:
                 tout(*cfg, "max_layer_height", haut);
                 tout(*cfg, "min_layer_height", bas);
             }
+        }
+        // G-code de démarrage et de fin
+        if (m.gcode == 1 && m.macros != 2) {
+            r += puce(_L("Universal start and end G-code (no macro needed)."));
+            if (cfg) {
+                cfg->set_key_value("machine_start_gcode", new ConfigOptionString(
+                    "; APslicer : demarrage universel (sans macro)\n"
+                    "M140 S[bed_temperature_initial_layer_single]\n"
+                    "M104 S150\n"
+                    "G28\n"
+                    "M190 S[bed_temperature_initial_layer_single]\n"
+                    "M109 S[nozzle_temperature_initial_layer]\n"
+                    "G90\nM83\nG92 E0\n"
+                    "G1 Z5 F600\nG1 X{print_bed_min[0]+5} Y{print_bed_min[1]+5} F6000\nG1 Z0.3 F600\n"
+                    "G1 X{print_bed_min[0]+55} E7.5 F1200 ; ligne de purge (depuis le coin du plateau)\n"
+                    "G1 X{print_bed_min[0]+75} F6000\nG92 E0\n"));
+                cfg->set_key_value("machine_end_gcode", new ConfigOptionString(
+                    "; APslicer : fin universelle (sans macro)\n"
+                    "M400\nG91\nG1 E-2 F2700\nG1 Z10 F600\nG90\n"
+                    "M104 S0\nM140 S0\nM106 S0\nM84\n"));
+            }
+            note(_u8L("Universal start and end G-code"));
+        } else if (m.gcode == 2) {
+            r += puce(_L("Paste your own start and end G-code in Printer settings > Machine G-code."));
+            note(_u8L("Own start and end G-code (to paste in Printer settings)"));
         }
         if (!m.notes.empty()) {
             r += puce(_L("Your notes are saved with the printer."));

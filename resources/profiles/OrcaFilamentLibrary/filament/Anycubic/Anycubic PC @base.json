@@ -11,12 +11,6 @@
     "filament_type": [
         "PC"
     ],
-    "nozzle_temperature": [
-        "220"
-    ],
-    "nozzle_temperature_initial_layer": [
-        "220"
-    ],
     "nozzle_temperature_range_low": [
         "250"
     ],
@@ -62,5 +56,5 @@
     "close_fan_the_first_x_layers": [
         "1"
     ],
-    "description": "APslicer - réglages repris de OrcaSlicer (fabricants)."
+    "description": "APslicer - réglages repris de OrcaSlicer (fabricants). Températures aberrantes retirées : valeurs du matériau générique OrcaSlicer."
 }

@@ -213,7 +213,11 @@
 		"1",
 		"1"
 	],
-	"z_hop_types": ["Normal Lift", "Normal Lift", "Normal Lift"],
+	"z_hop_types": [
+		"Normal Lift",
+		"Normal Lift",
+		"Normal Lift"
+	],
 	"printable_area": [
 		"0x0",
 		"300x0",
@@ -229,5 +233,6 @@
 	"use_relative_e_distances": "1",
 	"printer_structure": "i3",
 	"printer_notes": "APslicer - source : OrcaSlicer + Klipper. Confiance : non évaluée. Variante Klipper du profil officiel. Vérifie la 1re couche et la rétraction avant une longue impression.",
-	"default_print_profile": "0.20mm Standard @APslicer"
+	"default_print_profile": "0.20mm Standard @APslicer",
+	"machine_pause_gcode": "PAUSE"
 }
