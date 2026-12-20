@@ -34,6 +34,14 @@ FR = {
     "Edit printer settings": "Modifier les réglages de l'imprimante",
     "+ Create": "+ Créer",
     "My printers": "Mes imprimantes",
+    "Start and end G-code": "G-code de démarrage et de fin",
+    "The commands sent before and after each print. If you changed them on your printer, or if the print does not start, choose the universal start: it works on every firmware, without macros.": "Les commandes envoyées avant et après chaque impression. Si tu les as changées sur ton imprimante, ou si l'impression ne démarre pas, choisis le démarrage universel : il marche sur tous les firmwares, sans macro.",
+    "Universal start and end (no macro needed)": "Démarrage et fin universels (sans macro)",
+    "My own: I will paste them in Printer settings > Machine G-code": "Les miens : je les colle dans Réglages imprimante > G-code machine",
+    "Universal start and end G-code (no macro needed).": "G-code de démarrage et de fin universels (sans macro).",
+    "Universal start and end G-code": "G-code de démarrage et de fin universels",
+    "Paste your own start and end G-code in Printer settings > Machine G-code.": "Colle ton G-code de démarrage et de fin dans Réglages imprimante > G-code machine.",
+    "Own start and end G-code (to paste in Printer settings)": "G-code de démarrage et de fin personnels (à coller dans les réglages de l'imprimante)",
     "Delete the printer \"%1%\" from your list?": "Enlever l'imprimante « %1% » de ta liste ?",
     "Choose what this button does: print, send or export": "Choisir ce que fait ce bouton : imprimer, envoyer ou exporter",
     "Choose what to slice: this plate or all plates": "Choisir quoi découper : cette plaque ou toutes les plaques",
@@ -108,6 +116,7 @@ def appliquer(patch):
     appliquer_recherche_reglages_large(patch)
     appliquer_boutons_bas(patch)
     appliquer_icone_fenetre(patch)
+    appliquer_question_gcode(patch)
     patch('src/slic3r/GUI/GUI_Utils.hpp', [
         (": P(parent, id, title, pos, size, style, name)\n    {\n        int dpi = get_dpi_for_window(this);",
          ": P(parent, id, title, pos, size,\n"
@@ -1217,5 +1226,71 @@ def appliquer_icone_fenetre(patch):
         if (!icones.IsEmpty()) SetIcons(icones);
     }
 #endif
+'''),
+    ])
+
+
+def appliquer_question_gcode(patch):
+    # « Mon imprimante est modifiée » et l'assistant d'ajout : nouvelle question « G-code de démarrage et de fin »
+    # (d'origine / universel sans macro / le mien). Le démarrage universel trace sa ligne de purge à partir du coin
+    # du plateau ({print_bed_min}), donc il marche quelle que soit la taille du plateau.
+    patch('src/slic3r/GUI/APslicerMods.hpp', [
+        ('    int         extruder = 0, hotend = 0, firmware = 0, macros = 0, motion = 0, probe = 0, nozzle = 0;\n',
+         '    int         extruder = 0, hotend = 0, firmware = 0, macros = 0, motion = 0, probe = 0, nozzle = 0, gcode = 0;\n'),
+        (re.compile(r'(         \{_L\("Original \(unchanged\)"\), "0\.2", "0\.25", "0\.3", "0\.4", "0\.5", "0\.6", "0\.8", "1\.0"\}, &ApslicerMods::nozzle, nullptr\},\n)(?!        \{_L\("Start and end G-code"\))'),
+         r'''\1        {_L("Start and end G-code"),
+         _L("The commands sent before and after each print. If you changed them on your printer, or if the print does not start, choose the universal start: it works on every firmware, without macros."),
+         {_L("Original (unchanged)"), _L("Universal start and end (no macro needed)"), _L("My own: I will paste them in Printer settings > Machine G-code")}, &ApslicerMods::gcode, nullptr},
+'''),
+        # purge de l'ancien démarrage universel Klipper : depuis le coin du plateau
+        ('"G1 Z5 F600\\nG1 X10 Y10 F6000\\nG1 Z0.3 F600\\n"\n                    "G1 X70 E9 F1200 ; ligne de purge\\n"\n                    "G1 X100 F6000\\nG92 E0\\n"));',
+         '"G1 Z5 F600\\nG1 X{print_bed_min[0]+5} Y{print_bed_min[1]+5} F6000\\nG1 Z0.3 F600\\n"\n                    "G1 X{print_bed_min[0]+55} E7.5 F1200 ; ligne de purge (depuis le coin du plateau)\\n"\n                    "G1 X{print_bed_min[0]+75} F6000\\nG92 E0\\n"));'),
+        (re.compile(r'\A(?![\s\S]*// G-code de démarrage et de fin\n)([\s\S]*?)(        if \(!m\.notes\.empty\(\)\) \{\n            r \+= puce\(_L\("Your notes are saved with the printer\."\)\);)'),
+         lambda m: m.group(1) + '''        // G-code de démarrage et de fin
+        if (m.gcode == 1 && m.macros != 2) {
+            r += puce(_L("Universal start and end G-code (no macro needed)."));
+            if (cfg) {
+                cfg->set_key_value("machine_start_gcode", new ConfigOptionString(
+                    "; APslicer : demarrage universel (sans macro)\\n"
+                    "M140 S[bed_temperature_initial_layer_single]\\n"
+                    "M104 S150\\n"
+                    "G28\\n"
+                    "M190 S[bed_temperature_initial_layer_single]\\n"
+                    "M109 S[nozzle_temperature_initial_layer]\\n"
+                    "G90\\nM83\\nG92 E0\\n"
+                    "G1 Z5 F600\\nG1 X{print_bed_min[0]+5} Y{print_bed_min[1]+5} F6000\\nG1 Z0.3 F600\\n"
+                    "G1 X{print_bed_min[0]+55} E7.5 F1200 ; ligne de purge (depuis le coin du plateau)\\n"
+                    "G1 X{print_bed_min[0]+75} F6000\\nG92 E0\\n"));
+                cfg->set_key_value("machine_end_gcode", new ConfigOptionString(
+                    "; APslicer : fin universelle (sans macro)\\n"
+                    "M400\\nG91\\nG1 E-2 F2700\\nG1 Z10 F600\\nG90\\n"
+                    "M104 S0\\nM140 S0\\nM106 S0\\nM84\\n"));
+            }
+            note(_u8L("Universal start and end G-code"));
+        } else if (m.gcode == 2) {
+            r += puce(_L("Paste your own start and end G-code in Printer settings > Machine G-code."));
+            note(_u8L("Own start and end G-code (to paste in Printer settings)"));
+        }
+''' + m.group(2)),
+    ])
+    patch('src/slic3r/GUI/GUI_App.cpp', [
+        (re.compile(r'(m\.macros = c\.value\("macros", 0\); m\.motion = c\.value\("motion", 0\); m\.probe = c\.value\("probe", 0\); m\.nozzle = c\.value\("nozzle", 0\);\n)(?!                        m\.gcode = )'),
+         r'\1                        m.gcode = c.value("gcode", 0); // APslicer : G-code d\'origine, universel ou le mien\n'),
+    ])
+    patch('src/slic3r/GUI/WebGuideDialog.cpp', [
+        (re.compile(r'(        \{"aps_nozzle_help2", _u8L\("Layer heights follow the nozzle: from 20 % to 75 % of its diameter\."\)\},\n)(?!        \{"aps_gcode")'),
+         r'''\1        {"aps_gcode", _u8L("Start and end G-code")},
+        {"aps_gcode_help", _u8L("The commands sent before and after each print. If you changed them on your printer, or if the print does not start, choose the universal start: it works on every firmware, without macros.")},
+        {"aps_gcode_universal", _u8L("Universal start and end (no macro needed)")},
+        {"aps_gcode_own", _u8L("My own: I will paste them in Printer settings > Machine G-code")},
+'''),
+    ])
+    patch('resources/web/guide/aps/aps.js', [
+        ('var choix = { modifiee: 0, extruder: 0, hotend: 0, firmware: 0, macros: 0, motion: 0, probe: 0, nozzle: 0,\n',
+         'var choix = { modifiee: 0, extruder: 0, hotend: 0, firmware: 0, macros: 0, motion: 0, probe: 0, nozzle: 0, gcode: 0,\n'),
+        (re.compile(r'(\t\t  options: \[o, "0\.2", "0\.25", "0\.3", "0\.4", "0\.5", "0\.6", "0\.8", "1\.0"\] \},\n)(?!\t\t\{ cle: "gcode")'),
+         r'''\1		{ cle: "gcode", titre: T("aps_gcode", "Start and end G-code"),
+		  aide: T("aps_gcode_help", "The commands sent before and after each print. If you changed them on your printer, or if the print does not start, choose the universal start: it works on every firmware, without macros."),
+		  options: [o, T("aps_gcode_universal", "Universal start and end (no macro needed)"), T("aps_gcode_own", "My own: I will paste them in Printer settings > Machine G-code")] },
 '''),
     ])

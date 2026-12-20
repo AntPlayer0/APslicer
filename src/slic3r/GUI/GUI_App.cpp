@@ -10404,6 +10404,7 @@ bool GUI_App::run_wizard(RunReason reason, StartPage start_page)
                         ApslicerMods m;
                         m.extruder = c.value("extruder", 0); m.hotend = c.value("hotend", 0); m.firmware = c.value("firmware", 0);
                         m.macros = c.value("macros", 0); m.motion = c.value("motion", 0); m.probe = c.value("probe", 0); m.nozzle = c.value("nozzle", 0);
+                        m.gcode = c.value("gcode", 0); // APslicer : G-code d'origine, universel ou le mien
                         m.extruder_txt = c.value("extruder_txt", std::string()); m.hotend_txt = c.value("hotend_txt", std::string());
                         m.firmware_txt = c.value("firmware_txt", std::string()); m.macros_txt = c.value("macros_txt", std::string());
                         m.motion_txt = c.value("motion_txt", std::string()); m.probe_txt = c.value("probe_txt", std::string());

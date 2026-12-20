@@ -4,7 +4,7 @@
 // Les questions et leur ordre sont les mêmes que dans src/slic3r/GUI/APslicerMods.hpp (apslicer_questions).
 // À la fin, les choix sont envoyés à APslicer, qui adapte l'imprimante choisie une fois l'assistant fermé.
 var etape = 0;
-var choix = { modifiee: 0, extruder: 0, hotend: 0, firmware: 0, macros: 0, motion: 0, probe: 0, nozzle: 0,
+var choix = { modifiee: 0, extruder: 0, hotend: 0, firmware: 0, macros: 0, motion: 0, probe: 0, nozzle: 0, gcode: 0,
               extruder_txt: "", hotend_txt: "", firmware_txt: "", macros_txt: "", motion_txt: "", probe_txt: "", notes: "" };
 
 function etapes() {
@@ -37,6 +37,9 @@ function etapes() {
 		{ cle: "nozzle", titre: T("aps_nozzle", "Nozzle diameter"),
 		  aide: T("aps_nozzle_help2", "Layer heights follow the nozzle: from 20 % to 75 % of its diameter."),
 		  options: [o, "0.2", "0.25", "0.3", "0.4", "0.5", "0.6", "0.8", "1.0"] },
+		{ cle: "gcode", titre: T("aps_gcode", "Start and end G-code"),
+		  aide: T("aps_gcode_help", "The commands sent before and after each print. If you changed them on your printer, or if the print does not start, choose the universal start: it works on every firmware, without macros."),
+		  options: [o, T("aps_gcode_universal", "Universal start and end (no macro needed)"), T("aps_gcode_own", "My own: I will paste them in Printer settings > Machine G-code")] },
 		{ cle: "notes", libre: true, titre: T("aps_notes_title", "Anything else?"),
 		  aide: T("aps_notes_help", "Optional: other modifications or exact part references. They are saved in the printer's notes."), options: [] }
 	];
