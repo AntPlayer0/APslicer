@@ -493,8 +493,9 @@ msgstr "サイズ"
 msgid "Smart fill angle"
 msgstr "自動充填角度"
 
+# AI Translated
 msgid "Plane offset"
-msgstr ""
+msgstr "平面オフセット"
 
 msgid "Gap area"
 msgstr "隙間領域"
@@ -697,14 +698,16 @@ msgstr "ファジー壁面ペイントを終了"
 msgid "Paint-on fuzzy skin editing"
 msgstr "ファジー壁面ペイントの編集"
 
+# AI Translated
 msgid "Painted modifier"
-msgstr ""
+msgstr "ペイントモディファイア"
 
 msgid "Modifier"
 msgstr "モディファイア"
 
+# AI Translated
 msgid "New painted modifier"
-msgstr ""
+msgstr "新規ペイントモディファイア"
 
 #. TRN - Input label. Be short as possible
 #. Size in emboss direction
@@ -712,31 +715,41 @@ msgstr ""
 msgid "Depth"
 msgstr "深さ"
 
+# AI Translated
 msgid ""
 "How far the painted area reaches into the part, measured from the painted surface.\n"
 "0 reaches across the whole part, up to the nearest unpainted surface."
 msgstr ""
+"塗った面からパーツ内部へ、塗った領域がどこまで及ぶかを指定します。\n"
+"0 にすると、最も近い塗っていない面までパーツ全体を貫きます。"
 
+# AI Translated
 msgid "The part this modifier was painted on has been removed."
-msgstr ""
+msgstr "このモディファイアを塗ったパーツは削除されています。"
 
+# AI Translated
 msgid "Paint the modifier area"
-msgstr ""
+msgstr "モディファイア領域を塗る"
 
+# AI Translated
 msgid "Erase the modifier area"
-msgstr ""
+msgstr "モディファイア領域を消去"
 
+# AI Translated
 msgid "Change painted modifier depth"
-msgstr ""
+msgstr "ペイントモディファイアの深さを変更"
 
+# AI Translated
 msgid "Entering painted modifier"
-msgstr ""
+msgstr "ペイントモディファイアに入る"
 
+# AI Translated
 msgid "Leaving painted modifier"
-msgstr ""
+msgstr "ペイントモディファイアを終了"
 
+# AI Translated
 msgid "Painted modifier editing"
-msgstr ""
+msgstr "ペイントモディファイアの編集"
 
 msgid "Move"
 msgstr "移動"
@@ -768,9 +781,10 @@ msgstr "ギズモ-スケール"
 msgid "Error: Please close all toolbar menus first"
 msgstr "エラー: ツールバーのメニューを閉じてください"
 
+# AI Translated
 msgctxt "Paint stroke direction"
 msgid "Free"
-msgstr ""
+msgstr "自由"
 
 msgid "Vertical"
 msgstr "垂直"
@@ -778,41 +792,52 @@ msgstr "垂直"
 msgid "Horizontal"
 msgstr "水平"
 
+# AI Translated
 msgid "Free: paint in any direction."
-msgstr ""
+msgstr "自由：どの方向にも塗れます。"
 
+# AI Translated
 msgid "Vertical: keep the stroke on a vertical line."
-msgstr ""
+msgstr "垂直：ストロークを垂直な線上に保ちます。"
 
+# AI Translated
 msgid "Horizontal: keep the stroke on a horizontal line."
-msgstr ""
+msgstr "水平：ストロークを水平な線上に保ちます。"
 
+# AI Translated
 msgctxt "Fill mode"
 msgid "Connected"
-msgstr ""
+msgstr "連結"
 
+# AI Translated
 msgctxt "Fill mode"
 msgid "Smart"
-msgstr ""
+msgstr "自動"
 
+# AI Translated
 msgctxt "Fill mode"
 msgid "Planar"
-msgstr ""
+msgstr "平面"
 
+# AI Translated
 msgid "Connected: fill all connected faces with the same color as the clicked face, whatever the angle between them."
-msgstr ""
+msgstr "連結：クリックした面とつながっているすべての面を、面どうしの角度に関係なく同じ色で塗りつぶします。"
 
+# AI Translated
 msgid "Smart: fill connected faces until the angle between them exceeds the threshold."
-msgstr ""
+msgstr "自動：つながっている面を、面どうしの角度がしきい値を超えるまで塗りつぶします。"
 
+# AI Translated
 msgid "Planar: fill faces on the plane of the clicked face, or up to the plane offset away from it."
-msgstr ""
+msgstr "平面：クリックした面と同じ平面上の面、またはその平面から平面オフセット以内の面を塗りつぶします。"
 
+# AI Translated
 msgid "Include connected faces"
-msgstr ""
+msgstr "つながった面を含める"
 
+# AI Translated
 msgid "Fill only the parallel faces connected to the clicked face, together with the faces between them and the parallel faces they enclose."
-msgstr ""
+msgstr "クリックした面につながる平行な面だけを、その間にある面および囲まれた平行な面とともに塗りつぶします。"
 
 # AI Translated
 msgctxt "inches"
@@ -976,8 +1001,9 @@ msgstr "最下点がベッドに接するように、選択をZ方向に移動�
 msgid "Center"
 msgstr "センター"
 
+# AI Translated
 msgid "Move the selection in X and Y to the center of the current plate, even if it is on another plate."
-msgstr ""
+msgstr "選択したものを X と Y 方向で現在のプレートの中央へ移動します。別のプレート上にある場合も移動します。"
 
 # AI Translated
 msgid "Absolute"
@@ -1215,9 +1241,10 @@ msgstr "カット後"
 msgid "Cut to parts"
 msgstr "パーツに分割"
 
+# AI Translated
 #. TRN: Part assignments are the upper/lower cut groups changed by right-clicking parts.
 msgid "Reset the cutting plane, remove connectors, and clear part assignments."
-msgstr ""
+msgstr "カット平面をリセットし、コネクタを削除して、パーツの割り当てをクリアします。"
 
 # AI Translated
 msgid "Reset Cut"
@@ -1726,23 +1753,28 @@ msgstr "行間隔を戻す"
 msgid "Distance between lines"
 msgstr "行の間隔"
 
+# AI Translated
 #. TRN - Tooltip of the Curve and Radius rows while they are disabled. "Per glyph" is the label of the checkbox above them.
 msgid "Curve does not apply to letters placed one by one (Per glyph)."
-msgstr ""
+msgstr "湾曲は、1文字ずつ配置した文字（グリフごと）には適用されません。"
 
+# AI Translated
 msgid "Bend the text along a circle. 0 keeps it straight, 100 closes it into a ring, negative values bend it the other way."
-msgstr ""
+msgstr "文字を円に沿って曲げます。0 でまっすぐ、100 で輪になり、負の値で反対側に曲がります。"
 
+# AI Translated
 msgid "Revert the curve."
-msgstr ""
+msgstr "湾曲を元に戻します。"
 
+# AI Translated
 msgid "The radius of that circle. A negative radius bends the text the other way."
-msgstr ""
+msgstr "その円の半径です。負の半径では文字が反対側に曲がります。"
 
+# AI Translated
 #. TRN - %1% is a length with its unit, as "12.4 mm" or "0.49 in"
 #, boost-format
 msgid "The text does not fit on this circle. The smallest radius is %1%."
-msgstr ""
+msgstr "文字がこの円に収まりません。最小半径は %1% です。"
 
 msgid "Undo boldness"
 msgstr "ボールドネス取り消し"
@@ -1843,10 +1875,11 @@ msgstr "文字間隔"
 msgid "Line gap"
 msgstr "行間隔"
 
+# AI Translated
 #. TRN - Input label. Be short as possible
 #. How far the text is bent along a circle, from straight to a closed ring
 msgid "Curve"
-msgstr ""
+msgstr "湾曲"
 
 #. TRN - Input label. Be short as possible
 #. Radius of the circle the text is bent along
@@ -2374,15 +2407,18 @@ msgstr ""
 msgid "Open attachment"
 msgstr "添付ファイルを開く"
 
+# AI Translated
 msgid "Free and open-source slicer for every FDM 3D printer: more than 2,500 printers and their filaments, ready to use."
-msgstr ""
+msgstr "すべての FDM 3D プリンター向けの無料オープンソーススライサー：2,500 機種以上のプリンターとそのフィラメントをすぐに使えます。"
 
+# AI Translated
 #, boost-format
 msgid "Based on %1%, itself based on Bambu Studio, PrusaSlicer and Slic3r by Alessandro Ranellucci and the RepRap community."
-msgstr ""
+msgstr "%1% をベースにしています。%1% は Bambu Studio、PrusaSlicer、そして Alessandro Ranellucci と RepRap コミュニティによる Slic3r をベースにしています。"
 
+# AI Translated
 msgid "Made by AntPlayer. Licensed under the GNU AGPLv3."
-msgstr ""
+msgstr "制作：AntPlayer。GNU AGPLv3 ライセンス。"
 
 msgid "Loading configuration"
 msgstr "構成を読込み中"
@@ -2971,8 +3007,9 @@ msgstr "プラグインターミナル"
 msgid "Changing application language"
 msgstr "言語を変更"
 
+# AI Translated
 msgid "Applying the colours"
-msgstr ""
+msgstr "色を適用しています"
 
 msgid "The uploads are still ongoing"
 msgstr "アップロード中"
@@ -2989,45 +3026,59 @@ msgstr "G-codeファイルを選択:"
 msgid "Could not start URL download. Destination folder is not set. Please choose destination folder in Configuration Wizard."
 msgstr "URLのダウンロードを開始できませんでした。保存先フォルダが設定されていません。設定ウィザードで保存先フォルダーを選択してください。"
 
+# AI Translated
 msgid "Choose where to save the backup of your settings"
-msgstr ""
+msgstr "設定のバックアップの保存先を選択"
 
+# AI Translated
 msgid "The backup could not be written in this folder."
-msgstr ""
+msgstr "このフォルダーにバックアップを書き込めませんでした。"
 
+# AI Translated
 msgid "Back up my settings"
-msgstr ""
+msgstr "設定をバックアップ"
 
+# AI Translated
 #. TRN %1% is the full path of the backup file.
 #, boost-format
 msgid ""
 "Your settings are saved in:\n"
 "%1%"
 msgstr ""
+"設定の保存先：\n"
+"%1%"
 
+# AI Translated
 msgid "Do you want to save a backup of your printers, filaments, profiles and settings before updating? If something goes wrong, you can restore them with File > Import > Restore my settings."
-msgstr ""
+msgstr "更新の前に、プリンター、フィラメント、プロファイル、設定のバックアップを保存しますか？問題が起きた場合は、「ファイル > インポート > 設定を復元」で元に戻せます。"
 
+# AI Translated
 msgid "Back up"
-msgstr ""
+msgstr "バックアップ"
 
+# AI Translated
 msgid "Update without backup"
-msgstr ""
+msgstr "バックアップせずに更新"
 
+# AI Translated
 msgid "Choose a backup of your settings"
-msgstr ""
+msgstr "設定のバックアップを選択"
 
+# AI Translated
 msgid "Your current printers, filaments, profiles and settings will be replaced by the backup. Continue?"
-msgstr ""
+msgstr "現在のプリンター、フィラメント、プロファイル、設定がバックアップの内容に置き換わります。続行しますか？"
 
+# AI Translated
 msgid "Restore my settings"
-msgstr ""
+msgstr "設定を復元"
 
+# AI Translated
 msgid "The backup could not be restored."
-msgstr ""
+msgstr "バックアップを復元できませんでした。"
 
+# AI Translated
 msgid "Your settings are restored. APslicer will now close: start it again to use them."
-msgstr ""
+msgstr "設定を復元しました。APslicer を終了します。再起動すると復元した設定が使われます。"
 
 msgid "Import File"
 msgstr "ファイルインポート"
@@ -3139,8 +3190,9 @@ msgstr "サポート増強器を追加"
 msgid "Add Precise Seam"
 msgstr "精密継ぎ目を追加"
 
+# AI Translated
 msgid "Add Painted Modifier"
-msgstr ""
+msgstr "ペイントモディファイアの追加"
 
 msgid "Add text"
 msgstr "テキストの追加"
@@ -3243,8 +3295,9 @@ msgstr "提案"
 msgid "Text"
 msgstr "テキスト"
 
+# AI Translated
 msgid "Add a modifier whose shape is painted on the part"
-msgstr ""
+msgstr "パーツ上に塗って形を決めるモディファイアを追加"
 
 # AI Translated
 # Needs human review: Rewrote a person's translation: Modifier rendered 修正 (correction) instead of the glossary term モディファイア
@@ -3519,14 +3572,17 @@ msgstr "オブジェクトの向きを自動的に調整する"
 msgid "Paste Process Settings"
 msgstr "プロセス設定を貼り付け"
 
+# AI Translated
 msgid "Edit Painting"
-msgstr ""
+msgstr "ペイントを編集"
 
+# AI Translated
 msgid "Paint the area of the selected painted modifier"
-msgstr ""
+msgstr "選択したペイントモディファイアの領域を塗る"
 
+# AI Translated
 msgid "Delete the selected painted modifier"
-msgstr ""
+msgstr "選択したペイントモディファイアを削除"
 
 msgid "Edit"
 msgstr "編集"
@@ -3612,14 +3668,17 @@ msgstr "貼り付け"
 msgid "Add plate"
 msgstr "プレートを追加"
 
+# AI Translated
 msgid "Add a new empty plate"
-msgstr ""
+msgstr "新しい空のプレートを追加"
 
 msgid "Slice plate"
 msgstr "スライス"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: different string: Slice, not Duplicate
 msgid "Slice the current plate"
-msgstr ""
+msgstr "現在のプレートをスライスする"
 
 msgid "Print settings"
 msgstr "造形設定"
@@ -3971,12 +4030,14 @@ msgstr "最初に選択したのがオブジェクトの場合、次に選択で
 msgid "If the first selected item is a part, the second should be a part in the same object."
 msgstr "最初に選択したのがパーツの場合、次に選択できるのは同じオブジェクトのパーツのみです。"
 
+# AI Translated
 #, boost-format
 msgid "Painted modifier %1%"
-msgstr ""
+msgstr "ペイントモディファイア %1%"
 
+# AI Translated
 msgid "Add painted modifier"
-msgstr ""
+msgstr "ペイントモディファイアの追加"
 
 msgid "The type of the last solid object part cannot be changed."
 msgstr "オブジェクトの最後のパーツはタイプを変更できません。"
@@ -3987,8 +4048,9 @@ msgstr "タイプ:"
 msgid "Choose part type"
 msgstr "パーツタイプを選択"
 
+# AI Translated
 msgid "A text or SVG part can only be a part, a negative part or a modifier."
-msgstr ""
+msgstr "テキストまたは SVG パーツは、パーツ、ネガティブパーツ、モディファイアのいずれかにしかできません。"
 
 # AI Translated
 msgid "Instances to Separated Objects"
@@ -4029,28 +4091,33 @@ msgstr "\"%s\"パーツのメッシュにエラーがあります。まず修復
 msgid "Change Filaments"
 msgstr "フィラメントを変更"
 
+# AI Translated
 msgid "The project has no objects."
-msgstr ""
+msgstr "プロジェクトにオブジェクトがありません。"
 
+# AI Translated
 #. TRN %1% is the object index asked for, %2% the last object's.
 #, boost-format
 msgid "Object %1% does not exist: the project has objects 0 to %2%."
-msgstr ""
+msgstr "オブジェクト %1% は存在しません。プロジェクトのオブジェクトは 0 から %2% までです。"
 
+# AI Translated
 #. TRN %1% is an object's index, %2% a plate's.
 #, boost-format
 msgid "Object %1% is not on plate %2%."
-msgstr ""
+msgstr "オブジェクト %1% はプレート %2% 上にありません。"
 
+# AI Translated
 #. TRN %1% is an object's index.
 #, boost-format
 msgid "The order names object %1% twice."
-msgstr ""
+msgstr "この順序ではオブジェクト %1% が2回指定されています。"
 
+# AI Translated
 #. TRN %1% is a plate's index, %2% the indices of the objects left out, separated by commas.
 #, boost-format
 msgid "The order leaves out objects of plate %1%: %2%. Name each of its objects once."
-msgstr ""
+msgstr "この順序ではプレート %1% のオブジェクトが抜けています：%2%。各オブジェクトを1回ずつ指定してください。"
 
 msgid "Additional process preset"
 msgstr "他のプリセット"
@@ -4511,11 +4578,13 @@ msgstr "開発者モード"
 msgid "Launch troubleshoot center"
 msgstr "トラブルシューティングセンターを起動"
 
+# AI Translated
 msgid "Simple"
-msgstr ""
+msgstr "シンプル"
 
+# AI Translated
 msgid "Expert"
-msgstr ""
+msgstr "エキスパート"
 
 # AI Translated
 msgid "Set nozzle count"
@@ -4981,9 +5050,10 @@ msgstr "%s について"
 msgid "Build %s"
 msgstr "ビルド %s"
 
+# AI Translated
 #, boost-format
 msgid "APslicer is based on %1%, a free and open-source slicer. Thanks to its authors and contributors."
-msgstr ""
+msgstr "APslicer は無料のオープンソーススライサー %1% をベースにしています。作者と貢献者の皆さんに感謝します。"
 
 # AI Translated
 msgid "Open-source slicing stands on a tradition of collaboration and attribution. Slic3r, created by Alessandro Ranellucci and the RepRap community, laid the foundation. PrusaSlicer by Prusa Research built on that work, Bambu Studio forked from PrusaSlicer, and SuperSlicer extended it with community-driven enhancements. Each project carried the work of its predecessors forward, crediting those who came before."
@@ -4997,8 +5067,9 @@ msgstr "APslicerも同じ精神のもと、PrusaSlicer、BambuStudio、SuperSlic
 msgid "Today, OrcaSlicer is the most widely used and actively developed open-source slicer in the 3D printing community. Many of its innovations have been adopted by other slicers, making it a driving force for the entire industry."
 msgstr "現在、APslicerは3Dプリントコミュニティで最も広く使われ、最も活発に開発されているオープンソースのスライサーです。その革新の多くは他のスライサーにも採用され、業界全体を牽引する存在となっています。"
 
+# AI Translated
 msgid "Follow APslicer and its creator AntPlayer:"
-msgstr ""
+msgstr "APslicer と作者 AntPlayer をフォロー："
 
 # AI Translated
 msgid "Copyright(C) 2026 OrcaSlicer Pte Ltd All Rights Reserved"
@@ -5038,218 +5109,272 @@ msgstr "デバイス (Web)"
 msgid "Multi-device"
 msgstr "マルチデバイス"
 
+# AI Translated
 msgid "Replay files"
-msgstr ""
+msgstr "リプレイファイル"
 
+# AI Translated
 msgid "All files"
-msgstr ""
+msgstr "全ファイル"
 
+# AI Translated
 msgid "Current plate"
-msgstr ""
+msgstr "現在のプレート"
 
+# AI Translated
 msgid "All plates"
-msgstr ""
+msgstr "全プレート"
 
+# AI Translated
 #. TRN %1% is a plate number, counted from 1.
 #, boost-format
 msgid "Plate %1%"
-msgstr ""
+msgstr "プレート %1%"
 
+# AI Translated
 #. TRN A step that runs another replay; %1% is how many steps that replay has.
 #, boost-format
 msgid "A replay of %1% step"
 msgid_plural "A replay of %1% steps"
-msgstr[0] ""
+msgstr[0] "%1% ステップのリプレイ"
 
+# AI Translated
 #, boost-format
 msgid "Checks that %1% is %2%."
-msgstr ""
+msgstr "%1% が %2% であることを確認します。"
 
+# AI Translated
 #, boost-format
 msgid "Checks that %1% is not %2%."
-msgstr ""
+msgstr "%1% が %2% でないことを確認します。"
 
+# AI Translated
 #, boost-format
 msgid "Checks that %1% is more than %2%."
-msgstr ""
+msgstr "%1% が %2% より大きいことを確認します。"
 
+# AI Translated
 #, boost-format
 msgid "Checks that %1% is at least %2%."
-msgstr ""
+msgstr "%1% が %2% 以上であることを確認します。"
 
+# AI Translated
 #, boost-format
 msgid "Checks that %1% is less than %2%."
-msgstr ""
+msgstr "%1% が %2% より小さいことを確認します。"
 
+# AI Translated
 #, boost-format
 msgid "Checks that %1% is at most %2%."
-msgstr ""
+msgstr "%1% が %2% 以下であることを確認します。"
 
+# AI Translated
 #, boost-format
 msgid "Checks that %1% contains %2%."
-msgstr ""
+msgstr "%1% に %2% が含まれることを確認します。"
 
+# AI Translated
 #, boost-format
 msgid "Checks that %1% matches %2%."
-msgstr ""
+msgstr "%1% が %2% に一致することを確認します。"
 
+# AI Translated
 #, boost-format
 msgid "Checks that %1% is missing."
-msgstr ""
+msgstr "%1% が存在しないことを確認します。"
 
+# AI Translated
 #, boost-format
 msgid "Checks that %1% is there."
-msgstr ""
+msgstr "%1% が存在することを確認します。"
 
+# AI Translated
 #, boost-format
 msgid "Checks that %1% is not empty."
-msgstr ""
+msgstr "%1% が空でないことを確認します。"
 
+# AI Translated
 #, boost-format
 msgid "Checks that %1% is empty."
-msgstr ""
+msgstr "%1% が空であることを確認します。"
 
+# AI Translated
 #, boost-format
 msgid "The step finished, but %1% was missing."
-msgstr ""
+msgstr "ステップは完了しましたが、%1% がありませんでした。"
 
+# AI Translated
 #, boost-format
 msgid "The step finished, but %1% was there, which the replay did not expect."
-msgstr ""
+msgstr "ステップは完了しましたが、リプレイの想定に反して %1% が存在しました。"
 
+# AI Translated
 #, boost-format
 msgid "The step finished, but %1% was %2%, not %3%."
-msgstr ""
+msgstr "ステップは完了しましたが、%1% は %3% ではなく %2% でした。"
 
+# AI Translated
 #, boost-format
 msgid "The step finished, but %1% was %2%, which the replay did not expect."
-msgstr ""
+msgstr "ステップは完了しましたが、リプレイの想定に反して %1% が %2% でした。"
 
+# AI Translated
 #, boost-format
 msgid "The step finished, but %1% was %2%, not more than %3%."
-msgstr ""
+msgstr "ステップは完了しましたが、%1% は %2% で、%3% より大きくありませんでした。"
 
+# AI Translated
 #, boost-format
 msgid "The step finished, but %1% was %2%, not at least %3%."
-msgstr ""
+msgstr "ステップは完了しましたが、%1% は %2% で、%3% 以上ではありませんでした。"
 
+# AI Translated
 #, boost-format
 msgid "The step finished, but %1% was %2%, not less than %3%."
-msgstr ""
+msgstr "ステップは完了しましたが、%1% は %2% で、%3% より小さくありませんでした。"
 
+# AI Translated
 #, boost-format
 msgid "The step finished, but %1% was %2%, not at most %3%."
-msgstr ""
+msgstr "ステップは完了しましたが、%1% は %2% で、%3% 以下ではありませんでした。"
 
+# AI Translated
 #, boost-format
 msgid "The step finished, but %1% was %2%, which does not contain %3%."
-msgstr ""
+msgstr "ステップは完了しましたが、%1% は %2% で、%3% を含んでいませんでした。"
 
+# AI Translated
 #, boost-format
 msgid "The step finished, but %1% was %2%, which does not match %3%."
-msgstr ""
+msgstr "ステップは完了しましたが、%1% は %2% で、%3% に一致しませんでした。"
 
+# AI Translated
 #, boost-format
 msgid "The step finished, but %1% was %2%, not empty."
-msgstr ""
+msgstr "ステップは完了しましたが、%1% は %2% で、空ではありませんでした。"
 
+# AI Translated
 #, boost-format
 msgid "The step finished, but %1% was empty."
-msgstr ""
+msgstr "ステップは完了しましたが、%1% は空でした。"
 
+# AI Translated
 msgid "Writes a file"
-msgstr ""
+msgstr "ファイルを書き込む"
 
+# AI Translated
 msgid "Changes presets"
-msgstr ""
+msgstr "プリセットを変更する"
 
+# AI Translated
 msgid "Replaces the project"
-msgstr ""
+msgstr "プロジェクトを置き換える"
 
+# AI Translated
 msgid "Sends to a printer"
-msgstr ""
+msgstr "プリンターへ送信する"
 
+# AI Translated
 msgid "Can run a program"
-msgstr ""
+msgstr "プログラムを実行できる"
 
+# AI Translated
 msgid "The script was stopped."
-msgstr ""
+msgstr "スクリプトを停止しました。"
 
+# AI Translated
 msgid "The script ran out of time."
-msgstr ""
+msgstr "スクリプトが時間切れになりました。"
 
 msgid "Python is not available in this OrcaSlicer."
 msgstr "Python is not available in this APslicer."
 
+# AI Translated
 msgid "The script could not run."
-msgstr ""
+msgstr "スクリプトを実行できませんでした。"
 
+# AI Translated
 msgid "The script raised an exception."
-msgstr ""
+msgstr "スクリプトで例外が発生しました。"
 
+# AI Translated
 msgid "Action Replay"
-msgstr ""
+msgstr "アクションリプレイ"
 
+# AI Translated
 msgid "Open replay…"
-msgstr ""
+msgstr "リプレイを開く…"
 
 msgid "Save"
 msgstr "保存"
 
+# AI Translated
 #. TRN Saves a new replay file: the button opens a file dialog.
 msgid "Save…"
-msgstr ""
+msgstr "保存…"
 
+# AI Translated
 msgid "Save as…"
-msgstr ""
+msgstr "名前を付けて保存…"
 
+# AI Translated
 #. TRN Shown for a moment after a replay file is saved.
 msgid "Saved"
-msgstr ""
+msgstr "保存しました"
 
+# AI Translated
 msgid "(edited)"
-msgstr ""
+msgstr "（編集済み）"
 
+# AI Translated
 #. TRN The name a new replay starts with, in the editor of the Action Replay window.
 msgid "Untitled replay"
-msgstr ""
+msgstr "無題のリプレイ"
 
 # AI Translated
 msgid "Steps"
 msgstr "ステップ数"
 
+# AI Translated
 msgid "Steps appear here as you write them."
-msgstr ""
+msgstr "書いたステップがここに表示されます。"
 
+# AI Translated
 msgid "Replay file"
-msgstr ""
+msgstr "リプレイファイル"
 
+# AI Translated
 msgid "Write a replay here, or open one."
-msgstr ""
+msgstr "ここにリプレイを書くか、リプレイを開いてください。"
 
 #. TRN The first comment line a new replay starts with. MCP is the protocol AI agents use to drive OrcaSlicer.
 msgid "A replay file runs OrcaSlicer's tools in order, the way an AI agent does through MCP."
 msgstr "A replay file runs APslicer's tools in order, the way an AI agent does through MCP."
 
+# AI Translated
 #. TRN A comment line a new replay starts with. "tool", "args" and "expect" are the file's keys and stay in English.
 msgid "Each step names a \"tool\" and its \"args\"; \"expect\" checks the result before the next step."
-msgstr ""
+msgstr "各ステップで \"tool\" とその \"args\" を指定します。\"expect\" は次のステップの前に結果を確認します。"
 
+# AI Translated
 #. TRN %s is the placeholder ${out_dir}, written as is in the replay file.
 #, c-format, boost-format
 msgid "%s is this run's output folder."
-msgstr ""
+msgstr "%s はこの実行の出力フォルダーです。"
 
+# AI Translated
 #. TRN The first %s is a key such as Ctrl+Space, the second one such as Ctrl+Enter.
 #, c-format, boost-format
 msgid "%s shows suggestions, %s replays the file."
-msgstr ""
+msgstr "%s で候補を表示、%s でファイルをリプレイします。"
 
+# AI Translated
 msgid "Replay"
-msgstr ""
+msgstr "リプレイ"
 
+# AI Translated
 msgid "Replay again"
-msgstr ""
+msgstr "もう一度リプレイ"
 
 msgid "Stop"
 msgstr "中止"
@@ -5257,44 +5382,53 @@ msgstr "中止"
 msgid "Close"
 msgstr "閉じる"
 
+# AI Translated
 msgid "Open output folder"
-msgstr ""
+msgstr "出力フォルダーを開く"
 
+# AI Translated
 msgid "Run this step"
-msgstr ""
+msgstr "このステップを実行"
 
+# AI Translated
 msgid "Show raw result"
-msgstr ""
+msgstr "生の結果を表示"
 
+# AI Translated
 msgid "Hide raw result"
-msgstr ""
+msgstr "生の結果を非表示"
 
 # AI Translated
 msgid "Show in folder"
 msgstr "フォルダに表示"
 
+# AI Translated
 msgid "Skipped"
-msgstr ""
+msgstr "スキップ"
 
+# AI Translated
 msgid "Checks the result"
-msgstr ""
+msgstr "結果を確認"
 
+# AI Translated
 #. TRN A duration; %s is a number of seconds such as 0.8.
 #. TRN A duration under a minute. %s is the seconds, with one decimal under ten.
 #. TRN A duration; %s is a number of seconds such as 0.8.
 #, c-format, boost-format
 msgid "%s s"
-msgstr ""
+msgstr "%s 秒"
 
+# AI Translated
 #. TRN %s is the number of the step that is running.
 #, c-format, boost-format
 msgid "Running step %s"
-msgstr ""
+msgstr "ステップ %s を実行中"
 
+# AI Translated
 #. TRN The first %s is the number of the step that is running, the second how many steps there are.
 #, c-format, boost-format
 msgid "Running step %s of %s"
-msgstr ""
+msgstr "ステップ %s / %s を実行中"
 
 msgid "Don't use OrcaSlicer until the replay finishes."
 msgstr "Don't use APslicer until the replay finishes."
@@ -5302,23 +5436,28 @@ msgstr "Don't use APslicer until the replay finishes."
 msgid "OrcaSlicer is still starting…"
 msgstr "APslicer is still starting…"
 
+# AI Translated
 msgid "Open a replay file"
-msgstr ""
+msgstr "リプレイファイルを開く"
 
+# AI Translated
 #, boost-format
 msgid "Can't read %1%."
-msgstr ""
+msgstr "%1% を読み込めません。"
 
+# AI Translated
 #. TRN %1% is a file name.
 #, boost-format
 msgid "%1% is a Python script. Python scripts run in the Run Script panel."
-msgstr ""
+msgstr "%1% は Python スクリプトです。Python スクリプトは「スクリプトを実行」パネルで実行します。"
 
+# AI Translated
 msgid "Open in Run Script"
-msgstr ""
+msgstr "「スクリプトを実行」で開く"
 
+# AI Translated
 msgid "Save the replay file"
-msgstr ""
+msgstr "リプレイファイルを保存"
 
 #, c-format, boost-format
 msgid ""
@@ -5331,15 +5470,20 @@ msgstr ""
 msgid "Confirm Save As"
 msgstr "名前を付けて保存の確認"
 
+# AI Translated
 #, boost-format
 msgid "Can't save %1%."
-msgstr ""
+msgstr "%1% を保存できません。"
 
+# AI Translated
 msgid ""
 "Save this replay file?\n"
 "If you don't, your changes are lost."
 msgstr ""
+"このリプレイファイルを保存しますか？\n"
+"保存しない場合、変更は失われます。"
 
+# AI Translated
 #. TRN %1% is a replay file's name.
 #. TRN %1% is a script's file name.
 #, boost-format
@@ -5347,6 +5491,8 @@ msgid ""
 "Save the changes to %1%?\n"
 "If you don't, your changes are lost."
 msgstr ""
+"%1% への変更を保存しますか？\n"
+"保存しない場合、変更は失われます。"
 
 msgid "Don't save"
 msgstr "保存しない"
@@ -5359,258 +5505,319 @@ msgstr "Replays can't run while APslicer is starting or closing."
 msgid "Step %1% uses a tool this version of OrcaSlicer doesn't have: %2%"
 msgstr "Step %1% uses a tool this version of APslicer doesn't have: %2%"
 
+# AI Translated
 #, boost-format
 msgid "%1% step"
 msgid_plural "%1% steps"
-msgstr[0] ""
+msgstr[0] "%1% ステップ"
 
+# AI Translated
 msgid "The replay could not run."
-msgstr ""
+msgstr "リプレイを実行できませんでした。"
 
+# AI Translated
 msgid "This replay replaces the current project, which has unsaved changes. Save them before replaying it?"
-msgstr ""
+msgstr "このリプレイは現在のプロジェクトを置き換えますが、プロジェクトには未保存の変更があります。リプレイの前に保存しますか？"
 
+# AI Translated
 #. TRN %1% is the step the run stopped at, %2% how many steps the replay has.
 msgid "Stopped."
-msgstr ""
+msgstr "停止しました。"
 
+# AI Translated
 #, boost-format
 msgid "The step didn't finish within %1% second."
 msgid_plural "The step didn't finish within %1% seconds."
-msgstr[0] ""
+msgstr[0] "ステップが %1% 秒以内に完了しませんでした。"
 
+# AI Translated
 msgid "The step's result was not what the replay expected."
-msgstr ""
+msgstr "ステップの結果がリプレイの想定と異なりました。"
 
+# AI Translated
 msgid "The replay's check of this step's result isn't valid."
-msgstr ""
+msgstr "このステップの結果に対するリプレイの確認内容が無効です。"
 
+# AI Translated
 #. TRN %1% is a placeholder such as ${vars.model} that the replay uses.
 #, boost-format
 msgid "The replay refers to %1%, which has no value."
-msgstr ""
+msgstr "リプレイが参照している %1% には値がありません。"
 
+# AI Translated
 #. TRN %1% is the number of the step that saves the job this step needs.
 #, boost-format
 msgid "This step needs the job saved by step %1%. Run that step first."
-msgstr ""
+msgstr "このステップには、ステップ %1% が保存したジョブが必要です。先にそのステップを実行してください。"
 
+# AI Translated
 msgid "This step needs a job that no step of this replay saves."
-msgstr ""
+msgstr "このステップに必要なジョブを保存するステップが、このリプレイにありません。"
 
+# AI Translated
 msgid "This step failed."
-msgstr ""
+msgstr "このステップは失敗しました。"
 
+# AI Translated
 #. TRN %1% is how many more lines of a script's output there are.
 #, boost-format
 msgid "(%1% more line)"
 msgid_plural "(%1% more lines)"
-msgstr[0] ""
+msgstr[0] "（ほか %1% 行）"
 
+# AI Translated
 #. TRN %1% is the value a Python script returned, as JSON.
 #, boost-format
 msgid "Result: %1%"
-msgstr ""
+msgstr "結果：%1%"
 
+# AI Translated
 #, boost-format
 msgid "%1% object"
 msgid_plural "%1% objects"
-msgstr[0] ""
+msgstr[0] "%1% 個のオブジェクト"
 
+# AI Translated
 #, boost-format
 msgid "%1% plate sliced"
 msgid_plural "%1% plates sliced"
-msgstr[0] ""
+msgstr[0] "%1% 枚のプレートをスライスしました"
 
+# AI Translated
 #, boost-format
 msgid "%1% plate did not slice"
 msgid_plural "%1% plates did not slice"
-msgstr[0] ""
+msgstr[0] "%1% 枚のプレートをスライスできませんでした"
 
+# AI Translated
 #. TRN %1% is the number of the step of the nested replay that failed.
 #, boost-format
 msgid "The nested replay failed at step %1%."
-msgstr ""
+msgstr "入れ子のリプレイがステップ %1% で失敗しました。"
 
+# AI Translated
 #, boost-format
 msgid "Stopped at step %1% of %2%"
-msgstr ""
+msgstr "ステップ %1% / %2% で停止"
 
+# AI Translated
 #. TRN %1% is the step that failed, %2% how many steps the replay has.
 msgid "The step failed."
-msgstr ""
+msgstr "ステップが失敗しました。"
 
+# AI Translated
 #, boost-format
 msgid "Failed at step %1% of %2%"
-msgstr ""
+msgstr "ステップ %1% / %2% で失敗"
 
+# AI Translated
 msgid "Finished, but a nested replay failed."
-msgstr ""
+msgstr "完了しましたが、入れ子のリプレイが失敗しました。"
 
+# AI Translated
 msgid "The step passed."
-msgstr ""
+msgstr "ステップは成功しました。"
 
+# AI Translated
 #, boost-format
 msgid "Passed, %1% step in %2% s"
 msgid_plural "Passed, %1% steps in %2% s"
-msgstr[0] ""
+msgstr[0] "成功：%1% ステップ、%2% 秒"
 
+# AI Translated
 msgid "A replay is running. Stop it and close this window?"
-msgstr ""
+msgstr "リプレイを実行中です。停止してこのウィンドウを閉じますか？"
 
+# AI Translated
 msgid "Agent Activity"
-msgstr ""
+msgstr "エージェントのアクティビティ"
 
+# AI Translated
 #. TRN A button of the Agent Activity pane: it empties the list of calls.
 msgid "Clear list"
-msgstr ""
+msgstr "リストをクリア"
 
+# AI Translated
 #. TRN Agent Activity pane: show every call, reads included.
 msgid "Everything"
-msgstr ""
+msgstr "すべて"
 
 # AI Translated
 #. TRN Agent Activity pane: show only the calls that change something.
 msgid "Changes"
 msgstr "変更内容"
 
+# AI Translated
 #. TRN Agent Activity pane: show only the calls that failed.
 msgid "Failures"
-msgstr ""
+msgstr "失敗"
 
+# AI Translated
 #. TRN Agent Activity pane, before who made the calls listed, such as "Everyone" or "Claude Code".
 msgid "From:"
-msgstr ""
+msgstr "送信元："
 
+# AI Translated
 msgid "Everyone"
-msgstr ""
+msgstr "全員"
 
+# AI Translated
 msgid "Find a call"
-msgstr ""
+msgstr "呼び出しを検索"
 
+# AI Translated
 msgid "Calls from agents, Action Replay, Run Script and plugins appear here as they run."
-msgstr ""
+msgstr "エージェント、アクションリプレイ、スクリプトの実行、プラグインからの呼び出しは、実行時にここに表示されます。"
 
+# AI Translated
 msgid "No call matches."
-msgstr ""
+msgstr "一致する呼び出しはありません。"
 
+# AI Translated
 #. TRN Agent Activity pane, while a call runs. %s is who made it, such as "Claude Code" or "Action Replay".
 #, c-format, boost-format
 msgid "%s is working"
-msgstr ""
+msgstr "%s が作業中"
 
+# AI Translated
 msgid "Nothing yet"
-msgstr ""
+msgstr "まだありません"
 
+# AI Translated
 #. TRN Agent Activity pane: how many calls are listed. %s is the number.
 #, c-format, boost-format
 msgid "Calls: %s"
-msgstr ""
+msgstr "呼び出し：%s"
 
+# AI Translated
 #. TRN Agent Activity pane: how many listed calls failed. %s is the number.
 #, c-format, boost-format
 msgid "Failed: %s"
-msgstr ""
+msgstr "失敗：%s"
 
+# AI Translated
 #. TRN Agent Activity pane: a button that scrolls to calls that came while the person read further up. %s is their number.
 #, c-format, boost-format
 msgid "New calls: %s"
-msgstr ""
+msgstr "新しい呼び出し：%s"
 
+# AI Translated
 #. TRN A duration of a minute or more: the minutes, then the seconds.
 #, c-format, boost-format
 msgid "%s min %s s"
-msgstr ""
+msgstr "%s 分 %s 秒"
 
+# AI Translated
 #. TRN Agent Activity pane, after a running call. %s is its job, such as "j4".
 #, c-format, boost-format
 msgid "running as job %s"
-msgstr ""
+msgstr "ジョブ %s として実行中"
 
+# AI Translated
 msgid "A call that only reads"
-msgstr ""
+msgstr "読み取りのみの呼び出し"
 
+# AI Translated
 msgid "A call that changes something"
-msgstr ""
+msgstr "変更を加える呼び出し"
 
+# AI Translated
 msgid "A dialog a rule answered"
-msgstr ""
+msgstr "ルールが応答したダイアログ"
 
+# AI Translated
 msgid "Request"
-msgstr ""
+msgstr "リクエスト"
 
+# AI Translated
 msgid "Response"
-msgstr ""
+msgstr "レスポンス"
 
+# AI Translated
 msgid "Copy request"
-msgstr ""
+msgstr "リクエストをコピー"
 
+# AI Translated
 msgid "Copy response"
-msgstr ""
+msgstr "レスポンスをコピー"
 
+# AI Translated
 msgid "Copied"
-msgstr ""
+msgstr "コピーしました"
 
+# AI Translated
 #. TRN Agent Activity pane: a call that has no response yet.
 msgid "Nothing yet."
-msgstr ""
+msgstr "まだありません。"
 
+# AI Translated
 #. TRN Agent Activity pane: a request or response left out for its size. %s is its size in bytes.
 #, c-format, boost-format
 msgid "Too large to show here (%s bytes)."
-msgstr ""
+msgstr "大きすぎるためここには表示できません（%s バイト）。"
 
+# AI Translated
 #. TRN Agent Activity pane, beside an agent's request. The first %s is the agent, such as "Claude Code"; the second the time.
 #, c-format, boost-format
 msgid "tools/call from %s at %s"
-msgstr ""
+msgstr "%s からの tools/call（%s）"
 
+# AI Translated
 #. TRN Agent Activity pane, beside an agent's request sent through tool_call (keep both names). The first %s is the agent; the second the time.
 #, c-format, boost-format
 msgid "tools/call from %s through tool_call, at %s"
-msgstr ""
+msgstr "%s から tool_call 経由の tools/call（%s）"
 
+# AI Translated
 #. TRN Agent Activity pane, beside a step's request. %s is the title of the run that made it, such as "Run a replay".
 #, c-format, boost-format
 msgid "made by %s"
-msgstr ""
+msgstr "%s が作成"
 
+# AI Translated
 #. TRN Agent Activity pane, beside the code of a cell or console line. %s is the time.
 #, c-format, boost-format
 msgid "run in the Run Script panel at %s"
-msgstr ""
+msgstr "%s に「スクリプトを実行」パネルで実行"
 
+# AI Translated
 #. TRN Agent Activity pane, beside a request. %s is the time.
 #, c-format, boost-format
 msgid "sent at %s"
-msgstr ""
+msgstr "送信：%s"
 
+# AI Translated
 #. TRN Agent Activity pane, beside a response. %s is a duration.
 #, c-format, boost-format
 msgid "answered in %s"
-msgstr ""
+msgstr "%s で応答"
 
+# AI Translated
 #. TRN Agent Activity pane, beside a response. The first %s is the job, such as "j4"; the second a duration.
 #, c-format, boost-format
 msgid "ran as job %s; finished after %s"
-msgstr ""
+msgstr "ジョブ %s として実行、%s 後に完了"
 
+# AI Translated
 #. TRN Agent Activity pane, while a call runs. %s is its job, such as "j4".
 #, c-format, boost-format
 msgid "running as job %s; no result yet"
-msgstr ""
+msgstr "ジョブ %s として実行中、結果はまだありません"
 
+# AI Translated
 msgid "waiting for the reply"
-msgstr ""
+msgstr "応答を待っています"
 
+# AI Translated
 #. TRN Agent Activity pane, beside a failed call's response. %s is a duration.
 #, c-format, boost-format
 msgid "failed after %s"
-msgstr ""
+msgstr "%s 後に失敗"
 
+# AI Translated
 #. TRN Agent Activity pane: a dialog an auto-answer rule answered.
 msgid "Dialog"
-msgstr ""
+msgstr "ダイアログ"
 
 msgid "Title"
 msgstr "タイトル"
@@ -5618,83 +5825,101 @@ msgstr "タイトル"
 msgid "Message"
 msgstr "メッセージ"
 
+# AI Translated
 #. TRN Agent Activity pane: the button an auto-answer rule pressed in a dialog.
 msgid "Pressed"
-msgstr ""
+msgstr "押したボタン"
 
+# AI Translated
 #. TRN Agent Activity pane: the auto-answer rule that answered a dialog.
 msgid "Rule"
-msgstr ""
+msgstr "ルール"
 
+# AI Translated
 #. TRN Agent Activity pane, beside a rule. The first %s is the number of the call that set it; the second its title.
 #, c-format, boost-format
 msgid "set by call %s, %s"
-msgstr ""
+msgstr "呼び出し %s で設定、%s"
 
+# AI Translated
 msgid "Show that call"
-msgstr ""
+msgstr "その呼び出しを表示"
 
+# AI Translated
 #. TRN Agent Activity pane, beside the rule that answered a dialog, when the call that set it isn't in the list.
 msgid "the call that set it isn't listed"
-msgstr ""
+msgstr "設定した呼び出しは一覧にありません"
 
+# AI Translated
 #. TRN Agent Activity pane: in place of a response that repeats an earlier call's result the pane can't mask.
 msgid "Can't be shown: it repeats a call whose record the pane no longer has."
-msgstr ""
+msgstr "表示できません：このパネルに記録が残っていない呼び出しの繰り返しです。"
 
+# AI Translated
 #. TRN Agent Activity pane: an AI agent whose name the app doesn't know.
 msgid "Agent"
-msgstr ""
+msgstr "エージェント"
 
 # AI Translated
 msgid "Run Script"
 msgstr "スクリプトを実行"
 
+# AI Translated
 #. TRN Agent Activity pane: a replay or script OrcaSlicer was started with (--run).
 msgid "Command line"
-msgstr ""
+msgstr "コマンドライン"
 
+# AI Translated
 #. TRN Agent Activity pane: automation whose source the app doesn't know.
 msgid "Automation"
-msgstr ""
+msgstr "自動化"
 
+# AI Translated
 #. TRN Agent Activity pane: the title of a step where an auto-answer rule answered a dialog.
 msgid "Answered a dialog"
-msgstr ""
+msgstr "ダイアログに応答"
 
+# AI Translated
 msgid "Run all"
-msgstr ""
+msgstr "すべて実行"
 
+# AI Translated
 #. TRN Agent Activity pane: the title of a step where a person ran a line in the Run Script panel's console.
 msgid "Run a console line"
-msgstr ""
+msgstr "コンソールの行を実行"
 
+# AI Translated
 #. TRN Agent Activity pane: the title of a step where a person ran a cell in the Run Script panel.
 msgid "Run a cell"
-msgstr ""
+msgstr "セルを実行"
 
+# AI Translated
 #. TRN Agent Activity pane: the cell a person ran. %1% is the script's file name, %2% the cell's number, %3% its title.
 #, boost-format
 msgid "%1%, cell %2%"
-msgstr ""
+msgstr "%1%、セル %2%"
 
+# AI Translated
 #, boost-format
 msgid "%1%, cell %2%: %3%"
-msgstr ""
+msgstr "%1%、セル %2%：%3%"
 
+# AI Translated
 #. TRN Agent Activity pane: why a replay failed. %1% is the number of the step that failed, %2% that step's
 #. error, in English.
 #, boost-format
 msgid "Step %1% failed"
-msgstr ""
+msgstr "ステップ %1% が失敗"
 
+# AI Translated
 #, boost-format
 msgid "Step %1% failed: %2%"
-msgstr ""
+msgstr "ステップ %1% が失敗：%2%"
 
+# AI Translated
 #. TRN Agent Activity pane: a replay failed without saying which step.
 msgid "The replay failed."
-msgstr ""
+msgstr "リプレイが失敗しました。"
 
 msgid "AMS Materials Setting"
 msgstr "AMS素材設定"
@@ -6237,8 +6462,9 @@ msgstr "STLからシェープデータを読込む"
 msgid "Settings"
 msgstr "設定"
 
+# AI Translated
 msgid "From asset pack..."
-msgstr ""
+msgstr "アセットパックから..."
 
 msgid "Remove"
 msgstr "削除"
@@ -6276,8 +6502,9 @@ msgstr "No installed printer asset pack has a bed model (.stl). Subscribe to a R
 msgid "No installed printer asset pack has a bed texture (.png or .svg). Subscribe to a Resource printer assets plugin on Orca Cloud first."
 msgstr "No installed printer asset pack has a bed texture (.png or .svg). Subscribe to a Resource printer assets plugin on Cloud first."
 
+# AI Translated
 msgid "From asset pack"
-msgstr ""
+msgstr "アセットパックから"
 
 msgid "Bed Shape"
 msgstr "ベッド形状"
@@ -6525,8 +6752,9 @@ msgstr "「ジャイロイド」「TPMS-D」「TPMS-FK」のいずれかのイ�
 msgid "Select Gyroid infill with nonzero sparse infill density and disable adaptive density to use this setting."
 msgstr "この設定を使用するには、「ジャイロイド」インフィルを選択して「スパース インフィル密度」を0以外にし、「アダプティブ密度」を無効にしてください。"
 
+# AI Translated
 msgid "Select the Grid, Triangles, Tri-hexagon, Cubic, Quarter Cubic, Adaptive Cubic or Support Cubic sparse infill pattern with nonzero sparse infill density to use this setting."
-msgstr ""
+msgstr "この設定を使用するには、グリッド、三角形、三角六角形、キュービック、クォーターキュービック、アダプティブ キュービック、キュービックサポートのいずれかのスパース インフィル パターンを選択し、スパース インフィル密度を0以外にしてください。"
 
 # AI Translated
 msgid "The selected sparse infill pattern does not support multiline infill."
@@ -6576,8 +6804,9 @@ msgstr "この設定には、「上面密度」が0以外の上面シェルが�
 msgid "Set bottom shell layers above zero to use this setting."
 msgstr "この設定を使用するには、「底面層数」を0より大きい値に設定してください。"
 
+# AI Translated
 msgid "Use nonzero sparse infill density and an infill pattern, multiline and strategy setting that support infill smoothing."
-msgstr ""
+msgstr "この設定を使用するには、スパース インフィル密度を0以外にし、インフィルの平滑化に対応したインフィル パターン、マルチライン、ストラテジーの設定を使用してください。"
 
 # AI Translated
 msgid "Set top surface expansion above zero to use this setting."
@@ -6611,11 +6840,13 @@ msgstr "「上面厚さ」を編集するには、スパイラルモードを無
 msgid "Disable spiral vase mode and set bottom shell layers above zero to edit bottom shell thickness."
 msgstr "「底面厚さ」を編集するには、スパイラルモードを無効にし、「底面層数」を0より大きい値に設定してください。"
 
+# AI Translated
 msgid "Disable volumetric speeds to use this setting."
-msgstr ""
+msgstr "この設定を使用するには、「体積速度」を無効にしてください。"
 
+# AI Translated
 msgid "Enable volumetric speeds to use this setting."
-msgstr ""
+msgstr "この設定を使用するには、「体積速度」を有効にしてください。"
 
 # AI Translated
 msgid "Set default acceleration above zero to edit acceleration for individual extrusion roles."
@@ -6890,8 +7121,9 @@ msgstr "この設定を使用するには、「ツール交換の順序」で「
 msgid "Enable the prime tower and either disable purging in the prime tower or disable single extruder multimaterial mode."
 msgstr "プライムタワーを有効にし、「プライムタワーでフラッシュ」とシングル押出機・マルチマテリアルモードのどちらかを無効にしてください。"
 
+# AI Translated
 msgid "The Type 1 prime tower takes the prime volume from each filament, on its Multimaterial page."
-msgstr ""
+msgstr "タイプ1のプライムタワーは、各フィラメントの「マルチマテリアル」ページにあるプライム量を使用します。"
 
 # AI Translated
 # Needs human review: Unsettled glossary term (⚠) "Prime tower / Wipe tower": this entry uses "プライムタワー"; align it once the term is settled.
@@ -7561,8 +7793,9 @@ msgstr "無効なパターンです。N、N#K、またはオプション#K付き
 msgid "Invalid format. Expected vector format: \"%1%\""
 msgstr "形式が無効です。次のベクトル形式で入力してください: \"%1%\""
 
+# AI Translated
 msgid "The excluded bed area is invalid. It must be a simple, non-self-intersecting polygon."
-msgstr ""
+msgstr "除外領域が無効です。自己交差のない単純な多角形にしてください。"
 
 # AI Translated
 msgid "System agents"
@@ -8008,15 +8241,17 @@ msgstr "スムーズ"
 msgid "Keep min"
 msgstr "最小値を維持"
 
+# AI Translated
 #. TRN Variable layer height tool, checkbox shown with several objects selected: give each object its own
 #. layer heights instead of one profile they all share.
 msgid "Each object separately"
-msgstr ""
+msgstr "オブジェクトごとに個別"
 
+# AI Translated
 #. TRN Variable layer height tool: each selected object has a layer height bar at the right edge of the 3D view.
 #. Painting over an object in the 3D view, or over its bar, edits the layer heights of that object.
 msgid "Paint over an object or its bar to edit its layers."
-msgstr ""
+msgstr "オブジェクトまたはそのバーの上を塗ると、その積層を編集できます。"
 
 msgid "Add detail"
 msgstr "詳細を追加"
@@ -8033,12 +8268,14 @@ msgstr "スムージング"
 msgid "Increase/decrease edit area"
 msgstr "編集領域を拡大/縮小"
 
+# AI Translated
 msgid "Increase/decrease edit area on the bar"
-msgstr ""
+msgstr "バー上の編集領域を拡大/縮小"
 
+# AI Translated
 #. TRN "Adaptive", "Smooth" and "Reset" are the buttons of the variable layer height tool.
 msgid "Variable layer height: only the three tallest selected objects have a bar. The others still take Adaptive, Smooth and Reset."
-msgstr ""
+msgstr "可変積層ピッチ：バーが表示されるのは、選択したオブジェクトのうち最も高い3つだけです。その他のオブジェクトにも「アダプティブ」「スムーズ」「リセット」は適用されます。"
 
 msgid "Sequence"
 msgstr "順番"
@@ -8232,8 +8469,9 @@ msgstr "右"
 msgid "Split to objects"
 msgstr "オブジェクトに分割"
 
+# AI Translated
 msgid "Delete all"
-msgstr ""
+msgstr "全てを削除"
 
 msgid "Undo"
 msgstr "元に戻す"
@@ -8342,19 +8580,23 @@ msgstr "ラベル"
 msgid "Center of mass"
 msgstr "重心"
 
+# AI Translated
 #. TRN View menu toggle: what the sliced preview draws while the camera or a slider is dragged.
 msgid "Solid model while dragging"
-msgstr ""
+msgstr "ドラッグ中はソリッドモデル"
 
+# AI Translated
 msgid "While you drag the camera or a preview slider, or zoom, the sliced objects are drawn as solid shapes. The full toolpaths return when you let go. A print made object by object, or one on a belt printer, keeps its full toolpaths."
-msgstr ""
+msgstr "カメラやプレビューのスライダーをドラッグしたりズームしたりしている間、スライス済みのオブジェクトをソリッド形状で表示します。離すと完全なツールパスに戻ります。オブジェクトごとの造形やベルトプリンターでの造形では、完全なツールパスのまま表示されます。"
 
+# AI Translated
 #. TRN View menu toggle: what the sliced preview draws while the camera or a slider is dragged.
 msgid "Shell only while dragging"
-msgstr ""
+msgstr "ドラッグ中はシェルのみ"
 
+# AI Translated
 msgid "While you drag the camera or a preview slider, or zoom, the toolpaths are drawn without the infill hidden under the walls. The full toolpaths return when you let go."
-msgstr ""
+msgstr "カメラやプレビューのスライダーをドラッグしたりズームしたりしている間、壁に隠れたインフィルを除いてツールパスを表示します。離すと完全なツールパスに戻ります。"
 
 # AI Translated
 msgid "Show raw G-code (belt only)"
@@ -8384,8 +8626,9 @@ msgstr "アイコンを中クリック"
 msgid "Set viewing angle"
 msgstr "視点の角度を設定"
 
+# AI Translated
 msgid "Follow camera"
-msgstr ""
+msgstr "カメラに追従"
 
 msgid "Paint Toolbar"
 msgstr "ペイント ツールバー"
@@ -8605,8 +8848,9 @@ msgstr "プリンター"
 msgid "Project"
 msgstr "プロジェクト"
 
+# AI Translated
 msgid "Models"
-msgstr ""
+msgstr "モデル"
 
 msgid "Yes"
 msgstr "はい"
@@ -8657,11 +8901,13 @@ msgstr "ショートカット一覧を表示"
 msgid "Setup Wizard"
 msgstr "セットアップ ウィザード"
 
+# AI Translated
 msgid "My printer is modified"
-msgstr ""
+msgstr "プリンターを改造済み"
 
+# AI Translated
 msgid "Tell APslicer what you changed on your printer"
-msgstr ""
+msgstr "プリンターに加えた変更を APslicer に伝えます"
 
 msgid "Show Configuration Folder"
 msgstr "構成フォルダを表示"
@@ -8685,41 +8931,53 @@ msgstr "3Dシーンのベンチマーク"
 msgid "Measure how fast the 3D scene renders in Prepare and Preview"
 msgstr "準備タブとプレビュータブで3Dシーンの描画速度を測定します"
 
+# AI Translated
 msgid "Take Screenshot"
-msgstr ""
+msgstr "スクリーンショットを撮る"
 
+# AI Translated
 msgid "Save a picture of the main window"
-msgstr ""
+msgstr "メインウィンドウの画像を保存"
 
+# AI Translated
 msgid "Start Recording"
-msgstr ""
+msgstr "録画を開始"
 
+# AI Translated
 msgid "Record a video of the main window"
-msgstr ""
+msgstr "メインウィンドウの動画を録画"
 
+# AI Translated
 msgid "Stop Recording"
-msgstr ""
+msgstr "録画を停止"
 
+# AI Translated
 msgid "Stop the recording and save it"
-msgstr ""
+msgstr "録画を停止して保存"
 
+# AI Translated
 msgid "Suggest an improvement to APslicer"
-msgstr ""
+msgstr "APslicer の改善を提案"
 
+# AI Translated
 msgid "Open the APslicer page where everyone can propose an idea, a change or a fix"
-msgstr ""
+msgstr "誰でもアイデア、変更、修正を提案できる APslicer のページを開きます"
 
+# AI Translated
 msgid "Ask for a missing printer"
-msgstr ""
+msgstr "未登録のプリンターをリクエスト"
 
+# AI Translated
 msgid "Open the APslicer page to ask for a printer that is not in the list"
-msgstr ""
+msgstr "一覧にないプリンターをリクエストする APslicer のページを開きます"
 
+# AI Translated
 msgid "Report a problem"
-msgstr ""
+msgstr "問題を報告"
 
+# AI Translated
 msgid "Open the APslicer page to report a problem"
-msgstr ""
+msgstr "問題を報告する APslicer のページを開きます"
 
 msgid "Show Tip of the Day"
 msgstr "「毎日のヒント」を表示"
@@ -8818,14 +9076,16 @@ msgstr "構成データをインポート"
 msgid "Load configs"
 msgstr "構成を読み込む"
 
+# AI Translated
 msgid "Restore printers, filaments, profiles and settings from a backup"
-msgstr ""
+msgstr "バックアップからプリンター、フィラメント、プロファイル、設定を復元"
 
 msgid "Import"
 msgstr "インポート"
 
+# AI Translated
 msgid "Save printers, filaments, profiles and settings in one file"
-msgstr ""
+msgstr "プリンター、フィラメント、プロファイル、設定を1つのファイルに保存"
 
 msgid "Export all objects as one STL"
 msgstr "すべてのオブジェクトを1つのSTLとしてエクスポート"
@@ -8871,11 +9131,13 @@ msgstr "現在の構成をエクスポート"
 msgid "Export"
 msgstr "エクスポート"
 
+# AI Translated
 msgid "Show or hide the Run Script panel"
-msgstr ""
+msgstr "「スクリプトを実行」パネルの表示/非表示を切り替え"
 
+# AI Translated
 msgid "Open a replay file and replay its steps"
-msgstr ""
+msgstr "リプレイファイルを開いて、そのステップをリプレイ"
 
 msgid "Quit"
 msgstr "終了"
@@ -8953,14 +9215,17 @@ msgstr "IDEX/IQEXツールヘッドを表示"
 msgid "Show the IDEX/IQEX toolhead representation around each active nozzle in the G-code preview."
 msgstr "G-codeプレビューで、有効な各ノズルの周囲にIDEX/IQEXツールヘッドを表示します。"
 
+# AI Translated
 msgid "Show or hide the Agent Activity pane, which lists what automation does in the app"
-msgstr ""
+msgstr "自動化がアプリ内で行う操作を一覧表示する「エージェントのアクティビティ」ペインの表示/非表示を切り替え"
 
+# AI Translated
 msgid "Customize Toolbar..."
-msgstr ""
+msgstr "ツールバーをカスタマイズ..."
 
+# AI Translated
 msgid "Choose which toolbar icons are shown and in what order."
-msgstr ""
+msgstr "表示するツールバーのアイコンとその順序を選択します。"
 
 msgid "Reset Window Layout"
 msgstr "ウィンドウレイアウトをリセット"
@@ -9156,15 +9421,18 @@ msgstr "エクスポート結果"
 msgid "Select profile to load:"
 msgstr "プロファイルを選択:"
 
+# AI Translated
 msgid "Config files (*.json;*.zip;*.orca_printer;*.orca_bundle;*.orca_filament;*.ini;*.curaprofile)|*.json;*.zip;*.orca_printer;*.orca_bundle;*.orca_filament;*.ini;*.curaprofile"
-msgstr ""
+msgstr "設定ファイル (*.json;*.zip;*.orca_printer;*.orca_bundle;*.orca_filament;*.ini;*.curaprofile)|*.json;*.zip;*.orca_printer;*.orca_bundle;*.orca_filament;*.ini;*.curaprofile"
 
+# AI Translated
 #, c-format, boost-format
 msgid "Settings converted from the other slicer: %d. Settings without an equivalent in APslicer, left out: %d. The original file is not changed."
-msgstr ""
+msgstr "他のスライサーから変換した設定：%d 件。APslicer に対応する項目がなく除外した設定：%d 件。元のファイルは変更されていません。"
 
+# AI Translated
 msgid "Import from another slicer"
-msgstr ""
+msgstr "他のスライサーからインポート"
 
 # AI Translated
 #, c-format, boost-format
@@ -9179,10 +9447,11 @@ msgstr ""
 "\n"
 "ヒント: 設定をインポートする前に、対応するプリンターが追加されていることを確認してください。"
 
+# AI Translated
 #, boost-format
 msgid "%1% setting came from another slicer: it was attached to the closest APslicer preset for your printer, all its values are kept."
 msgid_plural "%1% settings came from another slicer: they were attached to the closest APslicer preset for your printer, all their values are kept."
-msgstr[0] ""
+msgstr[0] "%1% 件の設定は他のスライサーから取り込まれました。お使いのプリンターに最も近い APslicer のプリセットに関連付けられ、値はすべて保持されています。"
 
 msgid "Import result"
 msgstr "インポート結果"
@@ -9195,8 +9464,9 @@ msgstr "ファイルが見つかりません"
 msgid "The project is no longer available."
 msgstr "プロジェクトは使用できなくなりました。"
 
+# AI Translated
 msgid "My printers"
-msgstr ""
+msgstr "マイプリンター"
 
 # AI Translated
 msgid ""
@@ -9215,31 +9485,37 @@ msgstr ""
 msgid "Synchronization"
 msgstr "同期"
 
+# AI Translated
 #. TRN %1% is the title of a command a person started, which ran on in the background.
 #, boost-format
 msgid "Finished: %1%"
-msgstr ""
+msgstr "完了：%1%"
 
+# AI Translated
 #. TRN %1% is the title of a command a person started, which runs on in the background.
 #, boost-format
 msgid "Started: %1%"
-msgstr ""
+msgstr "開始：%1%"
 
+# AI Translated
 msgid "Get app state"
-msgstr ""
+msgstr "アプリの状態を取得"
 
+# AI Translated
 msgid "Wait for a condition"
-msgstr ""
+msgstr "条件を待機"
 
+# AI Translated
 msgid "Read the log"
-msgstr ""
+msgstr "ログを読む"
 
 # AI Translated
 msgid "Commands"
 msgstr "コマンド"
 
+# AI Translated
 msgid "Open a web page"
-msgstr ""
+msgstr "Webページを開く"
 
 # AI Translated
 msgid "Open Wiki"
@@ -9253,29 +9529,37 @@ msgstr "YouTubeチャンネルを開く"
 msgid "Install Plugin"
 msgstr "プラグインをインストール"
 
+# AI Translated
 msgid "Read preferences"
-msgstr ""
+msgstr "設定を読む"
 
+# AI Translated
 msgid "Change preferences"
-msgstr ""
+msgstr "設定を変更"
 
+# AI Translated
 msgid "Cancel a job"
-msgstr ""
+msgstr "ジョブをキャンセル"
 
+# AI Translated
 msgid "List more tools"
-msgstr ""
+msgstr "その他のツールを一覧表示"
 
+# AI Translated
 msgid "Describe a tool"
-msgstr ""
+msgstr "ツールの説明"
 
+# AI Translated
 msgid "Call a tool or plugin operation"
-msgstr ""
+msgstr "ツールまたはプラグインの操作を呼び出す"
 
+# AI Translated
 msgid "List Speed Dial actions"
-msgstr ""
+msgstr "スピードダイヤルのアクションを一覧表示"
 
+# AI Translated
 msgid "Run a Speed Dial action"
-msgstr ""
+msgstr "スピードダイヤルのアクションを実行"
 
 # AI Translated
 msgid "Axis"
@@ -9433,37 +9717,45 @@ msgstr "変数「%s」を削除できませんでした (フィーチャーの�
 msgid "Commit to Plate"
 msgstr "プレートに確定"
 
+# AI Translated
 #. TRN Refusal of a Design tab tool picked for a selection its right-click menu item is greyed for (Constrain
 #. sketch with a face selected).
 msgid "This tool does not apply to what is selected"
-msgstr ""
+msgstr "このツールは選択中のものには使用できません"
 
+# AI Translated
 #. TRN Refusal of a Design tab tool picked outside a sketch, when it is a sketch tool (a line, a rectangle).
 msgid "This tool works in a sketch: open a sketch first"
-msgstr ""
+msgstr "このツールはスケッチで使用します。先にスケッチを開いてください"
 
+# AI Translated
 #. TRN Refusal of a Design tab tool picked while a sketch is open, when it works on the model (Extrude, Shell).
 msgid "This tool works on the model: finish or cancel the sketch first"
-msgstr ""
+msgstr "このツールはモデルに対して使用します。先にスケッチを完了するかキャンセルしてください"
 
+# AI Translated
 #. TRN %1% is a filament slot number.
 #, boost-format
 msgid "Added filament slot %1%."
-msgstr ""
+msgstr "フィラメントスロット %1% を追加しました。"
 
+# AI Translated
 #. TRN %1% is a filament slot number.
 #, boost-format
 msgid "Deleted filament slot %1%."
-msgstr ""
+msgstr "フィラメントスロット %1% を削除しました。"
 
+# AI Translated
 msgid "List the filaments"
-msgstr ""
+msgstr "フィラメントを一覧表示"
 
+# AI Translated
 msgid "Add Filament Slot"
-msgstr ""
+msgstr "フィラメントスロットを追加"
 
+# AI Translated
 msgid "Delete Filament Slot"
-msgstr ""
+msgstr "フィラメントスロットを削除"
 
 # AI Translated
 msgid "Add Mixed Filament"
@@ -9473,67 +9765,85 @@ msgstr "混合フィラメントを追加"
 msgid "Edit Mixed Filament"
 msgstr "混合フィラメントを編集"
 
+# AI Translated
 msgid "Set a filament's colour"
-msgstr ""
+msgstr "フィラメントの色を設定"
 
+# AI Translated
 msgid "Set the flushing"
-msgstr ""
+msgstr "フラッシュを設定"
 
 # AI Translated
 msgid "Synchronize Filament List from AMS"
 msgstr "AMSからフィラメントリストを同期"
 
+# AI Translated
 msgid "Install system filaments"
-msgstr ""
+msgstr "システムフィラメントをインストール"
 
+# AI Translated
 msgid "Uninstall system filaments"
-msgstr ""
+msgstr "システムフィラメントをアンインストール"
 
+# AI Translated
 msgid "List the widgets"
-msgstr ""
+msgstr "ウィジェットを一覧表示"
 
+# AI Translated
 msgid "Click an element"
-msgstr ""
+msgstr "要素をクリック"
 
+# AI Translated
 msgid "Set a widget's value"
-msgstr ""
+msgstr "ウィジェットの値を設定"
 
+# AI Translated
 msgid "Press keys"
-msgstr ""
+msgstr "キーを押す"
 
+# AI Translated
 msgid "Mouse gesture on a 3D view or page element"
-msgstr ""
+msgstr "3D ビューまたはページ要素でのマウス操作"
 
+# AI Translated
 msgid "Load or save the open gizmo's SVG or texture file"
-msgstr ""
+msgstr "開いているギズモの SVG またはテクスチャファイルを読み込み/保存"
 
+# AI Translated
 msgid "Answer a dialog"
-msgstr ""
+msgstr "ダイアログに応答"
 
+# AI Translated
 msgid "Answer dialogs automatically"
-msgstr ""
+msgstr "ダイアログに自動で応答"
 
+# AI Translated
 msgid "Run JavaScript in a web view"
-msgstr ""
+msgstr "Web ビューで JavaScript を実行"
 
+# AI Translated
 msgid "Add a primitive"
-msgstr ""
+msgstr "プリミティブを追加"
 
+# AI Translated
 msgid "Add a handy model"
-msgstr ""
+msgstr "便利なモデルを追加"
 
+# AI Translated
 msgid "Delete objects"
-msgstr ""
+msgstr "オブジェクトを削除"
 
 # AI Translated
 msgid "Delete All Objects"
 msgstr "すべてのオブジェクトを削除"
 
+# AI Translated
 msgid "Set the number of instances"
-msgstr ""
+msgstr "インスタンス数を設定"
 
+# AI Translated
 msgid "Set Number of Instances"
-msgstr ""
+msgstr "インスタンス数を設定"
 
 # AI Translated
 msgid "Increase Instances"
@@ -9543,8 +9853,9 @@ msgstr "インスタンスを増やす"
 msgid "Decrease Instances"
 msgstr "インスタンスを減らす"
 
+# AI Translated
 msgid "Split an object"
-msgstr ""
+msgstr "オブジェクトを分割"
 
 # AI Translated
 msgid "Split to Objects"
@@ -9554,27 +9865,33 @@ msgstr "オブジェクトに分割"
 msgid "Split to Parts"
 msgstr "パーツに分割"
 
+# AI Translated
 msgid "Order by Name"
-msgstr ""
+msgstr "名前順に並べ替え"
 
+# AI Translated
 msgid "Order by Filament"
-msgstr ""
+msgstr "フィラメント順に並べ替え"
 
+# AI Translated
 msgid "Order by Height"
-msgstr ""
+msgstr "高さ順に並べ替え"
 
+# AI Translated
 msgid "Order by Size"
-msgstr ""
+msgstr "サイズ順に並べ替え"
 
+# AI Translated
 msgid "Order objects"
-msgstr ""
+msgstr "オブジェクトの順序を変更"
 
 # AI Translated
 msgid "Drop to Bed"
 msgstr "ベッドに落下"
 
+# AI Translated
 msgid "Mirror objects"
-msgstr ""
+msgstr "オブジェクトを反転"
 
 # AI Translated
 msgid "Mirror X"
@@ -9600,83 +9917,105 @@ msgstr "ビルドボリュームに合わせてスケール"
 msgid "Auto-Orient"
 msgstr "自動向き調整"
 
+# AI Translated
 msgid "Change Type to Part"
-msgstr ""
+msgstr "タイプをパーツに変更"
 
+# AI Translated
 msgid "Change Type to Negative Part"
-msgstr ""
+msgstr "タイプをネガティブパーツに変更"
 
+# AI Translated
 msgid "Change Type to Modifier"
-msgstr ""
+msgstr "タイプをモディファイアに変更"
 
+# AI Translated
 msgid "Change Type to Support Blocker"
-msgstr ""
+msgstr "タイプをサポート除去器に変更"
 
+# AI Translated
 msgid "Change Type to Support Enforcer"
-msgstr ""
+msgstr "タイプをサポート増強器に変更"
 
+# AI Translated
 msgid "Change Type to Precise Seam"
-msgstr ""
+msgstr "タイプを精密継ぎ目に変更"
 
+# AI Translated
 msgid "Change a part's type"
-msgstr ""
+msgstr "パーツタイプを変更"
 
+# AI Translated
 msgid "Set printable"
-msgstr ""
+msgstr "造形可否を設定"
 
+# AI Translated
 msgid "Set Auto Drop"
-msgstr ""
+msgstr "自動ドロップを設定"
 
+# AI Translated
 msgid "A cut needs its plane: give z or plane with keep, upper, lower or to_parts."
-msgstr ""
+msgstr "カットには平面が必要です。z または plane を、keep、upper、lower、to_parts のいずれかとともに指定してください。"
 
+# AI Translated
 msgid "Laying an object on a face needs the face's direction: give normal with frame."
-msgstr ""
+msgstr "オブジェクトを面で置くには面の向きが必要です。normal を frame とともに指定してください。"
 
+# AI Translated
 msgid "List objects"
-msgstr ""
+msgstr "オブジェクトを一覧表示"
 
+# AI Translated
 msgid "Select objects"
-msgstr ""
+msgstr "オブジェクトを選択"
 
+# AI Translated
 msgid "Select All Objects"
-msgstr ""
+msgstr "すべてのオブジェクトを選択"
 
+# AI Translated
 msgid "Move, rotate or scale an instance or a part"
-msgstr ""
+msgstr "インスタンスまたはパーツを移動、回転、拡大縮小"
 
+# AI Translated
 msgid "Add a part or modifier to an object"
-msgstr ""
+msgstr "オブジェクトにパーツまたはモディファイアを追加"
 
+# AI Translated
 msgid "Arrange objects or fill the bed"
-msgstr ""
+msgstr "オブジェクトを配置、またはベッドを埋める"
 
 # AI Translated
 msgid "Auto-Arrange"
 msgstr "自動レイアウト"
 
+# AI Translated
 msgid "Paint on an object"
-msgstr ""
+msgstr "オブジェクトに塗る"
 
 # AI Translated
 # Needs human review: Rewrote a person's translation: ブール for Boolean; the tool's own messages say ブーリアン.
 msgid "Mesh Boolean"
 msgstr "メッシュブーリアン"
 
+# AI Translated
 msgid "Lay on face"
-msgstr ""
+msgstr "底面選択"
 
 msgid "Brim ears"
 msgstr "ブリムイヤー"
 
+# AI Translated
 msgid "Set height range modifiers"
-msgstr ""
+msgstr "高さ範囲モディファイアを設定"
 
+# AI Translated
 msgid "Set a variable layer height profile"
-msgstr ""
+msgstr "可変積層ピッチのプロファイルを設定"
 
+# AI Translated
 msgid "Generate a calibration test"
-msgstr ""
+msgstr "キャリブレーションテストを生成"
 
 msgid "Max Volumetric Speed Calibration"
 msgstr "最大体積速度キャリブレーション"
@@ -9709,14 +10048,17 @@ msgstr "入力シェーピング減衰キャリブレーション"
 msgid "VFA Calibration"
 msgstr "VFAキャリブレーション"
 
+# AI Translated
 msgid "Read a plate's settings"
-msgstr ""
+msgstr "プレートの設定を読む"
 
+# AI Translated
 msgid "Change a plate's settings"
-msgstr ""
+msgstr "プレートの設定を変更"
 
+# AI Translated
 msgid "List plates"
-msgstr ""
+msgstr "プレートを一覧表示"
 
 # AI Translated
 msgid "Add Plate"
@@ -9742,58 +10084,74 @@ msgstr "スライスしてプレビュー"
 msgid "Slice & Export"
 msgstr "スライスしてエクスポート"
 
+# AI Translated
 msgid "Slice All Plates"
-msgstr ""
+msgstr "全プレートをスライス"
 
+# AI Translated
 msgid "Set custom G-code at a layer"
-msgstr ""
+msgstr "レイヤーにカスタム G-code を設定"
 
+# AI Translated
 msgid "Get slice statistics"
-msgstr ""
+msgstr "スライス統計を取得"
 
+# AI Translated
 msgid "List plugins"
-msgstr ""
+msgstr "プラグインを一覧表示"
 
 # AI Translated
 msgid "Install Local Plugin"
 msgstr "ローカルプラグインをインストール"
 
+# AI Translated
 msgid "Enable or disable a plugin"
-msgstr ""
+msgstr "プラグインを有効化/無効化"
 
+# AI Translated
 msgid "Reload a plugin"
-msgstr ""
+msgstr "プラグインを再読み込み"
 
+# AI Translated
 msgid "Uninstall a plugin"
-msgstr ""
+msgstr "プラグインをアンインストール"
 
 # AI Translated
 msgid "Refresh Plugins"
 msgstr "プラグインを更新"
 
+# AI Translated
 msgid "List presets"
-msgstr ""
+msgstr "プリセットを一覧表示"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: different string: a preset, not a part
 msgid "Select a preset"
-msgstr ""
+msgstr "プリセットを選択"
 
+# AI Translated
 msgid "Save a preset"
-msgstr ""
+msgstr "プリセットを保存"
 
+# AI Translated
 msgid "Delete a preset"
-msgstr ""
+msgstr "プリセットを削除"
 
+# AI Translated
 msgid "List settings"
-msgstr ""
+msgstr "設定を一覧表示"
 
+# AI Translated
 msgid "List settings pages"
-msgstr ""
+msgstr "設定ページを一覧表示"
 
+# AI Translated
 msgid "Read settings"
-msgstr ""
+msgstr "設定を読む"
 
+# AI Translated
 msgid "Change settings"
-msgstr ""
+msgstr "設定を変更"
 
 # AI Translated
 msgid "Mode: Simple"
@@ -9807,50 +10165,62 @@ msgstr "モード: 高度な設定"
 msgid "Mode: Expert"
 msgstr "モード: エキスパート"
 
+# AI Translated
 msgid "Set the settings mode"
-msgstr ""
+msgstr "設定モードを設定"
 
 # AI Translated
 msgid "Toggle Developer Mode"
 msgstr "開発者モードの切り替え"
 
+# AI Translated
 msgid "List printer models"
-msgstr ""
+msgstr "プリンターモデルを一覧表示"
 
+# AI Translated
 msgid "Install printer models"
-msgstr ""
+msgstr "プリンターモデルをインストール"
 
+# AI Translated
 msgid "Uninstall printer models"
-msgstr ""
+msgstr "プリンターモデルをアンインストール"
 
 # AI Translated
 msgid "Send G-code to printer host"
 msgstr "プリンターホストにG-codeを送信"
 
+# AI Translated
 msgid "Test the print host"
-msgstr ""
+msgstr "プリントホストをテスト"
 
+# AI Translated
 msgid "Printer status"
-msgstr ""
+msgstr "プリンターの状態"
 
+# AI Translated
 msgid "Pause the print"
-msgstr ""
+msgstr "造形を一時停止"
 
+# AI Translated
 msgid "Resume the print"
-msgstr ""
+msgstr "造形を再開"
 
+# AI Translated
 msgid "Stop the print"
-msgstr ""
+msgstr "造形を停止"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: different string: Open a project, not Open as project
 msgid "Open a project"
-msgstr ""
+msgstr "プロジェクトを開く"
 
 # AI Translated
 msgid "Load Project"
 msgstr "プロジェクトを読み込む"
 
+# AI Translated
 msgid "Import models"
-msgstr ""
+msgstr "モデルをインポート"
 
 # AI Translated
 msgid "Save Project As"
@@ -9889,48 +10259,61 @@ msgstr "すべてのオブジェクトを個別のDRCとしてエクスポート
 msgid "Export Toolpaths as OBJ"
 msgstr "ツールパスをOBJとしてエクスポート"
 
+# AI Translated
 msgid "Read the project's settings"
-msgstr ""
+msgstr "プロジェクトの設定を読む"
 
+# AI Translated
 msgid "Change the project's settings"
-msgstr ""
+msgstr "プロジェクトの設定を変更"
 
+# AI Translated
 msgid "Take a screenshot"
-msgstr ""
+msgstr "スクリーンショットを撮る"
 
+# AI Translated
 msgid "Run a replay"
-msgstr ""
+msgstr "リプレイを実行"
 
+# AI Translated
 msgid "Export this session as a replay"
-msgstr ""
+msgstr "このセッションをリプレイとしてエクスポート"
 
+# AI Translated
 msgid "Run a Python script"
-msgstr ""
+msgstr "Python スクリプトを実行"
 
+# AI Translated
 msgid "List the Python API"
-msgstr ""
+msgstr "Python API を一覧表示"
 
+# AI Translated
 msgid "Describe a Python API entry"
-msgstr ""
+msgstr "Python API の項目を説明"
 
+# AI Translated
 msgid "Encode a recording"
-msgstr ""
+msgstr "録画をエンコード"
 
+# AI Translated
 msgid "The Design tab has no bed to fit the view to."
-msgstr ""
+msgstr "「デザイン」タブには、ビューを合わせるベッドがありません。"
 
+# AI Translated
 #. TRN %1% is the tab id the command was given, such as "preview".
 #, boost-format
 msgid "No tab has the id \"%1%\"."
-msgstr ""
+msgstr "ID が「%1%」のタブはありません。"
 
+# AI Translated
 #. TRN %1% is the id of the tab that could not be opened, such as "monitor".
 #, boost-format
 msgid "The \"%1%\" tab could not be opened."
-msgstr ""
+msgstr "「%1%」タブを開けませんでした。"
 
+# AI Translated
 msgid "Set up the view"
-msgstr ""
+msgstr "ビューを設定"
 
 # AI Translated
 msgid "View: Top"
@@ -9992,372 +10375,472 @@ msgstr "プリセットバンドルを開く"
 msgid "About OrcaSlicer"
 msgstr "APslicerについて"
 
+# AI Translated
 msgid "Open a window"
-msgstr ""
+msgstr "ウィンドウを開く"
 
+# AI Translated
 msgid "List the windows"
-msgstr ""
+msgstr "ウィンドウを一覧表示"
 
+# AI Translated
 msgid "Size, move or raise a window"
-msgstr ""
+msgstr "ウィンドウのサイズ変更、移動、前面表示"
 
+# AI Translated
 msgid "Python scripts"
-msgstr ""
+msgstr "Python スクリプト"
 
+# AI Translated
 msgid "Python scripts are subject to the same permission checks as plugins: the scripts you run in the Run Script panel or with --run, and the ones AI agents send through the MCP server. When this option is on, they bypass the permission checks, which is useful for fully automated workflows."
-msgstr ""
+msgstr "Python スクリプトには、プラグインと同じ権限チェックが適用されます。対象は「スクリプトを実行」パネルや --run で実行するスクリプトと、AI エージェントが MCP サーバー経由で送るスクリプトです。このオプションをオンにすると権限チェックが省略されるため、完全に自動化したワークフローに便利です。"
 
+# AI Translated
 msgid "Run Python scripts unrestricted"
-msgstr ""
+msgstr "Python スクリプトを制限なしで実行"
 
 #. TRN Python scripts window. --unrestricted-scripts is a command line option: keep it as it is.
 msgid "OrcaSlicer was started with --unrestricted-scripts, so scripts run unrestricted until it closes, whatever this setting says."
 msgstr "APslicer was started with --unrestricted-scripts, so scripts run unrestricted until it closes, whatever this setting says."
 
+# AI Translated
 msgid "Small file"
-msgstr ""
+msgstr "小さいファイル"
 
 msgid "Balanced"
 msgstr "バランス"
 
+# AI Translated
 msgid "High quality"
-msgstr ""
+msgstr "高画質"
 
+# AI Translated
 msgid "Most compatible"
-msgstr ""
+msgstr "互換性重視"
 
+# AI Translated
 msgid "Record"
-msgstr ""
+msgstr "録画"
 
+# AI Translated
 msgid "MJPEG in .mkv"
-msgstr ""
+msgstr "MJPEG（.mkv）"
 
+# AI Translated
 msgid "Each frame is kept as a JPEG while you work, so recording stays light on the app."
-msgstr ""
+msgstr "作業中は各フレームを JPEG で保存するため、録画によるアプリへの負荷は軽くなります。"
 
+# AI Translated
 msgid "JPEG quality"
-msgstr ""
+msgstr "JPEG 品質"
 
+# AI Translated
 msgid "30 to 95. Higher is sharper and makes a larger file."
-msgstr ""
+msgstr "30～95。高いほど鮮明になり、ファイルが大きくなります。"
 
+# AI Translated
 msgid "Highlight the pointer"
-msgstr ""
+msgstr "ポインターを強調表示"
 
+# AI Translated
 msgid "A ring follows the pointer, and its clicks ripple."
-msgstr ""
+msgstr "ポインターにリングが付いて動き、クリックすると波紋が広がります。"
 
+# AI Translated
 msgid "Caption each step"
-msgstr ""
+msgstr "各ステップに字幕を付ける"
 
+# AI Translated
 msgid "Names each step an agent or script takes, at the bottom."
-msgstr ""
+msgstr "エージェントやスクリプトが行う各ステップの名前を下部に表示します。"
 
+# AI Translated
 msgid "Encode to MP4"
-msgstr ""
+msgstr "MP4 にエンコード"
 
+# AI Translated
 msgid "When the recording ends, ffmpeg turns it into an MP4 that is easy to share."
-msgstr ""
+msgstr "録画が終わると、ffmpeg が共有しやすい MP4 に変換します。"
 
+# AI Translated
 msgid "ffmpeg wasn't found, so recordings can't be encoded. Install ffmpeg with libx265 and libx264, or set ORCA_FFMPEG to one, then open this dialog again."
-msgstr ""
+msgstr "ffmpeg が見つからないため、録画をエンコードできません。libx265 と libx264 を含む ffmpeg をインストールするか、ORCA_FFMPEG にそのパスを設定してから、このダイアログを開き直してください。"
 
 msgid "Preset"
 msgstr "プリセット"
 
+# AI Translated
 msgid "Codec"
-msgstr ""
+msgstr "コーデック"
 
+# AI Translated
 msgid "Profile"
-msgstr ""
+msgstr "プロファイル"
 
+# AI Translated
 msgid "Quality (CRF), lower is sharper"
-msgstr ""
+msgstr "品質 (CRF)：低いほど鮮明"
 
+# AI Translated
 msgid "Speed, slower is smaller"
-msgstr ""
+msgstr "速度：遅いほど小さい"
 
+# AI Translated
 msgid "Keep the raw video file"
-msgstr ""
+msgstr "元の動画ファイルを残す"
 
+# AI Translated
 msgid "The .mkv stays beside the MP4; off, it is deleted once encoded."
-msgstr ""
+msgstr ".mkv を MP4 と同じ場所に残します。オフの場合、エンコード後に削除します。"
 
+# AI Translated
 #, boost-format
 msgid "Uses %1%"
-msgstr ""
+msgstr "使用：%1%"
 
+# AI Translated
 msgid "Change..."
-msgstr ""
+msgstr "変更..."
 
+# AI Translated
 msgid "Use the default folder"
-msgstr ""
+msgstr "既定のフォルダーを使用"
 
+# AI Translated
 msgid "Recordings, their MP4s and screenshots are saved here."
-msgstr ""
+msgstr "録画、その MP4、スクリーンショットはここに保存されます。"
 
+# AI Translated
 msgid "Save in"
-msgstr ""
+msgstr "保存先"
 
+# AI Translated
 msgid "Start recording"
-msgstr ""
+msgstr "録画を開始"
 
+# AI Translated
 msgid "Choose where recordings and screenshots are saved"
-msgstr ""
+msgstr "録画とスクリーンショットの保存先を選択"
 
+# AI Translated
 #. TRN %1% is a codec's name, such as H.265.
 #, boost-format
 msgid "%1% in .mp4"
-msgstr ""
+msgstr "%1%（.mp4）"
 
+# AI Translated
 #. TRN Short label of the indicator the main window shows while a recording runs, as on a camera.
 msgid "REC"
-msgstr ""
+msgstr "REC"
 
+# AI Translated
 msgid "Recording. Click to stop."
-msgstr ""
+msgstr "録画中です。クリックで停止します。"
 
+# AI Translated
 #. TRN The title of the one cell a new script starts with, which lists the objects of the project.
 msgid "List the objects"
-msgstr ""
+msgstr "オブジェクトを一覧表示"
 
 #. TRN A comment line of a new script in the Run Script panel. orca.host is the name of OrcaSlicer's Python API.
 msgid "Run Script runs Python with OrcaSlicer's tools and the orca.host API."
 msgstr "Run Script runs Python with APslicer's tools and the orca.host API."
 
+# AI Translated
 #. TRN A comment line of a new script. %1% is the cell marker "# %%", written as is; %2% and %3% are keys, such as
 #. Shift+Enter and Ctrl+Enter.
 #, boost-format
 msgid "A line that starts with %1% starts a cell. %2% runs the cell at the cursor, %3% all of them."
-msgstr ""
+msgstr "%1% で始まる行からセルが始まります。%2% でカーソル位置のセルを、%3% ですべてのセルを実行します。"
 
+# AI Translated
 #. TRN A button of the Run Script panel that starts a new script.
 msgctxt "Script"
 msgid "New"
-msgstr ""
+msgstr "新規"
 
+# AI Translated
 msgid "Start a new script"
-msgstr ""
+msgstr "新しいスクリプトを作成"
 
+# AI Translated
 msgid "Open…"
-msgstr ""
+msgstr "開く…"
 
+# AI Translated
 msgid "Open a Python script"
-msgstr ""
+msgstr "Python スクリプトを開く"
 
+# AI Translated
 msgid "Recent scripts"
-msgstr ""
+msgstr "最近のスクリプト"
 
+# AI Translated
 msgid "No recent scripts"
-msgstr ""
+msgstr "最近のスクリプトはありません"
 
+# AI Translated
 msgid "Close script"
-msgstr ""
+msgstr "スクリプトを閉じる"
 
+# AI Translated
 #. TRN %s is a key, such as Ctrl+S.
 #, c-format, boost-format
 msgid "Save the script (%s)"
-msgstr ""
+msgstr "スクリプトを保存 (%s)"
 
+# AI Translated
 #. TRN %s is a key, such as Ctrl+Enter.
 #, c-format, boost-format
 msgid "Restart the session and run every cell (%s)"
-msgstr ""
+msgstr "セッションを再起動してすべてのセルを実行 (%s)"
 
+# AI Translated
 msgid "Run cell"
-msgstr ""
+msgstr "セルを実行"
 
+# AI Translated
 #. TRN %s is a key, such as Shift+Enter.
 #, c-format, boost-format
 msgid "Run the cell at the cursor (%s)"
-msgstr ""
+msgstr "カーソル位置のセルを実行 (%s)"
 
+# AI Translated
 msgid "Interrupt the code that runs now and the threads the session started"
-msgstr ""
+msgstr "実行中のコードと、セッションが開始したスレッドを中断"
 
+# AI Translated
 msgid "Restart session"
-msgstr ""
+msgstr "セッションを再起動"
 
+# AI Translated
 msgid "End the session: its variables, imports and threads go"
-msgstr ""
+msgstr "セッションを終了：変数、インポート、スレッドは破棄されます"
 
+# AI Translated
 msgid "Untitled script"
-msgstr ""
+msgstr "無題のスクリプト"
 
+# AI Translated
 #. TRN The first item of the Run Script panel's session line, before the number of cells run and of variables.
 msgid "Session"
-msgstr ""
+msgstr "セッション"
 
+# AI Translated
 msgid "No session yet"
-msgstr ""
+msgstr "セッションはまだありません"
 
+# AI Translated
 msgid "Running"
-msgstr ""
+msgstr "実行中"
 
+# AI Translated
 msgid "Threads are running"
-msgstr ""
+msgstr "スレッドが実行中です"
 
+# AI Translated
 msgid "Ending the session…"
-msgstr ""
+msgstr "セッションを終了しています…"
 
+# AI Translated
 #. TRN The first %s is the number of the cell that runs, the second how many cells the file has.
 #, c-format, boost-format
 msgid "Running cell %s of %s"
-msgstr ""
+msgstr "セル %s / %s を実行中"
 
+# AI Translated
 msgid "Running the file"
-msgstr ""
+msgstr "ファイルを実行中"
 
 msgid "Don't use OrcaSlicer until the script finishes."
 msgstr "Don't use APslicer until the script finishes."
 
+# AI Translated
 #. TRN The heading of the console's block for a cell; %s is its number.
 #, c-format, boost-format
 msgid "Cell %s"
-msgstr ""
+msgstr "セル %s"
 
+# AI Translated
 msgid "(no output)"
-msgstr ""
+msgstr "（出力なし）"
 
+# AI Translated
 #. TRN A link in the heading of Run all's block in the Run Script console: opens every cell's row to show its output.
 msgid "Expand all"
-msgstr ""
+msgstr "すべて展開"
 
+# AI Translated
 #. TRN A link in the heading of Run all's block in the Run Script console: folds every cell's row to its heading.
 msgid "Collapse all"
-msgstr ""
+msgstr "すべて折りたたむ"
 
+# AI Translated
 #. TRN The + below the last line of the Run Script editor, which adds a "# %%" cell at the end of the script.
 msgid "Add a cell"
-msgstr ""
+msgstr "セルを追加"
 
+# AI Translated
 msgid "Add a cell at the end of the script"
-msgstr ""
+msgstr "スクリプトの末尾にセルを追加"
 
+# AI Translated
 msgid "Python, run in the session"
-msgstr ""
+msgstr "Python（セッション内で実行）"
 
 msgid "Clear"
 msgstr "クリア"
 
+# AI Translated
 msgid "Clear the console: the session and its variables stay"
-msgstr ""
+msgstr "コンソールをクリア：セッションと変数は残ります"
 
+# AI Translated
 #. TRN A menu of the Run Script panel: how the editor shows the script's cells, the parts that start with "# %%".
 msgid "Cells"
-msgstr ""
+msgstr "セル"
 
+# AI Translated
 msgid "How the editor shows the script's cells"
-msgstr ""
+msgstr "エディターでのスクリプトのセルの表示方法"
 
+# AI Translated
 #. TRN The heading of the Run Script panel's Cells menu, above its styles: Margin bars only, Dividers, Header bands...
 msgid "Show cells with"
-msgstr ""
+msgstr "セルの表示方法"
 
+# AI Translated
 #. TRN A style of the Run Script panel's Cells menu: only the coloured bar beside each cell's line numbers.
 msgid "Margin bars only"
-msgstr ""
+msgstr "余白のバーのみ"
 
+# AI Translated
 #. TRN A style of the Run Script panel's Cells menu: a line across the editor above each cell.
 msgid "Dividers"
-msgstr ""
+msgstr "区切り線"
 
+# AI Translated
 #. TRN A style of the Run Script panel's Cells menu: each cell's first line, "# %% title", drawn as a shaded band.
 msgid "Header bands"
-msgstr ""
+msgstr "見出しの帯"
 
+# AI Translated
 #. TRN A style of the Run Script panel's Cells menu: every other cell has a shaded background.
 msgid "Shaded cells"
-msgstr ""
+msgstr "セルに網掛け"
 
+# AI Translated
 msgid "Highlight the cell at the cursor"
-msgstr ""
+msgstr "カーソル位置のセルを強調表示"
 
+# AI Translated
 #. TRN For a screen reader: the divider between the Run Script panel's editor and its console, whose value is the
 #. editor's share of the panel's width.
 msgid "Width of the editor"
-msgstr ""
+msgstr "エディターの幅"
 
+# AI Translated
 msgid "Drag to share the width between the editor and the console. Double-click to reset it."
-msgstr ""
+msgstr "ドラッグしてエディターとコンソールの幅を配分します。ダブルクリックでリセットします。"
 
+# AI Translated
 #. TRN The arrows on the divider between the Run Script panel's editor and console, and the strip a hidden side leaves at
 #. the panel's edge.
 msgid "Hide the editor"
-msgstr ""
+msgstr "エディターを非表示"
 
+# AI Translated
 msgid "Hide the console"
-msgstr ""
+msgstr "コンソールを非表示"
 
+# AI Translated
 msgid "Show the editor"
-msgstr ""
+msgstr "エディターを表示"
 
+# AI Translated
 msgid "Show the console"
-msgstr ""
+msgstr "コンソールを表示"
 
+# AI Translated
 #. TRN The strip a hidden console leaves at the Run Script panel's edge, while a script runs or after one ran.
 msgid "Show the console: a script is running"
-msgstr ""
+msgstr "コンソールを表示：スクリプトを実行中"
 
+# AI Translated
 msgid "Show the console: it has new output"
-msgstr ""
+msgstr "コンソールを表示：新しい出力があります"
 
+# AI Translated
 msgid "Show the console: the last run failed"
-msgstr ""
+msgstr "コンソールを表示：前回の実行が失敗しました"
 
+# AI Translated
 #. TRN The label of the strip a hidden console leaves at the Run Script panel's edge.
 msgid "Console"
-msgstr ""
+msgstr "コンソール"
 
+# AI Translated
 msgid "New script"
-msgstr ""
+msgstr "新しいスクリプト"
 
+# AI Translated
 msgid "Open a script…"
-msgstr ""
+msgstr "スクリプトを開く…"
 
+# AI Translated
 msgid "Open a script, or start a new one."
-msgstr ""
+msgstr "スクリプトを開くか、新しく作成してください。"
 
+# AI Translated
 msgid "Start a script"
-msgstr ""
+msgstr "スクリプトを始める"
 
 #. TRN %s is the cell marker "# %%", written as is. orca.host is the name of OrcaSlicer's Python API.
 #, c-format, boost-format
 msgid "A Python script runs inside OrcaSlicer and can call every tool an AI agent can, plus the whole orca.host API. Split it into cells with %s and try one cell at a time."
 msgstr "A Python script runs inside APslicer and can call every tool an AI agent can, plus the whole orca.host API. Split it into cells with %s and try one cell at a time."
 
+# AI Translated
 #. TRN A line in the console of the Run Script panel, where Run all started a new session.
 msgid "Session restarted for Run all"
-msgstr ""
+msgstr "「すべて実行」のためにセッションを再起動しました"
 
+# AI Translated
 #. TRN The session line of the Run Script panel: how many cells ran in the session.
 #, boost-format
 msgid "%1% cell run"
 msgid_plural "%1% cells run"
-msgstr[0] ""
+msgstr[0] "%1% セル実行済み"
 
+# AI Translated
 #. TRN The session line of the Run Script panel: how many variables the session holds.
 #, boost-format
 msgid "%1% variable"
 msgid_plural "%1% variables"
-msgstr[0] ""
+msgstr[0] "%1% 個の変数"
 
+# AI Translated
 msgid ""
 "Save this script?\n"
 "If you don't, your changes are lost."
 msgstr ""
+"このスクリプトを保存しますか？\n"
+"保存しない場合、変更は失われます。"
 
+# AI Translated
 msgid "Save the script"
-msgstr ""
+msgstr "スクリプトを保存"
 
+# AI Translated
 #. TRN %1% is a file name, %2% the text encoding it is in (such as cp1252), %3% why the text doesn't fit it.
 #, boost-format
 msgid "Can't save %1% in its encoding, %2%: %3%"
-msgstr ""
+msgstr "%1% を元のエンコード %2% で保存できません：%3%"
 
+# AI Translated
 #, boost-format
 msgid "%1% can't be read as Python source: %2%"
-msgstr ""
+msgstr "%1% を Python ソースとして読み込めません：%2%"
 
 msgid "Scripts can't run while OrcaSlicer is starting or closing."
 msgstr "Scripts can't run while APslicer is starting or closing."
@@ -11059,8 +11542,9 @@ msgstr "アシスタント(HMS)"
 msgid "Network plug-in v%s"
 msgstr "ネットワークプラグイン v%s"
 
+# AI Translated
 msgid "Web interface"
-msgstr ""
+msgstr "Web インターフェース"
 
 #, c-format, boost-format
 msgid "Network plug-in v%s (%s)"
@@ -11163,71 +11647,88 @@ msgstr "プレートはフィラメント (FFF) 専用の機能です。"
 msgid "Open the 3D view first."
 msgstr "先に3Dビューを開いてください。"
 
+# AI Translated
 #. TRN %1% is why, in English.
 #, boost-format
 msgid "The recording was saved, but could not be encoded: %1%"
-msgstr ""
+msgstr "録画は保存しましたが、エンコードできませんでした：%1%"
 
+# AI Translated
 msgid "Recording encoded"
-msgstr ""
+msgstr "録画をエンコードしました"
 
+# AI Translated
 msgid "A recording is already running."
-msgstr ""
+msgstr "録画はすでに実行中です。"
 
+# AI Translated
 msgid "Recording cancelled."
-msgstr ""
+msgstr "録画をキャンセルしました。"
 
+# AI Translated
 msgid "Recording saved. Encoding it to MP4..."
-msgstr ""
+msgstr "録画を保存しました。MP4 にエンコードしています..."
 
+# AI Translated
 msgid "Recording saved"
-msgstr ""
+msgstr "録画を保存しました"
 
+# AI Translated
 #. TRN %1% is why, in English.
 #, boost-format
 msgid "The recording could not start: %1%"
-msgstr ""
+msgstr "録画を開始できませんでした：%1%"
 
+# AI Translated
 #. TRN "Stop Recording" is the command that ends the recording.
 msgid "Recording started. Stop Recording saves it."
-msgstr ""
+msgstr "録画を開始しました。「録画を停止」で保存します。"
 
+# AI Translated
 msgid "No recording is running."
-msgstr ""
+msgstr "実行中の録画はありません。"
 
+# AI Translated
 #. TRN %1% is a comma-separated list of preset names.
 #, boost-format
 msgid "Imported presets: %1%."
-msgstr ""
+msgstr "インポートしたプリセット：%1%。"
 
+# AI Translated
 #. TRN %1% is a comma-separated list of preset names.
 #, boost-format
 msgid "Replaced presets: %1%."
-msgstr ""
+msgstr "置き換えたプリセット：%1%。"
 
+# AI Translated
 #. TRN %1% is a comma-separated list of preset names.
 #, boost-format
 msgid "Kept the existing presets: %1%."
-msgstr ""
+msgstr "既存のプリセットを保持：%1%。"
 
+# AI Translated
 msgid "Add a model to the plate first."
-msgstr ""
+msgstr "先にプレートにモデルを追加してください。"
 
+# AI Translated
 msgid "Nothing was published."
-msgstr ""
+msgstr "何も公開されませんでした。"
 
+# AI Translated
 msgid "The SVG file could not be added."
-msgstr ""
+msgstr "SVG ファイルを追加できませんでした。"
 
 # AI Translated
 msgid "Cannot add another plate (maximum reached)."
 msgstr "これ以上プレートを追加できません (上限に達しました)。"
 
+# AI Translated
 msgid "The configuration was not loaded."
-msgstr ""
+msgstr "設定は読み込まれませんでした。"
 
+# AI Translated
 msgid "Nothing was exported."
-msgstr ""
+msgstr "何もエクスポートされませんでした。"
 
 # AI Translated
 msgid "Developer mode enabled."
@@ -11237,16 +11738,19 @@ msgstr "開発者モードを有効にしました。"
 msgid "Developer mode disabled."
 msgstr "開発者モードを無効にしました。"
 
+# AI Translated
 #. TRN %1% is why, in English.
 #, boost-format
 msgid "The screenshot could not be taken: %1%"
-msgstr ""
+msgstr "スクリーンショットを撮れませんでした：%1%"
 
+# AI Translated
 msgid "The screenshot could not be saved."
-msgstr ""
+msgstr "スクリーンショットを保存できませんでした。"
 
+# AI Translated
 msgid "Screenshot saved"
-msgstr ""
+msgstr "スクリーンショットを保存しました"
 
 # AI Translated
 msgid "Select plugin package"
@@ -11256,8 +11760,9 @@ msgstr "プラグインパッケージを選択"
 msgid "Plugin files (*.py;*.whl)|*.py;*.whl"
 msgstr "プラグインファイル (*.py;*.whl)|*.py;*.whl"
 
+# AI Translated
 msgid "The plugin was not installed."
-msgstr ""
+msgstr "プラグインはインストールされませんでした。"
 
 # AI Translated
 msgid "Unknown command."
@@ -11371,12 +11876,14 @@ msgstr "エクスポートが成功しました"
 msgid "Model file downloaded."
 msgstr "モデルファイルがダウンロードされました。"
 
+# AI Translated
 #. TRN Links in the slow preview notification. "Shell only" and "Solid model" are options of "Simplify preview while dragging" in Preferences.
 msgid "Use Solid model"
-msgstr ""
+msgstr "「ソリッドモデル」を使用"
 
+# AI Translated
 msgid "Use Shell only"
-msgstr ""
+msgstr "「シェルのみ」を使用"
 
 # AI Translated
 msgid "Pull"
@@ -11394,15 +11901,17 @@ msgstr "このプリンター用の共有プロファイルが利用できる場
 msgid "Browse shared profiles"
 msgstr "共有プロファイルを閲覧"
 
+# AI Translated
 #. TRN %1% is the measured frame rate. "Solid model" is an option of "Simplify preview while dragging" in Preferences.
 #, boost-format
 msgid "The preview is rendering slowly (about %1% fps) while you move it. Solid model draws the objects as solid shapes while dragging so the view moves faster."
-msgstr ""
+msgstr "移動中のプレビューの描画が遅くなっています（約 %1% fps）。「ソリッドモデル」にすると、ドラッグ中はオブジェクトをソリッド形状で描画するため、表示がスムーズに動きます。"
 
+# AI Translated
 #. TRN %1% is the measured frame rate. "Shell only" is an option of "Simplify preview while dragging" in Preferences.
 #, boost-format
 msgid "The preview is rendering slowly (about %1% fps) while you move it. Shell only hides the infill while dragging so the view moves faster."
-msgstr ""
+msgstr "移動中のプレビューの描画が遅くなっています（約 %1% fps）。「シェルのみ」にすると、ドラッグ中はインフィルを隠すため、表示がスムーズに動きます。"
 
 msgid "Serious warning:"
 msgstr "重大な警告:"
@@ -11463,111 +11972,139 @@ msgstr ""
 msgid "Error loading shaders"
 msgstr "シェーダーの読込みにエラーが発生しました"
 
+# AI Translated
 #. TRN The OpenGL context could not be made current, so nothing can be drawn in the 3D view.
 msgid "OpenGL could not be activated for the 3D view, so it cannot be shown."
-msgstr ""
+msgstr "3D ビューで OpenGL を有効にできなかったため、表示できません。"
 
+# AI Translated
 #. TRN %1% is the name of a graphics card or display adapter as Windows reports it, such as "Microsoft Basic Display Adapter".
 #, boost-format
 msgid "The window is on a display driven by \"%1%\"."
-msgstr ""
+msgstr "このウィンドウは「%1%」が駆動するディスプレイ上にあります。"
 
+# AI Translated
 msgid "Make sure the display adapter driving this window's display is enabled and its driver is installed and up to date."
-msgstr ""
+msgstr "このウィンドウのディスプレイを駆動しているディスプレイアダプターが有効になっていて、ドライバーがインストール済みかつ最新であることを確認してください。"
 
+# AI Translated
 msgid "If the computer has more than one graphics card, connecting the monitor to another one may help."
-msgstr ""
+msgstr "コンピューターに複数のグラフィックカードがある場合は、モニターを別のカードに接続すると改善することがあります。"
 
+# AI Translated
 msgid "If the problem remains, close any overlay or screen capture software and try again."
-msgstr ""
+msgstr "問題が解決しない場合は、オーバーレイや画面キャプチャのソフトウェアを閉じてから再試行してください。"
 
+# AI Translated
 msgid "The file was not written."
-msgstr ""
+msgstr "ファイルは書き込まれませんでした。"
 
 msgid "Another export job is running."
 msgstr "エクスポート中です。"
 
+# AI Translated
 msgid "Slicing is in progress. Wait for it to finish and export again."
-msgstr ""
+msgstr "スライス中です。完了してからもう一度エクスポートしてください。"
 
+# AI Translated
 msgid "The plate's slice ended with an error. Fix what it reports and slice again before exporting."
-msgstr ""
+msgstr "このプレートのスライスはエラーで終了しました。報告された問題を修正し、もう一度スライスしてからエクスポートしてください。"
 
+# AI Translated
 msgid "The plate is not sliced. Slice it first."
-msgstr ""
+msgstr "このプレートはスライスされていません。先にスライスしてください。"
 
+# AI Translated
 msgid "The export did not start."
-msgstr ""
+msgstr "エクスポートは開始されませんでした。"
 
+# AI Translated
 msgid "The sliced file was not written. Slice first and check for slicing errors."
-msgstr ""
+msgstr "スライスしたファイルは書き込まれませんでした。先にスライスし、スライスのエラーがないか確認してください。"
 
+# AI Translated
 #. TRN %1% is a file format, as project_export names it: gcode, sliced_3mf, 3mf or toolpaths_obj.
 #, boost-format
 msgid "Only an STL or a DRC export takes objects, not %1%."
-msgstr ""
+msgstr "オブジェクトを指定できるのは STL または DRC のエクスポートだけです。%1% ではできません。"
 
+# AI Translated
 #. TRN %1% is the object index asked for, %2% the index of the project's last object.
 #, boost-format
 msgid "Object %1% does not exist (the project has objects 0..%2%)"
-msgstr ""
+msgstr "オブジェクト %1% は存在しません（プロジェクトのオブジェクトは 0..%2%）"
 
+# AI Translated
 msgid "The Preview shows no toolpaths. Slice the plate and show it in the Preview first."
-msgstr ""
+msgstr "プレビューにツールパスが表示されていません。先にプレートをスライスしてプレビューに表示してください。"
 
+# AI Translated
 #, boost-format
 msgid "No printer vendor is called \"%1%\"."
-msgstr ""
+msgstr "「%1%」という名前のプリンターメーカーはありません。"
 
+# AI Translated
 msgid "The presets have unsaved changes, which reloading the presets would drop."
-msgstr ""
+msgstr "プリセットに未保存の変更があり、プリセットを再読み込みすると破棄されます。"
 
+# AI Translated
 msgid "The printer profiles could not be installed, so the installed printers are as they were, but the presets' unsaved changes were discarded. Vendor profiles copied before the failure stay in the configuration folder."
-msgstr ""
+msgstr "プリンタープロファイルをインストールできなかったため、インストール済みのプリンターは元のままですが、プリセットの未保存の変更は破棄されました。失敗前にコピーされたメーカープロファイルは構成フォルダーに残ります。"
 
+# AI Translated
 msgid "The printer profiles could not be installed, so the installed printers are as they were. Vendor profiles copied before the failure stay in the configuration folder."
-msgstr ""
+msgstr "プリンタープロファイルをインストールできなかったため、インストール済みのプリンターは元のままです。失敗前にコピーされたメーカープロファイルは構成フォルダーに残ります。"
 
+# AI Translated
 #. TRN %1% is the error's own text.
 #, boost-format
 msgid "The installed printers were changed, but reloading the presets failed: %1%"
-msgstr ""
+msgstr "インストール済みのプリンターは変更されましたが、プリセットの再読み込みに失敗しました：%1%"
 
+# AI Translated
 msgid "No printer profiles were found."
-msgstr ""
+msgstr "プリンタープロファイルが見つかりませんでした。"
 
+# AI Translated
 msgid "Reading the printer profiles was cancelled."
-msgstr ""
+msgstr "プリンタープロファイルの読み込みをキャンセルしました。"
 
+# AI Translated
 #, boost-format
 msgid "These printer vendors could not be loaded: %1%."
-msgstr ""
+msgstr "次のプリンターメーカーを読み込めませんでした：%1%。"
 
+# AI Translated
 #. TRN %1% is the error's own text.
 #, boost-format
 msgid "The printer profiles could not be read: %1%"
-msgstr ""
+msgstr "プリンタープロファイルを読み込めませんでした：%1%"
 
+# AI Translated
 msgid "At least one printer model must stay installed."
-msgstr ""
+msgstr "少なくとも1つのプリンターモデルをインストールしたままにする必要があります。"
 
+# AI Translated
 #, boost-format
 msgid "No printer model is called \"%1%\"."
-msgstr ""
+msgstr "「%1%」という名前のプリンターモデルはありません。"
 
+# AI Translated
 #. TRN %1% is a printer vendor, %2% the printer model asked for.
 #, boost-format
 msgid "%1% has no printer model called \"%2%\"."
-msgstr ""
+msgstr "%1% には「%2%」というプリンターモデルはありません。"
 
+# AI Translated
 #, boost-format
 msgid "\"%1%\" is a printer model of several vendors: name its vendor."
-msgstr ""
+msgstr "「%1%」は複数のメーカーのプリンターモデルです。メーカーを指定してください。"
 
+# AI Translated
 #. TRN %1% is a printer model, %2% the nozzle asked for ("0.4").
 #, boost-format
 msgid "%1% has no nozzle \"%2%\"."
-msgstr ""
+msgstr "%1% には「%2%」のノズルはありません。"
 
 # AI Translated
 # Needs human review: Rewrote a person's translation: Said the package was changed into the guide instead of in it
@@ -11577,85 +12114,108 @@ msgstr "前のコンフィグガイドで構成パッケージが変更されま
 msgid "Configuration package changed"
 msgstr "構成パッケージが変更されました"
 
+# AI Translated
 msgid "The question about the unsaved changes was cancelled."
-msgstr ""
+msgstr "未保存の変更についての確認がキャンセルされました。"
 
+# AI Translated
 msgid "The printer profiles could not be installed."
-msgstr ""
+msgstr "プリンタープロファイルをインストールできませんでした。"
 
+# AI Translated
 #, boost-format
 msgid "No system filament is of the vendor \"%1%\"."
-msgstr ""
+msgstr "メーカーが「%1%」のシステムフィラメントはありません。"
 
+# AI Translated
 #. TRN %1% is a filament vendor ("Bambu Lab"), %2% a filament type ("PLA").
 #, boost-format
 msgid "No system filament of %1% of type %2% fits an installed printer."
-msgstr ""
+msgstr "インストール済みのプリンターに合う %1% のタイプ %2% のシステムフィラメントはありません。"
 
+# AI Translated
 #, boost-format
 msgid "No installed printer fits the filament \"%1%\"."
-msgstr ""
+msgstr "フィラメント「%1%」に合うインストール済みのプリンターはありません。"
 
+# AI Translated
 #, boost-format
 msgid "No system filament is called \"%1%\"."
-msgstr ""
+msgstr "「%1%」という名前のシステムフィラメントはありません。"
 
+# AI Translated
 #. TRN %1% is a filament slot's number, %2% the filament preset it uses.
 #, boost-format
 msgid "Filament slot %1% uses %2%."
-msgstr ""
+msgstr "フィラメントスロット %1% は %2% を使用しています。"
 
+# AI Translated
 msgid "Close the variable layer height editing first: the Cut gizmo does not open while it is on."
-msgstr ""
+msgstr "先に可変積層ピッチの編集を閉じてください。編集中はカットギズモを開けません。"
 
+# AI Translated
 msgid "A cut object left as a single dowel connector cannot be cut: the Cut gizmo does not open on it."
-msgstr ""
+msgstr "単一のダウエルコネクタとして残ったカット済みオブジェクトはカットできません。カットギズモを開けません。"
 
+# AI Translated
 msgid "Painting on the model is for FFF printers only."
-msgstr ""
+msgstr "モデルへのペイントは FFF プリンター専用です。"
 
+# AI Translated
 msgid "Color Painting needs at least two filaments."
-msgstr ""
+msgstr "色塗りには少なくとも2つのフィラメントが必要です。"
 
+# AI Translated
 msgid "Select a single instance or a single part to paint in color."
-msgstr ""
+msgstr "色を塗るには、インスタンスまたはパーツを1つだけ選択してください。"
 
+# AI Translated
 msgid "Mesh Boolean needs an object of two parts or more."
-msgstr ""
+msgstr "メッシュブーリアンには、2つ以上のパーツからなるオブジェクトが必要です。"
 
+# AI Translated
 msgid "Select an object or a part to measure."
-msgstr ""
+msgstr "計測するオブジェクトまたはパーツを選択してください。"
 
+# AI Translated
 msgid "Select a single instance of one object: the gizmo opens on one instance."
-msgstr ""
+msgstr "1つのオブジェクトのインスタンスを1つだけ選択してください。このギズモは1つのインスタンスに対して開きます。"
 
+# AI Translated
 #. TRN %1% is an object's name, %2% an instance's index.
 #, boost-format
 msgid "\"%1%\" has no instance %2%."
-msgstr ""
+msgstr "「%1%」にインスタンス %2% はありません。"
 
+# AI Translated
 msgid "The gizmo did not open."
-msgstr ""
+msgstr "ギズモが開きませんでした。"
 
+# AI Translated
 msgid "The object has cut connectors, which only the Cut gizmo cuts: cut it there."
-msgstr ""
+msgstr "このオブジェクトにはカットコネクタがあり、カットギズモでしかカットできません。そちらでカットしてください。"
 
+# AI Translated
 msgid "The cut plane does not cross the object: all of it lies on one side of the plane."
-msgstr ""
+msgstr "カット平面がオブジェクトと交差していません。オブジェクト全体が平面の片側にあります。"
 
+# AI Translated
 msgid "The normal is zero: give the direction the face to lay on the bed points to."
-msgstr ""
+msgstr "法線がゼロです。ベッドに置く面が向いている方向を指定してください。"
 
+# AI Translated
 #. TRN %1% and %2% are the smallest and the largest radius of a brim ear, in mm.
 #, boost-format
 msgid "A brim ear's radius is from %1% to %2% mm."
-msgstr ""
+msgstr "ブリムイヤーの半径は %1%～%2% mm です。"
 
+# AI Translated
 msgid "The Brim Ears gizmo is not available."
-msgstr ""
+msgstr "ブリムイヤーのギズモは使用できません。"
 
+# AI Translated
 msgid "Set brim ears"
-msgstr ""
+msgstr "ブリムイヤーを設定"
 
 msgid ""
 "You are trying to delete an object which is a part of a cut object.\n"
@@ -11666,163 +12226,206 @@ msgstr ""
 "この操作はカット対応を壊します。\n"
 "その後、モデルの一貫性は保証されません。"
 
+# AI Translated
 msgid "The object list does not show this part, so it cannot be renamed."
-msgstr ""
+msgstr "このパーツはオブジェクトリストに表示されていないため、名前を変更できません。"
 
 msgid "Unable to replace with more than one volume"
 msgstr "複数のボリュームでの置換はできません"
 
+# AI Translated
 msgid "Nothing is selected: name the objects, or select them first."
-msgstr ""
+msgstr "何も選択されていません。オブジェクトを指定するか、先に選択してください。"
 
+# AI Translated
 msgid "This does not act on what is selected: name its targets, or select them first."
-msgstr ""
+msgstr "この操作は選択中のものには作用しません。対象を指定するか、先に選択してください。"
 
+# AI Translated
 msgid "This acts on one object or part at a time: name one, or select only one."
-msgstr ""
+msgstr "この操作は一度に1つのオブジェクトまたはパーツにのみ作用します。1つを指定するか、1つだけ選択してください。"
 
+# AI Translated
 msgid "Close the open gizmo first: while it is open, Select All selects nothing."
-msgstr ""
+msgstr "先に開いているギズモを閉じてください。開いている間は「全てを選択」で何も選択されません。"
 
+# AI Translated
 msgid "There are no objects to delete."
-msgstr ""
+msgstr "削除するオブジェクトがありません。"
 
+# AI Translated
 msgid "Nothing was deleted."
-msgstr ""
+msgstr "何も削除されませんでした。"
 
 msgid "The name cannot be empty."
 msgstr "名前を空にすることはできません。"
 
+# AI Translated
 #. TRN %1% is the characters a name cannot hold.
 #, boost-format
 msgid "Invalid name, the following characters are not allowed: %1%"
-msgstr ""
+msgstr "無効な名前です、次の文字を使用できません: %1%"
 
+# AI Translated
 msgid "Select one object or part first."
-msgstr ""
+msgstr "先にオブジェクトまたはパーツを1つ選択してください。"
 
+# AI Translated
 #. TRN %1% is an object's name.
 #, boost-format
 msgid "\"%1%\" has one instance: there are no instances to separate."
-msgstr ""
+msgstr "「%1%」のインスタンスは1つだけです。分離するインスタンスがありません。"
 
+# AI Translated
 #. TRN %1% is an object's or a part's name.
 #, boost-format
 msgid "\"%1%\" is one piece: its mesh has one shell, so it cannot be split."
-msgstr ""
+msgstr "「%1%」は一体です。メッシュのシェルが1つしかないため、分割できません。"
 
 msgid "The selected object couldn't be split."
 msgstr "選択したオブジェクトを分割できませんでした。"
 
+# AI Translated
 msgid "Object with floating parts was detected: disable Auto-Drop to preserve Z positioning?"
-msgstr ""
+msgstr "浮いているパーツを含むオブジェクトが検出されました。Z 位置を保つために自動ドロップを無効にしますか？"
 
+# AI Translated
 #. TRN %1% is an object's name.
 #, boost-format
 msgid "\"%1%\" has several parts: select the part to split into parts."
-msgstr ""
+msgstr "「%1%」には複数のパーツがあります。パーツに分割するパーツを選択してください。"
 
+# AI Translated
 msgid "Select two or more objects first."
-msgstr ""
+msgstr "先に2つ以上のオブジェクトを選択してください。"
 
+# AI Translated
 msgid "Cut objects can't be assembled."
-msgstr ""
+msgstr "カット済みのオブジェクトは組み立てられません。"
 
+# AI Translated
 #. TRN "precise_seam" is a value of the command's type argument: keep it as it is.
 msgid "A subtype is a precise seam's: give it with the type precise_seam."
-msgstr ""
+msgstr "サブタイプは精密継ぎ目用です。タイプ precise_seam とともに指定してください。"
 
+# AI Translated
 msgid "Select a part first."
-msgstr ""
+msgstr "先にパーツを選択してください。"
 
+# AI Translated
 msgid "The parts kept their type: the object list refused the change."
-msgstr ""
+msgstr "パーツのタイプは変わりませんでした。オブジェクトリストが変更を拒否しました。"
 
+# AI Translated
 msgid "There are no objects to order."
-msgstr ""
+msgstr "並べ替えるオブジェクトがありません。"
 
+# AI Translated
 msgid "Cut objects can't be mirrored."
-msgstr ""
+msgstr "カット済みのオブジェクトは反転できません。"
 
+# AI Translated
 msgid "Mirror takes one instance, or parts of one: select only one."
-msgstr ""
+msgstr "反転は1つのインスタンス、またはその中のパーツに対して行います。1つだけ選択してください。"
 
+# AI Translated
 msgid "Cut objects can't be scaled to fit the print volume."
-msgstr ""
+msgstr "カット済みのオブジェクトは造形範囲に合わせて拡大縮小できません。"
 
+# AI Translated
 msgid "Scale to fit needs a rectangular or circular bed."
-msgstr ""
+msgstr "「サイズに合わせる」には、長方形または円形のベッドが必要です。"
 
+# AI Translated
 msgid "Nothing to drop: it already rests on the bed."
-msgstr ""
+msgstr "ドロップする必要はありません。すでにベッドの上にあります。"
 
+# AI Translated
 msgid "There are no objects to orient."
-msgstr ""
+msgstr "向きを調整するオブジェクトがありません。"
 
+# AI Translated
 #. TRN %1% is a plate index.
 #, boost-format
 msgid "Plate %1% has no objects to orient."
-msgstr ""
+msgstr "プレート %1% には向きを調整するオブジェクトがありません。"
 
+# AI Translated
 msgid "Auto-Orient can turn none of these objects: they are not printable, or stand on a locked plate."
-msgstr ""
+msgstr "自動向き調整ではこれらのオブジェクトをどれも回転できません。造形不可か、ロックされたプレート上にあります。"
 
+# AI Translated
 msgid "Deselect all objects to add a primitive object. To add a shape to the selected object, use its Add Part menu."
-msgstr ""
+msgstr "プリミティブのオブジェクトを追加するには、すべてのオブジェクトの選択を解除してください。選択したオブジェクトに形状を追加するには、その「パーツを追加」メニューを使用します。"
 
+# AI Translated
 msgid "No object was added."
-msgstr ""
+msgstr "オブジェクトは追加されませんでした。"
 
+# AI Translated
 msgid "There are no objects to repair."
-msgstr ""
+msgstr "修復するオブジェクトがありません。"
 
+# AI Translated
 msgid "Cloning was cancelled: the copies were taken back."
-msgstr ""
+msgstr "複製はキャンセルされ、コピーは取り消されました。"
 
+# AI Translated
 msgid "There are no objects to reload."
-msgstr ""
+msgstr "再読み込みするオブジェクトがありません。"
 
+# AI Translated
 msgid "Cut objects can't be reloaded from disk."
-msgstr ""
+msgstr "カット済みのオブジェクトはディスクから再読み込みできません。"
 
+# AI Translated
 msgid "None of these parts was loaded from a file, so none can be reloaded."
-msgstr ""
+msgstr "どのパーツもファイルから読み込まれたものではないため、再読み込みできません。"
 
+# AI Translated
 #. TRN %1% is an object's name.
 #, boost-format
 msgid "\"%1%\" has several parts: name the part to replace."
-msgstr ""
+msgstr "「%1%」には複数のパーツがあります。置き換えるパーツを指定してください。"
 
+# AI Translated
 msgid "A part of a cut object can't be replaced."
-msgstr ""
+msgstr "カット済みオブジェクトのパーツは置き換えられません。"
 
+# AI Translated
 #. TRN %1% is a file's path.
 #, boost-format
 msgid "%1% could not be loaded."
-msgstr ""
+msgstr "%1% を読み込めませんでした。"
 
+# AI Translated
 msgid "The STEP file's mesh options were cancelled, so nothing was replaced."
-msgstr ""
+msgstr "STEP ファイルのメッシュオプションがキャンセルされたため、何も置き換えられませんでした。"
 
+# AI Translated
 #, boost-format
 msgid "Plate %1% could not be selected."
-msgstr ""
+msgstr "プレート %1% を選択できませんでした。"
 
+# AI Translated
 msgid "The preview has no layers. Slice the plate first."
-msgstr ""
+msgstr "プレビューに積層がありません。先にプレートをスライスしてください。"
 
+# AI Translated
 #. TRN %1% is the plate index asked for.
 #, boost-format
 msgid "Plate %1% does not exist (the project has plate 0 only)"
-msgstr ""
+msgstr "プレート %1% は存在しません（プロジェクトにはプレート 0 のみ）"
 
+# AI Translated
 #. TRN %1% is the plate index asked for, %2% the last plate's index.
 #, boost-format
 msgid "Plate %1% does not exist (the project has plates 0..%2%)"
-msgstr ""
+msgstr "プレート %1% は存在しません（プロジェクトのプレートは 0..%2%）"
 
+# AI Translated
 msgid "Wait for the running background job to finish."
-msgstr ""
+msgstr "実行中のバックグラウンドジョブが終わるまでお待ちください。"
 
 # AI Translated
 msgid "Cannot delete the only plate."
@@ -11832,44 +12435,53 @@ msgstr "唯一のプレートは削除できません。"
 msgid "Cannot duplicate a plate (maximum reached)."
 msgstr "プレートを複製できません (上限に達しました)。"
 
+# AI Translated
 msgid "Wait for the slicing to finish."
-msgstr ""
+msgstr "スライスが完了するまでお待ちください。"
 
+# AI Translated
 msgid "The plate was not renamed."
-msgstr ""
+msgstr "プレートの名前は変更されませんでした。"
 
+# AI Translated
 msgid "There are no objects to arrange."
-msgstr ""
+msgstr "配置するオブジェクトがありません。"
 
+# AI Translated
 #. TRN %1% is what a call named a plugin by.
 #, boost-format
 msgid "No plugin is named \"%1%\"."
-msgstr ""
+msgstr "「%1%」という名前のプラグインはありません。"
 
+# AI Translated
 #. TRN %1% is a plugin's name.
 #, boost-format
 msgid "\"%1%\" is loading; try again when its load has ended."
-msgstr ""
+msgstr "「%1%」を読み込み中です。読み込みが終わってから再試行してください。"
 
+# AI Translated
 #. TRN %1% is a plugin's name.
 #, boost-format
 msgid "Several plugins are named \"%1%\": name one by its key."
-msgstr ""
+msgstr "「%1%」という名前のプラグインが複数あります。キーで1つを指定してください。"
 
+# AI Translated
 #. TRN %1% is a plugin's name.
 #, boost-format
 msgid "\"%1%\" is not enabled, so its capabilities are not loaded: enable it first."
-msgstr ""
+msgstr "「%1%」は有効になっていないため、その機能は読み込まれていません。先に有効にしてください。"
 
+# AI Translated
 #. TRN %1% is a capability's name, %2% a plugin's.
 #, boost-format
 msgid "\"%2%\" has no capability named \"%1%\"."
-msgstr ""
+msgstr "「%2%」には「%1%」という名前の機能はありません。"
 
+# AI Translated
 #. TRN %1% is a capability's name.
 #, boost-format
 msgid "Several capabilities are named \"%1%\"."
-msgstr ""
+msgstr "「%1%」という名前の機能が複数あります。"
 
 # AI Translated
 msgid "Failed to unload plugin."
@@ -11879,10 +12491,11 @@ msgstr "プラグインのアンロードに失敗しました。"
 msgid "Unauthorized cloud plugins cannot be installed."
 msgstr "許可されていないクラウドプラグインはインストールできません。"
 
+# AI Translated
 #. TRN %1% is a plugin's name.
 #, boost-format
 msgid "\"%1%\" is no longer available from the cloud, and it is not installed."
-msgstr ""
+msgstr "「%1%」はクラウドから入手できなくなっており、インストールもされていません。"
 
 # AI Translated
 msgid "Plugin manifest was not found."
@@ -11892,10 +12505,11 @@ msgstr "プラグインのマニフェストが見つかりませんでした。
 msgid "Plugin download failed."
 msgstr "プラグインのダウンロードに失敗しました。"
 
+# AI Translated
 #. TRN %1% is a plugin's name.
 #, boost-format
 msgid "\"%1%\" is not installed, and no subscription keeps it listed."
-msgstr ""
+msgstr "「%1%」はインストールされておらず、一覧に残すサブスクリプションもありません。"
 
 # AI Translated
 msgid "Failed to unsubscribe plugin."
@@ -11905,15 +12519,17 @@ msgstr "プラグインの購読解除に失敗しました。"
 msgid "Failed to delete plugin."
 msgstr "プラグインの削除に失敗しました。"
 
+# AI Translated
 #. TRN %1% is a plugin's name.
 #, boost-format
 msgid "\"%1%\" is a cloud plugin, which is installed again with its cache; leave clear_cache out."
-msgstr ""
+msgstr "「%1%」はクラウドプラグインで、キャッシュごと再インストールされます。clear_cache は指定しないでください。"
 
+# AI Translated
 #. TRN %1% is a plugin's name.
 #, boost-format
 msgid "\"%1%\" is no longer available from the cloud, so it cannot be installed or loaded again."
-msgstr ""
+msgstr "「%1%」はクラウドから入手できなくなったため、再インストールや再読み込みはできません。"
 
 # AI Translated
 msgid "Plugin failed to load."
@@ -11969,44 +12585,57 @@ msgstr "スプラッシュ画面を表示する"
 msgid "Show the splash screen during startup."
 msgstr "起動時にスプラッシュスクリーンを表示します。"
 
+# AI Translated
 msgid "Settings panel side"
-msgstr ""
+msgstr "設定パネルの位置"
 
+# AI Translated
 msgid "Right side"
-msgstr ""
+msgstr "右側"
 
+# AI Translated
 msgid "Left side"
-msgstr ""
+msgstr "左側"
 
+# AI Translated
 msgid "Side of the plater where the printer, filament and print settings panel is shown."
-msgstr ""
+msgstr "プリンター、フィラメント、造形設定のパネルを、プレート画面のどちら側に表示するかを指定します。"
 
+# AI Translated
 msgid "Touch mode"
-msgstr ""
+msgstr "タッチモード"
 
+# AI Translated
 msgid "Automatic (tablet mode)"
-msgstr ""
+msgstr "自動（タブレットモード）"
 
+# AI Translated
 msgid "Always"
-msgstr ""
+msgstr "常に"
 
+# AI Translated
 msgid "Never"
-msgstr ""
+msgstr "しない"
 
+# AI Translated
 msgid "Bigger toolbar icons on the plate, for fingers. Automatic: on when a hybrid PC switches to tablet mode."
-msgstr ""
+msgstr "プレート上のツールバーアイコンを大きくして、指で操作しやすくします。自動：2-in-1 PC がタブレットモードになるとオンになります。"
 
+# AI Translated
 msgid "Tab bar position"
-msgstr ""
+msgstr "タブバーの位置"
 
+# AI Translated
 msgid "At the top"
-msgstr ""
+msgstr "上"
 
+# AI Translated
 msgid "At the bottom"
-msgstr ""
+msgstr "下"
 
+# AI Translated
 msgid "Where the bar with Prepare, Preview, Device… is shown."
-msgstr ""
+msgstr "「準備」「プレビュー」「デバイス」…のバーを表示する位置です。"
 
 # AI Translated
 msgid "Use window buttons on left side"
@@ -12028,26 +12657,33 @@ msgstr "GPUを2基搭載したコンピューターで、ディスプレイを�
 msgid "Features"
 msgstr "機能"
 
+# AI Translated
 msgid "Split an object with floating parts"
-msgstr ""
+msgstr "浮いたパーツを含むオブジェクトの分割"
 
+# AI Translated
 msgid "Ask each time"
-msgstr ""
+msgstr "毎回確認する"
 
+# AI Translated
 msgid "Keep the parts at their height"
-msgstr ""
+msgstr "パーツの高さを保つ"
 
+# AI Translated
 msgid "Drop the parts on the plate"
-msgstr ""
+msgstr "パーツをプレートに落とす"
 
+# AI Translated
 msgid "What to do when an object split to objects has parts above the plate."
-msgstr ""
+msgstr "オブジェクトに分割したときに、プレートより上に浮いたパーツがある場合の処理です。"
 
+# AI Translated
 msgid "Show the plate name"
-msgstr ""
+msgstr "プレート名を表示"
 
+# AI Translated
 msgid "Show the name of each plate above it, with the button to rename it."
-msgstr ""
+msgstr "各プレートの上に名前と、名前を変更するボタンを表示します。"
 
 msgid "Multi device management"
 msgstr "マルチデバイス管理"
@@ -12063,30 +12699,37 @@ msgstr "CAD機能 (実験的)"
 msgid "With this option enabled, the Design tab is shown, where models can be built and edited parametrically. This feature is experimental and still under development."
 msgstr "このオプションを有効にすると、デザインタブが表示され、モデルをパラメトリックに作成・編集できます。この機能は実験的なもので、現在も開発中です。"
 
+# AI Translated
 msgid "AI features"
-msgstr ""
+msgstr "AI 機能"
 
+# AI Translated
 msgid "MCP server"
-msgstr ""
+msgstr "MCP サーバー"
 
+# AI Translated
 msgid "Run a local server that AI agents connect to through the Model Context Protocol (MCP)."
-msgstr ""
+msgstr "AI エージェントが Model Context Protocol (MCP) で接続するローカルサーバーを実行します。"
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: turning the MCP server off ends the connection of the agents that use it."
-msgstr ""
+msgstr "%1%：MCP サーバーをオフにすると、それを使っているエージェントの接続が切れます。"
 
+# AI Translated
 msgid "Server port"
-msgstr ""
+msgstr "サーバーポート"
 
+# AI Translated
 msgid "Local port of the MCP server."
-msgstr ""
+msgstr "MCP サーバーのローカルポートです。"
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: changing the port moves the MCP server the agents connect to."
-msgstr ""
+msgstr "%1%：ポートを変更すると、エージェントの接続先の MCP サーバーが移動します。"
 
 msgid "Load behavior"
 msgstr "ロード動作"
@@ -12265,10 +12908,11 @@ msgstr "ビット"
 msgid "Associate files to OrcaSlicer"
 msgstr "ファイルをAPslicerに関連付ける"
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: a file association is a setting of Windows."
-msgstr ""
+msgstr "%1%：ファイルの関連付けは Windows の設定です。"
 
 msgid "Associate 3MF files to OrcaSlicer"
 msgstr ".3mfファイルをAPslicerに関連付け"
@@ -12328,10 +12972,11 @@ msgstr "混合温度制限を解除"
 msgid "With this option enabled, you can print materials with a large temperature difference together."
 msgstr "このオプションを有効にすると、大きな温度差のある材料を一緒に印刷できます。"
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: turning it on asks to confirm a warning first."
-msgstr ""
+msgstr "%1%：オンにするには、先に警告を確認する必要があります。"
 
 # AI Translated
 msgid "Remember last print action"
@@ -12359,15 +13004,19 @@ msgstr ""
 "その他の値を選ぶと、常にその表示タイプで開きます。\n"
 "開いた後でも、プレビューで表示タイプを切り替えられます。"
 
+# AI Translated
 msgid "Simplify preview while dragging"
-msgstr ""
+msgstr "ドラッグ中のプレビューを簡略化"
 
+# AI Translated
 msgid "Solid model"
-msgstr ""
+msgstr "ソリッドモデル"
 
+# AI Translated
 msgid "Shell only"
-msgstr ""
+msgstr "シェルのみ"
 
+# AI Translated
 msgid ""
 "What the sliced preview draws while you drag the camera or a preview slider, or zoom with the mouse wheel, so that large prints stay responsive. The full toolpaths are restored as soon as you let go.\n"
 "Off: the full toolpaths.\n"
@@ -12375,13 +13024,20 @@ msgid ""
 "Shell only: every layer without its sparse infill, internal solid infill, internal bridges and gap fill, which lie under the walls and skins. Walls, top and bottom surfaces, bridges, supports and the prime tower are drawn whole, so the print looks the same from outside.\n"
 "The bottom and top layers of the visible range are always drawn whole; a layer with no infill of its own, as with infill combination, takes the layers down to the nearest one with infill along."
 msgstr ""
+"カメラやプレビューのスライダーをドラッグしたり、マウスホイールでズームしたりしている間のスライス済みプレビューの描画方法です。大きな造形でも操作が重くならないようにします。離すとすぐに完全なツールパスに戻ります。\n"
+"オフ：完全なツールパス。\n"
+"ソリッドモデル：スライス済みのオブジェクトとプライムタワーを、現在の表示の色でソリッド形状として描画し、表示中の積層範囲で切り取ります。その最下層と最上層、およびサポートはツールパスで描画します。ネガティブボリュームはくり抜かれません。オブジェクトごとの造形やベルトプリンターでの造形は、完全なツールパスのままです。\n"
+"シェルのみ：各積層から、壁や表面の下にあるスパース インフィル、内部ソリッド インフィル、内部ブリッジ、隙間充填を除きます。壁、上面と底面、ブリッジ、サポート、プライムタワーはすべて描画するため、外から見た造形は変わりません。\n"
+"表示範囲の最下層と最上層は常にすべて描画します。インフィルの結合などで自身のインフィルを持たない積層は、インフィルのある最も近い積層まで下の積層もまとめて描画します。"
 
+# AI Translated
 msgid "Warn when the preview renders slowly"
-msgstr ""
+msgstr "プレビューの描画が遅いときに警告"
 
+# AI Translated
 #. TRN "Shell only" and "Solid model" are values of "Simplify preview while dragging" above; keep them as translated there.
 msgid "Show a notification when the sliced preview draws slower than 15 frames per second for 5 seconds while you drag it. It suggests Shell only, or Solid model when Shell only is already on or would not help."
-msgstr ""
+msgstr "スライス済みプレビューのドラッグ中に、描画が毎秒 15 フレームを下回る状態が 5 秒続くと通知を表示します。「シェルのみ」を提案し、すでに「シェルのみ」がオンの場合や効果がない場合は「ソリッドモデル」を提案します。"
 
 # AI Translated
 msgid "Dim lower layers"
@@ -12561,44 +13217,57 @@ msgstr "マウス右ドラッグ"
 msgid "Set the action that dragging the right mouse button should perform."
 msgstr "マウス右ボタンのドラッグで実行する操作を設定します。"
 
+# AI Translated
 msgid "Colours"
-msgstr ""
+msgstr "色"
 
+# AI Translated
 msgid "Main colour"
-msgstr ""
+msgstr "メインカラー"
 
+# AI Translated
 msgid "Colour of the buttons, highlights and icons, for example #E8590C (orange), #7C3AED (purple) or #16A34A (green). Leave empty for the default colour."
-msgstr ""
+msgstr "ボタン、ハイライト、アイコンの色です。例：#E8590C（オレンジ）、#7C3AED（紫）、#16A34A（緑）。空欄にすると既定の色になります。"
 
+# AI Translated
 msgid "Plate colour"
-msgstr ""
+msgstr "プレートの色"
 
+# AI Translated
 msgid "Colour of the print plate in the 3D view, for example #3A3A3A. Leave empty for the default colour."
-msgstr ""
+msgstr "3D ビューでの造形プレートの色です。例：#3A3A3A。空欄にすると既定の色になります。"
 
+# AI Translated
 msgid "Text colour"
-msgstr ""
+msgstr "文字の色"
 
+# AI Translated
 msgid "Colour of the text in the windows and panels, for example #1E1E1E. Leave empty for the default colour."
-msgstr ""
+msgstr "ウィンドウとパネルの文字の色です。例：#1E1E1E。空欄にすると既定の色になります。"
 
+# AI Translated
 msgid "Background colour"
-msgstr ""
+msgstr "背景色"
 
+# AI Translated
 msgid "Colour of the background of the windows and panels, for example #FAF7F2. Leave empty for the default colour."
-msgstr ""
+msgstr "ウィンドウとパネルの背景色です。例：#FAF7F2。空欄にすると既定の色になります。"
 
+# AI Translated
 msgid "Background around the plate"
-msgstr ""
+msgstr "プレート周囲の背景"
 
+# AI Translated
 msgid "Colour of the 3D view around the plate. Leave empty to follow the background colour."
-msgstr ""
+msgstr "3D ビューのプレート周囲の色です。空欄にすると背景色に合わせます。"
 
+# AI Translated
 msgid "Plate takes the colour of the first filament"
-msgstr ""
+msgstr "プレートを最初のフィラメントの色にする"
 
+# AI Translated
 msgid "The plate in the 3D view takes the colour of the first filament. Useful with multicolour printers."
-msgstr ""
+msgstr "3D ビューのプレートを最初のフィラメントの色で表示します。マルチカラープリンターで便利です。"
 
 msgid "General"
 msgstr "一般"
@@ -12689,11 +13358,13 @@ msgstr ""
 "リアルビューで、プレビューのツールパスを光沢のあるプラスチックのようにハイライト表示します。\n"
 "オフの場合、半透明のフィラメントはつや消しになり、不透明なものは通常ビューのハイライトのままです。"
 
+# AI Translated
 msgid "Persistent"
-msgstr ""
+msgstr "常に表示"
 
+# AI Translated
 msgid "When Outline is enabled in the 3D canvas menu, outlines visible objects even when they are not selected."
-msgstr ""
+msgstr "3D キャンバスのメニューで「アウトライン」が有効な場合、選択していない表示中のオブジェクトにもアウトラインを表示します。"
 
 # AI Translated
 # Needs human review: Rewrote a person's translation: Left untranslated
@@ -12834,10 +13505,11 @@ msgstr "接続"
 msgid "Login region"
 msgstr "地域"
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: changing the login region signs out of the cloud account."
-msgstr ""
+msgstr "%1%：ログイン地域を変更すると、クラウドアカウントからサインアウトします。"
 
 msgid "Stealth mode"
 msgstr "ステルスモード"
@@ -12898,10 +13570,11 @@ msgstr "Bambuネットワークプラグイン"
 msgid "Enable Bambu network plug-in"
 msgstr "Bambuネットワークプラグインを有効にする"
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: enabling the Bambu network plug-in downloads and installs it."
-msgstr ""
+msgstr "%1%：Bambu ネットワークプラグインを有効にすると、ダウンロードとインストールが行われます。"
 
 msgid "Network plug-in version"
 msgstr "ネットワークプラグインのバージョン"
@@ -12909,10 +13582,11 @@ msgstr "ネットワークプラグインのバージョン"
 msgid "Select the network plug-in version to use"
 msgstr "使用するネットワークプラグインのバージョンを選択"
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: switching the version downloads or reloads the network plug-in."
-msgstr ""
+msgstr "%1%：バージョンを切り替えると、ネットワークプラグインのダウンロードまたは再読み込みが行われます。"
 
 msgid "Skip AMS blacklist check"
 msgstr "AMSブラックリストチェックをスキップ"
@@ -12992,200 +13666,246 @@ msgstr "デバッグ"
 msgid "trace"
 msgstr "トレース"
 
+# AI Translated
 #. TRN %1% is a preference's key.
 #, boost-format
 msgid "%1% is a checkbox: give true or false."
-msgstr ""
+msgstr "%1% はチェックボックスです。true か false を指定してください。"
 
+# AI Translated
 #. TRN %1% is a preference's key, %2% the value a call gave it.
 #, boost-format
 msgid "%1% has no choice \"%2%\"."
-msgstr ""
+msgstr "%1% に「%2%」という選択肢はありません。"
 
+# AI Translated
 #. TRN %1% is a preference's key.
 #, boost-format
 msgid "%1% takes a number."
-msgstr ""
+msgstr "%1% には数値を指定します。"
 
+# AI Translated
 #. TRN %1% is a preference's key.
 #, boost-format
 msgid "%1% takes a whole number."
-msgstr ""
+msgstr "%1% には整数を指定します。"
 
+# AI Translated
 #. TRN %1% is a preference's key, %2% and %3% the lowest and highest numbers it takes.
 #, boost-format
 msgid "%1% takes a number from %2% to %3%."
-msgstr ""
+msgstr "%1% には %2%～%3% の数値を指定します。"
 
+# AI Translated
 #. TRN %1% is a preference's key, %2% the lowest number it takes.
 #, boost-format
 msgid "%1% takes a number of at least %2%."
-msgstr ""
+msgstr "%1% には %2% 以上の数値を指定します。"
 
+# AI Translated
 #. TRN %1% is a preference's key, %2% the highest number it takes.
 #, boost-format
 msgid "%1% takes a number of at most %2%."
-msgstr ""
+msgstr "%1% には %2% 以下の数値を指定します。"
 
+# AI Translated
 #. TRN %1% is a preference's key.
 #, boost-format
 msgid "%1% takes a text."
-msgstr ""
+msgstr "%1% にはテキストを指定します。"
 
+# AI Translated
 #. TRN %1% is a preference's key, %2% the text a call gave it.
 #, boost-format
 msgid "%1% takes the absolute path of an existing folder, which \"%2%\" is not."
-msgstr ""
+msgstr "%1% には既存のフォルダーの絶対パスを指定しますが、「%2%」はそうではありません。"
 
+# AI Translated
 #. TRN %1% is the name of a setting a call asked for.
 #, boost-format
 msgid "%1% is not a setting of the Preferences dialog."
-msgstr ""
+msgstr "%1% は「設定」ダイアログの項目ではありません。"
 
+# AI Translated
 #. TRN %1% is the name of a setting that the Preferences dialog shows only in some cases.
 #, boost-format
 msgid "The Preferences dialog does not show %1% now."
-msgstr ""
+msgstr "「設定」ダイアログには現在 %1% が表示されていません。"
 
+# AI Translated
 #, boost-format
 msgid "\"%1%\" names several hidden presets. Use the preset's internal name."
-msgstr ""
+msgstr "「%1%」は複数の非表示のプリセットに該当します。プリセットの内部名を使用してください。"
 
+# AI Translated
 #, boost-format
 msgid "\"%1%\" is not compatible with the selected printer."
-msgstr ""
+msgstr "「%1%」は選択したプリンターと互換性がありません。"
 
+# AI Translated
 #. TRN %1% is a preset name, %2% a filament slot number.
 #, boost-format
 msgid "The selector of filament slot %2% does not offer \"%1%\"."
-msgstr ""
+msgstr "フィラメントスロット %2% のセレクターに「%1%」はありません。"
 
+# AI Translated
 #, boost-format
 msgid "The preset selector does not offer \"%1%\"."
-msgstr ""
+msgstr "プリセットのセレクターに「%1%」はありません。"
 
+# AI Translated
 #, boost-format
 msgid "The name \"%1%\" is ambiguous in the selector of filament slot %2%. Use the preset's internal name."
-msgstr ""
+msgstr "名前「%1%」はフィラメントスロット %2% のセレクター内で曖昧です。プリセットの内部名を使用してください。"
 
+# AI Translated
 #, boost-format
 msgid "The name \"%1%\" is ambiguous in the preset selector. Use the preset's internal name."
-msgstr ""
+msgstr "名前「%1%」はプリセットのセレクター内で曖昧です。プリセットの内部名を使用してください。"
 
+# AI Translated
 msgid "The settings tab is not available."
-msgstr ""
+msgstr "設定タブは使用できません。"
 
+# AI Translated
 #. TRN %1% is the filament slot number asked for, %2% the last slot's number.
 #, boost-format
 msgid "Filament slot %1% does not exist (the slots are 1..%2%)"
-msgstr ""
+msgstr "フィラメントスロット %1% は存在しません（スロットは 1..%2%）"
 
+# AI Translated
 msgid "The unsaved changes cannot be transferred: a printer's changes stay with it."
-msgstr ""
+msgstr "未保存の変更は引き継げません。プリンターの変更はそのプリンターに残ります。"
 
+# AI Translated
 #, boost-format
 msgid "The unsaved changes cannot be transferred: \"%1%\" is a filament of another type."
-msgstr ""
+msgstr "未保存の変更は引き継げません。「%1%」は別タイプのフィラメントです。"
 
+# AI Translated
 #, boost-format
 msgid "Filament slot %1% is a mixed-color virtual slot, which has no filament preset of its own."
-msgstr ""
+msgstr "フィラメントスロット %1% は混色の仮想スロットで、独自のフィラメントプリセットはありません。"
 
+# AI Translated
 #, boost-format
 msgid "Selecting \"%1%\" was cancelled."
-msgstr ""
+msgstr "「%1%」の選択はキャンセルされました。"
 
+# AI Translated
 #. TRN %1% is the preset asked for, %2% the one that is selected.
 #, boost-format
 msgid "\"%2%\" was selected instead of \"%1%\"."
-msgstr ""
+msgstr "「%1%」ではなく「%2%」が選択されました。"
 
+# AI Translated
 msgid ""
 "No presets were imported.\n"
 "Hint: Make sure you have added the corresponding printer before importing the configs."
 msgstr ""
+"プリセットはインポートされませんでした。\n"
+"ヒント: 設定をインポートする前に、対応するプリンターが追加されていることを確認してください。"
 
 # AI Translated
 msgid "Sign in to sync presets."
 msgstr "プリセットを同期するにはサインインしてください。"
 
+# AI Translated
 msgid "Filament slots belong to a filament (FFF) project, not to a G-code file."
-msgstr ""
+msgstr "フィラメントスロットはフィラメント (FFF) のプロジェクトにあり、G-code ファイルにはありません。"
 
+# AI Translated
 msgid "No more filament slots can be added."
-msgstr ""
+msgstr "これ以上フィラメントスロットを追加できません。"
 
+# AI Translated
 msgid "The only filament slot cannot be deleted."
-msgstr ""
+msgstr "唯一のフィラメントスロットは削除できません。"
 
+# AI Translated
 msgid "Give the filaments and their ratios together, or neither for the dialog."
-msgstr ""
+msgstr "フィラメントとその比率を両方指定するか、ダイアログを使う場合はどちらも指定しないでください。"
 
+# AI Translated
 msgid "No filament slot was added."
-msgstr ""
+msgstr "フィラメントスロットは追加されませんでした。"
 
+# AI Translated
 #. TRN %1% is the number of the last filament slot.
 #, boost-format
 msgid "Filament slot must be 1 to %1%."
-msgstr ""
+msgstr "フィラメントスロットは 1～%1% で指定してください。"
 
+# AI Translated
 #. TRN %1% is the number of the last filament slot.
 #, boost-format
 msgid "The slot to merge into must be 1 to %1%."
-msgstr ""
+msgstr "統合先のスロットは 1～%1% で指定してください。"
 
+# AI Translated
 msgid "A filament slot cannot be merged into itself."
-msgstr ""
+msgstr "フィラメントスロットを自分自身に統合することはできません。"
 
+# AI Translated
 #. TRN %1% is a filament slot number.
 #, boost-format
 msgid "Filament slot %1% is a mixed filament, which can be deleted but not merged."
-msgstr ""
+msgstr "フィラメントスロット %1% は混合フィラメントのため、削除はできますが統合はできません。"
 
+# AI Translated
 msgid "With one physical filament the mixed filaments are hidden and cannot be deleted; add a filament slot first."
-msgstr ""
+msgstr "物理フィラメントが1つだけの場合、混合フィラメントは非表示になり削除できません。先にフィラメントスロットを追加してください。"
 
+# AI Translated
 #, boost-format
 msgid "Deleting filament slot %1% shifts the tool numbers of the slots after it."
-msgstr ""
+msgstr "フィラメントスロット %1% を削除すると、それ以降のスロットのツール番号がずれます。"
 
+# AI Translated
 #. TRN %1% is a filament slot number, %2% the slot of the mixed filament that mixes it.
 #, boost-format
 msgid "Merging filament slot %1% into the mixed filament of slot %2% removes a filament that mixed filament mixes."
-msgstr ""
+msgstr "フィラメントスロット %1% をスロット %2% の混合フィラメントに統合すると、その混合フィラメントが混ぜているフィラメントが1つ取り除かれます。"
 
+# AI Translated
 #. TRN %1% is a filament slot number.
 #, boost-format
 msgid "Merging filament slot %1% was cancelled."
-msgstr ""
+msgstr "フィラメントスロット %1% の統合はキャンセルされました。"
 
+# AI Translated
 #. TRN %1% is a filament slot number.
 #, boost-format
 msgid "Deleting filament slot %1% was cancelled."
-msgstr ""
+msgstr "フィラメントスロット %1% の削除はキャンセルされました。"
 
+# AI Translated
 msgid "The filament slot was not deleted."
-msgstr ""
+msgstr "フィラメントスロットは削除されませんでした。"
 
+# AI Translated
 #. TRN %1% is a filament slot number.
 #, boost-format
 msgid "Filament %1% is named twice: a mixed filament mixes each filament once."
-msgstr ""
+msgstr "フィラメント %1% が2回指定されています。混合フィラメントでは各フィラメントを1回だけ混ぜます。"
 
+# AI Translated
 msgid "A mixed filament mixes two filaments or more."
-msgstr ""
+msgstr "混合フィラメントは2つ以上のフィラメントを混ぜたものです。"
 
+# AI Translated
 #. TRN %1% is the filament slot asked for, %2% the number of the last filament that can be mixed.
 #, boost-format
 msgid "Filament %1% does not exist: the filaments that mix are 1 to %2%."
-msgstr ""
+msgstr "フィラメント %1% は存在しません。混ぜられるフィラメントは 1～%2% です。"
 
 # AI Translated
 msgid "Cannot mix different filament types"
 msgstr "異なるフィラメントタイプは混合できません"
 
+# AI Translated
 msgid "Give one ratio per filament, as percentages that add up to 100."
-msgstr ""
+msgstr "フィラメントごとに比率を1つずつ、合計が 100 になるパーセントで指定してください。"
 
 msgid "No mixed filament was added."
 msgstr ""

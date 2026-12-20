@@ -478,8 +478,9 @@ msgstr "붓 크기"
 msgid "Smart fill angle"
 msgstr "스마트 채우기 각도"
 
+# AI Translated
 msgid "Plane offset"
-msgstr ""
+msgstr "평면 오프셋"
 
 msgid "Gap area"
 msgstr "간격 영역"
@@ -668,14 +669,16 @@ msgstr "퍼지 스킨 칠하기 나가기"
 msgid "Paint-on fuzzy skin editing"
 msgstr "퍼지 스킨 칠하기 편집"
 
+# AI Translated
 msgid "Painted modifier"
-msgstr ""
+msgstr "칠한 수정자"
 
 msgid "Modifier"
 msgstr "수정자"
 
+# AI Translated
 msgid "New painted modifier"
-msgstr ""
+msgstr "새 칠한 수정자"
 
 #. TRN - Input label. Be short as possible
 #. Size in emboss direction
@@ -683,31 +686,41 @@ msgstr ""
 msgid "Depth"
 msgstr "깊이"
 
+# AI Translated
 msgid ""
 "How far the painted area reaches into the part, measured from the painted surface.\n"
 "0 reaches across the whole part, up to the nearest unpainted surface."
 msgstr ""
+"칠한 영역이 칠한 표면에서부터 부품 안쪽으로 들어가는 거리입니다.\n"
+"0이면 가장 가까운 칠하지 않은 표면까지 부품 전체를 가로지릅니다."
 
+# AI Translated
 msgid "The part this modifier was painted on has been removed."
-msgstr ""
+msgstr "이 수정자를 칠한 부품이 제거되었습니다."
 
+# AI Translated
 msgid "Paint the modifier area"
-msgstr ""
+msgstr "수정자 영역 칠하기"
 
+# AI Translated
 msgid "Erase the modifier area"
-msgstr ""
+msgstr "수정자 영역 지우기"
 
+# AI Translated
 msgid "Change painted modifier depth"
-msgstr ""
+msgstr "칠한 수정자 깊이 변경"
 
+# AI Translated
 msgid "Entering painted modifier"
-msgstr ""
+msgstr "칠한 수정자 진입"
 
+# AI Translated
 msgid "Leaving painted modifier"
-msgstr ""
+msgstr "칠한 수정자 나가기"
 
+# AI Translated
 msgid "Painted modifier editing"
-msgstr ""
+msgstr "칠한 수정자 편집"
 
 msgid "Move"
 msgstr "이동"
@@ -737,9 +750,10 @@ msgstr "변형도구 - 배율"
 msgid "Error: Please close all toolbar menus first"
 msgstr "오류: 먼저 모든 도구 모음 메뉴를 닫으십시오."
 
+# AI Translated
 msgctxt "Paint stroke direction"
 msgid "Free"
-msgstr ""
+msgstr "자유"
 
 msgid "Vertical"
 msgstr "수직"
@@ -747,41 +761,52 @@ msgstr "수직"
 msgid "Horizontal"
 msgstr "수평"
 
+# AI Translated
 msgid "Free: paint in any direction."
-msgstr ""
+msgstr "자유: 모든 방향으로 칠합니다."
 
+# AI Translated
 msgid "Vertical: keep the stroke on a vertical line."
-msgstr ""
+msgstr "수직: 획을 수직선 위에 유지합니다."
 
+# AI Translated
 msgid "Horizontal: keep the stroke on a horizontal line."
-msgstr ""
+msgstr "수평: 획을 수평선 위에 유지합니다."
 
+# AI Translated
 msgctxt "Fill mode"
 msgid "Connected"
-msgstr ""
+msgstr "연결"
 
+# AI Translated
 msgctxt "Fill mode"
 msgid "Smart"
-msgstr ""
+msgstr "스마트"
 
+# AI Translated
 msgctxt "Fill mode"
 msgid "Planar"
-msgstr ""
+msgstr "평면"
 
+# AI Translated
 msgid "Connected: fill all connected faces with the same color as the clicked face, whatever the angle between them."
-msgstr ""
+msgstr "연결: 각도에 관계없이 클릭한 면과 연결된 모든 면을 같은 색으로 채웁니다."
 
+# AI Translated
 msgid "Smart: fill connected faces until the angle between them exceeds the threshold."
-msgstr ""
+msgstr "스마트: 면 사이의 각도가 임곗값을 넘을 때까지 연결된 면을 채웁니다."
 
+# AI Translated
 msgid "Planar: fill faces on the plane of the clicked face, or up to the plane offset away from it."
-msgstr ""
+msgstr "평면: 클릭한 면의 평면에 있는 면이나, 그 평면에서 평면 오프셋 거리 이내의 면을 채웁니다."
 
+# AI Translated
 msgid "Include connected faces"
-msgstr ""
+msgstr "연결된 면 포함"
 
+# AI Translated
 msgid "Fill only the parallel faces connected to the clicked face, together with the faces between them and the parallel faces they enclose."
-msgstr ""
+msgstr "클릭한 면과 연결된 평행한 면만 채우며, 그 사이의 면과 그 면들이 둘러싼 평행한 면도 함께 채웁니다."
 
 # AI Translated
 msgctxt "inches"
@@ -941,8 +966,9 @@ msgstr "선택 항목의 가장 낮은 지점이 베드에 닿도록 Z축 방향
 msgid "Center"
 msgstr "중앙"
 
+# AI Translated
 msgid "Move the selection in X and Y to the center of the current plate, even if it is on another plate."
-msgstr ""
+msgstr "선택 항목이 다른 플레이트에 있더라도 X와 Y 방향으로 현재 플레이트의 중앙으로 이동합니다."
 
 # AI Translated
 msgid "Absolute"
@@ -1172,9 +1198,10 @@ msgstr "잘라내기 후"
 msgid "Cut to parts"
 msgstr "부품으로 자르기"
 
+# AI Translated
 #. TRN: Part assignments are the upper/lower cut groups changed by right-clicking parts.
 msgid "Reset the cutting plane, remove connectors, and clear part assignments."
-msgstr ""
+msgstr "절단면을 초기화하고, 커넥터를 제거하고, 부품 할당을 지웁니다."
 
 # AI Translated
 msgid "Reset Cut"
@@ -1644,23 +1671,28 @@ msgstr "선 사이의 간격 되돌리기"
 msgid "Distance between lines"
 msgstr "선 사이의 거리"
 
+# AI Translated
 #. TRN - Tooltip of the Curve and Radius rows while they are disabled. "Per glyph" is the label of the checkbox above them.
 msgid "Curve does not apply to letters placed one by one (Per glyph)."
-msgstr ""
+msgstr "글자를 하나씩 배치할 때(문자모양 당)는 곡선이 적용되지 않습니다."
 
+# AI Translated
 msgid "Bend the text along a circle. 0 keeps it straight, 100 closes it into a ring, negative values bend it the other way."
-msgstr ""
+msgstr "텍스트를 원을 따라 구부립니다. 0은 직선을 유지하고, 100은 고리로 닫으며, 음수 값은 반대 방향으로 구부립니다."
 
+# AI Translated
 msgid "Revert the curve."
-msgstr ""
+msgstr "곡선을 되돌립니다."
 
+# AI Translated
 msgid "The radius of that circle. A negative radius bends the text the other way."
-msgstr ""
+msgstr "그 원의 반경입니다. 음수 반경은 텍스트를 반대 방향으로 구부립니다."
 
+# AI Translated
 #. TRN - %1% is a length with its unit, as "12.4 mm" or "0.49 in"
 #, boost-format
 msgid "The text does not fit on this circle. The smallest radius is %1%."
-msgstr ""
+msgstr "텍스트가 이 원에 맞지 않습니다. 최소 반경은 %1%입니다."
 
 msgid "Undo boldness"
 msgstr "두드러짐 취소"
@@ -1753,10 +1785,11 @@ msgstr "문자 간격"
 msgid "Line gap"
 msgstr "줄 간격"
 
+# AI Translated
 #. TRN - Input label. Be short as possible
 #. How far the text is bent along a circle, from straight to a closed ring
 msgid "Curve"
-msgstr ""
+msgstr "곡선"
 
 #. TRN - Input label. Be short as possible
 #. Radius of the circle the text is bent along
@@ -2271,15 +2304,18 @@ msgstr ""
 msgid "Open attachment"
 msgstr "첨부 파일 열기"
 
+# AI Translated
 msgid "Free and open-source slicer for every FDM 3D printer: more than 2,500 printers and their filaments, ready to use."
-msgstr ""
+msgstr "모든 FDM 3D 프린터를 위한 무료 오픈 소스 슬라이서: 2,500대 이상의 프린터와 해당 필라멘트를 바로 사용할 수 있습니다."
 
+# AI Translated
 #, boost-format
 msgid "Based on %1%, itself based on Bambu Studio, PrusaSlicer and Slic3r by Alessandro Ranellucci and the RepRap community."
-msgstr ""
+msgstr "%1% 기반이며, %1%은(는) Bambu Studio, PrusaSlicer 및 Alessandro Ranellucci와 RepRap 커뮤니티의 Slic3r를 기반으로 합니다."
 
+# AI Translated
 msgid "Made by AntPlayer. Licensed under the GNU AGPLv3."
-msgstr ""
+msgstr "AntPlayer 제작. GNU AGPLv3 라이선스."
 
 msgid "Loading configuration"
 msgstr "구성 파일 로드 중"
@@ -2865,8 +2901,9 @@ msgstr "플러그인 터미널"
 msgid "Changing application language"
 msgstr "응용 프로그램 언어 변경"
 
+# AI Translated
 msgid "Applying the colours"
-msgstr ""
+msgstr "색상 적용 중"
 
 msgid "The uploads are still ongoing"
 msgstr "업로드가 계속 진행 중입니다"
@@ -2884,45 +2921,59 @@ msgstr "G-code 파일 선택:"
 msgid "Could not start URL download. Destination folder is not set. Please choose destination folder in Configuration Wizard."
 msgstr "URL 다운로드를 시작할 수 없습니다. 대상 폴더가 설정되지 않았습니다. 구성 마법사에서 대상 폴더를 선택하세요."
 
+# AI Translated
 msgid "Choose where to save the backup of your settings"
-msgstr ""
+msgstr "설정 백업을 저장할 위치 선택"
 
+# AI Translated
 msgid "The backup could not be written in this folder."
-msgstr ""
+msgstr "이 폴더에 백업을 기록할 수 없습니다."
 
+# AI Translated
 msgid "Back up my settings"
-msgstr ""
+msgstr "내 설정 백업"
 
+# AI Translated
 #. TRN %1% is the full path of the backup file.
 #, boost-format
 msgid ""
 "Your settings are saved in:\n"
 "%1%"
 msgstr ""
+"설정이 다음 위치에 저장되었습니다:\n"
+"%1%"
 
+# AI Translated
 msgid "Do you want to save a backup of your printers, filaments, profiles and settings before updating? If something goes wrong, you can restore them with File > Import > Restore my settings."
-msgstr ""
+msgstr "업데이트하기 전에 프린터, 필라멘트, 프로필 및 설정을 백업하시겠습니까? 문제가 생기면 파일 > 가져오기 > 내 설정 복원으로 복원할 수 있습니다."
 
+# AI Translated
 msgid "Back up"
-msgstr ""
+msgstr "백업"
 
+# AI Translated
 msgid "Update without backup"
-msgstr ""
+msgstr "백업 없이 업데이트"
 
+# AI Translated
 msgid "Choose a backup of your settings"
-msgstr ""
+msgstr "설정 백업 선택"
 
+# AI Translated
 msgid "Your current printers, filaments, profiles and settings will be replaced by the backup. Continue?"
-msgstr ""
+msgstr "현재 프린터, 필라멘트, 프로필 및 설정이 백업으로 바뀝니다. 계속하시겠습니까?"
 
+# AI Translated
 msgid "Restore my settings"
-msgstr ""
+msgstr "내 설정 복원"
 
+# AI Translated
 msgid "The backup could not be restored."
-msgstr ""
+msgstr "백업을 복원할 수 없습니다."
 
+# AI Translated
 msgid "Your settings are restored. APslicer will now close: start it again to use them."
-msgstr ""
+msgstr "설정이 복원되었습니다. 이제 APslicer가 종료됩니다. 다시 시작하면 복원된 설정이 적용됩니다."
 
 msgid "Import File"
 msgstr "파일 가져오기"
@@ -3026,8 +3077,9 @@ msgstr "서포트 강제기 추가"
 msgid "Add Precise Seam"
 msgstr "정밀 재봉선 추가"
 
+# AI Translated
 msgid "Add Painted Modifier"
-msgstr ""
+msgstr "칠한 수정자 추가"
 
 msgid "Add text"
 msgstr "텍스트 추가"
@@ -3125,8 +3177,9 @@ msgstr "제안"
 msgid "Text"
 msgstr "텍스트"
 
+# AI Translated
 msgid "Add a modifier whose shape is painted on the part"
-msgstr ""
+msgstr "부품에 칠해서 모양을 정하는 수정자를 추가합니다"
 
 msgid "Height Range Modifier"
 msgstr "높이 범위 수정자"
@@ -3390,14 +3443,17 @@ msgstr "객체의 방향을 자동으로 지정하여 출력 품질을 향상시
 msgid "Paste Process Settings"
 msgstr "프로세스 설정 붙여넣기"
 
+# AI Translated
 msgid "Edit Painting"
-msgstr ""
+msgstr "칠하기 편집"
 
+# AI Translated
 msgid "Paint the area of the selected painted modifier"
-msgstr ""
+msgstr "선택한 칠한 수정자의 영역을 칠합니다"
 
+# AI Translated
 msgid "Delete the selected painted modifier"
-msgstr ""
+msgstr "선택한 칠한 수정자를 삭제합니다"
 
 msgid "Edit"
 msgstr "편집"
@@ -3484,14 +3540,17 @@ msgstr "클립보드 붙여넣기"
 msgid "Add plate"
 msgstr "플레이트 추가"
 
+# AI Translated
 msgid "Add a new empty plate"
-msgstr ""
+msgstr "비어 있는 새 플레이트를 추가합니다"
 
 msgid "Slice plate"
 msgstr "플레이트 슬라이스"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: different action from the similar string (slice, not duplicate)
 msgid "Slice the current plate"
-msgstr ""
+msgstr "현재 플레이트 슬라이스"
 
 msgid "Print settings"
 msgstr "프린터 설정"
@@ -3839,12 +3898,14 @@ msgstr "첫 번째로 선택한 항목이 객체이면 두 번째 항목도 객�
 msgid "If the first selected item is a part, the second should be a part in the same object."
 msgstr "첫 번째로 선택한 항목이 부품이면 두 번째 항목은 동일한 객체의 부품이어야 합니다."
 
+# AI Translated
 #, boost-format
 msgid "Painted modifier %1%"
-msgstr ""
+msgstr "칠한 수정자 %1%"
 
+# AI Translated
 msgid "Add painted modifier"
-msgstr ""
+msgstr "칠한 수정자 추가"
 
 # AI Translated
 msgid "The type of the last solid object part cannot be changed."
@@ -3856,8 +3917,9 @@ msgstr "유형:"
 msgid "Choose part type"
 msgstr "부품 유형 선택"
 
+# AI Translated
 msgid "A text or SVG part can only be a part, a negative part or a modifier."
-msgstr ""
+msgstr "텍스트 또는 SVG 부품은 부품, 네거티브 부품 또는 수정자만 될 수 있습니다."
 
 # AI Translated
 msgid "Instances to Separated Objects"
@@ -3898,28 +3960,33 @@ msgstr "\"%s\" 파트의 메쉬에 오류가 있습니다. 먼저 수리하세�
 msgid "Change Filaments"
 msgstr "필라멘트 변경"
 
+# AI Translated
 msgid "The project has no objects."
-msgstr ""
+msgstr "프로젝트에 객체가 없습니다."
 
+# AI Translated
 #. TRN %1% is the object index asked for, %2% the last object's.
 #, boost-format
 msgid "Object %1% does not exist: the project has objects 0 to %2%."
-msgstr ""
+msgstr "객체 %1%이(가) 없습니다. 프로젝트의 객체는 0부터 %2%까지입니다."
 
+# AI Translated
 #. TRN %1% is an object's index, %2% a plate's.
 #, boost-format
 msgid "Object %1% is not on plate %2%."
-msgstr ""
+msgstr "객체 %1%이(가) 플레이트 %2%에 없습니다."
 
+# AI Translated
 #. TRN %1% is an object's index.
 #, boost-format
 msgid "The order names object %1% twice."
-msgstr ""
+msgstr "순서에 객체 %1%이(가) 두 번 들어 있습니다."
 
+# AI Translated
 #. TRN %1% is a plate's index, %2% the indices of the objects left out, separated by commas.
 #, boost-format
 msgid "The order leaves out objects of plate %1%: %2%. Name each of its objects once."
-msgstr ""
+msgstr "순서에 플레이트 %1%의 객체가 빠져 있습니다: %2%. 각 객체를 한 번씩 지정하세요."
 
 msgid "Additional process preset"
 msgstr "추가 프로세스 사전 설정"
@@ -4373,11 +4440,13 @@ msgstr "개발자 모드"
 msgid "Launch troubleshoot center"
 msgstr "문제 해결 센터 실행"
 
+# AI Translated
 msgid "Simple"
-msgstr ""
+msgstr "간단"
 
+# AI Translated
 msgid "Expert"
-msgstr ""
+msgstr "전문가"
 
 # AI Translated
 msgid "Set nozzle count"
@@ -4834,9 +4903,10 @@ msgstr "%s 정보"
 msgid "Build %s"
 msgstr "빌드 %s"
 
+# AI Translated
 #, boost-format
 msgid "APslicer is based on %1%, a free and open-source slicer. Thanks to its authors and contributors."
-msgstr ""
+msgstr "APslicer는 무료 오픈 소스 슬라이서인 %1%을(를) 기반으로 합니다. 개발자와 기여자 여러분께 감사드립니다."
 
 # AI Translated
 msgid "Open-source slicing stands on a tradition of collaboration and attribution. Slic3r, created by Alessandro Ranellucci and the RepRap community, laid the foundation. PrusaSlicer by Prusa Research built on that work, Bambu Studio forked from PrusaSlicer, and SuperSlicer extended it with community-driven enhancements. Each project carried the work of its predecessors forward, crediting those who came before."
@@ -4850,8 +4920,9 @@ msgstr "APslicer도 같은 정신으로 시작하여 PrusaSlicer, BambuStudio, S
 msgid "Today, OrcaSlicer is the most widely used and actively developed open-source slicer in the 3D printing community. Many of its innovations have been adopted by other slicers, making it a driving force for the entire industry."
 msgstr "오늘날 APslicer는 3D 프린팅 커뮤니티에서 가장 널리 사용되고 가장 활발하게 개발되는 오픈 소스 슬라이서입니다. 그 혁신 가운데 다수가 다른 슬라이서에도 채택되어 업계 전체를 이끄는 원동력이 되고 있습니다."
 
+# AI Translated
 msgid "Follow APslicer and its creator AntPlayer:"
-msgstr ""
+msgstr "APslicer와 제작자 AntPlayer를 팔로우하세요:"
 
 # AI Translated
 msgid "Copyright(C) 2026 OrcaSlicer Pte Ltd All Rights Reserved"
@@ -4890,218 +4961,272 @@ msgstr "장치 (웹)"
 msgid "Multi-device"
 msgstr "멀티 디바이스"
 
+# AI Translated
 msgid "Replay files"
-msgstr ""
+msgstr "리플레이 파일"
 
+# AI Translated
 msgid "All files"
-msgstr ""
+msgstr "모든 파일"
 
+# AI Translated
 msgid "Current plate"
-msgstr ""
+msgstr "현재 플레이트"
 
+# AI Translated
 msgid "All plates"
-msgstr ""
+msgstr "전체 플레이트"
 
+# AI Translated
 #. TRN %1% is a plate number, counted from 1.
 #, boost-format
 msgid "Plate %1%"
-msgstr ""
+msgstr "플레이트 %1%"
 
+# AI Translated
 #. TRN A step that runs another replay; %1% is how many steps that replay has.
 #, boost-format
 msgid "A replay of %1% step"
 msgid_plural "A replay of %1% steps"
-msgstr[0] ""
+msgstr[0] "%1%단계 리플레이"
 
+# AI Translated
 #, boost-format
 msgid "Checks that %1% is %2%."
-msgstr ""
+msgstr "%1%이(가) %2%인지 확인합니다."
 
+# AI Translated
 #, boost-format
 msgid "Checks that %1% is not %2%."
-msgstr ""
+msgstr "%1%이(가) %2%이(가) 아닌지 확인합니다."
 
+# AI Translated
 #, boost-format
 msgid "Checks that %1% is more than %2%."
-msgstr ""
+msgstr "%1%이(가) %2%보다 큰지 확인합니다."
 
+# AI Translated
 #, boost-format
 msgid "Checks that %1% is at least %2%."
-msgstr ""
+msgstr "%1%이(가) %2% 이상인지 확인합니다."
 
+# AI Translated
 #, boost-format
 msgid "Checks that %1% is less than %2%."
-msgstr ""
+msgstr "%1%이(가) %2%보다 작은지 확인합니다."
 
+# AI Translated
 #, boost-format
 msgid "Checks that %1% is at most %2%."
-msgstr ""
+msgstr "%1%이(가) %2% 이하인지 확인합니다."
 
+# AI Translated
 #, boost-format
 msgid "Checks that %1% contains %2%."
-msgstr ""
+msgstr "%1%에 %2%이(가) 포함되어 있는지 확인합니다."
 
+# AI Translated
 #, boost-format
 msgid "Checks that %1% matches %2%."
-msgstr ""
+msgstr "%1%이(가) %2%와(과) 일치하는지 확인합니다."
 
+# AI Translated
 #, boost-format
 msgid "Checks that %1% is missing."
-msgstr ""
+msgstr "%1%이(가) 없는지 확인합니다."
 
+# AI Translated
 #, boost-format
 msgid "Checks that %1% is there."
-msgstr ""
+msgstr "%1%이(가) 있는지 확인합니다."
 
+# AI Translated
 #, boost-format
 msgid "Checks that %1% is not empty."
-msgstr ""
+msgstr "%1%이(가) 비어 있지 않은지 확인합니다."
 
+# AI Translated
 #, boost-format
 msgid "Checks that %1% is empty."
-msgstr ""
+msgstr "%1%이(가) 비어 있는지 확인합니다."
 
+# AI Translated
 #, boost-format
 msgid "The step finished, but %1% was missing."
-msgstr ""
+msgstr "단계가 끝났지만 %1%이(가) 없었습니다."
 
+# AI Translated
 #, boost-format
 msgid "The step finished, but %1% was there, which the replay did not expect."
-msgstr ""
+msgstr "단계가 끝났지만 리플레이에서 예상하지 않은 %1%이(가) 있었습니다."
 
+# AI Translated
 #, boost-format
 msgid "The step finished, but %1% was %2%, not %3%."
-msgstr ""
+msgstr "단계가 끝났지만 %1%이(가) %3%이(가) 아니라 %2%였습니다."
 
+# AI Translated
 #, boost-format
 msgid "The step finished, but %1% was %2%, which the replay did not expect."
-msgstr ""
+msgstr "단계가 끝났지만 %1%이(가) 리플레이에서 예상하지 않은 값 %2%였습니다."
 
+# AI Translated
 #, boost-format
 msgid "The step finished, but %1% was %2%, not more than %3%."
-msgstr ""
+msgstr "단계가 끝났지만 %1%이(가) %2%로, %3%보다 크지 않았습니다."
 
+# AI Translated
 #, boost-format
 msgid "The step finished, but %1% was %2%, not at least %3%."
-msgstr ""
+msgstr "단계가 끝났지만 %1%이(가) %2%로, %3% 이상이 아니었습니다."
 
+# AI Translated
 #, boost-format
 msgid "The step finished, but %1% was %2%, not less than %3%."
-msgstr ""
+msgstr "단계가 끝났지만 %1%이(가) %2%로, %3%보다 작지 않았습니다."
 
+# AI Translated
 #, boost-format
 msgid "The step finished, but %1% was %2%, not at most %3%."
-msgstr ""
+msgstr "단계가 끝났지만 %1%이(가) %2%로, %3% 이하가 아니었습니다."
 
+# AI Translated
 #, boost-format
 msgid "The step finished, but %1% was %2%, which does not contain %3%."
-msgstr ""
+msgstr "단계가 끝났지만 %1%이(가) %2%로, %3%을(를) 포함하지 않았습니다."
 
+# AI Translated
 #, boost-format
 msgid "The step finished, but %1% was %2%, which does not match %3%."
-msgstr ""
+msgstr "단계가 끝났지만 %1%이(가) %2%로, %3%와(과) 일치하지 않았습니다."
 
+# AI Translated
 #, boost-format
 msgid "The step finished, but %1% was %2%, not empty."
-msgstr ""
+msgstr "단계가 끝났지만 %1%이(가) 비어 있지 않고 %2%였습니다."
 
+# AI Translated
 #, boost-format
 msgid "The step finished, but %1% was empty."
-msgstr ""
+msgstr "단계가 끝났지만 %1%이(가) 비어 있었습니다."
 
+# AI Translated
 msgid "Writes a file"
-msgstr ""
+msgstr "파일을 씀"
 
+# AI Translated
 msgid "Changes presets"
-msgstr ""
+msgstr "사전 설정을 변경함"
 
+# AI Translated
 msgid "Replaces the project"
-msgstr ""
+msgstr "프로젝트를 바꿈"
 
+# AI Translated
 msgid "Sends to a printer"
-msgstr ""
+msgstr "프린터로 전송함"
 
+# AI Translated
 msgid "Can run a program"
-msgstr ""
+msgstr "프로그램을 실행할 수 있음"
 
+# AI Translated
 msgid "The script was stopped."
-msgstr ""
+msgstr "스크립트가 중지되었습니다."
 
+# AI Translated
 msgid "The script ran out of time."
-msgstr ""
+msgstr "스크립트 실행 시간이 초과되었습니다."
 
 msgid "Python is not available in this OrcaSlicer."
 msgstr "Python is not available in this APslicer."
 
+# AI Translated
 msgid "The script could not run."
-msgstr ""
+msgstr "스크립트를 실행할 수 없습니다."
 
+# AI Translated
 msgid "The script raised an exception."
-msgstr ""
+msgstr "스크립트에서 예외가 발생했습니다."
 
+# AI Translated
 msgid "Action Replay"
-msgstr ""
+msgstr "작업 리플레이"
 
+# AI Translated
 msgid "Open replay…"
-msgstr ""
+msgstr "리플레이 열기…"
 
 msgid "Save"
 msgstr "저장"
 
+# AI Translated
 #. TRN Saves a new replay file: the button opens a file dialog.
 msgid "Save…"
-msgstr ""
+msgstr "저장…"
 
+# AI Translated
 msgid "Save as…"
-msgstr ""
+msgstr "다른 이름으로 저장…"
 
+# AI Translated
 #. TRN Shown for a moment after a replay file is saved.
 msgid "Saved"
-msgstr ""
+msgstr "저장됨"
 
+# AI Translated
 msgid "(edited)"
-msgstr ""
+msgstr "(편집됨)"
 
+# AI Translated
 #. TRN The name a new replay starts with, in the editor of the Action Replay window.
 msgid "Untitled replay"
-msgstr ""
+msgstr "제목 없는 리플레이"
 
 # AI Translated
 msgid "Steps"
 msgstr "단계"
 
+# AI Translated
 msgid "Steps appear here as you write them."
-msgstr ""
+msgstr "단계를 작성하면 여기에 표시됩니다."
 
+# AI Translated
 msgid "Replay file"
-msgstr ""
+msgstr "리플레이 파일"
 
+# AI Translated
 msgid "Write a replay here, or open one."
-msgstr ""
+msgstr "여기에 리플레이를 작성하거나 파일을 여세요."
 
 #. TRN The first comment line a new replay starts with. MCP is the protocol AI agents use to drive OrcaSlicer.
 msgid "A replay file runs OrcaSlicer's tools in order, the way an AI agent does through MCP."
 msgstr "A replay file runs APslicer's tools in order, the way an AI agent does through MCP."
 
+# AI Translated
 #. TRN A comment line a new replay starts with. "tool", "args" and "expect" are the file's keys and stay in English.
 msgid "Each step names a \"tool\" and its \"args\"; \"expect\" checks the result before the next step."
-msgstr ""
+msgstr "각 단계는 \"tool\"과 그 \"args\"를 지정하며, \"expect\"는 다음 단계 전에 결과를 확인합니다."
 
+# AI Translated
 #. TRN %s is the placeholder ${out_dir}, written as is in the replay file.
 #, c-format, boost-format
 msgid "%s is this run's output folder."
-msgstr ""
+msgstr "%s은(는) 이번 실행의 출력 폴더입니다."
 
+# AI Translated
 #. TRN The first %s is a key such as Ctrl+Space, the second one such as Ctrl+Enter.
 #, c-format, boost-format
 msgid "%s shows suggestions, %s replays the file."
-msgstr ""
+msgstr "%s 키는 제안을 표시하고, %s 키는 파일을 리플레이합니다."
 
+# AI Translated
 msgid "Replay"
-msgstr ""
+msgstr "리플레이"
 
+# AI Translated
 msgid "Replay again"
-msgstr ""
+msgstr "다시 리플레이"
 
 msgid "Stop"
 msgstr "정지"
@@ -5109,44 +5234,53 @@ msgstr "정지"
 msgid "Close"
 msgstr "닫기"
 
+# AI Translated
 msgid "Open output folder"
-msgstr ""
+msgstr "출력 폴더 열기"
 
+# AI Translated
 msgid "Run this step"
-msgstr ""
+msgstr "이 단계 실행"
 
+# AI Translated
 msgid "Show raw result"
-msgstr ""
+msgstr "원본 결과 보기"
 
+# AI Translated
 msgid "Hide raw result"
-msgstr ""
+msgstr "원본 결과 숨기기"
 
 # AI Translated
 msgid "Show in folder"
 msgstr "폴더에서 보기"
 
+# AI Translated
 msgid "Skipped"
-msgstr ""
+msgstr "건너뜀"
 
+# AI Translated
 msgid "Checks the result"
-msgstr ""
+msgstr "결과 확인"
 
+# AI Translated
 #. TRN A duration; %s is a number of seconds such as 0.8.
 #. TRN A duration under a minute. %s is the seconds, with one decimal under ten.
 #. TRN A duration; %s is a number of seconds such as 0.8.
 #, c-format, boost-format
 msgid "%s s"
-msgstr ""
+msgstr "%s초"
 
+# AI Translated
 #. TRN %s is the number of the step that is running.
 #, c-format, boost-format
 msgid "Running step %s"
-msgstr ""
+msgstr "%s단계 실행 중"
 
+# AI Translated
 #. TRN The first %s is the number of the step that is running, the second how many steps there are.
 #, c-format, boost-format
 msgid "Running step %s of %s"
-msgstr ""
+msgstr "%s/%s단계 실행 중"
 
 msgid "Don't use OrcaSlicer until the replay finishes."
 msgstr "Don't use APslicer until the replay finishes."
@@ -5154,23 +5288,28 @@ msgstr "Don't use APslicer until the replay finishes."
 msgid "OrcaSlicer is still starting…"
 msgstr "APslicer is still starting…"
 
+# AI Translated
 msgid "Open a replay file"
-msgstr ""
+msgstr "리플레이 파일 열기"
 
+# AI Translated
 #, boost-format
 msgid "Can't read %1%."
-msgstr ""
+msgstr "%1%을(를) 읽을 수 없습니다."
 
+# AI Translated
 #. TRN %1% is a file name.
 #, boost-format
 msgid "%1% is a Python script. Python scripts run in the Run Script panel."
-msgstr ""
+msgstr "%1%은(는) Python 스크립트입니다. Python 스크립트는 스크립트 실행 패널에서 실행됩니다."
 
+# AI Translated
 msgid "Open in Run Script"
-msgstr ""
+msgstr "스크립트 실행에서 열기"
 
+# AI Translated
 msgid "Save the replay file"
-msgstr ""
+msgstr "리플레이 파일 저장"
 
 #, c-format, boost-format
 msgid ""
@@ -5183,15 +5322,20 @@ msgstr ""
 msgid "Confirm Save As"
 msgstr "다른 이름으로 저장 확인"
 
+# AI Translated
 #, boost-format
 msgid "Can't save %1%."
-msgstr ""
+msgstr "%1%을(를) 저장할 수 없습니다."
 
+# AI Translated
 msgid ""
 "Save this replay file?\n"
 "If you don't, your changes are lost."
 msgstr ""
+"이 리플레이 파일을 저장하시겠습니까?\n"
+"저장하지 않으면 변경 사항이 사라집니다."
 
+# AI Translated
 #. TRN %1% is a replay file's name.
 #. TRN %1% is a script's file name.
 #, boost-format
@@ -5199,6 +5343,8 @@ msgid ""
 "Save the changes to %1%?\n"
 "If you don't, your changes are lost."
 msgstr ""
+"%1%의 변경 사항을 저장하시겠습니까?\n"
+"저장하지 않으면 변경 사항이 사라집니다."
 
 msgid "Don't save"
 msgstr "저장하지 않음"
@@ -5211,258 +5357,319 @@ msgstr "Replays can't run while APslicer is starting or closing."
 msgid "Step %1% uses a tool this version of OrcaSlicer doesn't have: %2%"
 msgstr "Step %1% uses a tool this version of APslicer doesn't have: %2%"
 
+# AI Translated
 #, boost-format
 msgid "%1% step"
 msgid_plural "%1% steps"
-msgstr[0] ""
+msgstr[0] "%1%단계"
 
+# AI Translated
 msgid "The replay could not run."
-msgstr ""
+msgstr "리플레이를 실행할 수 없습니다."
 
+# AI Translated
 msgid "This replay replaces the current project, which has unsaved changes. Save them before replaying it?"
-msgstr ""
+msgstr "이 리플레이는 저장되지 않은 변경 사항이 있는 현재 프로젝트를 대체합니다. 리플레이하기 전에 저장하시겠습니까?"
 
+# AI Translated
 #. TRN %1% is the step the run stopped at, %2% how many steps the replay has.
 msgid "Stopped."
-msgstr ""
+msgstr "중지되었습니다."
 
+# AI Translated
 #, boost-format
 msgid "The step didn't finish within %1% second."
 msgid_plural "The step didn't finish within %1% seconds."
-msgstr[0] ""
+msgstr[0] "단계가 %1%초 안에 끝나지 않았습니다."
 
+# AI Translated
 msgid "The step's result was not what the replay expected."
-msgstr ""
+msgstr "단계의 결과가 리플레이에서 예상한 것과 다릅니다."
 
+# AI Translated
 msgid "The replay's check of this step's result isn't valid."
-msgstr ""
+msgstr "이 단계의 결과에 대한 리플레이의 확인이 올바르지 않습니다."
 
+# AI Translated
 #. TRN %1% is a placeholder such as ${vars.model} that the replay uses.
 #, boost-format
 msgid "The replay refers to %1%, which has no value."
-msgstr ""
+msgstr "리플레이가 값이 없는 %1%을(를) 참조합니다."
 
+# AI Translated
 #. TRN %1% is the number of the step that saves the job this step needs.
 #, boost-format
 msgid "This step needs the job saved by step %1%. Run that step first."
-msgstr ""
+msgstr "이 단계에는 %1%단계에서 저장한 작업이 필요합니다. 그 단계를 먼저 실행하세요."
 
+# AI Translated
 msgid "This step needs a job that no step of this replay saves."
-msgstr ""
+msgstr "이 단계에는 이 리플레이의 어느 단계에서도 저장하지 않는 작업이 필요합니다."
 
+# AI Translated
 msgid "This step failed."
-msgstr ""
+msgstr "이 단계가 실패했습니다."
 
+# AI Translated
 #. TRN %1% is how many more lines of a script's output there are.
 #, boost-format
 msgid "(%1% more line)"
 msgid_plural "(%1% more lines)"
-msgstr[0] ""
+msgstr[0] "(%1%줄 더 있음)"
 
+# AI Translated
 #. TRN %1% is the value a Python script returned, as JSON.
 #, boost-format
 msgid "Result: %1%"
-msgstr ""
+msgstr "결과: %1%"
 
+# AI Translated
 #, boost-format
 msgid "%1% object"
 msgid_plural "%1% objects"
-msgstr[0] ""
+msgstr[0] "객체 %1%개"
 
+# AI Translated
 #, boost-format
 msgid "%1% plate sliced"
 msgid_plural "%1% plates sliced"
-msgstr[0] ""
+msgstr[0] "플레이트 %1%개 슬라이스됨"
 
+# AI Translated
 #, boost-format
 msgid "%1% plate did not slice"
 msgid_plural "%1% plates did not slice"
-msgstr[0] ""
+msgstr[0] "플레이트 %1%개 슬라이스 실패"
 
+# AI Translated
 #. TRN %1% is the number of the step of the nested replay that failed.
 #, boost-format
 msgid "The nested replay failed at step %1%."
-msgstr ""
+msgstr "중첩된 리플레이가 %1%단계에서 실패했습니다."
 
+# AI Translated
 #, boost-format
 msgid "Stopped at step %1% of %2%"
-msgstr ""
+msgstr "%2%단계 중 %1%단계에서 중지됨"
 
+# AI Translated
 #. TRN %1% is the step that failed, %2% how many steps the replay has.
 msgid "The step failed."
-msgstr ""
+msgstr "단계가 실패했습니다."
 
+# AI Translated
 #, boost-format
 msgid "Failed at step %1% of %2%"
-msgstr ""
+msgstr "%2%단계 중 %1%단계에서 실패"
 
+# AI Translated
 msgid "Finished, but a nested replay failed."
-msgstr ""
+msgstr "완료되었지만 중첩된 리플레이가 실패했습니다."
 
+# AI Translated
 msgid "The step passed."
-msgstr ""
+msgstr "단계를 통과했습니다."
 
+# AI Translated
 #, boost-format
 msgid "Passed, %1% step in %2% s"
 msgid_plural "Passed, %1% steps in %2% s"
-msgstr[0] ""
+msgstr[0] "통과, %1%단계, %2%초"
 
+# AI Translated
 msgid "A replay is running. Stop it and close this window?"
-msgstr ""
+msgstr "리플레이가 실행 중입니다. 중지하고 이 창을 닫으시겠습니까?"
 
+# AI Translated
 msgid "Agent Activity"
-msgstr ""
+msgstr "에이전트 활동"
 
+# AI Translated
 #. TRN A button of the Agent Activity pane: it empties the list of calls.
 msgid "Clear list"
-msgstr ""
+msgstr "목록 지우기"
 
+# AI Translated
 #. TRN Agent Activity pane: show every call, reads included.
 msgid "Everything"
-msgstr ""
+msgstr "전체"
 
 # AI Translated
 #. TRN Agent Activity pane: show only the calls that change something.
 msgid "Changes"
 msgstr "변경 사항"
 
+# AI Translated
 #. TRN Agent Activity pane: show only the calls that failed.
 msgid "Failures"
-msgstr ""
+msgstr "실패"
 
+# AI Translated
 #. TRN Agent Activity pane, before who made the calls listed, such as "Everyone" or "Claude Code".
 msgid "From:"
-msgstr ""
+msgstr "출처:"
 
+# AI Translated
 msgid "Everyone"
-msgstr ""
+msgstr "모두"
 
+# AI Translated
 msgid "Find a call"
-msgstr ""
+msgstr "호출 찾기"
 
+# AI Translated
 msgid "Calls from agents, Action Replay, Run Script and plugins appear here as they run."
-msgstr ""
+msgstr "에이전트, 작업 리플레이, 스크립트 실행 및 플러그인의 호출이 실행되는 대로 여기에 표시됩니다."
 
+# AI Translated
 msgid "No call matches."
-msgstr ""
+msgstr "일치하는 호출이 없습니다."
 
+# AI Translated
 #. TRN Agent Activity pane, while a call runs. %s is who made it, such as "Claude Code" or "Action Replay".
 #, c-format, boost-format
 msgid "%s is working"
-msgstr ""
+msgstr "%s 작업 중"
 
+# AI Translated
 msgid "Nothing yet"
-msgstr ""
+msgstr "아직 없음"
 
+# AI Translated
 #. TRN Agent Activity pane: how many calls are listed. %s is the number.
 #, c-format, boost-format
 msgid "Calls: %s"
-msgstr ""
+msgstr "호출: %s"
 
+# AI Translated
 #. TRN Agent Activity pane: how many listed calls failed. %s is the number.
 #, c-format, boost-format
 msgid "Failed: %s"
-msgstr ""
+msgstr "실패: %s"
 
+# AI Translated
 #. TRN Agent Activity pane: a button that scrolls to calls that came while the person read further up. %s is their number.
 #, c-format, boost-format
 msgid "New calls: %s"
-msgstr ""
+msgstr "새 호출: %s"
 
+# AI Translated
 #. TRN A duration of a minute or more: the minutes, then the seconds.
 #, c-format, boost-format
 msgid "%s min %s s"
-msgstr ""
+msgstr "%s분 %s초"
 
+# AI Translated
 #. TRN Agent Activity pane, after a running call. %s is its job, such as "j4".
 #, c-format, boost-format
 msgid "running as job %s"
-msgstr ""
+msgstr "작업 %s(으)로 실행 중"
 
+# AI Translated
 msgid "A call that only reads"
-msgstr ""
+msgstr "읽기만 하는 호출"
 
+# AI Translated
 msgid "A call that changes something"
-msgstr ""
+msgstr "무언가를 변경하는 호출"
 
+# AI Translated
 msgid "A dialog a rule answered"
-msgstr ""
+msgstr "규칙이 응답한 대화 상자"
 
+# AI Translated
 msgid "Request"
-msgstr ""
+msgstr "요청"
 
+# AI Translated
 msgid "Response"
-msgstr ""
+msgstr "응답"
 
+# AI Translated
 msgid "Copy request"
-msgstr ""
+msgstr "요청 복사"
 
+# AI Translated
 msgid "Copy response"
-msgstr ""
+msgstr "응답 복사"
 
+# AI Translated
 msgid "Copied"
-msgstr ""
+msgstr "복사됨"
 
+# AI Translated
 #. TRN Agent Activity pane: a call that has no response yet.
 msgid "Nothing yet."
-msgstr ""
+msgstr "아직 없습니다."
 
+# AI Translated
 #. TRN Agent Activity pane: a request or response left out for its size. %s is its size in bytes.
 #, c-format, boost-format
 msgid "Too large to show here (%s bytes)."
-msgstr ""
+msgstr "너무 커서 여기에 표시할 수 없습니다(%s바이트)."
 
+# AI Translated
 #. TRN Agent Activity pane, beside an agent's request. The first %s is the agent, such as "Claude Code"; the second the time.
 #, c-format, boost-format
 msgid "tools/call from %s at %s"
-msgstr ""
+msgstr "%s의 tools/call, %s"
 
+# AI Translated
 #. TRN Agent Activity pane, beside an agent's request sent through tool_call (keep both names). The first %s is the agent; the second the time.
 #, c-format, boost-format
 msgid "tools/call from %s through tool_call, at %s"
-msgstr ""
+msgstr "%s의 tools/call(tool_call 경유), %s"
 
+# AI Translated
 #. TRN Agent Activity pane, beside a step's request. %s is the title of the run that made it, such as "Run a replay".
 #, c-format, boost-format
 msgid "made by %s"
-msgstr ""
+msgstr "%s에서 생성"
 
+# AI Translated
 #. TRN Agent Activity pane, beside the code of a cell or console line. %s is the time.
 #, c-format, boost-format
 msgid "run in the Run Script panel at %s"
-msgstr ""
+msgstr "스크립트 실행 패널에서 실행, %s"
 
+# AI Translated
 #. TRN Agent Activity pane, beside a request. %s is the time.
 #, c-format, boost-format
 msgid "sent at %s"
-msgstr ""
+msgstr "%s에 전송"
 
+# AI Translated
 #. TRN Agent Activity pane, beside a response. %s is a duration.
 #, c-format, boost-format
 msgid "answered in %s"
-msgstr ""
+msgstr "%s 만에 응답"
 
+# AI Translated
 #. TRN Agent Activity pane, beside a response. The first %s is the job, such as "j4"; the second a duration.
 #, c-format, boost-format
 msgid "ran as job %s; finished after %s"
-msgstr ""
+msgstr "작업 %s(으)로 실행됨, %s 후 완료"
 
+# AI Translated
 #. TRN Agent Activity pane, while a call runs. %s is its job, such as "j4".
 #, c-format, boost-format
 msgid "running as job %s; no result yet"
-msgstr ""
+msgstr "작업 %s(으)로 실행 중, 아직 결과 없음"
 
+# AI Translated
 msgid "waiting for the reply"
-msgstr ""
+msgstr "응답 대기 중"
 
+# AI Translated
 #. TRN Agent Activity pane, beside a failed call's response. %s is a duration.
 #, c-format, boost-format
 msgid "failed after %s"
-msgstr ""
+msgstr "%s 후 실패"
 
+# AI Translated
 #. TRN Agent Activity pane: a dialog an auto-answer rule answered.
 msgid "Dialog"
-msgstr ""
+msgstr "대화 상자"
 
 msgid "Title"
 msgstr "제목"
@@ -5470,83 +5677,101 @@ msgstr "제목"
 msgid "Message"
 msgstr "메시지"
 
+# AI Translated
 #. TRN Agent Activity pane: the button an auto-answer rule pressed in a dialog.
 msgid "Pressed"
-msgstr ""
+msgstr "누른 버튼"
 
+# AI Translated
 #. TRN Agent Activity pane: the auto-answer rule that answered a dialog.
 msgid "Rule"
-msgstr ""
+msgstr "규칙"
 
+# AI Translated
 #. TRN Agent Activity pane, beside a rule. The first %s is the number of the call that set it; the second its title.
 #, c-format, boost-format
 msgid "set by call %s, %s"
-msgstr ""
+msgstr "호출 %s에서 설정, %s"
 
+# AI Translated
 msgid "Show that call"
-msgstr ""
+msgstr "해당 호출 보기"
 
+# AI Translated
 #. TRN Agent Activity pane, beside the rule that answered a dialog, when the call that set it isn't in the list.
 msgid "the call that set it isn't listed"
-msgstr ""
+msgstr "이 규칙을 설정한 호출이 목록에 없습니다"
 
+# AI Translated
 #. TRN Agent Activity pane: in place of a response that repeats an earlier call's result the pane can't mask.
 msgid "Can't be shown: it repeats a call whose record the pane no longer has."
-msgstr ""
+msgstr "표시할 수 없습니다: 창에 더 이상 기록이 없는 호출을 반복합니다."
 
+# AI Translated
 #. TRN Agent Activity pane: an AI agent whose name the app doesn't know.
 msgid "Agent"
-msgstr ""
+msgstr "에이전트"
 
 # AI Translated
 msgid "Run Script"
 msgstr "스크립트 실행"
 
+# AI Translated
 #. TRN Agent Activity pane: a replay or script OrcaSlicer was started with (--run).
 msgid "Command line"
-msgstr ""
+msgstr "명령줄"
 
+# AI Translated
 #. TRN Agent Activity pane: automation whose source the app doesn't know.
 msgid "Automation"
-msgstr ""
+msgstr "자동화"
 
+# AI Translated
 #. TRN Agent Activity pane: the title of a step where an auto-answer rule answered a dialog.
 msgid "Answered a dialog"
-msgstr ""
+msgstr "대화 상자에 응답함"
 
+# AI Translated
 msgid "Run all"
-msgstr ""
+msgstr "모두 실행"
 
+# AI Translated
 #. TRN Agent Activity pane: the title of a step where a person ran a line in the Run Script panel's console.
 msgid "Run a console line"
-msgstr ""
+msgstr "콘솔 줄 실행"
 
+# AI Translated
 #. TRN Agent Activity pane: the title of a step where a person ran a cell in the Run Script panel.
 msgid "Run a cell"
-msgstr ""
+msgstr "셀 실행"
 
+# AI Translated
 #. TRN Agent Activity pane: the cell a person ran. %1% is the script's file name, %2% the cell's number, %3% its title.
 #, boost-format
 msgid "%1%, cell %2%"
-msgstr ""
+msgstr "%1%, 셀 %2%"
 
+# AI Translated
 #, boost-format
 msgid "%1%, cell %2%: %3%"
-msgstr ""
+msgstr "%1%, 셀 %2%: %3%"
 
+# AI Translated
 #. TRN Agent Activity pane: why a replay failed. %1% is the number of the step that failed, %2% that step's
 #. error, in English.
 #, boost-format
 msgid "Step %1% failed"
-msgstr ""
+msgstr "%1%단계 실패"
 
+# AI Translated
 #, boost-format
 msgid "Step %1% failed: %2%"
-msgstr ""
+msgstr "%1%단계 실패: %2%"
 
+# AI Translated
 #. TRN Agent Activity pane: a replay failed without saying which step.
 msgid "The replay failed."
-msgstr ""
+msgstr "리플레이가 실패했습니다."
 
 msgid "AMS Materials Setting"
 msgstr "AMS 재료 설정"
@@ -6086,8 +6311,9 @@ msgstr "STL에서 모양 불러오기..."
 msgid "Settings"
 msgstr "설정"
 
+# AI Translated
 msgid "From asset pack..."
-msgstr ""
+msgstr "에셋 팩에서..."
 
 msgid "Remove"
 msgstr "제거"
@@ -6125,8 +6351,9 @@ msgstr "No installed printer asset pack has a bed model (.stl). Subscribe to a R
 msgid "No installed printer asset pack has a bed texture (.png or .svg). Subscribe to a Resource printer assets plugin on Orca Cloud first."
 msgstr "No installed printer asset pack has a bed texture (.png or .svg). Subscribe to a Resource printer assets plugin on Cloud first."
 
+# AI Translated
 msgid "From asset pack"
-msgstr ""
+msgstr "에셋 팩에서"
 
 msgid "Bed Shape"
 msgstr "베드 모양"
@@ -6361,8 +6588,9 @@ msgstr "'드문 채우기 밀도'가 0보다 크고 100% 미만인 '자이로이
 msgid "Select Gyroid infill with nonzero sparse infill density and disable adaptive density to use this setting."
 msgstr "이 설정을 사용하려면 '드문 채우기 밀도'가 0보다 큰 '자이로이드' 채우기를 선택하고 '적응형 밀도'를 비활성화하세요."
 
+# AI Translated
 msgid "Select the Grid, Triangles, Tri-hexagon, Cubic, Quarter Cubic, Adaptive Cubic or Support Cubic sparse infill pattern with nonzero sparse infill density to use this setting."
-msgstr ""
+msgstr "이 설정을 사용하려면 드문 채우기 패턴을 격자, 삼각형, 삼각-육각형, 정육면체, 쿼터 큐빅, 적응형 정육면체 또는 정육면체 서포트로 선택하고 '드문 채우기 밀도'를 0보다 크게 설정하세요."
 
 # AI Translated
 msgid "The selected sparse infill pattern does not support multiline infill."
@@ -6412,8 +6640,9 @@ msgstr "이 설정에는 '상단 표면 밀도'가 0보다 큰 상단 쉘이 필
 msgid "Set bottom shell layers above zero to use this setting."
 msgstr "이 설정을 사용하려면 '하단 쉘 레이어' 값을 0보다 크게 설정하세요."
 
+# AI Translated
 msgid "Use nonzero sparse infill density and an infill pattern, multiline and strategy setting that support infill smoothing."
-msgstr ""
+msgstr "이 설정을 사용하려면 '드문 채우기 밀도'를 0보다 크게 하고, 채우기 스무딩을 지원하는 채우기 패턴, 다중 선 및 전략 설정을 사용하세요."
 
 # AI Translated
 msgid "Set top surface expansion above zero to use this setting."
@@ -6447,11 +6676,13 @@ msgstr "'상단 쉘 두께'를 편집하려면 '나선형 꽃병 모드'를 비�
 msgid "Disable spiral vase mode and set bottom shell layers above zero to edit bottom shell thickness."
 msgstr "'하단 쉘 두께'를 편집하려면 '나선형 꽃병 모드'를 비활성화하고 '하단 쉘 레이어' 값을 0보다 크게 설정하세요."
 
+# AI Translated
 msgid "Disable volumetric speeds to use this setting."
-msgstr ""
+msgstr "이 설정을 사용하려면 '체적 압출 속도'를 비활성화하세요."
 
+# AI Translated
 msgid "Enable volumetric speeds to use this setting."
-msgstr ""
+msgstr "이 설정을 사용하려면 '체적 압출 속도'를 활성화하세요."
 
 # AI Translated
 msgid "Set default acceleration above zero to edit acceleration for individual extrusion roles."
@@ -6717,8 +6948,9 @@ msgstr "이 설정을 사용하려면 '툴 체인지 순서'를 '순환'으로 �
 msgid "Enable the prime tower and either disable purging in the prime tower or disable single extruder multimaterial mode."
 msgstr "프라임 타워를 활성화하고, '프라임 타워에서 플러시'를 비활성화하거나 단일 압출기 다중 재료 모드를 비활성화하세요."
 
+# AI Translated
 msgid "The Type 1 prime tower takes the prime volume from each filament, on its Multimaterial page."
-msgstr ""
+msgstr "유형 1 프라임 타워는 각 필라멘트의 '다중 재료' 페이지에 있는 프라임양을 사용합니다."
 
 # AI Translated
 msgid "Enable the prime tower to use this setting."
@@ -7361,8 +7593,9 @@ msgstr "잘못된 패턴입니다. N, N#K 또는 항목당 선택적 #K가 있�
 msgid "Invalid format. Expected vector format: \"%1%\""
 msgstr "잘못된 형식입니다. 필요한 벡터 형식: \"%1%\""
 
+# AI Translated
 msgid "The excluded bed area is invalid. It must be a simple, non-self-intersecting polygon."
-msgstr ""
+msgstr "베드 제외 구역이 올바르지 않습니다. 자기 교차가 없는 단순 다각형이어야 합니다."
 
 # AI Translated
 msgid "System agents"
@@ -7790,15 +8023,17 @@ msgstr "부드럽게"
 msgid "Keep min"
 msgstr "최소로 유지"
 
+# AI Translated
 #. TRN Variable layer height tool, checkbox shown with several objects selected: give each object its own
 #. layer heights instead of one profile they all share.
 msgid "Each object separately"
-msgstr ""
+msgstr "객체마다 개별 적용"
 
+# AI Translated
 #. TRN Variable layer height tool: each selected object has a layer height bar at the right edge of the 3D view.
 #. Painting over an object in the 3D view, or over its bar, edits the layer heights of that object.
 msgid "Paint over an object or its bar to edit its layers."
-msgstr ""
+msgstr "객체나 해당 막대 위를 칠해서 레이어를 편집하세요."
 
 msgid "Add detail"
 msgstr "세부정보 추가"
@@ -7815,12 +8050,14 @@ msgstr "스무딩"
 msgid "Increase/decrease edit area"
 msgstr "편집 영역 증가/감소"
 
+# AI Translated
 msgid "Increase/decrease edit area on the bar"
-msgstr ""
+msgstr "막대 위 편집 영역 증가/감소"
 
+# AI Translated
 #. TRN "Adaptive", "Smooth" and "Reset" are the buttons of the variable layer height tool.
 msgid "Variable layer height: only the three tallest selected objects have a bar. The others still take Adaptive, Smooth and Reset."
-msgstr ""
+msgstr "레이어 높이 가변: 선택한 객체 중 가장 높은 세 개에만 막대가 표시됩니다. 나머지 객체에도 적응형, 유연, 초기화가 적용됩니다."
 
 msgid "Sequence"
 msgstr "순서"
@@ -8013,8 +8250,9 @@ msgstr "오른쪽"
 msgid "Split to objects"
 msgstr "객체로 분할"
 
+# AI Translated
 msgid "Delete all"
-msgstr ""
+msgstr "모두 삭제"
 
 msgid "Undo"
 msgstr "실행 취소"
@@ -8123,19 +8361,23 @@ msgstr "레이블"
 msgid "Center of mass"
 msgstr "질량 중심"
 
+# AI Translated
 #. TRN View menu toggle: what the sliced preview draws while the camera or a slider is dragged.
 msgid "Solid model while dragging"
-msgstr ""
+msgstr "드래그 중 솔리드 모델"
 
+# AI Translated
 msgid "While you drag the camera or a preview slider, or zoom, the sliced objects are drawn as solid shapes. The full toolpaths return when you let go. A print made object by object, or one on a belt printer, keeps its full toolpaths."
-msgstr ""
+msgstr "카메라나 미리 보기 슬라이더를 드래그하거나 확대/축소하는 동안 슬라이스된 객체를 솔리드 형태로 그립니다. 손을 떼면 전체 툴 경로가 다시 표시됩니다. 객체별로 출력하거나 벨트 프린터로 출력하는 경우에는 전체 툴 경로가 유지됩니다."
 
+# AI Translated
 #. TRN View menu toggle: what the sliced preview draws while the camera or a slider is dragged.
 msgid "Shell only while dragging"
-msgstr ""
+msgstr "드래그 중 쉘만 표시"
 
+# AI Translated
 msgid "While you drag the camera or a preview slider, or zoom, the toolpaths are drawn without the infill hidden under the walls. The full toolpaths return when you let go."
-msgstr ""
+msgstr "카메라나 미리 보기 슬라이더를 드래그하거나 확대/축소하는 동안 벽 아래에 가려진 채우기를 빼고 툴 경로를 그립니다. 손을 떼면 전체 툴 경로가 다시 표시됩니다."
 
 # AI Translated
 msgid "Show raw G-code (belt only)"
@@ -8165,8 +8407,9 @@ msgstr "아이콘 마우스 가운데 클릭"
 msgid "Set viewing angle"
 msgstr "보기 각도 설정"
 
+# AI Translated
 msgid "Follow camera"
-msgstr ""
+msgstr "카메라 따라가기"
 
 msgid "Paint Toolbar"
 msgstr "칠하기 도구 모음"
@@ -8383,8 +8626,9 @@ msgstr "프린터"
 msgid "Project"
 msgstr "프로젝트"
 
+# AI Translated
 msgid "Models"
-msgstr ""
+msgstr "모델"
 
 msgid "Yes"
 msgstr "예"
@@ -8436,11 +8680,13 @@ msgstr "키보드 단축키 목록 표시"
 msgid "Setup Wizard"
 msgstr "설정 마법사"
 
+# AI Translated
 msgid "My printer is modified"
-msgstr ""
+msgstr "내 프린터를 개조함"
 
+# AI Translated
 msgid "Tell APslicer what you changed on your printer"
-msgstr ""
+msgstr "프린터에서 변경한 내용을 APslicer에 알립니다"
 
 msgid "Show Configuration Folder"
 msgstr "설정 폴더 열기"
@@ -8464,41 +8710,53 @@ msgstr "3D 장면 벤치마크"
 msgid "Measure how fast the 3D scene renders in Prepare and Preview"
 msgstr "준비 하기 및 미리 보기에서 3D 장면이 렌더링되는 속도를 측정합니다"
 
+# AI Translated
 msgid "Take Screenshot"
-msgstr ""
+msgstr "스크린샷 찍기"
 
+# AI Translated
 msgid "Save a picture of the main window"
-msgstr ""
+msgstr "메인 창의 사진을 저장합니다"
 
+# AI Translated
 msgid "Start Recording"
-msgstr ""
+msgstr "녹화 시작"
 
+# AI Translated
 msgid "Record a video of the main window"
-msgstr ""
+msgstr "메인 창의 동영상을 녹화합니다"
 
+# AI Translated
 msgid "Stop Recording"
-msgstr ""
+msgstr "녹화 중지"
 
+# AI Translated
 msgid "Stop the recording and save it"
-msgstr ""
+msgstr "녹화를 중지하고 저장합니다"
 
+# AI Translated
 msgid "Suggest an improvement to APslicer"
-msgstr ""
+msgstr "APslicer 개선 제안"
 
+# AI Translated
 msgid "Open the APslicer page where everyone can propose an idea, a change or a fix"
-msgstr ""
+msgstr "누구나 아이디어, 변경 사항 또는 수정 사항을 제안할 수 있는 APslicer 페이지를 엽니다"
 
+# AI Translated
 msgid "Ask for a missing printer"
-msgstr ""
+msgstr "없는 프린터 요청"
 
+# AI Translated
 msgid "Open the APslicer page to ask for a printer that is not in the list"
-msgstr ""
+msgstr "목록에 없는 프린터를 요청하는 APslicer 페이지를 엽니다"
 
+# AI Translated
 msgid "Report a problem"
-msgstr ""
+msgstr "문제 신고"
 
+# AI Translated
 msgid "Open the APslicer page to report a problem"
-msgstr ""
+msgstr "문제를 신고하는 APslicer 페이지를 엽니다"
 
 msgid "Show Tip of the Day"
 msgstr "오늘의 팁 표시"
@@ -8595,14 +8853,16 @@ msgstr "설정 가져오기"
 msgid "Load configs"
 msgstr "설정 불러오기"
 
+# AI Translated
 msgid "Restore printers, filaments, profiles and settings from a backup"
-msgstr ""
+msgstr "백업에서 프린터, 필라멘트, 프로필 및 설정을 복원합니다"
 
 msgid "Import"
 msgstr "가져오기"
 
+# AI Translated
 msgid "Save printers, filaments, profiles and settings in one file"
-msgstr ""
+msgstr "프린터, 필라멘트, 프로필 및 설정을 파일 하나에 저장합니다"
 
 msgid "Export all objects as one STL"
 msgstr "모든 객체를 하나의 STL로 내보내기"
@@ -8648,11 +8908,13 @@ msgstr "현재 설정을 파일로 내보내기"
 msgid "Export"
 msgstr "내보내기"
 
+# AI Translated
 msgid "Show or hide the Run Script panel"
-msgstr ""
+msgstr "스크립트 실행 패널 표시/숨기기"
 
+# AI Translated
 msgid "Open a replay file and replay its steps"
-msgstr ""
+msgstr "리플레이 파일을 열고 단계를 리플레이합니다"
 
 msgid "Quit"
 msgstr "종료"
@@ -8730,14 +8992,17 @@ msgstr "IDEX/IQEX 툴헤드 표시"
 msgid "Show the IDEX/IQEX toolhead representation around each active nozzle in the G-code preview."
 msgstr "G-code 미리보기에서 활성화된 각 노즐 주위에 IDEX/IQEX 툴헤드 형상을 표시합니다."
 
+# AI Translated
 msgid "Show or hide the Agent Activity pane, which lists what automation does in the app"
-msgstr ""
+msgstr "앱에서 자동화가 하는 작업을 나열하는 에이전트 활동 창을 표시하거나 숨깁니다"
 
+# AI Translated
 msgid "Customize Toolbar..."
-msgstr ""
+msgstr "도구 모음 사용자 정의..."
 
+# AI Translated
 msgid "Choose which toolbar icons are shown and in what order."
-msgstr ""
+msgstr "표시할 도구 모음 아이콘과 순서를 선택합니다."
 
 msgid "Reset Window Layout"
 msgstr "창 레이아웃 재설정"
@@ -8926,15 +9191,18 @@ msgstr "결과 내보내기"
 msgid "Select profile to load:"
 msgstr "불러올 사전설정 선택:"
 
+# AI Translated
 msgid "Config files (*.json;*.zip;*.orca_printer;*.orca_bundle;*.orca_filament;*.ini;*.curaprofile)|*.json;*.zip;*.orca_printer;*.orca_bundle;*.orca_filament;*.ini;*.curaprofile"
-msgstr ""
+msgstr "설정 파일 (*.json;*.zip;*.orca_printer;*.orca_bundle;*.orca_filament;*.ini;*.curaprofile)|*.json;*.zip;*.orca_printer;*.orca_bundle;*.orca_filament;*.ini;*.curaprofile"
 
+# AI Translated
 #, c-format, boost-format
 msgid "Settings converted from the other slicer: %d. Settings without an equivalent in APslicer, left out: %d. The original file is not changed."
-msgstr ""
+msgstr "다른 슬라이서에서 변환된 설정: %d개. APslicer에 해당 항목이 없어 제외된 설정: %d개. 원본 파일은 변경되지 않습니다."
 
+# AI Translated
 msgid "Import from another slicer"
-msgstr ""
+msgstr "다른 슬라이서에서 가져오기"
 
 #, c-format, boost-format
 msgid "There is %d config imported. (Only non-system and compatible configs)"
@@ -8948,10 +9216,11 @@ msgstr ""
 "\n"
 "힌트: 구성을 가져오기 전에 해당 프린터를 추가했는지 확인하세요."
 
+# AI Translated
 #, boost-format
 msgid "%1% setting came from another slicer: it was attached to the closest APslicer preset for your printer, all its values are kept."
 msgid_plural "%1% settings came from another slicer: they were attached to the closest APslicer preset for your printer, all their values are kept."
-msgstr[0] ""
+msgstr[0] "다른 슬라이서에서 가져온 설정 %1%개를 내 프린터에 가장 가까운 APslicer 사전 설정에 연결했으며, 모든 값이 유지됩니다."
 
 msgid "Import result"
 msgstr "결과 가져오기"
@@ -8962,8 +9231,9 @@ msgstr "파일이 없습니다"
 msgid "The project is no longer available."
 msgstr "프로젝트를 더 이상 사용할 수 없습니다."
 
+# AI Translated
 msgid "My printers"
-msgstr ""
+msgstr "내 프린터"
 
 # AI Translated
 msgid ""
@@ -8982,31 +9252,37 @@ msgstr ""
 msgid "Synchronization"
 msgstr "동기화"
 
+# AI Translated
 #. TRN %1% is the title of a command a person started, which ran on in the background.
 #, boost-format
 msgid "Finished: %1%"
-msgstr ""
+msgstr "완료: %1%"
 
+# AI Translated
 #. TRN %1% is the title of a command a person started, which runs on in the background.
 #, boost-format
 msgid "Started: %1%"
-msgstr ""
+msgstr "시작됨: %1%"
 
+# AI Translated
 msgid "Get app state"
-msgstr ""
+msgstr "앱 상태 가져오기"
 
+# AI Translated
 msgid "Wait for a condition"
-msgstr ""
+msgstr "조건 충족 대기"
 
+# AI Translated
 msgid "Read the log"
-msgstr ""
+msgstr "로그 읽기"
 
 # AI Translated
 msgid "Commands"
 msgstr "명령"
 
+# AI Translated
 msgid "Open a web page"
-msgstr ""
+msgstr "웹 페이지 열기"
 
 # AI Translated
 msgid "Open Wiki"
@@ -9020,29 +9296,37 @@ msgstr "YouTube 채널 열기"
 msgid "Install Plugin"
 msgstr "플러그인 설치"
 
+# AI Translated
 msgid "Read preferences"
-msgstr ""
+msgstr "기본 설정 읽기"
 
+# AI Translated
 msgid "Change preferences"
-msgstr ""
+msgstr "기본 설정 변경"
 
+# AI Translated
 msgid "Cancel a job"
-msgstr ""
+msgstr "작업 취소"
 
+# AI Translated
 msgid "List more tools"
-msgstr ""
+msgstr "추가 도구 나열"
 
+# AI Translated
 msgid "Describe a tool"
-msgstr ""
+msgstr "도구 설명 보기"
 
+# AI Translated
 msgid "Call a tool or plugin operation"
-msgstr ""
+msgstr "도구 또는 플러그인 작업 호출"
 
+# AI Translated
 msgid "List Speed Dial actions"
-msgstr ""
+msgstr "스피드 다이얼 동작 나열"
 
+# AI Translated
 msgid "Run a Speed Dial action"
-msgstr ""
+msgstr "스피드 다이얼 동작 실행"
 
 # AI Translated
 msgid "Axis"
@@ -9200,37 +9484,45 @@ msgstr "변수 '%s'을(를) 제거할 수 없습니다(피처 수식에서 아�
 msgid "Commit to Plate"
 msgstr "플레이트로 보내기"
 
+# AI Translated
 #. TRN Refusal of a Design tab tool picked for a selection its right-click menu item is greyed for (Constrain
 #. sketch with a face selected).
 msgid "This tool does not apply to what is selected"
-msgstr ""
+msgstr "이 도구는 선택한 항목에 적용되지 않습니다"
 
+# AI Translated
 #. TRN Refusal of a Design tab tool picked outside a sketch, when it is a sketch tool (a line, a rectangle).
 msgid "This tool works in a sketch: open a sketch first"
-msgstr ""
+msgstr "이 도구는 스케치에서 작동합니다. 먼저 스케치를 여세요"
 
+# AI Translated
 #. TRN Refusal of a Design tab tool picked while a sketch is open, when it works on the model (Extrude, Shell).
 msgid "This tool works on the model: finish or cancel the sketch first"
-msgstr ""
+msgstr "이 도구는 모델에서 작동합니다. 먼저 스케치를 완료하거나 취소하세요"
 
+# AI Translated
 #. TRN %1% is a filament slot number.
 #, boost-format
 msgid "Added filament slot %1%."
-msgstr ""
+msgstr "필라멘트 슬롯 %1%을(를) 추가했습니다."
 
+# AI Translated
 #. TRN %1% is a filament slot number.
 #, boost-format
 msgid "Deleted filament slot %1%."
-msgstr ""
+msgstr "필라멘트 슬롯 %1%을(를) 삭제했습니다."
 
+# AI Translated
 msgid "List the filaments"
-msgstr ""
+msgstr "필라멘트 나열"
 
+# AI Translated
 msgid "Add Filament Slot"
-msgstr ""
+msgstr "필라멘트 슬롯 추가"
 
+# AI Translated
 msgid "Delete Filament Slot"
-msgstr ""
+msgstr "필라멘트 슬롯 삭제"
 
 # AI Translated
 msgid "Add Mixed Filament"
@@ -9240,67 +9532,85 @@ msgstr "혼합 필라멘트 추가"
 msgid "Edit Mixed Filament"
 msgstr "혼합 필라멘트 편집"
 
+# AI Translated
 msgid "Set a filament's colour"
-msgstr ""
+msgstr "필라멘트 색상 설정"
 
+# AI Translated
 msgid "Set the flushing"
-msgstr ""
+msgstr "플러시 설정"
 
 # AI Translated
 msgid "Synchronize Filament List from AMS"
 msgstr "AMS에서 필라멘트 목록 동기화"
 
+# AI Translated
 msgid "Install system filaments"
-msgstr ""
+msgstr "시스템 필라멘트 설치"
 
+# AI Translated
 msgid "Uninstall system filaments"
-msgstr ""
+msgstr "시스템 필라멘트 제거"
 
+# AI Translated
 msgid "List the widgets"
-msgstr ""
+msgstr "위젯 나열"
 
+# AI Translated
 msgid "Click an element"
-msgstr ""
+msgstr "요소 클릭"
 
+# AI Translated
 msgid "Set a widget's value"
-msgstr ""
+msgstr "위젯 값 설정"
 
+# AI Translated
 msgid "Press keys"
-msgstr ""
+msgstr "키 누르기"
 
+# AI Translated
 msgid "Mouse gesture on a 3D view or page element"
-msgstr ""
+msgstr "3D 뷰 또는 페이지 요소에서 마우스 제스처"
 
+# AI Translated
 msgid "Load or save the open gizmo's SVG or texture file"
-msgstr ""
+msgstr "열린 변형도구의 SVG 또는 텍스처 파일 불러오기/저장"
 
+# AI Translated
 msgid "Answer a dialog"
-msgstr ""
+msgstr "대화 상자 응답"
 
+# AI Translated
 msgid "Answer dialogs automatically"
-msgstr ""
+msgstr "대화 상자 자동 응답"
 
+# AI Translated
 msgid "Run JavaScript in a web view"
-msgstr ""
+msgstr "웹 뷰에서 JavaScript 실행"
 
+# AI Translated
 msgid "Add a primitive"
-msgstr ""
+msgstr "기본 모델 추가"
 
+# AI Translated
 msgid "Add a handy model"
-msgstr ""
+msgstr "핸디 모델 추가"
 
+# AI Translated
 msgid "Delete objects"
-msgstr ""
+msgstr "객체 삭제"
 
 # AI Translated
 msgid "Delete All Objects"
 msgstr "모든 객체 삭제"
 
+# AI Translated
 msgid "Set the number of instances"
-msgstr ""
+msgstr "인스턴스 수 설정"
 
+# AI Translated
 msgid "Set Number of Instances"
-msgstr ""
+msgstr "인스턴스 수 설정"
 
 # AI Translated
 msgid "Increase Instances"
@@ -9310,8 +9620,9 @@ msgstr "인스턴스 늘리기"
 msgid "Decrease Instances"
 msgstr "인스턴스 줄이기"
 
+# AI Translated
 msgid "Split an object"
-msgstr ""
+msgstr "객체 분할"
 
 # AI Translated
 msgid "Split to Objects"
@@ -9321,27 +9632,33 @@ msgstr "객체로 분할"
 msgid "Split to Parts"
 msgstr "부품으로 분할"
 
+# AI Translated
 msgid "Order by Name"
-msgstr ""
+msgstr "이름순 정렬"
 
+# AI Translated
 msgid "Order by Filament"
-msgstr ""
+msgstr "필라멘트순 정렬"
 
+# AI Translated
 msgid "Order by Height"
-msgstr ""
+msgstr "높이순 정렬"
 
+# AI Translated
 msgid "Order by Size"
-msgstr ""
+msgstr "크기순 정렬"
 
+# AI Translated
 msgid "Order objects"
-msgstr ""
+msgstr "객체 정렬"
 
 # AI Translated
 msgid "Drop to Bed"
 msgstr "베드에 내려놓기"
 
+# AI Translated
 msgid "Mirror objects"
-msgstr ""
+msgstr "객체 반전"
 
 # AI Translated
 msgid "Mirror X"
@@ -9367,81 +9684,104 @@ msgstr "출력 가능 영역에 맞게 크기 조정"
 msgid "Auto-Orient"
 msgstr "자동 방향 지정"
 
+# AI Translated
 msgid "Change Type to Part"
-msgstr ""
+msgstr "유형을 부품으로 변경"
 
+# AI Translated
 msgid "Change Type to Negative Part"
-msgstr ""
+msgstr "유형을 비우기 부품으로 변경"
 
+# AI Translated
 msgid "Change Type to Modifier"
-msgstr ""
+msgstr "유형을 수정자로 변경"
 
+# AI Translated
 msgid "Change Type to Support Blocker"
-msgstr ""
+msgstr "유형을 서포트 차단기로 변경"
 
+# AI Translated
 msgid "Change Type to Support Enforcer"
-msgstr ""
+msgstr "유형을 서포트 강제기로 변경"
 
+# AI Translated
 msgid "Change Type to Precise Seam"
-msgstr ""
+msgstr "유형을 정밀 재봉선으로 변경"
 
+# AI Translated
 msgid "Change a part's type"
-msgstr ""
+msgstr "부품 유형 변경"
 
+# AI Translated
 msgid "Set printable"
-msgstr ""
+msgstr "출력 가능 설정"
 
+# AI Translated
 msgid "Set Auto Drop"
-msgstr ""
+msgstr "자동 내려놓기 설정"
 
+# AI Translated
 msgid "A cut needs its plane: give z or plane with keep, upper, lower or to_parts."
-msgstr ""
+msgstr "자르려면 절단면이 필요합니다: z 또는 plane을 keep, upper, lower 또는 to_parts와 함께 지정하세요."
 
+# AI Translated
 msgid "Laying an object on a face needs the face's direction: give normal with frame."
-msgstr ""
+msgstr "객체를 면 위에 놓으려면 면의 방향이 필요합니다: normal을 frame과 함께 지정하세요."
 
+# AI Translated
 msgid "List objects"
-msgstr ""
+msgstr "객체 나열"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: different string: no 'all' in the English
 msgid "Select objects"
-msgstr ""
+msgstr "객체 선택"
 
+# AI Translated
 msgid "Select All Objects"
-msgstr ""
+msgstr "모든 객체 선택"
 
+# AI Translated
 msgid "Move, rotate or scale an instance or a part"
-msgstr ""
+msgstr "인스턴스나 부품 이동, 회전 또는 크기 조정"
 
+# AI Translated
 msgid "Add a part or modifier to an object"
-msgstr ""
+msgstr "객체에 부품 또는 수정자 추가"
 
+# AI Translated
 msgid "Arrange objects or fill the bed"
-msgstr ""
+msgstr "객체 정렬 또는 베드 채우기"
 
 # AI Translated
 msgid "Auto-Arrange"
 msgstr "자동 정렬"
 
+# AI Translated
 msgid "Paint on an object"
-msgstr ""
+msgstr "객체에 칠하기"
 
 msgid "Mesh Boolean"
 msgstr "메시 합집합/차집합/교집합"
 
+# AI Translated
 msgid "Lay on face"
-msgstr ""
+msgstr "바닥면 선택"
 
 msgid "Brim ears"
 msgstr "브림 귀"
 
+# AI Translated
 msgid "Set height range modifiers"
-msgstr ""
+msgstr "높이 범위 수정자 설정"
 
+# AI Translated
 msgid "Set a variable layer height profile"
-msgstr ""
+msgstr "레이어 높이 가변 프로필 설정"
 
+# AI Translated
 msgid "Generate a calibration test"
-msgstr ""
+msgstr "교정 테스트 생성"
 
 msgid "Max Volumetric Speed Calibration"
 msgstr "최대 압출 속도 교정"
@@ -9474,14 +9814,17 @@ msgstr "입력 셰이핑 감쇠 교정"
 msgid "VFA Calibration"
 msgstr "VFA 교정"
 
+# AI Translated
 msgid "Read a plate's settings"
-msgstr ""
+msgstr "플레이트 설정 읽기"
 
+# AI Translated
 msgid "Change a plate's settings"
-msgstr ""
+msgstr "플레이트 설정 변경"
 
+# AI Translated
 msgid "List plates"
-msgstr ""
+msgstr "플레이트 나열"
 
 # AI Translated
 msgid "Add Plate"
@@ -9507,58 +9850,74 @@ msgstr "슬라이스 및 미리 보기"
 msgid "Slice & Export"
 msgstr "슬라이스 및 내보내기"
 
+# AI Translated
 msgid "Slice All Plates"
-msgstr ""
+msgstr "모든 플레이트 슬라이스"
 
+# AI Translated
 msgid "Set custom G-code at a layer"
-msgstr ""
+msgstr "레이어에 사용자 정의 G-code 설정"
 
+# AI Translated
 msgid "Get slice statistics"
-msgstr ""
+msgstr "슬라이스 통계 가져오기"
 
+# AI Translated
 msgid "List plugins"
-msgstr ""
+msgstr "플러그인 나열"
 
 # AI Translated
 msgid "Install Local Plugin"
 msgstr "로컬 플러그인 설치"
 
+# AI Translated
 msgid "Enable or disable a plugin"
-msgstr ""
+msgstr "플러그인 활성화 또는 비활성화"
 
+# AI Translated
 msgid "Reload a plugin"
-msgstr ""
+msgstr "플러그인 다시 불러오기"
 
+# AI Translated
 msgid "Uninstall a plugin"
-msgstr ""
+msgstr "플러그인 제거"
 
 # AI Translated
 msgid "Refresh Plugins"
 msgstr "플러그인 새로 고침"
 
+# AI Translated
 msgid "List presets"
-msgstr ""
+msgstr "사전 설정 나열"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: the similar string (Select a part) has another meaning
 msgid "Select a preset"
-msgstr ""
+msgstr "사전 설정 선택"
 
+# AI Translated
 msgid "Save a preset"
-msgstr ""
+msgstr "사전 설정 저장"
 
+# AI Translated
 msgid "Delete a preset"
-msgstr ""
+msgstr "사전 설정 삭제"
 
+# AI Translated
 msgid "List settings"
-msgstr ""
+msgstr "설정 나열"
 
+# AI Translated
 msgid "List settings pages"
-msgstr ""
+msgstr "설정 페이지 나열"
 
+# AI Translated
 msgid "Read settings"
-msgstr ""
+msgstr "설정 읽기"
 
+# AI Translated
 msgid "Change settings"
-msgstr ""
+msgstr "설정 변경"
 
 # AI Translated
 msgid "Mode: Simple"
@@ -9572,50 +9931,61 @@ msgstr "모드: 고급"
 msgid "Mode: Expert"
 msgstr "모드: 전문가"
 
+# AI Translated
 msgid "Set the settings mode"
-msgstr ""
+msgstr "설정 모드 지정"
 
 # AI Translated
 msgid "Toggle Developer Mode"
 msgstr "개발자 모드 전환"
 
+# AI Translated
 msgid "List printer models"
-msgstr ""
+msgstr "프린터 모델 나열"
 
+# AI Translated
 msgid "Install printer models"
-msgstr ""
+msgstr "프린터 모델 설치"
 
+# AI Translated
 msgid "Uninstall printer models"
-msgstr ""
+msgstr "프린터 모델 제거"
 
 # AI Translated
 msgid "Send G-code to printer host"
 msgstr "G-code를 프린터 호스트로 보내기"
 
+# AI Translated
 msgid "Test the print host"
-msgstr ""
+msgstr "출력 호스트 테스트"
 
+# AI Translated
 msgid "Printer status"
-msgstr ""
+msgstr "프린터 상태"
 
+# AI Translated
 msgid "Pause the print"
-msgstr ""
+msgstr "출력 일시 중지"
 
+# AI Translated
 msgid "Resume the print"
-msgstr ""
+msgstr "출력 재개"
 
+# AI Translated
 msgid "Stop the print"
-msgstr ""
+msgstr "출력 중지"
 
+# AI Translated
 msgid "Open a project"
-msgstr ""
+msgstr "프로젝트 열기"
 
 # AI Translated
 msgid "Load Project"
 msgstr "프로젝트 불러오기"
 
+# AI Translated
 msgid "Import models"
-msgstr ""
+msgstr "모델 가져오기"
 
 # AI Translated
 msgid "Save Project As"
@@ -9651,48 +10021,61 @@ msgstr "모든 객체를 여러 DRC로 내보내기"
 msgid "Export Toolpaths as OBJ"
 msgstr "툴 경로를 OBJ로 내보내기"
 
+# AI Translated
 msgid "Read the project's settings"
-msgstr ""
+msgstr "프로젝트 설정 읽기"
 
+# AI Translated
 msgid "Change the project's settings"
-msgstr ""
+msgstr "프로젝트 설정 변경"
 
+# AI Translated
 msgid "Take a screenshot"
-msgstr ""
+msgstr "스크린샷 찍기"
 
+# AI Translated
 msgid "Run a replay"
-msgstr ""
+msgstr "리플레이 실행"
 
+# AI Translated
 msgid "Export this session as a replay"
-msgstr ""
+msgstr "이 세션을 리플레이로 내보내기"
 
+# AI Translated
 msgid "Run a Python script"
-msgstr ""
+msgstr "Python 스크립트 실행"
 
+# AI Translated
 msgid "List the Python API"
-msgstr ""
+msgstr "Python API 나열"
 
+# AI Translated
 msgid "Describe a Python API entry"
-msgstr ""
+msgstr "Python API 항목 설명 보기"
 
+# AI Translated
 msgid "Encode a recording"
-msgstr ""
+msgstr "녹화 인코딩"
 
+# AI Translated
 msgid "The Design tab has no bed to fit the view to."
-msgstr ""
+msgstr "디자인 탭에는 화면을 맞출 베드가 없습니다."
 
+# AI Translated
 #. TRN %1% is the tab id the command was given, such as "preview".
 #, boost-format
 msgid "No tab has the id \"%1%\"."
-msgstr ""
+msgstr "ID가 \"%1%\"인 탭이 없습니다."
 
+# AI Translated
 #. TRN %1% is the id of the tab that could not be opened, such as "monitor".
 #, boost-format
 msgid "The \"%1%\" tab could not be opened."
-msgstr ""
+msgstr "\"%1%\" 탭을 열 수 없습니다."
 
+# AI Translated
 msgid "Set up the view"
-msgstr ""
+msgstr "화면 구성"
 
 # AI Translated
 msgid "View: Top"
@@ -9754,14 +10137,18 @@ msgstr "사전 설정 번들 열기"
 msgid "About OrcaSlicer"
 msgstr "APslicer 정보"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: no 'new' in this English
 msgid "Open a window"
-msgstr ""
+msgstr "창 열기"
 
+# AI Translated
 msgid "List the windows"
-msgstr ""
+msgstr "창 나열"
 
+# AI Translated
 msgid "Size, move or raise a window"
-msgstr ""
+msgstr "창 크기 조정, 이동 또는 앞으로 가져오기"
 
 msgid "Python scripts"
 msgstr ""

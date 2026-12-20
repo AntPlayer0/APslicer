@@ -34,6 +34,8 @@ public:
         m_supports->Append(_L("None"));
         m_supports->Append(_L("Support on build plate only"));
         m_supports->Append(_L("Everywhere"));
+        // le texte le plus long varie selon la langue : la liste suit la largeur du panneau sans l'élargir
+        m_supports->SetMinSize(wxSize(FromDIP(60), FromDIP(26)));
         grid->Add(m_supports, 1, wxEXPAND);
 
         grid->Add(new wxStaticText(this, wxID_ANY, _L("Infill:")), 0, wxALIGN_CENTER_VERTICAL);

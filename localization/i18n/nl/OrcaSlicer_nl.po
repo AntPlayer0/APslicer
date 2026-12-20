@@ -490,8 +490,9 @@ msgstr "Penseelgrootte"
 msgid "Smart fill angle"
 msgstr "Slim vullen hoek"
 
+# AI Translated
 msgid "Plane offset"
-msgstr ""
+msgstr "Vlakafstand"
 
 msgid "Gap area"
 msgstr "Gat gebied"
@@ -689,14 +690,16 @@ msgstr "Vage buitenkant schilderen verlaten"
 msgid "Paint-on fuzzy skin editing"
 msgstr "Geschilderde vage buitenkant bewerken"
 
+# AI Translated
 msgid "Painted modifier"
-msgstr ""
+msgstr "Geschilderde aanpasser"
 
 msgid "Modifier"
 msgstr "Aanpasser"
 
+# AI Translated
 msgid "New painted modifier"
-msgstr ""
+msgstr "Nieuwe geschilderde aanpasser"
 
 #. TRN - Input label. Be short as possible
 #. Size in emboss direction
@@ -704,31 +707,41 @@ msgstr ""
 msgid "Depth"
 msgstr "Diepte"
 
+# AI Translated
 msgid ""
 "How far the painted area reaches into the part, measured from the painted surface.\n"
 "0 reaches across the whole part, up to the nearest unpainted surface."
 msgstr ""
+"Hoe ver het geschilderde gebied in het onderdeel reikt, gemeten vanaf het beschilderde oppervlak.\n"
+"0 reikt door het hele onderdeel, tot aan het dichtstbijzijnde onbeschilderde oppervlak."
 
+# AI Translated
 msgid "The part this modifier was painted on has been removed."
-msgstr ""
+msgstr "Het onderdeel waarop deze aanpasser is geschilderd, is verwijderd."
 
+# AI Translated
 msgid "Paint the modifier area"
-msgstr ""
+msgstr "Gebied van de aanpasser schilderen"
 
+# AI Translated
 msgid "Erase the modifier area"
-msgstr ""
+msgstr "Gebied van de aanpasser wissen"
 
+# AI Translated
 msgid "Change painted modifier depth"
-msgstr ""
+msgstr "Diepte van geschilderde aanpasser wijzigen"
 
+# AI Translated
 msgid "Entering painted modifier"
-msgstr ""
+msgstr "Geschilderde aanpasser starten"
 
+# AI Translated
 msgid "Leaving painted modifier"
-msgstr ""
+msgstr "Geschilderde aanpasser verlaten"
 
+# AI Translated
 msgid "Painted modifier editing"
-msgstr ""
+msgstr "Geschilderde aanpasser bewerken"
 
 msgid "Move"
 msgstr "Verplaats"
@@ -758,9 +771,10 @@ msgstr "Verschalen"
 msgid "Error: Please close all toolbar menus first"
 msgstr "Fout: sluit eerst alle openstaande hulpmiddelmenu's"
 
+# AI Translated
 msgctxt "Paint stroke direction"
 msgid "Free"
-msgstr ""
+msgstr "Vrij"
 
 msgid "Vertical"
 msgstr "Verticaal"
@@ -768,41 +782,52 @@ msgstr "Verticaal"
 msgid "Horizontal"
 msgstr "Horizontaal"
 
+# AI Translated
 msgid "Free: paint in any direction."
-msgstr ""
+msgstr "Vrij: in elke richting schilderen."
 
+# AI Translated
 msgid "Vertical: keep the stroke on a vertical line."
-msgstr ""
+msgstr "Verticaal: de streek op een verticale lijn houden."
 
+# AI Translated
 msgid "Horizontal: keep the stroke on a horizontal line."
-msgstr ""
+msgstr "Horizontaal: de streek op een horizontale lijn houden."
 
+# AI Translated
 msgctxt "Fill mode"
 msgid "Connected"
-msgstr ""
+msgstr "Verbonden"
 
+# AI Translated
 msgctxt "Fill mode"
 msgid "Smart"
-msgstr ""
+msgstr "Slim"
 
+# AI Translated
 msgctxt "Fill mode"
 msgid "Planar"
-msgstr ""
+msgstr "Vlak"
 
+# AI Translated
 msgid "Connected: fill all connected faces with the same color as the clicked face, whatever the angle between them."
-msgstr ""
+msgstr "Verbonden: alle verbonden vlakken vullen met dezelfde kleur als het aangeklikte vlak, ongeacht de hoek ertussen."
 
+# AI Translated
 msgid "Smart: fill connected faces until the angle between them exceeds the threshold."
-msgstr ""
+msgstr "Slim: verbonden vlakken vullen tot de hoek ertussen de drempelwaarde overschrijdt."
 
+# AI Translated
 msgid "Planar: fill faces on the plane of the clicked face, or up to the plane offset away from it."
-msgstr ""
+msgstr "Vlak: vlakken in het vlak van het aangeklikte vlak vullen, of tot op de vlakafstand ervandaan."
 
+# AI Translated
 msgid "Include connected faces"
-msgstr ""
+msgstr "Verbonden vlakken meenemen"
 
+# AI Translated
 msgid "Fill only the parallel faces connected to the clicked face, together with the faces between them and the parallel faces they enclose."
-msgstr ""
+msgstr "Alleen de evenwijdige vlakken vullen die met het aangeklikte vlak verbonden zijn, samen met de vlakken ertussen en de evenwijdige vlakken die ze omsluiten."
 
 # AI Translated
 msgctxt "inches"
@@ -967,8 +992,9 @@ msgstr "Verplaats de selectie langs Z zodat het laagste punt het printbed raakt.
 msgid "Center"
 msgstr "Centreren"
 
+# AI Translated
 msgid "Move the selection in X and Y to the center of the current plate, even if it is on another plate."
-msgstr ""
+msgstr "De selectie in X en Y naar het midden van het huidige printbed verplaatsen, ook als deze op een ander printbed staat."
 
 # AI Translated
 msgid "Absolute"
@@ -1216,9 +1242,10 @@ msgstr "Na knippen"
 msgid "Cut to parts"
 msgstr "In delen knippen"
 
+# AI Translated
 #. TRN: Part assignments are the upper/lower cut groups changed by right-clicking parts.
 msgid "Reset the cutting plane, remove connectors, and clear part assignments."
-msgstr ""
+msgstr "Snijvlak terugzetten, verbindingen verwijderen en onderdeeltoewijzingen wissen."
 
 # AI Translated
 msgid "Reset Cut"
@@ -1731,23 +1758,28 @@ msgstr "Ruimte tussen regels herstellen"
 msgid "Distance between lines"
 msgstr "Afstand tussen regels"
 
+# AI Translated
 #. TRN - Tooltip of the Curve and Radius rows while they are disabled. "Per glyph" is the label of the checkbox above them.
 msgid "Curve does not apply to letters placed one by one (Per glyph)."
-msgstr ""
+msgstr "De kromming geldt niet voor letters die één voor één worden geplaatst (Per teken)."
 
+# AI Translated
 msgid "Bend the text along a circle. 0 keeps it straight, 100 closes it into a ring, negative values bend it the other way."
-msgstr ""
+msgstr "De tekst langs een cirkel buigen. 0 houdt hem recht, 100 sluit hem tot een ring, negatieve waarden buigen hem de andere kant op."
 
+# AI Translated
 msgid "Revert the curve."
-msgstr ""
+msgstr "Kromming terugzetten."
 
+# AI Translated
 msgid "The radius of that circle. A negative radius bends the text the other way."
-msgstr ""
+msgstr "De straal van die cirkel. Een negatieve straal buigt de tekst de andere kant op."
 
+# AI Translated
 #. TRN - %1% is a length with its unit, as "12.4 mm" or "0.49 in"
 #, boost-format
 msgid "The text does not fit on this circle. The smallest radius is %1%."
-msgstr ""
+msgstr "De tekst past niet op deze cirkel. De kleinste straal is %1%."
 
 # AI Translated
 msgid "Undo boldness"
@@ -1859,10 +1891,11 @@ msgstr "Tekenafstand"
 msgid "Line gap"
 msgstr "Regelafstand"
 
+# AI Translated
 #. TRN - Input label. Be short as possible
 #. How far the text is bent along a circle, from straight to a closed ring
 msgid "Curve"
-msgstr ""
+msgstr "Kromming"
 
 #. TRN - Input label. Be short as possible
 #. Radius of the circle the text is bent along
@@ -2443,15 +2476,18 @@ msgstr ""
 msgid "Open attachment"
 msgstr "Bijlage openen"
 
+# AI Translated
 msgid "Free and open-source slicer for every FDM 3D printer: more than 2,500 printers and their filaments, ready to use."
-msgstr ""
+msgstr "Gratis opensource-slicer voor elke FDM-3D-printer: meer dan 2.500 printers en hun filamenten, klaar voor gebruik."
 
+# AI Translated
 #, boost-format
 msgid "Based on %1%, itself based on Bambu Studio, PrusaSlicer and Slic3r by Alessandro Ranellucci and the RepRap community."
-msgstr ""
+msgstr "Gebaseerd op %1%, dat zelf gebaseerd is op Bambu Studio, PrusaSlicer en Slic3r van Alessandro Ranellucci en de RepRap-gemeenschap."
 
+# AI Translated
 msgid "Made by AntPlayer. Licensed under the GNU AGPLv3."
-msgstr ""
+msgstr "Gemaakt door AntPlayer. Gelicentieerd onder de GNU AGPLv3."
 
 msgid "Loading configuration"
 msgstr "Configuratie wordt geladen"
@@ -3066,8 +3102,9 @@ msgstr "Plug-in-terminal"
 msgid "Changing application language"
 msgstr "Taal van de applicatie wijzigen"
 
+# AI Translated
 msgid "Applying the colours"
-msgstr ""
+msgstr "Kleuren toepassen"
 
 msgid "The uploads are still ongoing"
 msgstr "De uploads zijn nog steeds bezig"
@@ -3085,45 +3122,59 @@ msgstr "Selecteer een G-code bestand:"
 msgid "Could not start URL download. Destination folder is not set. Please choose destination folder in Configuration Wizard."
 msgstr "Kan de URL-download niet starten. Er is geen doelmap ingesteld. Kies een doelmap in de configuratiewizard."
 
+# AI Translated
 msgid "Choose where to save the backup of your settings"
-msgstr ""
+msgstr "Kies waar de back-up van uw instellingen wordt opgeslagen"
 
+# AI Translated
 msgid "The backup could not be written in this folder."
-msgstr ""
+msgstr "De back-up kon niet in deze map worden opgeslagen."
 
+# AI Translated
 msgid "Back up my settings"
-msgstr ""
+msgstr "Mijn instellingen back-uppen"
 
+# AI Translated
 #. TRN %1% is the full path of the backup file.
 #, boost-format
 msgid ""
 "Your settings are saved in:\n"
 "%1%"
 msgstr ""
+"Uw instellingen zijn opgeslagen in:\n"
+"%1%"
 
+# AI Translated
 msgid "Do you want to save a backup of your printers, filaments, profiles and settings before updating? If something goes wrong, you can restore them with File > Import > Restore my settings."
-msgstr ""
+msgstr "Wilt u vóór het bijwerken een back-up maken van uw printers, filamenten, profielen en instellingen? Als er iets misgaat, kunt u ze terugzetten via Bestand > Importeren > Mijn instellingen herstellen."
 
+# AI Translated
 msgid "Back up"
-msgstr ""
+msgstr "Back-up maken"
 
+# AI Translated
 msgid "Update without backup"
-msgstr ""
+msgstr "Bijwerken zonder back-up"
 
+# AI Translated
 msgid "Choose a backup of your settings"
-msgstr ""
+msgstr "Kies een back-up van uw instellingen"
 
+# AI Translated
 msgid "Your current printers, filaments, profiles and settings will be replaced by the backup. Continue?"
-msgstr ""
+msgstr "Uw huidige printers, filamenten, profielen en instellingen worden vervangen door de back-up. Doorgaan?"
 
+# AI Translated
 msgid "Restore my settings"
-msgstr ""
+msgstr "Mijn instellingen herstellen"
 
+# AI Translated
 msgid "The backup could not be restored."
-msgstr ""
+msgstr "De back-up kon niet worden hersteld."
 
+# AI Translated
 msgid "Your settings are restored. APslicer will now close: start it again to use them."
-msgstr ""
+msgstr "Uw instellingen zijn hersteld. APslicer wordt nu gesloten: start het opnieuw om ze te gebruiken."
 
 msgid "Import File"
 msgstr "Importeer bestand"
@@ -3231,8 +3282,9 @@ msgstr "Ondersteuning toevoegen"
 msgid "Add Precise Seam"
 msgstr "Precieze naad toevoegen"
 
+# AI Translated
 msgid "Add Painted Modifier"
-msgstr ""
+msgstr "Geschilderde aanpasser toevoegen"
 
 # AI Translated
 msgid "Add text"
@@ -3340,8 +3392,9 @@ msgstr "Suggestie"
 msgid "Text"
 msgstr "Tekst"
 
+# AI Translated
 msgid "Add a modifier whose shape is painted on the part"
-msgstr ""
+msgstr "Een aanpasser toevoegen waarvan de vorm op het onderdeel wordt geschilderd"
 
 msgid "Height Range Modifier"
 msgstr "Hoogtebereikaanpasser"
@@ -3614,14 +3667,17 @@ msgstr "Automatisch oriënteren van het object om de printkwaliteit te verbetere
 msgid "Paste Process Settings"
 msgstr "Procesinstellingen plakken"
 
+# AI Translated
 msgid "Edit Painting"
-msgstr ""
+msgstr "Schildering bewerken"
 
+# AI Translated
 msgid "Paint the area of the selected painted modifier"
-msgstr ""
+msgstr "Het gebied van de geselecteerde geschilderde aanpasser schilderen"
 
+# AI Translated
 msgid "Delete the selected painted modifier"
-msgstr ""
+msgstr "Geselecteerde geschilderde aanpasser verwijderen"
 
 msgid "Edit"
 msgstr "Bewerken"
@@ -3713,14 +3769,16 @@ msgstr "Klembord plakken"
 msgid "Add plate"
 msgstr "Printbed toevoegen"
 
+# AI Translated
 msgid "Add a new empty plate"
-msgstr ""
+msgstr "Een nieuw leeg printbed toevoegen"
 
 msgid "Slice plate"
 msgstr "Slice printbed"
 
+# AI Translated
 msgid "Slice the current plate"
-msgstr ""
+msgstr "Het huidige printbed slicen"
 
 msgid "Print settings"
 msgstr "Print instellingen"
@@ -4088,12 +4146,14 @@ msgstr "Als het eerste geselecteerde item een object is, dient het tweede item o
 msgid "If the first selected item is a part, the second should be a part in the same object."
 msgstr "Als het eerst geselecteerde item een onderdeel is, moet het tweede een onderdeel van hetzelfde object zijn."
 
+# AI Translated
 #, boost-format
 msgid "Painted modifier %1%"
-msgstr ""
+msgstr "Geschilderde aanpasser %1%"
 
+# AI Translated
 msgid "Add painted modifier"
-msgstr ""
+msgstr "Geschilderde aanpasser toevoegen"
 
 msgid "The type of the last solid object part cannot be changed."
 msgstr "Het type van het laatste solide object onderdeel kan niet worden veranderd."
@@ -4105,8 +4165,9 @@ msgstr "Type:"
 msgid "Choose part type"
 msgstr "Kies het onderdeel type"
 
+# AI Translated
 msgid "A text or SVG part can only be a part, a negative part or a modifier."
-msgstr ""
+msgstr "Een tekst- of SVG-onderdeel kan alleen een onderdeel, een negatief onderdeel of een aanpasser zijn."
 
 # AI Translated
 msgid "Instances to Separated Objects"
@@ -4152,28 +4213,33 @@ msgstr "De mesh van onderdeel \"%s\" bevat fouten. Repareer deze eerst."
 msgid "Change Filaments"
 msgstr "Filamenten wijzigen"
 
+# AI Translated
 msgid "The project has no objects."
-msgstr ""
+msgstr "Het project bevat geen objecten."
 
+# AI Translated
 #. TRN %1% is the object index asked for, %2% the last object's.
 #, boost-format
 msgid "Object %1% does not exist: the project has objects 0 to %2%."
-msgstr ""
+msgstr "Object %1% bestaat niet: het project heeft de objecten 0 tot en met %2%."
 
+# AI Translated
 #. TRN %1% is an object's index, %2% a plate's.
 #, boost-format
 msgid "Object %1% is not on plate %2%."
-msgstr ""
+msgstr "Object %1% staat niet op printbed %2%."
 
+# AI Translated
 #. TRN %1% is an object's index.
 #, boost-format
 msgid "The order names object %1% twice."
-msgstr ""
+msgstr "De volgorde noemt object %1% twee keer."
 
+# AI Translated
 #. TRN %1% is a plate's index, %2% the indices of the objects left out, separated by commas.
 #, boost-format
 msgid "The order leaves out objects of plate %1%: %2%. Name each of its objects once."
-msgstr ""
+msgstr "De volgorde laat objecten van printbed %1% weg: %2%. Noem elk object ervan precies één keer."
 
 msgid "Additional process preset"
 msgstr "Extra procesvoorinstelling"
@@ -4662,11 +4728,13 @@ msgstr "Ontwikkelmodus"
 msgid "Launch troubleshoot center"
 msgstr "Probleemoplossingscentrum openen"
 
+# AI Translated
 msgid "Simple"
-msgstr ""
+msgstr "Eenvoudig"
 
+# AI Translated
 msgid "Expert"
-msgstr ""
+msgstr "Expert"
 
 # AI Translated
 msgid "Set nozzle count"
@@ -5165,9 +5233,10 @@ msgstr "Over %s"
 msgid "Build %s"
 msgstr "Build %s"
 
+# AI Translated
 #, boost-format
 msgid "APslicer is based on %1%, a free and open-source slicer. Thanks to its authors and contributors."
-msgstr ""
+msgstr "APslicer is gebaseerd op %1%, een gratis opensource-slicer. Dank aan de makers en bijdragers ervan."
 
 # AI Translated
 msgid "Open-source slicing stands on a tradition of collaboration and attribution. Slic3r, created by Alessandro Ranellucci and the RepRap community, laid the foundation. PrusaSlicer by Prusa Research built on that work, Bambu Studio forked from PrusaSlicer, and SuperSlicer extended it with community-driven enhancements. Each project carried the work of its predecessors forward, crediting those who came before."
@@ -5181,8 +5250,9 @@ msgstr "APslicer begon in diezelfde geest en putte uit PrusaSlicer, BambuStudio,
 msgid "Today, OrcaSlicer is the most widely used and actively developed open-source slicer in the 3D printing community. Many of its innovations have been adopted by other slicers, making it a driving force for the entire industry."
 msgstr "Vandaag de dag is APslicer de meest gebruikte en actiefst ontwikkelde open-source slicer in de 3D-printgemeenschap. Veel van zijn innovaties zijn overgenomen door andere slicers, waardoor het een drijvende kracht is voor de hele branche."
 
+# AI Translated
 msgid "Follow APslicer and its creator AntPlayer:"
-msgstr ""
+msgstr "Volg APslicer en de maker ervan, AntPlayer:"
 
 # AI Translated
 msgid "Copyright(C) 2026 OrcaSlicer Pte Ltd All Rights Reserved"
@@ -5223,219 +5293,274 @@ msgstr "Apparaat (Web)"
 msgid "Multi-device"
 msgstr "Meerdere apparaten"
 
+# AI Translated
 msgid "Replay files"
-msgstr ""
+msgstr "Replaybestanden"
 
+# AI Translated
 msgid "All files"
-msgstr ""
+msgstr "Alle bestanden"
 
+# AI Translated
 msgid "Current plate"
-msgstr ""
+msgstr "Huidig printbed"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Glossary Plate = Printbed, matching 'Huidig printbed' and 'Printbed %1%' in the same list.
 msgid "All plates"
-msgstr ""
+msgstr "Alle printbedden"
 
+# AI Translated
 #. TRN %1% is a plate number, counted from 1.
 #, boost-format
 msgid "Plate %1%"
-msgstr ""
+msgstr "Printbed %1%"
 
+# AI Translated
 #. TRN A step that runs another replay; %1% is how many steps that replay has.
 #, boost-format
 msgid "A replay of %1% step"
 msgid_plural "A replay of %1% steps"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Een replay van %1% stap"
+msgstr[1] "Een replay van %1% stappen"
 
+# AI Translated
 #, boost-format
 msgid "Checks that %1% is %2%."
-msgstr ""
+msgstr "Controleert of %1% gelijk is aan %2%."
 
+# AI Translated
 #, boost-format
 msgid "Checks that %1% is not %2%."
-msgstr ""
+msgstr "Controleert of %1% niet gelijk is aan %2%."
 
+# AI Translated
 #, boost-format
 msgid "Checks that %1% is more than %2%."
-msgstr ""
+msgstr "Controleert of %1% groter is dan %2%."
 
+# AI Translated
 #, boost-format
 msgid "Checks that %1% is at least %2%."
-msgstr ""
+msgstr "Controleert of %1% minstens %2% is."
 
+# AI Translated
 #, boost-format
 msgid "Checks that %1% is less than %2%."
-msgstr ""
+msgstr "Controleert of %1% kleiner is dan %2%."
 
+# AI Translated
 #, boost-format
 msgid "Checks that %1% is at most %2%."
-msgstr ""
+msgstr "Controleert of %1% hoogstens %2% is."
 
+# AI Translated
 #, boost-format
 msgid "Checks that %1% contains %2%."
-msgstr ""
+msgstr "Controleert of %1% %2% bevat."
 
+# AI Translated
 #, boost-format
 msgid "Checks that %1% matches %2%."
-msgstr ""
+msgstr "Controleert of %1% overeenkomt met %2%."
 
+# AI Translated
 #, boost-format
 msgid "Checks that %1% is missing."
-msgstr ""
+msgstr "Controleert of %1% ontbreekt."
 
+# AI Translated
 #, boost-format
 msgid "Checks that %1% is there."
-msgstr ""
+msgstr "Controleert of %1% aanwezig is."
 
+# AI Translated
 #, boost-format
 msgid "Checks that %1% is not empty."
-msgstr ""
+msgstr "Controleert of %1% niet leeg is."
 
+# AI Translated
 #, boost-format
 msgid "Checks that %1% is empty."
-msgstr ""
+msgstr "Controleert of %1% leeg is."
 
+# AI Translated
 #, boost-format
 msgid "The step finished, but %1% was missing."
-msgstr ""
+msgstr "De stap is voltooid, maar %1% ontbrak."
 
+# AI Translated
 #, boost-format
 msgid "The step finished, but %1% was there, which the replay did not expect."
-msgstr ""
+msgstr "De stap is voltooid, maar %1% was aanwezig, wat de replay niet verwachtte."
 
+# AI Translated
 #, boost-format
 msgid "The step finished, but %1% was %2%, not %3%."
-msgstr ""
+msgstr "De stap is voltooid, maar %1% was %2% in plaats van %3%."
 
+# AI Translated
 #, boost-format
 msgid "The step finished, but %1% was %2%, which the replay did not expect."
-msgstr ""
+msgstr "De stap is voltooid, maar %1% was %2%, wat de replay niet verwachtte."
 
+# AI Translated
 #, boost-format
 msgid "The step finished, but %1% was %2%, not more than %3%."
-msgstr ""
+msgstr "De stap is voltooid, maar %1% was %2%, niet groter dan %3%."
 
+# AI Translated
 #, boost-format
 msgid "The step finished, but %1% was %2%, not at least %3%."
-msgstr ""
+msgstr "De stap is voltooid, maar %1% was %2%, niet minstens %3%."
 
+# AI Translated
 #, boost-format
 msgid "The step finished, but %1% was %2%, not less than %3%."
-msgstr ""
+msgstr "De stap is voltooid, maar %1% was %2%, niet kleiner dan %3%."
 
+# AI Translated
 #, boost-format
 msgid "The step finished, but %1% was %2%, not at most %3%."
-msgstr ""
+msgstr "De stap is voltooid, maar %1% was %2%, niet hoogstens %3%."
 
+# AI Translated
 #, boost-format
 msgid "The step finished, but %1% was %2%, which does not contain %3%."
-msgstr ""
+msgstr "De stap is voltooid, maar %1% was %2%, wat %3% niet bevat."
 
+# AI Translated
 #, boost-format
 msgid "The step finished, but %1% was %2%, which does not match %3%."
-msgstr ""
+msgstr "De stap is voltooid, maar %1% was %2%, wat niet overeenkomt met %3%."
 
+# AI Translated
 #, boost-format
 msgid "The step finished, but %1% was %2%, not empty."
-msgstr ""
+msgstr "De stap is voltooid, maar %1% was %2%, niet leeg."
 
+# AI Translated
 #, boost-format
 msgid "The step finished, but %1% was empty."
-msgstr ""
+msgstr "De stap is voltooid, maar %1% was leeg."
 
+# AI Translated
 msgid "Writes a file"
-msgstr ""
+msgstr "Schrijft een bestand"
 
+# AI Translated
 msgid "Changes presets"
-msgstr ""
+msgstr "Wijzigt voorinstellingen"
 
+# AI Translated
 msgid "Replaces the project"
-msgstr ""
+msgstr "Vervangt het project"
 
+# AI Translated
 msgid "Sends to a printer"
-msgstr ""
+msgstr "Stuurt naar een printer"
 
+# AI Translated
 msgid "Can run a program"
-msgstr ""
+msgstr "Kan een programma uitvoeren"
 
+# AI Translated
 msgid "The script was stopped."
-msgstr ""
+msgstr "Het script is gestopt."
 
+# AI Translated
 msgid "The script ran out of time."
-msgstr ""
+msgstr "Het script heeft de tijdslimiet overschreden."
 
 msgid "Python is not available in this OrcaSlicer."
 msgstr "Python is not available in this APslicer."
 
+# AI Translated
 msgid "The script could not run."
-msgstr ""
+msgstr "Het script kon niet worden uitgevoerd."
 
+# AI Translated
 msgid "The script raised an exception."
-msgstr ""
+msgstr "Het script heeft een uitzondering opgeworpen."
 
+# AI Translated
 msgid "Action Replay"
-msgstr ""
+msgstr "Actiereplay"
 
+# AI Translated
 msgid "Open replay…"
-msgstr ""
+msgstr "Replay openen…"
 
 msgid "Save"
 msgstr "Bewaar"
 
+# AI Translated
 #. TRN Saves a new replay file: the button opens a file dialog.
 msgid "Save…"
-msgstr ""
+msgstr "Opslaan…"
 
+# AI Translated
 msgid "Save as…"
-msgstr ""
+msgstr "Opslaan als…"
 
+# AI Translated
 #. TRN Shown for a moment after a replay file is saved.
 msgid "Saved"
-msgstr ""
+msgstr "Opgeslagen"
 
+# AI Translated
 msgid "(edited)"
-msgstr ""
+msgstr "(bewerkt)"
 
+# AI Translated
 #. TRN The name a new replay starts with, in the editor of the Action Replay window.
 msgid "Untitled replay"
-msgstr ""
+msgstr "Naamloze replay"
 
 # AI Translated
 msgid "Steps"
 msgstr "Stappen"
 
+# AI Translated
 msgid "Steps appear here as you write them."
-msgstr ""
+msgstr "Stappen verschijnen hier terwijl u ze schrijft."
 
+# AI Translated
 msgid "Replay file"
-msgstr ""
+msgstr "Replaybestand"
 
+# AI Translated
 msgid "Write a replay here, or open one."
-msgstr ""
+msgstr "Schrijf hier een replay of open er een."
 
 #. TRN The first comment line a new replay starts with. MCP is the protocol AI agents use to drive OrcaSlicer.
 msgid "A replay file runs OrcaSlicer's tools in order, the way an AI agent does through MCP."
 msgstr "A replay file runs APslicer's tools in order, the way an AI agent does through MCP."
 
+# AI Translated
 #. TRN A comment line a new replay starts with. "tool", "args" and "expect" are the file's keys and stay in English.
 msgid "Each step names a \"tool\" and its \"args\"; \"expect\" checks the result before the next step."
-msgstr ""
+msgstr "Elke stap noemt een \"tool\" en de bijbehorende \"args\"; \"expect\" controleert het resultaat vóór de volgende stap."
 
+# AI Translated
 #. TRN %s is the placeholder ${out_dir}, written as is in the replay file.
 #, c-format, boost-format
 msgid "%s is this run's output folder."
-msgstr ""
+msgstr "%s is de uitvoermap van deze run."
 
+# AI Translated
 #. TRN The first %s is a key such as Ctrl+Space, the second one such as Ctrl+Enter.
 #, c-format, boost-format
 msgid "%s shows suggestions, %s replays the file."
-msgstr ""
+msgstr "%s toont suggesties, %s speelt het bestand af."
 
+# AI Translated
 msgid "Replay"
-msgstr ""
+msgstr "Afspelen"
 
+# AI Translated
 msgid "Replay again"
-msgstr ""
+msgstr "Opnieuw afspelen"
 
 msgid "Stop"
 msgstr "Stoppen"
@@ -5443,44 +5568,53 @@ msgstr "Stoppen"
 msgid "Close"
 msgstr "Sluiten"
 
+# AI Translated
 msgid "Open output folder"
-msgstr ""
+msgstr "Uitvoermap openen"
 
+# AI Translated
 msgid "Run this step"
-msgstr ""
+msgstr "Deze stap uitvoeren"
 
+# AI Translated
 msgid "Show raw result"
-msgstr ""
+msgstr "Ruw resultaat tonen"
 
+# AI Translated
 msgid "Hide raw result"
-msgstr ""
+msgstr "Ruw resultaat verbergen"
 
 # AI Translated
 msgid "Show in folder"
 msgstr "Weergeven in map"
 
+# AI Translated
 msgid "Skipped"
-msgstr ""
+msgstr "Overgeslagen"
 
+# AI Translated
 msgid "Checks the result"
-msgstr ""
+msgstr "Controleert het resultaat"
 
+# AI Translated
 #. TRN A duration; %s is a number of seconds such as 0.8.
 #. TRN A duration under a minute. %s is the seconds, with one decimal under ten.
 #. TRN A duration; %s is a number of seconds such as 0.8.
 #, c-format, boost-format
 msgid "%s s"
-msgstr ""
+msgstr "%s s"
 
+# AI Translated
 #. TRN %s is the number of the step that is running.
 #, c-format, boost-format
 msgid "Running step %s"
-msgstr ""
+msgstr "Stap %s wordt uitgevoerd"
 
+# AI Translated
 #. TRN The first %s is the number of the step that is running, the second how many steps there are.
 #, c-format, boost-format
 msgid "Running step %s of %s"
-msgstr ""
+msgstr "Stap %s van %s wordt uitgevoerd"
 
 msgid "Don't use OrcaSlicer until the replay finishes."
 msgstr "Don't use APslicer until the replay finishes."
@@ -5488,23 +5622,28 @@ msgstr "Don't use APslicer until the replay finishes."
 msgid "OrcaSlicer is still starting…"
 msgstr "APslicer is still starting…"
 
+# AI Translated
 msgid "Open a replay file"
-msgstr ""
+msgstr "Een replaybestand openen"
 
+# AI Translated
 #, boost-format
 msgid "Can't read %1%."
-msgstr ""
+msgstr "Kan %1% niet lezen."
 
+# AI Translated
 #. TRN %1% is a file name.
 #, boost-format
 msgid "%1% is a Python script. Python scripts run in the Run Script panel."
-msgstr ""
+msgstr "%1% is een Python-script. Python-scripts worden uitgevoerd in het paneel ‘Script uitvoeren’."
 
+# AI Translated
 msgid "Open in Run Script"
-msgstr ""
+msgstr "Openen in ‘Script uitvoeren’"
 
+# AI Translated
 msgid "Save the replay file"
-msgstr ""
+msgstr "Replaybestand opslaan"
 
 # AI Translated
 #, c-format, boost-format
@@ -5518,15 +5657,20 @@ msgstr ""
 msgid "Confirm Save As"
 msgstr "Opslaan als bevestigen"
 
+# AI Translated
 #, boost-format
 msgid "Can't save %1%."
-msgstr ""
+msgstr "Kan %1% niet opslaan."
 
+# AI Translated
 msgid ""
 "Save this replay file?\n"
 "If you don't, your changes are lost."
 msgstr ""
+"Dit replaybestand opslaan?\n"
+"Anders gaan uw wijzigingen verloren."
 
+# AI Translated
 #. TRN %1% is a replay file's name.
 #. TRN %1% is a script's file name.
 #, boost-format
@@ -5534,6 +5678,8 @@ msgid ""
 "Save the changes to %1%?\n"
 "If you don't, your changes are lost."
 msgstr ""
+"Wijzigingen in %1% opslaan?\n"
+"Anders gaan uw wijzigingen verloren."
 
 msgid "Don't save"
 msgstr "Niet opslaan"
@@ -5546,265 +5692,326 @@ msgstr "Replays can't run while APslicer is starting or closing."
 msgid "Step %1% uses a tool this version of OrcaSlicer doesn't have: %2%"
 msgstr "Step %1% uses a tool this version of APslicer doesn't have: %2%"
 
+# AI Translated
 #, boost-format
 msgid "%1% step"
 msgid_plural "%1% steps"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1% stap"
+msgstr[1] "%1% stappen"
 
+# AI Translated
 msgid "The replay could not run."
-msgstr ""
+msgstr "De replay kon niet worden uitgevoerd."
 
+# AI Translated
 msgid "This replay replaces the current project, which has unsaved changes. Save them before replaying it?"
-msgstr ""
+msgstr "Deze replay vervangt het huidige project, dat niet-opgeslagen wijzigingen heeft. Wilt u ze opslaan voordat u de replay afspeelt?"
 
+# AI Translated
 #. TRN %1% is the step the run stopped at, %2% how many steps the replay has.
 msgid "Stopped."
-msgstr ""
+msgstr "Gestopt."
 
+# AI Translated
 #, boost-format
 msgid "The step didn't finish within %1% second."
 msgid_plural "The step didn't finish within %1% seconds."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "De stap is niet binnen %1% seconde voltooid."
+msgstr[1] "De stap is niet binnen %1% seconden voltooid."
 
+# AI Translated
 msgid "The step's result was not what the replay expected."
-msgstr ""
+msgstr "Het resultaat van de stap was niet wat de replay verwachtte."
 
+# AI Translated
 msgid "The replay's check of this step's result isn't valid."
-msgstr ""
+msgstr "De controle van de replay op het resultaat van deze stap is ongeldig."
 
+# AI Translated
 #. TRN %1% is a placeholder such as ${vars.model} that the replay uses.
 #, boost-format
 msgid "The replay refers to %1%, which has no value."
-msgstr ""
+msgstr "De replay verwijst naar %1%, dat geen waarde heeft."
 
+# AI Translated
 #. TRN %1% is the number of the step that saves the job this step needs.
 #, boost-format
 msgid "This step needs the job saved by step %1%. Run that step first."
-msgstr ""
+msgstr "Deze stap heeft de taak nodig die door stap %1% is opgeslagen. Voer eerst die stap uit."
 
+# AI Translated
 msgid "This step needs a job that no step of this replay saves."
-msgstr ""
+msgstr "Deze stap heeft een taak nodig die geen enkele stap van deze replay opslaat."
 
+# AI Translated
 msgid "This step failed."
-msgstr ""
+msgstr "Deze stap is mislukt."
 
+# AI Translated
 #. TRN %1% is how many more lines of a script's output there are.
 #, boost-format
 msgid "(%1% more line)"
 msgid_plural "(%1% more lines)"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "(nog %1% regel)"
+msgstr[1] "(nog %1% regels)"
 
+# AI Translated
 #. TRN %1% is the value a Python script returned, as JSON.
 #, boost-format
 msgid "Result: %1%"
-msgstr ""
+msgstr "Resultaat: %1%"
 
+# AI Translated
 #, boost-format
 msgid "%1% object"
 msgid_plural "%1% objects"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1% object"
+msgstr[1] "%1% objecten"
 
+# AI Translated
 #, boost-format
 msgid "%1% plate sliced"
 msgid_plural "%1% plates sliced"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1% printbed gesliced"
+msgstr[1] "%1% printbedden gesliced"
 
+# AI Translated
 #, boost-format
 msgid "%1% plate did not slice"
 msgid_plural "%1% plates did not slice"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1% printbed kon niet worden gesliced"
+msgstr[1] "%1% printbedden konden niet worden gesliced"
 
+# AI Translated
 #. TRN %1% is the number of the step of the nested replay that failed.
 #, boost-format
 msgid "The nested replay failed at step %1%."
-msgstr ""
+msgstr "De geneste replay is mislukt bij stap %1%."
 
+# AI Translated
 #, boost-format
 msgid "Stopped at step %1% of %2%"
-msgstr ""
+msgstr "Gestopt bij stap %1% van %2%"
 
+# AI Translated
 #. TRN %1% is the step that failed, %2% how many steps the replay has.
 msgid "The step failed."
-msgstr ""
+msgstr "De stap is mislukt."
 
+# AI Translated
 #, boost-format
 msgid "Failed at step %1% of %2%"
-msgstr ""
+msgstr "Mislukt bij stap %1% van %2%"
 
+# AI Translated
 msgid "Finished, but a nested replay failed."
-msgstr ""
+msgstr "Voltooid, maar een geneste replay is mislukt."
 
+# AI Translated
 msgid "The step passed."
-msgstr ""
+msgstr "De stap is geslaagd."
 
+# AI Translated
 #, boost-format
 msgid "Passed, %1% step in %2% s"
 msgid_plural "Passed, %1% steps in %2% s"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Geslaagd, %1% stap in %2% s"
+msgstr[1] "Geslaagd, %1% stappen in %2% s"
 
+# AI Translated
 msgid "A replay is running. Stop it and close this window?"
-msgstr ""
+msgstr "Er wordt een replay uitgevoerd. Stoppen en dit venster sluiten?"
 
+# AI Translated
 msgid "Agent Activity"
-msgstr ""
+msgstr "Agentactiviteit"
 
+# AI Translated
 #. TRN A button of the Agent Activity pane: it empties the list of calls.
 msgid "Clear list"
-msgstr ""
+msgstr "Lijst wissen"
 
+# AI Translated
 #. TRN Agent Activity pane: show every call, reads included.
 msgid "Everything"
-msgstr ""
+msgstr "Alles"
 
 # AI Translated
 #. TRN Agent Activity pane: show only the calls that change something.
 msgid "Changes"
 msgstr "Wijzigingen"
 
+# AI Translated
 #. TRN Agent Activity pane: show only the calls that failed.
 msgid "Failures"
-msgstr ""
+msgstr "Mislukt"
 
+# AI Translated
 #. TRN Agent Activity pane, before who made the calls listed, such as "Everyone" or "Claude Code".
 msgid "From:"
-msgstr ""
+msgstr "Van:"
 
+# AI Translated
 msgid "Everyone"
-msgstr ""
+msgstr "Iedereen"
 
+# AI Translated
 msgid "Find a call"
-msgstr ""
+msgstr "Aanroep zoeken"
 
+# AI Translated
 msgid "Calls from agents, Action Replay, Run Script and plugins appear here as they run."
-msgstr ""
+msgstr "Aanroepen van agents, Actiereplay, Script uitvoeren en plug-ins verschijnen hier terwijl ze worden uitgevoerd."
 
+# AI Translated
 msgid "No call matches."
-msgstr ""
+msgstr "Geen aanroep komt overeen."
 
+# AI Translated
 #. TRN Agent Activity pane, while a call runs. %s is who made it, such as "Claude Code" or "Action Replay".
 #, c-format, boost-format
 msgid "%s is working"
-msgstr ""
+msgstr "%s is bezig"
 
+# AI Translated
 msgid "Nothing yet"
-msgstr ""
+msgstr "Nog niets"
 
+# AI Translated
 #. TRN Agent Activity pane: how many calls are listed. %s is the number.
 #, c-format, boost-format
 msgid "Calls: %s"
-msgstr ""
+msgstr "Aanroepen: %s"
 
+# AI Translated
 #. TRN Agent Activity pane: how many listed calls failed. %s is the number.
 #, c-format, boost-format
 msgid "Failed: %s"
-msgstr ""
+msgstr "Mislukt: %s"
 
+# AI Translated
 #. TRN Agent Activity pane: a button that scrolls to calls that came while the person read further up. %s is their number.
 #, c-format, boost-format
 msgid "New calls: %s"
-msgstr ""
+msgstr "Nieuwe aanroepen: %s"
 
+# AI Translated
 #. TRN A duration of a minute or more: the minutes, then the seconds.
 #, c-format, boost-format
 msgid "%s min %s s"
-msgstr ""
+msgstr "%s min %s s"
 
+# AI Translated
 #. TRN Agent Activity pane, after a running call. %s is its job, such as "j4".
 #, c-format, boost-format
 msgid "running as job %s"
-msgstr ""
+msgstr "wordt uitgevoerd als taak %s"
 
+# AI Translated
 msgid "A call that only reads"
-msgstr ""
+msgstr "Een aanroep die alleen leest"
 
+# AI Translated
 msgid "A call that changes something"
-msgstr ""
+msgstr "Een aanroep die iets wijzigt"
 
+# AI Translated
 msgid "A dialog a rule answered"
-msgstr ""
+msgstr "Een dialoogvenster dat door een regel is beantwoord"
 
+# AI Translated
 msgid "Request"
-msgstr ""
+msgstr "Verzoek"
 
+# AI Translated
 msgid "Response"
-msgstr ""
+msgstr "Antwoord"
 
+# AI Translated
 msgid "Copy request"
-msgstr ""
+msgstr "Verzoek kopiëren"
 
+# AI Translated
 msgid "Copy response"
-msgstr ""
+msgstr "Antwoord kopiëren"
 
+# AI Translated
 msgid "Copied"
-msgstr ""
+msgstr "Gekopieerd"
 
+# AI Translated
 #. TRN Agent Activity pane: a call that has no response yet.
 msgid "Nothing yet."
-msgstr ""
+msgstr "Nog niets."
 
+# AI Translated
 #. TRN Agent Activity pane: a request or response left out for its size. %s is its size in bytes.
 #, c-format, boost-format
 msgid "Too large to show here (%s bytes)."
-msgstr ""
+msgstr "Te groot om hier te tonen (%s bytes)."
 
+# AI Translated
 #. TRN Agent Activity pane, beside an agent's request. The first %s is the agent, such as "Claude Code"; the second the time.
 #, c-format, boost-format
 msgid "tools/call from %s at %s"
-msgstr ""
+msgstr "tools/call van %s om %s"
 
+# AI Translated
 #. TRN Agent Activity pane, beside an agent's request sent through tool_call (keep both names). The first %s is the agent; the second the time.
 #, c-format, boost-format
 msgid "tools/call from %s through tool_call, at %s"
-msgstr ""
+msgstr "tools/call van %s via tool_call, om %s"
 
+# AI Translated
 #. TRN Agent Activity pane, beside a step's request. %s is the title of the run that made it, such as "Run a replay".
 #, c-format, boost-format
 msgid "made by %s"
-msgstr ""
+msgstr "gemaakt door %s"
 
+# AI Translated
 #. TRN Agent Activity pane, beside the code of a cell or console line. %s is the time.
 #, c-format, boost-format
 msgid "run in the Run Script panel at %s"
-msgstr ""
+msgstr "uitgevoerd in het paneel ‘Script uitvoeren’ om %s"
 
+# AI Translated
 #. TRN Agent Activity pane, beside a request. %s is the time.
 #, c-format, boost-format
 msgid "sent at %s"
-msgstr ""
+msgstr "verzonden om %s"
 
+# AI Translated
 #. TRN Agent Activity pane, beside a response. %s is a duration.
 #, c-format, boost-format
 msgid "answered in %s"
-msgstr ""
+msgstr "beantwoord in %s"
 
+# AI Translated
 #. TRN Agent Activity pane, beside a response. The first %s is the job, such as "j4"; the second a duration.
 #, c-format, boost-format
 msgid "ran as job %s; finished after %s"
-msgstr ""
+msgstr "uitgevoerd als taak %s; voltooid na %s"
 
+# AI Translated
 #. TRN Agent Activity pane, while a call runs. %s is its job, such as "j4".
 #, c-format, boost-format
 msgid "running as job %s; no result yet"
-msgstr ""
+msgstr "wordt uitgevoerd als taak %s; nog geen resultaat"
 
+# AI Translated
 msgid "waiting for the reply"
-msgstr ""
+msgstr "wacht op het antwoord"
 
+# AI Translated
 #. TRN Agent Activity pane, beside a failed call's response. %s is a duration.
 #, c-format, boost-format
 msgid "failed after %s"
-msgstr ""
+msgstr "mislukt na %s"
 
+# AI Translated
 #. TRN Agent Activity pane: a dialog an auto-answer rule answered.
 msgid "Dialog"
-msgstr ""
+msgstr "Dialoogvenster"
 
 msgid "Title"
 msgstr "Titel"
@@ -5812,83 +6019,101 @@ msgstr "Titel"
 msgid "Message"
 msgstr "Bericht"
 
+# AI Translated
 #. TRN Agent Activity pane: the button an auto-answer rule pressed in a dialog.
 msgid "Pressed"
-msgstr ""
+msgstr "Ingedrukt"
 
+# AI Translated
 #. TRN Agent Activity pane: the auto-answer rule that answered a dialog.
 msgid "Rule"
-msgstr ""
+msgstr "Regel"
 
+# AI Translated
 #. TRN Agent Activity pane, beside a rule. The first %s is the number of the call that set it; the second its title.
 #, c-format, boost-format
 msgid "set by call %s, %s"
-msgstr ""
+msgstr "ingesteld door aanroep %s, %s"
 
+# AI Translated
 msgid "Show that call"
-msgstr ""
+msgstr "Die aanroep tonen"
 
+# AI Translated
 #. TRN Agent Activity pane, beside the rule that answered a dialog, when the call that set it isn't in the list.
 msgid "the call that set it isn't listed"
-msgstr ""
+msgstr "de aanroep die hem heeft ingesteld, staat niet in de lijst"
 
+# AI Translated
 #. TRN Agent Activity pane: in place of a response that repeats an earlier call's result the pane can't mask.
 msgid "Can't be shown: it repeats a call whose record the pane no longer has."
-msgstr ""
+msgstr "Kan niet worden getoond: het herhaalt een aanroep waarvan het paneel de gegevens niet meer heeft."
 
+# AI Translated
 #. TRN Agent Activity pane: an AI agent whose name the app doesn't know.
 msgid "Agent"
-msgstr ""
+msgstr "Agent"
 
 # AI Translated
 msgid "Run Script"
 msgstr "Script uitvoeren"
 
+# AI Translated
 #. TRN Agent Activity pane: a replay or script OrcaSlicer was started with (--run).
 msgid "Command line"
-msgstr ""
+msgstr "Opdrachtregel"
 
+# AI Translated
 #. TRN Agent Activity pane: automation whose source the app doesn't know.
 msgid "Automation"
-msgstr ""
+msgstr "Automatisering"
 
+# AI Translated
 #. TRN Agent Activity pane: the title of a step where an auto-answer rule answered a dialog.
 msgid "Answered a dialog"
-msgstr ""
+msgstr "Dialoogvenster beantwoord"
 
+# AI Translated
 msgid "Run all"
-msgstr ""
+msgstr "Alles uitvoeren"
 
+# AI Translated
 #. TRN Agent Activity pane: the title of a step where a person ran a line in the Run Script panel's console.
 msgid "Run a console line"
-msgstr ""
+msgstr "Een consoleregel uitvoeren"
 
+# AI Translated
 #. TRN Agent Activity pane: the title of a step where a person ran a cell in the Run Script panel.
 msgid "Run a cell"
-msgstr ""
+msgstr "Een cel uitvoeren"
 
+# AI Translated
 #. TRN Agent Activity pane: the cell a person ran. %1% is the script's file name, %2% the cell's number, %3% its title.
 #, boost-format
 msgid "%1%, cell %2%"
-msgstr ""
+msgstr "%1%, cel %2%"
 
+# AI Translated
 #, boost-format
 msgid "%1%, cell %2%: %3%"
-msgstr ""
+msgstr "%1%, cel %2%: %3%"
 
+# AI Translated
 #. TRN Agent Activity pane: why a replay failed. %1% is the number of the step that failed, %2% that step's
 #. error, in English.
 #, boost-format
 msgid "Step %1% failed"
-msgstr ""
+msgstr "Stap %1% mislukt"
 
+# AI Translated
 #, boost-format
 msgid "Step %1% failed: %2%"
-msgstr ""
+msgstr "Stap %1% mislukt: %2%"
 
+# AI Translated
 #. TRN Agent Activity pane: a replay failed without saying which step.
 msgid "The replay failed."
-msgstr ""
+msgstr "De replay is mislukt."
 
 msgid "AMS Materials Setting"
 msgstr "AMS Materiaal instellingen"
@@ -6447,8 +6672,9 @@ msgstr "Vorm laden vanuit het STL. bestand..."
 msgid "Settings"
 msgstr "Instellingen"
 
+# AI Translated
 msgid "From asset pack..."
-msgstr ""
+msgstr "Uit assetpakket..."
 
 msgid "Remove"
 msgstr "Verwijderen"
@@ -6487,8 +6713,9 @@ msgstr "No installed printer asset pack has a bed model (.stl). Subscribe to a R
 msgid "No installed printer asset pack has a bed texture (.png or .svg). Subscribe to a Resource printer assets plugin on Orca Cloud first."
 msgstr "No installed printer asset pack has a bed texture (.png or .svg). Subscribe to a Resource printer assets plugin on Cloud first."
 
+# AI Translated
 msgid "From asset pack"
-msgstr ""
+msgstr "Uit assetpakket"
 
 msgid "Bed Shape"
 msgstr "Printbed vorm"
@@ -6732,8 +6959,9 @@ msgstr "Schakel 'Adaptieve dichtheid' in voor het vulpatroon 'Gyroide', 'TPMS-D'
 msgid "Select Gyroid infill with nonzero sparse infill density and disable adaptive density to use this setting."
 msgstr "Selecteer het vulpatroon 'Gyroide' met een 'Vulling percentage' boven nul en schakel 'Adaptieve dichtheid' uit om deze instelling te gebruiken."
 
+# AI Translated
 msgid "Select the Grid, Triangles, Tri-hexagon, Cubic, Quarter Cubic, Adaptive Cubic or Support Cubic sparse infill pattern with nonzero sparse infill density to use this setting."
-msgstr ""
+msgstr "Selecteer het vulpatroon Rooster, Driehoeken, Driehoek, Kubusvormig, Quarter Cubic, Adaptief kubiek of Ondersteuning Cubic, met een 'Vulling percentage' boven nul, om deze instelling te gebruiken."
 
 # AI Translated
 msgid "The selected sparse infill pattern does not support multiline infill."
@@ -6783,8 +7011,10 @@ msgstr "Deze instelling vereist een bovenste buitenlaag met een 'Dichtheid boven
 msgid "Set bottom shell layers above zero to use this setting."
 msgstr "Stel 'Aantal bodemlagen' in op meer dan nul om deze instelling te gebruiken."
 
+# AI Translated
+# Needs human review: Check that the wording matches the labels of the infill multiline, infill strategy and infill smoothing settings once they are translated.
 msgid "Use nonzero sparse infill density and an infill pattern, multiline and strategy setting that support infill smoothing."
-msgstr ""
+msgstr "Gebruik een 'Vulling percentage' boven nul en een vulpatroon, meerdere-lijneninstelling en strategie die het gladmaken van de vulling ondersteunen."
 
 # AI Translated
 msgid "Set top surface expansion above zero to use this setting."
@@ -6818,11 +7048,13 @@ msgstr "Schakel 'Spiraalvaas' uit en stel 'Aantal lagen bovenkant' in op meer da
 msgid "Disable spiral vase mode and set bottom shell layers above zero to edit bottom shell thickness."
 msgstr "Schakel 'Spiraalvaas' uit en stel 'Aantal bodemlagen' in op meer dan nul om 'Bodemdikte' te wijzigen."
 
+# AI Translated
 msgid "Disable volumetric speeds to use this setting."
-msgstr ""
+msgstr "Schakel 'Volumetrische snelheden' uit om deze instelling te gebruiken."
 
+# AI Translated
 msgid "Enable volumetric speeds to use this setting."
-msgstr ""
+msgstr "Schakel 'Volumetrische snelheden' in om deze instelling te gebruiken."
 
 # AI Translated
 msgid "Set default acceleration above zero to edit acceleration for individual extrusion roles."
@@ -7098,8 +7330,9 @@ msgstr "Selecteer 'Cyclisch' bij 'Volgorde van toolwissels' om deze instelling t
 msgid "Enable the prime tower and either disable purging in the prime tower or disable single extruder multimaterial mode."
 msgstr "Schakel de prime toren in en schakel 'Spoelen in de prime toren' of 'Multi-material met één extruder' uit."
 
+# AI Translated
 msgid "The Type 1 prime tower takes the prime volume from each filament, on its Multimaterial page."
-msgstr ""
+msgstr "De prime toren van type 1 gebruikt het prime-volume van elk filament, ingesteld op de pagina Multimateriaal ervan."
 
 # AI Translated
 # Needs human review: Glossary cell for Prime tower is unsettled (Prime toren / Afveegblok); used the catalog's 'Prime toren' section label.
@@ -7820,8 +8053,9 @@ msgstr "Ongeldig patroon. Gebruik N, N#K of een door komma's gescheiden lijst me
 msgid "Invalid format. Expected vector format: \"%1%\""
 msgstr "Onjuist formaat. Het Vector formaat wordt verwacht: \"%1%\""
 
+# AI Translated
 msgid "The excluded bed area is invalid. It must be a simple, non-self-intersecting polygon."
-msgstr ""
+msgstr "Het uitgesloten printbed gebied is ongeldig. Het moet een eenvoudige veelhoek zijn die zichzelf niet snijdt."
 
 # AI Translated
 msgid "System agents"
@@ -8272,15 +8506,17 @@ msgstr "Gladmaken"
 msgid "Keep min"
 msgstr "Houd min"
 
+# AI Translated
 #. TRN Variable layer height tool, checkbox shown with several objects selected: give each object its own
 #. layer heights instead of one profile they all share.
 msgid "Each object separately"
-msgstr ""
+msgstr "Elk object afzonderlijk"
 
+# AI Translated
 #. TRN Variable layer height tool: each selected object has a layer height bar at the right edge of the 3D view.
 #. Painting over an object in the 3D view, or over its bar, edits the layer heights of that object.
 msgid "Paint over an object or its bar to edit its layers."
-msgstr ""
+msgstr "Schilder over een object of de balk ervan om de lagen ervan te bewerken."
 
 msgid "Add detail"
 msgstr "Detail toevoegen"
@@ -8297,12 +8533,15 @@ msgstr "Gladmaken"
 msgid "Increase/decrease edit area"
 msgstr "Bewerkingsgebied vergroten/verkleinen"
 
+# AI Translated
 msgid "Increase/decrease edit area on the bar"
-msgstr ""
+msgstr "Bewerkingsgebied op de balk vergroten/verkleinen"
 
+# AI Translated
+# Needs human review: Check that 'Vloeiend' is the label of the Smooth button in the variable layer height tool.
 #. TRN "Adaptive", "Smooth" and "Reset" are the buttons of the variable layer height tool.
 msgid "Variable layer height: only the three tallest selected objects have a bar. The others still take Adaptive, Smooth and Reset."
-msgstr ""
+msgstr "Variabele laaghoogte: alleen de drie hoogste geselecteerde objecten hebben een balk. De andere reageren nog steeds op 'Adaptief', 'Vloeiend' en 'Terugzetten'."
 
 msgid "Sequence"
 msgstr "Reeks"
@@ -8507,8 +8746,9 @@ msgstr "Rechts"
 msgid "Split to objects"
 msgstr "Opsplitsen in objecten"
 
+# AI Translated
 msgid "Delete all"
-msgstr ""
+msgstr "Alles verwijderen"
 
 msgid "Undo"
 msgstr "Ongedaan maken"
@@ -8620,19 +8860,23 @@ msgstr "Labels"
 msgid "Center of mass"
 msgstr "Zwaartepunt"
 
+# AI Translated
 #. TRN View menu toggle: what the sliced preview draws while the camera or a slider is dragged.
 msgid "Solid model while dragging"
-msgstr ""
+msgstr "Massief model tijdens slepen"
 
+# AI Translated
 msgid "While you drag the camera or a preview slider, or zoom, the sliced objects are drawn as solid shapes. The full toolpaths return when you let go. A print made object by object, or one on a belt printer, keeps its full toolpaths."
-msgstr ""
+msgstr "Terwijl u de camera of een voorbeeldschuifregelaar sleept of zoomt, worden de gesliceerde objecten als massieve vormen getekend. De volledige toolpaths keren terug zodra u loslaat. Een print die object voor object wordt gemaakt, of een print op een bandprinter, behoudt de volledige toolpaths."
 
+# AI Translated
 #. TRN View menu toggle: what the sliced preview draws while the camera or a slider is dragged.
 msgid "Shell only while dragging"
-msgstr ""
+msgstr "Alleen buitenlaag tijdens slepen"
 
+# AI Translated
 msgid "While you drag the camera or a preview slider, or zoom, the toolpaths are drawn without the infill hidden under the walls. The full toolpaths return when you let go."
-msgstr ""
+msgstr "Terwijl u de camera of een voorbeeldschuifregelaar sleept of zoomt, worden de toolpaths getekend zonder de vulling die onder de wanden verborgen ligt. De volledige toolpaths keren terug zodra u loslaat."
 
 # AI Translated
 msgid "Show raw G-code (belt only)"
@@ -8662,8 +8906,9 @@ msgstr "Middelklik op pictogram"
 msgid "Set viewing angle"
 msgstr "Kijkhoek instellen"
 
+# AI Translated
 msgid "Follow camera"
-msgstr ""
+msgstr "Camera volgen"
 
 msgid "Paint Toolbar"
 msgstr "Kleur instellingen"
@@ -8894,8 +9139,9 @@ msgstr "Printers"
 msgid "Project"
 msgstr "Project"
 
+# AI Translated
 msgid "Models"
-msgstr ""
+msgstr "Modellen"
 
 msgid "Yes"
 msgstr "Ja"
@@ -8947,11 +9193,13 @@ msgstr "Toon lijst met sneltoetsen"
 msgid "Setup Wizard"
 msgstr "Installatiewizard"
 
+# AI Translated
 msgid "My printer is modified"
-msgstr ""
+msgstr "Mijn printer is aangepast"
 
+# AI Translated
 msgid "Tell APslicer what you changed on your printer"
-msgstr ""
+msgstr "Laat APslicer weten wat u aan uw printer hebt veranderd"
 
 msgid "Show Configuration Folder"
 msgstr "Toon de configuratie map"
@@ -8975,41 +9223,53 @@ msgstr "Benchmark 3D-scène"
 msgid "Measure how fast the 3D scene renders in Prepare and Preview"
 msgstr "Meten hoe snel de 3D-scène wordt gerenderd in Voorbereiden en Voorvertoning"
 
+# AI Translated
 msgid "Take Screenshot"
-msgstr ""
+msgstr "Schermafbeelding maken"
 
+# AI Translated
 msgid "Save a picture of the main window"
-msgstr ""
+msgstr "Een afbeelding van het hoofdvenster opslaan"
 
+# AI Translated
 msgid "Start Recording"
-msgstr ""
+msgstr "Opname starten"
 
+# AI Translated
 msgid "Record a video of the main window"
-msgstr ""
+msgstr "Een video van het hoofdvenster opnemen"
 
+# AI Translated
 msgid "Stop Recording"
-msgstr ""
+msgstr "Opname stoppen"
 
+# AI Translated
 msgid "Stop the recording and save it"
-msgstr ""
+msgstr "De opname stoppen en opslaan"
 
+# AI Translated
 msgid "Suggest an improvement to APslicer"
-msgstr ""
+msgstr "Een verbetering voor APslicer voorstellen"
 
+# AI Translated
 msgid "Open the APslicer page where everyone can propose an idea, a change or a fix"
-msgstr ""
+msgstr "De APslicer-pagina openen waar iedereen een idee, wijziging of correctie kan voorstellen"
 
+# AI Translated
 msgid "Ask for a missing printer"
-msgstr ""
+msgstr "Een ontbrekende printer aanvragen"
 
+# AI Translated
 msgid "Open the APslicer page to ask for a printer that is not in the list"
-msgstr ""
+msgstr "De APslicer-pagina openen om een printer aan te vragen die niet in de lijst staat"
 
+# AI Translated
 msgid "Report a problem"
-msgstr ""
+msgstr "Een probleem melden"
 
+# AI Translated
 msgid "Open the APslicer page to report a problem"
-msgstr ""
+msgstr "De APslicer-pagina openen om een probleem te melden"
 
 msgid "Show Tip of the Day"
 msgstr "Toon Tip van de dag"
@@ -9108,14 +9368,16 @@ msgstr "Importeer configuratie"
 msgid "Load configs"
 msgstr "Configuratie laden"
 
+# AI Translated
 msgid "Restore printers, filaments, profiles and settings from a backup"
-msgstr ""
+msgstr "Printers, filamenten, profielen en instellingen herstellen vanuit een back-up"
 
 msgid "Import"
 msgstr "Importeren"
 
+# AI Translated
 msgid "Save printers, filaments, profiles and settings in one file"
-msgstr ""
+msgstr "Printers, filamenten, profielen en instellingen in één bestand opslaan"
 
 msgid "Export all objects as one STL"
 msgstr "Alle objecten exporteren als één STL"
@@ -9162,11 +9424,13 @@ msgstr "Huidige configuratie exporteren naar bestanden"
 msgid "Export"
 msgstr "Exporteren"
 
+# AI Translated
 msgid "Show or hide the Run Script panel"
-msgstr ""
+msgstr "Het paneel ‘Script uitvoeren’ tonen of verbergen"
 
+# AI Translated
 msgid "Open a replay file and replay its steps"
-msgstr ""
+msgstr "Een replaybestand openen en de stappen ervan afspelen"
 
 msgid "Quit"
 msgstr "Stop"
@@ -9251,14 +9515,17 @@ msgstr "IDEX/IQEX-printkop tonen"
 msgid "Show the IDEX/IQEX toolhead representation around each active nozzle in the G-code preview."
 msgstr "Toon de weergave van de IDEX/IQEX-printkop rond elk actief mondstuk in de G-code-voorvertoning."
 
+# AI Translated
 msgid "Show or hide the Agent Activity pane, which lists what automation does in the app"
-msgstr ""
+msgstr "Het paneel ‘Agentactiviteit’ tonen of verbergen, dat laat zien wat automatisering in de app doet"
 
+# AI Translated
 msgid "Customize Toolbar..."
-msgstr ""
+msgstr "Werkbalk aanpassen..."
 
+# AI Translated
 msgid "Choose which toolbar icons are shown and in what order."
-msgstr ""
+msgstr "Kies welke werkbalkpictogrammen worden getoond en in welke volgorde."
 
 # AI Translated
 msgid "Reset Window Layout"
@@ -9461,15 +9728,18 @@ msgstr "Exporteer resultaat"
 msgid "Select profile to load:"
 msgstr "Selecteer het te laden profiel:"
 
+# AI Translated
 msgid "Config files (*.json;*.zip;*.orca_printer;*.orca_bundle;*.orca_filament;*.ini;*.curaprofile)|*.json;*.zip;*.orca_printer;*.orca_bundle;*.orca_filament;*.ini;*.curaprofile"
-msgstr ""
+msgstr "Configuratiebestanden (*.json;*.zip;*.orca_printer;*.orca_bundle;*.orca_filament;*.ini;*.curaprofile)|*.json;*.zip;*.orca_printer;*.orca_bundle;*.orca_filament;*.ini;*.curaprofile"
 
+# AI Translated
 #, c-format, boost-format
 msgid "Settings converted from the other slicer: %d. Settings without an equivalent in APslicer, left out: %d. The original file is not changed."
-msgstr ""
+msgstr "Instellingen overgenomen uit de andere slicer: %d. Weggelaten instellingen zonder equivalent in APslicer: %d. Het oorspronkelijke bestand wordt niet gewijzigd."
 
+# AI Translated
 msgid "Import from another slicer"
-msgstr ""
+msgstr "Importeren uit een andere slicer"
 
 #, c-format, boost-format
 msgid "There is %d config imported. (Only non-system and compatible configs)"
@@ -9485,11 +9755,12 @@ msgstr ""
 "\n"
 "Tip: zorg dat u de bijbehorende printer hebt toegevoegd voordat u de configuraties importeert."
 
+# AI Translated
 #, boost-format
 msgid "%1% setting came from another slicer: it was attached to the closest APslicer preset for your printer, all its values are kept."
 msgid_plural "%1% settings came from another slicer: they were attached to the closest APslicer preset for your printer, all their values are kept."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1% instelling kwam uit een andere slicer: deze is gekoppeld aan de best passende APslicer-voorinstelling voor uw printer, alle waarden blijven behouden."
+msgstr[1] "%1% instellingen kwamen uit een andere slicer: ze zijn gekoppeld aan de best passende APslicer-voorinstelling voor uw printer, alle waarden blijven behouden."
 
 msgid "Import result"
 msgstr "Importeer resultaat"
@@ -9500,8 +9771,9 @@ msgstr "Bestand ontbreekt"
 msgid "The project is no longer available."
 msgstr "Het object is niet meer beschikbaar."
 
+# AI Translated
 msgid "My printers"
-msgstr ""
+msgstr "Mijn printers"
 
 # AI Translated
 msgid ""
@@ -9520,31 +9792,37 @@ msgstr ""
 msgid "Synchronization"
 msgstr "Synchronisatie"
 
+# AI Translated
 #. TRN %1% is the title of a command a person started, which ran on in the background.
 #, boost-format
 msgid "Finished: %1%"
-msgstr ""
+msgstr "Voltooid: %1%"
 
+# AI Translated
 #. TRN %1% is the title of a command a person started, which runs on in the background.
 #, boost-format
 msgid "Started: %1%"
-msgstr ""
+msgstr "Gestart: %1%"
 
+# AI Translated
 msgid "Get app state"
-msgstr ""
+msgstr "App-status ophalen"
 
+# AI Translated
 msgid "Wait for a condition"
-msgstr ""
+msgstr "Wachten op een voorwaarde"
 
+# AI Translated
 msgid "Read the log"
-msgstr ""
+msgstr "Het logboek lezen"
 
 # AI Translated
 msgid "Commands"
 msgstr "Opdrachten"
 
+# AI Translated
 msgid "Open a web page"
-msgstr ""
+msgstr "Een webpagina openen"
 
 # AI Translated
 msgid "Open Wiki"
@@ -9558,29 +9836,37 @@ msgstr "YouTube-kanaal openen"
 msgid "Install Plugin"
 msgstr "Plug-in installeren"
 
+# AI Translated
 msgid "Read preferences"
-msgstr ""
+msgstr "Voorkeuren lezen"
 
+# AI Translated
 msgid "Change preferences"
-msgstr ""
+msgstr "Voorkeuren wijzigen"
 
+# AI Translated
 msgid "Cancel a job"
-msgstr ""
+msgstr "Een taak annuleren"
 
+# AI Translated
 msgid "List more tools"
-msgstr ""
+msgstr "Meer tools weergeven"
 
+# AI Translated
 msgid "Describe a tool"
-msgstr ""
+msgstr "Een tool beschrijven"
 
+# AI Translated
 msgid "Call a tool or plugin operation"
-msgstr ""
+msgstr "Een tool of plug-inbewerking aanroepen"
 
+# AI Translated
 msgid "List Speed Dial actions"
-msgstr ""
+msgstr "Speed Dial-acties weergeven"
 
+# AI Translated
 msgid "Run a Speed Dial action"
-msgstr ""
+msgstr "Een Speed Dial-actie uitvoeren"
 
 # AI Translated
 msgid "Axis"
@@ -9738,37 +10024,45 @@ msgstr "Variabele '%s' kon niet worden verwijderd (waarschijnlijk nog gebruikt i
 msgid "Commit to Plate"
 msgstr "Naar printbed"
 
+# AI Translated
 #. TRN Refusal of a Design tab tool picked for a selection its right-click menu item is greyed for (Constrain
 #. sketch with a face selected).
 msgid "This tool does not apply to what is selected"
-msgstr ""
+msgstr "Dit gereedschap is niet van toepassing op de selectie"
 
+# AI Translated
 #. TRN Refusal of a Design tab tool picked outside a sketch, when it is a sketch tool (a line, a rectangle).
 msgid "This tool works in a sketch: open a sketch first"
-msgstr ""
+msgstr "Dit gereedschap werkt in een schets: open eerst een schets"
 
+# AI Translated
 #. TRN Refusal of a Design tab tool picked while a sketch is open, when it works on the model (Extrude, Shell).
 msgid "This tool works on the model: finish or cancel the sketch first"
-msgstr ""
+msgstr "Dit gereedschap werkt op het model: voltooi of annuleer eerst de schets"
 
+# AI Translated
 #. TRN %1% is a filament slot number.
 #, boost-format
 msgid "Added filament slot %1%."
-msgstr ""
+msgstr "Filamentslot %1% toegevoegd."
 
+# AI Translated
 #. TRN %1% is a filament slot number.
 #, boost-format
 msgid "Deleted filament slot %1%."
-msgstr ""
+msgstr "Filamentslot %1% verwijderd."
 
+# AI Translated
 msgid "List the filaments"
-msgstr ""
+msgstr "Filamenten weergeven"
 
+# AI Translated
 msgid "Add Filament Slot"
-msgstr ""
+msgstr "Filamentslot toevoegen"
 
+# AI Translated
 msgid "Delete Filament Slot"
-msgstr ""
+msgstr "Filamentslot verwijderen"
 
 # AI Translated
 msgid "Add Mixed Filament"
@@ -9778,67 +10072,85 @@ msgstr "Gemengd filament toevoegen"
 msgid "Edit Mixed Filament"
 msgstr "Gemengd filament bewerken"
 
+# AI Translated
 msgid "Set a filament's colour"
-msgstr ""
+msgstr "De kleur van een filament instellen"
 
+# AI Translated
 msgid "Set the flushing"
-msgstr ""
+msgstr "Spoelen instellen"
 
 # AI Translated
 msgid "Synchronize Filament List from AMS"
 msgstr "Filamentlijst synchroniseren vanuit AMS"
 
+# AI Translated
 msgid "Install system filaments"
-msgstr ""
+msgstr "Systeemfilamenten installeren"
 
+# AI Translated
 msgid "Uninstall system filaments"
-msgstr ""
+msgstr "Systeemfilamenten verwijderen"
 
+# AI Translated
 msgid "List the widgets"
-msgstr ""
+msgstr "De widgets weergeven"
 
+# AI Translated
 msgid "Click an element"
-msgstr ""
+msgstr "Op een element klikken"
 
+# AI Translated
 msgid "Set a widget's value"
-msgstr ""
+msgstr "De waarde van een widget instellen"
 
+# AI Translated
 msgid "Press keys"
-msgstr ""
+msgstr "Toetsen indrukken"
 
+# AI Translated
 msgid "Mouse gesture on a 3D view or page element"
-msgstr ""
+msgstr "Muisgebaar op een 3D-weergave of pagina-element"
 
+# AI Translated
 msgid "Load or save the open gizmo's SVG or texture file"
-msgstr ""
+msgstr "Het SVG- of textuurbestand van de geopende gizmo laden of opslaan"
 
+# AI Translated
 msgid "Answer a dialog"
-msgstr ""
+msgstr "Een dialoogvenster beantwoorden"
 
+# AI Translated
 msgid "Answer dialogs automatically"
-msgstr ""
+msgstr "Dialoogvensters automatisch beantwoorden"
 
+# AI Translated
 msgid "Run JavaScript in a web view"
-msgstr ""
+msgstr "JavaScript uitvoeren in een webweergave"
 
+# AI Translated
 msgid "Add a primitive"
-msgstr ""
+msgstr "Een primitief toevoegen"
 
+# AI Translated
 msgid "Add a handy model"
-msgstr ""
+msgstr "Een handig model toevoegen"
 
+# AI Translated
 msgid "Delete objects"
-msgstr ""
+msgstr "Objecten verwijderen"
 
 # AI Translated
 msgid "Delete All Objects"
 msgstr "Alle objecten verwijderen"
 
+# AI Translated
 msgid "Set the number of instances"
-msgstr ""
+msgstr "Het aantal instanties instellen"
 
+# AI Translated
 msgid "Set Number of Instances"
-msgstr ""
+msgstr "Aantal instanties instellen"
 
 # AI Translated
 msgid "Increase Instances"
@@ -9848,8 +10160,9 @@ msgstr "Aantal instanties verhogen"
 msgid "Decrease Instances"
 msgstr "Aantal instanties verlagen"
 
+# AI Translated
 msgid "Split an object"
-msgstr ""
+msgstr "Een object opsplitsen"
 
 # AI Translated
 msgid "Split to Objects"
@@ -9859,27 +10172,33 @@ msgstr "Splitsen naar objecten"
 msgid "Split to Parts"
 msgstr "Splitsen in onderdelen"
 
+# AI Translated
 msgid "Order by Name"
-msgstr ""
+msgstr "Sorteren op naam"
 
+# AI Translated
 msgid "Order by Filament"
-msgstr ""
+msgstr "Sorteren op filament"
 
+# AI Translated
 msgid "Order by Height"
-msgstr ""
+msgstr "Sorteren op hoogte"
 
+# AI Translated
 msgid "Order by Size"
-msgstr ""
+msgstr "Sorteren op grootte"
 
+# AI Translated
 msgid "Order objects"
-msgstr ""
+msgstr "Objecten ordenen"
 
 # AI Translated
 msgid "Drop to Bed"
 msgstr "Op printbed laten zakken"
 
+# AI Translated
 msgid "Mirror objects"
-msgstr ""
+msgstr "Spiegel objecten"
 
 # AI Translated
 msgid "Mirror X"
@@ -9905,81 +10224,104 @@ msgstr "Schalen passend in bouwvolume"
 msgid "Auto-Orient"
 msgstr "Automatisch oriënteren"
 
+# AI Translated
 msgid "Change Type to Part"
-msgstr ""
+msgstr "Type wijzigen in onderdeel"
 
+# AI Translated
 msgid "Change Type to Negative Part"
-msgstr ""
+msgstr "Type wijzigen in negatief deel"
 
+# AI Translated
 msgid "Change Type to Modifier"
-msgstr ""
+msgstr "Type wijzigen in aanpasser"
 
+# AI Translated
 msgid "Change Type to Support Blocker"
-msgstr ""
+msgstr "Type wijzigen in ondersteuningsblokkade"
 
+# AI Translated
 msgid "Change Type to Support Enforcer"
-msgstr ""
+msgstr "Type wijzigen in ondersteuning handhaven"
 
+# AI Translated
 msgid "Change Type to Precise Seam"
-msgstr ""
+msgstr "Type wijzigen in precieze naad"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: The similar 'Change part type' translation means 'choose the part type'; wrong meaning.
 msgid "Change a part's type"
-msgstr ""
+msgstr "Het type van een onderdeel wijzigen"
 
+# AI Translated
 msgid "Set printable"
-msgstr ""
+msgstr "Afdrukbaar instellen"
 
+# AI Translated
 msgid "Set Auto Drop"
-msgstr ""
+msgstr "Automatisch laten vallen instellen"
 
+# AI Translated
 msgid "A cut needs its plane: give z or plane with keep, upper, lower or to_parts."
-msgstr ""
+msgstr "Een snede heeft een vlak nodig: geef z of plane op met keep, upper, lower of to_parts."
 
+# AI Translated
 msgid "Laying an object on a face needs the face's direction: give normal with frame."
-msgstr ""
+msgstr "Om een object op een vlak te leggen, is de richting van het vlak nodig: geef normal op met frame."
 
+# AI Translated
 msgid "List objects"
-msgstr ""
+msgstr "Objecten weergeven"
 
+# AI Translated
 msgid "Select objects"
-msgstr ""
+msgstr "Selecteer objecten"
 
+# AI Translated
 msgid "Select All Objects"
-msgstr ""
+msgstr "Selecteer alle objecten"
 
+# AI Translated
 msgid "Move, rotate or scale an instance or a part"
-msgstr ""
+msgstr "Een instantie of onderdeel verplaatsen, roteren of schalen"
 
+# AI Translated
 msgid "Add a part or modifier to an object"
-msgstr ""
+msgstr "Een onderdeel of aanpasser aan een object toevoegen"
 
+# AI Translated
 msgid "Arrange objects or fill the bed"
-msgstr ""
+msgstr "Objecten schikken of het printbed vullen"
 
 # AI Translated
 msgid "Auto-Arrange"
 msgstr "Automatisch rangschikken"
 
+# AI Translated
 msgid "Paint on an object"
-msgstr ""
+msgstr "Op een object schilderen"
 
 msgid "Mesh Boolean"
 msgstr "Mesh booleaans"
 
+# AI Translated
 msgid "Lay on face"
-msgstr ""
+msgstr "Op zijde leggen"
 
 msgid "Brim ears"
 msgstr "Randoren"
 
+# AI Translated
 msgid "Set height range modifiers"
-msgstr ""
+msgstr "Hoogtebereikaanpassers instellen"
 
+# AI Translated
 msgid "Set a variable layer height profile"
-msgstr ""
+msgstr "Een profiel voor variabele laaghoogte instellen"
 
+# AI Translated
 msgid "Generate a calibration test"
-msgstr ""
+msgstr "Een kalibratietest genereren"
 
 msgid "Max Volumetric Speed Calibration"
 msgstr "Kalibratie van maximale volumetrische snelheid"
@@ -10012,14 +10354,17 @@ msgstr "Input Shaping-dempingskalibratie"
 msgid "VFA Calibration"
 msgstr "VFA-kalibratie"
 
+# AI Translated
 msgid "Read a plate's settings"
-msgstr ""
+msgstr "De instellingen van een printbed lezen"
 
+# AI Translated
 msgid "Change a plate's settings"
-msgstr ""
+msgstr "De instellingen van een printbed wijzigen"
 
+# AI Translated
 msgid "List plates"
-msgstr ""
+msgstr "Printbedden weergeven"
 
 # AI Translated
 msgid "Add Plate"
@@ -10045,58 +10390,75 @@ msgstr "Slicen en voorvertoning"
 msgid "Slice & Export"
 msgstr "Slicen en exporteren"
 
+# AI Translated
 msgid "Slice All Plates"
-msgstr ""
+msgstr "Alle printbedden slicen"
 
+# AI Translated
 msgid "Set custom G-code at a layer"
-msgstr ""
+msgstr "Aangepaste G-code bij een laag instellen"
 
+# AI Translated
 msgid "Get slice statistics"
-msgstr ""
+msgstr "Slicestatistieken ophalen"
 
+# AI Translated
 msgid "List plugins"
-msgstr ""
+msgstr "Plug-ins weergeven"
 
 # AI Translated
 msgid "Install Local Plugin"
 msgstr "Lokale plug-in installeren"
 
+# AI Translated
 msgid "Enable or disable a plugin"
-msgstr ""
+msgstr "Een plug-in in- of uitschakelen"
 
+# AI Translated
 msgid "Reload a plugin"
-msgstr ""
+msgstr "Een plug-in opnieuw laden"
 
+# AI Translated
 msgid "Uninstall a plugin"
-msgstr ""
+msgstr "Een plug-in verwijderen"
 
 # AI Translated
 msgid "Refresh Plugins"
 msgstr "Plug-ins vernieuwen"
 
+# AI Translated
 msgid "List presets"
-msgstr ""
+msgstr "Voorinstellingen weergeven"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: The similar string is 'Select a part'; only the noun differs (glossary Preset).
 msgid "Select a preset"
-msgstr ""
+msgstr "Selecteer een voorinstelling"
 
+# AI Translated
 msgid "Save a preset"
-msgstr ""
+msgstr "Bewaar een voorinstelling"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Glossary Preset = Voorinstelling.
 msgid "Delete a preset"
-msgstr ""
+msgstr "Een voorinstelling verwijderen"
 
+# AI Translated
 msgid "List settings"
-msgstr ""
+msgstr "Instellingen weergeven"
 
+# AI Translated
 msgid "List settings pages"
-msgstr ""
+msgstr "Instellingenpagina's weergeven"
 
+# AI Translated
 msgid "Read settings"
-msgstr ""
+msgstr "Instellingen lezen"
 
+# AI Translated
 msgid "Change settings"
-msgstr ""
+msgstr "Instellingen wijzigen"
 
 # AI Translated
 msgid "Mode: Simple"
@@ -10110,49 +10472,61 @@ msgstr "Modus: Geavanceerd"
 msgid "Mode: Expert"
 msgstr "Modus: Expert"
 
+# AI Translated
 msgid "Set the settings mode"
-msgstr ""
+msgstr "De instellingsmodus instellen"
 
 # AI Translated
 msgid "Toggle Developer Mode"
 msgstr "Ontwikkelmodus in-/uitschakelen"
 
+# AI Translated
 msgid "List printer models"
-msgstr ""
+msgstr "Printermodellen weergeven"
 
+# AI Translated
 msgid "Install printer models"
-msgstr ""
+msgstr "Printermodellen installeren"
 
+# AI Translated
 msgid "Uninstall printer models"
-msgstr ""
+msgstr "Printermodellen verwijderen"
 
 msgid "Send G-code to printer host"
 msgstr "Stuur G-code naar printerhost"
 
+# AI Translated
 msgid "Test the print host"
-msgstr ""
+msgstr "De printhost testen"
 
+# AI Translated
 msgid "Printer status"
-msgstr ""
+msgstr "Printerstatus"
 
+# AI Translated
 msgid "Pause the print"
-msgstr ""
+msgstr "Het printen pauzeren"
 
+# AI Translated
 msgid "Resume the print"
-msgstr ""
+msgstr "Het printen hervatten"
 
+# AI Translated
 msgid "Stop the print"
-msgstr ""
+msgstr "Het printen stoppen"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: The similar 'Open as project' has a different meaning.
 msgid "Open a project"
-msgstr ""
+msgstr "Een project openen"
 
 # AI Translated
 msgid "Load Project"
 msgstr "Project laden"
 
+# AI Translated
 msgid "Import models"
-msgstr ""
+msgstr "Modellen importeren"
 
 # AI Translated
 msgid "Save Project As"
@@ -10188,48 +10562,61 @@ msgstr "Alle objecten exporteren als DRC's"
 msgid "Export Toolpaths as OBJ"
 msgstr "Toolpaths exporteren als OBJ"
 
+# AI Translated
 msgid "Read the project's settings"
-msgstr ""
+msgstr "De projectinstellingen lezen"
 
+# AI Translated
 msgid "Change the project's settings"
-msgstr ""
+msgstr "De projectinstellingen wijzigen"
 
+# AI Translated
 msgid "Take a screenshot"
-msgstr ""
+msgstr "Een schermafbeelding maken"
 
+# AI Translated
 msgid "Run a replay"
-msgstr ""
+msgstr "Een replay uitvoeren"
 
+# AI Translated
 msgid "Export this session as a replay"
-msgstr ""
+msgstr "Deze sessie exporteren als replay"
 
+# AI Translated
 msgid "Run a Python script"
-msgstr ""
+msgstr "Een Python-script uitvoeren"
 
+# AI Translated
 msgid "List the Python API"
-msgstr ""
+msgstr "De Python-API weergeven"
 
+# AI Translated
 msgid "Describe a Python API entry"
-msgstr ""
+msgstr "Een item van de Python-API beschrijven"
 
+# AI Translated
 msgid "Encode a recording"
-msgstr ""
+msgstr "Een opname coderen"
 
+# AI Translated
 msgid "The Design tab has no bed to fit the view to."
-msgstr ""
+msgstr "Het tabblad Ontwerp heeft geen printbed om de weergave op af te stemmen."
 
+# AI Translated
 #. TRN %1% is the tab id the command was given, such as "preview".
 #, boost-format
 msgid "No tab has the id \"%1%\"."
-msgstr ""
+msgstr "Geen tabblad heeft de id \"%1%\"."
 
+# AI Translated
 #. TRN %1% is the id of the tab that could not be opened, such as "monitor".
 #, boost-format
 msgid "The \"%1%\" tab could not be opened."
-msgstr ""
+msgstr "Het tabblad \"%1%\" kon niet worden geopend."
 
+# AI Translated
 msgid "Set up the view"
-msgstr ""
+msgstr "De weergave instellen"
 
 # AI Translated
 msgid "View: Top"
@@ -10291,375 +10678,475 @@ msgstr "Voorinstellingenbundel openen"
 msgid "About OrcaSlicer"
 msgstr "Over APslicer"
 
+# AI Translated
 msgid "Open a window"
-msgstr ""
+msgstr "Een venster openen"
 
+# AI Translated
 msgid "List the windows"
-msgstr ""
+msgstr "De vensters weergeven"
 
+# AI Translated
 msgid "Size, move or raise a window"
-msgstr ""
+msgstr "Een venster vergroten/verkleinen, verplaatsen of naar voren halen"
 
+# AI Translated
 msgid "Python scripts"
-msgstr ""
+msgstr "Python-scripts"
 
+# AI Translated
 msgid "Python scripts are subject to the same permission checks as plugins: the scripts you run in the Run Script panel or with --run, and the ones AI agents send through the MCP server. When this option is on, they bypass the permission checks, which is useful for fully automated workflows."
-msgstr ""
+msgstr "Python-scripts zijn onderworpen aan dezelfde machtigingscontroles als plug-ins: de scripts die u uitvoert in het paneel ‘Script uitvoeren’ of met --run, en de scripts die AI-agents via de MCP-server sturen. Als deze optie aan staat, slaan ze de machtigingscontroles over, wat handig is voor volledig geautomatiseerde workflows."
 
+# AI Translated
 msgid "Run Python scripts unrestricted"
-msgstr ""
+msgstr "Python-scripts zonder beperkingen uitvoeren"
 
 #. TRN Python scripts window. --unrestricted-scripts is a command line option: keep it as it is.
 msgid "OrcaSlicer was started with --unrestricted-scripts, so scripts run unrestricted until it closes, whatever this setting says."
 msgstr "APslicer was started with --unrestricted-scripts, so scripts run unrestricted until it closes, whatever this setting says."
 
+# AI Translated
 msgid "Small file"
-msgstr ""
+msgstr "Klein bestand"
 
 # AI Translated
 msgid "Balanced"
 msgstr "Gebalanceerd"
 
+# AI Translated
 msgid "High quality"
-msgstr ""
+msgstr "Hoge kwaliteit"
 
+# AI Translated
 msgid "Most compatible"
-msgstr ""
+msgstr "Meest compatibel"
 
+# AI Translated
 msgid "Record"
-msgstr ""
+msgstr "Opnemen"
 
+# AI Translated
 msgid "MJPEG in .mkv"
-msgstr ""
+msgstr "MJPEG in .mkv"
 
+# AI Translated
 msgid "Each frame is kept as a JPEG while you work, so recording stays light on the app."
-msgstr ""
+msgstr "Elk frame wordt tijdens het werken als JPEG bewaard, zodat opnemen de app weinig belast."
 
+# AI Translated
 msgid "JPEG quality"
-msgstr ""
+msgstr "JPEG-kwaliteit"
 
+# AI Translated
 msgid "30 to 95. Higher is sharper and makes a larger file."
-msgstr ""
+msgstr "30 tot 95. Hoger is scherper en geeft een groter bestand."
 
+# AI Translated
 msgid "Highlight the pointer"
-msgstr ""
+msgstr "Aanwijzer markeren"
 
+# AI Translated
 msgid "A ring follows the pointer, and its clicks ripple."
-msgstr ""
+msgstr "Een ring volgt de aanwijzer en klikken geven een rimpeleffect."
 
+# AI Translated
 msgid "Caption each step"
-msgstr ""
+msgstr "Elke stap onderschrijven"
 
+# AI Translated
 msgid "Names each step an agent or script takes, at the bottom."
-msgstr ""
+msgstr "Toont onderaan de naam van elke stap die een agent of script uitvoert."
 
+# AI Translated
 msgid "Encode to MP4"
-msgstr ""
+msgstr "Coderen naar MP4"
 
+# AI Translated
 msgid "When the recording ends, ffmpeg turns it into an MP4 that is easy to share."
-msgstr ""
+msgstr "Als de opname eindigt, zet ffmpeg deze om in een MP4 die makkelijk te delen is."
 
+# AI Translated
 msgid "ffmpeg wasn't found, so recordings can't be encoded. Install ffmpeg with libx265 and libx264, or set ORCA_FFMPEG to one, then open this dialog again."
-msgstr ""
+msgstr "ffmpeg is niet gevonden, dus opnamen kunnen niet worden gecodeerd. Installeer ffmpeg met libx265 en libx264, of stel ORCA_FFMPEG in op zo'n versie, en open dit dialoogvenster daarna opnieuw."
 
 msgid "Preset"
 msgstr "Voorinstelling"
 
+# AI Translated
 msgid "Codec"
-msgstr ""
+msgstr "Codec"
 
+# AI Translated
 msgid "Profile"
-msgstr ""
+msgstr "Profiel"
 
+# AI Translated
 msgid "Quality (CRF), lower is sharper"
-msgstr ""
+msgstr "Kwaliteit (CRF), lager is scherper"
 
+# AI Translated
 msgid "Speed, slower is smaller"
-msgstr ""
+msgstr "Snelheid, trager is kleiner"
 
+# AI Translated
 msgid "Keep the raw video file"
-msgstr ""
+msgstr "Het ruwe videobestand behouden"
 
+# AI Translated
 msgid "The .mkv stays beside the MP4; off, it is deleted once encoded."
-msgstr ""
+msgstr "Het .mkv-bestand blijft naast de MP4 staan; uitgeschakeld wordt het na het coderen verwijderd."
 
+# AI Translated
 #, boost-format
 msgid "Uses %1%"
-msgstr ""
+msgstr "Gebruikt %1%"
 
+# AI Translated
 msgid "Change..."
-msgstr ""
+msgstr "Wijzigen..."
 
+# AI Translated
 msgid "Use the default folder"
-msgstr ""
+msgstr "De standaardmap gebruiken"
 
+# AI Translated
 msgid "Recordings, their MP4s and screenshots are saved here."
-msgstr ""
+msgstr "Opnamen, hun MP4's en schermafbeeldingen worden hier opgeslagen."
 
+# AI Translated
 msgid "Save in"
-msgstr ""
+msgstr "Opslaan in"
 
+# AI Translated
 msgid "Start recording"
-msgstr ""
+msgstr "Opname starten"
 
+# AI Translated
 msgid "Choose where recordings and screenshots are saved"
-msgstr ""
+msgstr "Kies waar opnamen en schermafbeeldingen worden opgeslagen"
 
+# AI Translated
 #. TRN %1% is a codec's name, such as H.265.
 #, boost-format
 msgid "%1% in .mp4"
-msgstr ""
+msgstr "%1% in .mp4"
 
+# AI Translated
 #. TRN Short label of the indicator the main window shows while a recording runs, as on a camera.
 msgid "REC"
-msgstr ""
+msgstr "REC"
 
+# AI Translated
 msgid "Recording. Click to stop."
-msgstr ""
+msgstr "Bezig met opnemen. Klik om te stoppen."
 
+# AI Translated
 #. TRN The title of the one cell a new script starts with, which lists the objects of the project.
 msgid "List the objects"
-msgstr ""
+msgstr "De objecten weergeven"
 
 #. TRN A comment line of a new script in the Run Script panel. orca.host is the name of OrcaSlicer's Python API.
 msgid "Run Script runs Python with OrcaSlicer's tools and the orca.host API."
 msgstr "Run Script runs Python with APslicer's tools and the orca.host API."
 
+# AI Translated
 #. TRN A comment line of a new script. %1% is the cell marker "# %%", written as is; %2% and %3% are keys, such as
 #. Shift+Enter and Ctrl+Enter.
 #, boost-format
 msgid "A line that starts with %1% starts a cell. %2% runs the cell at the cursor, %3% all of them."
-msgstr ""
+msgstr "Een regel die begint met %1% begint een cel. %2% voert de cel bij de cursor uit, %3% alle cellen."
 
+# AI Translated
 #. TRN A button of the Run Script panel that starts a new script.
 msgctxt "Script"
 msgid "New"
-msgstr ""
+msgstr "Nieuw"
 
+# AI Translated
 msgid "Start a new script"
-msgstr ""
+msgstr "Een nieuw script beginnen"
 
+# AI Translated
 msgid "Open…"
-msgstr ""
+msgstr "Openen…"
 
+# AI Translated
 msgid "Open a Python script"
-msgstr ""
+msgstr "Een Python-script openen"
 
+# AI Translated
 msgid "Recent scripts"
-msgstr ""
+msgstr "Recente scripts"
 
+# AI Translated
 msgid "No recent scripts"
-msgstr ""
+msgstr "Geen recente scripts"
 
+# AI Translated
 msgid "Close script"
-msgstr ""
+msgstr "Script sluiten"
 
+# AI Translated
 #. TRN %s is a key, such as Ctrl+S.
 #, c-format, boost-format
 msgid "Save the script (%s)"
-msgstr ""
+msgstr "Het script opslaan (%s)"
 
+# AI Translated
 #. TRN %s is a key, such as Ctrl+Enter.
 #, c-format, boost-format
 msgid "Restart the session and run every cell (%s)"
-msgstr ""
+msgstr "De sessie herstarten en elke cel uitvoeren (%s)"
 
+# AI Translated
 msgid "Run cell"
-msgstr ""
+msgstr "Cel uitvoeren"
 
+# AI Translated
 #. TRN %s is a key, such as Shift+Enter.
 #, c-format, boost-format
 msgid "Run the cell at the cursor (%s)"
-msgstr ""
+msgstr "De cel bij de cursor uitvoeren (%s)"
 
+# AI Translated
 msgid "Interrupt the code that runs now and the threads the session started"
-msgstr ""
+msgstr "De code die nu draait en de threads die de sessie heeft gestart onderbreken"
 
+# AI Translated
 msgid "Restart session"
-msgstr ""
+msgstr "Sessie herstarten"
 
+# AI Translated
 msgid "End the session: its variables, imports and threads go"
-msgstr ""
+msgstr "De sessie beëindigen: de variabelen, imports en threads ervan verdwijnen"
 
+# AI Translated
 msgid "Untitled script"
-msgstr ""
+msgstr "Naamloos script"
 
+# AI Translated
 #. TRN The first item of the Run Script panel's session line, before the number of cells run and of variables.
 msgid "Session"
-msgstr ""
+msgstr "Sessie"
 
+# AI Translated
 msgid "No session yet"
-msgstr ""
+msgstr "Nog geen sessie"
 
+# AI Translated
 msgid "Running"
-msgstr ""
+msgstr "Wordt uitgevoerd"
 
+# AI Translated
 msgid "Threads are running"
-msgstr ""
+msgstr "Er draaien threads"
 
+# AI Translated
 msgid "Ending the session…"
-msgstr ""
+msgstr "Sessie wordt beëindigd…"
 
+# AI Translated
 #. TRN The first %s is the number of the cell that runs, the second how many cells the file has.
 #, c-format, boost-format
 msgid "Running cell %s of %s"
-msgstr ""
+msgstr "Cel %s van %s wordt uitgevoerd"
 
+# AI Translated
 msgid "Running the file"
-msgstr ""
+msgstr "Het bestand wordt uitgevoerd"
 
 msgid "Don't use OrcaSlicer until the script finishes."
 msgstr "Don't use APslicer until the script finishes."
 
+# AI Translated
 #. TRN The heading of the console's block for a cell; %s is its number.
 #, c-format, boost-format
 msgid "Cell %s"
-msgstr ""
+msgstr "Cel %s"
 
+# AI Translated
 msgid "(no output)"
-msgstr ""
+msgstr "(geen uitvoer)"
 
+# AI Translated
 #. TRN A link in the heading of Run all's block in the Run Script console: opens every cell's row to show its output.
 msgid "Expand all"
-msgstr ""
+msgstr "Alles uitklappen"
 
+# AI Translated
 #. TRN A link in the heading of Run all's block in the Run Script console: folds every cell's row to its heading.
 msgid "Collapse all"
-msgstr ""
+msgstr "Alles inklappen"
 
+# AI Translated
 #. TRN The + below the last line of the Run Script editor, which adds a "# %%" cell at the end of the script.
 msgid "Add a cell"
-msgstr ""
+msgstr "Een cel toevoegen"
 
+# AI Translated
 msgid "Add a cell at the end of the script"
-msgstr ""
+msgstr "Een cel aan het einde van het script toevoegen"
 
+# AI Translated
 msgid "Python, run in the session"
-msgstr ""
+msgstr "Python, uitgevoerd in de sessie"
 
 msgid "Clear"
 msgstr "Wissen"
 
+# AI Translated
 msgid "Clear the console: the session and its variables stay"
-msgstr ""
+msgstr "De console wissen: de sessie en de variabelen ervan blijven behouden"
 
+# AI Translated
 #. TRN A menu of the Run Script panel: how the editor shows the script's cells, the parts that start with "# %%".
 msgid "Cells"
-msgstr ""
+msgstr "Cellen"
 
+# AI Translated
 msgid "How the editor shows the script's cells"
-msgstr ""
+msgstr "Hoe de editor de cellen van het script toont"
 
+# AI Translated
 #. TRN The heading of the Run Script panel's Cells menu, above its styles: Margin bars only, Dividers, Header bands...
 msgid "Show cells with"
-msgstr ""
+msgstr "Cellen tonen met"
 
+# AI Translated
 #. TRN A style of the Run Script panel's Cells menu: only the coloured bar beside each cell's line numbers.
 msgid "Margin bars only"
-msgstr ""
+msgstr "Alleen margebalken"
 
+# AI Translated
 #. TRN A style of the Run Script panel's Cells menu: a line across the editor above each cell.
 msgid "Dividers"
-msgstr ""
+msgstr "Scheidingslijnen"
 
+# AI Translated
 #. TRN A style of the Run Script panel's Cells menu: each cell's first line, "# %% title", drawn as a shaded band.
 msgid "Header bands"
-msgstr ""
+msgstr "Kopbalken"
 
+# AI Translated
 #. TRN A style of the Run Script panel's Cells menu: every other cell has a shaded background.
 msgid "Shaded cells"
-msgstr ""
+msgstr "Gearceerde cellen"
 
+# AI Translated
 msgid "Highlight the cell at the cursor"
-msgstr ""
+msgstr "De cel bij de cursor markeren"
 
+# AI Translated
 #. TRN For a screen reader: the divider between the Run Script panel's editor and its console, whose value is the
 #. editor's share of the panel's width.
 msgid "Width of the editor"
-msgstr ""
+msgstr "Breedte van de editor"
 
+# AI Translated
 msgid "Drag to share the width between the editor and the console. Double-click to reset it."
-msgstr ""
+msgstr "Sleep om de breedte te verdelen tussen de editor en de console. Dubbelklik om terug te zetten."
 
+# AI Translated
 #. TRN The arrows on the divider between the Run Script panel's editor and console, and the strip a hidden side leaves at
 #. the panel's edge.
 msgid "Hide the editor"
-msgstr ""
+msgstr "De editor verbergen"
 
+# AI Translated
 msgid "Hide the console"
-msgstr ""
+msgstr "De console verbergen"
 
+# AI Translated
 msgid "Show the editor"
-msgstr ""
+msgstr "De editor tonen"
 
+# AI Translated
 msgid "Show the console"
-msgstr ""
+msgstr "De console tonen"
 
+# AI Translated
 #. TRN The strip a hidden console leaves at the Run Script panel's edge, while a script runs or after one ran.
 msgid "Show the console: a script is running"
-msgstr ""
+msgstr "De console tonen: er draait een script"
 
+# AI Translated
 msgid "Show the console: it has new output"
-msgstr ""
+msgstr "De console tonen: er is nieuwe uitvoer"
 
+# AI Translated
 msgid "Show the console: the last run failed"
-msgstr ""
+msgstr "De console tonen: de laatste uitvoering is mislukt"
 
+# AI Translated
 #. TRN The label of the strip a hidden console leaves at the Run Script panel's edge.
 msgid "Console"
-msgstr ""
+msgstr "Console"
 
+# AI Translated
 msgid "New script"
-msgstr ""
+msgstr "Nieuw script"
 
+# AI Translated
 msgid "Open a script…"
-msgstr ""
+msgstr "Een script openen…"
 
+# AI Translated
 msgid "Open a script, or start a new one."
-msgstr ""
+msgstr "Open een script of begin een nieuw script."
 
+# AI Translated
 msgid "Start a script"
-msgstr ""
+msgstr "Een script beginnen"
 
 #. TRN %s is the cell marker "# %%", written as is. orca.host is the name of OrcaSlicer's Python API.
 #, c-format, boost-format
 msgid "A Python script runs inside OrcaSlicer and can call every tool an AI agent can, plus the whole orca.host API. Split it into cells with %s and try one cell at a time."
 msgstr "A Python script runs inside APslicer and can call every tool an AI agent can, plus the whole orca.host API. Split it into cells with %s and try one cell at a time."
 
+# AI Translated
 #. TRN A line in the console of the Run Script panel, where Run all started a new session.
 msgid "Session restarted for Run all"
-msgstr ""
+msgstr "Sessie herstart voor ‘Alles uitvoeren’"
 
+# AI Translated
 #. TRN The session line of the Run Script panel: how many cells ran in the session.
 #, boost-format
 msgid "%1% cell run"
 msgid_plural "%1% cells run"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1% cel uitgevoerd"
+msgstr[1] "%1% cellen uitgevoerd"
 
+# AI Translated
 #. TRN The session line of the Run Script panel: how many variables the session holds.
 #, boost-format
 msgid "%1% variable"
 msgid_plural "%1% variables"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1% variabele"
+msgstr[1] "%1% variabelen"
 
+# AI Translated
 msgid ""
 "Save this script?\n"
 "If you don't, your changes are lost."
 msgstr ""
+"Dit script opslaan?\n"
+"Anders gaan uw wijzigingen verloren."
 
+# AI Translated
 msgid "Save the script"
-msgstr ""
+msgstr "Het script opslaan"
 
+# AI Translated
 #. TRN %1% is a file name, %2% the text encoding it is in (such as cp1252), %3% why the text doesn't fit it.
 #, boost-format
 msgid "Can't save %1% in its encoding, %2%: %3%"
-msgstr ""
+msgstr "Kan %1% niet opslaan in de codering %2%: %3%"
 
+# AI Translated
 #, boost-format
 msgid "%1% can't be read as Python source: %2%"
-msgstr ""
+msgstr "%1% kan niet als Python-broncode worden gelezen: %2%"
 
 msgid "Scripts can't run while OrcaSlicer is starting or closing."
 msgstr "Scripts can't run while APslicer is starting or closing."
@@ -11410,8 +11897,9 @@ msgstr "Assistent(HMS)"
 msgid "Network plug-in v%s"
 msgstr "Netwerkplug-in v%s"
 
+# AI Translated
 msgid "Web interface"
-msgstr ""
+msgstr "Webinterface"
 
 #, c-format, boost-format
 msgid "Network plug-in v%s (%s)"
@@ -11523,71 +12011,88 @@ msgstr "Printbedden zijn een functie voor filament (FFF)."
 msgid "Open the 3D view first."
 msgstr "Open eerst de 3D-weergave."
 
+# AI Translated
 #. TRN %1% is why, in English.
 #, boost-format
 msgid "The recording was saved, but could not be encoded: %1%"
-msgstr ""
+msgstr "De opname is opgeslagen, maar kon niet worden gecodeerd: %1%"
 
+# AI Translated
 msgid "Recording encoded"
-msgstr ""
+msgstr "Opname gecodeerd"
 
+# AI Translated
 msgid "A recording is already running."
-msgstr ""
+msgstr "Er loopt al een opname."
 
+# AI Translated
 msgid "Recording cancelled."
-msgstr ""
+msgstr "Opname geannuleerd."
 
+# AI Translated
 msgid "Recording saved. Encoding it to MP4..."
-msgstr ""
+msgstr "Opname opgeslagen. Wordt naar MP4 gecodeerd..."
 
+# AI Translated
 msgid "Recording saved"
-msgstr ""
+msgstr "Opname opgeslagen"
 
+# AI Translated
 #. TRN %1% is why, in English.
 #, boost-format
 msgid "The recording could not start: %1%"
-msgstr ""
+msgstr "De opname kon niet starten: %1%"
 
+# AI Translated
 #. TRN "Stop Recording" is the command that ends the recording.
 msgid "Recording started. Stop Recording saves it."
-msgstr ""
+msgstr "Opname gestart. ‘Opname stoppen’ slaat deze op."
 
+# AI Translated
 msgid "No recording is running."
-msgstr ""
+msgstr "Er loopt geen opname."
 
+# AI Translated
 #. TRN %1% is a comma-separated list of preset names.
 #, boost-format
 msgid "Imported presets: %1%."
-msgstr ""
+msgstr "Geïmporteerde voorinstellingen: %1%."
 
+# AI Translated
 #. TRN %1% is a comma-separated list of preset names.
 #, boost-format
 msgid "Replaced presets: %1%."
-msgstr ""
+msgstr "Vervangen voorinstellingen: %1%."
 
+# AI Translated
 #. TRN %1% is a comma-separated list of preset names.
 #, boost-format
 msgid "Kept the existing presets: %1%."
-msgstr ""
+msgstr "Behouden bestaande voorinstellingen: %1%."
 
+# AI Translated
 msgid "Add a model to the plate first."
-msgstr ""
+msgstr "Voeg eerst een model toe aan het printbed."
 
+# AI Translated
 msgid "Nothing was published."
-msgstr ""
+msgstr "Er is niets gepubliceerd."
 
+# AI Translated
 msgid "The SVG file could not be added."
-msgstr ""
+msgstr "Het SVG-bestand kon niet worden toegevoegd."
 
 # AI Translated
 msgid "Cannot add another plate (maximum reached)."
 msgstr "Kan geen printbed meer toevoegen (maximum bereikt)."
 
+# AI Translated
 msgid "The configuration was not loaded."
-msgstr ""
+msgstr "De configuratie is niet geladen."
 
+# AI Translated
 msgid "Nothing was exported."
-msgstr ""
+msgstr "Er is niets geëxporteerd."
 
 # AI Translated
 msgid "Developer mode enabled."
@@ -11597,16 +12102,19 @@ msgstr "Ontwikkelmodus ingeschakeld."
 msgid "Developer mode disabled."
 msgstr "Ontwikkelmodus uitgeschakeld."
 
+# AI Translated
 #. TRN %1% is why, in English.
 #, boost-format
 msgid "The screenshot could not be taken: %1%"
-msgstr ""
+msgstr "De schermafbeelding kon niet worden gemaakt: %1%"
 
+# AI Translated
 msgid "The screenshot could not be saved."
-msgstr ""
+msgstr "De schermafbeelding kon niet worden opgeslagen."
 
+# AI Translated
 msgid "Screenshot saved"
-msgstr ""
+msgstr "Schermafbeelding opgeslagen"
 
 # AI Translated
 msgid "Select plugin package"
@@ -11616,8 +12124,9 @@ msgstr "Plug-inpakket selecteren"
 msgid "Plugin files (*.py;*.whl)|*.py;*.whl"
 msgstr "Plug-inbestanden (*.py;*.whl)|*.py;*.whl"
 
+# AI Translated
 msgid "The plugin was not installed."
-msgstr ""
+msgstr "De plug-in is niet geïnstalleerd."
 
 # AI Translated
 msgid "Unknown command."
@@ -11730,12 +12239,16 @@ msgstr "Succesvol geëxporteerd"
 msgid "Model file downloaded."
 msgstr "Modelbestand gedownload."
 
+# AI Translated
+# Needs human review: Check that the quoted option matches the translated 'Solid model' choice of 'Simplify preview while dragging' in Preferences.
 #. TRN Links in the slow preview notification. "Shell only" and "Solid model" are options of "Simplify preview while dragging" in Preferences.
 msgid "Use Solid model"
-msgstr ""
+msgstr "Massief model gebruiken"
 
+# AI Translated
+# Needs human review: Check that the quoted option matches the translated 'Shell only' choice of 'Simplify preview while dragging' in Preferences.
 msgid "Use Shell only"
-msgstr ""
+msgstr "Alleen buitenlaag gebruiken"
 
 # AI Translated
 msgid "Pull"
@@ -11753,15 +12266,17 @@ msgstr "Er zijn mogelijk gedeelde profielen beschikbaar voor deze printer."
 msgid "Browse shared profiles"
 msgstr "Door gedeelde profielen bladeren"
 
+# AI Translated
 #. TRN %1% is the measured frame rate. "Solid model" is an option of "Simplify preview while dragging" in Preferences.
 #, boost-format
 msgid "The preview is rendering slowly (about %1% fps) while you move it. Solid model draws the objects as solid shapes while dragging so the view moves faster."
-msgstr ""
+msgstr "De voorvertoning wordt traag weergegeven (ongeveer %1% fps) terwijl u deze beweegt. ‘Massief model’ tekent de objecten tijdens het slepen als massieve vormen, zodat de weergave sneller beweegt."
 
+# AI Translated
 #. TRN %1% is the measured frame rate. "Shell only" is an option of "Simplify preview while dragging" in Preferences.
 #, boost-format
 msgid "The preview is rendering slowly (about %1% fps) while you move it. Shell only hides the infill while dragging so the view moves faster."
-msgstr ""
+msgstr "De voorvertoning wordt traag weergegeven (ongeveer %1% fps) terwijl u deze beweegt. ‘Alleen buitenlaag’ verbergt tijdens het slepen de vulling, zodat de weergave sneller beweegt."
 
 msgid "Serious warning:"
 msgstr "Ernstige waarschuwing:"
@@ -11824,111 +12339,139 @@ msgstr ""
 msgid "Error loading shaders"
 msgstr "Fout bij het laden van shaders"
 
+# AI Translated
 #. TRN The OpenGL context could not be made current, so nothing can be drawn in the 3D view.
 msgid "OpenGL could not be activated for the 3D view, so it cannot be shown."
-msgstr ""
+msgstr "OpenGL kon niet worden geactiveerd voor de 3D-weergave, dus deze kan niet worden getoond."
 
+# AI Translated
 #. TRN %1% is the name of a graphics card or display adapter as Windows reports it, such as "Microsoft Basic Display Adapter".
 #, boost-format
 msgid "The window is on a display driven by \"%1%\"."
-msgstr ""
+msgstr "Het venster staat op een beeldscherm dat wordt aangestuurd door \"%1%\"."
 
+# AI Translated
 msgid "Make sure the display adapter driving this window's display is enabled and its driver is installed and up to date."
-msgstr ""
+msgstr "Zorg dat de beeldschermadapter van het scherm van dit venster is ingeschakeld en dat het stuurprogramma ervan geïnstalleerd en up-to-date is."
 
+# AI Translated
 msgid "If the computer has more than one graphics card, connecting the monitor to another one may help."
-msgstr ""
+msgstr "Als de computer meer dan één videokaart heeft, kan het helpen om de monitor op een andere aan te sluiten."
 
+# AI Translated
 msgid "If the problem remains, close any overlay or screen capture software and try again."
-msgstr ""
+msgstr "Als het probleem blijft, sluit dan alle overlay- of schermopnamesoftware en probeer het opnieuw."
 
+# AI Translated
 msgid "The file was not written."
-msgstr ""
+msgstr "Het bestand is niet geschreven."
 
 msgid "Another export job is running."
 msgstr "Er is reeds een export taak actief."
 
+# AI Translated
 msgid "Slicing is in progress. Wait for it to finish and export again."
-msgstr ""
+msgstr "Er wordt gesliced. Wacht tot dat klaar is en exporteer opnieuw."
 
+# AI Translated
 msgid "The plate's slice ended with an error. Fix what it reports and slice again before exporting."
-msgstr ""
+msgstr "Het slicen van het printbed is met een fout geëindigd. Los op wat er wordt gemeld en slice opnieuw voordat u exporteert."
 
+# AI Translated
 msgid "The plate is not sliced. Slice it first."
-msgstr ""
+msgstr "Het printbed is niet gesliced. Slice het eerst."
 
+# AI Translated
 msgid "The export did not start."
-msgstr ""
+msgstr "De export is niet gestart."
 
+# AI Translated
 msgid "The sliced file was not written. Slice first and check for slicing errors."
-msgstr ""
+msgstr "Het geslicede bestand is niet geschreven. Slice eerst en controleer op slicefouten."
 
+# AI Translated
 #. TRN %1% is a file format, as project_export names it: gcode, sliced_3mf, 3mf or toolpaths_obj.
 #, boost-format
 msgid "Only an STL or a DRC export takes objects, not %1%."
-msgstr ""
+msgstr "Alleen een STL- of DRC-export accepteert objecten, niet %1%."
 
+# AI Translated
 #. TRN %1% is the object index asked for, %2% the index of the project's last object.
 #, boost-format
 msgid "Object %1% does not exist (the project has objects 0..%2%)"
-msgstr ""
+msgstr "Object %1% bestaat niet (het project heeft de objecten 0..%2%)"
 
+# AI Translated
 msgid "The Preview shows no toolpaths. Slice the plate and show it in the Preview first."
-msgstr ""
+msgstr "De voorvertoning toont geen toolpaths. Slice het printbed en toon het eerst in de voorvertoning."
 
+# AI Translated
 #, boost-format
 msgid "No printer vendor is called \"%1%\"."
-msgstr ""
+msgstr "Er is geen printerfabrikant met de naam \"%1%\"."
 
+# AI Translated
 msgid "The presets have unsaved changes, which reloading the presets would drop."
-msgstr ""
+msgstr "De voorinstellingen hebben niet-opgeslagen wijzigingen, die bij het opnieuw laden van de voorinstellingen verloren zouden gaan."
 
+# AI Translated
 msgid "The printer profiles could not be installed, so the installed printers are as they were, but the presets' unsaved changes were discarded. Vendor profiles copied before the failure stay in the configuration folder."
-msgstr ""
+msgstr "De printerprofielen konden niet worden geïnstalleerd, dus de geïnstalleerde printers zijn ongewijzigd, maar de niet-opgeslagen wijzigingen van de voorinstellingen zijn verworpen. Fabrikantprofielen die vóór de fout zijn gekopieerd, blijven in de configuratiemap."
 
+# AI Translated
 msgid "The printer profiles could not be installed, so the installed printers are as they were. Vendor profiles copied before the failure stay in the configuration folder."
-msgstr ""
+msgstr "De printerprofielen konden niet worden geïnstalleerd, dus de geïnstalleerde printers zijn ongewijzigd. Fabrikantprofielen die vóór de fout zijn gekopieerd, blijven in de configuratiemap."
 
+# AI Translated
 #. TRN %1% is the error's own text.
 #, boost-format
 msgid "The installed printers were changed, but reloading the presets failed: %1%"
-msgstr ""
+msgstr "De geïnstalleerde printers zijn gewijzigd, maar het opnieuw laden van de voorinstellingen is mislukt: %1%"
 
+# AI Translated
 msgid "No printer profiles were found."
-msgstr ""
+msgstr "Er zijn geen printerprofielen gevonden."
 
+# AI Translated
 msgid "Reading the printer profiles was cancelled."
-msgstr ""
+msgstr "Het lezen van de printerprofielen is geannuleerd."
 
+# AI Translated
 #, boost-format
 msgid "These printer vendors could not be loaded: %1%."
-msgstr ""
+msgstr "Deze printerfabrikanten konden niet worden geladen: %1%."
 
+# AI Translated
 #. TRN %1% is the error's own text.
 #, boost-format
 msgid "The printer profiles could not be read: %1%"
-msgstr ""
+msgstr "De printerprofielen konden niet worden gelezen: %1%"
 
+# AI Translated
 msgid "At least one printer model must stay installed."
-msgstr ""
+msgstr "Er moet minstens één printermodel geïnstalleerd blijven."
 
+# AI Translated
 #, boost-format
 msgid "No printer model is called \"%1%\"."
-msgstr ""
+msgstr "Er is geen printermodel met de naam \"%1%\"."
 
+# AI Translated
 #. TRN %1% is a printer vendor, %2% the printer model asked for.
 #, boost-format
 msgid "%1% has no printer model called \"%2%\"."
-msgstr ""
+msgstr "%1% heeft geen printermodel met de naam \"%2%\"."
 
+# AI Translated
 #, boost-format
 msgid "\"%1%\" is a printer model of several vendors: name its vendor."
-msgstr ""
+msgstr "\"%1%\" is een printermodel van meerdere fabrikanten: geef de fabrikant op."
 
+# AI Translated
 #. TRN %1% is a printer model, %2% the nozzle asked for ("0.4").
 #, boost-format
 msgid "%1% has no nozzle \"%2%\"."
-msgstr ""
+msgstr "%1% heeft geen mondstuk \"%2%\"."
 
 msgid "The configuration package is changed in previous Config Guide"
 msgstr "Het configuratiebestand is aangepast in de vorige Config Guide"
@@ -11936,85 +12479,108 @@ msgstr "Het configuratiebestand is aangepast in de vorige Config Guide"
 msgid "Configuration package changed"
 msgstr "Het configuratiepakket is gewijzigd"
 
+# AI Translated
 msgid "The question about the unsaved changes was cancelled."
-msgstr ""
+msgstr "De vraag over de niet-opgeslagen wijzigingen is geannuleerd."
 
+# AI Translated
 msgid "The printer profiles could not be installed."
-msgstr ""
+msgstr "De printerprofielen konden niet worden geïnstalleerd."
 
+# AI Translated
 #, boost-format
 msgid "No system filament is of the vendor \"%1%\"."
-msgstr ""
+msgstr "Er is geen systeemfilament van de fabrikant \"%1%\"."
 
+# AI Translated
 #. TRN %1% is a filament vendor ("Bambu Lab"), %2% a filament type ("PLA").
 #, boost-format
 msgid "No system filament of %1% of type %2% fits an installed printer."
-msgstr ""
+msgstr "Geen systeemfilament van %1% van het type %2% past bij een geïnstalleerde printer."
 
+# AI Translated
 #, boost-format
 msgid "No installed printer fits the filament \"%1%\"."
-msgstr ""
+msgstr "Geen geïnstalleerde printer past bij het filament \"%1%\"."
 
+# AI Translated
 #, boost-format
 msgid "No system filament is called \"%1%\"."
-msgstr ""
+msgstr "Er is geen systeemfilament met de naam \"%1%\"."
 
+# AI Translated
 #. TRN %1% is a filament slot's number, %2% the filament preset it uses.
 #, boost-format
 msgid "Filament slot %1% uses %2%."
-msgstr ""
+msgstr "Filamentslot %1% gebruikt %2%."
 
+# AI Translated
 msgid "Close the variable layer height editing first: the Cut gizmo does not open while it is on."
-msgstr ""
+msgstr "Sluit eerst het bewerken van de variabele laaghoogte: de gizmo Snijden opent niet zolang dit aan staat."
 
+# AI Translated
 msgid "A cut object left as a single dowel connector cannot be cut: the Cut gizmo does not open on it."
-msgstr ""
+msgstr "Een gesneden object dat als één deuvelverbinding is overgebleven, kan niet worden gesneden: de gizmo Snijden opent er niet op."
 
+# AI Translated
 msgid "Painting on the model is for FFF printers only."
-msgstr ""
+msgstr "Schilderen op het model is alleen voor FFF-printers."
 
+# AI Translated
 msgid "Color Painting needs at least two filaments."
-msgstr ""
+msgstr "Kleuren schilderen vereist minstens twee filamenten."
 
+# AI Translated
 msgid "Select a single instance or a single part to paint in color."
-msgstr ""
+msgstr "Selecteer één instantie of één onderdeel om in kleur te schilderen."
 
+# AI Translated
 msgid "Mesh Boolean needs an object of two parts or more."
-msgstr ""
+msgstr "Mesh booleaans vereist een object met twee of meer onderdelen."
 
+# AI Translated
 msgid "Select an object or a part to measure."
-msgstr ""
+msgstr "Selecteer een object of onderdeel om te meten."
 
+# AI Translated
 msgid "Select a single instance of one object: the gizmo opens on one instance."
-msgstr ""
+msgstr "Selecteer één instantie van één object: de gizmo opent op één instantie."
 
+# AI Translated
 #. TRN %1% is an object's name, %2% an instance's index.
 #, boost-format
 msgid "\"%1%\" has no instance %2%."
-msgstr ""
+msgstr "\"%1%\" heeft geen instantie %2%."
 
+# AI Translated
 msgid "The gizmo did not open."
-msgstr ""
+msgstr "De gizmo is niet geopend."
 
+# AI Translated
 msgid "The object has cut connectors, which only the Cut gizmo cuts: cut it there."
-msgstr ""
+msgstr "Het object heeft snijverbindingen, die alleen de gizmo Snijden snijdt: snijd het daar."
 
+# AI Translated
 msgid "The cut plane does not cross the object: all of it lies on one side of the plane."
-msgstr ""
+msgstr "Het snijvlak snijdt het object niet: het ligt volledig aan één kant van het vlak."
 
+# AI Translated
 msgid "The normal is zero: give the direction the face to lay on the bed points to."
-msgstr ""
+msgstr "De normaal is nul: geef de richting op waarin het vlak wijst dat op het printbed moet komen."
 
+# AI Translated
 #. TRN %1% and %2% are the smallest and the largest radius of a brim ear, in mm.
 #, boost-format
 msgid "A brim ear's radius is from %1% to %2% mm."
-msgstr ""
+msgstr "De straal van een randoor ligt tussen %1% en %2% mm."
 
+# AI Translated
 msgid "The Brim Ears gizmo is not available."
-msgstr ""
+msgstr "De gizmo Randoren is niet beschikbaar."
 
+# AI Translated
 msgid "Set brim ears"
-msgstr ""
+msgstr "Randoren instellen"
 
 # AI Translated
 msgid ""
@@ -12026,163 +12592,206 @@ msgstr ""
 "Deze actie verbreekt de samenhang van de snede.\n"
 "Daarna kan de consistentie van het model niet worden gegarandeerd."
 
+# AI Translated
 msgid "The object list does not show this part, so it cannot be renamed."
-msgstr ""
+msgstr "De objectenlijst toont dit onderdeel niet, dus het kan niet worden hernoemd."
 
 msgid "Unable to replace with more than one volume"
 msgstr "Kan niet worden vervangen door meer dan één volume"
 
+# AI Translated
 msgid "Nothing is selected: name the objects, or select them first."
-msgstr ""
+msgstr "Er is niets geselecteerd: noem de objecten of selecteer ze eerst."
 
+# AI Translated
 msgid "This does not act on what is selected: name its targets, or select them first."
-msgstr ""
+msgstr "Dit werkt niet op de selectie: noem de doelen of selecteer ze eerst."
 
+# AI Translated
 msgid "This acts on one object or part at a time: name one, or select only one."
-msgstr ""
+msgstr "Dit werkt op één object of onderdeel tegelijk: noem er één of selecteer er maar één."
 
+# AI Translated
 msgid "Close the open gizmo first: while it is open, Select All selects nothing."
-msgstr ""
+msgstr "Sluit eerst de geopende gizmo: zolang die open is, selecteert ‘Alles selecteren’ niets."
 
+# AI Translated
 msgid "There are no objects to delete."
-msgstr ""
+msgstr "Er zijn geen objecten om te verwijderen."
 
+# AI Translated
 msgid "Nothing was deleted."
-msgstr ""
+msgstr "Er is niets verwijderd."
 
 msgid "The name cannot be empty."
 msgstr "De naam mag niet leeg zijn."
 
+# AI Translated
 #. TRN %1% is the characters a name cannot hold.
 #, boost-format
 msgid "Invalid name, the following characters are not allowed: %1%"
-msgstr ""
+msgstr "Ongeldige naam, de volgende tekens zijn niet toegestaan: %1%"
 
+# AI Translated
 msgid "Select one object or part first."
-msgstr ""
+msgstr "Selecteer eerst één object of onderdeel."
 
+# AI Translated
 #. TRN %1% is an object's name.
 #, boost-format
 msgid "\"%1%\" has one instance: there are no instances to separate."
-msgstr ""
+msgstr "\"%1%\" heeft één instantie: er zijn geen instanties om te scheiden."
 
+# AI Translated
 #. TRN %1% is an object's or a part's name.
 #, boost-format
 msgid "\"%1%\" is one piece: its mesh has one shell, so it cannot be split."
-msgstr ""
+msgstr "\"%1%\" is één geheel: de mesh heeft één buitenlaag, dus het kan niet worden opgesplitst."
 
 msgid "The selected object couldn't be split."
 msgstr "Het geselecteerde object kan niet opgesplitst worden."
 
+# AI Translated
 msgid "Object with floating parts was detected: disable Auto-Drop to preserve Z positioning?"
-msgstr ""
+msgstr "Er is een object met zwevende onderdelen gedetecteerd: ‘Automatisch laten vallen’ uitschakelen om de Z-positie te behouden?"
 
+# AI Translated
 #. TRN %1% is an object's name.
 #, boost-format
 msgid "\"%1%\" has several parts: select the part to split into parts."
-msgstr ""
+msgstr "\"%1%\" heeft meerdere onderdelen: selecteer het onderdeel dat in onderdelen moet worden opgesplitst."
 
+# AI Translated
 msgid "Select two or more objects first."
-msgstr ""
+msgstr "Selecteer eerst twee of meer objecten."
 
+# AI Translated
 msgid "Cut objects can't be assembled."
-msgstr ""
+msgstr "Gesneden objecten kunnen niet worden samengesteld."
 
+# AI Translated
 #. TRN "precise_seam" is a value of the command's type argument: keep it as it is.
 msgid "A subtype is a precise seam's: give it with the type precise_seam."
-msgstr ""
+msgstr "Een subtype hoort bij een precieze naad: geef het op met het type precise_seam."
 
+# AI Translated
 msgid "Select a part first."
-msgstr ""
+msgstr "Selecteer eerst een onderdeel."
 
+# AI Translated
 msgid "The parts kept their type: the object list refused the change."
-msgstr ""
+msgstr "De onderdelen hebben hun type behouden: de objectenlijst heeft de wijziging geweigerd."
 
+# AI Translated
 msgid "There are no objects to order."
-msgstr ""
+msgstr "Er zijn geen objecten om te ordenen."
 
+# AI Translated
 msgid "Cut objects can't be mirrored."
-msgstr ""
+msgstr "Gesneden objecten kunnen niet worden gespiegeld."
 
+# AI Translated
 msgid "Mirror takes one instance, or parts of one: select only one."
-msgstr ""
+msgstr "Spiegelen werkt op één instantie of onderdelen ervan: selecteer er maar één."
 
+# AI Translated
 msgid "Cut objects can't be scaled to fit the print volume."
-msgstr ""
+msgstr "Gesneden objecten kunnen niet passend in het bouwvolume worden geschaald."
 
+# AI Translated
 msgid "Scale to fit needs a rectangular or circular bed."
-msgstr ""
+msgstr "‘Schalen passend in bouwvolume’ vereist een rechthoekig of rond printbed."
 
+# AI Translated
 msgid "Nothing to drop: it already rests on the bed."
-msgstr ""
+msgstr "Niets om te laten vallen: het ligt al op het printbed."
 
+# AI Translated
 msgid "There are no objects to orient."
-msgstr ""
+msgstr "Er zijn geen objecten om te oriënteren."
 
+# AI Translated
 #. TRN %1% is a plate index.
 #, boost-format
 msgid "Plate %1% has no objects to orient."
-msgstr ""
+msgstr "Printbed %1% heeft geen objecten om te oriënteren."
 
+# AI Translated
 msgid "Auto-Orient can turn none of these objects: they are not printable, or stand on a locked plate."
-msgstr ""
+msgstr "‘Automatisch oriënteren’ kan geen van deze objecten draaien: ze zijn niet afdrukbaar of staan op een vergrendeld printbed."
 
+# AI Translated
 msgid "Deselect all objects to add a primitive object. To add a shape to the selected object, use its Add Part menu."
-msgstr ""
+msgstr "Deselecteer alle objecten om een primitief object toe te voegen. Gebruik het menu ‘Onderdeel toevoegen’ van het geselecteerde object om er een vorm aan toe te voegen."
 
+# AI Translated
 msgid "No object was added."
-msgstr ""
+msgstr "Er is geen object toegevoegd."
 
+# AI Translated
 msgid "There are no objects to repair."
-msgstr ""
+msgstr "Er zijn geen objecten om te repareren."
 
+# AI Translated
 msgid "Cloning was cancelled: the copies were taken back."
-msgstr ""
+msgstr "Dupliceren is geannuleerd: de kopieën zijn teruggedraaid."
 
+# AI Translated
 msgid "There are no objects to reload."
-msgstr ""
+msgstr "Er zijn geen objecten om opnieuw te laden."
 
+# AI Translated
 msgid "Cut objects can't be reloaded from disk."
-msgstr ""
+msgstr "Gesneden objecten kunnen niet opnieuw van schijf worden geladen."
 
+# AI Translated
 msgid "None of these parts was loaded from a file, so none can be reloaded."
-msgstr ""
+msgstr "Geen van deze onderdelen is uit een bestand geladen, dus geen enkele kan opnieuw worden geladen."
 
+# AI Translated
 #. TRN %1% is an object's name.
 #, boost-format
 msgid "\"%1%\" has several parts: name the part to replace."
-msgstr ""
+msgstr "\"%1%\" heeft meerdere onderdelen: noem het onderdeel dat moet worden vervangen."
 
+# AI Translated
 msgid "A part of a cut object can't be replaced."
-msgstr ""
+msgstr "Een onderdeel van een gesneden object kan niet worden vervangen."
 
+# AI Translated
 #. TRN %1% is a file's path.
 #, boost-format
 msgid "%1% could not be loaded."
-msgstr ""
+msgstr "%1% kon niet worden geladen."
 
+# AI Translated
 msgid "The STEP file's mesh options were cancelled, so nothing was replaced."
-msgstr ""
+msgstr "De mesh-opties van het STEP-bestand zijn geannuleerd, dus er is niets vervangen."
 
+# AI Translated
 #, boost-format
 msgid "Plate %1% could not be selected."
-msgstr ""
+msgstr "Printbed %1% kon niet worden geselecteerd."
 
+# AI Translated
 msgid "The preview has no layers. Slice the plate first."
-msgstr ""
+msgstr "De voorvertoning heeft geen lagen. Slice eerst het printbed."
 
+# AI Translated
 #. TRN %1% is the plate index asked for.
 #, boost-format
 msgid "Plate %1% does not exist (the project has plate 0 only)"
-msgstr ""
+msgstr "Printbed %1% bestaat niet (het project heeft alleen printbed 0)"
 
+# AI Translated
 #. TRN %1% is the plate index asked for, %2% the last plate's index.
 #, boost-format
 msgid "Plate %1% does not exist (the project has plates 0..%2%)"
-msgstr ""
+msgstr "Printbed %1% bestaat niet (het project heeft de printbedden 0..%2%)"
 
+# AI Translated
 msgid "Wait for the running background job to finish."
-msgstr ""
+msgstr "Wacht tot de lopende achtergrondtaak klaar is."
 
 # AI Translated
 msgid "Cannot delete the only plate."
@@ -12192,44 +12801,53 @@ msgstr "Het enige printbed kan niet worden verwijderd."
 msgid "Cannot duplicate a plate (maximum reached)."
 msgstr "Kan printbed niet dupliceren (maximum bereikt)."
 
+# AI Translated
 msgid "Wait for the slicing to finish."
-msgstr ""
+msgstr "Wacht tot het slicen klaar is."
 
+# AI Translated
 msgid "The plate was not renamed."
-msgstr ""
+msgstr "Het printbed is niet hernoemd."
 
+# AI Translated
 msgid "There are no objects to arrange."
-msgstr ""
+msgstr "Er zijn geen objecten om te schikken."
 
+# AI Translated
 #. TRN %1% is what a call named a plugin by.
 #, boost-format
 msgid "No plugin is named \"%1%\"."
-msgstr ""
+msgstr "Er is geen plug-in met de naam \"%1%\"."
 
+# AI Translated
 #. TRN %1% is a plugin's name.
 #, boost-format
 msgid "\"%1%\" is loading; try again when its load has ended."
-msgstr ""
+msgstr "\"%1%\" wordt geladen; probeer het opnieuw als het laden klaar is."
 
+# AI Translated
 #. TRN %1% is a plugin's name.
 #, boost-format
 msgid "Several plugins are named \"%1%\": name one by its key."
-msgstr ""
+msgstr "Meerdere plug-ins heten \"%1%\": noem er één bij de sleutel."
 
+# AI Translated
 #. TRN %1% is a plugin's name.
 #, boost-format
 msgid "\"%1%\" is not enabled, so its capabilities are not loaded: enable it first."
-msgstr ""
+msgstr "\"%1%\" is niet ingeschakeld, dus de mogelijkheden ervan zijn niet geladen: schakel het eerst in."
 
+# AI Translated
 #. TRN %1% is a capability's name, %2% a plugin's.
 #, boost-format
 msgid "\"%2%\" has no capability named \"%1%\"."
-msgstr ""
+msgstr "\"%2%\" heeft geen mogelijkheid met de naam \"%1%\"."
 
+# AI Translated
 #. TRN %1% is a capability's name.
 #, boost-format
 msgid "Several capabilities are named \"%1%\"."
-msgstr ""
+msgstr "Meerdere mogelijkheden heten \"%1%\"."
 
 # AI Translated
 msgid "Failed to unload plugin."
@@ -12239,10 +12857,11 @@ msgstr "Uitladen van de plug-in is mislukt."
 msgid "Unauthorized cloud plugins cannot be installed."
 msgstr "Niet-geautoriseerde cloudplug-ins kunnen niet worden geïnstalleerd."
 
+# AI Translated
 #. TRN %1% is a plugin's name.
 #, boost-format
 msgid "\"%1%\" is no longer available from the cloud, and it is not installed."
-msgstr ""
+msgstr "\"%1%\" is niet meer beschikbaar in de cloud en is niet geïnstalleerd."
 
 # AI Translated
 msgid "Plugin manifest was not found."
@@ -12252,10 +12871,11 @@ msgstr "Plug-inmanifest is niet gevonden."
 msgid "Plugin download failed."
 msgstr "Downloaden van de plug-in is mislukt."
 
+# AI Translated
 #. TRN %1% is a plugin's name.
 #, boost-format
 msgid "\"%1%\" is not installed, and no subscription keeps it listed."
-msgstr ""
+msgstr "\"%1%\" is niet geïnstalleerd en geen enkel abonnement houdt het in de lijst."
 
 # AI Translated
 msgid "Failed to unsubscribe plugin."
@@ -12265,15 +12885,17 @@ msgstr "Opzeggen van het abonnement op de plug-in is mislukt."
 msgid "Failed to delete plugin."
 msgstr "Verwijderen van de plug-in is mislukt."
 
+# AI Translated
 #. TRN %1% is a plugin's name.
 #, boost-format
 msgid "\"%1%\" is a cloud plugin, which is installed again with its cache; leave clear_cache out."
-msgstr ""
+msgstr "\"%1%\" is een cloudplug-in, die opnieuw wordt geïnstalleerd met de cache; laat clear_cache weg."
 
+# AI Translated
 #. TRN %1% is a plugin's name.
 #, boost-format
 msgid "\"%1%\" is no longer available from the cloud, so it cannot be installed or loaded again."
-msgstr ""
+msgstr "\"%1%\" is niet meer beschikbaar in de cloud en kan dus niet opnieuw worden geïnstalleerd of geladen."
 
 # AI Translated
 msgid "Plugin failed to load."
@@ -12329,44 +12951,57 @@ msgstr "Toon startscherm"
 msgid "Show the splash screen during startup."
 msgstr "Toon het opstartscherm tijdens het opstarten."
 
+# AI Translated
 msgid "Settings panel side"
-msgstr ""
+msgstr "Kant van het instellingenpaneel"
 
+# AI Translated
 msgid "Right side"
-msgstr ""
+msgstr "Rechterkant"
 
+# AI Translated
 msgid "Left side"
-msgstr ""
+msgstr "Linkerkant"
 
+# AI Translated
 msgid "Side of the plater where the printer, filament and print settings panel is shown."
-msgstr ""
+msgstr "Kant van het werkgebied waar het paneel met de printer-, filament- en printinstellingen wordt getoond."
 
+# AI Translated
 msgid "Touch mode"
-msgstr ""
+msgstr "Aanraakmodus"
 
+# AI Translated
 msgid "Automatic (tablet mode)"
-msgstr ""
+msgstr "Automatisch (tabletmodus)"
 
+# AI Translated
 msgid "Always"
-msgstr ""
+msgstr "Altijd"
 
+# AI Translated
 msgid "Never"
-msgstr ""
+msgstr "Nooit"
 
+# AI Translated
 msgid "Bigger toolbar icons on the plate, for fingers. Automatic: on when a hybrid PC switches to tablet mode."
-msgstr ""
+msgstr "Grotere werkbalkpictogrammen op het printbed, voor vingers. Automatisch: aan wanneer een hybride pc naar tabletmodus overschakelt."
 
+# AI Translated
 msgid "Tab bar position"
-msgstr ""
+msgstr "Positie van de tabbladbalk"
 
+# AI Translated
 msgid "At the top"
-msgstr ""
+msgstr "Bovenaan"
 
+# AI Translated
 msgid "At the bottom"
-msgstr ""
+msgstr "Onderaan"
 
+# AI Translated
 msgid "Where the bar with Prepare, Preview, Device… is shown."
-msgstr ""
+msgstr "Waar de balk met Voorbereiden, Voorvertoning, Apparaat… wordt getoond."
 
 # AI Translated
 msgid "Use window buttons on left side"
@@ -12389,26 +13024,33 @@ msgstr "Laat APslicer op een computer met twee GPU's draaien op de discrete GPU 
 msgid "Features"
 msgstr "Functies"
 
+# AI Translated
 msgid "Split an object with floating parts"
-msgstr ""
+msgstr "Een object met zwevende onderdelen opsplitsen"
 
+# AI Translated
 msgid "Ask each time"
-msgstr ""
+msgstr "Elke keer vragen"
 
+# AI Translated
 msgid "Keep the parts at their height"
-msgstr ""
+msgstr "Onderdelen op hun hoogte laten"
 
+# AI Translated
 msgid "Drop the parts on the plate"
-msgstr ""
+msgstr "Onderdelen op het printbed laten vallen"
 
+# AI Translated
 msgid "What to do when an object split to objects has parts above the plate."
-msgstr ""
+msgstr "Wat er moet gebeuren als een object dat in objecten wordt opgesplitst onderdelen boven het printbed heeft."
 
+# AI Translated
 msgid "Show the plate name"
-msgstr ""
+msgstr "De naam van het printbed tonen"
 
+# AI Translated
 msgid "Show the name of each plate above it, with the button to rename it."
-msgstr ""
+msgstr "De naam van elk printbed erboven tonen, met de knop om het te hernoemen."
 
 msgid "Multi device management"
 msgstr "Beheer van meerdere apparaten"
@@ -12425,30 +13067,37 @@ msgstr "CAD-functie (experimenteel)"
 msgid "With this option enabled, the Design tab is shown, where models can be built and edited parametrically. This feature is experimental and still under development."
 msgstr "Als deze optie is ingeschakeld, wordt het tabblad Ontwerp getoond, waar modellen parametrisch kunnen worden opgebouwd en bewerkt. Deze functie is experimenteel en nog in ontwikkeling."
 
+# AI Translated
 msgid "AI features"
-msgstr ""
+msgstr "AI-functies"
 
+# AI Translated
 msgid "MCP server"
-msgstr ""
+msgstr "MCP-server"
 
+# AI Translated
 msgid "Run a local server that AI agents connect to through the Model Context Protocol (MCP)."
-msgstr ""
+msgstr "Een lokale server draaien waarmee AI-agents verbinding maken via het Model Context Protocol (MCP)."
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: turning the MCP server off ends the connection of the agents that use it."
-msgstr ""
+msgstr "%1%: het uitschakelen van de MCP-server verbreekt de verbinding van de agents die hem gebruiken."
 
+# AI Translated
 msgid "Server port"
-msgstr ""
+msgstr "Serverpoort"
 
+# AI Translated
 msgid "Local port of the MCP server."
-msgstr ""
+msgstr "Lokale poort van de MCP-server."
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: changing the port moves the MCP server the agents connect to."
-msgstr ""
+msgstr "%1%: het wijzigen van de poort verplaatst de MCP-server waarmee de agents verbinding maken."
 
 # AI Translated
 msgid "Load behavior"
@@ -12640,10 +13289,11 @@ msgstr "bits"
 msgid "Associate files to OrcaSlicer"
 msgstr "Koppel bestanden aan APslicer"
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: a file association is a setting of Windows."
-msgstr ""
+msgstr "%1%: een bestandskoppeling is een instelling van Windows."
 
 msgid "Associate 3MF files to OrcaSlicer"
 msgstr "Koppel .3mf-bestanden aan APslicer"
@@ -12710,10 +13360,11 @@ msgstr "Beperking op gemengde temperaturen opheffen"
 msgid "With this option enabled, you can print materials with a large temperature difference together."
 msgstr "Met deze optie ingeschakeld kunt u materialen met een groot temperatuurverschil samen printen."
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: turning it on asks to confirm a warning first."
-msgstr ""
+msgstr "%1%: bij het inschakelen moet eerst een waarschuwing worden bevestigd."
 
 # AI Translated
 msgid "Remember last print action"
@@ -12741,15 +13392,19 @@ msgstr ""
 "Elke andere waarde opent altijd dat weergavetype.\n"
 "U kunt daarna in de voorvertoning nog steeds van weergavetype wisselen."
 
+# AI Translated
 msgid "Simplify preview while dragging"
-msgstr ""
+msgstr "Voorvertoning vereenvoudigen tijdens slepen"
 
+# AI Translated
 msgid "Solid model"
-msgstr ""
+msgstr "Massief model"
 
+# AI Translated
 msgid "Shell only"
-msgstr ""
+msgstr "Alleen buitenlaag"
 
+# AI Translated
 msgid ""
 "What the sliced preview draws while you drag the camera or a preview slider, or zoom with the mouse wheel, so that large prints stay responsive. The full toolpaths are restored as soon as you let go.\n"
 "Off: the full toolpaths.\n"
@@ -12757,13 +13412,20 @@ msgid ""
 "Shell only: every layer without its sparse infill, internal solid infill, internal bridges and gap fill, which lie under the walls and skins. Walls, top and bottom surfaces, bridges, supports and the prime tower are drawn whole, so the print looks the same from outside.\n"
 "The bottom and top layers of the visible range are always drawn whole; a layer with no infill of its own, as with infill combination, takes the layers down to the nearest one with infill along."
 msgstr ""
+"Wat de geslicede voorvertoning tekent terwijl u de camera of een voorbeeldschuifregelaar sleept, of met het muiswiel zoomt, zodat grote prints vlot blijven reageren. De volledige toolpaths worden hersteld zodra u loslaat.\n"
+"Uit: de volledige toolpaths.\n"
+"Massief model: de geslicede objecten en de prime toren als massieve vormen in de kleuren van de huidige weergave, bijgesneden tot het zichtbare lagenbereik, met de onderste en bovenste laag ervan en de ondersteuning als toolpaths getekend. Negatieve volumes worden niet uitgesneden. Een print die object voor object wordt gemaakt, of een print op een bandprinter, behoudt de volledige toolpaths.\n"
+"Alleen buitenlaag: elke laag zonder de dunne vulling, interne solide vulling, interne bruggen en gatvulling, die onder de wanden en huidlagen liggen. Wanden, boven- en onderoppervlakken, bruggen, ondersteuning en de prime toren worden volledig getekend, zodat de print er van buiten hetzelfde uitziet.\n"
+"De onderste en bovenste laag van het zichtbare bereik worden altijd volledig getekend; een laag zonder eigen vulling, zoals bij gecombineerde vulling, neemt de lagen mee tot de dichtstbijzijnde laag met vulling."
 
+# AI Translated
 msgid "Warn when the preview renders slowly"
-msgstr ""
+msgstr "Waarschuwen als de voorvertoning traag wordt weergegeven"
 
+# AI Translated
 #. TRN "Shell only" and "Solid model" are values of "Simplify preview while dragging" above; keep them as translated there.
 msgid "Show a notification when the sliced preview draws slower than 15 frames per second for 5 seconds while you drag it. It suggests Shell only, or Solid model when Shell only is already on or would not help."
-msgstr ""
+msgstr "Een melding tonen als de geslicede voorvertoning tijdens het slepen 5 seconden lang trager dan 15 beelden per seconde wordt getekend. De melding stelt ‘Alleen buitenlaag’ voor, of ‘Massief model’ als ‘Alleen buitenlaag’ al aan staat of niet zou helpen."
 
 # AI Translated
 msgid "Dim lower layers"
@@ -12954,44 +13616,57 @@ msgstr "Slepen met rechtermuisknop"
 msgid "Set the action that dragging the right mouse button should perform."
 msgstr "Stel de actie in die het slepen met de rechtermuisknop moet uitvoeren."
 
+# AI Translated
 msgid "Colours"
-msgstr ""
+msgstr "Kleuren"
 
+# AI Translated
 msgid "Main colour"
-msgstr ""
+msgstr "Hoofdkleur"
 
+# AI Translated
 msgid "Colour of the buttons, highlights and icons, for example #E8590C (orange), #7C3AED (purple) or #16A34A (green). Leave empty for the default colour."
-msgstr ""
+msgstr "Kleur van de knoppen, markeringen en pictogrammen, bijvoorbeeld #E8590C (oranje), #7C3AED (paars) of #16A34A (groen). Laat leeg voor de standaardkleur."
 
+# AI Translated
 msgid "Plate colour"
-msgstr ""
+msgstr "Kleur van het printbed"
 
+# AI Translated
 msgid "Colour of the print plate in the 3D view, for example #3A3A3A. Leave empty for the default colour."
-msgstr ""
+msgstr "Kleur van het printbed in de 3D-weergave, bijvoorbeeld #3A3A3A. Laat leeg voor de standaardkleur."
 
+# AI Translated
 msgid "Text colour"
-msgstr ""
+msgstr "Tekstkleur"
 
+# AI Translated
 msgid "Colour of the text in the windows and panels, for example #1E1E1E. Leave empty for the default colour."
-msgstr ""
+msgstr "Kleur van de tekst in de vensters en panelen, bijvoorbeeld #1E1E1E. Laat leeg voor de standaardkleur."
 
+# AI Translated
 msgid "Background colour"
-msgstr ""
+msgstr "Achtergrondkleur"
 
+# AI Translated
 msgid "Colour of the background of the windows and panels, for example #FAF7F2. Leave empty for the default colour."
-msgstr ""
+msgstr "Kleur van de achtergrond van de vensters en panelen, bijvoorbeeld #FAF7F2. Laat leeg voor de standaardkleur."
 
+# AI Translated
 msgid "Background around the plate"
-msgstr ""
+msgstr "Achtergrond rond het printbed"
 
+# AI Translated
 msgid "Colour of the 3D view around the plate. Leave empty to follow the background colour."
-msgstr ""
+msgstr "Kleur van de 3D-weergave rond het printbed. Laat leeg om de achtergrondkleur te volgen."
 
+# AI Translated
 msgid "Plate takes the colour of the first filament"
-msgstr ""
+msgstr "Printbed krijgt de kleur van het eerste filament"
 
+# AI Translated
 msgid "The plate in the 3D view takes the colour of the first filament. Useful with multicolour printers."
-msgstr ""
+msgstr "Het printbed in de 3D-weergave krijgt de kleur van het eerste filament. Handig bij meerkleurenprinters."
 
 msgid "General"
 msgstr "Algemeen"
@@ -13082,11 +13757,13 @@ msgstr ""
 "Geeft de toolpaths in Voorvertoning in de realistische weergave het uiterlijk van glanzend plastic.\n"
 "Als dit uit staat, is een doorschijnend filament mat en behoudt een ondoorzichtig filament de glans van de gewone weergave."
 
+# AI Translated
 msgid "Persistent"
-msgstr ""
+msgstr "Permanent"
 
+# AI Translated
 msgid "When Outline is enabled in the 3D canvas menu, outlines visible objects even when they are not selected."
-msgstr ""
+msgstr "Als ‘Omtrek’ is ingeschakeld in het menu van de 3D-weergave, krijgen zichtbare objecten een omtrek, ook als ze niet zijn geselecteerd."
 
 msgid "Anti-aliasing"
 msgstr "Anti-aliasing"
@@ -13225,10 +13902,11 @@ msgstr "Verbinding"
 msgid "Login region"
 msgstr "Inlogregio"
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: changing the login region signs out of the cloud account."
-msgstr ""
+msgstr "%1%: het wijzigen van de inlogregio meldt u af bij het cloudaccount."
 
 msgid "Stealth mode"
 msgstr "Stealth modus"
@@ -13296,10 +13974,11 @@ msgstr "Bambu-netwerkplug-in"
 msgid "Enable Bambu network plug-in"
 msgstr "Bambu-netwerkplug-in inschakelen"
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: enabling the Bambu network plug-in downloads and installs it."
-msgstr ""
+msgstr "%1%: het inschakelen van de Bambu-netwerkplug-in downloadt en installeert deze."
 
 # AI Translated
 msgid "Network plug-in version"
@@ -13309,10 +13988,11 @@ msgstr "Versie van de netwerkplug-in"
 msgid "Select the network plug-in version to use"
 msgstr "Selecteer de te gebruiken versie van de netwerkplug-in"
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: switching the version downloads or reloads the network plug-in."
-msgstr ""
+msgstr "%1%: het wisselen van versie downloadt de netwerkplug-in of laadt deze opnieuw."
 
 msgid "Skip AMS blacklist check"
 msgstr "AMS-zwartelijstcontrole overslaan"
@@ -13394,180 +14074,222 @@ msgstr "debug"
 msgid "trace"
 msgstr "trace"
 
+# AI Translated
 #. TRN %1% is a preference's key.
 #, boost-format
 msgid "%1% is a checkbox: give true or false."
-msgstr ""
+msgstr "%1% is een selectievakje: geef true of false op."
 
+# AI Translated
 #. TRN %1% is a preference's key, %2% the value a call gave it.
 #, boost-format
 msgid "%1% has no choice \"%2%\"."
-msgstr ""
+msgstr "%1% heeft geen keuze \"%2%\"."
 
+# AI Translated
 #. TRN %1% is a preference's key.
 #, boost-format
 msgid "%1% takes a number."
-msgstr ""
+msgstr "%1% verwacht een getal."
 
+# AI Translated
 #. TRN %1% is a preference's key.
 #, boost-format
 msgid "%1% takes a whole number."
-msgstr ""
+msgstr "%1% verwacht een geheel getal."
 
+# AI Translated
 #. TRN %1% is a preference's key, %2% and %3% the lowest and highest numbers it takes.
 #, boost-format
 msgid "%1% takes a number from %2% to %3%."
-msgstr ""
+msgstr "%1% verwacht een getal van %2% tot %3%."
 
+# AI Translated
 #. TRN %1% is a preference's key, %2% the lowest number it takes.
 #, boost-format
 msgid "%1% takes a number of at least %2%."
-msgstr ""
+msgstr "%1% verwacht een getal van minstens %2%."
 
+# AI Translated
 #. TRN %1% is a preference's key, %2% the highest number it takes.
 #, boost-format
 msgid "%1% takes a number of at most %2%."
-msgstr ""
+msgstr "%1% verwacht een getal van hoogstens %2%."
 
+# AI Translated
 #. TRN %1% is a preference's key.
 #, boost-format
 msgid "%1% takes a text."
-msgstr ""
+msgstr "%1% verwacht een tekst."
 
+# AI Translated
 #. TRN %1% is a preference's key, %2% the text a call gave it.
 #, boost-format
 msgid "%1% takes the absolute path of an existing folder, which \"%2%\" is not."
-msgstr ""
+msgstr "%1% verwacht het absolute pad van een bestaande map, wat \"%2%\" niet is."
 
+# AI Translated
 #. TRN %1% is the name of a setting a call asked for.
 #, boost-format
 msgid "%1% is not a setting of the Preferences dialog."
-msgstr ""
+msgstr "%1% is geen instelling van het dialoogvenster Voorkeuren."
 
+# AI Translated
 #. TRN %1% is the name of a setting that the Preferences dialog shows only in some cases.
 #, boost-format
 msgid "The Preferences dialog does not show %1% now."
-msgstr ""
+msgstr "Het dialoogvenster Voorkeuren toont %1% op dit moment niet."
 
+# AI Translated
 #, boost-format
 msgid "\"%1%\" names several hidden presets. Use the preset's internal name."
-msgstr ""
+msgstr "\"%1%\" verwijst naar meerdere verborgen voorinstellingen. Gebruik de interne naam van de voorinstelling."
 
+# AI Translated
 #, boost-format
 msgid "\"%1%\" is not compatible with the selected printer."
-msgstr ""
+msgstr "\"%1%\" is niet compatibel met de geselecteerde printer."
 
+# AI Translated
 #. TRN %1% is a preset name, %2% a filament slot number.
 #, boost-format
 msgid "The selector of filament slot %2% does not offer \"%1%\"."
-msgstr ""
+msgstr "De keuzelijst van filamentslot %2% biedt \"%1%\" niet aan."
 
+# AI Translated
 #, boost-format
 msgid "The preset selector does not offer \"%1%\"."
-msgstr ""
+msgstr "De keuzelijst van voorinstellingen biedt \"%1%\" niet aan."
 
+# AI Translated
 #, boost-format
 msgid "The name \"%1%\" is ambiguous in the selector of filament slot %2%. Use the preset's internal name."
-msgstr ""
+msgstr "De naam \"%1%\" is dubbelzinnig in de keuzelijst van filamentslot %2%. Gebruik de interne naam van de voorinstelling."
 
+# AI Translated
 #, boost-format
 msgid "The name \"%1%\" is ambiguous in the preset selector. Use the preset's internal name."
-msgstr ""
+msgstr "De naam \"%1%\" is dubbelzinnig in de keuzelijst van voorinstellingen. Gebruik de interne naam van de voorinstelling."
 
+# AI Translated
 msgid "The settings tab is not available."
-msgstr ""
+msgstr "Het tabblad met instellingen is niet beschikbaar."
 
+# AI Translated
 #. TRN %1% is the filament slot number asked for, %2% the last slot's number.
 #, boost-format
 msgid "Filament slot %1% does not exist (the slots are 1..%2%)"
-msgstr ""
+msgstr "Filamentslot %1% bestaat niet (de slots zijn 1..%2%)"
 
+# AI Translated
 msgid "The unsaved changes cannot be transferred: a printer's changes stay with it."
-msgstr ""
+msgstr "De niet-opgeslagen wijzigingen kunnen niet worden overgedragen: de wijzigingen van een printer blijven bij die printer."
 
+# AI Translated
 #, boost-format
 msgid "The unsaved changes cannot be transferred: \"%1%\" is a filament of another type."
-msgstr ""
+msgstr "De niet-opgeslagen wijzigingen kunnen niet worden overgedragen: \"%1%\" is een filament van een ander type."
 
+# AI Translated
 #, boost-format
 msgid "Filament slot %1% is a mixed-color virtual slot, which has no filament preset of its own."
-msgstr ""
+msgstr "Filamentslot %1% is een virtueel slot met gemengde kleur, dat geen eigen filamentvoorinstelling heeft."
 
+# AI Translated
 #, boost-format
 msgid "Selecting \"%1%\" was cancelled."
-msgstr ""
+msgstr "Het selecteren van \"%1%\" is geannuleerd."
 
+# AI Translated
 #. TRN %1% is the preset asked for, %2% the one that is selected.
 #, boost-format
 msgid "\"%2%\" was selected instead of \"%1%\"."
-msgstr ""
+msgstr "\"%2%\" is geselecteerd in plaats van \"%1%\"."
 
+# AI Translated
 msgid ""
 "No presets were imported.\n"
 "Hint: Make sure you have added the corresponding printer before importing the configs."
 msgstr ""
+"Er zijn geen voorinstellingen geïmporteerd.\n"
+"Tip: zorg dat u de bijbehorende printer hebt toegevoegd voordat u de configuraties importeert."
 
 # AI Translated
 msgid "Sign in to sync presets."
 msgstr "Meld u aan om voorinstellingen te synchroniseren."
 
+# AI Translated
 msgid "Filament slots belong to a filament (FFF) project, not to a G-code file."
-msgstr ""
+msgstr "Filamentslots horen bij een filamentproject (FFF), niet bij een G-codebestand."
 
+# AI Translated
 msgid "No more filament slots can be added."
-msgstr ""
+msgstr "Er kunnen geen filamentslots meer worden toegevoegd."
 
+# AI Translated
 msgid "The only filament slot cannot be deleted."
-msgstr ""
+msgstr "Het enige filamentslot kan niet worden verwijderd."
 
+# AI Translated
 msgid "Give the filaments and their ratios together, or neither for the dialog."
-msgstr ""
+msgstr "Geef de filamenten en hun verhoudingen samen op, of geen van beide voor het dialoogvenster."
 
+# AI Translated
 msgid "No filament slot was added."
-msgstr ""
+msgstr "Er is geen filamentslot toegevoegd."
 
+# AI Translated
 #. TRN %1% is the number of the last filament slot.
 #, boost-format
 msgid "Filament slot must be 1 to %1%."
-msgstr ""
+msgstr "Het filamentslot moet 1 tot en met %1% zijn."
 
+# AI Translated
 #. TRN %1% is the number of the last filament slot.
 #, boost-format
 msgid "The slot to merge into must be 1 to %1%."
-msgstr ""
+msgstr "Het slot om mee samen te voegen moet 1 tot en met %1% zijn."
 
+# AI Translated
 msgid "A filament slot cannot be merged into itself."
-msgstr ""
+msgstr "Een filamentslot kan niet met zichzelf worden samengevoegd."
 
+# AI Translated
 #. TRN %1% is a filament slot number.
 #, boost-format
 msgid "Filament slot %1% is a mixed filament, which can be deleted but not merged."
-msgstr ""
+msgstr "Filamentslot %1% is een gemengd filament, dat kan worden verwijderd maar niet samengevoegd."
 
+# AI Translated
 msgid "With one physical filament the mixed filaments are hidden and cannot be deleted; add a filament slot first."
-msgstr ""
+msgstr "Met één fysiek filament zijn de gemengde filamenten verborgen en kunnen ze niet worden verwijderd; voeg eerst een filamentslot toe."
 
+# AI Translated
 #, boost-format
 msgid "Deleting filament slot %1% shifts the tool numbers of the slots after it."
-msgstr ""
+msgstr "Het verwijderen van filamentslot %1% verschuift de toolnummers van de slots erna."
 
+# AI Translated
 #. TRN %1% is a filament slot number, %2% the slot of the mixed filament that mixes it.
 #, boost-format
 msgid "Merging filament slot %1% into the mixed filament of slot %2% removes a filament that mixed filament mixes."
-msgstr ""
+msgstr "Het samenvoegen van filamentslot %1% met het gemengde filament van slot %2% verwijdert een filament dat dat gemengde filament mengt."
 
+# AI Translated
 #. TRN %1% is a filament slot number.
 #, boost-format
 msgid "Merging filament slot %1% was cancelled."
-msgstr ""
+msgstr "Het samenvoegen van filamentslot %1% is geannuleerd."
 
+# AI Translated
 #. TRN %1% is a filament slot number.
 #, boost-format
 msgid "Deleting filament slot %1% was cancelled."
-msgstr ""
+msgstr "Het verwijderen van filamentslot %1% is geannuleerd."
 
+# AI Translated
 msgid "The filament slot was not deleted."
-msgstr ""
+msgstr "Het filamentslot is niet verwijderd."
 
 #. TRN %1% is a filament slot number.
 #, boost-format

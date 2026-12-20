@@ -494,8 +494,9 @@ msgstr "筆刷尺寸"
 msgid "Smart fill angle"
 msgstr "智慧填充角度"
 
+# AI Translated
 msgid "Plane offset"
-msgstr ""
+msgstr "平面偏移"
 
 msgid "Gap area"
 msgstr "間隙面積"
@@ -687,14 +688,16 @@ msgstr "退出絨毛表面繪製模式"
 msgid "Paint-on fuzzy skin editing"
 msgstr "絨毛表面繪製編輯"
 
+# AI Translated
 msgid "Painted modifier"
-msgstr ""
+msgstr "繪製修改器"
 
 msgid "Modifier"
 msgstr "修改器"
 
+# AI Translated
 msgid "New painted modifier"
-msgstr ""
+msgstr "新增繪製修改器"
 
 #. TRN - Input label. Be short as possible
 #. Size in emboss direction
@@ -702,31 +705,41 @@ msgstr ""
 msgid "Depth"
 msgstr "深度"
 
+# AI Translated
 msgid ""
 "How far the painted area reaches into the part, measured from the painted surface.\n"
 "0 reaches across the whole part, up to the nearest unpainted surface."
 msgstr ""
+"繪製區域從繪製表面向零件內部延伸的深度。\n"
+"0 表示貫穿整個零件，直到最近的未繪製表面。"
 
+# AI Translated
 msgid "The part this modifier was painted on has been removed."
-msgstr ""
+msgstr "此修改器所繪製於的零件已被移除。"
 
+# AI Translated
 msgid "Paint the modifier area"
-msgstr ""
+msgstr "繪製修改器區域"
 
+# AI Translated
 msgid "Erase the modifier area"
-msgstr ""
+msgstr "擦除修改器區域"
 
+# AI Translated
 msgid "Change painted modifier depth"
-msgstr ""
+msgstr "變更繪製修改器深度"
 
+# AI Translated
 msgid "Entering painted modifier"
-msgstr ""
+msgstr "進入繪製修改器"
 
+# AI Translated
 msgid "Leaving painted modifier"
-msgstr ""
+msgstr "離開繪製修改器"
 
+# AI Translated
 msgid "Painted modifier editing"
-msgstr ""
+msgstr "編輯繪製修改器"
 
 msgid "Move"
 msgstr "移動"
@@ -760,9 +773,10 @@ msgstr "縮放工具"
 msgid "Error: Please close all toolbar menus first"
 msgstr "錯誤：請先關閉所有工具列選單"
 
+# AI Translated
 msgctxt "Paint stroke direction"
 msgid "Free"
-msgstr ""
+msgstr "自由"
 
 msgid "Vertical"
 msgstr "垂直"
@@ -770,41 +784,52 @@ msgstr "垂直"
 msgid "Horizontal"
 msgstr "水平"
 
+# AI Translated
 msgid "Free: paint in any direction."
-msgstr ""
+msgstr "自由：可朝任意方向繪製。"
 
+# AI Translated
 msgid "Vertical: keep the stroke on a vertical line."
-msgstr ""
+msgstr "垂直：筆畫保持在一條垂直線上。"
 
+# AI Translated
 msgid "Horizontal: keep the stroke on a horizontal line."
-msgstr ""
+msgstr "水平：筆畫保持在一條水平線上。"
 
+# AI Translated
 msgctxt "Fill mode"
 msgid "Connected"
-msgstr ""
+msgstr "相連"
 
+# AI Translated
 msgctxt "Fill mode"
 msgid "Smart"
-msgstr ""
+msgstr "智慧"
 
+# AI Translated
 msgctxt "Fill mode"
 msgid "Planar"
-msgstr ""
+msgstr "平面"
 
+# AI Translated
 msgid "Connected: fill all connected faces with the same color as the clicked face, whatever the angle between them."
-msgstr ""
+msgstr "相連：將所有相連的面填充為與所點擊面相同的顏色，不論面與面之間的角度。"
 
+# AI Translated
 msgid "Smart: fill connected faces until the angle between them exceeds the threshold."
-msgstr ""
+msgstr "智慧：填充相連的面，直到面與面之間的角度超過臨界值。"
 
+# AI Translated
 msgid "Planar: fill faces on the plane of the clicked face, or up to the plane offset away from it."
-msgstr ""
+msgstr "平面：填充與所點擊面位於同一平面上的面，或與該平面距離在平面偏移範圍內的面。"
 
+# AI Translated
 msgid "Include connected faces"
-msgstr ""
+msgstr "包含相連的面"
 
+# AI Translated
 msgid "Fill only the parallel faces connected to the clicked face, together with the faces between them and the parallel faces they enclose."
-msgstr ""
+msgstr "僅填充與所點擊面相連的平行面，以及它們之間的面和它們所包圍的平行面。"
 
 # AI Translated
 msgctxt "inches"
@@ -966,8 +991,9 @@ msgstr "沿 Z 軸移動所選項目，使其最低點接觸列印板。"
 msgid "Center"
 msgstr "置中"
 
+# AI Translated
 msgid "Move the selection in X and Y to the center of the current plate, even if it is on another plate."
-msgstr ""
+msgstr "將所選物件在 X 和 Y 方向上移至目前列印板的中心，即使它位於其他列印板上。"
 
 # AI Translated
 msgid "Absolute"
@@ -1209,9 +1235,10 @@ msgstr "切割後"
 msgid "Cut to parts"
 msgstr "切割為零件"
 
+# AI Translated
 #. TRN: Part assignments are the upper/lower cut groups changed by right-clicking parts.
 msgid "Reset the cutting plane, remove connectors, and clear part assignments."
-msgstr ""
+msgstr "重設切割平面，移除連接件，並清除零件的分組。"
 
 # AI Translated
 msgid "Reset Cut"
@@ -1702,23 +1729,28 @@ msgstr "還原行間距"
 msgid "Distance between lines"
 msgstr "行間距"
 
+# AI Translated
 #. TRN - Tooltip of the Curve and Radius rows while they are disabled. "Per glyph" is the label of the checkbox above them.
 msgid "Curve does not apply to letters placed one by one (Per glyph)."
-msgstr ""
+msgstr "彎曲不適用於逐一放置的字母（逐字元）。"
 
+# AI Translated
 msgid "Bend the text along a circle. 0 keeps it straight, 100 closes it into a ring, negative values bend it the other way."
-msgstr ""
+msgstr "讓文字沿圓弧彎曲。0 保持平直，100 閉合成圓環，負值則向另一側彎曲。"
 
+# AI Translated
 msgid "Revert the curve."
-msgstr ""
+msgstr "還原彎曲。"
 
+# AI Translated
 msgid "The radius of that circle. A negative radius bends the text the other way."
-msgstr ""
+msgstr "該圓的半徑。負半徑會使文字向另一側彎曲。"
 
+# AI Translated
 #. TRN - %1% is a length with its unit, as "12.4 mm" or "0.49 in"
 #, boost-format
 msgid "The text does not fit on this circle. The smallest radius is %1%."
-msgstr ""
+msgstr "文字無法放在此圓上。最小半徑為 %1%。"
 
 msgid "Undo boldness"
 msgstr "還原粗體"
@@ -1820,10 +1852,11 @@ msgstr "字元間距"
 msgid "Line gap"
 msgstr "行間距"
 
+# AI Translated
 #. TRN - Input label. Be short as possible
 #. How far the text is bent along a circle, from straight to a closed ring
 msgid "Curve"
-msgstr ""
+msgstr "彎曲"
 
 #. TRN - Input label. Be short as possible
 #. Radius of the circle the text is bent along
@@ -2370,15 +2403,18 @@ msgstr ""
 msgid "Open attachment"
 msgstr "開啟附件"
 
+# AI Translated
 msgid "Free and open-source slicer for every FDM 3D printer: more than 2,500 printers and their filaments, ready to use."
-msgstr ""
+msgstr "適用於所有 FDM 3D 列印裝置的免費開源切片軟體：超過 2,500 款列印裝置及其線材，即裝即用。"
 
+# AI Translated
 #, boost-format
 msgid "Based on %1%, itself based on Bambu Studio, PrusaSlicer and Slic3r by Alessandro Ranellucci and the RepRap community."
-msgstr ""
+msgstr "基於 %1%，而它基於 Bambu Studio、PrusaSlicer 以及 Alessandro Ranellucci 與 RepRap 社群開發的 Slic3r。"
 
+# AI Translated
 msgid "Made by AntPlayer. Licensed under the GNU AGPLv3."
-msgstr ""
+msgstr "由 AntPlayer 製作。採用 GNU AGPLv3 授權。"
 
 msgid "Loading configuration"
 msgstr "正在讀取設定檔"
@@ -2960,8 +2996,9 @@ msgstr "外掛終端機"
 msgid "Changing application language"
 msgstr "正在為應用程式切換語言"
 
+# AI Translated
 msgid "Applying the colours"
-msgstr ""
+msgstr "正在套用顏色"
 
 # AI Translated
 msgid "The uploads are still ongoing"
@@ -2980,45 +3017,59 @@ msgstr "選擇一個 G-code 檔案："
 msgid "Could not start URL download. Destination folder is not set. Please choose destination folder in Configuration Wizard."
 msgstr "無法開始 URL 下載。未設定目標資料夾。請在設定精靈中選擇目標資料夾。"
 
+# AI Translated
 msgid "Choose where to save the backup of your settings"
-msgstr ""
+msgstr "選擇設定備份的儲存位置"
 
+# AI Translated
 msgid "The backup could not be written in this folder."
-msgstr ""
+msgstr "無法在此資料夾中寫入備份。"
 
+# AI Translated
 msgid "Back up my settings"
-msgstr ""
+msgstr "備份我的設定"
 
+# AI Translated
 #. TRN %1% is the full path of the backup file.
 #, boost-format
 msgid ""
 "Your settings are saved in:\n"
 "%1%"
 msgstr ""
+"您的設定已儲存至：\n"
+"%1%"
 
+# AI Translated
 msgid "Do you want to save a backup of your printers, filaments, profiles and settings before updating? If something goes wrong, you can restore them with File > Import > Restore my settings."
-msgstr ""
+msgstr "更新前是否要備份您的列印裝置、線材、預設和設定？若發生問題，可以透過「檔案 > 匯入 > 還原我的設定」將其還原。"
 
+# AI Translated
 msgid "Back up"
-msgstr ""
+msgstr "備份"
 
+# AI Translated
 msgid "Update without backup"
-msgstr ""
+msgstr "不備份直接更新"
 
+# AI Translated
 msgid "Choose a backup of your settings"
-msgstr ""
+msgstr "選擇設定備份"
 
+# AI Translated
 msgid "Your current printers, filaments, profiles and settings will be replaced by the backup. Continue?"
-msgstr ""
+msgstr "您目前的列印裝置、線材、預設和設定將被備份取代。是否繼續？"
 
+# AI Translated
 msgid "Restore my settings"
-msgstr ""
+msgstr "還原我的設定"
 
+# AI Translated
 msgid "The backup could not be restored."
-msgstr ""
+msgstr "無法還原備份。"
 
+# AI Translated
 msgid "Your settings are restored. APslicer will now close: start it again to use them."
-msgstr ""
+msgstr "您的設定已還原。APslicer 即將關閉：請重新啟動以使用這些設定。"
 
 msgid "Import File"
 msgstr "匯入檔案"
@@ -3129,8 +3180,9 @@ msgstr "新增支撐產生器"
 msgid "Add Precise Seam"
 msgstr "新增精準接縫"
 
+# AI Translated
 msgid "Add Painted Modifier"
-msgstr ""
+msgstr "新增繪製修改器"
 
 # AI Translated
 msgid "Add text"
@@ -3237,8 +3289,9 @@ msgstr "建議"
 msgid "Text"
 msgstr "文字"
 
+# AI Translated
 msgid "Add a modifier whose shape is painted on the part"
-msgstr ""
+msgstr "新增一個形狀由在零件上繪製而成的修改器"
 
 msgid "Height Range Modifier"
 msgstr "高度範圍修改器"
@@ -3515,14 +3568,17 @@ msgstr "自動定向物件以提高列印品質"
 msgid "Paste Process Settings"
 msgstr "貼上列印參數"
 
+# AI Translated
 msgid "Edit Painting"
-msgstr ""
+msgstr "編輯繪製"
 
+# AI Translated
 msgid "Paint the area of the selected painted modifier"
-msgstr ""
+msgstr "繪製所選繪製修改器的區域"
 
+# AI Translated
 msgid "Delete the selected painted modifier"
-msgstr ""
+msgstr "刪除所選繪製修改器"
 
 msgid "Edit"
 msgstr "編輯"
@@ -3610,14 +3666,17 @@ msgstr "從剪貼簿貼上"
 msgid "Add plate"
 msgstr "新增列印板"
 
+# AI Translated
 msgid "Add a new empty plate"
-msgstr ""
+msgstr "新增一個空白列印板"
 
 msgid "Slice plate"
 msgstr "切片單一列印板"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: different string: Slice, not Duplicate
 msgid "Slice the current plate"
-msgstr ""
+msgstr "切片目前列印板"
 
 msgid "Print settings"
 msgstr "列印設定"
@@ -3982,12 +4041,14 @@ msgstr "如果第一個選取的是物件，第二個選取的也必須是物件
 msgid "If the first selected item is a part, the second should be a part in the same object."
 msgstr "如果第一個選取的是零件，第二個選取的也必須是同一個物件中的零件。"
 
+# AI Translated
 #, boost-format
 msgid "Painted modifier %1%"
-msgstr ""
+msgstr "繪製修改器 %1%"
 
+# AI Translated
 msgid "Add painted modifier"
-msgstr ""
+msgstr "新增繪製修改器"
 
 msgid "The type of the last solid object part cannot be changed."
 msgstr "不允許修改物件中最後一個實體零件的類型。"
@@ -3998,8 +4059,9 @@ msgstr "類型："
 msgid "Choose part type"
 msgstr "選擇零件類型"
 
+# AI Translated
 msgid "A text or SVG part can only be a part, a negative part or a modifier."
-msgstr ""
+msgstr "文字或 SVG 零件只能是零件、負零件或修改器。"
 
 # AI Translated
 msgid "Instances to Separated Objects"
@@ -4042,28 +4104,33 @@ msgstr "「%s」零件的網格包含錯誤，請先修復。"
 msgid "Change Filaments"
 msgstr "更換線材"
 
+# AI Translated
 msgid "The project has no objects."
-msgstr ""
+msgstr "專案中沒有物件。"
 
+# AI Translated
 #. TRN %1% is the object index asked for, %2% the last object's.
 #, boost-format
 msgid "Object %1% does not exist: the project has objects 0 to %2%."
-msgstr ""
+msgstr "物件 %1% 不存在：專案中的物件編號為 0 到 %2%。"
 
+# AI Translated
 #. TRN %1% is an object's index, %2% a plate's.
 #, boost-format
 msgid "Object %1% is not on plate %2%."
-msgstr ""
+msgstr "物件 %1% 不在列印板 %2% 上。"
 
+# AI Translated
 #. TRN %1% is an object's index.
 #, boost-format
 msgid "The order names object %1% twice."
-msgstr ""
+msgstr "該順序中物件 %1% 出現了兩次。"
 
+# AI Translated
 #. TRN %1% is a plate's index, %2% the indices of the objects left out, separated by commas.
 #, boost-format
 msgid "The order leaves out objects of plate %1%: %2%. Name each of its objects once."
-msgstr ""
+msgstr "該順序遺漏了列印板 %1% 上的物件：%2%。請將其每個物件各列出一次。"
 
 msgid "Additional process preset"
 msgstr "附加列印參數預設"
@@ -4526,11 +4593,13 @@ msgstr "開發者模式"
 msgid "Launch troubleshoot center"
 msgstr "啟動疑難排解中心"
 
+# AI Translated
 msgid "Simple"
-msgstr ""
+msgstr "簡易"
 
+# AI Translated
 msgid "Expert"
-msgstr ""
+msgstr "專家"
 
 # AI Translated
 msgid "Set nozzle count"
@@ -5020,9 +5089,10 @@ msgstr "關於 %s"
 msgid "Build %s"
 msgstr "組建 %s"
 
+# AI Translated
 #, boost-format
 msgid "APslicer is based on %1%, a free and open-source slicer. Thanks to its authors and contributors."
-msgstr ""
+msgstr "APslicer 基於免費開源切片軟體 %1%。感謝其作者與貢獻者。"
 
 msgid "Open-source slicing stands on a tradition of collaboration and attribution. Slic3r, created by Alessandro Ranellucci and the RepRap community, laid the foundation. PrusaSlicer by Prusa Research built on that work, Bambu Studio forked from PrusaSlicer, and SuperSlicer extended it with community-driven enhancements. Each project carried the work of its predecessors forward, crediting those who came before."
 msgstr "開源切片建立在協作與署名的傳統之上。由 Alessandro Ranellucci 與 RepRap 社群打造的 Slic3r 奠定了基礎。Prusa Research 的 PrusaSlicer 在此基礎上持續發展，Bambu Studio 由 PrusaSlicer 分支而來，SuperSlicer 則以社群驅動的增強功能加以擴充。每個專案都延續了前人的成果，並向先行者致謝。"
@@ -5033,8 +5103,9 @@ msgstr "APslicer 也源於同樣的精神，汲取了 PrusaSlicer、BambuStudio�
 msgid "Today, OrcaSlicer is the most widely used and actively developed open-source slicer in the 3D printing community. Many of its innovations have been adopted by other slicers, making it a driving force for the entire industry."
 msgstr "如今，APslicer 是 3D 列印社群中使用最廣泛、開發最活躍的開源切片軟體。它的許多創新已被其他切片軟體採用，使其成為推動整個產業的動力。"
 
+# AI Translated
 msgid "Follow APslicer and its creator AntPlayer:"
-msgstr ""
+msgstr "追蹤 APslicer 及其作者 AntPlayer："
 
 # AI Translated
 msgid "Copyright(C) 2026 OrcaSlicer Pte Ltd All Rights Reserved"
@@ -5073,218 +5144,272 @@ msgstr "裝置（網頁）"
 msgid "Multi-device"
 msgstr "多臺裝置"
 
+# AI Translated
 msgid "Replay files"
-msgstr ""
+msgstr "重播檔案"
 
+# AI Translated
 msgid "All files"
-msgstr ""
+msgstr "所有檔案"
 
+# AI Translated
 msgid "Current plate"
-msgstr ""
+msgstr "目前列印板"
 
+# AI Translated
 msgid "All plates"
-msgstr ""
+msgstr "所有列印板"
 
+# AI Translated
 #. TRN %1% is a plate number, counted from 1.
 #, boost-format
 msgid "Plate %1%"
-msgstr ""
+msgstr "列印板 %1%"
 
+# AI Translated
 #. TRN A step that runs another replay; %1% is how many steps that replay has.
 #, boost-format
 msgid "A replay of %1% step"
 msgid_plural "A replay of %1% steps"
-msgstr[0] ""
+msgstr[0] "一個含 %1% 個步驟的重播"
 
+# AI Translated
 #, boost-format
 msgid "Checks that %1% is %2%."
-msgstr ""
+msgstr "檢查 %1% 是否為 %2%。"
 
+# AI Translated
 #, boost-format
 msgid "Checks that %1% is not %2%."
-msgstr ""
+msgstr "檢查 %1% 是否不為 %2%。"
 
+# AI Translated
 #, boost-format
 msgid "Checks that %1% is more than %2%."
-msgstr ""
+msgstr "檢查 %1% 是否大於 %2%。"
 
+# AI Translated
 #, boost-format
 msgid "Checks that %1% is at least %2%."
-msgstr ""
+msgstr "檢查 %1% 是否至少為 %2%。"
 
+# AI Translated
 #, boost-format
 msgid "Checks that %1% is less than %2%."
-msgstr ""
+msgstr "檢查 %1% 是否小於 %2%。"
 
+# AI Translated
 #, boost-format
 msgid "Checks that %1% is at most %2%."
-msgstr ""
+msgstr "檢查 %1% 是否至多為 %2%。"
 
+# AI Translated
 #, boost-format
 msgid "Checks that %1% contains %2%."
-msgstr ""
+msgstr "檢查 %1% 是否包含 %2%。"
 
+# AI Translated
 #, boost-format
 msgid "Checks that %1% matches %2%."
-msgstr ""
+msgstr "檢查 %1% 是否符合 %2%。"
 
+# AI Translated
 #, boost-format
 msgid "Checks that %1% is missing."
-msgstr ""
+msgstr "檢查 %1% 是否不存在。"
 
+# AI Translated
 #, boost-format
 msgid "Checks that %1% is there."
-msgstr ""
+msgstr "檢查 %1% 是否存在。"
 
+# AI Translated
 #, boost-format
 msgid "Checks that %1% is not empty."
-msgstr ""
+msgstr "檢查 %1% 是否不為空。"
 
+# AI Translated
 #, boost-format
 msgid "Checks that %1% is empty."
-msgstr ""
+msgstr "檢查 %1% 是否為空。"
 
+# AI Translated
 #, boost-format
 msgid "The step finished, but %1% was missing."
-msgstr ""
+msgstr "步驟已完成，但 %1% 不存在。"
 
+# AI Translated
 #, boost-format
 msgid "The step finished, but %1% was there, which the replay did not expect."
-msgstr ""
+msgstr "步驟已完成，但 %1% 存在，這不符合重播的預期。"
 
+# AI Translated
 #, boost-format
 msgid "The step finished, but %1% was %2%, not %3%."
-msgstr ""
+msgstr "步驟已完成，但 %1% 為 %2%，而不是 %3%。"
 
+# AI Translated
 #, boost-format
 msgid "The step finished, but %1% was %2%, which the replay did not expect."
-msgstr ""
+msgstr "步驟已完成，但 %1% 為 %2%，這不符合重播的預期。"
 
+# AI Translated
 #, boost-format
 msgid "The step finished, but %1% was %2%, not more than %3%."
-msgstr ""
+msgstr "步驟已完成，但 %1% 為 %2%，並不大於 %3%。"
 
+# AI Translated
 #, boost-format
 msgid "The step finished, but %1% was %2%, not at least %3%."
-msgstr ""
+msgstr "步驟已完成，但 %1% 為 %2%，小於 %3%。"
 
+# AI Translated
 #, boost-format
 msgid "The step finished, but %1% was %2%, not less than %3%."
-msgstr ""
+msgstr "步驟已完成，但 %1% 為 %2%，並不小於 %3%。"
 
+# AI Translated
 #, boost-format
 msgid "The step finished, but %1% was %2%, not at most %3%."
-msgstr ""
+msgstr "步驟已完成，但 %1% 為 %2%，大於 %3%。"
 
+# AI Translated
 #, boost-format
 msgid "The step finished, but %1% was %2%, which does not contain %3%."
-msgstr ""
+msgstr "步驟已完成，但 %1% 為 %2%，其中不包含 %3%。"
 
+# AI Translated
 #, boost-format
 msgid "The step finished, but %1% was %2%, which does not match %3%."
-msgstr ""
+msgstr "步驟已完成，但 %1% 為 %2%，與 %3% 不符。"
 
+# AI Translated
 #, boost-format
 msgid "The step finished, but %1% was %2%, not empty."
-msgstr ""
+msgstr "步驟已完成，但 %1% 為 %2%，並不為空。"
 
+# AI Translated
 #, boost-format
 msgid "The step finished, but %1% was empty."
-msgstr ""
+msgstr "步驟已完成，但 %1% 為空。"
 
+# AI Translated
 msgid "Writes a file"
-msgstr ""
+msgstr "寫入檔案"
 
+# AI Translated
 msgid "Changes presets"
-msgstr ""
+msgstr "變更預設"
 
+# AI Translated
 msgid "Replaces the project"
-msgstr ""
+msgstr "取代專案"
 
+# AI Translated
 msgid "Sends to a printer"
-msgstr ""
+msgstr "傳送到列印裝置"
 
+# AI Translated
 msgid "Can run a program"
-msgstr ""
+msgstr "可執行程式"
 
+# AI Translated
 msgid "The script was stopped."
-msgstr ""
+msgstr "指令碼已停止。"
 
+# AI Translated
 msgid "The script ran out of time."
-msgstr ""
+msgstr "指令碼執行逾時。"
 
 msgid "Python is not available in this OrcaSlicer."
 msgstr "Python is not available in this APslicer."
 
+# AI Translated
 msgid "The script could not run."
-msgstr ""
+msgstr "指令碼無法執行。"
 
+# AI Translated
 msgid "The script raised an exception."
-msgstr ""
+msgstr "指令碼引發了例外。"
 
+# AI Translated
 msgid "Action Replay"
-msgstr ""
+msgstr "操作重播"
 
+# AI Translated
 msgid "Open replay…"
-msgstr ""
+msgstr "開啟重播…"
 
 msgid "Save"
 msgstr "儲存"
 
+# AI Translated
 #. TRN Saves a new replay file: the button opens a file dialog.
 msgid "Save…"
-msgstr ""
+msgstr "儲存…"
 
+# AI Translated
 msgid "Save as…"
-msgstr ""
+msgstr "另存新檔…"
 
+# AI Translated
 #. TRN Shown for a moment after a replay file is saved.
 msgid "Saved"
-msgstr ""
+msgstr "已儲存"
 
+# AI Translated
 msgid "(edited)"
-msgstr ""
+msgstr "（已編輯）"
 
+# AI Translated
 #. TRN The name a new replay starts with, in the editor of the Action Replay window.
 msgid "Untitled replay"
-msgstr ""
+msgstr "未命名重播"
 
 # AI Translated
 msgid "Steps"
 msgstr "細分次數"
 
+# AI Translated
 msgid "Steps appear here as you write them."
-msgstr ""
+msgstr "撰寫時，步驟會顯示在這裡。"
 
+# AI Translated
 msgid "Replay file"
-msgstr ""
+msgstr "重播檔案"
 
+# AI Translated
 msgid "Write a replay here, or open one."
-msgstr ""
+msgstr "在此撰寫重播，或開啟一個重播。"
 
 #. TRN The first comment line a new replay starts with. MCP is the protocol AI agents use to drive OrcaSlicer.
 msgid "A replay file runs OrcaSlicer's tools in order, the way an AI agent does through MCP."
 msgstr "A replay file runs APslicer's tools in order, the way an AI agent does through MCP."
 
+# AI Translated
 #. TRN A comment line a new replay starts with. "tool", "args" and "expect" are the file's keys and stay in English.
 msgid "Each step names a \"tool\" and its \"args\"; \"expect\" checks the result before the next step."
-msgstr ""
+msgstr "每個步驟指定一個 \"tool\" 及其 \"args\"；\"expect\" 會在下一步之前檢查結果。"
 
+# AI Translated
 #. TRN %s is the placeholder ${out_dir}, written as is in the replay file.
 #, c-format, boost-format
 msgid "%s is this run's output folder."
-msgstr ""
+msgstr "%s 是本次執行的輸出資料夾。"
 
+# AI Translated
 #. TRN The first %s is a key such as Ctrl+Space, the second one such as Ctrl+Enter.
 #, c-format, boost-format
 msgid "%s shows suggestions, %s replays the file."
-msgstr ""
+msgstr "%s 顯示建議，%s 重播檔案。"
 
+# AI Translated
 msgid "Replay"
-msgstr ""
+msgstr "重播"
 
+# AI Translated
 msgid "Replay again"
-msgstr ""
+msgstr "再次重播"
 
 msgid "Stop"
 msgstr "停止"
@@ -5292,44 +5417,53 @@ msgstr "停止"
 msgid "Close"
 msgstr "關閉"
 
+# AI Translated
 msgid "Open output folder"
-msgstr ""
+msgstr "開啟輸出資料夾"
 
+# AI Translated
 msgid "Run this step"
-msgstr ""
+msgstr "執行此步驟"
 
+# AI Translated
 msgid "Show raw result"
-msgstr ""
+msgstr "顯示原始結果"
 
+# AI Translated
 msgid "Hide raw result"
-msgstr ""
+msgstr "隱藏原始結果"
 
 # AI Translated
 msgid "Show in folder"
 msgstr "在資料夾中顯示"
 
+# AI Translated
 msgid "Skipped"
-msgstr ""
+msgstr "已略過"
 
+# AI Translated
 msgid "Checks the result"
-msgstr ""
+msgstr "檢查結果"
 
+# AI Translated
 #. TRN A duration; %s is a number of seconds such as 0.8.
 #. TRN A duration under a minute. %s is the seconds, with one decimal under ten.
 #. TRN A duration; %s is a number of seconds such as 0.8.
 #, c-format, boost-format
 msgid "%s s"
-msgstr ""
+msgstr "%s 秒"
 
+# AI Translated
 #. TRN %s is the number of the step that is running.
 #, c-format, boost-format
 msgid "Running step %s"
-msgstr ""
+msgstr "正在執行第 %s 步"
 
+# AI Translated
 #. TRN The first %s is the number of the step that is running, the second how many steps there are.
 #, c-format, boost-format
 msgid "Running step %s of %s"
-msgstr ""
+msgstr "正在執行第 %s 步，共 %s 步"
 
 msgid "Don't use OrcaSlicer until the replay finishes."
 msgstr "Don't use APslicer until the replay finishes."
@@ -5337,23 +5471,28 @@ msgstr "Don't use APslicer until the replay finishes."
 msgid "OrcaSlicer is still starting…"
 msgstr "APslicer is still starting…"
 
+# AI Translated
 msgid "Open a replay file"
-msgstr ""
+msgstr "開啟重播檔案"
 
+# AI Translated
 #, boost-format
 msgid "Can't read %1%."
-msgstr ""
+msgstr "無法讀取 %1%。"
 
+# AI Translated
 #. TRN %1% is a file name.
 #, boost-format
 msgid "%1% is a Python script. Python scripts run in the Run Script panel."
-msgstr ""
+msgstr "%1% 是 Python 指令碼。Python 指令碼需在「執行指令碼」面板中執行。"
 
+# AI Translated
 msgid "Open in Run Script"
-msgstr ""
+msgstr "在「執行指令碼」中開啟"
 
+# AI Translated
 msgid "Save the replay file"
-msgstr ""
+msgstr "儲存重播檔案"
 
 # AI Translated
 #, c-format, boost-format
@@ -5367,15 +5506,20 @@ msgstr ""
 msgid "Confirm Save As"
 msgstr "確認另存為"
 
+# AI Translated
 #, boost-format
 msgid "Can't save %1%."
-msgstr ""
+msgstr "無法儲存 %1%。"
 
+# AI Translated
 msgid ""
 "Save this replay file?\n"
 "If you don't, your changes are lost."
 msgstr ""
+"是否儲存此重播檔案？\n"
+"若不儲存，您的變更將會遺失。"
 
+# AI Translated
 #. TRN %1% is a replay file's name.
 #. TRN %1% is a script's file name.
 #, boost-format
@@ -5383,6 +5527,8 @@ msgid ""
 "Save the changes to %1%?\n"
 "If you don't, your changes are lost."
 msgstr ""
+"是否儲存對 %1% 的變更？\n"
+"若不儲存，您的變更將會遺失。"
 
 msgid "Don't save"
 msgstr "不儲存"
@@ -5395,258 +5541,319 @@ msgstr "Replays can't run while APslicer is starting or closing."
 msgid "Step %1% uses a tool this version of OrcaSlicer doesn't have: %2%"
 msgstr "Step %1% uses a tool this version of APslicer doesn't have: %2%"
 
+# AI Translated
 #, boost-format
 msgid "%1% step"
 msgid_plural "%1% steps"
-msgstr[0] ""
+msgstr[0] "%1% 個步驟"
 
+# AI Translated
 msgid "The replay could not run."
-msgstr ""
+msgstr "重播無法執行。"
 
+# AI Translated
 msgid "This replay replaces the current project, which has unsaved changes. Save them before replaying it?"
-msgstr ""
+msgstr "此重播會取代目前專案，而目前專案有未儲存的變更。重播前是否先儲存？"
 
+# AI Translated
 #. TRN %1% is the step the run stopped at, %2% how many steps the replay has.
 msgid "Stopped."
-msgstr ""
+msgstr "已停止。"
 
+# AI Translated
 #, boost-format
 msgid "The step didn't finish within %1% second."
 msgid_plural "The step didn't finish within %1% seconds."
-msgstr[0] ""
+msgstr[0] "該步驟未在 %1% 秒內完成。"
 
+# AI Translated
 msgid "The step's result was not what the replay expected."
-msgstr ""
+msgstr "該步驟的結果與重播的預期不符。"
 
+# AI Translated
 msgid "The replay's check of this step's result isn't valid."
-msgstr ""
+msgstr "重播對此步驟結果的檢查無效。"
 
+# AI Translated
 #. TRN %1% is a placeholder such as ${vars.model} that the replay uses.
 #, boost-format
 msgid "The replay refers to %1%, which has no value."
-msgstr ""
+msgstr "重播引用了 %1%，但它沒有值。"
 
+# AI Translated
 #. TRN %1% is the number of the step that saves the job this step needs.
 #, boost-format
 msgid "This step needs the job saved by step %1%. Run that step first."
-msgstr ""
+msgstr "此步驟需要第 %1% 步儲存的工作。請先執行該步驟。"
 
+# AI Translated
 msgid "This step needs a job that no step of this replay saves."
-msgstr ""
+msgstr "此步驟需要一個工作，但此重播中沒有任何步驟儲存它。"
 
+# AI Translated
 msgid "This step failed."
-msgstr ""
+msgstr "此步驟失敗。"
 
+# AI Translated
 #. TRN %1% is how many more lines of a script's output there are.
 #, boost-format
 msgid "(%1% more line)"
 msgid_plural "(%1% more lines)"
-msgstr[0] ""
+msgstr[0] "（還有 %1% 行）"
 
+# AI Translated
 #. TRN %1% is the value a Python script returned, as JSON.
 #, boost-format
 msgid "Result: %1%"
-msgstr ""
+msgstr "結果：%1%"
 
+# AI Translated
 #, boost-format
 msgid "%1% object"
 msgid_plural "%1% objects"
-msgstr[0] ""
+msgstr[0] "%1% 個物件"
 
+# AI Translated
 #, boost-format
 msgid "%1% plate sliced"
 msgid_plural "%1% plates sliced"
-msgstr[0] ""
+msgstr[0] "已切片 %1% 個列印板"
 
+# AI Translated
 #, boost-format
 msgid "%1% plate did not slice"
 msgid_plural "%1% plates did not slice"
-msgstr[0] ""
+msgstr[0] "%1% 個列印板未能切片"
 
+# AI Translated
 #. TRN %1% is the number of the step of the nested replay that failed.
 #, boost-format
 msgid "The nested replay failed at step %1%."
-msgstr ""
+msgstr "巢狀重播在第 %1% 步失敗。"
 
+# AI Translated
 #, boost-format
 msgid "Stopped at step %1% of %2%"
-msgstr ""
+msgstr "在第 %1% 步停止（共 %2% 步）"
 
+# AI Translated
 #. TRN %1% is the step that failed, %2% how many steps the replay has.
 msgid "The step failed."
-msgstr ""
+msgstr "該步驟失敗。"
 
+# AI Translated
 #, boost-format
 msgid "Failed at step %1% of %2%"
-msgstr ""
+msgstr "在第 %1% 步失敗（共 %2% 步）"
 
+# AI Translated
 msgid "Finished, but a nested replay failed."
-msgstr ""
+msgstr "已完成，但有一個巢狀重播失敗。"
 
+# AI Translated
 msgid "The step passed."
-msgstr ""
+msgstr "該步驟已通過。"
 
+# AI Translated
 #, boost-format
 msgid "Passed, %1% step in %2% s"
 msgid_plural "Passed, %1% steps in %2% s"
-msgstr[0] ""
+msgstr[0] "已通過，%1% 個步驟，耗時 %2% 秒"
 
+# AI Translated
 msgid "A replay is running. Stop it and close this window?"
-msgstr ""
+msgstr "重播正在執行。是否停止並關閉此視窗？"
 
+# AI Translated
 msgid "Agent Activity"
-msgstr ""
+msgstr "代理程式活動"
 
+# AI Translated
 #. TRN A button of the Agent Activity pane: it empties the list of calls.
 msgid "Clear list"
-msgstr ""
+msgstr "清除清單"
 
+# AI Translated
 #. TRN Agent Activity pane: show every call, reads included.
 msgid "Everything"
-msgstr ""
+msgstr "全部"
 
 # AI Translated
 #. TRN Agent Activity pane: show only the calls that change something.
 msgid "Changes"
 msgstr "變更內容"
 
+# AI Translated
 #. TRN Agent Activity pane: show only the calls that failed.
 msgid "Failures"
-msgstr ""
+msgstr "失敗"
 
+# AI Translated
 #. TRN Agent Activity pane, before who made the calls listed, such as "Everyone" or "Claude Code".
 msgid "From:"
-msgstr ""
+msgstr "來自："
 
+# AI Translated
 msgid "Everyone"
-msgstr ""
+msgstr "所有人"
 
+# AI Translated
 msgid "Find a call"
-msgstr ""
+msgstr "尋找呼叫"
 
+# AI Translated
 msgid "Calls from agents, Action Replay, Run Script and plugins appear here as they run."
-msgstr ""
+msgstr "來自代理程式、操作重播、執行指令碼和外掛的呼叫會在執行時顯示在這裡。"
 
+# AI Translated
 msgid "No call matches."
-msgstr ""
+msgstr "沒有符合的呼叫。"
 
+# AI Translated
 #. TRN Agent Activity pane, while a call runs. %s is who made it, such as "Claude Code" or "Action Replay".
 #, c-format, boost-format
 msgid "%s is working"
-msgstr ""
+msgstr "%s 正在工作"
 
+# AI Translated
 msgid "Nothing yet"
-msgstr ""
+msgstr "尚無"
 
+# AI Translated
 #. TRN Agent Activity pane: how many calls are listed. %s is the number.
 #, c-format, boost-format
 msgid "Calls: %s"
-msgstr ""
+msgstr "呼叫：%s"
 
+# AI Translated
 #. TRN Agent Activity pane: how many listed calls failed. %s is the number.
 #, c-format, boost-format
 msgid "Failed: %s"
-msgstr ""
+msgstr "失敗：%s"
 
+# AI Translated
 #. TRN Agent Activity pane: a button that scrolls to calls that came while the person read further up. %s is their number.
 #, c-format, boost-format
 msgid "New calls: %s"
-msgstr ""
+msgstr "新呼叫：%s"
 
+# AI Translated
 #. TRN A duration of a minute or more: the minutes, then the seconds.
 #, c-format, boost-format
 msgid "%s min %s s"
-msgstr ""
+msgstr "%s 分 %s 秒"
 
+# AI Translated
 #. TRN Agent Activity pane, after a running call. %s is its job, such as "j4".
 #, c-format, boost-format
 msgid "running as job %s"
-msgstr ""
+msgstr "作為工作 %s 執行中"
 
+# AI Translated
 msgid "A call that only reads"
-msgstr ""
+msgstr "僅讀取的呼叫"
 
+# AI Translated
 msgid "A call that changes something"
-msgstr ""
+msgstr "會做出變更的呼叫"
 
+# AI Translated
 msgid "A dialog a rule answered"
-msgstr ""
+msgstr "由規則回應的對話框"
 
+# AI Translated
 msgid "Request"
-msgstr ""
+msgstr "請求"
 
+# AI Translated
 msgid "Response"
-msgstr ""
+msgstr "回應"
 
+# AI Translated
 msgid "Copy request"
-msgstr ""
+msgstr "複製請求"
 
+# AI Translated
 msgid "Copy response"
-msgstr ""
+msgstr "複製回應"
 
+# AI Translated
 msgid "Copied"
-msgstr ""
+msgstr "已複製"
 
+# AI Translated
 #. TRN Agent Activity pane: a call that has no response yet.
 msgid "Nothing yet."
-msgstr ""
+msgstr "尚無。"
 
+# AI Translated
 #. TRN Agent Activity pane: a request or response left out for its size. %s is its size in bytes.
 #, c-format, boost-format
 msgid "Too large to show here (%s bytes)."
-msgstr ""
+msgstr "內容過大，無法在此顯示（%s 位元組）。"
 
+# AI Translated
 #. TRN Agent Activity pane, beside an agent's request. The first %s is the agent, such as "Claude Code"; the second the time.
 #, c-format, boost-format
 msgid "tools/call from %s at %s"
-msgstr ""
+msgstr "%s 於 %s 發出的 tools/call"
 
+# AI Translated
 #. TRN Agent Activity pane, beside an agent's request sent through tool_call (keep both names). The first %s is the agent; the second the time.
 #, c-format, boost-format
 msgid "tools/call from %s through tool_call, at %s"
-msgstr ""
+msgstr "%s 透過 tool_call 於 %s 發出的 tools/call"
 
+# AI Translated
 #. TRN Agent Activity pane, beside a step's request. %s is the title of the run that made it, such as "Run a replay".
 #, c-format, boost-format
 msgid "made by %s"
-msgstr ""
+msgstr "由 %s 產生"
 
+# AI Translated
 #. TRN Agent Activity pane, beside the code of a cell or console line. %s is the time.
 #, c-format, boost-format
 msgid "run in the Run Script panel at %s"
-msgstr ""
+msgstr "於 %s 在「執行指令碼」面板中執行"
 
+# AI Translated
 #. TRN Agent Activity pane, beside a request. %s is the time.
 #, c-format, boost-format
 msgid "sent at %s"
-msgstr ""
+msgstr "傳送於 %s"
 
+# AI Translated
 #. TRN Agent Activity pane, beside a response. %s is a duration.
 #, c-format, boost-format
 msgid "answered in %s"
-msgstr ""
+msgstr "耗時 %s 回應"
 
+# AI Translated
 #. TRN Agent Activity pane, beside a response. The first %s is the job, such as "j4"; the second a duration.
 #, c-format, boost-format
 msgid "ran as job %s; finished after %s"
-msgstr ""
+msgstr "作為工作 %s 執行；%s 後完成"
 
+# AI Translated
 #. TRN Agent Activity pane, while a call runs. %s is its job, such as "j4".
 #, c-format, boost-format
 msgid "running as job %s; no result yet"
-msgstr ""
+msgstr "作為工作 %s 執行中；尚無結果"
 
+# AI Translated
 msgid "waiting for the reply"
-msgstr ""
+msgstr "正在等待回覆"
 
+# AI Translated
 #. TRN Agent Activity pane, beside a failed call's response. %s is a duration.
 #, c-format, boost-format
 msgid "failed after %s"
-msgstr ""
+msgstr "%s 後失敗"
 
+# AI Translated
 #. TRN Agent Activity pane: a dialog an auto-answer rule answered.
 msgid "Dialog"
-msgstr ""
+msgstr "對話框"
 
 msgid "Title"
 msgstr "標題"
@@ -5654,83 +5861,101 @@ msgstr "標題"
 msgid "Message"
 msgstr "訊息"
 
+# AI Translated
 #. TRN Agent Activity pane: the button an auto-answer rule pressed in a dialog.
 msgid "Pressed"
-msgstr ""
+msgstr "按下的按鈕"
 
+# AI Translated
 #. TRN Agent Activity pane: the auto-answer rule that answered a dialog.
 msgid "Rule"
-msgstr ""
+msgstr "規則"
 
+# AI Translated
 #. TRN Agent Activity pane, beside a rule. The first %s is the number of the call that set it; the second its title.
 #, c-format, boost-format
 msgid "set by call %s, %s"
-msgstr ""
+msgstr "由呼叫 %s 設定，%s"
 
+# AI Translated
 msgid "Show that call"
-msgstr ""
+msgstr "顯示該呼叫"
 
+# AI Translated
 #. TRN Agent Activity pane, beside the rule that answered a dialog, when the call that set it isn't in the list.
 msgid "the call that set it isn't listed"
-msgstr ""
+msgstr "設定它的呼叫不在清單中"
 
+# AI Translated
 #. TRN Agent Activity pane: in place of a response that repeats an earlier call's result the pane can't mask.
 msgid "Can't be shown: it repeats a call whose record the pane no longer has."
-msgstr ""
+msgstr "無法顯示：它重複了一個此面板已不再保留紀錄的呼叫。"
 
+# AI Translated
 #. TRN Agent Activity pane: an AI agent whose name the app doesn't know.
 msgid "Agent"
-msgstr ""
+msgstr "代理程式"
 
 # AI Translated
 msgid "Run Script"
 msgstr "執行指令碼"
 
+# AI Translated
 #. TRN Agent Activity pane: a replay or script OrcaSlicer was started with (--run).
 msgid "Command line"
-msgstr ""
+msgstr "命令列"
 
+# AI Translated
 #. TRN Agent Activity pane: automation whose source the app doesn't know.
 msgid "Automation"
-msgstr ""
+msgstr "自動化"
 
+# AI Translated
 #. TRN Agent Activity pane: the title of a step where an auto-answer rule answered a dialog.
 msgid "Answered a dialog"
-msgstr ""
+msgstr "回應了對話框"
 
+# AI Translated
 msgid "Run all"
-msgstr ""
+msgstr "全部執行"
 
+# AI Translated
 #. TRN Agent Activity pane: the title of a step where a person ran a line in the Run Script panel's console.
 msgid "Run a console line"
-msgstr ""
+msgstr "執行主控台指令列"
 
+# AI Translated
 #. TRN Agent Activity pane: the title of a step where a person ran a cell in the Run Script panel.
 msgid "Run a cell"
-msgstr ""
+msgstr "執行儲存格"
 
+# AI Translated
 #. TRN Agent Activity pane: the cell a person ran. %1% is the script's file name, %2% the cell's number, %3% its title.
 #, boost-format
 msgid "%1%, cell %2%"
-msgstr ""
+msgstr "%1%，儲存格 %2%"
 
+# AI Translated
 #, boost-format
 msgid "%1%, cell %2%: %3%"
-msgstr ""
+msgstr "%1%，儲存格 %2%：%3%"
 
+# AI Translated
 #. TRN Agent Activity pane: why a replay failed. %1% is the number of the step that failed, %2% that step's
 #. error, in English.
 #, boost-format
 msgid "Step %1% failed"
-msgstr ""
+msgstr "第 %1% 步失敗"
 
+# AI Translated
 #, boost-format
 msgid "Step %1% failed: %2%"
-msgstr ""
+msgstr "第 %1% 步失敗：%2%"
 
+# AI Translated
 #. TRN Agent Activity pane: a replay failed without saying which step.
 msgid "The replay failed."
-msgstr ""
+msgstr "重播失敗。"
 
 msgid "AMS Materials Setting"
 msgstr "AMS 線材設定"
@@ -6287,8 +6512,9 @@ msgstr "從 STL 檔案載入形狀..."
 msgid "Settings"
 msgstr "設定"
 
+# AI Translated
 msgid "From asset pack..."
-msgstr ""
+msgstr "從資源包..."
 
 msgid "Remove"
 msgstr "移除"
@@ -6327,8 +6553,9 @@ msgstr "No installed printer asset pack has a bed model (.stl). Subscribe to a R
 msgid "No installed printer asset pack has a bed texture (.png or .svg). Subscribe to a Resource printer assets plugin on Orca Cloud first."
 msgstr "No installed printer asset pack has a bed texture (.png or .svg). Subscribe to a Resource printer assets plugin on Cloud first."
 
+# AI Translated
 msgid "From asset pack"
-msgstr ""
+msgstr "從資源包"
 
 msgid "Bed Shape"
 msgstr "熱床形狀"
@@ -6579,8 +6806,9 @@ msgstr "為「螺旋體」、「TPMS-D 結構」或「TPMS-FK 結構」填充啟
 msgid "Select Gyroid infill with nonzero sparse infill density and disable adaptive density to use this setting."
 msgstr "選擇「螺旋體」填充，將「稀疏填充密度」設為非零值並關閉適應性密度後，才能使用此設定。"
 
+# AI Translated
 msgid "Select the Grid, Triangles, Tri-hexagon, Cubic, Quarter Cubic, Adaptive Cubic or Support Cubic sparse infill pattern with nonzero sparse infill density to use this setting."
-msgstr ""
+msgstr "選擇網格、三角形、內六邊形、立方體、四分之一立方、適應性立方體或支撐立方體稀疏填充圖案，並將稀疏填充密度設為非零值，才能使用此設定。"
 
 # AI Translated
 msgid "The selected sparse infill pattern does not support multiline infill."
@@ -6630,8 +6858,9 @@ msgstr "此設定需要頂部外殼，且「頂面密度」不為 0。"
 msgid "Set bottom shell layers above zero to use this setting."
 msgstr "將「底部外殼層數」設為大於 0 後，才能使用此設定。"
 
+# AI Translated
 msgid "Use nonzero sparse infill density and an infill pattern, multiline and strategy setting that support infill smoothing."
-msgstr ""
+msgstr "使用此設定需要稀疏填充密度不為 0，且所選填充圖案、多線和策略設定均支援填充平滑。"
 
 # AI Translated
 msgid "Set top surface expansion above zero to use this setting."
@@ -6665,11 +6894,13 @@ msgstr "關閉螺旋花瓶模式並將「頂部外殼層數」設為大於 0 後
 msgid "Disable spiral vase mode and set bottom shell layers above zero to edit bottom shell thickness."
 msgstr "關閉螺旋花瓶模式並將「底部外殼層數」設為大於 0 後，才能編輯「底部外殼厚度」。"
 
+# AI Translated
 msgid "Disable volumetric speeds to use this setting."
-msgstr ""
+msgstr "停用「體積流量」後，才能使用此設定。"
 
+# AI Translated
 msgid "Enable volumetric speeds to use this setting."
-msgstr ""
+msgstr "啟用「體積流量」後，才能使用此設定。"
 
 # AI Translated
 msgid "Set default acceleration above zero to edit acceleration for individual extrusion roles."
@@ -6935,8 +7166,9 @@ msgstr "將「換工具順序」設為「循環」後，才能使用此設定。
 msgid "Enable the prime tower and either disable purging in the prime tower or disable single extruder multimaterial mode."
 msgstr "啟用換料塔，並關閉「在換料塔中清理」或單擠出機多線材模式。"
 
+# AI Translated
 msgid "The Type 1 prime tower takes the prime volume from each filament, on its Multimaterial page."
-msgstr ""
+msgstr "類型 1 換料塔使用各線材「多線材」頁面中的清理量。"
 
 # AI Translated
 msgid "Enable the prime tower to use this setting."
@@ -7605,8 +7837,9 @@ msgstr "無效的格式。請使用 N、N#K 或逗號分隔的清單，每個項
 msgid "Invalid format. Expected vector format: \"%1%\""
 msgstr "無效格式，應該是「%1%」這種格式"
 
+# AI Translated
 msgid "The excluded bed area is invalid. It must be a simple, non-self-intersecting polygon."
-msgstr ""
+msgstr "熱床淨空區域無效。它必須是一個簡單、不自相交的多邊形。"
 
 # AI Translated
 msgid "System agents"
@@ -8055,15 +8288,17 @@ msgstr "平滑"
 msgid "Keep min"
 msgstr "保留最小"
 
+# AI Translated
 #. TRN Variable layer height tool, checkbox shown with several objects selected: give each object its own
 #. layer heights instead of one profile they all share.
 msgid "Each object separately"
-msgstr ""
+msgstr "每個物件分別設定"
 
+# AI Translated
 #. TRN Variable layer height tool: each selected object has a layer height bar at the right edge of the 3D view.
 #. Painting over an object in the 3D view, or over its bar, edits the layer heights of that object.
 msgid "Paint over an object or its bar to edit its layers."
-msgstr ""
+msgstr "在物件或其長條上繪製以編輯其層高。"
 
 msgid "Add detail"
 msgstr "減小層高"
@@ -8081,12 +8316,14 @@ msgstr "平滑"
 msgid "Increase/decrease edit area"
 msgstr "增加/減小編輯區域"
 
+# AI Translated
 msgid "Increase/decrease edit area on the bar"
-msgstr ""
+msgstr "增加/減小長條上的編輯區域"
 
+# AI Translated
 #. TRN "Adaptive", "Smooth" and "Reset" are the buttons of the variable layer height tool.
 msgid "Variable layer height: only the three tallest selected objects have a bar. The others still take Adaptive, Smooth and Reset."
-msgstr ""
+msgstr "可變層高：只有最高的三個所選物件會顯示長條。其他物件仍可使用「適應性」、「平滑」和「重設」。"
 
 msgid "Sequence"
 msgstr "順序"
@@ -8286,8 +8523,9 @@ msgstr "右視"
 msgid "Split to objects"
 msgstr "拆分為物件"
 
+# AI Translated
 msgid "Delete all"
-msgstr ""
+msgstr "刪除所有"
 
 msgid "Undo"
 msgstr "復原"
@@ -8402,19 +8640,23 @@ msgstr "標籤"
 msgid "Center of mass"
 msgstr "質心"
 
+# AI Translated
 #. TRN View menu toggle: what the sliced preview draws while the camera or a slider is dragged.
 msgid "Solid model while dragging"
-msgstr ""
+msgstr "拖曳時顯示實體模型"
 
+# AI Translated
 msgid "While you drag the camera or a preview slider, or zoom, the sliced objects are drawn as solid shapes. The full toolpaths return when you let go. A print made object by object, or one on a belt printer, keeps its full toolpaths."
-msgstr ""
+msgstr "拖曳視角或預覽滑桿、或縮放時，已切片的物件會顯示為實體形狀。放開後恢復顯示完整的工具路徑。逐件列印或在輸送帶列印裝置上的列印仍顯示完整的工具路徑。"
 
+# AI Translated
 #. TRN View menu toggle: what the sliced preview draws while the camera or a slider is dragged.
 msgid "Shell only while dragging"
-msgstr ""
+msgstr "拖曳時僅顯示外殼"
 
+# AI Translated
 msgid "While you drag the camera or a preview slider, or zoom, the toolpaths are drawn without the infill hidden under the walls. The full toolpaths return when you let go."
-msgstr ""
+msgstr "拖曳視角或預覽滑桿、或縮放時，工具路徑不顯示被牆遮住的填充。放開後恢復顯示完整的工具路徑。"
 
 # AI Translated
 msgid "Show raw G-code (belt only)"
@@ -8444,8 +8686,9 @@ msgstr "在圖示上按滑鼠中鍵"
 msgid "Set viewing angle"
 msgstr "設定視角"
 
+# AI Translated
 msgid "Follow camera"
-msgstr ""
+msgstr "跟隨視角"
 
 # AI Translated
 msgid "Paint Toolbar"
@@ -8673,8 +8916,9 @@ msgstr "列印裝置"
 msgid "Project"
 msgstr "專案"
 
+# AI Translated
 msgid "Models"
-msgstr ""
+msgstr "模型"
 
 msgid "Yes"
 msgstr "是"
@@ -8725,11 +8969,13 @@ msgstr "顯示快速鍵清單"
 msgid "Setup Wizard"
 msgstr "設定精靈"
 
+# AI Translated
 msgid "My printer is modified"
-msgstr ""
+msgstr "我的列印裝置已改裝"
 
+# AI Translated
 msgid "Tell APslicer what you changed on your printer"
-msgstr ""
+msgstr "告訴 APslicer 您對列印裝置做了哪些改動"
 
 msgid "Show Configuration Folder"
 msgstr "開啟設定檔的資料夾"
@@ -8752,41 +8998,53 @@ msgstr "3D 場景效能測試"
 msgid "Measure how fast the 3D scene renders in Prepare and Preview"
 msgstr "測量 3D 場景在準備與預覽中的渲染速度"
 
+# AI Translated
 msgid "Take Screenshot"
-msgstr ""
+msgstr "擷取畫面"
 
+# AI Translated
 msgid "Save a picture of the main window"
-msgstr ""
+msgstr "儲存主視窗的圖片"
 
+# AI Translated
 msgid "Start Recording"
-msgstr ""
+msgstr "開始錄製"
 
+# AI Translated
 msgid "Record a video of the main window"
-msgstr ""
+msgstr "錄製主視窗的影片"
 
+# AI Translated
 msgid "Stop Recording"
-msgstr ""
+msgstr "停止錄製"
 
+# AI Translated
 msgid "Stop the recording and save it"
-msgstr ""
+msgstr "停止錄製並儲存"
 
+# AI Translated
 msgid "Suggest an improvement to APslicer"
-msgstr ""
+msgstr "為 APslicer 提出改進建議"
 
+# AI Translated
 msgid "Open the APslicer page where everyone can propose an idea, a change or a fix"
-msgstr ""
+msgstr "開啟 APslicer 頁面，任何人都可以在此提出想法、修改或修正"
 
+# AI Translated
 msgid "Ask for a missing printer"
-msgstr ""
+msgstr "申請新增缺少的列印裝置"
 
+# AI Translated
 msgid "Open the APslicer page to ask for a printer that is not in the list"
-msgstr ""
+msgstr "開啟 APslicer 頁面，申請新增清單中沒有的列印裝置"
 
+# AI Translated
 msgid "Report a problem"
-msgstr ""
+msgstr "回報問題"
 
+# AI Translated
 msgid "Open the APslicer page to report a problem"
-msgstr ""
+msgstr "開啟 APslicer 頁面以回報問題"
 
 msgid "Show Tip of the Day"
 msgstr "顯示每日小提示"
@@ -8887,14 +9145,16 @@ msgstr "匯入設定檔"
 msgid "Load configs"
 msgstr "載入設定檔"
 
+# AI Translated
 msgid "Restore printers, filaments, profiles and settings from a backup"
-msgstr ""
+msgstr "從備份還原列印裝置、線材、預設和設定"
 
 msgid "Import"
 msgstr "匯入"
 
+# AI Translated
 msgid "Save printers, filaments, profiles and settings in one file"
-msgstr ""
+msgstr "將列印裝置、線材、預設和設定儲存到一個檔案中"
 
 msgid "Export all objects as one STL"
 msgstr "將所有物件匯出為一個 STL 檔案"
@@ -8941,11 +9201,13 @@ msgstr "匯出目前選擇的設定檔"
 msgid "Export"
 msgstr "匯出"
 
+# AI Translated
 msgid "Show or hide the Run Script panel"
-msgstr ""
+msgstr "顯示或隱藏「執行指令碼」面板"
 
+# AI Translated
 msgid "Open a replay file and replay its steps"
-msgstr ""
+msgstr "開啟重播檔案並重播其中的步驟"
 
 msgid "Quit"
 msgstr "結束"
@@ -9031,14 +9293,17 @@ msgstr "顯示 IDEX/IQEX 工具頭"
 msgid "Show the IDEX/IQEX toolhead representation around each active nozzle in the G-code preview."
 msgstr "在 G-code 預覽中，於每個作用中的噴嘴周圍顯示 IDEX/IQEX 工具頭示意圖。"
 
+# AI Translated
 msgid "Show or hide the Agent Activity pane, which lists what automation does in the app"
-msgstr ""
+msgstr "顯示或隱藏「代理程式活動」窗格，其中列出自動化在應用程式中執行的操作"
 
+# AI Translated
 msgid "Customize Toolbar..."
-msgstr ""
+msgstr "自訂工具列..."
 
+# AI Translated
 msgid "Choose which toolbar icons are shown and in what order."
-msgstr ""
+msgstr "選擇要顯示的工具列圖示及其順序。"
 
 msgid "Reset Window Layout"
 msgstr "重設視窗配置"
@@ -9234,15 +9499,18 @@ msgstr "匯出結果"
 msgid "Select profile to load:"
 msgstr "選擇要載入的設定檔："
 
+# AI Translated
 msgid "Config files (*.json;*.zip;*.orca_printer;*.orca_bundle;*.orca_filament;*.ini;*.curaprofile)|*.json;*.zip;*.orca_printer;*.orca_bundle;*.orca_filament;*.ini;*.curaprofile"
-msgstr ""
+msgstr "設定檔 (*.json;*.zip;*.orca_printer;*.orca_bundle;*.orca_filament;*.ini;*.curaprofile)|*.json;*.zip;*.orca_printer;*.orca_bundle;*.orca_filament;*.ini;*.curaprofile"
 
+# AI Translated
 #, c-format, boost-format
 msgid "Settings converted from the other slicer: %d. Settings without an equivalent in APslicer, left out: %d. The original file is not changed."
-msgstr ""
+msgstr "從其他切片軟體轉換的設定：%d 項。APslicer 中沒有對應項而被略過的設定：%d 項。原始檔案未被修改。"
 
+# AI Translated
 msgid "Import from another slicer"
-msgstr ""
+msgstr "從其他切片軟體匯入"
 
 # AI Translated
 #, c-format, boost-format
@@ -9257,10 +9525,11 @@ msgstr ""
 "\n"
 "提示：在匯入設定之前，請確保已新增對應的列印裝置。"
 
+# AI Translated
 #, boost-format
 msgid "%1% setting came from another slicer: it was attached to the closest APslicer preset for your printer, all its values are kept."
 msgid_plural "%1% settings came from another slicer: they were attached to the closest APslicer preset for your printer, all their values are kept."
-msgstr[0] ""
+msgstr[0] "%1% 項設定來自其他切片軟體：它們已關聯到與您的列印裝置最接近的 APslicer 預設，所有值均已保留。"
 
 msgid "Import result"
 msgstr "匯入結果"
@@ -9272,8 +9541,9 @@ msgstr "檔案遺失"
 msgid "The project is no longer available."
 msgstr "此專案已無法使用。"
 
+# AI Translated
 msgid "My printers"
-msgstr ""
+msgstr "我的列印裝置"
 
 msgid ""
 "Do you want to synchronize your personal data from Orca Cloud?\n"
@@ -9291,31 +9561,37 @@ msgstr ""
 msgid "Synchronization"
 msgstr "同步"
 
+# AI Translated
 #. TRN %1% is the title of a command a person started, which ran on in the background.
 #, boost-format
 msgid "Finished: %1%"
-msgstr ""
+msgstr "已完成：%1%"
 
+# AI Translated
 #. TRN %1% is the title of a command a person started, which runs on in the background.
 #, boost-format
 msgid "Started: %1%"
-msgstr ""
+msgstr "已開始：%1%"
 
+# AI Translated
 msgid "Get app state"
-msgstr ""
+msgstr "取得應用程式狀態"
 
+# AI Translated
 msgid "Wait for a condition"
-msgstr ""
+msgstr "等待條件成立"
 
+# AI Translated
 msgid "Read the log"
-msgstr ""
+msgstr "讀取記錄檔"
 
 # AI Translated
 msgid "Commands"
 msgstr "指令"
 
+# AI Translated
 msgid "Open a web page"
-msgstr ""
+msgstr "開啟網頁"
 
 # AI Translated
 msgid "Open Wiki"
@@ -9329,29 +9605,37 @@ msgstr "開啟 YouTube 頻道"
 msgid "Install Plugin"
 msgstr "安裝外掛"
 
+# AI Translated
 msgid "Read preferences"
-msgstr ""
+msgstr "讀取偏好設定"
 
+# AI Translated
 msgid "Change preferences"
-msgstr ""
+msgstr "變更偏好設定"
 
+# AI Translated
 msgid "Cancel a job"
-msgstr ""
+msgstr "取消工作"
 
+# AI Translated
 msgid "List more tools"
-msgstr ""
+msgstr "列出更多工具"
 
+# AI Translated
 msgid "Describe a tool"
-msgstr ""
+msgstr "描述工具"
 
+# AI Translated
 msgid "Call a tool or plugin operation"
-msgstr ""
+msgstr "呼叫工具或外掛操作"
 
+# AI Translated
 msgid "List Speed Dial actions"
-msgstr ""
+msgstr "列出快速操作面板動作"
 
+# AI Translated
 msgid "Run a Speed Dial action"
-msgstr ""
+msgstr "執行快速操作面板動作"
 
 # AI Translated
 msgid "Axis"
@@ -9509,37 +9793,45 @@ msgstr "無法移除變數「%s」（可能仍被特徵運算式參照）：%s"
 msgid "Commit to Plate"
 msgstr "送至列印板"
 
+# AI Translated
 #. TRN Refusal of a Design tab tool picked for a selection its right-click menu item is greyed for (Constrain
 #. sketch with a face selected).
 msgid "This tool does not apply to what is selected"
-msgstr ""
+msgstr "此工具不適用於所選內容"
 
+# AI Translated
 #. TRN Refusal of a Design tab tool picked outside a sketch, when it is a sketch tool (a line, a rectangle).
 msgid "This tool works in a sketch: open a sketch first"
-msgstr ""
+msgstr "此工具用於草圖：請先開啟草圖"
 
+# AI Translated
 #. TRN Refusal of a Design tab tool picked while a sketch is open, when it works on the model (Extrude, Shell).
 msgid "This tool works on the model: finish or cancel the sketch first"
-msgstr ""
+msgstr "此工具作用於模型：請先完成或取消草圖"
 
+# AI Translated
 #. TRN %1% is a filament slot number.
 #, boost-format
 msgid "Added filament slot %1%."
-msgstr ""
+msgstr "已新增線材槽位 %1%。"
 
+# AI Translated
 #. TRN %1% is a filament slot number.
 #, boost-format
 msgid "Deleted filament slot %1%."
-msgstr ""
+msgstr "已刪除線材槽位 %1%。"
 
+# AI Translated
 msgid "List the filaments"
-msgstr ""
+msgstr "列出線材"
 
+# AI Translated
 msgid "Add Filament Slot"
-msgstr ""
+msgstr "新增線材槽位"
 
+# AI Translated
 msgid "Delete Filament Slot"
-msgstr ""
+msgstr "刪除線材槽位"
 
 # AI Translated
 msgid "Add Mixed Filament"
@@ -9549,67 +9841,85 @@ msgstr "新增混合線材"
 msgid "Edit Mixed Filament"
 msgstr "編輯混合線材"
 
+# AI Translated
 msgid "Set a filament's colour"
-msgstr ""
+msgstr "設定線材顏色"
 
+# AI Translated
 msgid "Set the flushing"
-msgstr ""
+msgstr "設定清理"
 
 # AI Translated
 msgid "Synchronize Filament List from AMS"
 msgstr "從 AMS 同步線材清單"
 
+# AI Translated
 msgid "Install system filaments"
-msgstr ""
+msgstr "安裝系統線材"
 
+# AI Translated
 msgid "Uninstall system filaments"
-msgstr ""
+msgstr "解除安裝系統線材"
 
+# AI Translated
 msgid "List the widgets"
-msgstr ""
+msgstr "列出控制項"
 
+# AI Translated
 msgid "Click an element"
-msgstr ""
+msgstr "點擊元素"
 
+# AI Translated
 msgid "Set a widget's value"
-msgstr ""
+msgstr "設定控制項的值"
 
+# AI Translated
 msgid "Press keys"
-msgstr ""
+msgstr "按下按鍵"
 
+# AI Translated
 msgid "Mouse gesture on a 3D view or page element"
-msgstr ""
+msgstr "在 3D 檢視或頁面元素上執行滑鼠手勢"
 
+# AI Translated
 msgid "Load or save the open gizmo's SVG or texture file"
-msgstr ""
+msgstr "載入或儲存目前工具的 SVG 或紋理檔案"
 
+# AI Translated
 msgid "Answer a dialog"
-msgstr ""
+msgstr "回應對話框"
 
+# AI Translated
 msgid "Answer dialogs automatically"
-msgstr ""
+msgstr "自動回應對話框"
 
+# AI Translated
 msgid "Run JavaScript in a web view"
-msgstr ""
+msgstr "在網頁檢視中執行 JavaScript"
 
+# AI Translated
 msgid "Add a primitive"
-msgstr ""
+msgstr "新增標準模型"
 
+# AI Translated
 msgid "Add a handy model"
-msgstr ""
+msgstr "新增測試用模型"
 
+# AI Translated
 msgid "Delete objects"
-msgstr ""
+msgstr "刪除物件"
 
 # AI Translated
 msgid "Delete All Objects"
 msgstr "刪除所有物件"
 
+# AI Translated
 msgid "Set the number of instances"
-msgstr ""
+msgstr "設定實例數量"
 
+# AI Translated
 msgid "Set Number of Instances"
-msgstr ""
+msgstr "設定實例數量"
 
 # AI Translated
 msgid "Increase Instances"
@@ -9619,8 +9929,9 @@ msgstr "增加實例"
 msgid "Decrease Instances"
 msgstr "減少實例"
 
+# AI Translated
 msgid "Split an object"
-msgstr ""
+msgstr "拆分物件"
 
 # AI Translated
 msgid "Split to Objects"
@@ -9630,27 +9941,33 @@ msgstr "拆分為物件"
 msgid "Split to Parts"
 msgstr "拆分為零件"
 
+# AI Translated
 msgid "Order by Name"
-msgstr ""
+msgstr "依名稱排序"
 
+# AI Translated
 msgid "Order by Filament"
-msgstr ""
+msgstr "依線材排序"
 
+# AI Translated
 msgid "Order by Height"
-msgstr ""
+msgstr "依高度排序"
 
+# AI Translated
 msgid "Order by Size"
-msgstr ""
+msgstr "依尺寸排序"
 
+# AI Translated
 msgid "Order objects"
-msgstr ""
+msgstr "排列物件順序"
 
 # AI Translated
 msgid "Drop to Bed"
 msgstr "落至列印板"
 
+# AI Translated
 msgid "Mirror objects"
-msgstr ""
+msgstr "鏡像物件"
 
 # AI Translated
 msgid "Mirror X"
@@ -9676,81 +9993,103 @@ msgstr "縮放以符合列印空間"
 msgid "Auto-Orient"
 msgstr "自動定向"
 
+# AI Translated
 msgid "Change Type to Part"
-msgstr ""
+msgstr "將類型變更為零件"
 
+# AI Translated
 msgid "Change Type to Negative Part"
-msgstr ""
+msgstr "將類型變更為負零件"
 
+# AI Translated
 msgid "Change Type to Modifier"
-msgstr ""
+msgstr "將類型變更為修改器"
 
+# AI Translated
 msgid "Change Type to Support Blocker"
-msgstr ""
+msgstr "將類型變更為支撐遮蔽器"
 
+# AI Translated
 msgid "Change Type to Support Enforcer"
-msgstr ""
+msgstr "將類型變更為支撐產生器"
 
+# AI Translated
 msgid "Change Type to Precise Seam"
-msgstr ""
+msgstr "將類型變更為精準接縫"
 
+# AI Translated
 msgid "Change a part's type"
-msgstr ""
+msgstr "變更零件類型"
 
+# AI Translated
 msgid "Set printable"
-msgstr ""
+msgstr "設定是否可列印"
 
+# AI Translated
 msgid "Set Auto Drop"
-msgstr ""
+msgstr "設定自動落板"
 
+# AI Translated
 msgid "A cut needs its plane: give z or plane with keep, upper, lower or to_parts."
-msgstr ""
+msgstr "切割需要指定切割平面：請提供 z 或 plane，並搭配 keep、upper、lower 或 to_parts。"
 
+# AI Translated
 msgid "Laying an object on a face needs the face's direction: give normal with frame."
-msgstr ""
+msgstr "將物件放置到某個面上需要該面的方向：請提供 normal 和 frame。"
 
+# AI Translated
 msgid "List objects"
-msgstr ""
+msgstr "列出物件"
 
+# AI Translated
 msgid "Select objects"
-msgstr ""
+msgstr "選取物件"
 
+# AI Translated
 msgid "Select All Objects"
-msgstr ""
+msgstr "選取所有物件"
 
+# AI Translated
 msgid "Move, rotate or scale an instance or a part"
-msgstr ""
+msgstr "移動、旋轉或縮放實例或零件"
 
+# AI Translated
 msgid "Add a part or modifier to an object"
-msgstr ""
+msgstr "向物件新增零件或修改器"
 
+# AI Translated
 msgid "Arrange objects or fill the bed"
-msgstr ""
+msgstr "排列物件或填滿列印板"
 
 # AI Translated
 msgid "Auto-Arrange"
 msgstr "自動擺放"
 
+# AI Translated
 msgid "Paint on an object"
-msgstr ""
+msgstr "在物件上繪製"
 
 msgid "Mesh Boolean"
 msgstr "布林運算"
 
+# AI Translated
 msgid "Lay on face"
-msgstr ""
+msgstr "選擇底面"
 
 msgid "Brim ears"
 msgstr "耳狀 Brim"
 
+# AI Translated
 msgid "Set height range modifiers"
-msgstr ""
+msgstr "設定高度範圍修改器"
 
+# AI Translated
 msgid "Set a variable layer height profile"
-msgstr ""
+msgstr "設定可變層高曲線"
 
+# AI Translated
 msgid "Generate a calibration test"
-msgstr ""
+msgstr "產生校正測試"
 
 msgid "Max Volumetric Speed Calibration"
 msgstr "最大體積流量校正"
@@ -9782,14 +10121,17 @@ msgstr "輸入整形阻尼校正"
 msgid "VFA Calibration"
 msgstr "VFA 校正"
 
+# AI Translated
 msgid "Read a plate's settings"
-msgstr ""
+msgstr "讀取列印板設定"
 
+# AI Translated
 msgid "Change a plate's settings"
-msgstr ""
+msgstr "變更列印板設定"
 
+# AI Translated
 msgid "List plates"
-msgstr ""
+msgstr "列出列印板"
 
 # AI Translated
 msgid "Add Plate"
@@ -9815,58 +10157,73 @@ msgstr "切片並預覽"
 msgid "Slice & Export"
 msgstr "切片並匯出"
 
+# AI Translated
 msgid "Slice All Plates"
-msgstr ""
+msgstr "切片所有列印板"
 
+# AI Translated
 msgid "Set custom G-code at a layer"
-msgstr ""
+msgstr "在某層設定自訂 G-code"
 
+# AI Translated
 msgid "Get slice statistics"
-msgstr ""
+msgstr "取得切片統計"
 
+# AI Translated
 msgid "List plugins"
-msgstr ""
+msgstr "列出外掛"
 
 # AI Translated
 msgid "Install Local Plugin"
 msgstr "安裝本機外掛"
 
+# AI Translated
 msgid "Enable or disable a plugin"
-msgstr ""
+msgstr "啟用或停用外掛"
 
+# AI Translated
 msgid "Reload a plugin"
-msgstr ""
+msgstr "重新載入外掛"
 
+# AI Translated
 msgid "Uninstall a plugin"
-msgstr ""
+msgstr "解除安裝外掛"
 
 # AI Translated
 msgid "Refresh Plugins"
 msgstr "重新整理外掛"
 
+# AI Translated
 msgid "List presets"
-msgstr ""
+msgstr "列出預設"
 
+# AI Translated
 msgid "Select a preset"
-msgstr ""
+msgstr "選擇預設"
 
+# AI Translated
 msgid "Save a preset"
-msgstr ""
+msgstr "儲存預設"
 
+# AI Translated
 msgid "Delete a preset"
-msgstr ""
+msgstr "刪除預設"
 
+# AI Translated
 msgid "List settings"
-msgstr ""
+msgstr "列出設定"
 
+# AI Translated
 msgid "List settings pages"
-msgstr ""
+msgstr "列出設定頁面"
 
+# AI Translated
 msgid "Read settings"
-msgstr ""
+msgstr "讀取設定"
 
+# AI Translated
 msgid "Change settings"
-msgstr ""
+msgstr "變更設定"
 
 # AI Translated
 msgid "Mode: Simple"
@@ -9880,50 +10237,62 @@ msgstr "模式：進階"
 msgid "Mode: Expert"
 msgstr "模式：專家"
 
+# AI Translated
 msgid "Set the settings mode"
-msgstr ""
+msgstr "設定設定模式"
 
 # AI Translated
 msgid "Toggle Developer Mode"
 msgstr "切換開發者模式"
 
+# AI Translated
 msgid "List printer models"
-msgstr ""
+msgstr "列出列印裝置型號"
 
+# AI Translated
 msgid "Install printer models"
-msgstr ""
+msgstr "安裝列印裝置型號"
 
+# AI Translated
 msgid "Uninstall printer models"
-msgstr ""
+msgstr "解除安裝列印裝置型號"
 
 # AI Translated
 msgid "Send G-code to printer host"
 msgstr "傳送 G-code 至列印主機"
 
+# AI Translated
 msgid "Test the print host"
-msgstr ""
+msgstr "測試列印主機"
 
+# AI Translated
 msgid "Printer status"
-msgstr ""
+msgstr "列印裝置狀態"
 
+# AI Translated
 msgid "Pause the print"
-msgstr ""
+msgstr "暫停列印"
 
+# AI Translated
 msgid "Resume the print"
-msgstr ""
+msgstr "繼續列印"
 
+# AI Translated
 msgid "Stop the print"
-msgstr ""
+msgstr "停止列印"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: different string: Open a project, not Open as project
 msgid "Open a project"
-msgstr ""
+msgstr "開啟專案"
 
 # AI Translated
 msgid "Load Project"
 msgstr "載入專案"
 
+# AI Translated
 msgid "Import models"
-msgstr ""
+msgstr "匯入模型"
 
 # AI Translated
 msgid "Save Project As"
@@ -9959,48 +10328,61 @@ msgstr "將所有物件匯出為多個 DRC 檔案"
 msgid "Export Toolpaths as OBJ"
 msgstr "將工具路徑匯出為 OBJ 格式"
 
+# AI Translated
 msgid "Read the project's settings"
-msgstr ""
+msgstr "讀取專案設定"
 
+# AI Translated
 msgid "Change the project's settings"
-msgstr ""
+msgstr "變更專案設定"
 
+# AI Translated
 msgid "Take a screenshot"
-msgstr ""
+msgstr "擷取畫面"
 
+# AI Translated
 msgid "Run a replay"
-msgstr ""
+msgstr "執行重播"
 
+# AI Translated
 msgid "Export this session as a replay"
-msgstr ""
+msgstr "將此工作階段匯出為重播"
 
+# AI Translated
 msgid "Run a Python script"
-msgstr ""
+msgstr "執行 Python 指令碼"
 
+# AI Translated
 msgid "List the Python API"
-msgstr ""
+msgstr "列出 Python API"
 
+# AI Translated
 msgid "Describe a Python API entry"
-msgstr ""
+msgstr "描述 Python API 項目"
 
+# AI Translated
 msgid "Encode a recording"
-msgstr ""
+msgstr "編碼錄製內容"
 
+# AI Translated
 msgid "The Design tab has no bed to fit the view to."
-msgstr ""
+msgstr "「設計」分頁中沒有可供檢視適配的列印板。"
 
+# AI Translated
 #. TRN %1% is the tab id the command was given, such as "preview".
 #, boost-format
 msgid "No tab has the id \"%1%\"."
-msgstr ""
+msgstr "沒有 ID 為「%1%」的分頁。"
 
+# AI Translated
 #. TRN %1% is the id of the tab that could not be opened, such as "monitor".
 #, boost-format
 msgid "The \"%1%\" tab could not be opened."
-msgstr ""
+msgstr "無法開啟「%1%」分頁。"
 
+# AI Translated
 msgid "Set up the view"
-msgstr ""
+msgstr "設定檢視"
 
 # AI Translated
 msgid "View: Top"
@@ -10062,373 +10444,473 @@ msgstr "開啟設定檔組"
 msgid "About OrcaSlicer"
 msgstr "關於 APslicer"
 
+# AI Translated
 msgid "Open a window"
-msgstr ""
+msgstr "開啟視窗"
 
+# AI Translated
 msgid "List the windows"
-msgstr ""
+msgstr "列出視窗"
 
+# AI Translated
 msgid "Size, move or raise a window"
-msgstr ""
+msgstr "調整視窗大小、移動或置頂視窗"
 
+# AI Translated
 msgid "Python scripts"
-msgstr ""
+msgstr "Python 指令碼"
 
+# AI Translated
 msgid "Python scripts are subject to the same permission checks as plugins: the scripts you run in the Run Script panel or with --run, and the ones AI agents send through the MCP server. When this option is on, they bypass the permission checks, which is useful for fully automated workflows."
-msgstr ""
+msgstr "Python 指令碼與外掛一樣需要接受權限檢查：包括您在「執行指令碼」面板中或透過 --run 執行的指令碼，以及 AI 代理程式透過 MCP 伺服器傳送的指令碼。啟用此選項後，它們將略過權限檢查，適用於完全自動化的工作流程。"
 
+# AI Translated
 msgid "Run Python scripts unrestricted"
-msgstr ""
+msgstr "不受限制地執行 Python 指令碼"
 
 #. TRN Python scripts window. --unrestricted-scripts is a command line option: keep it as it is.
 msgid "OrcaSlicer was started with --unrestricted-scripts, so scripts run unrestricted until it closes, whatever this setting says."
 msgstr "APslicer was started with --unrestricted-scripts, so scripts run unrestricted until it closes, whatever this setting says."
 
+# AI Translated
 msgid "Small file"
-msgstr ""
+msgstr "小檔案"
 
 # AI Translated
 msgid "Balanced"
 msgstr "平衡"
 
+# AI Translated
 msgid "High quality"
-msgstr ""
+msgstr "高品質"
 
+# AI Translated
 msgid "Most compatible"
-msgstr ""
+msgstr "相容性最佳"
 
+# AI Translated
 msgid "Record"
-msgstr ""
+msgstr "錄製"
 
+# AI Translated
 msgid "MJPEG in .mkv"
-msgstr ""
+msgstr "MJPEG（.mkv 格式）"
 
+# AI Translated
 msgid "Each frame is kept as a JPEG while you work, so recording stays light on the app."
-msgstr ""
+msgstr "工作時每一幀都儲存為 JPEG，因此錄製對應用程式的負擔很小。"
 
+# AI Translated
 msgid "JPEG quality"
-msgstr ""
+msgstr "JPEG 品質"
 
+# AI Translated
 msgid "30 to 95. Higher is sharper and makes a larger file."
-msgstr ""
+msgstr "30 到 95。數值越高越清晰，檔案也越大。"
 
+# AI Translated
 msgid "Highlight the pointer"
-msgstr ""
+msgstr "醒目顯示指標"
 
+# AI Translated
 msgid "A ring follows the pointer, and its clicks ripple."
-msgstr ""
+msgstr "指標周圍跟隨一個圓環，點擊時會產生波紋。"
 
+# AI Translated
 msgid "Caption each step"
-msgstr ""
+msgstr "為每個步驟加上字幕"
 
+# AI Translated
 msgid "Names each step an agent or script takes, at the bottom."
-msgstr ""
+msgstr "在底部顯示代理程式或指令碼執行的每個步驟的名稱。"
 
+# AI Translated
 msgid "Encode to MP4"
-msgstr ""
+msgstr "編碼為 MP4"
 
+# AI Translated
 msgid "When the recording ends, ffmpeg turns it into an MP4 that is easy to share."
-msgstr ""
+msgstr "錄製結束後，ffmpeg 會將其轉換為便於分享的 MP4。"
 
+# AI Translated
 msgid "ffmpeg wasn't found, so recordings can't be encoded. Install ffmpeg with libx265 and libx264, or set ORCA_FFMPEG to one, then open this dialog again."
-msgstr ""
+msgstr "找不到 ffmpeg，因此無法編碼錄製內容。請安裝含有 libx265 和 libx264 的 ffmpeg，或將 ORCA_FFMPEG 設為其路徑，然後重新開啟此對話框。"
 
 msgid "Preset"
 msgstr "預設"
 
+# AI Translated
 msgid "Codec"
-msgstr ""
+msgstr "編解碼器"
 
+# AI Translated
 msgid "Profile"
-msgstr ""
+msgstr "設定檔"
 
+# AI Translated
 msgid "Quality (CRF), lower is sharper"
-msgstr ""
+msgstr "品質 (CRF)，越低越清晰"
 
+# AI Translated
 msgid "Speed, slower is smaller"
-msgstr ""
+msgstr "速度，越慢檔案越小"
 
+# AI Translated
 msgid "Keep the raw video file"
-msgstr ""
+msgstr "保留原始影片檔案"
 
+# AI Translated
 msgid "The .mkv stays beside the MP4; off, it is deleted once encoded."
-msgstr ""
+msgstr ".mkv 檔案保留在 MP4 旁邊；關閉時，編碼完成後將其刪除。"
 
+# AI Translated
 #, boost-format
 msgid "Uses %1%"
-msgstr ""
+msgstr "使用 %1%"
 
+# AI Translated
 msgid "Change..."
-msgstr ""
+msgstr "變更..."
 
+# AI Translated
 msgid "Use the default folder"
-msgstr ""
+msgstr "使用預設資料夾"
 
+# AI Translated
 msgid "Recordings, their MP4s and screenshots are saved here."
-msgstr ""
+msgstr "錄製內容、其 MP4 檔案和螢幕擷取畫面都儲存在這裡。"
 
+# AI Translated
 msgid "Save in"
-msgstr ""
+msgstr "儲存位置"
 
+# AI Translated
 msgid "Start recording"
-msgstr ""
+msgstr "開始錄製"
 
+# AI Translated
 msgid "Choose where recordings and screenshots are saved"
-msgstr ""
+msgstr "選擇錄製內容和螢幕擷取畫面的儲存位置"
 
+# AI Translated
 #. TRN %1% is a codec's name, such as H.265.
 #, boost-format
 msgid "%1% in .mp4"
-msgstr ""
+msgstr "%1%（.mp4 格式）"
 
+# AI Translated
 #. TRN Short label of the indicator the main window shows while a recording runs, as on a camera.
 msgid "REC"
-msgstr ""
+msgstr "REC"
 
+# AI Translated
 msgid "Recording. Click to stop."
-msgstr ""
+msgstr "正在錄製。點擊即可停止。"
 
+# AI Translated
 #. TRN The title of the one cell a new script starts with, which lists the objects of the project.
 msgid "List the objects"
-msgstr ""
+msgstr "列出物件"
 
 #. TRN A comment line of a new script in the Run Script panel. orca.host is the name of OrcaSlicer's Python API.
 msgid "Run Script runs Python with OrcaSlicer's tools and the orca.host API."
 msgstr "Run Script runs Python with APslicer's tools and the orca.host API."
 
+# AI Translated
 #. TRN A comment line of a new script. %1% is the cell marker "# %%", written as is; %2% and %3% are keys, such as
 #. Shift+Enter and Ctrl+Enter.
 #, boost-format
 msgid "A line that starts with %1% starts a cell. %2% runs the cell at the cursor, %3% all of them."
-msgstr ""
+msgstr "以 %1% 開頭的行表示一個儲存格的開始。%2% 執行游標所在的儲存格，%3% 執行所有儲存格。"
 
+# AI Translated
 #. TRN A button of the Run Script panel that starts a new script.
 msgctxt "Script"
 msgid "New"
-msgstr ""
+msgstr "新增"
 
+# AI Translated
 msgid "Start a new script"
-msgstr ""
+msgstr "新增指令碼"
 
+# AI Translated
 msgid "Open…"
-msgstr ""
+msgstr "開啟…"
 
+# AI Translated
 msgid "Open a Python script"
-msgstr ""
+msgstr "開啟 Python 指令碼"
 
+# AI Translated
 msgid "Recent scripts"
-msgstr ""
+msgstr "最近的指令碼"
 
+# AI Translated
 msgid "No recent scripts"
-msgstr ""
+msgstr "沒有最近的指令碼"
 
+# AI Translated
 msgid "Close script"
-msgstr ""
+msgstr "關閉指令碼"
 
+# AI Translated
 #. TRN %s is a key, such as Ctrl+S.
 #, c-format, boost-format
 msgid "Save the script (%s)"
-msgstr ""
+msgstr "儲存指令碼 (%s)"
 
+# AI Translated
 #. TRN %s is a key, such as Ctrl+Enter.
 #, c-format, boost-format
 msgid "Restart the session and run every cell (%s)"
-msgstr ""
+msgstr "重新啟動工作階段並執行所有儲存格 (%s)"
 
+# AI Translated
 msgid "Run cell"
-msgstr ""
+msgstr "執行儲存格"
 
+# AI Translated
 #. TRN %s is a key, such as Shift+Enter.
 #, c-format, boost-format
 msgid "Run the cell at the cursor (%s)"
-msgstr ""
+msgstr "執行游標所在的儲存格 (%s)"
 
+# AI Translated
 msgid "Interrupt the code that runs now and the threads the session started"
-msgstr ""
+msgstr "中斷目前正在執行的程式碼和工作階段啟動的執行緒"
 
+# AI Translated
 msgid "Restart session"
-msgstr ""
+msgstr "重新啟動工作階段"
 
+# AI Translated
 msgid "End the session: its variables, imports and threads go"
-msgstr ""
+msgstr "結束工作階段：其變數、匯入和執行緒都將清除"
 
+# AI Translated
 msgid "Untitled script"
-msgstr ""
+msgstr "未命名指令碼"
 
+# AI Translated
 #. TRN The first item of the Run Script panel's session line, before the number of cells run and of variables.
 msgid "Session"
-msgstr ""
+msgstr "工作階段"
 
+# AI Translated
 msgid "No session yet"
-msgstr ""
+msgstr "尚無工作階段"
 
+# AI Translated
 msgid "Running"
-msgstr ""
+msgstr "執行中"
 
+# AI Translated
 msgid "Threads are running"
-msgstr ""
+msgstr "有執行緒正在執行"
 
+# AI Translated
 msgid "Ending the session…"
-msgstr ""
+msgstr "正在結束工作階段…"
 
+# AI Translated
 #. TRN The first %s is the number of the cell that runs, the second how many cells the file has.
 #, c-format, boost-format
 msgid "Running cell %s of %s"
-msgstr ""
+msgstr "正在執行第 %s 個儲存格，共 %s 個"
 
+# AI Translated
 msgid "Running the file"
-msgstr ""
+msgstr "正在執行檔案"
 
 msgid "Don't use OrcaSlicer until the script finishes."
 msgstr "Don't use APslicer until the script finishes."
 
+# AI Translated
 #. TRN The heading of the console's block for a cell; %s is its number.
 #, c-format, boost-format
 msgid "Cell %s"
-msgstr ""
+msgstr "儲存格 %s"
 
+# AI Translated
 msgid "(no output)"
-msgstr ""
+msgstr "（無輸出）"
 
+# AI Translated
 #. TRN A link in the heading of Run all's block in the Run Script console: opens every cell's row to show its output.
 msgid "Expand all"
-msgstr ""
+msgstr "全部展開"
 
+# AI Translated
 #. TRN A link in the heading of Run all's block in the Run Script console: folds every cell's row to its heading.
 msgid "Collapse all"
-msgstr ""
+msgstr "全部摺疊"
 
+# AI Translated
 #. TRN The + below the last line of the Run Script editor, which adds a "# %%" cell at the end of the script.
 msgid "Add a cell"
-msgstr ""
+msgstr "新增儲存格"
 
+# AI Translated
 msgid "Add a cell at the end of the script"
-msgstr ""
+msgstr "在指令碼末尾新增一個儲存格"
 
+# AI Translated
 msgid "Python, run in the session"
-msgstr ""
+msgstr "Python，在工作階段中執行"
 
 msgid "Clear"
 msgstr "清除"
 
+# AI Translated
 msgid "Clear the console: the session and its variables stay"
-msgstr ""
+msgstr "清除主控台：工作階段及其變數將保留"
 
+# AI Translated
 #. TRN A menu of the Run Script panel: how the editor shows the script's cells, the parts that start with "# %%".
 msgid "Cells"
-msgstr ""
+msgstr "儲存格"
 
+# AI Translated
 msgid "How the editor shows the script's cells"
-msgstr ""
+msgstr "編輯器顯示指令碼儲存格的方式"
 
+# AI Translated
 #. TRN The heading of the Run Script panel's Cells menu, above its styles: Margin bars only, Dividers, Header bands...
 msgid "Show cells with"
-msgstr ""
+msgstr "儲存格顯示方式"
 
+# AI Translated
 #. TRN A style of the Run Script panel's Cells menu: only the coloured bar beside each cell's line numbers.
 msgid "Margin bars only"
-msgstr ""
+msgstr "僅邊界色條"
 
+# AI Translated
 #. TRN A style of the Run Script panel's Cells menu: a line across the editor above each cell.
 msgid "Dividers"
-msgstr ""
+msgstr "分隔線"
 
+# AI Translated
 #. TRN A style of the Run Script panel's Cells menu: each cell's first line, "# %% title", drawn as a shaded band.
 msgid "Header bands"
-msgstr ""
+msgstr "標題色帶"
 
+# AI Translated
 #. TRN A style of the Run Script panel's Cells menu: every other cell has a shaded background.
 msgid "Shaded cells"
-msgstr ""
+msgstr "網底儲存格"
 
+# AI Translated
 msgid "Highlight the cell at the cursor"
-msgstr ""
+msgstr "醒目顯示游標所在的儲存格"
 
+# AI Translated
 #. TRN For a screen reader: the divider between the Run Script panel's editor and its console, whose value is the
 #. editor's share of the panel's width.
 msgid "Width of the editor"
-msgstr ""
+msgstr "編輯器寬度"
 
+# AI Translated
 msgid "Drag to share the width between the editor and the console. Double-click to reset it."
-msgstr ""
+msgstr "拖曳以分配編輯器和主控台的寬度。按兩下可重設。"
 
+# AI Translated
 #. TRN The arrows on the divider between the Run Script panel's editor and console, and the strip a hidden side leaves at
 #. the panel's edge.
 msgid "Hide the editor"
-msgstr ""
+msgstr "隱藏編輯器"
 
+# AI Translated
 msgid "Hide the console"
-msgstr ""
+msgstr "隱藏主控台"
 
+# AI Translated
 msgid "Show the editor"
-msgstr ""
+msgstr "顯示編輯器"
 
+# AI Translated
 msgid "Show the console"
-msgstr ""
+msgstr "顯示主控台"
 
+# AI Translated
 #. TRN The strip a hidden console leaves at the Run Script panel's edge, while a script runs or after one ran.
 msgid "Show the console: a script is running"
-msgstr ""
+msgstr "顯示主控台：指令碼正在執行"
 
+# AI Translated
 msgid "Show the console: it has new output"
-msgstr ""
+msgstr "顯示主控台：有新輸出"
 
+# AI Translated
 msgid "Show the console: the last run failed"
-msgstr ""
+msgstr "顯示主控台：上次執行失敗"
 
+# AI Translated
 #. TRN The label of the strip a hidden console leaves at the Run Script panel's edge.
 msgid "Console"
-msgstr ""
+msgstr "主控台"
 
+# AI Translated
 msgid "New script"
-msgstr ""
+msgstr "新增指令碼"
 
+# AI Translated
 msgid "Open a script…"
-msgstr ""
+msgstr "開啟指令碼…"
 
+# AI Translated
 msgid "Open a script, or start a new one."
-msgstr ""
+msgstr "開啟一個指令碼，或新增一個。"
 
+# AI Translated
 msgid "Start a script"
-msgstr ""
+msgstr "開始撰寫指令碼"
 
 #. TRN %s is the cell marker "# %%", written as is. orca.host is the name of OrcaSlicer's Python API.
 #, c-format, boost-format
 msgid "A Python script runs inside OrcaSlicer and can call every tool an AI agent can, plus the whole orca.host API. Split it into cells with %s and try one cell at a time."
 msgstr "A Python script runs inside APslicer and can call every tool an AI agent can, plus the whole orca.host API. Split it into cells with %s and try one cell at a time."
 
+# AI Translated
 #. TRN A line in the console of the Run Script panel, where Run all started a new session.
 msgid "Session restarted for Run all"
-msgstr ""
+msgstr "已為「全部執行」重新啟動工作階段"
 
+# AI Translated
 #. TRN The session line of the Run Script panel: how many cells ran in the session.
 #, boost-format
 msgid "%1% cell run"
 msgid_plural "%1% cells run"
-msgstr[0] ""
+msgstr[0] "已執行 %1% 個儲存格"
 
+# AI Translated
 #. TRN The session line of the Run Script panel: how many variables the session holds.
 #, boost-format
 msgid "%1% variable"
 msgid_plural "%1% variables"
-msgstr[0] ""
+msgstr[0] "%1% 個變數"
 
+# AI Translated
 msgid ""
 "Save this script?\n"
 "If you don't, your changes are lost."
 msgstr ""
+"是否儲存此指令碼？\n"
+"若不儲存，您的變更將會遺失。"
 
+# AI Translated
 msgid "Save the script"
-msgstr ""
+msgstr "儲存指令碼"
 
+# AI Translated
 #. TRN %1% is a file name, %2% the text encoding it is in (such as cp1252), %3% why the text doesn't fit it.
 #, boost-format
 msgid "Can't save %1% in its encoding, %2%: %3%"
-msgstr ""
+msgstr "無法依原編碼 %2% 儲存 %1%：%3%"
 
+# AI Translated
 #, boost-format
 msgid "%1% can't be read as Python source: %2%"
-msgstr ""
+msgstr "無法將 %1% 作為 Python 原始碼讀取：%2%"
 
 msgid "Scripts can't run while OrcaSlicer is starting or closing."
 msgstr "Scripts can't run while APslicer is starting or closing."
@@ -11154,8 +11636,9 @@ msgstr "助手（HMS）"
 msgid "Network plug-in v%s"
 msgstr "網路外掛程式 v%s"
 
+# AI Translated
 msgid "Web interface"
-msgstr ""
+msgstr "網頁介面"
 
 # AI Translated
 #, c-format, boost-format
@@ -11261,71 +11744,88 @@ msgstr "列印板是線材 (FFF) 列印專用的功能。"
 msgid "Open the 3D view first."
 msgstr "請先開啟 3D 視圖。"
 
+# AI Translated
 #. TRN %1% is why, in English.
 #, boost-format
 msgid "The recording was saved, but could not be encoded: %1%"
-msgstr ""
+msgstr "錄製內容已儲存，但無法編碼：%1%"
 
+# AI Translated
 msgid "Recording encoded"
-msgstr ""
+msgstr "錄製內容已編碼"
 
+# AI Translated
 msgid "A recording is already running."
-msgstr ""
+msgstr "已有錄製正在進行。"
 
+# AI Translated
 msgid "Recording cancelled."
-msgstr ""
+msgstr "錄製已取消。"
 
+# AI Translated
 msgid "Recording saved. Encoding it to MP4..."
-msgstr ""
+msgstr "錄製內容已儲存。正在編碼為 MP4..."
 
+# AI Translated
 msgid "Recording saved"
-msgstr ""
+msgstr "錄製內容已儲存"
 
+# AI Translated
 #. TRN %1% is why, in English.
 #, boost-format
 msgid "The recording could not start: %1%"
-msgstr ""
+msgstr "無法開始錄製：%1%"
 
+# AI Translated
 #. TRN "Stop Recording" is the command that ends the recording.
 msgid "Recording started. Stop Recording saves it."
-msgstr ""
+msgstr "已開始錄製。使用「停止錄製」儲存。"
 
+# AI Translated
 msgid "No recording is running."
-msgstr ""
+msgstr "沒有正在進行的錄製。"
 
+# AI Translated
 #. TRN %1% is a comma-separated list of preset names.
 #, boost-format
 msgid "Imported presets: %1%."
-msgstr ""
+msgstr "已匯入的預設：%1%。"
 
+# AI Translated
 #. TRN %1% is a comma-separated list of preset names.
 #, boost-format
 msgid "Replaced presets: %1%."
-msgstr ""
+msgstr "已取代的預設：%1%。"
 
+# AI Translated
 #. TRN %1% is a comma-separated list of preset names.
 #, boost-format
 msgid "Kept the existing presets: %1%."
-msgstr ""
+msgstr "保留了現有預設：%1%。"
 
+# AI Translated
 msgid "Add a model to the plate first."
-msgstr ""
+msgstr "請先在列印板上新增模型。"
 
+# AI Translated
 msgid "Nothing was published."
-msgstr ""
+msgstr "未發布任何內容。"
 
+# AI Translated
 msgid "The SVG file could not be added."
-msgstr ""
+msgstr "無法新增該 SVG 檔案。"
 
 # AI Translated
 msgid "Cannot add another plate (maximum reached)."
 msgstr "無法再新增列印板（已達上限）。"
 
+# AI Translated
 msgid "The configuration was not loaded."
-msgstr ""
+msgstr "未載入設定。"
 
+# AI Translated
 msgid "Nothing was exported."
-msgstr ""
+msgstr "未匯出任何內容。"
 
 # AI Translated
 msgid "Developer mode enabled."
@@ -11335,16 +11835,19 @@ msgstr "開發者模式已啟用。"
 msgid "Developer mode disabled."
 msgstr "開發者模式已停用。"
 
+# AI Translated
 #. TRN %1% is why, in English.
 #, boost-format
 msgid "The screenshot could not be taken: %1%"
-msgstr ""
+msgstr "無法擷取畫面：%1%"
 
+# AI Translated
 msgid "The screenshot could not be saved."
-msgstr ""
+msgstr "無法儲存螢幕擷取畫面。"
 
+# AI Translated
 msgid "Screenshot saved"
-msgstr ""
+msgstr "螢幕擷取畫面已儲存"
 
 # AI Translated
 msgid "Select plugin package"
@@ -11354,8 +11857,9 @@ msgstr "選擇外掛套件"
 msgid "Plugin files (*.py;*.whl)|*.py;*.whl"
 msgstr "外掛檔案 (*.py;*.whl)|*.py;*.whl"
 
+# AI Translated
 msgid "The plugin was not installed."
-msgstr ""
+msgstr "未安裝外掛。"
 
 # AI Translated
 msgid "Unknown command."
@@ -11474,12 +11978,14 @@ msgstr "匯出成功"
 msgid "Model file downloaded."
 msgstr "模型檔案已下載。"
 
+# AI Translated
 #. TRN Links in the slow preview notification. "Shell only" and "Solid model" are options of "Simplify preview while dragging" in Preferences.
 msgid "Use Solid model"
-msgstr ""
+msgstr "使用「實體模型」"
 
+# AI Translated
 msgid "Use Shell only"
-msgstr ""
+msgstr "使用「僅外殼」"
 
 msgid "Pull"
 msgstr "拉取"
@@ -11494,15 +12000,17 @@ msgstr "此列印裝置可能有可用的共用設定檔。"
 msgid "Browse shared profiles"
 msgstr "瀏覽共用設定檔"
 
+# AI Translated
 #. TRN %1% is the measured frame rate. "Solid model" is an option of "Simplify preview while dragging" in Preferences.
 #, boost-format
 msgid "The preview is rendering slowly (about %1% fps) while you move it. Solid model draws the objects as solid shapes while dragging so the view moves faster."
-msgstr ""
+msgstr "移動預覽時渲染緩慢（約 %1% fps）。「實體模型」會在拖曳時將物件顯示為實體形狀，使檢視移動更流暢。"
 
+# AI Translated
 #. TRN %1% is the measured frame rate. "Shell only" is an option of "Simplify preview while dragging" in Preferences.
 #, boost-format
 msgid "The preview is rendering slowly (about %1% fps) while you move it. Shell only hides the infill while dragging so the view moves faster."
-msgstr ""
+msgstr "移動預覽時渲染緩慢（約 %1% fps）。「僅外殼」會在拖曳時隱藏填充，使檢視移動更流暢。"
 
 msgid "Serious warning:"
 msgstr "嚴重警告："
@@ -11568,111 +12076,139 @@ msgstr ""
 msgid "Error loading shaders"
 msgstr "載入著色器時發生錯誤"
 
+# AI Translated
 #. TRN The OpenGL context could not be made current, so nothing can be drawn in the 3D view.
 msgid "OpenGL could not be activated for the 3D view, so it cannot be shown."
-msgstr ""
+msgstr "無法為 3D 檢視啟用 OpenGL，因此無法顯示。"
 
+# AI Translated
 #. TRN %1% is the name of a graphics card or display adapter as Windows reports it, such as "Microsoft Basic Display Adapter".
 #, boost-format
 msgid "The window is on a display driven by \"%1%\"."
-msgstr ""
+msgstr "該視窗所在的顯示器由「%1%」驅動。"
 
+# AI Translated
 msgid "Make sure the display adapter driving this window's display is enabled and its driver is installed and up to date."
-msgstr ""
+msgstr "請確認驅動此視窗所在顯示器的顯示卡已啟用，且其驅動程式已安裝並為最新版本。"
 
+# AI Translated
 msgid "If the computer has more than one graphics card, connecting the monitor to another one may help."
-msgstr ""
+msgstr "如果電腦有多張顯示卡，將顯示器連接到另一張顯示卡可能會有幫助。"
 
+# AI Translated
 msgid "If the problem remains, close any overlay or screen capture software and try again."
-msgstr ""
+msgstr "如果問題仍然存在，請關閉所有疊加層或螢幕擷取軟體後重試。"
 
+# AI Translated
 msgid "The file was not written."
-msgstr ""
+msgstr "檔案未寫入。"
 
 msgid "Another export job is running."
 msgstr "有其他匯出任務正在進行中。"
 
+# AI Translated
 msgid "Slicing is in progress. Wait for it to finish and export again."
-msgstr ""
+msgstr "正在切片。請等待切片完成後再匯出。"
 
+# AI Translated
 msgid "The plate's slice ended with an error. Fix what it reports and slice again before exporting."
-msgstr ""
+msgstr "該列印板的切片以錯誤結束。請修正所回報的問題並重新切片後再匯出。"
 
+# AI Translated
 msgid "The plate is not sliced. Slice it first."
-msgstr ""
+msgstr "該列印板尚未切片。請先切片。"
 
+# AI Translated
 msgid "The export did not start."
-msgstr ""
+msgstr "匯出未開始。"
 
+# AI Translated
 msgid "The sliced file was not written. Slice first and check for slicing errors."
-msgstr ""
+msgstr "切片檔案未寫入。請先切片，並檢查是否有切片錯誤。"
 
+# AI Translated
 #. TRN %1% is a file format, as project_export names it: gcode, sliced_3mf, 3mf or toolpaths_obj.
 #, boost-format
 msgid "Only an STL or a DRC export takes objects, not %1%."
-msgstr ""
+msgstr "只有 STL 或 DRC 匯出可以指定物件，%1% 不行。"
 
+# AI Translated
 #. TRN %1% is the object index asked for, %2% the index of the project's last object.
 #, boost-format
 msgid "Object %1% does not exist (the project has objects 0..%2%)"
-msgstr ""
+msgstr "物件 %1% 不存在（專案中的物件編號為 0..%2%）"
 
+# AI Translated
 msgid "The Preview shows no toolpaths. Slice the plate and show it in the Preview first."
-msgstr ""
+msgstr "預覽中沒有顯示工具路徑。請先切片該列印板並在預覽中顯示。"
 
+# AI Translated
 #, boost-format
 msgid "No printer vendor is called \"%1%\"."
-msgstr ""
+msgstr "沒有名為「%1%」的列印裝置廠商。"
 
+# AI Translated
 msgid "The presets have unsaved changes, which reloading the presets would drop."
-msgstr ""
+msgstr "預設中有未儲存的變更，重新載入預設會捨棄這些變更。"
 
+# AI Translated
 msgid "The printer profiles could not be installed, so the installed printers are as they were, but the presets' unsaved changes were discarded. Vendor profiles copied before the failure stay in the configuration folder."
-msgstr ""
+msgstr "無法安裝列印裝置設定檔，因此已安裝的列印裝置保持不變，但預設中未儲存的變更已被捨棄。失敗前已複製的廠商設定檔會保留在設定資料夾中。"
 
+# AI Translated
 msgid "The printer profiles could not be installed, so the installed printers are as they were. Vendor profiles copied before the failure stay in the configuration folder."
-msgstr ""
+msgstr "無法安裝列印裝置設定檔，因此已安裝的列印裝置保持不變。失敗前已複製的廠商設定檔會保留在設定資料夾中。"
 
+# AI Translated
 #. TRN %1% is the error's own text.
 #, boost-format
 msgid "The installed printers were changed, but reloading the presets failed: %1%"
-msgstr ""
+msgstr "已安裝的列印裝置已變更，但重新載入預設失敗：%1%"
 
+# AI Translated
 msgid "No printer profiles were found."
-msgstr ""
+msgstr "找不到列印裝置設定檔。"
 
+# AI Translated
 msgid "Reading the printer profiles was cancelled."
-msgstr ""
+msgstr "已取消讀取列印裝置設定檔。"
 
+# AI Translated
 #, boost-format
 msgid "These printer vendors could not be loaded: %1%."
-msgstr ""
+msgstr "無法載入以下列印裝置廠商：%1%。"
 
+# AI Translated
 #. TRN %1% is the error's own text.
 #, boost-format
 msgid "The printer profiles could not be read: %1%"
-msgstr ""
+msgstr "無法讀取列印裝置設定檔：%1%"
 
+# AI Translated
 msgid "At least one printer model must stay installed."
-msgstr ""
+msgstr "必須至少保留安裝一個列印裝置型號。"
 
+# AI Translated
 #, boost-format
 msgid "No printer model is called \"%1%\"."
-msgstr ""
+msgstr "沒有名為「%1%」的列印裝置型號。"
 
+# AI Translated
 #. TRN %1% is a printer vendor, %2% the printer model asked for.
 #, boost-format
 msgid "%1% has no printer model called \"%2%\"."
-msgstr ""
+msgstr "%1% 沒有名為「%2%」的列印裝置型號。"
 
+# AI Translated
 #, boost-format
 msgid "\"%1%\" is a printer model of several vendors: name its vendor."
-msgstr ""
+msgstr "「%1%」是多個廠商的列印裝置型號：請指明其廠商。"
 
+# AI Translated
 #. TRN %1% is a printer model, %2% the nozzle asked for ("0.4").
 #, boost-format
 msgid "%1% has no nozzle \"%2%\"."
-msgstr ""
+msgstr "%1% 沒有「%2%」噴嘴。"
 
 msgid "The configuration package is changed in previous Config Guide"
 msgstr "設定檔在之前的設定引導過程中已改變"
@@ -11680,85 +12216,108 @@ msgstr "設定檔在之前的設定引導過程中已改變"
 msgid "Configuration package changed"
 msgstr "設定檔已改變"
 
+# AI Translated
 msgid "The question about the unsaved changes was cancelled."
-msgstr ""
+msgstr "關於未儲存變更的詢問已被取消。"
 
+# AI Translated
 msgid "The printer profiles could not be installed."
-msgstr ""
+msgstr "無法安裝列印裝置設定檔。"
 
+# AI Translated
 #, boost-format
 msgid "No system filament is of the vendor \"%1%\"."
-msgstr ""
+msgstr "沒有廠商為「%1%」的系統線材。"
 
+# AI Translated
 #. TRN %1% is a filament vendor ("Bambu Lab"), %2% a filament type ("PLA").
 #, boost-format
 msgid "No system filament of %1% of type %2% fits an installed printer."
-msgstr ""
+msgstr "沒有適用於已安裝列印裝置的 %1% %2% 類型系統線材。"
 
+# AI Translated
 #, boost-format
 msgid "No installed printer fits the filament \"%1%\"."
-msgstr ""
+msgstr "沒有已安裝的列印裝置適用於線材「%1%」。"
 
+# AI Translated
 #, boost-format
 msgid "No system filament is called \"%1%\"."
-msgstr ""
+msgstr "沒有名為「%1%」的系統線材。"
 
+# AI Translated
 #. TRN %1% is a filament slot's number, %2% the filament preset it uses.
 #, boost-format
 msgid "Filament slot %1% uses %2%."
-msgstr ""
+msgstr "線材槽位 %1% 正在使用 %2%。"
 
+# AI Translated
 msgid "Close the variable layer height editing first: the Cut gizmo does not open while it is on."
-msgstr ""
+msgstr "請先關閉可變層高編輯：開啟時無法開啟切割工具。"
 
+# AI Translated
 msgid "A cut object left as a single dowel connector cannot be cut: the Cut gizmo does not open on it."
-msgstr ""
+msgstr "已切割成單一銷釘連接件的物件無法再切割：無法在其上開啟切割工具。"
 
+# AI Translated
 msgid "Painting on the model is for FFF printers only."
-msgstr ""
+msgstr "在模型上繪製僅適用於 FFF 列印裝置。"
 
+# AI Translated
 msgid "Color Painting needs at least two filaments."
-msgstr ""
+msgstr "顏色繪製至少需要兩種線材。"
 
+# AI Translated
 msgid "Select a single instance or a single part to paint in color."
-msgstr ""
+msgstr "請選擇單一實例或單一零件進行顏色繪製。"
 
+# AI Translated
 msgid "Mesh Boolean needs an object of two parts or more."
-msgstr ""
+msgstr "網格布林運算需要一個包含兩個或更多零件的物件。"
 
+# AI Translated
 msgid "Select an object or a part to measure."
-msgstr ""
+msgstr "請選擇要測量的物件或零件。"
 
+# AI Translated
 msgid "Select a single instance of one object: the gizmo opens on one instance."
-msgstr ""
+msgstr "請選擇一個物件的單一實例：該工具只能在一個實例上開啟。"
 
+# AI Translated
 #. TRN %1% is an object's name, %2% an instance's index.
 #, boost-format
 msgid "\"%1%\" has no instance %2%."
-msgstr ""
+msgstr "「%1%」沒有實例 %2%。"
 
+# AI Translated
 msgid "The gizmo did not open."
-msgstr ""
+msgstr "工具未開啟。"
 
+# AI Translated
 msgid "The object has cut connectors, which only the Cut gizmo cuts: cut it there."
-msgstr ""
+msgstr "該物件有切割連接件，只能由切割工具切割：請在那裡切割。"
 
+# AI Translated
 msgid "The cut plane does not cross the object: all of it lies on one side of the plane."
-msgstr ""
+msgstr "切割平面未穿過物件：物件完全位於平面的一側。"
 
+# AI Translated
 msgid "The normal is zero: give the direction the face to lay on the bed points to."
-msgstr ""
+msgstr "法向量為零：請提供要放到列印板上的面所朝的方向。"
 
+# AI Translated
 #. TRN %1% and %2% are the smallest and the largest radius of a brim ear, in mm.
 #, boost-format
 msgid "A brim ear's radius is from %1% to %2% mm."
-msgstr ""
+msgstr "耳狀 Brim 的半徑範圍為 %1% 到 %2% mm。"
 
+# AI Translated
 msgid "The Brim Ears gizmo is not available."
-msgstr ""
+msgstr "耳狀 Brim 工具不可用。"
 
+# AI Translated
 msgid "Set brim ears"
-msgstr ""
+msgstr "設定耳狀 Brim"
 
 msgid ""
 "You are trying to delete an object which is a part of a cut object.\n"
@@ -11769,164 +12328,207 @@ msgstr ""
 "此操作將破壞切割對應關係。\n"
 "模型的一致性可能無法保證。"
 
+# AI Translated
 msgid "The object list does not show this part, so it cannot be renamed."
-msgstr ""
+msgstr "物件清單中未顯示此零件，因此無法重新命名。"
 
 msgid "Unable to replace with more than one volume"
 msgstr "無法取代超過一個體積"
 
+# AI Translated
 msgid "Nothing is selected: name the objects, or select them first."
-msgstr ""
+msgstr "未選取任何內容：請指定物件，或先選取它們。"
 
+# AI Translated
 msgid "This does not act on what is selected: name its targets, or select them first."
-msgstr ""
+msgstr "此操作不作用於所選內容：請指定其目標，或先選取目標。"
 
+# AI Translated
 msgid "This acts on one object or part at a time: name one, or select only one."
-msgstr ""
+msgstr "此操作一次只作用於一個物件或零件：請指定一個，或只選取一個。"
 
+# AI Translated
 msgid "Close the open gizmo first: while it is open, Select All selects nothing."
-msgstr ""
+msgstr "請先關閉目前開啟的工具：開啟時，「全選」不會選取任何內容。"
 
+# AI Translated
 msgid "There are no objects to delete."
-msgstr ""
+msgstr "沒有可刪除的物件。"
 
+# AI Translated
 msgid "Nothing was deleted."
-msgstr ""
+msgstr "未刪除任何內容。"
 
 msgid "The name cannot be empty."
 msgstr "名稱不能為空。"
 
+# AI Translated
 #. TRN %1% is the characters a name cannot hold.
 #, boost-format
 msgid "Invalid name, the following characters are not allowed: %1%"
-msgstr ""
+msgstr "無效名稱，不允許使用以下字元：%1%"
 
+# AI Translated
 msgid "Select one object or part first."
-msgstr ""
+msgstr "請先選取一個物件或零件。"
 
+# AI Translated
 #. TRN %1% is an object's name.
 #, boost-format
 msgid "\"%1%\" has one instance: there are no instances to separate."
-msgstr ""
+msgstr "「%1%」只有一個實例：沒有可分離的實例。"
 
+# AI Translated
 #. TRN %1% is an object's or a part's name.
 #, boost-format
 msgid "\"%1%\" is one piece: its mesh has one shell, so it cannot be split."
-msgstr ""
+msgstr "「%1%」是一個整體：其網格只有一個殼體，因此無法拆分。"
 
 # AI Translated
 msgid "The selected object couldn't be split."
 msgstr "無法分割選取的物件。"
 
+# AI Translated
 msgid "Object with floating parts was detected: disable Auto-Drop to preserve Z positioning?"
-msgstr ""
+msgstr "偵測到帶有懸空零件的物件：是否停用自動落板以保留 Z 方向位置？"
 
+# AI Translated
 #. TRN %1% is an object's name.
 #, boost-format
 msgid "\"%1%\" has several parts: select the part to split into parts."
-msgstr ""
+msgstr "「%1%」有多個零件：請選取要拆分為零件的那個零件。"
 
+# AI Translated
 msgid "Select two or more objects first."
-msgstr ""
+msgstr "請先選取兩個或更多物件。"
 
+# AI Translated
 msgid "Cut objects can't be assembled."
-msgstr ""
+msgstr "切割後的物件無法組裝。"
 
+# AI Translated
 #. TRN "precise_seam" is a value of the command's type argument: keep it as it is.
 msgid "A subtype is a precise seam's: give it with the type precise_seam."
-msgstr ""
+msgstr "子類型屬於精準接縫：請與類型 precise_seam 一起提供。"
 
+# AI Translated
 msgid "Select a part first."
-msgstr ""
+msgstr "請先選取一個零件。"
 
+# AI Translated
 msgid "The parts kept their type: the object list refused the change."
-msgstr ""
+msgstr "零件類型未變：物件清單拒絕了此變更。"
 
+# AI Translated
 msgid "There are no objects to order."
-msgstr ""
+msgstr "沒有可排序的物件。"
 
+# AI Translated
 msgid "Cut objects can't be mirrored."
-msgstr ""
+msgstr "切割後的物件無法鏡像。"
 
+# AI Translated
 msgid "Mirror takes one instance, or parts of one: select only one."
-msgstr ""
+msgstr "鏡像只能作用於一個實例或同一實例的零件：請只選取一個。"
 
+# AI Translated
 msgid "Cut objects can't be scaled to fit the print volume."
-msgstr ""
+msgstr "切割後的物件無法縮放以符合列印空間。"
 
+# AI Translated
 msgid "Scale to fit needs a rectangular or circular bed."
-msgstr ""
+msgstr "「縮放以符合」需要矩形或圓形列印板。"
 
+# AI Translated
 msgid "Nothing to drop: it already rests on the bed."
-msgstr ""
+msgstr "無需下落：它已經放在列印板上。"
 
+# AI Translated
 msgid "There are no objects to orient."
-msgstr ""
+msgstr "沒有可定向的物件。"
 
+# AI Translated
 #. TRN %1% is a plate index.
 #, boost-format
 msgid "Plate %1% has no objects to orient."
-msgstr ""
+msgstr "列印板 %1% 上沒有可定向的物件。"
 
+# AI Translated
 msgid "Auto-Orient can turn none of these objects: they are not printable, or stand on a locked plate."
-msgstr ""
+msgstr "自動定向無法轉動其中任何物件：它們不可列印，或位於鎖定的列印板上。"
 
+# AI Translated
 msgid "Deselect all objects to add a primitive object. To add a shape to the selected object, use its Add Part menu."
-msgstr ""
+msgstr "取消選取所有物件才能新增標準模型物件。要向所選物件新增形狀，請使用其「新增零件」選單。"
 
+# AI Translated
 msgid "No object was added."
-msgstr ""
+msgstr "未新增任何物件。"
 
+# AI Translated
 msgid "There are no objects to repair."
-msgstr ""
+msgstr "沒有需要修復的物件。"
 
+# AI Translated
 msgid "Cloning was cancelled: the copies were taken back."
-msgstr ""
+msgstr "複製已取消：副本已撤回。"
 
+# AI Translated
 msgid "There are no objects to reload."
-msgstr ""
+msgstr "沒有可重新載入的物件。"
 
+# AI Translated
 msgid "Cut objects can't be reloaded from disk."
-msgstr ""
+msgstr "切割後的物件無法從磁碟重新載入。"
 
+# AI Translated
 msgid "None of these parts was loaded from a file, so none can be reloaded."
-msgstr ""
+msgstr "這些零件都不是從檔案載入的，因此都無法重新載入。"
 
+# AI Translated
 #. TRN %1% is an object's name.
 #, boost-format
 msgid "\"%1%\" has several parts: name the part to replace."
-msgstr ""
+msgstr "「%1%」有多個零件：請指定要取代的零件。"
 
+# AI Translated
 msgid "A part of a cut object can't be replaced."
-msgstr ""
+msgstr "切割後物件的零件無法取代。"
 
+# AI Translated
 #. TRN %1% is a file's path.
 #, boost-format
 msgid "%1% could not be loaded."
-msgstr ""
+msgstr "無法載入 %1%。"
 
+# AI Translated
 msgid "The STEP file's mesh options were cancelled, so nothing was replaced."
-msgstr ""
+msgstr "STEP 檔案的網格選項已取消，因此未取代任何內容。"
 
+# AI Translated
 #, boost-format
 msgid "Plate %1% could not be selected."
-msgstr ""
+msgstr "無法選取列印板 %1%。"
 
+# AI Translated
 msgid "The preview has no layers. Slice the plate first."
-msgstr ""
+msgstr "預覽中沒有層。請先切片該列印板。"
 
+# AI Translated
 #. TRN %1% is the plate index asked for.
 #, boost-format
 msgid "Plate %1% does not exist (the project has plate 0 only)"
-msgstr ""
+msgstr "列印板 %1% 不存在（專案中只有列印板 0）"
 
+# AI Translated
 #. TRN %1% is the plate index asked for, %2% the last plate's index.
 #, boost-format
 msgid "Plate %1% does not exist (the project has plates 0..%2%)"
-msgstr ""
+msgstr "列印板 %1% 不存在（專案中的列印板編號為 0..%2%）"
 
+# AI Translated
 msgid "Wait for the running background job to finish."
-msgstr ""
+msgstr "請等待正在執行的背景工作完成。"
 
 # AI Translated
 msgid "Cannot delete the only plate."
@@ -11936,44 +12538,53 @@ msgstr "無法刪除唯一的列印板。"
 msgid "Cannot duplicate a plate (maximum reached)."
 msgstr "無法複製列印板（已達上限）。"
 
+# AI Translated
 msgid "Wait for the slicing to finish."
-msgstr ""
+msgstr "請等待切片完成。"
 
+# AI Translated
 msgid "The plate was not renamed."
-msgstr ""
+msgstr "列印板未重新命名。"
 
+# AI Translated
 msgid "There are no objects to arrange."
-msgstr ""
+msgstr "沒有可排列的物件。"
 
+# AI Translated
 #. TRN %1% is what a call named a plugin by.
 #, boost-format
 msgid "No plugin is named \"%1%\"."
-msgstr ""
+msgstr "沒有名為「%1%」的外掛。"
 
+# AI Translated
 #. TRN %1% is a plugin's name.
 #, boost-format
 msgid "\"%1%\" is loading; try again when its load has ended."
-msgstr ""
+msgstr "「%1%」正在載入；請在載入完成後重試。"
 
+# AI Translated
 #. TRN %1% is a plugin's name.
 #, boost-format
 msgid "Several plugins are named \"%1%\": name one by its key."
-msgstr ""
+msgstr "有多個外掛名為「%1%」：請透過其索引鍵指定一個。"
 
+# AI Translated
 #. TRN %1% is a plugin's name.
 #, boost-format
 msgid "\"%1%\" is not enabled, so its capabilities are not loaded: enable it first."
-msgstr ""
+msgstr "「%1%」未啟用，因此其功能未載入：請先啟用它。"
 
+# AI Translated
 #. TRN %1% is a capability's name, %2% a plugin's.
 #, boost-format
 msgid "\"%2%\" has no capability named \"%1%\"."
-msgstr ""
+msgstr "「%2%」沒有名為「%1%」的功能。"
 
+# AI Translated
 #. TRN %1% is a capability's name.
 #, boost-format
 msgid "Several capabilities are named \"%1%\"."
-msgstr ""
+msgstr "有多個功能名為「%1%」。"
 
 # AI Translated
 msgid "Failed to unload plugin."
@@ -11983,10 +12594,11 @@ msgstr "無法卸除外掛。"
 msgid "Unauthorized cloud plugins cannot be installed."
 msgstr "無法安裝未經授權的雲端外掛。"
 
+# AI Translated
 #. TRN %1% is a plugin's name.
 #, boost-format
 msgid "\"%1%\" is no longer available from the cloud, and it is not installed."
-msgstr ""
+msgstr "「%1%」已無法從雲端取得，且未安裝。"
 
 # AI Translated
 msgid "Plugin manifest was not found."
@@ -11996,10 +12608,11 @@ msgstr "找不到外掛資訊清單。"
 msgid "Plugin download failed."
 msgstr "無法下載外掛。"
 
+# AI Translated
 #. TRN %1% is a plugin's name.
 #, boost-format
 msgid "\"%1%\" is not installed, and no subscription keeps it listed."
-msgstr ""
+msgstr "「%1%」未安裝，也沒有訂閱使其保留在清單中。"
 
 # AI Translated
 msgid "Failed to unsubscribe plugin."
@@ -12009,15 +12622,17 @@ msgstr "無法取消訂閱外掛。"
 msgid "Failed to delete plugin."
 msgstr "無法刪除外掛。"
 
+# AI Translated
 #. TRN %1% is a plugin's name.
 #, boost-format
 msgid "\"%1%\" is a cloud plugin, which is installed again with its cache; leave clear_cache out."
-msgstr ""
+msgstr "「%1%」是雲端外掛，會連同其快取一起重新安裝；請不要提供 clear_cache。"
 
+# AI Translated
 #. TRN %1% is a plugin's name.
 #, boost-format
 msgid "\"%1%\" is no longer available from the cloud, so it cannot be installed or loaded again."
-msgstr ""
+msgstr "「%1%」已無法從雲端取得，因此無法再次安裝或載入。"
 
 # AI Translated
 msgid "Plugin failed to load."
@@ -12079,44 +12694,57 @@ msgstr "顯示啟動畫面"
 msgid "Show the splash screen during startup."
 msgstr "啟動時顯示啟動畫面。"
 
+# AI Translated
 msgid "Settings panel side"
-msgstr ""
+msgstr "設定面板位置"
 
+# AI Translated
 msgid "Right side"
-msgstr ""
+msgstr "右側"
 
+# AI Translated
 msgid "Left side"
-msgstr ""
+msgstr "左側"
 
+# AI Translated
 msgid "Side of the plater where the printer, filament and print settings panel is shown."
-msgstr ""
+msgstr "列印裝置、線材和列印設定面板顯示在列印板檢視的哪一側。"
 
+# AI Translated
 msgid "Touch mode"
-msgstr ""
+msgstr "觸控模式"
 
+# AI Translated
 msgid "Automatic (tablet mode)"
-msgstr ""
+msgstr "自動（平板模式）"
 
+# AI Translated
 msgid "Always"
-msgstr ""
+msgstr "永遠"
 
+# AI Translated
 msgid "Never"
-msgstr ""
+msgstr "永不"
 
+# AI Translated
 msgid "Bigger toolbar icons on the plate, for fingers. Automatic: on when a hybrid PC switches to tablet mode."
-msgstr ""
+msgstr "列印板上的工具列圖示更大，方便手指操作。自動：二合一電腦切換到平板模式時開啟。"
 
+# AI Translated
 msgid "Tab bar position"
-msgstr ""
+msgstr "分頁列位置"
 
+# AI Translated
 msgid "At the top"
-msgstr ""
+msgstr "頂部"
 
+# AI Translated
 msgid "At the bottom"
-msgstr ""
+msgstr "底部"
 
+# AI Translated
 msgid "Where the bar with Prepare, Preview, Device… is shown."
-msgstr ""
+msgstr "包含「準備」、「預覽」、「裝置」…的分頁列顯示的位置。"
 
 msgid "Use window buttons on left side"
 msgstr "將視窗按鈕置於左側"
@@ -12138,26 +12766,33 @@ msgstr "在有兩張顯示卡的電腦上，使用獨立顯示卡而非負責顯
 msgid "Features"
 msgstr "功能"
 
+# AI Translated
 msgid "Split an object with floating parts"
-msgstr ""
+msgstr "拆分帶有懸空零件的物件"
 
+# AI Translated
 msgid "Ask each time"
-msgstr ""
+msgstr "每次詢問"
 
+# AI Translated
 msgid "Keep the parts at their height"
-msgstr ""
+msgstr "保持零件的高度"
 
+# AI Translated
 msgid "Drop the parts on the plate"
-msgstr ""
+msgstr "將零件落到列印板上"
 
+# AI Translated
 msgid "What to do when an object split to objects has parts above the plate."
-msgstr ""
+msgstr "拆分為物件後，若有零件懸在列印板上方時的處理方式。"
 
+# AI Translated
 msgid "Show the plate name"
-msgstr ""
+msgstr "顯示列印板名稱"
 
+# AI Translated
 msgid "Show the name of each plate above it, with the button to rename it."
-msgstr ""
+msgstr "在每個列印板上方顯示其名稱，以及重新命名按鈕。"
 
 msgid "Multi device management"
 msgstr "多臺裝置管理"
@@ -12174,30 +12809,37 @@ msgstr "CAD 功能（實驗性）"
 msgid "With this option enabled, the Design tab is shown, where models can be built and edited parametrically. This feature is experimental and still under development."
 msgstr "啟用此選項後會顯示「設計」分頁，可在其中以參數化方式建立與編輯模型。此功能為實驗性質，仍在開發中。"
 
+# AI Translated
 msgid "AI features"
-msgstr ""
+msgstr "AI 功能"
 
+# AI Translated
 msgid "MCP server"
-msgstr ""
+msgstr "MCP 伺服器"
 
+# AI Translated
 msgid "Run a local server that AI agents connect to through the Model Context Protocol (MCP)."
-msgstr ""
+msgstr "執行一個本機伺服器，供 AI 代理程式透過模型上下文協定 (MCP) 連線。"
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: turning the MCP server off ends the connection of the agents that use it."
-msgstr ""
+msgstr "%1%：關閉 MCP 伺服器會中斷使用它的代理程式的連線。"
 
+# AI Translated
 msgid "Server port"
-msgstr ""
+msgstr "伺服器連接埠"
 
+# AI Translated
 msgid "Local port of the MCP server."
-msgstr ""
+msgstr "MCP 伺服器的本機連接埠。"
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: changing the port moves the MCP server the agents connect to."
-msgstr ""
+msgstr "%1%：變更連接埠會改變代理程式所連線的 MCP 伺服器位置。"
 
 msgid "Load behavior"
 msgstr "載入方式"
@@ -12379,10 +13021,11 @@ msgstr "位元"
 msgid "Associate files to OrcaSlicer"
 msgstr "將檔案關聯到 APslicer"
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: a file association is a setting of Windows."
-msgstr ""
+msgstr "%1%：檔案關聯是 Windows 的設定。"
 
 msgid "Associate 3MF files to OrcaSlicer"
 msgstr "將 3MF 檔案關聯到 APslicer"
@@ -12444,10 +13087,11 @@ msgstr "移除混合溫度限制"
 msgid "With this option enabled, you can print materials with a large temperature difference together."
 msgstr "啟用此選項後，您可以同時列印溫度差異較大的材料。"
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: turning it on asks to confirm a warning first."
-msgstr ""
+msgstr "%1%：開啟它需要先確認一則警告。"
 
 # AI Translated
 msgid "Remember last print action"
@@ -12475,15 +13119,19 @@ msgstr ""
 "其他任何值則一律以該檢視類型開啟。\n"
 "之後您仍可在預覽中切換檢視類型。"
 
+# AI Translated
 msgid "Simplify preview while dragging"
-msgstr ""
+msgstr "拖曳時簡化預覽"
 
+# AI Translated
 msgid "Solid model"
-msgstr ""
+msgstr "實體模型"
 
+# AI Translated
 msgid "Shell only"
-msgstr ""
+msgstr "僅外殼"
 
+# AI Translated
 msgid ""
 "What the sliced preview draws while you drag the camera or a preview slider, or zoom with the mouse wheel, so that large prints stay responsive. The full toolpaths are restored as soon as you let go.\n"
 "Off: the full toolpaths.\n"
@@ -12491,13 +13139,20 @@ msgid ""
 "Shell only: every layer without its sparse infill, internal solid infill, internal bridges and gap fill, which lie under the walls and skins. Walls, top and bottom surfaces, bridges, supports and the prime tower are drawn whole, so the print looks the same from outside.\n"
 "The bottom and top layers of the visible range are always drawn whole; a layer with no infill of its own, as with infill combination, takes the layers down to the nearest one with infill along."
 msgstr ""
+"拖曳視角或預覽滑桿、或用滑鼠滾輪縮放時，已切片預覽的顯示方式，使大型列印保持流暢。放開後立即恢復完整的工具路徑。\n"
+"關閉：完整的工具路徑。\n"
+"實體模型：已切片的物件和換料塔以目前檢視的顏色顯示為實體形狀，並裁切到可見的層範圍，其底層和頂層以及支撐顯示為工具路徑。負體積不會被挖除。逐件列印或在輸送帶列印裝置上的列印仍顯示完整的工具路徑。\n"
+"僅外殼：每一層都不顯示稀疏填充、內部實心填充、內部橋接和縫隙填充，這些都位於牆和表皮之下。牆、頂面和底面、橋接、支撐和換料塔完整顯示，因此從外部看列印效果不變。\n"
+"可見範圍的底層和頂層始終完整顯示；沒有自身填充的層（如使用填充合併時）會連同下方各層一直顯示到最近的有填充的層。"
 
+# AI Translated
 msgid "Warn when the preview renders slowly"
-msgstr ""
+msgstr "預覽渲染緩慢時發出警告"
 
+# AI Translated
 #. TRN "Shell only" and "Solid model" are values of "Simplify preview while dragging" above; keep them as translated there.
 msgid "Show a notification when the sliced preview draws slower than 15 frames per second for 5 seconds while you drag it. It suggests Shell only, or Solid model when Shell only is already on or would not help."
-msgstr ""
+msgstr "拖曳已切片預覽時，如果連續 5 秒低於每秒 15 幀，則顯示通知。通知會建議使用「僅外殼」；如果已開啟「僅外殼」或其無效，則建議使用「實體模型」。"
 
 # AI Translated
 msgid "Dim lower layers"
@@ -12677,44 +13332,57 @@ msgstr "滑鼠右鍵拖曳"
 msgid "Set the action that dragging the right mouse button should perform."
 msgstr "設定拖曳滑鼠右鍵時應執行的動作。"
 
+# AI Translated
 msgid "Colours"
-msgstr ""
+msgstr "顏色"
 
+# AI Translated
 msgid "Main colour"
-msgstr ""
+msgstr "主色"
 
+# AI Translated
 msgid "Colour of the buttons, highlights and icons, for example #E8590C (orange), #7C3AED (purple) or #16A34A (green). Leave empty for the default colour."
-msgstr ""
+msgstr "按鈕、醒目提示和圖示的顏色，例如 #E8590C（橙色）、#7C3AED（紫色）或 #16A34A（綠色）。留空則使用預設顏色。"
 
+# AI Translated
 msgid "Plate colour"
-msgstr ""
+msgstr "列印板顏色"
 
+# AI Translated
 msgid "Colour of the print plate in the 3D view, for example #3A3A3A. Leave empty for the default colour."
-msgstr ""
+msgstr "3D 檢視中列印板的顏色，例如 #3A3A3A。留空則使用預設顏色。"
 
+# AI Translated
 msgid "Text colour"
-msgstr ""
+msgstr "文字顏色"
 
+# AI Translated
 msgid "Colour of the text in the windows and panels, for example #1E1E1E. Leave empty for the default colour."
-msgstr ""
+msgstr "視窗和面板中文字的顏色，例如 #1E1E1E。留空則使用預設顏色。"
 
+# AI Translated
 msgid "Background colour"
-msgstr ""
+msgstr "背景顏色"
 
+# AI Translated
 msgid "Colour of the background of the windows and panels, for example #FAF7F2. Leave empty for the default colour."
-msgstr ""
+msgstr "視窗和面板背景的顏色，例如 #FAF7F2。留空則使用預設顏色。"
 
+# AI Translated
 msgid "Background around the plate"
-msgstr ""
+msgstr "列印板周圍的背景"
 
+# AI Translated
 msgid "Colour of the 3D view around the plate. Leave empty to follow the background colour."
-msgstr ""
+msgstr "3D 檢視中列印板周圍區域的顏色。留空則跟隨背景顏色。"
 
+# AI Translated
 msgid "Plate takes the colour of the first filament"
-msgstr ""
+msgstr "列印板使用第一個線材的顏色"
 
+# AI Translated
 msgid "The plate in the 3D view takes the colour of the first filament. Useful with multicolour printers."
-msgstr ""
+msgstr "3D 檢視中的列印板使用第一個線材的顏色。適用於多色列印裝置。"
 
 msgid "General"
 msgstr "一般"
@@ -12802,11 +13470,13 @@ msgstr ""
 "在擬真視圖中，讓預覽中的工具路徑呈現亮面塑膠的高光。\n"
 "關閉時，半透明線材為霧面，不透明線材則維持一般視圖的高光。"
 
+# AI Translated
 msgid "Persistent"
-msgstr ""
+msgstr "持續顯示"
 
+# AI Translated
 msgid "When Outline is enabled in the 3D canvas menu, outlines visible objects even when they are not selected."
-msgstr ""
+msgstr "在 3D 畫布選單中啟用「輪廓線」後，即使可見物件未被選取也顯示其輪廓線。"
 
 msgid "Anti-aliasing"
 msgstr "抗鋸齒"
@@ -12938,10 +13608,11 @@ msgstr "連線"
 msgid "Login region"
 msgstr "登入區域"
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: changing the login region signs out of the cloud account."
-msgstr ""
+msgstr "%1%：變更登入區域會登出雲端帳戶。"
 
 # AI Translated
 msgid "Stealth mode"
@@ -12999,10 +13670,11 @@ msgstr "Bambu 網路外掛程式"
 msgid "Enable Bambu network plug-in"
 msgstr "啟用 Bambu 網路外掛程式"
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: enabling the Bambu network plug-in downloads and installs it."
-msgstr ""
+msgstr "%1%：啟用 Bambu 網路外掛程式會下載並安裝它。"
 
 msgid "Network plug-in version"
 msgstr "網路外掛程式版本"
@@ -13010,10 +13682,11 @@ msgstr "網路外掛程式版本"
 msgid "Select the network plug-in version to use"
 msgstr "選擇要使用的網路外掛程式版本"
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: switching the version downloads or reloads the network plug-in."
-msgstr ""
+msgstr "%1%：切換版本會下載或重新載入網路外掛程式。"
 
 msgid "Skip AMS blacklist check"
 msgstr "跳過 AMS 黑名單檢查"
@@ -13090,200 +13763,246 @@ msgstr "除錯"
 msgid "trace"
 msgstr "追蹤"
 
+# AI Translated
 #. TRN %1% is a preference's key.
 #, boost-format
 msgid "%1% is a checkbox: give true or false."
-msgstr ""
+msgstr "%1% 是核取方塊：請提供 true 或 false。"
 
+# AI Translated
 #. TRN %1% is a preference's key, %2% the value a call gave it.
 #, boost-format
 msgid "%1% has no choice \"%2%\"."
-msgstr ""
+msgstr "%1% 沒有「%2%」選項。"
 
+# AI Translated
 #. TRN %1% is a preference's key.
 #, boost-format
 msgid "%1% takes a number."
-msgstr ""
+msgstr "%1% 需要一個數字。"
 
+# AI Translated
 #. TRN %1% is a preference's key.
 #, boost-format
 msgid "%1% takes a whole number."
-msgstr ""
+msgstr "%1% 需要一個整數。"
 
+# AI Translated
 #. TRN %1% is a preference's key, %2% and %3% the lowest and highest numbers it takes.
 #, boost-format
 msgid "%1% takes a number from %2% to %3%."
-msgstr ""
+msgstr "%1% 需要 %2% 到 %3% 之間的數字。"
 
+# AI Translated
 #. TRN %1% is a preference's key, %2% the lowest number it takes.
 #, boost-format
 msgid "%1% takes a number of at least %2%."
-msgstr ""
+msgstr "%1% 需要不小於 %2% 的數字。"
 
+# AI Translated
 #. TRN %1% is a preference's key, %2% the highest number it takes.
 #, boost-format
 msgid "%1% takes a number of at most %2%."
-msgstr ""
+msgstr "%1% 需要不大於 %2% 的數字。"
 
+# AI Translated
 #. TRN %1% is a preference's key.
 #, boost-format
 msgid "%1% takes a text."
-msgstr ""
+msgstr "%1% 需要一段文字。"
 
+# AI Translated
 #. TRN %1% is a preference's key, %2% the text a call gave it.
 #, boost-format
 msgid "%1% takes the absolute path of an existing folder, which \"%2%\" is not."
-msgstr ""
+msgstr "%1% 需要一個現有資料夾的絕對路徑，而「%2%」不是。"
 
+# AI Translated
 #. TRN %1% is the name of a setting a call asked for.
 #, boost-format
 msgid "%1% is not a setting of the Preferences dialog."
-msgstr ""
+msgstr "%1% 不是「偏好設定」對話框中的設定。"
 
+# AI Translated
 #. TRN %1% is the name of a setting that the Preferences dialog shows only in some cases.
 #, boost-format
 msgid "The Preferences dialog does not show %1% now."
-msgstr ""
+msgstr "「偏好設定」對話框目前不顯示 %1%。"
 
+# AI Translated
 #, boost-format
 msgid "\"%1%\" names several hidden presets. Use the preset's internal name."
-msgstr ""
+msgstr "「%1%」對應多個隱藏的預設。請使用預設的內部名稱。"
 
+# AI Translated
 #, boost-format
 msgid "\"%1%\" is not compatible with the selected printer."
-msgstr ""
+msgstr "「%1%」與所選列印裝置不相容。"
 
+# AI Translated
 #. TRN %1% is a preset name, %2% a filament slot number.
 #, boost-format
 msgid "The selector of filament slot %2% does not offer \"%1%\"."
-msgstr ""
+msgstr "線材槽位 %2% 的選擇器中沒有「%1%」。"
 
+# AI Translated
 #, boost-format
 msgid "The preset selector does not offer \"%1%\"."
-msgstr ""
+msgstr "預設選擇器中沒有「%1%」。"
 
+# AI Translated
 #, boost-format
 msgid "The name \"%1%\" is ambiguous in the selector of filament slot %2%. Use the preset's internal name."
-msgstr ""
+msgstr "名稱「%1%」在線材槽位 %2% 的選擇器中有歧義。請使用預設的內部名稱。"
 
+# AI Translated
 #, boost-format
 msgid "The name \"%1%\" is ambiguous in the preset selector. Use the preset's internal name."
-msgstr ""
+msgstr "名稱「%1%」在預設選擇器中有歧義。請使用預設的內部名稱。"
 
+# AI Translated
 msgid "The settings tab is not available."
-msgstr ""
+msgstr "設定分頁無法使用。"
 
+# AI Translated
 #. TRN %1% is the filament slot number asked for, %2% the last slot's number.
 #, boost-format
 msgid "Filament slot %1% does not exist (the slots are 1..%2%)"
-msgstr ""
+msgstr "線材槽位 %1% 不存在（槽位為 1..%2%）"
 
+# AI Translated
 msgid "The unsaved changes cannot be transferred: a printer's changes stay with it."
-msgstr ""
+msgstr "無法轉移未儲存的變更：列印裝置的變更只屬於該列印裝置。"
 
+# AI Translated
 #, boost-format
 msgid "The unsaved changes cannot be transferred: \"%1%\" is a filament of another type."
-msgstr ""
+msgstr "無法轉移未儲存的變更：「%1%」是另一種類型的線材。"
 
+# AI Translated
 #, boost-format
 msgid "Filament slot %1% is a mixed-color virtual slot, which has no filament preset of its own."
-msgstr ""
+msgstr "線材槽位 %1% 是混色虛擬槽位，沒有自己的線材預設。"
 
+# AI Translated
 #, boost-format
 msgid "Selecting \"%1%\" was cancelled."
-msgstr ""
+msgstr "已取消選擇「%1%」。"
 
+# AI Translated
 #. TRN %1% is the preset asked for, %2% the one that is selected.
 #, boost-format
 msgid "\"%2%\" was selected instead of \"%1%\"."
-msgstr ""
+msgstr "選取的是「%2%」，而不是「%1%」。"
 
+# AI Translated
 msgid ""
 "No presets were imported.\n"
 "Hint: Make sure you have added the corresponding printer before importing the configs."
 msgstr ""
+"未匯入任何預設。\n"
+"提示：在匯入設定之前，請確保已新增對應的列印裝置。"
 
 # AI Translated
 msgid "Sign in to sync presets."
 msgstr "請登入以同步預設。"
 
+# AI Translated
 msgid "Filament slots belong to a filament (FFF) project, not to a G-code file."
-msgstr ""
+msgstr "線材槽位屬於線材 (FFF) 專案，而不屬於 G-code 檔案。"
 
+# AI Translated
 msgid "No more filament slots can be added."
-msgstr ""
+msgstr "無法再新增線材槽位。"
 
+# AI Translated
 msgid "The only filament slot cannot be deleted."
-msgstr ""
+msgstr "唯一的線材槽位無法刪除。"
 
+# AI Translated
 msgid "Give the filaments and their ratios together, or neither for the dialog."
-msgstr ""
+msgstr "請同時提供線材及其比例，或都不提供以使用對話框。"
 
+# AI Translated
 msgid "No filament slot was added."
-msgstr ""
+msgstr "未新增線材槽位。"
 
+# AI Translated
 #. TRN %1% is the number of the last filament slot.
 #, boost-format
 msgid "Filament slot must be 1 to %1%."
-msgstr ""
+msgstr "線材槽位必須為 1 到 %1%。"
 
+# AI Translated
 #. TRN %1% is the number of the last filament slot.
 #, boost-format
 msgid "The slot to merge into must be 1 to %1%."
-msgstr ""
+msgstr "要合併到的槽位必須為 1 到 %1%。"
 
+# AI Translated
 msgid "A filament slot cannot be merged into itself."
-msgstr ""
+msgstr "線材槽位不能合併到自身。"
 
+# AI Translated
 #. TRN %1% is a filament slot number.
 #, boost-format
 msgid "Filament slot %1% is a mixed filament, which can be deleted but not merged."
-msgstr ""
+msgstr "線材槽位 %1% 是混合線材，可以刪除但不能合併。"
 
+# AI Translated
 msgid "With one physical filament the mixed filaments are hidden and cannot be deleted; add a filament slot first."
-msgstr ""
+msgstr "只有一種實體線材時，混合線材會被隱藏且無法刪除；請先新增線材槽位。"
 
+# AI Translated
 #, boost-format
 msgid "Deleting filament slot %1% shifts the tool numbers of the slots after it."
-msgstr ""
+msgstr "刪除線材槽位 %1% 會使其後各槽位的工具編號前移。"
 
+# AI Translated
 #. TRN %1% is a filament slot number, %2% the slot of the mixed filament that mixes it.
 #, boost-format
 msgid "Merging filament slot %1% into the mixed filament of slot %2% removes a filament that mixed filament mixes."
-msgstr ""
+msgstr "將線材槽位 %1% 合併到槽位 %2% 的混合線材中，會移除該混合線材所混合的一種線材。"
 
+# AI Translated
 #. TRN %1% is a filament slot number.
 #, boost-format
 msgid "Merging filament slot %1% was cancelled."
-msgstr ""
+msgstr "已取消合併線材槽位 %1%。"
 
+# AI Translated
 #. TRN %1% is a filament slot number.
 #, boost-format
 msgid "Deleting filament slot %1% was cancelled."
-msgstr ""
+msgstr "已取消刪除線材槽位 %1%。"
 
+# AI Translated
 msgid "The filament slot was not deleted."
-msgstr ""
+msgstr "線材槽位未被刪除。"
 
+# AI Translated
 #. TRN %1% is a filament slot number.
 #, boost-format
 msgid "Filament %1% is named twice: a mixed filament mixes each filament once."
-msgstr ""
+msgstr "線材 %1% 被指定了兩次：混合線材中每種線材只能混合一次。"
 
+# AI Translated
 msgid "A mixed filament mixes two filaments or more."
-msgstr ""
+msgstr "混合線材需混合兩種或更多線材。"
 
+# AI Translated
 #. TRN %1% is the filament slot asked for, %2% the number of the last filament that can be mixed.
 #, boost-format
 msgid "Filament %1% does not exist: the filaments that mix are 1 to %2%."
-msgstr ""
+msgstr "線材 %1% 不存在：可混合的線材為 1 到 %2%。"
 
 # AI Translated
 msgid "Cannot mix different filament types"
 msgstr "無法混合不同的線材類型"
 
+# AI Translated
 msgid "Give one ratio per filament, as percentages that add up to 100."
-msgstr ""
+msgstr "請為每種線材提供一個比例，以百分比表示，總和為 100。"
 
 msgid "No mixed filament was added."
 msgstr ""
