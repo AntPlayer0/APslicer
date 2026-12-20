@@ -13907,13 +13907,15 @@ msgstr "異なるフィラメントタイプは混合できません"
 msgid "Give one ratio per filament, as percentages that add up to 100."
 msgstr "フィラメントごとに比率を1つずつ、合計が 100 になるパーセントで指定してください。"
 
+# AI Translated
 msgid "No mixed filament was added."
-msgstr ""
+msgstr "混合フィラメントは追加されませんでした。"
 
+# AI Translated
 #. TRN %1% is a filament slot number.
 #, boost-format
 msgid "Filament slot %1% is not a mixed filament."
-msgstr ""
+msgstr "フィラメントスロット %1% は混合フィラメントではありません。"
 
 # AI Translated
 msgid "Connect a printer to synchronize the AMS filament list."
@@ -13941,87 +13943,110 @@ msgstr "プリンターのフィラメントがすべて不明なタイプです
 msgid "The currently connected printer on the device page is not %s. Please switch to %s before syncing."
 msgstr "デバイスページで現在接続されているプリンターは%sではありません。同期前に%sに切り替えてください。"
 
+# AI Translated
 msgid "Map takes a project with objects on a plate; with none, the filament list is overwritten."
-msgstr ""
+msgstr "マッピングにはプレート上にオブジェクトがあるプロジェクトが必要です。ない場合はフィラメントリストが上書きされます。"
 
 msgid "There are no compatible filaments, and sync is not performed."
 msgstr "適用できるフィラメントがありません、同期を行えません。"
 
+# AI Translated
 msgid "This printer has no print host. Set one in the printer's connection settings."
-msgstr ""
+msgstr "このプリンターにはプリントホストがありません。プリンターの接続設定で設定してください。"
 
+# AI Translated
 msgid "Not every plate is sliced and ready to print. Slice all plates first."
-msgstr ""
+msgstr "すべてのプレートがスライス済みで造形可能になっているわけではありません。先に全プレートをスライスしてください。"
 
+# AI Translated
 msgid "The plate is not sliced and ready to print. Slice it first."
-msgstr ""
+msgstr "このプレートはスライスされておらず、造形できません。先にスライスしてください。"
 
+# AI Translated
 msgid "For this printer the Print button offers no action on all plates. Name one plate."
-msgstr ""
+msgstr "このプリンターでは、「造形」ボタンに全プレートを対象とする操作はありません。プレートを1つ指定してください。"
 
+# AI Translated
 msgid "This printer's kind of print host has no connection test."
-msgstr ""
+msgstr "このプリンターの種類のプリントホストには接続テストがありません。"
 
+# AI Translated
 msgid "No printer is connected. Connect one on the Device tab."
-msgstr ""
+msgstr "プリンターが接続されていません。「デバイス」タブで接続してください。"
 
+# AI Translated
 #, boost-format
 msgid "The printer's state is %1%, in which its print cannot be paused."
-msgstr ""
+msgstr "プリンターの状態は %1% で、この状態では造形を一時停止できません。"
 
+# AI Translated
 #, boost-format
 msgid "The printer's state is %1%, in which no print is paused to resume."
-msgstr ""
+msgstr "プリンターの状態は %1% で、再開する一時停止中の造形はありません。"
 
+# AI Translated
 #, boost-format
 msgid "The printer's state is %1%, in which no print runs to stop."
-msgstr ""
+msgstr "プリンターの状態は %1% で、停止する造形はありません。"
 
+# AI Translated
 msgid "The printer does not support this command."
-msgstr ""
+msgstr "プリンターはこのコマンドに対応していません。"
 
+# AI Translated
 #, boost-format
 msgid "The command was not sent to the printer (error %1%)."
-msgstr ""
+msgstr "コマンドはプリンターに送信されませんでした（エラー %1%）。"
 
+# AI Translated
 msgid "A cut object keeps its number of instances."
-msgstr ""
+msgstr "カット済みのオブジェクトのインスタンス数は変更できません。"
 
+# AI Translated
 msgid "The project has unsaved changes."
-msgstr ""
+msgstr "プロジェクトに未保存の変更があります。"
 
+# AI Translated
 #. TRN %1% is a file's path inside a ZIP archive.
 #, boost-format
 msgid "The archive holds no model file %1%."
-msgstr ""
+msgstr "アーカイブにモデルファイル %1% がありません。"
 
+# AI Translated
 #. TRN %1% is a file's path.
 #, boost-format
 msgid "%1% could not be read as a ZIP archive."
-msgstr ""
+msgstr "%1% を ZIP アーカイブとして読み込めませんでした。"
 
+# AI Translated
 msgid "Nothing was imported."
-msgstr ""
+msgstr "何もインポートされませんでした。"
 
+# AI Translated
 msgid "A project is saved without G-code, so its file name cannot end in .gcode.3mf. Export the sliced file instead."
-msgstr ""
+msgstr "プロジェクトは G-code なしで保存されるため、ファイル名を .gcode.3mf で終わらせることはできません。代わりにスライス済みファイルをエクスポートしてください。"
 
+# AI Translated
 msgid "The project was not saved."
-msgstr ""
+msgstr "プロジェクトは保存されませんでした。"
 
+# AI Translated
 msgid "Make every instance of the object printable first."
-msgstr ""
+msgstr "先にオブジェクトのすべてのインスタンスを造形可能にしてください。"
 
+# AI Translated
 #. TRN %1% is an object's name.
 #, boost-format
 msgid "\"%1%\" has one instance, and an object keeps at least one."
-msgstr ""
+msgstr "「%1%」のインスタンスは1つだけで、オブジェクトには少なくとも1つ必要です。"
 
+# AI Translated
 msgid "The number of instances is a whole number from 1 to 1000."
-msgstr ""
+msgstr "インスタンス数は 1～1000 の整数です。"
 
+# AI Translated
 msgid "Close the gizmo that is editing the object first."
-msgstr ""
+msgstr "先にオブジェクトを編集中のギズモを閉じてください。"
 
 # AI Translated
 # Needs human review: Rewrote a person's translation: Top shell layers named トップ (camera/alignment sense) while its pair Bottom is 底面
@@ -14360,8 +14385,9 @@ msgctxt "IDEX/IQEX role"
 msgid "Span"
 msgstr "Span"
 
+# AI Translated
 msgid "Drives every sliced path. Always tool 1 — use Tool 1 Position above to choose which corner of the bed it occupies. It cannot be moved from the grid."
-msgstr ""
+msgstr "スライスしたすべてのパスを担当します。常にツール 1 です。上の「ツール 1 の位置」で、ベッドのどの角を使うかを選びます。グリッド上で移動することはできません。"
 
 # AI Translated
 msgid "Follows the Primary at the firmware level, printing the same paths offset into its own zone."
@@ -14563,23 +14589,28 @@ msgstr "未設定のノズルタイプがあります。同期前にすべての
 msgid "Sync extruder infomation"
 msgstr "押出機情報を同期"
 
+# AI Translated
 msgid "Delete this printer"
-msgstr ""
+msgstr "このプリンターを削除"
 
 msgid "Synchronize nozzle information and the number of AMS"
 msgstr "ノズル情報とAMS数を同期"
 
+# AI Translated
 msgid "+ Add"
-msgstr ""
+msgstr "+ 追加"
 
+# AI Translated
 msgid "Add another printer (brand and model)"
-msgstr ""
+msgstr "別のプリンターを追加（メーカーとモデル）"
 
+# AI Translated
 msgid "+ Create"
-msgstr ""
+msgstr "+ 作成"
 
+# AI Translated
 msgid "Create a custom printer (your own settings)"
-msgstr ""
+msgstr "カスタムプリンターを作成（独自の設定）"
 
 msgid "Click to edit preset"
 msgstr "プリセットを編集"
@@ -14611,11 +14642,13 @@ msgstr "最後のフィラメントを削除"
 msgid "Synchronize filament list from AMS"
 msgstr "AMSと素材を同期"
 
+# AI Translated
 msgid "+ More filaments"
-msgstr ""
+msgstr "+ フィラメント追加"
 
+# AI Translated
 msgid "Add other filaments (brands and types)"
-msgstr ""
+msgstr "他のフィラメントを追加（メーカーとタイプ）"
 
 msgid "Set filaments to use"
 msgstr "フィラメントを選択"
@@ -14646,8 +14679,9 @@ msgstr "プレート、オブジェクト、パーツを検索。"
 msgid "Pellets"
 msgstr "ペレット"
 
+# AI Translated
 msgid "The settings of this printer come from a single source (firmware or web search). Check the bed size, the first layer and the retraction before a long print."
-msgstr ""
+msgstr "このプリンターの設定は単一の情報源（ファームウェアまたは Web 検索）に基づいています。長時間の造形の前に、ベッドサイズ、1層目、リトラクションを確認してください。"
 
 # AI Translated
 msgid "Mixed filament has broken component references"
@@ -14663,8 +14697,9 @@ msgid "Remove %1% mixed filament?"
 msgid_plural "Remove all %1% mixed filaments?"
 msgstr[0] "%1% 個の混合フィラメントを削除しますか？"
 
+# AI Translated
 msgid "Removing this filament will shift the tool numbers of later filament slots. Check that the filament assignments still match your printer's physical tools. Continue?"
-msgstr ""
+msgstr "このフィラメントを削除すると、それ以降のフィラメントスロットのツール番号がずれます。フィラメントの割り当てがプリンターの実際のツールと一致しているか確認してください。続行しますか？"
 
 # AI Translated
 msgid "The target mixed filament uses this physical filament as a component. Merging will remove this physical filament and may invalidate the mixed filament. Continue?"
@@ -14891,8 +14926,9 @@ msgstr "プリンター情報を同期してプリセットを自動的に切り
 msgid "This project contains a model made in the Design tab and no other geometry. Enable \"CAD feature (experimental)\" in Preferences and restart to see and edit it; it is kept when the project is saved."
 msgstr "このプロジェクトには、デザインタブで作成されたモデルのみが含まれ、他のジオメトリはありません。表示して編集するには、設定で「CAD機能 (実験的)」を有効にして再起動してください。このモデルはプロジェクトの保存時に保持されます。"
 
+# AI Translated
 msgid "The invalid area has been removed, so please define it again using a valid polygon."
-msgstr ""
+msgstr "無効な領域は削除されました。有効な多角形で再定義してください。"
 
 msgid "Your object appears to be too large, do you want to scale it down to fit the print bed automatically?"
 msgstr "オブジェクトが大きすぎのようです、ベッドに合わせてスケールしますか？"
@@ -15019,9 +15055,10 @@ msgstr "無効なデータ"
 msgid "Slicing Canceled"
 msgstr "スライスを取消しました"
 
+# AI Translated
 #, boost-format
 msgid "Filament %1%: this print needs %2% g, but only %3% g are left on the spool."
-msgstr ""
+msgstr "フィラメント %1%：この造形には %2% g 必要ですが、スプールには %3% g しか残っていません。"
 
 # AI Translated
 #, c-format, boost-format
@@ -15288,9 +15325,10 @@ msgstr "プロジェクトとして開く"
 msgid "Import geometry only"
 msgstr "ジオメトリのみをインポート"
 
+# AI Translated
 #, boost-format
 msgid "This project was made for another printer (%1%): only the parts were loaded, your printer and settings are kept."
-msgstr ""
+msgstr "このプロジェクトは別のプリンター（%1%）用に作成されています。パーツのみ読み込み、お使いのプリンターと設定はそのままです。"
 
 msgid "Only one G-code file can be opened at a time."
 msgstr "G-codeファイルは一度に一つしか開けません。"
@@ -15403,10 +15441,13 @@ msgstr ""
 "オブジェクト順で造形：\n"
 "衝突を回避するため、自動レイアウトをお勧めします。"
 
+# AI Translated
 msgid ""
 "Arrange is not available when printing by object with a per-object skirt and Skirt minimum extrusion length is not zero.\n"
 "Please set Skirt minimum extrusion length to zero or change the print sequence or skirt type to use Arrange."
 msgstr ""
+"オブジェクトごとの造形でオブジェクトごとのスカートを使用し、「スカートの最小押出長さ」が 0 でない場合、「レイアウト」は使用できません。\n"
+"「レイアウト」を使用するには、「スカートの最小押出長さ」を 0 にするか、造形シーケンスまたはスカートのタイプを変更してください。"
 
 msgid "Send G-code"
 msgstr "G-codeを送信"
@@ -15524,10 +15565,11 @@ msgstr "三角形: %1% 個\n"
 msgid "Use \"Fix Model\" to repair the mesh."
 msgstr "メッシュを修復するには「モデルを修復」を使用してください。"
 
+# AI Translated
 #. TRN %1%: plate number, %2%: filament number, %3%: filament preset name, %4%: build plate type, such as "Textured PEI Plate"
 #, boost-format
 msgid "Plate %1%: filament %2% (%3%) has a bed temperature of 0 on the %4%. Filament presets use 0 for plates that do not suit the filament; if you did not set it on purpose, choose another plate."
-msgstr ""
+msgstr "プレート %1%：フィラメント %2%（%3%）の %4% でのベッド温度が 0 です。フィラメントプリセットでは、そのフィラメントに適さないプレートに 0 を使います。意図して設定したのでなければ、別のプレートを選択してください。"
 
 #, c-format, boost-format
 msgid "Plate %d: %s is not suggested for use printing filament %s (%s). If you still want to do this print job, please set this filament's bed temperature to a number that is not zero."
@@ -15644,11 +15686,13 @@ msgstr "ダウンロードフォルダを選択"
 msgid "Another OrcaSlicer window is serving agents. This window takes over when it closes."
 msgstr "Another APslicer window is serving agents. This window takes over when it closes."
 
+# AI Translated
 msgid "Not running"
-msgstr ""
+msgstr "停止中"
 
+# AI Translated
 msgid "The port must be between 1024 and 65535"
-msgstr ""
+msgstr "ポートは 1024～65535 にしてください"
 
 msgid "The agent connects to the open OrcaSlicer while the MCP server is on. The setup holds the access token, so don't share it."
 msgstr "The agent connects to the open APslicer while the MCP server is on. The setup holds the access token, so don't share it."
@@ -15656,37 +15700,47 @@ msgstr "The agent connects to the open APslicer while the MCP server is on. The 
 msgid "The agent starts this copy of OrcaSlicer when it isn't open, so set the agent up again after OrcaSlicer moves."
 msgstr "The agent starts this copy of APslicer when it isn't open, so set the agent up again after APslicer moves."
 
+# AI Translated
 msgid "Run the copied command in a terminal, then start a new Claude Code session."
-msgstr ""
+msgstr "コピーしたコマンドをターミナルで実行してから、新しい Claude Code セッションを開始してください。"
 
+# AI Translated
 msgid "Add the copied lines to config.toml in the .codex folder of your home folder, then start a new Codex session."
-msgstr ""
+msgstr "コピーした行をホームフォルダーの .codex フォルダーにある config.toml に追加してから、新しい Codex セッションを開始してください。"
 
+# AI Translated
 msgid "Add the copied setting to opencode.json in the .config/opencode folder of your home folder, then restart opencode."
-msgstr ""
+msgstr "コピーした設定をホームフォルダーの .config/opencode フォルダーにある opencode.json に追加してから、opencode を再起動してください。"
 
+# AI Translated
 msgid "Add the copied entry to cordis.patch.yml in the .dsh folder of your home folder, then restart DeepSeek Harness."
-msgstr ""
+msgstr "コピーしたエントリをホームフォルダーの .dsh フォルダーにある cordis.patch.yml に追加してから、DeepSeek Harness を再起動してください。"
 
+# AI Translated
 msgid "Other apps"
-msgstr ""
+msgstr "その他のアプリ"
 
+# AI Translated
 msgid "Add the copied settings to the app's MCP configuration file. For an app that can't connect over HTTP, choose stdio."
-msgstr ""
+msgstr "コピーした設定をアプリの MCP 構成ファイルに追加してください。HTTP で接続できないアプリの場合は stdio を選択してください。"
 
+# AI Translated
 #. TRN Preferences, after a setting that a command line option turned on until OrcaSlicer closes. The row
 #. shows the saved setting, which the option does not change.
 msgid "(on for this run by the command line)"
-msgstr ""
+msgstr "（今回の実行はコマンドラインでオン）"
 
+# AI Translated
 msgid "Unrestricted"
-msgstr ""
+msgstr "制限なし"
 
+# AI Translated
 msgid "Restricted"
-msgstr ""
+msgstr "制限あり"
 
+# AI Translated
 msgid "Change"
-msgstr ""
+msgstr "変更"
 
 #, c-format, boost-format
 msgid ""
@@ -15803,32 +15857,38 @@ msgstr "インチ"
 msgid "Let AI agents such as Claude Code and Codex open and slice models, change settings and take screenshots while OrcaSlicer is open. Only programs on this computer can connect."
 msgstr "Let AI agents such as Claude Code and Codex open and slice models, change settings and take screenshots while APslicer is open. Only programs on this computer can connect."
 
+# AI Translated
 msgid "Toolbar"
-msgstr ""
+msgstr "ツールバー"
 
 msgid "Customize"
 msgstr "カスタマイズ"
 
+# AI Translated
 msgid "Server address"
-msgstr ""
+msgstr "サーバーアドレス"
 
+# AI Translated
 msgid "The address agents connect to over HTTP, with the access token."
-msgstr ""
+msgstr "エージェントが HTTP で接続するアドレス（アクセストークン付き）です。"
 
+# AI Translated
 msgid "Connection type"
-msgstr ""
+msgstr "接続タイプ"
 
 msgid "How the agent you set up below connects to OrcaSlicer."
 msgstr "How the agent you set up below connects to APslicer."
 
+# AI Translated
 msgid "Add to an agent"
-msgstr ""
+msgstr "エージェントに追加"
 
 msgid "Copy the setup that connects the chosen agent to OrcaSlicer."
 msgstr "Copy the setup that connects the chosen agent to APslicer."
 
+# AI Translated
 msgid "Whether Python scripts are subject to the same permission checks as plugins, or bypass them."
-msgstr ""
+msgstr "Python スクリプトにプラグインと同じ権限チェックを適用するか、省略するかを指定します。"
 
 # AI Translated
 msgid "File associations for the Microsoft Store version are managed by Windows Settings."
@@ -15841,20 +15901,25 @@ msgstr "Windowsの既定のアプリ設定を開く"
 msgid "Associate web links to OrcaSlicer"
 msgstr "ウェブリンクをAPslicerに関連付け"
 
+# AI Translated
 msgid "The configured outline color is invalid."
-msgstr ""
+msgstr "設定されたアウトラインの色が無効です。"
 
+# AI Translated
 msgid "Persistent color"
-msgstr ""
+msgstr "常時表示の色"
 
+# AI Translated
 msgid "Choose the color of the persistent outlines of unselected objects."
-msgstr ""
+msgstr "選択していないオブジェクトに常に表示するアウトラインの色を選択します。"
 
+# AI Translated
 msgid "Selection color"
-msgstr ""
+msgstr "選択時の色"
 
+# AI Translated
 msgid "Choose the color of the outlines of selected objects."
-msgstr ""
+msgstr "選択したオブジェクトのアウトラインの色を選択します。"
 
 # AI Translated
 msgid "3D scene benchmark"
@@ -16114,8 +16179,9 @@ msgstr "フィラメント %d (混合)"
 msgid "%1% needs %2%, whose material will not be published."
 msgstr "%1%には%2%が必要ですが、その材料は公開されません。"
 
+# AI Translated
 msgid "To publish a mixed filament, publish every filament it uses."
-msgstr ""
+msgstr "混合フィラメントを公開するには、使用しているすべてのフィラメントを公開してください。"
 
 # AI Translated
 msgid "Publish anyway"
@@ -16145,23 +16211,28 @@ msgstr "完全公開"
 msgid "Embed the entire filament of this slot in the 3MF file"
 msgstr "このスロットのフィラメント全体を3MFファイルに埋め込みます"
 
+# AI Translated
 msgctxt "Publish"
 msgid "Color"
-msgstr ""
+msgstr "色"
 
+# AI Translated
 msgid "Publish this filament slot's color in the 3MF file"
-msgstr ""
+msgstr "このフィラメントスロットの色を 3MF ファイルで公開"
 
+# AI Translated
 msgctxt "Publish"
 msgid "Type"
-msgstr ""
+msgstr "タイプ"
 
+# AI Translated
 msgid "Publish this filament slot's material type in the 3MF file"
-msgstr ""
+msgstr "このフィラメントスロットの材料タイプを 3MF ファイルで公開"
 
+# AI Translated
 #, c-format, boost-format
 msgid "Slot %d uses \"%s\". Select that filament in the sidebar first to edit its settings."
-msgstr ""
+msgstr "スロット %d は「%s」を使用しています。設定を編集するには、先にサイドバーでそのフィラメントを選択してください。"
 
 # AI Translated
 msgid "Filter non-selected"
@@ -16223,10 +16294,13 @@ msgstr "プリセット\"%1%\"は既に存在し、現在のプリンターと�
 msgid "Please note that saving will overwrite the current preset."
 msgstr "注意：保存すると現在のプリセットが上書きされます。"
 
+# AI Translated
 msgid ""
 "Name is invalid;\n"
 "control characters are not allowed."
 msgstr ""
+"名前が無効です。\n"
+"制御文字は使用できません。"
 
 # AI Translated
 msgid "The name is a reserved system name."
@@ -17339,8 +17413,9 @@ msgstr "完全なプロファイル名"
 msgid "symbolic profile name"
 msgstr "シンボリック・プロファイル名"
 
+# AI Translated
 msgid "Layers and perimeters"
-msgstr ""
+msgstr "積層と外周"
 
 msgid "Walls"
 msgstr "壁面"
@@ -17359,8 +17434,9 @@ msgstr "壁と表面"
 msgid "Bridging"
 msgstr "ブリッジング"
 
+# AI Translated
 msgid "Skirt and brim"
-msgstr ""
+msgstr "スカートとブリム"
 
 msgid "Raft"
 msgstr "ラフト"
@@ -17374,8 +17450,9 @@ msgstr "サポートアイロン"
 msgid "Tree supports"
 msgstr "ツリーサポート"
 
+# AI Translated
 msgid "Speed definition"
-msgstr ""
+msgstr "速度の定義"
 
 msgid "First layer speed"
 msgstr "1層目の速度"
@@ -17389,8 +17466,9 @@ msgstr "オーバーハング速度"
 msgid "Set speed for external and internal bridges"
 msgstr "外部および内部ブリッジの速度を設定"
 
+# AI Translated
 msgid "Set volumetric speed for external and internal bridges"
-msgstr ""
+msgstr "外部および内部ブリッジの体積速度を設定"
 
 msgid "Travel speed"
 msgstr "移動速度"
@@ -17425,8 +17503,9 @@ msgstr "Z輪郭処理"
 msgid "Special mode"
 msgstr "特別モード"
 
+# AI Translated
 msgid "Output options"
-msgstr ""
+msgstr "出力オプション"
 
 msgid "G-code output"
 msgstr "G-code出力"
@@ -17459,8 +17538,9 @@ msgstr "よく使う"
 msgid "Custom filament print order is unavailable while the plate contains mixed-color filaments."
 msgstr "プレートに混合フィラメントが含まれている間は、フィラメント順序をカスタマイズできません。"
 
+# AI Translated
 msgid "Fuzzy Skin"
-msgstr ""
+msgstr "ファジー壁面"
 
 # AI Translated
 # Needs human review: Rewrote a person's translation: Misplaced the line-number placeholder and dropped the print-time-estimation consequence
@@ -17705,11 +17785,13 @@ msgstr "選択したプリンターは庫内温度の制御に対応していま
 msgid "Set nonzero volumetric speed coefficients before enabling adaptive volumetric speed."
 msgstr "アダプティブ体積速度を有効にする前に、「最大体積速度の多項式係数」を0以外の値に設定してください。"
 
+# AI Translated
 msgid "Select wipe tower Type 1 in the printer settings to use this setting."
-msgstr ""
+msgstr "この設定を使用するには、プリンター設定でワイプタワータイプ「タイプ1」を選択してください。"
 
+# AI Translated
 msgid "Select wipe tower Type 1 on a printer whose extruder holds more than one nozzle to use this setting."
-msgstr ""
+msgstr "この設定を使用するには、押出機に複数のノズルがあるプリンターでワイプタワータイプ「タイプ1」を選択してください。"
 
 # AI Translated
 msgid "Enable multitool ramming to edit this setting."
@@ -17893,8 +17975,9 @@ msgstr "積層ピッチの制限"
 msgid "Z-Hop"
 msgstr "Z-ホップ"
 
+# AI Translated
 msgid "Rarely used setting: switch to Expert mode to see it."
-msgstr ""
+msgstr "使用頻度の低い設定です。エキスパートモードに切り替えると表示されます。"
 
 # AI Translated
 msgid "Power loss recovery requires a Bambu Lab printer or the Marlin firmware G-code flavor."
@@ -18257,10 +18340,11 @@ msgctxt "Nozzle flow type"
 msgid "XHF"
 msgstr "XHF"
 
+# AI Translated
 #. TRN Printer settings extruder tab: the extruder's name, e.g. "Extruder 2", and its nozzle flow tag, e.g. "HF".
 #, c-format, boost-format
 msgid "%s: %s"
-msgstr ""
+msgstr "%s：%s"
 
 # AI Translated
 msgid "No modifications need to be copied."
@@ -18280,10 +18364,11 @@ msgstr "%sのパラメータを変更"
 msgid "Do you want to modify the following parameters of the %s to that of the %s?"
 msgstr "%sの以下のパラメータを%sの値に変更しますか？"
 
+# AI Translated
 #. TRN %1% is the extruder (or nozzle variant) the values are copied from, %2% the list of those they are copied to, as the switch names them, e.g. "T2 HF, T3 HF".
 #, boost-format
 msgid "Do you want to copy the following parameters of %1% to %2%?"
-msgstr ""
+msgstr "%1% の以下のパラメータを %2% にコピーしますか？"
 
 msgid "Click to reset current value and attach to the global value."
 msgstr "現在値をデフォルト値に戻します。"
@@ -18438,14 +18523,17 @@ msgstr ""
 "\n"
 "変更したプリセットの値を破棄することも、変更した値を新しいプロジェクトに引き継ぐこともできます"
 
+# AI Translated
 msgid "Click the compare button to see the full value."
-msgstr ""
+msgstr "比較ボタンをクリックすると完全な値が表示されます。"
 
+# AI Translated
 msgid "Process settings"
-msgstr ""
+msgstr "プロセス設定"
 
+# AI Translated
 msgid "Compare the full values"
-msgstr ""
+msgstr "完全な値を比較"
 
 msgid "Others"
 msgstr "その他"
@@ -18818,122 +18906,159 @@ msgctxt "Printer vendor"
 msgid "Custom"
 msgstr "カスタム"
 
+# AI Translated
 msgid "All brands"
-msgstr ""
+msgstr "すべてのメーカー"
 
+# AI Translated
 msgid "Is your printer modified?"
-msgstr ""
+msgstr "プリンターを改造していますか？"
 
+# AI Translated
 msgid "For example another extruder, Klipper firmware, a levelling probe or another nozzle. APslicer then adapts the settings."
-msgstr ""
+msgstr "例：別の押出機、Klipper ファームウェア、レベリングプローブ、別のノズル。APslicer がそれに合わせて設定を調整します。"
 
+# AI Translated
 msgid "No, it is original"
-msgstr ""
+msgstr "いいえ、純正のままです"
 
+# AI Translated
 msgid "Yes, it is modified"
-msgstr ""
+msgstr "はい、改造しています"
 
+# AI Translated
 msgid "Direct drive: the motor sits on the print head. Bowden: the motor is on the frame and pushes the filament through a tube."
-msgstr ""
+msgstr "ダイレクトドライブ：モーターがプリントヘッドに付いています。ボーデン：モーターがフレームにあり、チューブを通してフィラメントを押し出します。"
 
+# AI Translated
 msgid "Original (unchanged)"
-msgstr ""
+msgstr "純正（変更なし）"
 
 # AI Translated
 msgid "Firmware"
 msgstr "ファームウェア"
 
+# AI Translated
 msgid "The program inside the printer's board. Klipper also needs a small computer (Raspberry Pi, Sonic Pad…)."
-msgstr ""
+msgstr "プリンターの基板内のプログラムです。Klipper には小型コンピューター（Raspberry Pi、Sonic Pad…）も必要です。"
 
+# AI Translated
 msgid "Levelling probe"
-msgstr ""
+msgstr "レベリングプローブ"
 
+# AI Translated
 msgid "A probe (BLTouch, CR Touch…) measures the bed before each print."
-msgstr ""
+msgstr "プローブ（BLTouch、CR Touch…）が毎回の造形前にベッドを測定します。"
 
+# AI Translated
 msgid "Added"
-msgstr ""
+msgstr "追加済み"
 
+# AI Translated
 msgid "Layer heights follow the nozzle: from 25 to 75 percent of its diameter."
-msgstr ""
+msgstr "積層ピッチはノズルに合わせます：直径の 25～75 パーセントです。"
 
+# AI Translated
 #. TRN %s are the step number and the number of steps
 #, c-format, boost-format
 msgid "Step %s of %s"
-msgstr ""
+msgstr "ステップ %s / %s"
 
+# AI Translated
 msgid "Details or exact reference (optional, for \"Other\"):"
-msgstr ""
+msgstr "詳細または正確な型番（任意、「その他」の場合）："
 
+# AI Translated
 msgid "Hotend (print head)"
-msgstr ""
+msgstr "ホットエンド（プリントヘッド）"
 
+# AI Translated
 msgid "The part that melts the filament. A high-flow hotend can print faster; its limit is set in the filament settings."
-msgstr ""
+msgstr "フィラメントを溶かす部品です。ハイフローのホットエンドはより速く造形できます。その上限はフィラメント設定で指定します。"
 
+# AI Translated
 msgid "Standard (V6, MK8…)"
-msgstr ""
+msgstr "標準（V6、MK8…）"
 
+# AI Translated
 msgid "High flow (Volcano, CHT, Rapido…)"
-msgstr ""
+msgstr "ハイフロー（Volcano、CHT、Rapido…）"
 
+# AI Translated
 msgid "Klipper start and end macros"
-msgstr ""
+msgstr "Klipper の開始・終了マクロ"
 
+# AI Translated
 msgid "Only for Klipper. Many profiles start with PRINT_START and end with PRINT_END. If your printer.cfg does not have these macros, the print cannot start: choose the universal start."
-msgstr ""
+msgstr "Klipper 専用です。多くのプロファイルは PRINT_START で始まり PRINT_END で終わります。printer.cfg にこれらのマクロがない場合は造形を開始できないため、汎用の開始を選択してください。"
 
+# AI Translated
 msgid "Do not change"
-msgstr ""
+msgstr "変更しない"
 
+# AI Translated
 msgid "My printer.cfg has PRINT_START and PRINT_END"
-msgstr ""
+msgstr "printer.cfg に PRINT_START と PRINT_END がある"
 
+# AI Translated
 msgid "I don't know / no macros: universal start"
-msgstr ""
+msgstr "わからない / マクロなし：汎用の開始"
 
+# AI Translated
 msgid "My macro has another name"
-msgstr ""
+msgstr "マクロの名前が違う"
 
+# AI Translated
 msgid "Frame and motion"
-msgstr ""
+msgstr "フレームと駆動系"
 
+# AI Translated
 msgid "For example linear rails, or a reinforced frame (Anet A8 to AM8, aluminium extrusions). Noted in the printer's notes; speeds are not raised automatically."
-msgstr ""
+msgstr "例：リニアレール、補強したフレーム（Anet A8 から AM8 へ、アルミフレーム）。プリンターのメモに記録されます。速度は自動では上がりません。"
 
+# AI Translated
 msgid "Linear rails"
-msgstr ""
+msgstr "リニアレール"
 
+# AI Translated
 msgid "Reinforced frame"
-msgstr ""
+msgstr "補強フレーム"
 
+# AI Translated
 msgid "Linear rails and reinforced frame"
-msgstr ""
+msgstr "リニアレールと補強フレーム"
 
+# AI Translated
 msgid "Added (BLTouch, CR Touch…)"
-msgstr ""
+msgstr "追加済み（BLTouch、CR Touch…）"
 
+# AI Translated
 msgid "Layer heights follow the nozzle: from 20 to 75 percent of its diameter."
-msgstr ""
+msgstr "積層ピッチはノズルに合わせます：直径の 20～75 パーセントです。"
 
+# AI Translated
 msgid "Start and end G-code"
-msgstr ""
+msgstr "開始・終了 G-code"
 
+# AI Translated
 msgid "The commands sent before and after each print. If you changed them on your printer, or if the print does not start, choose the universal start: it works on every firmware, without macros."
-msgstr ""
+msgstr "毎回の造形の前後に送るコマンドです。プリンター側で変更した場合や造形が始まらない場合は、汎用の開始を選択してください。マクロなしでどのファームウェアでも動作します。"
 
+# AI Translated
 msgid "Universal start and end (no macro needed)"
-msgstr ""
+msgstr "汎用の開始と終了（マクロ不要）"
 
+# AI Translated
 msgid "My own: I will paste them in Printer settings > Machine G-code"
-msgstr ""
+msgstr "独自のもの：「プリンター設定 > マシン G-code」に自分で貼り付けます"
 
+# AI Translated
 msgid "Anything else?"
-msgstr ""
+msgstr "ほかにありますか？"
 
+# AI Translated
 msgid "Optional: other modifications or exact part references. They are saved in the printer's notes."
-msgstr ""
+msgstr "任意：その他の改造や部品の正確な型番。プリンターのメモに保存されます。"
 
 # AI Translated
 msgid "Welcome to Orca Slicer"
@@ -19957,8 +20082,9 @@ msgstr "プライムタワーが除外エリアに近すぎます。印刷中に
 msgid "Prime tower is too close to the clumping detection area. There may be collisions when printing."
 msgstr "プライムタワーがクランピング検出エリアに近すぎます。印刷中に衝突が発生する可能性があります。"
 
+# AI Translated
 msgid "The extruder printable areas share no common area, so the prime tower cannot be printed.\n"
-msgstr ""
+msgstr "各押出機の造形可能領域に共通部分がないため、プライムタワーを造形できません。\n"
 
 # AI Translated
 # Needs human review: Unsettled glossary term (⚠) "Prime tower / Wipe tower": this entry uses "プライムタワー"; align it once the term is settled.
@@ -20000,10 +20126,11 @@ msgstr "プライムタワーを使用するには、全てのオブジェクト
 msgid "No extrusions under current settings."
 msgstr "現在の設定では造形しません。"
 
+# AI Translated
 #. TRN %1% is a comma-separated list of 1-based filament slots, %2% the configured tool count.
 #, boost-format
 msgid "The print uses filament slots past the configured tool count (used: %1%; configured: %2%). The generated G-code may use a tool the printer does not have."
-msgstr ""
+msgstr "この造形では、設定されたツール数を超えるフィラメントスロットを使用しています（使用：%1%、設定：%2%）。生成された G-code は、プリンターにないツールを使う可能性があります。"
 
 # AI Translated
 #. TRN %1% is the filament number as shown in the filament list, starting from 1.
@@ -20089,9 +20216,10 @@ msgstr "ベルトパージタワーが有効ですが、プロジェクトにパ
 msgid "The project contains multiple managed belt purge towers. Reload the plate or toggle the belt purge tower off and on to regenerate it."
 msgstr "プロジェクトに管理対象のベルトパージタワーが複数含まれています。プレートを再読み込みするか、ベルトパージタワーをオフにしてから再度オンにして再生成してください。"
 
+# AI Translated
 #. TRN "Precise Z height" is a print setting, "prime tower" the tower that purges the nozzle between filaments.
 msgid "Precise Z height is not applied: with the prime tower, objects of different heights that use variable layer height have to share their layers."
-msgstr ""
+msgstr "正確な Z 高さは適用されません。プライムタワーを使う場合、可変積層ピッチを使う高さの異なるオブジェクトは積層を共有する必要があります。"
 
 msgid "Enabling both precise Z height and the prime tower may cause slicing errors."
 msgstr "正確なZ高さとプライムタワーの両方を有効にするとスライスエラーが発生する可能性があります。"
@@ -20110,10 +20238,12 @@ msgstr "スパイラルモードで複数のオブジェクトを造形するに
 msgid "Spiral vase mode needs no sparse infill, one wall loop and no top shell layers, but the object %1% uses other values, so it will not print as a continuous spiral."
 msgstr "スパイラルモードにはスパース インフィルなし、壁面層数1、上面層数0が必要ですが、オブジェクト %1% の設定値はこれと異なるため、連続したスパイラルとして造形されません。"
 
+# AI Translated
+# Needs human review: check the Crossing / Non-crossing option labels match the multiline infill strategy choices
 #. TRN %1% is the object name.
 #, boost-format
 msgid "The sparse infill of the object %1% uses the Crossing strategy with more than 3 lines. Its walls overlap over a large area at every crossing, which can over-extrude there and make the nozzle scrape the infill. Use the Non-crossing strategy or fewer lines."
-msgstr ""
+msgstr "オブジェクト %1% のスパース インフィルは、3本を超える線で「交差」ストラテジーを使用しています。交差するたびに壁が広い範囲で重なるため、そこで過剰押出となり、ノズルがインフィルをこする可能性があります。「非交差」ストラテジーを使うか、線の数を減らしてください。"
 
 #, boost-format
 msgid "While the object %1% itself fits the build volume, it exceeds the maximum build volume height because of material shrinkage compensation."
@@ -20135,8 +20265,9 @@ msgstr "オブジェクト %1% がビルドボリュームの最大高さを超�
 msgid "Variable layer height is not supported with Organic supports."
 msgstr "可変積層ピッチはオーガニックサポートではサポートされていません。"
 
+# AI Translated
 msgid "The brim filament cannot be a mixed filament."
-msgstr ""
+msgstr "ブリムのフィラメントに混合フィラメントは使用できません。"
 
 # AI Translated
 # Needs human review: Unsettled glossary term (⚠) "Prime tower / Wipe tower": this entry uses "ワイプタワー"; align it once the term is settled.
@@ -20336,10 +20467,11 @@ msgstr "G-codeをエクスポート中"
 msgid "Generating G-code"
 msgstr "G-codeを生成"
 
+# AI Translated
 #. TRN %1% is the object name.
 #, boost-format
 msgid "The prime tower is printed at the height of a spiral vase height range of the object %1%. These layers will not print as a continuous spiral."
-msgstr ""
+msgstr "プライムタワーが、オブジェクト %1% のスパイラル高さ範囲の高さまで造形されます。これらの積層は連続したスパイラルとして造形されません。"
 
 # AI Translated
 #. TRN %1% is a file path.
@@ -20441,17 +20573,21 @@ msgstr "カスタムベッドテクスチャ"
 msgid "Bed custom model"
 msgstr "カスタムベッドモデル"
 
+# AI Translated
 msgid "Printer asset plugins"
-msgstr ""
+msgstr "プリンターアセットプラグイン"
 
+# AI Translated
 msgid "Resource printer asset plugins whose bed model or texture this printer uses."
-msgstr ""
+msgstr "このプリンターが使用するベッドモデルまたはテクスチャを提供する、プリンターアセットのリソースプラグインです。"
 
+# AI Translated
 msgid "Printer plugins used"
-msgstr ""
+msgstr "使用するプリンタープラグイン"
 
+# AI Translated
 msgid "Plugin capabilities referenced by this printer preset, stored as name;uuid;capability."
-msgstr ""
+msgstr "このプリンタープリセットが参照するプラグイン機能で、name;uuid;capability の形式で保存されます。"
 
 # AI Translated
 # Needs human review: Rewrote a person's translation: コーナーはみ出し (corner bulge) for elephant foot.
@@ -20724,8 +20860,9 @@ msgstr "底面の色塗り浸透層数"
 msgid "The number of layers, including the bottom surface layer, that take the color painted on a bottom surface. Set to 0 to use the bottom shell layers. A value larger than the bottom shell also colors the sparse infill above the painted area."
 msgstr "底面の層を含め、底面に塗った色が付く層の数です。0にすると、底面層数の値を使用します。底面層数より大きい値にすると、塗った領域の上にあるスパース インフィルにも色が付きます。"
 
+# AI Translated
 msgid "When enabled on a height range modifier, this Z band is printed in spiral vase mode (single continuous wall, no infill or top solid layers). Use with wall loops = 1 and zero infill. Global Spiral vase in print settings overrides this. Unlike global Spiral vase, there are no solid bottom layers inside the band: spiral slicing starts on the first layer of the modifier. Place solid floors and walls in the print settings below the band; the slicer adds top solid layers on the last normal layer before the band."
-msgstr ""
+msgstr "高さ範囲モディファイアで有効にすると、この Z 区間をスパイラルモード（1本の連続した壁、インフィルや上面ソリッド層なし）で造形します。壁面層数 = 1、インフィル 0 と組み合わせて使用してください。造形設定の全体の「スパイラル」がこの設定より優先されます。全体の「スパイラル」と異なり、区間内にソリッドの底面層はありません。スパイラルのスライスはモディファイアの最初の積層から始まります。ソリッドの床と壁は区間より下の造形設定で指定してください。区間の直前の通常の積層に、スライサーが上面ソリッド層を追加します。"
 
 msgid "Smooth Spiral"
 msgstr "スムーススパイラル"
@@ -21289,6 +21426,7 @@ msgstr "オーバーハングを造形時に速度を下げます。各角度の
 msgid "Slow down for curled perimeters"
 msgstr "カールした外周のスローダウン"
 
+# AI Translated
 #, no-c-format, no-boost-format
 msgid ""
 "Enable this option to slow down printing in areas where perimeters may have curled upwards.\n"
@@ -21306,19 +21444,38 @@ msgid ""
 "Note: When this option is enabled, overhang perimeters are treated like overhangs, meaning the overhang speed is applied even if the overhanging perimeter is part of a bridge.\n"
 "For example, when the perimeters are 100% overhanging, with no wall supporting them from underneath, the 75-87% overhang speed will be applied, limited by the bridge speed."
 msgstr ""
+"外周が上向きにカールしそうな部分で造形速度を落とすには、このオプションを有効にします。\n"
+"例えば Benchy の船首のような鋭い角のオーバーハングを造形するときに減速を加え、積層を重ねるごとに大きくなるカールを抑えます。\n"
+"\n"
+"プリンターの冷却が十分に強いか、造形速度が十分に遅く外周のカールが起きない場合を除き、通常はこのオプションをオンにすることをお勧めします。\n"
+"外側外周の速度が高い場合、造形速度の変化が大きくなり押出機が要求された流量の変化に追従できず、減速時に壁にアーティファクトが生じることがあります。\n"
+"このアーティファクトの主な原因は、PA の調整がわずかにずれていることで、特に PA のスムーズ時間が長い場合に起こりやすくなります。\n"
+"\n"
+"このオプションを有効にするときの推奨事項：\n"
+"1. 押出機が速度変化にすばやく反応するよう、Pressure Advance のスムーズ時間を 0.015 - 0.02 に下げます。\n"
+"2. 最低造形速度を上げて減速の幅を抑え、速い区間と遅い区間の差を小さくします。\n"
+"3. それでもアーティファクトが出る場合は、押出レートスムージング (ERS) を有効にして流量の変化をさらに滑らかにします。\n"
+"\n"
+"注：このオプションを有効にすると、オーバーハングした外周はオーバーハングとして扱われ、ブリッジの一部であってもオーバーハング速度が適用されます。\n"
+"例えば、外周が 100% オーバーハングしていて下から支える壁がない場合、75-87% のオーバーハング速度がブリッジ速度を上限として適用されます。"
 
+# AI Translated
 #, no-c-format, no-boost-format
 msgid ""
 "Speeds for walls that overhang the layer below, by how much of their line width overhangs. The speed blends from the wall speed at 10% to each speed in turn, and reaches each one at the top of its range.\n"
 "Above 87%, the last speed holds while \"Slow down for curled perimeters\" is on. Otherwise the speed blends into the external bridge speed at 100%.\n"
 "A percentage is taken of the outer wall speed for outer walls, and of the inner wall speed for inner walls. 0 keeps the wall speed at that point."
 msgstr ""
+"下の積層からはみ出す壁の速度で、線幅のどれだけがはみ出しているかで区分します。速度は 10% での壁の速度から各速度へ順に移り、各範囲の上限でその速度に達します。\n"
+"87% を超えると、「カールした外周のスローダウン」がオンの間は最後の速度を保ちます。オフの場合は 100% で外部ブリッジ速度へ移ります。\n"
+"パーセントは、外壁では外壁速度、内壁では内壁速度を基準に計算します。0 にするとその点で壁の速度を保ちます。"
 
 # AI Translated
 # Needs human review: Rewrote a person's translation: 或は for または.
 msgid "mm/s or %"
 msgstr "mm/s または %"
 
+# AI Translated
 msgid ""
 "Speed of the externally visible bridge extrusions.\n"
 "\n"
@@ -21326,12 +21483,21 @@ msgid ""
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and \"Max external volumetric speed\"."
 msgstr ""
+"外から見えるブリッジ押出の速度です。\n"
+"\n"
+"さらに「カールした外周のスローダウン」が無効の場合、支えが 13% 未満のオーバーハング壁も、ブリッジかオーバーハングかにかかわらずこの速度で造形されます。\n"
+"\n"
+"最終的な速度は、フィラメントの「最大体積速度」と「最大外部体積速度」で制限されます。"
 
+# AI Translated
 msgid ""
 "Speed of internal bridges. If the value is expressed as a percentage, it will be calculated based on the bridge_speed. Default value is 150%.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"内部ブリッジの速度です。パーセントで指定した場合は bridge_speed を基準に計算します。既定値は 150% です。\n"
+"\n"
+"最終的な速度は、フィラメントの「最大体積速度」で制限されます。"
 
 # AI Translated
 # Needs human review: Rewrote a person's translation: Ungrammatical.
@@ -21436,10 +21602,13 @@ msgstr "ブリムを結合"
 msgid "Combine multiple brims into one when they are close to each other. This can improve brim adhesion."
 msgstr "複数のブリムが互いに近接している場合に1つに結合します。ブリムの密着性を高められます。"
 
+# AI Translated
 msgid ""
 "Filament to print the brim.\n"
 "\"Default\" prints it with the first filament that prints the object on the first layer."
 msgstr ""
+"ブリムを造形するフィラメントです。\n"
+"「デフォルト」では、1層目でそのオブジェクトを造形する最初のフィラメントで造形します。"
 
 # AI Translated
 msgid "Only draw brim over the sharp edges of the model."
@@ -21461,11 +21630,15 @@ msgstr ""
 msgid "Brim ear detection radius"
 msgstr "ブリムイヤー検出半径"
 
+# AI Translated
 msgid ""
 "The direction change at a corner is measured over a window of this length along the outline.\n"
 "The window grows while the outline keeps curving, so a rounded corner counts as one corner once its whole turn is seen.\n"
 "0 to measure the angle at every vertex without smoothing."
 msgstr ""
+"角での向きの変化を、輪郭に沿ったこの長さの範囲で測定します。\n"
+"輪郭が曲がり続ける間は範囲が広がるため、丸い角は曲がり全体が見えた時点で1つの角として数えます。\n"
+"0 にすると、平滑化せずに各頂点で角度を測定します。"
 
 # AI Translated
 msgid "Brim ears outer only"
@@ -21921,20 +22094,28 @@ msgstr "内部ソリッドインフィルのラインパターン：「狭い内
 msgid "Line width of outer wall. If expressed as a %, it will be computed over the nozzle diameter."
 msgstr "外壁の線幅です。%で指定した場合、ノズル径に対して計算されます。"
 
+# AI Translated
 msgid ""
 "This is the printing speed for the outer walls of parts. These are generally printed slower than inner walls for higher quality.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and \"Max external volumetric speed\"."
 msgstr ""
+"パーツの外壁の造形速度です。品質を高めるため、通常は内壁より遅く造形します。\n"
+"\n"
+"最終的な速度は、フィラメントの「最大体積速度」と「最大外部体積速度」で制限されます。"
 
 msgid "Small perimeters"
 msgstr "小さな外周"
 
+# AI Translated
 msgid ""
 "This separate setting will affect the speed of perimeters having radius <= small_perimeter_threshold (usually holes). If expressed as percentage (for example: 80%) it will be calculated on the outer wall speed setting above.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and, on outer walls, \"Max external volumetric speed\"."
 msgstr ""
+"この個別設定は、半径 <= small_perimeter_threshold の外周（通常は穴）の速度に影響します。パーセント（例：80%）で指定した場合は、上の外壁速度の設定を基準に計算します。\n"
+"\n"
+"最終的な速度は、フィラメントの「最大体積速度」で、外壁ではさらに「最大外部体積速度」で制限されます。"
 
 msgid "Small perimeters threshold"
 msgstr "小さな外周のしきい値"
@@ -21947,11 +22128,15 @@ msgstr "小さな外周の長さのしきい値を設定します。デフォル
 msgid "Small support perimeters"
 msgstr "小さなサポート外周"
 
+# AI Translated
 msgid ""
 "Same as \"Small perimeters\", but for supports. This separate setting will affect the speed of support for areas <= `small_support_perimeter_threshold`. If expressed as a percentage (for example: 80%), it will be calculated on the support or support interface speed setting above.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"「小さな外周」と同じですが、サポート用です。この個別設定は、面積 <= `small_support_perimeter_threshold` のサポートの速度に影響します。パーセント（例：80%）で指定した場合は、上のサポートまたはサポート接触面の速度設定を基準に計算します。\n"
+"\n"
+"最終的な速度は、フィラメントの「最大体積速度」で制限されます。"
 
 # AI Translated
 msgid "Small support perimeters threshold"
@@ -21961,50 +22146,74 @@ msgstr "小さなサポート外周のしきい値"
 msgid "This sets the threshold for small support perimeter length. The default threshold is 0mm."
 msgstr "小さなサポート外周の長さのしきい値を設定します。デフォルトのしきい値は0mmです。"
 
+# AI Translated
 msgid "Volumetric speeds"
-msgstr ""
+msgstr "体積速度"
 
+# AI Translated
 msgid ""
 "Set the speed of each feature as a volumetric flow (mm³/s) instead of a linear speed (mm/s). Each line is then printed at its feature's flow divided by the line's cross section, so lines of different width or height extrude the same flow. A volumetric speed expressed as a percentage is calculated on the filament's \"Max volumetric speed\", which still limits every speed, as \"Max external volumetric speed\" does for the visible features.\n"
 "\n"
 "Small perimeter, overhang, ironing and travel speeds keep their own settings, applied over the resulting speeds. Calibration prints ignore this option."
 msgstr ""
+"各線種の速度を、直線速度 (mm/s) ではなく体積流量 (mm³/s) で設定します。各線は、線種の流量をその線の断面積で割った速度で造形されるため、幅や高さの異なる線でも同じ流量で押し出します。パーセントで指定した体積速度はフィラメントの「最大体積速度」を基準に計算され、この値は引き続きすべての速度を制限します。見える線種については「最大外部体積速度」も同様に制限します。\n"
+"\n"
+"小さな外周、オーバーハング、アイロン、移動の速度はそれぞれの設定を保ち、得られた速度に対して適用されます。キャリブレーション造形ではこのオプションは無視されます。"
 
+# AI Translated
 msgid ""
 "Volumetric flow of this feature when volumetric speeds are enabled. If expressed as a percentage, it is calculated on the filament's \"Max volumetric speed\".\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"体積速度が有効な場合のこの線種の体積流量です。パーセントで指定した場合は、フィラメントの「最大体積速度」を基準に計算します。\n"
+"\n"
+"最終的な速度は、フィラメントの「最大体積速度」で制限されます。"
 
+# AI Translated
 msgid ""
 "Volumetric flow of this feature when volumetric speeds are enabled. If expressed as a percentage, it is calculated on the filament's \"Max volumetric speed\".\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and, on outer walls, \"Max external volumetric speed\"."
 msgstr ""
+"体積速度が有効な場合のこの線種の体積流量です。パーセントで指定した場合は、フィラメントの「最大体積速度」を基準に計算します。\n"
+"\n"
+"最終的な速度は、フィラメントの「最大体積速度」で、外壁ではさらに「最大外部体積速度」で制限されます。"
 
+# AI Translated
 msgid ""
 "Volumetric flow of this feature when volumetric speeds are enabled. If expressed as a percentage, it is calculated on the filament's \"Max volumetric speed\".\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and \"Max external volumetric speed\"."
 msgstr ""
+"体積速度が有効な場合のこの線種の体積流量です。パーセントで指定した場合は、フィラメントの「最大体積速度」を基準に計算します。\n"
+"\n"
+"最終的な速度は、フィラメントの「最大体積速度」と「最大外部体積速度」で制限されます。"
 
+# AI Translated
 msgid ""
 "Volumetric flow of this feature when volumetric speeds are enabled. If expressed as a percentage, it is calculated on the filament's \"Max volumetric speed\".\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and, unless the surface is ironed, \"Max external volumetric speed\"."
 msgstr ""
+"体積速度が有効な場合のこの線種の体積流量です。パーセントで指定した場合は、フィラメントの「最大体積速度」を基準に計算します。\n"
+"\n"
+"最終的な速度は、フィラメントの「最大体積速度」で、表面をアイロンしない場合はさらに「最大外部体積速度」で制限されます。"
 
+# AI Translated
 msgid "First layer volumetric speed"
-msgstr ""
+msgstr "1層目の体積速度"
 
+# AI Translated
 msgid "mm³/s or %"
-msgstr ""
+msgstr "mm³/s または %"
 
 msgid "First layer infill"
 msgstr "1層目インフィル"
 
+# AI Translated
 msgid "First layer infill volumetric speed"
-msgstr ""
+msgstr "1層目インフィルの体積速度"
 
 # AI Translated
 msgid "Outer wall volumetric speed"

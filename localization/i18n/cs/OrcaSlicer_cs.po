@@ -1210,7 +1210,7 @@ msgstr "Rozdělit na části"
 # AI Translated
 #. TRN: Part assignments are the upper/lower cut groups changed by right-clicking parts.
 msgid "Reset the cutting plane, remove connectors, and clear part assignments."
-msgstr "Obnoví rovinu řezu, odstraní spojky a zruší přiřazení dílů."
+msgstr "Obnoví rovinu řezu, odstraní konektory a zruší přiřazení dílů."
 
 # AI Translated
 msgid "Reset Cut"
@@ -9641,7 +9641,7 @@ msgstr "Gesto myši ve 3D zobrazení nebo na prvku stránky"
 
 # AI Translated
 msgid "Load or save the open gizmo's SVG or texture file"
-msgstr "Načíst nebo uložit soubor SVG či textury otevřeného nástroje"
+msgstr "Načíst nebo uložit soubor SVG či textury otevřeného gizma"
 
 # AI Translated
 msgid "Answer a dialog"
@@ -9775,64 +9775,81 @@ msgstr "Změnit typ na zesilovač podpory"
 msgid "Change Type to Precise Seam"
 msgstr "Změnit typ na přesný šev"
 
+# AI Translated
 msgid "Change a part's type"
-msgstr ""
+msgstr "Změnit typ části"
 
+# AI Translated
 msgid "Set printable"
-msgstr ""
+msgstr "Nastavit tisknutelnost"
 
+# AI Translated
 msgid "Set Auto Drop"
-msgstr ""
+msgstr "Nastavit automatické položení"
 
+# AI Translated
 msgid "A cut needs its plane: give z or plane with keep, upper, lower or to_parts."
-msgstr ""
+msgstr "Řez potřebuje svou rovinu: zadejte z nebo plane s keep, upper, lower nebo to_parts."
 
+# AI Translated
 msgid "Laying an object on a face needs the face's direction: give normal with frame."
-msgstr ""
+msgstr "Položení objektu na plochu potřebuje směr plochy: zadejte normal s frame."
 
+# AI Translated
 msgid "List objects"
-msgstr ""
+msgstr "Vypsat objekty"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: different string (select objects vs select all objects); similarity is only surface
 msgid "Select objects"
-msgstr ""
+msgstr "Vybrat objekty"
 
+# AI Translated
 msgid "Select All Objects"
-msgstr ""
+msgstr "Vybrat všechny objekty"
 
+# AI Translated
 msgid "Move, rotate or scale an instance or a part"
-msgstr ""
+msgstr "Přesunout, otočit nebo změnit měřítko instance či dílu"
 
+# AI Translated
 msgid "Add a part or modifier to an object"
-msgstr ""
+msgstr "Přidat díl nebo modifikátor k objektu"
 
+# AI Translated
 msgid "Arrange objects or fill the bed"
-msgstr ""
+msgstr "Rozložit objekty nebo vyplnit podložku"
 
 # AI Translated
 msgid "Auto-Arrange"
 msgstr "Automaticky rozložit"
 
+# AI Translated
 msgid "Paint on an object"
-msgstr ""
+msgstr "Malovat na objekt"
 
 # AI Translated
 msgid "Mesh Boolean"
 msgstr "Booleovské operace se sítí"
 
+# AI Translated
 msgid "Lay on face"
-msgstr ""
+msgstr "Položit na plochu"
 
 msgid "Brim ears"
 msgstr "Ouška límce"
 
+# AI Translated
 msgid "Set height range modifiers"
-msgstr ""
+msgstr "Nastavit modifikátory rozsahu výšky"
 
+# AI Translated
 msgid "Set a variable layer height profile"
-msgstr ""
+msgstr "Nastavit profil proměnné výšky vrstvy"
 
+# AI Translated
 msgid "Generate a calibration test"
-msgstr ""
+msgstr "Vygenerovat kalibrační test"
 
 msgid "Max Volumetric Speed Calibration"
 msgstr "Kalibrace maximální objemové rychlosti"
@@ -9864,14 +9881,17 @@ msgstr "Kalibrace tlumení Input Shaping"
 msgid "VFA Calibration"
 msgstr "VFA kalibrace"
 
+# AI Translated
 msgid "Read a plate's settings"
-msgstr ""
+msgstr "Číst nastavení desky"
 
+# AI Translated
 msgid "Change a plate's settings"
-msgstr ""
+msgstr "Změnit nastavení desky"
 
+# AI Translated
 msgid "List plates"
-msgstr ""
+msgstr "Vypsat desky"
 
 # AI Translated
 msgid "Add Plate"
@@ -9897,58 +9917,74 @@ msgstr "Slicovat a zobrazit náhled"
 msgid "Slice & Export"
 msgstr "Slicovat a exportovat"
 
+# AI Translated
 msgid "Slice All Plates"
-msgstr ""
+msgstr "Slicovat všechny desky"
 
+# AI Translated
 msgid "Set custom G-code at a layer"
-msgstr ""
+msgstr "Nastavit vlastní G-code ve vrstvě"
 
+# AI Translated
 msgid "Get slice statistics"
-msgstr ""
+msgstr "Získat statistiky slicování"
 
+# AI Translated
 msgid "List plugins"
-msgstr ""
+msgstr "Vypsat pluginy"
 
 # AI Translated
 msgid "Install Local Plugin"
 msgstr "Nainstalovat místní plugin"
 
+# AI Translated
 msgid "Enable or disable a plugin"
-msgstr ""
+msgstr "Povolit nebo zakázat plugin"
 
+# AI Translated
 msgid "Reload a plugin"
-msgstr ""
+msgstr "Znovu načíst plugin"
 
+# AI Translated
 msgid "Uninstall a plugin"
-msgstr ""
+msgstr "Odinstalovat plugin"
 
 # AI Translated
 msgid "Refresh Plugins"
 msgstr "Obnovit pluginy"
 
+# AI Translated
 msgid "List presets"
-msgstr ""
+msgstr "Vypsat předvolby"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: different string (preset vs part); similarity is only surface
 msgid "Select a preset"
-msgstr ""
+msgstr "Vybrat předvolbu"
 
+# AI Translated
 msgid "Save a preset"
-msgstr ""
+msgstr "Uložit předvolbu"
 
+# AI Translated
 msgid "Delete a preset"
-msgstr ""
+msgstr "Smazat předvolbu"
 
+# AI Translated
 msgid "List settings"
-msgstr ""
+msgstr "Vypsat nastavení"
 
+# AI Translated
 msgid "List settings pages"
-msgstr ""
+msgstr "Vypsat stránky nastavení"
 
+# AI Translated
 msgid "Read settings"
-msgstr ""
+msgstr "Číst nastavení"
 
+# AI Translated
 msgid "Change settings"
-msgstr ""
+msgstr "Změnit nastavení"
 
 # AI Translated
 msgid "Mode: Simple"
@@ -9962,49 +9998,61 @@ msgstr "Režim: Pokročilý"
 msgid "Mode: Expert"
 msgstr "Režim: Expertní"
 
+# AI Translated
 msgid "Set the settings mode"
-msgstr ""
+msgstr "Nastavit režim nastavení"
 
 # AI Translated
 msgid "Toggle Developer Mode"
 msgstr "Přepnout vývojářský režim"
 
+# AI Translated
 msgid "List printer models"
-msgstr ""
+msgstr "Vypsat modely tiskáren"
 
+# AI Translated
 msgid "Install printer models"
-msgstr ""
+msgstr "Instalovat modely tiskáren"
 
+# AI Translated
 msgid "Uninstall printer models"
-msgstr ""
+msgstr "Odinstalovat modely tiskáren"
 
 msgid "Send G-code to printer host"
 msgstr "Odeslat G-code na hostitele tiskárny"
 
+# AI Translated
 msgid "Test the print host"
-msgstr ""
+msgstr "Otestovat tiskového hostitele"
 
+# AI Translated
 msgid "Printer status"
-msgstr ""
+msgstr "Stav tiskárny"
 
+# AI Translated
 msgid "Pause the print"
-msgstr ""
+msgstr "Pozastavit tisk"
 
+# AI Translated
 msgid "Resume the print"
-msgstr ""
+msgstr "Obnovit tisk"
 
+# AI Translated
 msgid "Stop the print"
-msgstr ""
+msgstr "Zastavit tisk"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: different command (open a project vs open as project)
 msgid "Open a project"
-msgstr ""
+msgstr "Otevřít projekt"
 
 # AI Translated
 msgid "Load Project"
 msgstr "Načíst projekt"
 
+# AI Translated
 msgid "Import models"
-msgstr ""
+msgstr "Importovat modely"
 
 # AI Translated
 msgid "Save Project As"
@@ -10040,48 +10088,61 @@ msgstr "Exportovat všechny objekty jako DRC"
 msgid "Export Toolpaths as OBJ"
 msgstr "Exportovat dráhy nástroje jako OBJ"
 
+# AI Translated
 msgid "Read the project's settings"
-msgstr ""
+msgstr "Číst nastavení projektu"
 
+# AI Translated
 msgid "Change the project's settings"
-msgstr ""
+msgstr "Změnit nastavení projektu"
 
+# AI Translated
 msgid "Take a screenshot"
-msgstr ""
+msgstr "Pořídit snímek obrazovky"
 
+# AI Translated
 msgid "Run a replay"
-msgstr ""
+msgstr "Spustit přehrávání"
 
+# AI Translated
 msgid "Export this session as a replay"
-msgstr ""
+msgstr "Exportovat tuto relaci jako přehrávání"
 
+# AI Translated
 msgid "Run a Python script"
-msgstr ""
+msgstr "Spustit skript Python"
 
+# AI Translated
 msgid "List the Python API"
-msgstr ""
+msgstr "Vypsat Python API"
 
+# AI Translated
 msgid "Describe a Python API entry"
-msgstr ""
+msgstr "Popsat položku Python API"
 
+# AI Translated
 msgid "Encode a recording"
-msgstr ""
+msgstr "Zakódovat nahrávku"
 
+# AI Translated
 msgid "The Design tab has no bed to fit the view to."
-msgstr ""
+msgstr "Karta Návrh nemá podložku, ke které by se dal pohled přizpůsobit."
 
+# AI Translated
 #. TRN %1% is the tab id the command was given, such as "preview".
 #, boost-format
 msgid "No tab has the id \"%1%\"."
-msgstr ""
+msgstr "Žádná karta nemá id \"%1%\"."
 
+# AI Translated
 #. TRN %1% is the id of the tab that could not be opened, such as "monitor".
 #, boost-format
 msgid "The \"%1%\" tab could not be opened."
-msgstr ""
+msgstr "Kartu \"%1%\" nelze otevřít."
 
+# AI Translated
 msgid "Set up the view"
-msgstr ""
+msgstr "Nastavit zobrazení"
 
 # AI Translated
 msgid "View: Top"
@@ -10143,377 +10204,478 @@ msgstr "Otevřít balík předvoleb"
 msgid "About OrcaSlicer"
 msgstr "O aplikaci APslicer"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: different command (open a window vs open a new window)
 msgid "Open a window"
-msgstr ""
+msgstr "Otevřít okno"
 
+# AI Translated
 msgid "List the windows"
-msgstr ""
+msgstr "Vypsat okna"
 
+# AI Translated
 msgid "Size, move or raise a window"
-msgstr ""
+msgstr "Změnit velikost, přesunout nebo zvýraznit okno"
 
+# AI Translated
 msgid "Python scripts"
-msgstr ""
+msgstr "Skripty Python"
 
+# AI Translated
 msgid "Python scripts are subject to the same permission checks as plugins: the scripts you run in the Run Script panel or with --run, and the ones AI agents send through the MCP server. When this option is on, they bypass the permission checks, which is useful for fully automated workflows."
-msgstr ""
+msgstr "Skripty Python podléhají stejným kontrolám oprávnění jako pluginy: skripty, které spouštíte v panelu Spustit skript nebo pomocí --run, i ty, které posílají agenti AI přes server MCP. Když je tato volba zapnutá, kontroly oprávnění obcházejí, což se hodí pro plně automatizované postupy."
 
+# AI Translated
 msgid "Run Python scripts unrestricted"
-msgstr ""
+msgstr "Spouštět skripty Python bez omezení"
 
 #. TRN Python scripts window. --unrestricted-scripts is a command line option: keep it as it is.
 msgid "OrcaSlicer was started with --unrestricted-scripts, so scripts run unrestricted until it closes, whatever this setting says."
 msgstr "APslicer was started with --unrestricted-scripts, so scripts run unrestricted until it closes, whatever this setting says."
 
+# AI Translated
 msgid "Small file"
-msgstr ""
+msgstr "Malý soubor"
 
 # AI Translated
 msgid "Balanced"
 msgstr "Vyvážená"
 
+# AI Translated
 msgid "High quality"
-msgstr ""
+msgstr "Vysoká kvalita"
 
+# AI Translated
 msgid "Most compatible"
-msgstr ""
+msgstr "Nejvyšší kompatibilita"
 
+# AI Translated
 msgid "Record"
-msgstr ""
+msgstr "Nahrávání"
 
+# AI Translated
 msgid "MJPEG in .mkv"
-msgstr ""
+msgstr "MJPEG v .mkv"
 
+# AI Translated
 msgid "Each frame is kept as a JPEG while you work, so recording stays light on the app."
-msgstr ""
+msgstr "Každý snímek se během práce uchovává jako JPEG, takže nahrávání aplikaci nezatěžuje."
 
+# AI Translated
 msgid "JPEG quality"
-msgstr ""
+msgstr "Kvalita JPEG"
 
+# AI Translated
 msgid "30 to 95. Higher is sharper and makes a larger file."
-msgstr ""
+msgstr "30 až 95. Vyšší hodnota je ostřejší a vytváří větší soubor."
 
+# AI Translated
 msgid "Highlight the pointer"
-msgstr ""
+msgstr "Zvýraznit ukazatel"
 
+# AI Translated
 msgid "A ring follows the pointer, and its clicks ripple."
-msgstr ""
+msgstr "Kroužek sleduje ukazatel a jeho kliknutí vytvářejí vlnky."
 
+# AI Translated
 msgid "Caption each step"
-msgstr ""
+msgstr "Popisovat každý krok"
 
+# AI Translated
 msgid "Names each step an agent or script takes, at the bottom."
-msgstr ""
+msgstr "Dole pojmenuje každý krok, který agent nebo skript provede."
 
+# AI Translated
 msgid "Encode to MP4"
-msgstr ""
+msgstr "Kódovat do MP4"
 
+# AI Translated
 msgid "When the recording ends, ffmpeg turns it into an MP4 that is easy to share."
-msgstr ""
+msgstr "Po skončení nahrávání ji ffmpeg převede na MP4, které se snadno sdílí."
 
+# AI Translated
 msgid "ffmpeg wasn't found, so recordings can't be encoded. Install ffmpeg with libx265 and libx264, or set ORCA_FFMPEG to one, then open this dialog again."
-msgstr ""
+msgstr "ffmpeg nebyl nalezen, takže nahrávky nelze zakódovat. Nainstalujte ffmpeg s libx265 a libx264 nebo na něj nastavte ORCA_FFMPEG a pak tento dialog otevřete znovu."
 
 msgid "Preset"
 msgstr "Předvolba"
 
+# AI Translated
 msgid "Codec"
-msgstr ""
+msgstr "Kodek"
 
+# AI Translated
 msgid "Profile"
-msgstr ""
+msgstr "Profil"
 
+# AI Translated
 msgid "Quality (CRF), lower is sharper"
-msgstr ""
+msgstr "Kvalita (CRF), nižší = ostřejší"
 
+# AI Translated
 msgid "Speed, slower is smaller"
-msgstr ""
+msgstr "Rychlost, pomalejší = menší"
 
+# AI Translated
 msgid "Keep the raw video file"
-msgstr ""
+msgstr "Ponechat nezpracovaný videosoubor"
 
+# AI Translated
 msgid "The .mkv stays beside the MP4; off, it is deleted once encoded."
-msgstr ""
+msgstr "Soubor .mkv zůstane vedle MP4; když je volba vypnutá, po zakódování se smaže."
 
+# AI Translated
 #, boost-format
 msgid "Uses %1%"
-msgstr ""
+msgstr "Používá %1%"
 
+# AI Translated
 msgid "Change..."
-msgstr ""
+msgstr "Změnit..."
 
+# AI Translated
 msgid "Use the default folder"
-msgstr ""
+msgstr "Použít výchozí složku"
 
+# AI Translated
 msgid "Recordings, their MP4s and screenshots are saved here."
-msgstr ""
+msgstr "Ukládají se sem nahrávky, jejich MP4 a snímky obrazovky."
 
+# AI Translated
 msgid "Save in"
-msgstr ""
+msgstr "Uložit do"
 
+# AI Translated
 msgid "Start recording"
-msgstr ""
+msgstr "Spustit nahrávání"
 
+# AI Translated
 msgid "Choose where recordings and screenshots are saved"
-msgstr ""
+msgstr "Vyberte, kam se ukládají nahrávky a snímky obrazovky"
 
+# AI Translated
 #. TRN %1% is a codec's name, such as H.265.
 #, boost-format
 msgid "%1% in .mp4"
-msgstr ""
+msgstr "%1% v .mp4"
 
+# AI Translated
 #. TRN Short label of the indicator the main window shows while a recording runs, as on a camera.
 msgid "REC"
-msgstr ""
+msgstr "REC"
 
+# AI Translated
 msgid "Recording. Click to stop."
-msgstr ""
+msgstr "Nahrávání. Kliknutím zastavíte."
 
+# AI Translated
 #. TRN The title of the one cell a new script starts with, which lists the objects of the project.
 msgid "List the objects"
-msgstr ""
+msgstr "Vypsat objekty"
 
 #. TRN A comment line of a new script in the Run Script panel. orca.host is the name of OrcaSlicer's Python API.
 msgid "Run Script runs Python with OrcaSlicer's tools and the orca.host API."
 msgstr "Run Script runs Python with APslicer's tools and the orca.host API."
 
+# AI Translated
 #. TRN A comment line of a new script. %1% is the cell marker "# %%", written as is; %2% and %3% are keys, such as
 #. Shift+Enter and Ctrl+Enter.
 #, boost-format
 msgid "A line that starts with %1% starts a cell. %2% runs the cell at the cursor, %3% all of them."
-msgstr ""
+msgstr "Řádek začínající %1% zahajuje buňku. %2% spustí buňku u kurzoru, %3% všechny buňky."
 
+# AI Translated
 #. TRN A button of the Run Script panel that starts a new script.
 msgctxt "Script"
 msgid "New"
-msgstr ""
+msgstr "Nový"
 
+# AI Translated
 msgid "Start a new script"
-msgstr ""
+msgstr "Začít nový skript"
 
+# AI Translated
 msgid "Open…"
-msgstr ""
+msgstr "Otevřít…"
 
+# AI Translated
 msgid "Open a Python script"
-msgstr ""
+msgstr "Otevřít skript Python"
 
+# AI Translated
 msgid "Recent scripts"
-msgstr ""
+msgstr "Nedávné skripty"
 
+# AI Translated
 msgid "No recent scripts"
-msgstr ""
+msgstr "Žádné nedávné skripty"
 
+# AI Translated
 msgid "Close script"
-msgstr ""
+msgstr "Zavřít skript"
 
+# AI Translated
 #. TRN %s is a key, such as Ctrl+S.
 #, c-format, boost-format
 msgid "Save the script (%s)"
-msgstr ""
+msgstr "Uložit skript (%s)"
 
+# AI Translated
 #. TRN %s is a key, such as Ctrl+Enter.
 #, c-format, boost-format
 msgid "Restart the session and run every cell (%s)"
-msgstr ""
+msgstr "Restartovat relaci a spustit všechny buňky (%s)"
 
+# AI Translated
 msgid "Run cell"
-msgstr ""
+msgstr "Spustit buňku"
 
+# AI Translated
 #. TRN %s is a key, such as Shift+Enter.
 #, c-format, boost-format
 msgid "Run the cell at the cursor (%s)"
-msgstr ""
+msgstr "Spustit buňku u kurzoru (%s)"
 
+# AI Translated
 msgid "Interrupt the code that runs now and the threads the session started"
-msgstr ""
+msgstr "Přerušit právě běžící kód a vlákna spuštěná relací"
 
+# AI Translated
 msgid "Restart session"
-msgstr ""
+msgstr "Restartovat relaci"
 
+# AI Translated
 msgid "End the session: its variables, imports and threads go"
-msgstr ""
+msgstr "Ukončit relaci: její proměnné, importy a vlákna zaniknou"
 
+# AI Translated
 msgid "Untitled script"
-msgstr ""
+msgstr "Skript bez názvu"
 
+# AI Translated
 #. TRN The first item of the Run Script panel's session line, before the number of cells run and of variables.
 msgid "Session"
-msgstr ""
+msgstr "Relace"
 
+# AI Translated
 msgid "No session yet"
-msgstr ""
+msgstr "Zatím žádná relace"
 
+# AI Translated
 msgid "Running"
-msgstr ""
+msgstr "Běží"
 
+# AI Translated
 msgid "Threads are running"
-msgstr ""
+msgstr "Běží vlákna"
 
+# AI Translated
 msgid "Ending the session…"
-msgstr ""
+msgstr "Ukončování relace…"
 
+# AI Translated
 #. TRN The first %s is the number of the cell that runs, the second how many cells the file has.
 #, c-format, boost-format
 msgid "Running cell %s of %s"
-msgstr ""
+msgstr "Probíhá buňka %s z %s"
 
+# AI Translated
 msgid "Running the file"
-msgstr ""
+msgstr "Spouštění souboru"
 
 msgid "Don't use OrcaSlicer until the script finishes."
 msgstr "Don't use APslicer until the script finishes."
 
+# AI Translated
 #. TRN The heading of the console's block for a cell; %s is its number.
 #, c-format, boost-format
 msgid "Cell %s"
-msgstr ""
+msgstr "Buňka %s"
 
+# AI Translated
 msgid "(no output)"
-msgstr ""
+msgstr "(žádný výstup)"
 
+# AI Translated
 #. TRN A link in the heading of Run all's block in the Run Script console: opens every cell's row to show its output.
 msgid "Expand all"
-msgstr ""
+msgstr "Rozbalit vše"
 
+# AI Translated
 #. TRN A link in the heading of Run all's block in the Run Script console: folds every cell's row to its heading.
 msgid "Collapse all"
-msgstr ""
+msgstr "Sbalit vše"
 
+# AI Translated
 #. TRN The + below the last line of the Run Script editor, which adds a "# %%" cell at the end of the script.
 msgid "Add a cell"
-msgstr ""
+msgstr "Přidat buňku"
 
+# AI Translated
 msgid "Add a cell at the end of the script"
-msgstr ""
+msgstr "Přidat buňku na konec skriptu"
 
+# AI Translated
 msgid "Python, run in the session"
-msgstr ""
+msgstr "Python, spuštěný v relaci"
 
 msgid "Clear"
 msgstr "Vymazat"
 
+# AI Translated
 msgid "Clear the console: the session and its variables stay"
-msgstr ""
+msgstr "Vymazat konzoli: relace a její proměnné zůstanou"
 
+# AI Translated
 #. TRN A menu of the Run Script panel: how the editor shows the script's cells, the parts that start with "# %%".
 msgid "Cells"
-msgstr ""
+msgstr "Buňky"
 
+# AI Translated
 msgid "How the editor shows the script's cells"
-msgstr ""
+msgstr "Jak editor zobrazuje buňky skriptu"
 
+# AI Translated
 #. TRN The heading of the Run Script panel's Cells menu, above its styles: Margin bars only, Dividers, Header bands...
 msgid "Show cells with"
-msgstr ""
+msgstr "Zobrazit buňky pomocí"
 
+# AI Translated
 #. TRN A style of the Run Script panel's Cells menu: only the coloured bar beside each cell's line numbers.
 msgid "Margin bars only"
-msgstr ""
+msgstr "Pouze pruhy na okraji"
 
+# AI Translated
 #. TRN A style of the Run Script panel's Cells menu: a line across the editor above each cell.
 msgid "Dividers"
-msgstr ""
+msgstr "Oddělovače"
 
+# AI Translated
 #. TRN A style of the Run Script panel's Cells menu: each cell's first line, "# %% title", drawn as a shaded band.
 msgid "Header bands"
-msgstr ""
+msgstr "Pruhy záhlaví"
 
+# AI Translated
 #. TRN A style of the Run Script panel's Cells menu: every other cell has a shaded background.
 msgid "Shaded cells"
-msgstr ""
+msgstr "Stínované buňky"
 
+# AI Translated
 msgid "Highlight the cell at the cursor"
-msgstr ""
+msgstr "Zvýraznit buňku u kurzoru"
 
+# AI Translated
 #. TRN For a screen reader: the divider between the Run Script panel's editor and its console, whose value is the
 #. editor's share of the panel's width.
 msgid "Width of the editor"
-msgstr ""
+msgstr "Šířka editoru"
 
+# AI Translated
 msgid "Drag to share the width between the editor and the console. Double-click to reset it."
-msgstr ""
+msgstr "Tažením rozdělíte šířku mezi editor a konzoli. Dvojklikem ji obnovíte."
 
+# AI Translated
 #. TRN The arrows on the divider between the Run Script panel's editor and console, and the strip a hidden side leaves at
 #. the panel's edge.
 msgid "Hide the editor"
-msgstr ""
+msgstr "Skrýt editor"
 
+# AI Translated
 msgid "Hide the console"
-msgstr ""
+msgstr "Skrýt konzoli"
 
+# AI Translated
 msgid "Show the editor"
-msgstr ""
+msgstr "Zobrazit editor"
 
+# AI Translated
 msgid "Show the console"
-msgstr ""
+msgstr "Zobrazit konzoli"
 
+# AI Translated
 #. TRN The strip a hidden console leaves at the Run Script panel's edge, while a script runs or after one ran.
 msgid "Show the console: a script is running"
-msgstr ""
+msgstr "Zobrazit konzoli: běží skript"
 
+# AI Translated
 msgid "Show the console: it has new output"
-msgstr ""
+msgstr "Zobrazit konzoli: má nový výstup"
 
+# AI Translated
 msgid "Show the console: the last run failed"
-msgstr ""
+msgstr "Zobrazit konzoli: poslední běh selhal"
 
+# AI Translated
 #. TRN The label of the strip a hidden console leaves at the Run Script panel's edge.
 msgid "Console"
-msgstr ""
+msgstr "Konzole"
 
+# AI Translated
 msgid "New script"
-msgstr ""
+msgstr "Nový skript"
 
+# AI Translated
 msgid "Open a script…"
-msgstr ""
+msgstr "Otevřít skript…"
 
+# AI Translated
 msgid "Open a script, or start a new one."
-msgstr ""
+msgstr "Otevřete skript, nebo začněte nový."
 
+# AI Translated
 msgid "Start a script"
-msgstr ""
+msgstr "Začít skript"
 
 #. TRN %s is the cell marker "# %%", written as is. orca.host is the name of OrcaSlicer's Python API.
 #, c-format, boost-format
 msgid "A Python script runs inside OrcaSlicer and can call every tool an AI agent can, plus the whole orca.host API. Split it into cells with %s and try one cell at a time."
 msgstr "A Python script runs inside APslicer and can call every tool an AI agent can, plus the whole orca.host API. Split it into cells with %s and try one cell at a time."
 
+# AI Translated
 #. TRN A line in the console of the Run Script panel, where Run all started a new session.
 msgid "Session restarted for Run all"
-msgstr ""
+msgstr "Relace restartována pro Spustit vše"
 
+# AI Translated
 #. TRN The session line of the Run Script panel: how many cells ran in the session.
 #, boost-format
 msgid "%1% cell run"
 msgid_plural "%1% cells run"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Spuštěna %1% buňka"
+msgstr[1] "Spuštěny %1% buňky"
+msgstr[2] "Spuštěno %1% buněk"
 
+# AI Translated
 #. TRN The session line of the Run Script panel: how many variables the session holds.
 #, boost-format
 msgid "%1% variable"
 msgid_plural "%1% variables"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "%1% proměnná"
+msgstr[1] "%1% proměnné"
+msgstr[2] "%1% proměnných"
 
+# AI Translated
 msgid ""
 "Save this script?\n"
 "If you don't, your changes are lost."
 msgstr ""
+"Uložit tento skript?\n"
+"Pokud ne, vaše změny budou ztraceny."
 
+# AI Translated
 msgid "Save the script"
-msgstr ""
+msgstr "Uložit skript"
 
+# AI Translated
 #. TRN %1% is a file name, %2% the text encoding it is in (such as cp1252), %3% why the text doesn't fit it.
 #, boost-format
 msgid "Can't save %1% in its encoding, %2%: %3%"
-msgstr ""
+msgstr "%1% nelze uložit v jeho kódování %2%: %3%"
 
+# AI Translated
 #, boost-format
 msgid "%1% can't be read as Python source: %2%"
-msgstr ""
+msgstr "%1% nelze načíst jako zdrojový kód Python: %2%"
 
 msgid "Scripts can't run while OrcaSlicer is starting or closing."
 msgstr "Scripts can't run while APslicer is starting or closing."
@@ -11212,8 +11374,9 @@ msgstr "Asistent (HMS)"
 msgid "Network plug-in v%s"
 msgstr "Síťový plugin v%s"
 
+# AI Translated
 msgid "Web interface"
-msgstr ""
+msgstr "Webové rozhraní"
 
 #, c-format, boost-format
 msgid "Network plug-in v%s (%s)"
@@ -11314,71 +11477,88 @@ msgstr "Desky jsou funkcí pro tisk z filamentu (FFF)."
 msgid "Open the 3D view first."
 msgstr "Nejprve otevřete 3D pohled."
 
+# AI Translated
 #. TRN %1% is why, in English.
 #, boost-format
 msgid "The recording was saved, but could not be encoded: %1%"
-msgstr ""
+msgstr "Nahrávka byla uložena, ale nepodařilo se ji zakódovat: %1%"
 
+# AI Translated
 msgid "Recording encoded"
-msgstr ""
+msgstr "Nahrávka zakódována"
 
+# AI Translated
 msgid "A recording is already running."
-msgstr ""
+msgstr "Nahrávání již probíhá."
 
+# AI Translated
 msgid "Recording cancelled."
-msgstr ""
+msgstr "Nahrávání bylo zrušeno."
 
+# AI Translated
 msgid "Recording saved. Encoding it to MP4..."
-msgstr ""
+msgstr "Nahrávka uložena. Kóduje se do MP4..."
 
+# AI Translated
 msgid "Recording saved"
-msgstr ""
+msgstr "Nahrávka uložena"
 
+# AI Translated
 #. TRN %1% is why, in English.
 #, boost-format
 msgid "The recording could not start: %1%"
-msgstr ""
+msgstr "Nahrávání nelze spustit: %1%"
 
+# AI Translated
 #. TRN "Stop Recording" is the command that ends the recording.
 msgid "Recording started. Stop Recording saves it."
-msgstr ""
+msgstr "Nahrávání spuštěno. Uloží jej příkaz Zastavit nahrávání."
 
+# AI Translated
 msgid "No recording is running."
-msgstr ""
+msgstr "Neprobíhá žádné nahrávání."
 
+# AI Translated
 #. TRN %1% is a comma-separated list of preset names.
 #, boost-format
 msgid "Imported presets: %1%."
-msgstr ""
+msgstr "Importované předvolby: %1%."
 
+# AI Translated
 #. TRN %1% is a comma-separated list of preset names.
 #, boost-format
 msgid "Replaced presets: %1%."
-msgstr ""
+msgstr "Nahrazené předvolby: %1%."
 
+# AI Translated
 #. TRN %1% is a comma-separated list of preset names.
 #, boost-format
 msgid "Kept the existing presets: %1%."
-msgstr ""
+msgstr "Ponechány stávající předvolby: %1%."
 
+# AI Translated
 msgid "Add a model to the plate first."
-msgstr ""
+msgstr "Nejprve přidejte na desku model."
 
+# AI Translated
 msgid "Nothing was published."
-msgstr ""
+msgstr "Nic nebylo publikováno."
 
+# AI Translated
 msgid "The SVG file could not be added."
-msgstr ""
+msgstr "Soubor SVG nelze přidat."
 
 # AI Translated
 msgid "Cannot add another plate (maximum reached)."
 msgstr "Další desku nelze přidat (bylo dosaženo maxima)."
 
+# AI Translated
 msgid "The configuration was not loaded."
-msgstr ""
+msgstr "Konfigurace nebyla načtena."
 
+# AI Translated
 msgid "Nothing was exported."
-msgstr ""
+msgstr "Nic nebylo exportováno."
 
 # AI Translated
 msgid "Developer mode enabled."
@@ -11388,16 +11568,19 @@ msgstr "Vývojářský režim zapnut."
 msgid "Developer mode disabled."
 msgstr "Vývojářský režim vypnut."
 
+# AI Translated
 #. TRN %1% is why, in English.
 #, boost-format
 msgid "The screenshot could not be taken: %1%"
-msgstr ""
+msgstr "Snímek obrazovky nelze pořídit: %1%"
 
+# AI Translated
 msgid "The screenshot could not be saved."
-msgstr ""
+msgstr "Snímek obrazovky nelze uložit."
 
+# AI Translated
 msgid "Screenshot saved"
-msgstr ""
+msgstr "Snímek obrazovky uložen"
 
 # AI Translated
 msgid "Select plugin package"
@@ -11407,8 +11590,9 @@ msgstr "Vyberte balíček pluginu"
 msgid "Plugin files (*.py;*.whl)|*.py;*.whl"
 msgstr "Soubory pluginů (*.py;*.whl)|*.py;*.whl"
 
+# AI Translated
 msgid "The plugin was not installed."
-msgstr ""
+msgstr "Plugin nebyl nainstalován."
 
 # AI Translated
 msgid "Unknown command."
@@ -11525,12 +11709,14 @@ msgstr "Úspěšně exportováno"
 msgid "Model file downloaded."
 msgstr "Soubor modelu stažen."
 
+# AI Translated
 #. TRN Links in the slow preview notification. "Shell only" and "Solid model" are options of "Simplify preview while dragging" in Preferences.
 msgid "Use Solid model"
-msgstr ""
+msgstr "Použít Plný model"
 
+# AI Translated
 msgid "Use Shell only"
-msgstr ""
+msgstr "Použít Pouze plášť"
 
 # AI Translated
 msgid "Pull"
@@ -11546,15 +11732,17 @@ msgstr "Pro tuto tiskárnu mohou být dostupné sdílené profily."
 msgid "Browse shared profiles"
 msgstr "Procházet sdílené profily"
 
+# AI Translated
 #. TRN %1% is the measured frame rate. "Solid model" is an option of "Simplify preview while dragging" in Preferences.
 #, boost-format
 msgid "The preview is rendering slowly (about %1% fps) while you move it. Solid model draws the objects as solid shapes while dragging so the view moves faster."
-msgstr ""
+msgstr "Náhled se při pohybu vykresluje pomalu (asi %1% fps). Plný model při tažení vykresluje objekty jako plné tvary, takže se pohled pohybuje rychleji."
 
+# AI Translated
 #. TRN %1% is the measured frame rate. "Shell only" is an option of "Simplify preview while dragging" in Preferences.
 #, boost-format
 msgid "The preview is rendering slowly (about %1% fps) while you move it. Shell only hides the infill while dragging so the view moves faster."
-msgstr ""
+msgstr "Náhled se při pohybu vykresluje pomalu (asi %1% fps). Pouze plášť při tažení skryje výplň, takže se pohled pohybuje rychleji."
 
 msgid "Serious warning:"
 msgstr "Vážné varování:"
@@ -11615,111 +11803,139 @@ msgstr ""
 msgid "Error loading shaders"
 msgstr "Chyba při načítání shaderů"
 
+# AI Translated
 #. TRN The OpenGL context could not be made current, so nothing can be drawn in the 3D view.
 msgid "OpenGL could not be activated for the 3D view, so it cannot be shown."
-msgstr ""
+msgstr "Pro 3D zobrazení nelze aktivovat OpenGL, proto jej nelze zobrazit."
 
+# AI Translated
 #. TRN %1% is the name of a graphics card or display adapter as Windows reports it, such as "Microsoft Basic Display Adapter".
 #, boost-format
 msgid "The window is on a display driven by \"%1%\"."
-msgstr ""
+msgstr "Okno je na displeji řízeném adaptérem „%1%“."
 
+# AI Translated
 msgid "Make sure the display adapter driving this window's display is enabled and its driver is installed and up to date."
-msgstr ""
+msgstr "Ujistěte se, že grafický adaptér, který řídí displej tohoto okna, je povolený a jeho ovladač je nainstalovaný a aktuální."
 
+# AI Translated
 msgid "If the computer has more than one graphics card, connecting the monitor to another one may help."
-msgstr ""
+msgstr "Pokud má počítač více grafických karet, může pomoci připojit monitor k jiné."
 
+# AI Translated
 msgid "If the problem remains, close any overlay or screen capture software and try again."
-msgstr ""
+msgstr "Pokud problém přetrvává, zavřete veškerý překryvný software nebo software pro záznam obrazovky a zkuste to znovu."
 
+# AI Translated
 msgid "The file was not written."
-msgstr ""
+msgstr "Soubor nebyl zapsán."
 
 msgid "Another export job is running."
 msgstr "Probíhá jiný exportní úkol."
 
+# AI Translated
 msgid "Slicing is in progress. Wait for it to finish and export again."
-msgstr ""
+msgstr "Probíhá slicování. Počkejte, až skončí, a exportujte znovu."
 
+# AI Translated
 msgid "The plate's slice ended with an error. Fix what it reports and slice again before exporting."
-msgstr ""
+msgstr "Slicování desky skončilo chybou. Opravte, co hlásí, a před exportem slicujte znovu."
 
+# AI Translated
 msgid "The plate is not sliced. Slice it first."
-msgstr ""
+msgstr "Deska není slicovaná. Nejprve ji slicujte."
 
+# AI Translated
 msgid "The export did not start."
-msgstr ""
+msgstr "Export se nespustil."
 
+# AI Translated
 msgid "The sliced file was not written. Slice first and check for slicing errors."
-msgstr ""
+msgstr "Slicovaný soubor nebyl zapsán. Nejprve slicujte a zkontrolujte chyby slicování."
 
+# AI Translated
 #. TRN %1% is a file format, as project_export names it: gcode, sliced_3mf, 3mf or toolpaths_obj.
 #, boost-format
 msgid "Only an STL or a DRC export takes objects, not %1%."
-msgstr ""
+msgstr "Objekty přijímá pouze export STL nebo DRC, ne %1%."
 
+# AI Translated
 #. TRN %1% is the object index asked for, %2% the index of the project's last object.
 #, boost-format
 msgid "Object %1% does not exist (the project has objects 0..%2%)"
-msgstr ""
+msgstr "Objekt %1% neexistuje (projekt obsahuje objekty 0..%2%)"
 
+# AI Translated
 msgid "The Preview shows no toolpaths. Slice the plate and show it in the Preview first."
-msgstr ""
+msgstr "Náhled nezobrazuje žádné dráhy nástroje. Nejprve slicujte desku a zobrazte ji v Náhledu."
 
+# AI Translated
 #, boost-format
 msgid "No printer vendor is called \"%1%\"."
-msgstr ""
+msgstr "Žádný výrobce tiskáren se nejmenuje \"%1%\"."
 
+# AI Translated
 msgid "The presets have unsaved changes, which reloading the presets would drop."
-msgstr ""
+msgstr "Předvolby mají neuložené změny, které by opětovné načtení předvoleb zahodilo."
 
+# AI Translated
 msgid "The printer profiles could not be installed, so the installed printers are as they were, but the presets' unsaved changes were discarded. Vendor profiles copied before the failure stay in the configuration folder."
-msgstr ""
+msgstr "Profily tiskáren nelze nainstalovat, takže nainstalované tiskárny zůstaly beze změny, ale neuložené změny předvoleb byly zahozeny. Profily výrobců zkopírované před selháním zůstávají v konfigurační složce."
 
+# AI Translated
 msgid "The printer profiles could not be installed, so the installed printers are as they were. Vendor profiles copied before the failure stay in the configuration folder."
-msgstr ""
+msgstr "Profily tiskáren nelze nainstalovat, takže nainstalované tiskárny zůstaly beze změny. Profily výrobců zkopírované před selháním zůstávají v konfigurační složce."
 
+# AI Translated
 #. TRN %1% is the error's own text.
 #, boost-format
 msgid "The installed printers were changed, but reloading the presets failed: %1%"
-msgstr ""
+msgstr "Nainstalované tiskárny byly změněny, ale opětovné načtení předvoleb selhalo: %1%"
 
+# AI Translated
 msgid "No printer profiles were found."
-msgstr ""
+msgstr "Nebyly nalezeny žádné profily tiskáren."
 
+# AI Translated
 msgid "Reading the printer profiles was cancelled."
-msgstr ""
+msgstr "Načítání profilů tiskáren bylo zrušeno."
 
+# AI Translated
 #, boost-format
 msgid "These printer vendors could not be loaded: %1%."
-msgstr ""
+msgstr "Tyto výrobce tiskáren nelze načíst: %1%."
 
+# AI Translated
 #. TRN %1% is the error's own text.
 #, boost-format
 msgid "The printer profiles could not be read: %1%"
-msgstr ""
+msgstr "Profily tiskáren nelze načíst: %1%"
 
+# AI Translated
 msgid "At least one printer model must stay installed."
-msgstr ""
+msgstr "Alespoň jeden model tiskárny musí zůstat nainstalovaný."
 
+# AI Translated
 #, boost-format
 msgid "No printer model is called \"%1%\"."
-msgstr ""
+msgstr "Žádný model tiskárny se nejmenuje \"%1%\"."
 
+# AI Translated
 #. TRN %1% is a printer vendor, %2% the printer model asked for.
 #, boost-format
 msgid "%1% has no printer model called \"%2%\"."
-msgstr ""
+msgstr "%1% nemá model tiskárny s názvem \"%2%\"."
 
+# AI Translated
 #, boost-format
 msgid "\"%1%\" is a printer model of several vendors: name its vendor."
-msgstr ""
+msgstr "\"%1%\" je model tiskárny více výrobců: uveďte jeho výrobce."
 
+# AI Translated
 #. TRN %1% is a printer model, %2% the nozzle asked for ("0.4").
 #, boost-format
 msgid "%1% has no nozzle \"%2%\"."
-msgstr ""
+msgstr "%1% nemá trysku \"%2%\"."
 
 msgid "The configuration package is changed in previous Config Guide"
 msgstr "Konfigurační balíček byl změněn v předchozím průvodci nastavením."
@@ -11727,85 +11943,108 @@ msgstr "Konfigurační balíček byl změněn v předchozím průvodci nastaven�
 msgid "Configuration package changed"
 msgstr "Balíček konfigurace byl změněn"
 
+# AI Translated
 msgid "The question about the unsaved changes was cancelled."
-msgstr ""
+msgstr "Dotaz na neuložené změny byl zrušen."
 
+# AI Translated
 msgid "The printer profiles could not be installed."
-msgstr ""
+msgstr "Profily tiskáren nelze nainstalovat."
 
+# AI Translated
 #, boost-format
 msgid "No system filament is of the vendor \"%1%\"."
-msgstr ""
+msgstr "Žádný systémový filament není od výrobce \"%1%\"."
 
+# AI Translated
 #. TRN %1% is a filament vendor ("Bambu Lab"), %2% a filament type ("PLA").
 #, boost-format
 msgid "No system filament of %1% of type %2% fits an installed printer."
-msgstr ""
+msgstr "Žádný systémový filament výrobce %1% typu %2% nevyhovuje nainstalované tiskárně."
 
+# AI Translated
 #, boost-format
 msgid "No installed printer fits the filament \"%1%\"."
-msgstr ""
+msgstr "Filamentu \"%1%\" nevyhovuje žádná nainstalovaná tiskárna."
 
+# AI Translated
 #, boost-format
 msgid "No system filament is called \"%1%\"."
-msgstr ""
+msgstr "Žádný systémový filament se nejmenuje \"%1%\"."
 
+# AI Translated
 #. TRN %1% is a filament slot's number, %2% the filament preset it uses.
 #, boost-format
 msgid "Filament slot %1% uses %2%."
-msgstr ""
+msgstr "Slot filamentu %1% používá %2%."
 
+# AI Translated
 msgid "Close the variable layer height editing first: the Cut gizmo does not open while it is on."
-msgstr ""
+msgstr "Nejprve zavřete úpravu proměnné výšky vrstvy: nástroj Řez se během ní neotevře."
 
+# AI Translated
 msgid "A cut object left as a single dowel connector cannot be cut: the Cut gizmo does not open on it."
-msgstr ""
+msgstr "Řezaný objekt, ze kterého zůstal jediný kolíkový konektor, nelze řezat: nástroj Řez se na něm neotevře."
 
+# AI Translated
 msgid "Painting on the model is for FFF printers only."
-msgstr ""
+msgstr "Malování na model je určeno pouze pro tiskárny FFF."
 
+# AI Translated
 msgid "Color Painting needs at least two filaments."
-msgstr ""
+msgstr "Malování barvou potřebuje alespoň dva filamenty."
 
+# AI Translated
 msgid "Select a single instance or a single part to paint in color."
-msgstr ""
+msgstr "Pro malování barvou vyberte jedinou instanci nebo jediný díl."
 
+# AI Translated
 msgid "Mesh Boolean needs an object of two parts or more."
-msgstr ""
+msgstr "Booleovské operace se sítí potřebují objekt ze dvou nebo více dílů."
 
+# AI Translated
 msgid "Select an object or a part to measure."
-msgstr ""
+msgstr "Vyberte objekt nebo díl k měření."
 
+# AI Translated
 msgid "Select a single instance of one object: the gizmo opens on one instance."
-msgstr ""
+msgstr "Vyberte jedinou instanci jednoho objektu: gizmo se otevírá na jedné instanci."
 
+# AI Translated
 #. TRN %1% is an object's name, %2% an instance's index.
 #, boost-format
 msgid "\"%1%\" has no instance %2%."
-msgstr ""
+msgstr "\"%1%\" nemá instanci %2%."
 
+# AI Translated
 msgid "The gizmo did not open."
-msgstr ""
+msgstr "Gizmo se neotevřelo."
 
+# AI Translated
 msgid "The object has cut connectors, which only the Cut gizmo cuts: cut it there."
-msgstr ""
+msgstr "Objekt má konektory řezu, které řeže jen nástroj Řez: řežte jej tam."
 
+# AI Translated
 msgid "The cut plane does not cross the object: all of it lies on one side of the plane."
-msgstr ""
+msgstr "Rovina řezu objekt neprotíná: celý leží na jedné straně roviny."
 
+# AI Translated
 msgid "The normal is zero: give the direction the face to lay on the bed points to."
-msgstr ""
+msgstr "Normála je nulová: zadejte směr, kterým míří plocha, jež se má položit na podložku."
 
+# AI Translated
 #. TRN %1% and %2% are the smallest and the largest radius of a brim ear, in mm.
 #, boost-format
 msgid "A brim ear's radius is from %1% to %2% mm."
-msgstr ""
+msgstr "Poloměr ouška límce je od %1% do %2% mm."
 
+# AI Translated
 msgid "The Brim Ears gizmo is not available."
-msgstr ""
+msgstr "Gizmo Ouška límce není k dispozici."
 
+# AI Translated
 msgid "Set brim ears"
-msgstr ""
+msgstr "Nastavit ouška límce"
 
 msgid ""
 "You are trying to delete an object which is a part of a cut object.\n"
@@ -11816,163 +12055,206 @@ msgstr ""
 "Tato akce naruší vztah řezu.\n"
 "Poté nemůže být konzistence modelu zaručena."
 
+# AI Translated
 msgid "The object list does not show this part, so it cannot be renamed."
-msgstr ""
+msgstr "Seznam objektů tento díl nezobrazuje, proto jej nelze přejmenovat."
 
 msgid "Unable to replace with more than one volume"
 msgstr "Nelze nahradit více než jedním objemem."
 
+# AI Translated
 msgid "Nothing is selected: name the objects, or select them first."
-msgstr ""
+msgstr "Nic není vybráno: uveďte objekty, nebo je nejprve vyberte."
 
+# AI Translated
 msgid "This does not act on what is selected: name its targets, or select them first."
-msgstr ""
+msgstr "Toto nepůsobí na výběr: uveďte jeho cíle, nebo je nejprve vyberte."
 
+# AI Translated
 msgid "This acts on one object or part at a time: name one, or select only one."
-msgstr ""
+msgstr "Toto působí vždy na jeden objekt nebo díl: uveďte jeden, nebo vyberte jen jeden."
 
+# AI Translated
 msgid "Close the open gizmo first: while it is open, Select All selects nothing."
-msgstr ""
+msgstr "Nejprve zavřete otevřené gizmo: dokud je otevřené, Vybrat vše nic nevybere."
 
+# AI Translated
 msgid "There are no objects to delete."
-msgstr ""
+msgstr "Nejsou žádné objekty ke smazání."
 
+# AI Translated
 msgid "Nothing was deleted."
-msgstr ""
+msgstr "Nic nebylo smazáno."
 
 msgid "The name cannot be empty."
 msgstr "Název nesmí být prázdný."
 
+# AI Translated
 #. TRN %1% is the characters a name cannot hold.
 #, boost-format
 msgid "Invalid name, the following characters are not allowed: %1%"
-msgstr ""
+msgstr "Neplatný název, následující znaky nejsou povoleny: %1%"
 
+# AI Translated
 msgid "Select one object or part first."
-msgstr ""
+msgstr "Nejprve vyberte jeden objekt nebo díl."
 
+# AI Translated
 #. TRN %1% is an object's name.
 #, boost-format
 msgid "\"%1%\" has one instance: there are no instances to separate."
-msgstr ""
+msgstr "\"%1%\" má jednu instanci: nejsou žádné instance k oddělení."
 
+# AI Translated
 #. TRN %1% is an object's or a part's name.
 #, boost-format
 msgid "\"%1%\" is one piece: its mesh has one shell, so it cannot be split."
-msgstr ""
+msgstr "\"%1%\" je jeden kus: jeho síť má jeden plášť, proto jej nelze rozdělit."
 
 msgid "The selected object couldn't be split."
 msgstr "Zvolený objekt nelze rozdělit."
 
+# AI Translated
 msgid "Object with floating parts was detected: disable Auto-Drop to preserve Z positioning?"
-msgstr ""
+msgstr "Byl zjištěn objekt s plovoucími díly: vypnout automatické položení, aby se zachovala poloha v ose Z?"
 
+# AI Translated
 #. TRN %1% is an object's name.
 #, boost-format
 msgid "\"%1%\" has several parts: select the part to split into parts."
-msgstr ""
+msgstr "\"%1%\" má více dílů: vyberte díl, který se má rozdělit na díly."
 
+# AI Translated
 msgid "Select two or more objects first."
-msgstr ""
+msgstr "Nejprve vyberte dva nebo více objektů."
 
+# AI Translated
 msgid "Cut objects can't be assembled."
-msgstr ""
+msgstr "Řezané objekty nelze sestavit."
 
+# AI Translated
 #. TRN "precise_seam" is a value of the command's type argument: keep it as it is.
 msgid "A subtype is a precise seam's: give it with the type precise_seam."
-msgstr ""
+msgstr "Podtyp patří přesnému švu: zadejte jej s typem precise_seam."
 
+# AI Translated
 msgid "Select a part first."
-msgstr ""
+msgstr "Nejprve vyberte díl."
 
+# AI Translated
 msgid "The parts kept their type: the object list refused the change."
-msgstr ""
+msgstr "Díly si ponechaly svůj typ: seznam objektů změnu odmítl."
 
+# AI Translated
 msgid "There are no objects to order."
-msgstr ""
+msgstr "Nejsou žádné objekty k seřazení."
 
+# AI Translated
 msgid "Cut objects can't be mirrored."
-msgstr ""
+msgstr "Řezané objekty nelze zrcadlit."
 
+# AI Translated
 msgid "Mirror takes one instance, or parts of one: select only one."
-msgstr ""
+msgstr "Zrcadlení pracuje s jednou instancí nebo díly jedné instance: vyberte jen jednu."
 
+# AI Translated
 msgid "Cut objects can't be scaled to fit the print volume."
-msgstr ""
+msgstr "Řezané objekty nelze přizpůsobit velikosti tiskového objemu."
 
+# AI Translated
 msgid "Scale to fit needs a rectangular or circular bed."
-msgstr ""
+msgstr "Přizpůsobení velikosti vyžaduje obdélníkovou nebo kruhovou podložku."
 
+# AI Translated
 msgid "Nothing to drop: it already rests on the bed."
-msgstr ""
+msgstr "Není co položit: objekt už leží na podložce."
 
+# AI Translated
 msgid "There are no objects to orient."
-msgstr ""
+msgstr "Nejsou žádné objekty k orientaci."
 
+# AI Translated
 #. TRN %1% is a plate index.
 #, boost-format
 msgid "Plate %1% has no objects to orient."
-msgstr ""
+msgstr "Deska %1% nemá žádné objekty k orientaci."
 
+# AI Translated
 msgid "Auto-Orient can turn none of these objects: they are not printable, or stand on a locked plate."
-msgstr ""
+msgstr "Automaticky orientovat nemůže otočit žádný z těchto objektů: nejsou tisknutelné nebo stojí na uzamčené desce."
 
+# AI Translated
 msgid "Deselect all objects to add a primitive object. To add a shape to the selected object, use its Add Part menu."
-msgstr ""
+msgstr "Chcete-li přidat primitivní objekt, zrušte výběr všech objektů. Chcete-li přidat tvar k vybranému objektu, použijte jeho nabídku Přidat díl."
 
+# AI Translated
 msgid "No object was added."
-msgstr ""
+msgstr "Nebyl přidán žádný objekt."
 
+# AI Translated
 msgid "There are no objects to repair."
-msgstr ""
+msgstr "Nejsou žádné objekty k opravě."
 
+# AI Translated
 msgid "Cloning was cancelled: the copies were taken back."
-msgstr ""
+msgstr "Klonování bylo zrušeno: kopie byly vráceny zpět."
 
+# AI Translated
 msgid "There are no objects to reload."
-msgstr ""
+msgstr "Nejsou žádné objekty k opětovnému načtení."
 
+# AI Translated
 msgid "Cut objects can't be reloaded from disk."
-msgstr ""
+msgstr "Řezané objekty nelze znovu načíst z disku."
 
+# AI Translated
 msgid "None of these parts was loaded from a file, so none can be reloaded."
-msgstr ""
+msgstr "Žádný z těchto dílů nebyl načten ze souboru, proto nelze žádný znovu načíst."
 
+# AI Translated
 #. TRN %1% is an object's name.
 #, boost-format
 msgid "\"%1%\" has several parts: name the part to replace."
-msgstr ""
+msgstr "\"%1%\" má více dílů: uveďte díl, který se má nahradit."
 
+# AI Translated
 msgid "A part of a cut object can't be replaced."
-msgstr ""
+msgstr "Díl řezaného objektu nelze nahradit."
 
+# AI Translated
 #. TRN %1% is a file's path.
 #, boost-format
 msgid "%1% could not be loaded."
-msgstr ""
+msgstr "%1% nelze načíst."
 
+# AI Translated
 msgid "The STEP file's mesh options were cancelled, so nothing was replaced."
-msgstr ""
+msgstr "Možnosti sítě souboru STEP byly zrušeny, takže nic nebylo nahrazeno."
 
+# AI Translated
 #, boost-format
 msgid "Plate %1% could not be selected."
-msgstr ""
+msgstr "Desku %1% nelze vybrat."
 
+# AI Translated
 msgid "The preview has no layers. Slice the plate first."
-msgstr ""
+msgstr "Náhled nemá žádné vrstvy. Nejprve slicujte desku."
 
+# AI Translated
 #. TRN %1% is the plate index asked for.
 #, boost-format
 msgid "Plate %1% does not exist (the project has plate 0 only)"
-msgstr ""
+msgstr "Deska %1% neexistuje (projekt má pouze desku 0)"
 
+# AI Translated
 #. TRN %1% is the plate index asked for, %2% the last plate's index.
 #, boost-format
 msgid "Plate %1% does not exist (the project has plates 0..%2%)"
-msgstr ""
+msgstr "Deska %1% neexistuje (projekt má desky 0..%2%)"
 
+# AI Translated
 msgid "Wait for the running background job to finish."
-msgstr ""
+msgstr "Počkejte, až skončí běžící úloha na pozadí."
 
 # AI Translated
 msgid "Cannot delete the only plate."
@@ -11982,44 +12264,53 @@ msgstr "Jedinou desku nelze smazat."
 msgid "Cannot duplicate a plate (maximum reached)."
 msgstr "Desku nelze duplikovat (bylo dosaženo maxima)."
 
+# AI Translated
 msgid "Wait for the slicing to finish."
-msgstr ""
+msgstr "Počkejte na dokončení slicování."
 
+# AI Translated
 msgid "The plate was not renamed."
-msgstr ""
+msgstr "Deska nebyla přejmenována."
 
+# AI Translated
 msgid "There are no objects to arrange."
-msgstr ""
+msgstr "Nejsou žádné objekty k rozložení."
 
+# AI Translated
 #. TRN %1% is what a call named a plugin by.
 #, boost-format
 msgid "No plugin is named \"%1%\"."
-msgstr ""
+msgstr "Žádný plugin se nejmenuje \"%1%\"."
 
+# AI Translated
 #. TRN %1% is a plugin's name.
 #, boost-format
 msgid "\"%1%\" is loading; try again when its load has ended."
-msgstr ""
+msgstr "\"%1%\" se načítá; zkuste to znovu po dokončení načítání."
 
+# AI Translated
 #. TRN %1% is a plugin's name.
 #, boost-format
 msgid "Several plugins are named \"%1%\": name one by its key."
-msgstr ""
+msgstr "Více pluginů se jmenuje \"%1%\": uveďte jeden pomocí jeho klíče."
 
+# AI Translated
 #. TRN %1% is a plugin's name.
 #, boost-format
 msgid "\"%1%\" is not enabled, so its capabilities are not loaded: enable it first."
-msgstr ""
+msgstr "\"%1%\" není povolen, takže jeho schopnosti nejsou načteny: nejprve jej povolte."
 
+# AI Translated
 #. TRN %1% is a capability's name, %2% a plugin's.
 #, boost-format
 msgid "\"%2%\" has no capability named \"%1%\"."
-msgstr ""
+msgstr "\"%2%\" nemá schopnost s názvem \"%1%\"."
 
+# AI Translated
 #. TRN %1% is a capability's name.
 #, boost-format
 msgid "Several capabilities are named \"%1%\"."
-msgstr ""
+msgstr "Více schopností se jmenuje \"%1%\"."
 
 # AI Translated
 msgid "Failed to unload plugin."
@@ -12029,10 +12320,11 @@ msgstr "Uvolnění pluginu se nezdařilo."
 msgid "Unauthorized cloud plugins cannot be installed."
 msgstr "Neautorizované cloudové pluginy nelze nainstalovat."
 
+# AI Translated
 #. TRN %1% is a plugin's name.
 #, boost-format
 msgid "\"%1%\" is no longer available from the cloud, and it is not installed."
-msgstr ""
+msgstr "\"%1%\" už není v cloudu k dispozici a není nainstalován."
 
 # AI Translated
 msgid "Plugin manifest was not found."
@@ -12042,10 +12334,11 @@ msgstr "Manifest pluginu nebyl nalezen."
 msgid "Plugin download failed."
 msgstr "Stažení pluginu se nezdařilo."
 
+# AI Translated
 #. TRN %1% is a plugin's name.
 #, boost-format
 msgid "\"%1%\" is not installed, and no subscription keeps it listed."
-msgstr ""
+msgstr "\"%1%\" není nainstalován a v seznamu jej nedrží žádné předplatné."
 
 # AI Translated
 msgid "Failed to unsubscribe plugin."
@@ -12055,15 +12348,17 @@ msgstr "Nepodařilo se zrušit odběr pluginu."
 msgid "Failed to delete plugin."
 msgstr "Odstranění pluginu se nezdařilo."
 
+# AI Translated
 #. TRN %1% is a plugin's name.
 #, boost-format
 msgid "\"%1%\" is a cloud plugin, which is installed again with its cache; leave clear_cache out."
-msgstr ""
+msgstr "\"%1%\" je cloudový plugin, který se instaluje znovu i s mezipamětí; vynechte clear_cache."
 
+# AI Translated
 #. TRN %1% is a plugin's name.
 #, boost-format
 msgid "\"%1%\" is no longer available from the cloud, so it cannot be installed or loaded again."
-msgstr ""
+msgstr "\"%1%\" už není v cloudu k dispozici, takže jej nelze znovu nainstalovat ani načíst."
 
 # AI Translated
 msgid "Plugin failed to load."
@@ -12119,41 +12414,53 @@ msgstr "Zobrazit úvodní obrazovku"
 msgid "Show the splash screen during startup."
 msgstr "Zobrazit úvodní obrazovku při spuštění."
 
+# AI Translated
 msgid "Settings panel side"
-msgstr ""
+msgstr "Strana panelu nastavení"
 
+# AI Translated
 msgid "Right side"
-msgstr ""
+msgstr "Vpravo"
 
+# AI Translated
 msgid "Left side"
-msgstr ""
+msgstr "Vlevo"
 
+# AI Translated
 msgid "Side of the plater where the printer, filament and print settings panel is shown."
-msgstr ""
+msgstr "Strana pracovní plochy, na které se zobrazuje panel nastavení tiskárny, filamentu a tisku."
 
+# AI Translated
 msgid "Touch mode"
-msgstr ""
+msgstr "Dotykový režim"
 
+# AI Translated
 msgid "Automatic (tablet mode)"
-msgstr ""
+msgstr "Automaticky (režim tabletu)"
 
+# AI Translated
 msgid "Always"
-msgstr ""
+msgstr "Vždy"
 
+# AI Translated
 msgid "Never"
-msgstr ""
+msgstr "Nikdy"
 
+# AI Translated
 msgid "Bigger toolbar icons on the plate, for fingers. Automatic: on when a hybrid PC switches to tablet mode."
-msgstr ""
+msgstr "Větší ikony panelu nástrojů na desce, vhodné pro prsty. Automaticky: zapne se, když hybridní počítač přejde do režimu tabletu."
 
+# AI Translated
 msgid "Tab bar position"
-msgstr ""
+msgstr "Umístění pruhu karet"
 
+# AI Translated
 msgid "At the top"
-msgstr ""
+msgstr "Nahoře"
 
+# AI Translated
 msgid "At the bottom"
-msgstr ""
+msgstr "Dole"
 
 msgid "Where the bar with Prepare, Preview, Device… is shown."
 msgstr ""

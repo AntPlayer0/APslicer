@@ -10080,364 +10080,461 @@ msgstr "แสดงรายการหน้าต่าง"
 msgid "Size, move or raise a window"
 msgstr "ปรับขนาด ย้าย หรือนำหน้าต่างขึ้นมาด้านหน้า"
 
+# AI Translated
 msgid "Python scripts"
-msgstr ""
+msgstr "สคริปต์ Python"
 
+# AI Translated
 msgid "Python scripts are subject to the same permission checks as plugins: the scripts you run in the Run Script panel or with --run, and the ones AI agents send through the MCP server. When this option is on, they bypass the permission checks, which is useful for fully automated workflows."
-msgstr ""
+msgstr "สคริปต์ Python ต้องผ่านการตรวจสอบสิทธิ์แบบเดียวกับปลั๊กอิน ทั้งสคริปต์ที่คุณเรียกใช้ในแผงเรียกใช้สคริปต์หรือด้วย --run และสคริปต์ที่เอเจนต์ AI ส่งผ่านเซิร์ฟเวอร์ MCP เมื่อเปิดตัวเลือกนี้ สคริปต์จะข้ามการตรวจสอบสิทธิ์ ซึ่งมีประโยชน์สำหรับเวิร์กโฟลว์อัตโนมัติเต็มรูปแบบ"
 
+# AI Translated
 msgid "Run Python scripts unrestricted"
-msgstr ""
+msgstr "เรียกใช้สคริปต์ Python แบบไม่จำกัดสิทธิ์"
 
 #. TRN Python scripts window. --unrestricted-scripts is a command line option: keep it as it is.
 msgid "OrcaSlicer was started with --unrestricted-scripts, so scripts run unrestricted until it closes, whatever this setting says."
 msgstr "APslicer was started with --unrestricted-scripts, so scripts run unrestricted until it closes, whatever this setting says."
 
+# AI Translated
 msgid "Small file"
-msgstr ""
+msgstr "ไฟล์เล็ก"
 
 # AI Translated
 msgid "Balanced"
 msgstr "สมดุล"
 
+# AI Translated
 msgid "High quality"
-msgstr ""
+msgstr "คุณภาพสูง"
 
+# AI Translated
 msgid "Most compatible"
-msgstr ""
+msgstr "เข้ากันได้มากที่สุด"
 
+# AI Translated
 msgid "Record"
-msgstr ""
+msgstr "บันทึก"
 
+# AI Translated
 msgid "MJPEG in .mkv"
-msgstr ""
+msgstr "MJPEG ใน .mkv"
 
+# AI Translated
 msgid "Each frame is kept as a JPEG while you work, so recording stays light on the app."
-msgstr ""
+msgstr "แต่ละเฟรมจะเก็บเป็น JPEG ระหว่างที่คุณทำงาน การบันทึกจึงไม่ทำให้แอปทำงานหนัก"
 
+# AI Translated
 msgid "JPEG quality"
-msgstr ""
+msgstr "คุณภาพ JPEG"
 
+# AI Translated
 msgid "30 to 95. Higher is sharper and makes a larger file."
-msgstr ""
+msgstr "30 ถึง 95 ค่าสูงจะคมชัดกว่าและไฟล์ใหญ่กว่า"
 
+# AI Translated
 msgid "Highlight the pointer"
-msgstr ""
+msgstr "เน้นตัวชี้เมาส์"
 
+# AI Translated
 msgid "A ring follows the pointer, and its clicks ripple."
-msgstr ""
+msgstr "วงแหวนจะตามตัวชี้ และเมื่อคลิกจะเกิดระลอกคลื่น"
 
+# AI Translated
 msgid "Caption each step"
-msgstr ""
+msgstr "แสดงคำบรรยายแต่ละขั้นตอน"
 
+# AI Translated
 msgid "Names each step an agent or script takes, at the bottom."
-msgstr ""
+msgstr "แสดงชื่อขั้นตอนแต่ละขั้นที่เอเจนต์หรือสคริปต์ทำไว้ที่ด้านล่าง"
 
+# AI Translated
 msgid "Encode to MP4"
-msgstr ""
+msgstr "เข้ารหัสเป็น MP4"
 
+# AI Translated
 msgid "When the recording ends, ffmpeg turns it into an MP4 that is easy to share."
-msgstr ""
+msgstr "เมื่อการบันทึกสิ้นสุด ffmpeg จะแปลงเป็น MP4 ที่แชร์ได้ง่าย"
 
+# AI Translated
 msgid "ffmpeg wasn't found, so recordings can't be encoded. Install ffmpeg with libx265 and libx264, or set ORCA_FFMPEG to one, then open this dialog again."
-msgstr ""
+msgstr "ไม่พบ ffmpeg จึงเข้ารหัสวิดีโอที่บันทึกไม่ได้ ติดตั้ง ffmpeg ที่มี libx265 และ libx264 หรือตั้ง ORCA_FFMPEG ให้ชี้ไปยัง ffmpeg ดังกล่าว แล้วเปิดกล่องโต้ตอบนี้อีกครั้ง"
 
 msgid "Preset"
 msgstr "พรีเซ็ต"
 
+# AI Translated
 msgid "Codec"
-msgstr ""
+msgstr "ตัวแปลงสัญญาณ"
 
+# AI Translated
 msgid "Profile"
-msgstr ""
+msgstr "โปรไฟล์"
 
+# AI Translated
 msgid "Quality (CRF), lower is sharper"
-msgstr ""
+msgstr "คุณภาพ (CRF) ยิ่งต่ำยิ่งคมชัด"
 
+# AI Translated
 msgid "Speed, slower is smaller"
-msgstr ""
+msgstr "ความเร็ว ยิ่งช้าไฟล์ยิ่งเล็ก"
 
+# AI Translated
 msgid "Keep the raw video file"
-msgstr ""
+msgstr "เก็บไฟล์วิดีโอดิบไว้"
 
+# AI Translated
 msgid "The .mkv stays beside the MP4; off, it is deleted once encoded."
-msgstr ""
+msgstr "ไฟล์ .mkv จะอยู่ข้างไฟล์ MP4 หากปิด จะถูกลบเมื่อเข้ารหัสเสร็จ"
 
+# AI Translated
 #, boost-format
 msgid "Uses %1%"
-msgstr ""
+msgstr "ใช้ %1%"
 
+# AI Translated
 msgid "Change..."
-msgstr ""
+msgstr "เปลี่ยน..."
 
+# AI Translated
 msgid "Use the default folder"
-msgstr ""
+msgstr "ใช้โฟลเดอร์เริ่มต้น"
 
+# AI Translated
 msgid "Recordings, their MP4s and screenshots are saved here."
-msgstr ""
+msgstr "วิดีโอที่บันทึก ไฟล์ MP4 และภาพหน้าจอจะบันทึกไว้ที่นี่"
 
+# AI Translated
 msgid "Save in"
-msgstr ""
+msgstr "บันทึกใน"
 
+# AI Translated
 msgid "Start recording"
-msgstr ""
+msgstr "เริ่มบันทึก"
 
+# AI Translated
 msgid "Choose where recordings and screenshots are saved"
-msgstr ""
+msgstr "เลือกตำแหน่งบันทึกวิดีโอและภาพหน้าจอ"
 
+# AI Translated
 #. TRN %1% is a codec's name, such as H.265.
 #, boost-format
 msgid "%1% in .mp4"
-msgstr ""
+msgstr "%1% ใน .mp4"
 
+# AI Translated
 #. TRN Short label of the indicator the main window shows while a recording runs, as on a camera.
 msgid "REC"
-msgstr ""
+msgstr "REC"
 
+# AI Translated
 msgid "Recording. Click to stop."
-msgstr ""
+msgstr "กำลังบันทึก คลิกเพื่อหยุด"
 
+# AI Translated
 #. TRN The title of the one cell a new script starts with, which lists the objects of the project.
 msgid "List the objects"
-msgstr ""
+msgstr "แสดงรายการวัตถุ"
 
 #. TRN A comment line of a new script in the Run Script panel. orca.host is the name of OrcaSlicer's Python API.
 msgid "Run Script runs Python with OrcaSlicer's tools and the orca.host API."
 msgstr "Run Script runs Python with APslicer's tools and the orca.host API."
 
+# AI Translated
 #. TRN A comment line of a new script. %1% is the cell marker "# %%", written as is; %2% and %3% are keys, such as
 #. Shift+Enter and Ctrl+Enter.
 #, boost-format
 msgid "A line that starts with %1% starts a cell. %2% runs the cell at the cursor, %3% all of them."
-msgstr ""
+msgstr "บรรทัดที่ขึ้นต้นด้วย %1% จะเริ่มเซลล์ใหม่ %2% เรียกใช้เซลล์ที่เคอร์เซอร์อยู่ %3% เรียกใช้ทุกเซลล์"
 
+# AI Translated
 #. TRN A button of the Run Script panel that starts a new script.
 msgctxt "Script"
 msgid "New"
-msgstr ""
+msgstr "ใหม่"
 
+# AI Translated
 msgid "Start a new script"
-msgstr ""
+msgstr "เริ่มสคริปต์ใหม่"
 
+# AI Translated
 msgid "Open…"
-msgstr ""
+msgstr "เปิด…"
 
+# AI Translated
 msgid "Open a Python script"
-msgstr ""
+msgstr "เปิดสคริปต์ Python"
 
+# AI Translated
 msgid "Recent scripts"
-msgstr ""
+msgstr "สคริปต์ล่าสุด"
 
+# AI Translated
 msgid "No recent scripts"
-msgstr ""
+msgstr "ไม่มีสคริปต์ล่าสุด"
 
+# AI Translated
 msgid "Close script"
-msgstr ""
+msgstr "ปิดสคริปต์"
 
+# AI Translated
 #. TRN %s is a key, such as Ctrl+S.
 #, c-format, boost-format
 msgid "Save the script (%s)"
-msgstr ""
+msgstr "บันทึกสคริปต์ (%s)"
 
+# AI Translated
 #. TRN %s is a key, such as Ctrl+Enter.
 #, c-format, boost-format
 msgid "Restart the session and run every cell (%s)"
-msgstr ""
+msgstr "เริ่มเซสชันใหม่และเรียกใช้ทุกเซลล์ (%s)"
 
+# AI Translated
 msgid "Run cell"
-msgstr ""
+msgstr "เรียกใช้เซลล์"
 
+# AI Translated
 #. TRN %s is a key, such as Shift+Enter.
 #, c-format, boost-format
 msgid "Run the cell at the cursor (%s)"
-msgstr ""
+msgstr "เรียกใช้เซลล์ที่เคอร์เซอร์อยู่ (%s)"
 
+# AI Translated
 msgid "Interrupt the code that runs now and the threads the session started"
-msgstr ""
+msgstr "ขัดจังหวะโค้ดที่กำลังทำงานและเธรดที่เซสชันเริ่มไว้"
 
+# AI Translated
 msgid "Restart session"
-msgstr ""
+msgstr "เริ่มเซสชันใหม่"
 
+# AI Translated
 msgid "End the session: its variables, imports and threads go"
-msgstr ""
+msgstr "จบเซสชัน: ตัวแปร การนำเข้า และเธรดจะหายไปทั้งหมด"
 
+# AI Translated
 msgid "Untitled script"
-msgstr ""
+msgstr "สคริปต์ไม่มีชื่อ"
 
+# AI Translated
 #. TRN The first item of the Run Script panel's session line, before the number of cells run and of variables.
 msgid "Session"
-msgstr ""
+msgstr "เซสชัน"
 
+# AI Translated
 msgid "No session yet"
-msgstr ""
+msgstr "ยังไม่มีเซสชัน"
 
+# AI Translated
 msgid "Running"
-msgstr ""
+msgstr "กำลังทำงาน"
 
+# AI Translated
 msgid "Threads are running"
-msgstr ""
+msgstr "มีเธรดกำลังทำงาน"
 
+# AI Translated
 msgid "Ending the session…"
-msgstr ""
+msgstr "กำลังจบเซสชัน…"
 
+# AI Translated
 #. TRN The first %s is the number of the cell that runs, the second how many cells the file has.
 #, c-format, boost-format
 msgid "Running cell %s of %s"
-msgstr ""
+msgstr "กำลังเรียกใช้เซลล์ %s จาก %s"
 
+# AI Translated
 msgid "Running the file"
-msgstr ""
+msgstr "กำลังเรียกใช้ไฟล์"
 
 msgid "Don't use OrcaSlicer until the script finishes."
 msgstr "Don't use APslicer until the script finishes."
 
+# AI Translated
 #. TRN The heading of the console's block for a cell; %s is its number.
 #, c-format, boost-format
 msgid "Cell %s"
-msgstr ""
+msgstr "เซลล์ %s"
 
+# AI Translated
 msgid "(no output)"
-msgstr ""
+msgstr "(ไม่มีเอาต์พุต)"
 
+# AI Translated
 #. TRN A link in the heading of Run all's block in the Run Script console: opens every cell's row to show its output.
 msgid "Expand all"
-msgstr ""
+msgstr "ขยายทั้งหมด"
 
+# AI Translated
 #. TRN A link in the heading of Run all's block in the Run Script console: folds every cell's row to its heading.
 msgid "Collapse all"
-msgstr ""
+msgstr "ยุบทั้งหมด"
 
+# AI Translated
 #. TRN The + below the last line of the Run Script editor, which adds a "# %%" cell at the end of the script.
 msgid "Add a cell"
-msgstr ""
+msgstr "เพิ่มเซลล์"
 
+# AI Translated
 msgid "Add a cell at the end of the script"
-msgstr ""
+msgstr "เพิ่มเซลล์ที่ท้ายสคริปต์"
 
+# AI Translated
 msgid "Python, run in the session"
-msgstr ""
+msgstr "Python ทำงานในเซสชัน"
 
 msgid "Clear"
 msgstr "ชัดเจน"
 
+# AI Translated
 msgid "Clear the console: the session and its variables stay"
-msgstr ""
+msgstr "ล้างคอนโซล: เซสชันและตัวแปรยังคงอยู่"
 
+# AI Translated
 #. TRN A menu of the Run Script panel: how the editor shows the script's cells, the parts that start with "# %%".
 msgid "Cells"
-msgstr ""
+msgstr "เซลล์"
 
+# AI Translated
 msgid "How the editor shows the script's cells"
-msgstr ""
+msgstr "วิธีที่ตัวแก้ไขแสดงเซลล์ของสคริปต์"
 
+# AI Translated
 #. TRN The heading of the Run Script panel's Cells menu, above its styles: Margin bars only, Dividers, Header bands...
 msgid "Show cells with"
-msgstr ""
+msgstr "แสดงเซลล์ด้วย"
 
+# AI Translated
 #. TRN A style of the Run Script panel's Cells menu: only the coloured bar beside each cell's line numbers.
 msgid "Margin bars only"
-msgstr ""
+msgstr "เฉพาะแถบที่ขอบ"
 
+# AI Translated
 #. TRN A style of the Run Script panel's Cells menu: a line across the editor above each cell.
 msgid "Dividers"
-msgstr ""
+msgstr "เส้นแบ่ง"
 
+# AI Translated
 #. TRN A style of the Run Script panel's Cells menu: each cell's first line, "# %% title", drawn as a shaded band.
 msgid "Header bands"
-msgstr ""
+msgstr "แถบหัวเซลล์"
 
+# AI Translated
 #. TRN A style of the Run Script panel's Cells menu: every other cell has a shaded background.
 msgid "Shaded cells"
-msgstr ""
+msgstr "เซลล์แรเงา"
 
+# AI Translated
 msgid "Highlight the cell at the cursor"
-msgstr ""
+msgstr "เน้นเซลล์ที่เคอร์เซอร์อยู่"
 
+# AI Translated
 #. TRN For a screen reader: the divider between the Run Script panel's editor and its console, whose value is the
 #. editor's share of the panel's width.
 msgid "Width of the editor"
-msgstr ""
+msgstr "ความกว้างของตัวแก้ไข"
 
+# AI Translated
 msgid "Drag to share the width between the editor and the console. Double-click to reset it."
-msgstr ""
+msgstr "ลากเพื่อแบ่งความกว้างระหว่างตัวแก้ไขกับคอนโซล ดับเบิลคลิกเพื่อรีเซ็ต"
 
+# AI Translated
 #. TRN The arrows on the divider between the Run Script panel's editor and console, and the strip a hidden side leaves at
 #. the panel's edge.
 msgid "Hide the editor"
-msgstr ""
+msgstr "ซ่อนตัวแก้ไข"
 
+# AI Translated
 msgid "Hide the console"
-msgstr ""
+msgstr "ซ่อนคอนโซล"
 
+# AI Translated
 msgid "Show the editor"
-msgstr ""
+msgstr "แสดงตัวแก้ไข"
 
+# AI Translated
 msgid "Show the console"
-msgstr ""
+msgstr "แสดงคอนโซล"
 
+# AI Translated
 #. TRN The strip a hidden console leaves at the Run Script panel's edge, while a script runs or after one ran.
 msgid "Show the console: a script is running"
-msgstr ""
+msgstr "แสดงคอนโซล: มีสคริปต์กำลังทำงาน"
 
+# AI Translated
 msgid "Show the console: it has new output"
-msgstr ""
+msgstr "แสดงคอนโซล: มีเอาต์พุตใหม่"
 
+# AI Translated
 msgid "Show the console: the last run failed"
-msgstr ""
+msgstr "แสดงคอนโซล: การเรียกใช้ครั้งล่าสุดล้มเหลว"
 
+# AI Translated
 #. TRN The label of the strip a hidden console leaves at the Run Script panel's edge.
 msgid "Console"
-msgstr ""
+msgstr "คอนโซล"
 
+# AI Translated
 msgid "New script"
-msgstr ""
+msgstr "สคริปต์ใหม่"
 
+# AI Translated
 msgid "Open a script…"
-msgstr ""
+msgstr "เปิดสคริปต์…"
 
+# AI Translated
 msgid "Open a script, or start a new one."
-msgstr ""
+msgstr "เปิดสคริปต์ หรือเริ่มสคริปต์ใหม่"
 
+# AI Translated
 msgid "Start a script"
-msgstr ""
+msgstr "เริ่มสคริปต์"
 
 #. TRN %s is the cell marker "# %%", written as is. orca.host is the name of OrcaSlicer's Python API.
 #, c-format, boost-format
 msgid "A Python script runs inside OrcaSlicer and can call every tool an AI agent can, plus the whole orca.host API. Split it into cells with %s and try one cell at a time."
 msgstr "A Python script runs inside APslicer and can call every tool an AI agent can, plus the whole orca.host API. Split it into cells with %s and try one cell at a time."
 
+# AI Translated
 #. TRN A line in the console of the Run Script panel, where Run all started a new session.
 msgid "Session restarted for Run all"
-msgstr ""
+msgstr "เริ่มเซสชันใหม่สำหรับเรียกใช้ทั้งหมด"
 
+# AI Translated
 #. TRN The session line of the Run Script panel: how many cells ran in the session.
 #, boost-format
 msgid "%1% cell run"
 msgid_plural "%1% cells run"
-msgstr[0] ""
+msgstr[0] "เรียกใช้แล้ว %1% เซลล์"
 
+# AI Translated
 #. TRN The session line of the Run Script panel: how many variables the session holds.
 #, boost-format
 msgid "%1% variable"
 msgid_plural "%1% variables"
-msgstr[0] ""
+msgstr[0] "ตัวแปร %1% ตัว"
 
+# AI Translated
 msgid ""
 "Save this script?\n"
 "If you don't, your changes are lost."
 msgstr ""
+"บันทึกสคริปต์นี้หรือไม่?\n"
+"หากไม่บันทึก การเปลี่ยนแปลงจะสูญหาย"
 
+# AI Translated
 msgid "Save the script"
-msgstr ""
+msgstr "บันทึกสคริปต์"
 
+# AI Translated
 #. TRN %1% is a file name, %2% the text encoding it is in (such as cp1252), %3% why the text doesn't fit it.
 #, boost-format
 msgid "Can't save %1% in its encoding, %2%: %3%"
-msgstr ""
+msgstr "ไม่สามารถบันทึก %1% ด้วยการเข้ารหัสเดิม %2% ได้: %3%"
 
+# AI Translated
 #, boost-format
 msgid "%1% can't be read as Python source: %2%"
-msgstr ""
+msgstr "ไม่สามารถอ่าน %1% เป็นซอร์ส Python ได้: %2%"
 
 msgid "Scripts can't run while OrcaSlicer is starting or closing."
 msgstr "Scripts can't run while APslicer is starting or closing."
@@ -11127,8 +11224,9 @@ msgstr "ผู้ช่วย(HMS)"
 msgid "Network plug-in v%s"
 msgstr "ปลั๊กอินเครือข่าย v%s"
 
+# AI Translated
 msgid "Web interface"
-msgstr ""
+msgstr "เว็บอินเทอร์เฟซ"
 
 #, c-format, boost-format
 msgid "Network plug-in v%s (%s)"
@@ -11227,71 +11325,88 @@ msgstr "เพลตเป็นคุณสมบัติสำหรับก
 msgid "Open the 3D view first."
 msgstr "เปิดมุมมอง 3 มิติก่อน"
 
+# AI Translated
 #. TRN %1% is why, in English.
 #, boost-format
 msgid "The recording was saved, but could not be encoded: %1%"
-msgstr ""
+msgstr "บันทึกวิดีโอแล้ว แต่เข้ารหัสไม่ได้: %1%"
 
+# AI Translated
 msgid "Recording encoded"
-msgstr ""
+msgstr "เข้ารหัสวิดีโอแล้ว"
 
+# AI Translated
 msgid "A recording is already running."
-msgstr ""
+msgstr "มีการบันทึกวิดีโอกำลังทำงานอยู่แล้ว"
 
+# AI Translated
 msgid "Recording cancelled."
-msgstr ""
+msgstr "การบันทึกวิดีโอถูกยกเลิก"
 
+# AI Translated
 msgid "Recording saved. Encoding it to MP4..."
-msgstr ""
+msgstr "บันทึกวิดีโอแล้ว กำลังเข้ารหัสเป็น MP4..."
 
+# AI Translated
 msgid "Recording saved"
-msgstr ""
+msgstr "บันทึกวิดีโอแล้ว"
 
+# AI Translated
 #. TRN %1% is why, in English.
 #, boost-format
 msgid "The recording could not start: %1%"
-msgstr ""
+msgstr "ไม่สามารถเริ่มบันทึกวิดีโอได้: %1%"
 
+# AI Translated
 #. TRN "Stop Recording" is the command that ends the recording.
 msgid "Recording started. Stop Recording saves it."
-msgstr ""
+msgstr "เริ่มบันทึกวิดีโอแล้ว หยุดบันทึกวิดีโอ จะบันทึกไฟล์ให้"
 
+# AI Translated
 msgid "No recording is running."
-msgstr ""
+msgstr "ไม่มีการบันทึกวิดีโอที่กำลังทำงาน"
 
+# AI Translated
 #. TRN %1% is a comma-separated list of preset names.
 #, boost-format
 msgid "Imported presets: %1%."
-msgstr ""
+msgstr "พรีเซ็ตที่นำเข้า: %1%"
 
+# AI Translated
 #. TRN %1% is a comma-separated list of preset names.
 #, boost-format
 msgid "Replaced presets: %1%."
-msgstr ""
+msgstr "พรีเซ็ตที่แทนที่: %1%"
 
+# AI Translated
 #. TRN %1% is a comma-separated list of preset names.
 #, boost-format
 msgid "Kept the existing presets: %1%."
-msgstr ""
+msgstr "คงพรีเซ็ตเดิมไว้: %1%"
 
+# AI Translated
 msgid "Add a model to the plate first."
-msgstr ""
+msgstr "เพิ่มโมเดลลงในเพลตก่อน"
 
+# AI Translated
 msgid "Nothing was published."
-msgstr ""
+msgstr "ไม่ได้เผยแพร่สิ่งใด"
 
+# AI Translated
 msgid "The SVG file could not be added."
-msgstr ""
+msgstr "ไม่สามารถเพิ่มไฟล์ SVG ได้"
 
 # AI Translated
 msgid "Cannot add another plate (maximum reached)."
 msgstr "ไม่สามารถเพิ่มเพลตได้อีก (ถึงจำนวนสูงสุดแล้ว)"
 
+# AI Translated
 msgid "The configuration was not loaded."
-msgstr ""
+msgstr "ไม่ได้โหลดการกำหนดค่า"
 
+# AI Translated
 msgid "Nothing was exported."
-msgstr ""
+msgstr "ไม่ได้ส่งออกสิ่งใด"
 
 # AI Translated
 msgid "Developer mode enabled."
@@ -11301,16 +11416,19 @@ msgstr "เปิดใช้งานโหมดนักพัฒนาแล
 msgid "Developer mode disabled."
 msgstr "ปิดใช้งานโหมดนักพัฒนาแล้ว"
 
+# AI Translated
 #. TRN %1% is why, in English.
 #, boost-format
 msgid "The screenshot could not be taken: %1%"
-msgstr ""
+msgstr "ไม่สามารถจับภาพหน้าจอได้: %1%"
 
+# AI Translated
 msgid "The screenshot could not be saved."
-msgstr ""
+msgstr "ไม่สามารถบันทึกภาพหน้าจอได้"
 
+# AI Translated
 msgid "Screenshot saved"
-msgstr ""
+msgstr "บันทึกภาพหน้าจอแล้ว"
 
 # AI Translated
 msgid "Select plugin package"
@@ -11320,8 +11438,9 @@ msgstr "เลือกแพ็กเกจปลั๊กอิน"
 msgid "Plugin files (*.py;*.whl)|*.py;*.whl"
 msgstr "ไฟล์ปลั๊กอิน (*.py;*.whl)|*.py;*.whl"
 
+# AI Translated
 msgid "The plugin was not installed."
-msgstr ""
+msgstr "ไม่ได้ติดตั้งปลั๊กอิน"
 
 # AI Translated
 msgid "Unknown command."
@@ -11429,12 +11548,14 @@ msgstr "ส่งออกสำเร็จ"
 msgid "Model file downloaded."
 msgstr "ดาวน์โหลดไฟล์โมเดลแล้ว"
 
+# AI Translated
 #. TRN Links in the slow preview notification. "Shell only" and "Solid model" are options of "Simplify preview while dragging" in Preferences.
 msgid "Use Solid model"
-msgstr ""
+msgstr "ใช้แบบทรงตัน"
 
+# AI Translated
 msgid "Use Shell only"
-msgstr ""
+msgstr "ใช้แบบเฉพาะผนัง"
 
 msgid "Pull"
 msgstr "ดึง"
@@ -11448,15 +11569,17 @@ msgstr "โปรไฟล์ที่ใช้ร่วมกันอาจพ
 msgid "Browse shared profiles"
 msgstr "เรียกดูโปรไฟล์ที่แชร์"
 
+# AI Translated
 #. TRN %1% is the measured frame rate. "Solid model" is an option of "Simplify preview while dragging" in Preferences.
 #, boost-format
 msgid "The preview is rendering slowly (about %1% fps) while you move it. Solid model draws the objects as solid shapes while dragging so the view moves faster."
-msgstr ""
+msgstr "พรีวิวเรนเดอร์ช้า (ประมาณ %1% fps) ขณะที่คุณเลื่อน แบบทรงตันจะแสดงวัตถุเป็นรูปทรงตันขณะลาก มุมมองจึงเคลื่อนที่ได้เร็วขึ้น"
 
+# AI Translated
 #. TRN %1% is the measured frame rate. "Shell only" is an option of "Simplify preview while dragging" in Preferences.
 #, boost-format
 msgid "The preview is rendering slowly (about %1% fps) while you move it. Shell only hides the infill while dragging so the view moves faster."
-msgstr ""
+msgstr "พรีวิวเรนเดอร์ช้า (ประมาณ %1% fps) ขณะที่คุณเลื่อน แบบเฉพาะผนังจะซ่อนไส้ในขณะลาก มุมมองจึงเคลื่อนที่ได้เร็วขึ้น"
 
 msgid "Serious warning:"
 msgstr "คำเตือนร้ายแรง:"
@@ -11517,111 +11640,139 @@ msgstr ""
 msgid "Error loading shaders"
 msgstr "เกิดข้อผิดพลาดในการโหลดเชเดอร์"
 
+# AI Translated
 #. TRN The OpenGL context could not be made current, so nothing can be drawn in the 3D view.
 msgid "OpenGL could not be activated for the 3D view, so it cannot be shown."
-msgstr ""
+msgstr "ไม่สามารถเปิดใช้งาน OpenGL สำหรับมุมมอง 3 มิติได้ จึงแสดงผลไม่ได้"
 
+# AI Translated
 #. TRN %1% is the name of a graphics card or display adapter as Windows reports it, such as "Microsoft Basic Display Adapter".
 #, boost-format
 msgid "The window is on a display driven by \"%1%\"."
-msgstr ""
+msgstr "หน้าต่างอยู่บนจอแสดงผลที่ขับเคลื่อนโดย \"%1%\""
 
+# AI Translated
 msgid "Make sure the display adapter driving this window's display is enabled and its driver is installed and up to date."
-msgstr ""
+msgstr "ตรวจสอบว่าอะแดปเตอร์แสดงผลที่ขับเคลื่อนจอของหน้าต่างนี้เปิดใช้งานอยู่ และติดตั้งไดรเวอร์ล่าสุดแล้ว"
 
+# AI Translated
 msgid "If the computer has more than one graphics card, connecting the monitor to another one may help."
-msgstr ""
+msgstr "หากคอมพิวเตอร์มีการ์ดจอมากกว่าหนึ่งตัว การเสียบจอเข้ากับการ์ดอีกตัวอาจช่วยได้"
 
+# AI Translated
 msgid "If the problem remains, close any overlay or screen capture software and try again."
-msgstr ""
+msgstr "หากยังมีปัญหา ให้ปิดซอฟต์แวร์โอเวอร์เลย์หรือจับภาพหน้าจอทั้งหมดแล้วลองอีกครั้ง"
 
+# AI Translated
 msgid "The file was not written."
-msgstr ""
+msgstr "ไม่ได้เขียนไฟล์"
 
 msgid "Another export job is running."
 msgstr "งานส่งออกอื่นกำลังทำงานอยู่"
 
+# AI Translated
 msgid "Slicing is in progress. Wait for it to finish and export again."
-msgstr ""
+msgstr "กำลังสไลซ์ รอให้เสร็จแล้วส่งออกอีกครั้ง"
 
+# AI Translated
 msgid "The plate's slice ended with an error. Fix what it reports and slice again before exporting."
-msgstr ""
+msgstr "การสไลซ์เพลตจบลงด้วยข้อผิดพลาด แก้ไขตามที่รายงานแล้วสไลซ์อีกครั้งก่อนส่งออก"
 
+# AI Translated
 msgid "The plate is not sliced. Slice it first."
-msgstr ""
+msgstr "เพลตยังไม่ได้สไลซ์ สไลซ์ก่อน"
 
+# AI Translated
 msgid "The export did not start."
-msgstr ""
+msgstr "การส่งออกไม่ได้เริ่มต้น"
 
+# AI Translated
 msgid "The sliced file was not written. Slice first and check for slicing errors."
-msgstr ""
+msgstr "ไม่ได้เขียนไฟล์ที่สไลซ์แล้ว สไลซ์ก่อนและตรวจสอบข้อผิดพลาดของการสไลซ์"
 
+# AI Translated
 #. TRN %1% is a file format, as project_export names it: gcode, sliced_3mf, 3mf or toolpaths_obj.
 #, boost-format
 msgid "Only an STL or a DRC export takes objects, not %1%."
-msgstr ""
+msgstr "มีเพียงการส่งออก STL หรือ DRC ที่รับวัตถุได้ ไม่ใช่ %1%"
 
+# AI Translated
 #. TRN %1% is the object index asked for, %2% the index of the project's last object.
 #, boost-format
 msgid "Object %1% does not exist (the project has objects 0..%2%)"
-msgstr ""
+msgstr "ไม่มีวัตถุ %1% (โปรเจกต์มีวัตถุ 0..%2%)"
 
+# AI Translated
 msgid "The Preview shows no toolpaths. Slice the plate and show it in the Preview first."
-msgstr ""
+msgstr "พรีวิวไม่มีเส้นทางเครื่องมือ สไลซ์เพลตและแสดงในพรีวิวก่อน"
 
+# AI Translated
 #, boost-format
 msgid "No printer vendor is called \"%1%\"."
-msgstr ""
+msgstr "ไม่มีผู้ผลิตเครื่องพิมพ์ชื่อ \"%1%\""
 
+# AI Translated
 msgid "The presets have unsaved changes, which reloading the presets would drop."
-msgstr ""
+msgstr "พรีเซ็ตมีการเปลี่ยนแปลงที่ยังไม่ได้บันทึก ซึ่งจะหายไปหากโหลดพรีเซ็ตใหม่"
 
+# AI Translated
 msgid "The printer profiles could not be installed, so the installed printers are as they were, but the presets' unsaved changes were discarded. Vendor profiles copied before the failure stay in the configuration folder."
-msgstr ""
+msgstr "ไม่สามารถติดตั้งโปรไฟล์เครื่องพิมพ์ได้ เครื่องพิมพ์ที่ติดตั้งจึงยังเหมือนเดิม แต่การเปลี่ยนแปลงที่ยังไม่ได้บันทึกของพรีเซ็ตถูกละทิ้งแล้ว โปรไฟล์ผู้ผลิตที่คัดลอกไว้ก่อนเกิดข้อผิดพลาดยังอยู่ในโฟลเดอร์การกำหนดค่า"
 
+# AI Translated
 msgid "The printer profiles could not be installed, so the installed printers are as they were. Vendor profiles copied before the failure stay in the configuration folder."
-msgstr ""
+msgstr "ไม่สามารถติดตั้งโปรไฟล์เครื่องพิมพ์ได้ เครื่องพิมพ์ที่ติดตั้งจึงยังเหมือนเดิม โปรไฟล์ผู้ผลิตที่คัดลอกไว้ก่อนเกิดข้อผิดพลาดยังอยู่ในโฟลเดอร์การกำหนดค่า"
 
+# AI Translated
 #. TRN %1% is the error's own text.
 #, boost-format
 msgid "The installed printers were changed, but reloading the presets failed: %1%"
-msgstr ""
+msgstr "เปลี่ยนเครื่องพิมพ์ที่ติดตั้งแล้ว แต่โหลดพรีเซ็ตใหม่ไม่สำเร็จ: %1%"
 
+# AI Translated
 msgid "No printer profiles were found."
-msgstr ""
+msgstr "ไม่พบโปรไฟล์เครื่องพิมพ์"
 
+# AI Translated
 msgid "Reading the printer profiles was cancelled."
-msgstr ""
+msgstr "การอ่านโปรไฟล์เครื่องพิมพ์ถูกยกเลิก"
 
+# AI Translated
 #, boost-format
 msgid "These printer vendors could not be loaded: %1%."
-msgstr ""
+msgstr "ไม่สามารถโหลดผู้ผลิตเครื่องพิมพ์เหล่านี้ได้: %1%"
 
+# AI Translated
 #. TRN %1% is the error's own text.
 #, boost-format
 msgid "The printer profiles could not be read: %1%"
-msgstr ""
+msgstr "ไม่สามารถอ่านโปรไฟล์เครื่องพิมพ์ได้: %1%"
 
+# AI Translated
 msgid "At least one printer model must stay installed."
-msgstr ""
+msgstr "ต้องมีรุ่นเครื่องพิมพ์ติดตั้งอยู่อย่างน้อยหนึ่งรุ่น"
 
+# AI Translated
 #, boost-format
 msgid "No printer model is called \"%1%\"."
-msgstr ""
+msgstr "ไม่มีรุ่นเครื่องพิมพ์ชื่อ \"%1%\""
 
+# AI Translated
 #. TRN %1% is a printer vendor, %2% the printer model asked for.
 #, boost-format
 msgid "%1% has no printer model called \"%2%\"."
-msgstr ""
+msgstr "%1% ไม่มีรุ่นเครื่องพิมพ์ชื่อ \"%2%\""
 
+# AI Translated
 #, boost-format
 msgid "\"%1%\" is a printer model of several vendors: name its vendor."
-msgstr ""
+msgstr "\"%1%\" เป็นรุ่นเครื่องพิมพ์ของผู้ผลิตหลายราย: ระบุผู้ผลิต"
 
+# AI Translated
 #. TRN %1% is a printer model, %2% the nozzle asked for ("0.4").
 #, boost-format
 msgid "%1% has no nozzle \"%2%\"."
-msgstr ""
+msgstr "%1% ไม่มีหัวฉีด \"%2%\""
 
 msgid "The configuration package is changed in previous Config Guide"
 msgstr "แพ็คเกจการกำหนดค่ามีการเปลี่ยนแปลงใน Config Guide ก่อนหน้า"
@@ -11629,85 +11780,108 @@ msgstr "แพ็คเกจการกำหนดค่ามีการเ
 msgid "Configuration package changed"
 msgstr "แพ็คเกจการกำหนดค่ามีการเปลี่ยนแปลง"
 
+# AI Translated
 msgid "The question about the unsaved changes was cancelled."
-msgstr ""
+msgstr "คำถามเกี่ยวกับการเปลี่ยนแปลงที่ยังไม่ได้บันทึกถูกยกเลิก"
 
+# AI Translated
 msgid "The printer profiles could not be installed."
-msgstr ""
+msgstr "ไม่สามารถติดตั้งโปรไฟล์เครื่องพิมพ์ได้"
 
+# AI Translated
 #, boost-format
 msgid "No system filament is of the vendor \"%1%\"."
-msgstr ""
+msgstr "ไม่มีเส้นพลาสติกของระบบจากผู้ผลิต \"%1%\""
 
+# AI Translated
 #. TRN %1% is a filament vendor ("Bambu Lab"), %2% a filament type ("PLA").
 #, boost-format
 msgid "No system filament of %1% of type %2% fits an installed printer."
-msgstr ""
+msgstr "ไม่มีเส้นพลาสติกของระบบจาก %1% ประเภท %2% ที่ใช้กับเครื่องพิมพ์ที่ติดตั้งได้"
 
+# AI Translated
 #, boost-format
 msgid "No installed printer fits the filament \"%1%\"."
-msgstr ""
+msgstr "ไม่มีเครื่องพิมพ์ที่ติดตั้งซึ่งใช้กับเส้นพลาสติก \"%1%\" ได้"
 
+# AI Translated
 #, boost-format
 msgid "No system filament is called \"%1%\"."
-msgstr ""
+msgstr "ไม่มีเส้นพลาสติกของระบบชื่อ \"%1%\""
 
+# AI Translated
 #. TRN %1% is a filament slot's number, %2% the filament preset it uses.
 #, boost-format
 msgid "Filament slot %1% uses %2%."
-msgstr ""
+msgstr "ช่องเส้นพลาสติก %1% ใช้ %2% อยู่"
 
+# AI Translated
 msgid "Close the variable layer height editing first: the Cut gizmo does not open while it is on."
-msgstr ""
+msgstr "ปิดการแก้ไขความสูงเลเยอร์แบบแปรผันก่อน: กิสโม่ตัดจะไม่เปิดขณะที่การแก้ไขนั้นเปิดอยู่"
 
+# AI Translated
 msgid "A cut object left as a single dowel connector cannot be cut: the Cut gizmo does not open on it."
-msgstr ""
+msgstr "วัตถุที่ถูกตัดซึ่งเหลือเพียงตัวเชื่อมแบบเดือยตัวเดียวไม่สามารถตัดได้: กิสโม่ตัดจะไม่เปิดกับวัตถุนี้"
 
+# AI Translated
 msgid "Painting on the model is for FFF printers only."
-msgstr ""
+msgstr "การทาบนโมเดลใช้ได้กับเครื่องพิมพ์ FFF เท่านั้น"
 
+# AI Translated
 msgid "Color Painting needs at least two filaments."
-msgstr ""
+msgstr "ระบายสีต้องใช้เส้นพลาสติกอย่างน้อยสองเส้น"
 
+# AI Translated
 msgid "Select a single instance or a single part to paint in color."
-msgstr ""
+msgstr "เลือกอินสแตนซ์เดียวหรือชิ้นส่วนเดียวเพื่อระบายสี"
 
+# AI Translated
 msgid "Mesh Boolean needs an object of two parts or more."
-msgstr ""
+msgstr "บูลีนแบบตาข่ายต้องใช้วัตถุที่มีชิ้นส่วนตั้งแต่สองชิ้นขึ้นไป"
 
+# AI Translated
 msgid "Select an object or a part to measure."
-msgstr ""
+msgstr "เลือกวัตถุหรือชิ้นส่วนที่จะวัด"
 
+# AI Translated
 msgid "Select a single instance of one object: the gizmo opens on one instance."
-msgstr ""
+msgstr "เลือกอินสแตนซ์เดียวของวัตถุหนึ่งชิ้น: กิสโม่จะเปิดบนอินสแตนซ์เดียว"
 
+# AI Translated
 #. TRN %1% is an object's name, %2% an instance's index.
 #, boost-format
 msgid "\"%1%\" has no instance %2%."
-msgstr ""
+msgstr "\"%1%\" ไม่มีอินสแตนซ์ %2%"
 
+# AI Translated
 msgid "The gizmo did not open."
-msgstr ""
+msgstr "กิสโม่ไม่ได้เปิด"
 
+# AI Translated
 msgid "The object has cut connectors, which only the Cut gizmo cuts: cut it there."
-msgstr ""
+msgstr "วัตถุนี้มีตัวเชื่อมการตัด ซึ่งตัดได้เฉพาะในกิสโม่ตัด: ให้ตัดที่นั่น"
 
+# AI Translated
 msgid "The cut plane does not cross the object: all of it lies on one side of the plane."
-msgstr ""
+msgstr "ระนาบตัดไม่ได้ผ่านวัตถุ: วัตถุทั้งหมดอยู่ด้านเดียวของระนาบ"
 
+# AI Translated
 msgid "The normal is zero: give the direction the face to lay on the bed points to."
-msgstr ""
+msgstr "เวกเตอร์ตั้งฉากเป็นศูนย์: ระบุทิศทางที่หน้าซึ่งจะวางบนฐานพิมพ์หันไป"
 
+# AI Translated
 #. TRN %1% and %2% are the smallest and the largest radius of a brim ear, in mm.
 #, boost-format
 msgid "A brim ear's radius is from %1% to %2% mm."
-msgstr ""
+msgstr "รัศมีของหูขอบยึดชิ้นงานอยู่ระหว่าง %1% ถึง %2% mm"
 
+# AI Translated
 msgid "The Brim Ears gizmo is not available."
-msgstr ""
+msgstr "กิสโม่หูขอบยึดชิ้นงานใช้งานไม่ได้"
 
+# AI Translated
 msgid "Set brim ears"
-msgstr ""
+msgstr "ตั้งหูขอบยึดชิ้นงาน"
 
 msgid ""
 "You are trying to delete an object which is a part of a cut object.\n"
@@ -11718,163 +11892,206 @@ msgstr ""
 "การกระทำนี้จะตัดการติดต่อทางจดหมาย\n"
 "หลังจากนั้นจึงไม่สามารถรับประกันความสอดคล้องของโมเดลได้"
 
+# AI Translated
 msgid "The object list does not show this part, so it cannot be renamed."
-msgstr ""
+msgstr "รายการวัตถุไม่ได้แสดงชิ้นส่วนนี้ จึงเปลี่ยนชื่อไม่ได้"
 
 msgid "Unable to replace with more than one volume"
 msgstr "ไม่สามารถแทนที่ด้วยวอลุ่มมากกว่าหนึ่งวอลุ่ม"
 
+# AI Translated
 msgid "Nothing is selected: name the objects, or select them first."
-msgstr ""
+msgstr "ไม่ได้เลือกสิ่งใด: ระบุวัตถุ หรือเลือกวัตถุก่อน"
 
+# AI Translated
 msgid "This does not act on what is selected: name its targets, or select them first."
-msgstr ""
+msgstr "คำสั่งนี้ไม่ทำงานกับสิ่งที่เลือก: ระบุเป้าหมาย หรือเลือกเป้าหมายก่อน"
 
+# AI Translated
 msgid "This acts on one object or part at a time: name one, or select only one."
-msgstr ""
+msgstr "คำสั่งนี้ทำงานกับวัตถุหรือชิ้นส่วนทีละชิ้น: ระบุหนึ่งชิ้น หรือเลือกเพียงชิ้นเดียว"
 
+# AI Translated
 msgid "Close the open gizmo first: while it is open, Select All selects nothing."
-msgstr ""
+msgstr "ปิดกิสโม่ที่เปิดอยู่ก่อน: ขณะที่กิสโม่เปิดอยู่ เลือกทั้งหมด จะไม่เลือกอะไรเลย"
 
+# AI Translated
 msgid "There are no objects to delete."
-msgstr ""
+msgstr "ไม่มีวัตถุที่จะลบ"
 
+# AI Translated
 msgid "Nothing was deleted."
-msgstr ""
+msgstr "ไม่ได้ลบสิ่งใด"
 
 msgid "The name cannot be empty."
 msgstr "ชื่อไม่สามารถเว้นว่างได้"
 
+# AI Translated
 #. TRN %1% is the characters a name cannot hold.
 #, boost-format
 msgid "Invalid name, the following characters are not allowed: %1%"
-msgstr ""
+msgstr "ชื่อไม่ถูกต้อง ไม่อนุญาตให้ใช้อักขระต่อไปนี้: %1%"
 
+# AI Translated
 msgid "Select one object or part first."
-msgstr ""
+msgstr "เลือกวัตถุหรือชิ้นส่วนหนึ่งชิ้นก่อน"
 
+# AI Translated
 #. TRN %1% is an object's name.
 #, boost-format
 msgid "\"%1%\" has one instance: there are no instances to separate."
-msgstr ""
+msgstr "\"%1%\" มีอินสแตนซ์เดียว: ไม่มีอินสแตนซ์ให้แยก"
 
+# AI Translated
 #. TRN %1% is an object's or a part's name.
 #, boost-format
 msgid "\"%1%\" is one piece: its mesh has one shell, so it cannot be split."
-msgstr ""
+msgstr "\"%1%\" เป็นชิ้นเดียว: เมชมีเปลือกเพียงชั้นเดียว จึงแยกไม่ได้"
 
 msgid "The selected object couldn't be split."
 msgstr "ไม่สามารถแยกวัตถุที่เลือกได้"
 
+# AI Translated
 msgid "Object with floating parts was detected: disable Auto-Drop to preserve Z positioning?"
-msgstr ""
+msgstr "ตรวจพบวัตถุที่มีชิ้นส่วนลอยอยู่: ปิด วางอัตโนมัติ เพื่อคงตำแหน่ง Z หรือไม่?"
 
+# AI Translated
 #. TRN %1% is an object's name.
 #, boost-format
 msgid "\"%1%\" has several parts: select the part to split into parts."
-msgstr ""
+msgstr "\"%1%\" มีหลายชิ้นส่วน: เลือกชิ้นส่วนที่จะแยกเป็นชิ้นส่วน"
 
+# AI Translated
 msgid "Select two or more objects first."
-msgstr ""
+msgstr "เลือกวัตถุตั้งแต่สองชิ้นขึ้นไปก่อน"
 
+# AI Translated
 msgid "Cut objects can't be assembled."
-msgstr ""
+msgstr "ไม่สามารถประกอบวัตถุที่ถูกตัดได้"
 
+# AI Translated
 #. TRN "precise_seam" is a value of the command's type argument: keep it as it is.
 msgid "A subtype is a precise seam's: give it with the type precise_seam."
-msgstr ""
+msgstr "ประเภทย่อยใช้กับรอยตะเข็บแม่นยำเท่านั้น: ระบุพร้อมประเภท precise_seam"
 
+# AI Translated
 msgid "Select a part first."
-msgstr ""
+msgstr "เลือกชิ้นส่วนก่อน"
 
+# AI Translated
 msgid "The parts kept their type: the object list refused the change."
-msgstr ""
+msgstr "ชิ้นส่วนยังคงประเภทเดิม: รายการวัตถุปฏิเสธการเปลี่ยนแปลง"
 
+# AI Translated
 msgid "There are no objects to order."
-msgstr ""
+msgstr "ไม่มีวัตถุที่จะเรียงลำดับ"
 
+# AI Translated
 msgid "Cut objects can't be mirrored."
-msgstr ""
+msgstr "ไม่สามารถกลับด้านวัตถุที่ถูกตัดได้"
 
+# AI Translated
 msgid "Mirror takes one instance, or parts of one: select only one."
-msgstr ""
+msgstr "กลับด้านใช้กับอินสแตนซ์เดียว หรือชิ้นส่วนของอินสแตนซ์เดียว: เลือกเพียงอันเดียว"
 
+# AI Translated
 msgid "Cut objects can't be scaled to fit the print volume."
-msgstr ""
+msgstr "ไม่สามารถปรับขนาดวัตถุที่ถูกตัดให้พอดีกับปริมาตรการพิมพ์ได้"
 
+# AI Translated
 msgid "Scale to fit needs a rectangular or circular bed."
-msgstr ""
+msgstr "การปรับขนาดให้พอดีต้องใช้ฐานพิมพ์ทรงสี่เหลี่ยมหรือวงกลม"
 
+# AI Translated
 msgid "Nothing to drop: it already rests on the bed."
-msgstr ""
+msgstr "ไม่มีอะไรต้องวางลง: วางอยู่บนฐานพิมพ์แล้ว"
 
+# AI Translated
 msgid "There are no objects to orient."
-msgstr ""
+msgstr "ไม่มีวัตถุที่จะปรับทิศทาง"
 
+# AI Translated
 #. TRN %1% is a plate index.
 #, boost-format
 msgid "Plate %1% has no objects to orient."
-msgstr ""
+msgstr "เพลต %1% ไม่มีวัตถุที่จะปรับทิศทาง"
 
+# AI Translated
 msgid "Auto-Orient can turn none of these objects: they are not printable, or stand on a locked plate."
-msgstr ""
+msgstr "ปรับทิศทางอัตโนมัติ หมุนวัตถุเหล่านี้ไม่ได้เลย: วัตถุพิมพ์ไม่ได้ หรืออยู่บนเพลตที่ล็อกไว้"
 
+# AI Translated
 msgid "Deselect all objects to add a primitive object. To add a shape to the selected object, use its Add Part menu."
-msgstr ""
+msgstr "ยกเลิกการเลือกวัตถุทั้งหมดเพื่อเพิ่มวัตถุรูปทรงพื้นฐาน หากต้องการเพิ่มรูปทรงให้วัตถุที่เลือก ให้ใช้เมนู เพิ่มชิ้นส่วน ของวัตถุนั้น"
 
+# AI Translated
 msgid "No object was added."
-msgstr ""
+msgstr "ไม่ได้เพิ่มวัตถุใด"
 
+# AI Translated
 msgid "There are no objects to repair."
-msgstr ""
+msgstr "ไม่มีวัตถุที่จะซ่อม"
 
+# AI Translated
 msgid "Cloning was cancelled: the copies were taken back."
-msgstr ""
+msgstr "การโคลนถูกยกเลิก: นำสำเนาออกแล้ว"
 
+# AI Translated
 msgid "There are no objects to reload."
-msgstr ""
+msgstr "ไม่มีวัตถุที่จะโหลดใหม่"
 
+# AI Translated
 msgid "Cut objects can't be reloaded from disk."
-msgstr ""
+msgstr "ไม่สามารถโหลดวัตถุที่ถูกตัดใหม่จากดิสก์ได้"
 
+# AI Translated
 msgid "None of these parts was loaded from a file, so none can be reloaded."
-msgstr ""
+msgstr "ไม่มีชิ้นส่วนใดในนี้ที่โหลดจากไฟล์ จึงโหลดใหม่ไม่ได้"
 
+# AI Translated
 #. TRN %1% is an object's name.
 #, boost-format
 msgid "\"%1%\" has several parts: name the part to replace."
-msgstr ""
+msgstr "\"%1%\" มีหลายชิ้นส่วน: ระบุชิ้นส่วนที่จะแทนที่"
 
+# AI Translated
 msgid "A part of a cut object can't be replaced."
-msgstr ""
+msgstr "ไม่สามารถแทนที่ชิ้นส่วนของวัตถุที่ถูกตัดได้"
 
+# AI Translated
 #. TRN %1% is a file's path.
 #, boost-format
 msgid "%1% could not be loaded."
-msgstr ""
+msgstr "ไม่สามารถโหลด %1% ได้"
 
+# AI Translated
 msgid "The STEP file's mesh options were cancelled, so nothing was replaced."
-msgstr ""
+msgstr "ตัวเลือกเมชของไฟล์ STEP ถูกยกเลิก จึงไม่ได้แทนที่สิ่งใด"
 
+# AI Translated
 #, boost-format
 msgid "Plate %1% could not be selected."
-msgstr ""
+msgstr "ไม่สามารถเลือกเพลต %1% ได้"
 
+# AI Translated
 msgid "The preview has no layers. Slice the plate first."
-msgstr ""
+msgstr "พรีวิวไม่มีเลเยอร์ สไลซ์เพลตก่อน"
 
+# AI Translated
 #. TRN %1% is the plate index asked for.
 #, boost-format
 msgid "Plate %1% does not exist (the project has plate 0 only)"
-msgstr ""
+msgstr "ไม่มีเพลต %1% (โปรเจกต์มีเพียงเพลต 0)"
 
+# AI Translated
 #. TRN %1% is the plate index asked for, %2% the last plate's index.
 #, boost-format
 msgid "Plate %1% does not exist (the project has plates 0..%2%)"
-msgstr ""
+msgstr "ไม่มีเพลต %1% (โปรเจกต์มีเพลต 0..%2%)"
 
+# AI Translated
 msgid "Wait for the running background job to finish."
-msgstr ""
+msgstr "รอให้งานเบื้องหลังที่กำลังทำงานเสร็จสิ้น"
 
 # AI Translated
 msgid "Cannot delete the only plate."
@@ -11884,44 +12101,53 @@ msgstr "ไม่สามารถลบเพลตที่มีเพีย
 msgid "Cannot duplicate a plate (maximum reached)."
 msgstr "ไม่สามารถทำซ้ำเพลตได้ (ถึงจำนวนสูงสุดแล้ว)"
 
+# AI Translated
 msgid "Wait for the slicing to finish."
-msgstr ""
+msgstr "รอให้การสไลซ์เสร็จสิ้น"
 
+# AI Translated
 msgid "The plate was not renamed."
-msgstr ""
+msgstr "ไม่ได้เปลี่ยนชื่อเพลต"
 
+# AI Translated
 msgid "There are no objects to arrange."
-msgstr ""
+msgstr "ไม่มีวัตถุที่จะจัดเรียง"
 
+# AI Translated
 #. TRN %1% is what a call named a plugin by.
 #, boost-format
 msgid "No plugin is named \"%1%\"."
-msgstr ""
+msgstr "ไม่มีปลั๊กอินชื่อ \"%1%\""
 
+# AI Translated
 #. TRN %1% is a plugin's name.
 #, boost-format
 msgid "\"%1%\" is loading; try again when its load has ended."
-msgstr ""
+msgstr "กำลังโหลด \"%1%\" ลองอีกครั้งเมื่อโหลดเสร็จ"
 
+# AI Translated
 #. TRN %1% is a plugin's name.
 #, boost-format
 msgid "Several plugins are named \"%1%\": name one by its key."
-msgstr ""
+msgstr "มีปลั๊กอินหลายตัวชื่อ \"%1%\": ระบุหนึ่งตัวด้วยคีย์ของมัน"
 
+# AI Translated
 #. TRN %1% is a plugin's name.
 #, boost-format
 msgid "\"%1%\" is not enabled, so its capabilities are not loaded: enable it first."
-msgstr ""
+msgstr "\"%1%\" ไม่ได้เปิดใช้งาน จึงไม่ได้โหลดความสามารถของมัน: เปิดใช้งานก่อน"
 
+# AI Translated
 #. TRN %1% is a capability's name, %2% a plugin's.
 #, boost-format
 msgid "\"%2%\" has no capability named \"%1%\"."
-msgstr ""
+msgstr "\"%2%\" ไม่มีความสามารถชื่อ \"%1%\""
 
+# AI Translated
 #. TRN %1% is a capability's name.
 #, boost-format
 msgid "Several capabilities are named \"%1%\"."
-msgstr ""
+msgstr "มีความสามารถหลายรายการชื่อ \"%1%\""
 
 # AI Translated
 msgid "Failed to unload plugin."
@@ -11931,10 +12157,11 @@ msgstr "ไม่สามารถยกเลิกการโหลดปล
 msgid "Unauthorized cloud plugins cannot be installed."
 msgstr "ไม่สามารถติดตั้งปลั๊กอินคลาวด์ที่ไม่ได้รับอนุญาตได้"
 
+# AI Translated
 #. TRN %1% is a plugin's name.
 #, boost-format
 msgid "\"%1%\" is no longer available from the cloud, and it is not installed."
-msgstr ""
+msgstr "\"%1%\" ไม่มีให้บริการบนคลาวด์แล้ว และไม่ได้ติดตั้งไว้"
 
 # AI Translated
 msgid "Plugin manifest was not found."
@@ -11944,10 +12171,11 @@ msgstr "ไม่พบไฟล์ manifest ของปลั๊กอิน"
 msgid "Plugin download failed."
 msgstr "ดาวน์โหลดปลั๊กอินล้มเหลว"
 
+# AI Translated
 #. TRN %1% is a plugin's name.
 #, boost-format
 msgid "\"%1%\" is not installed, and no subscription keeps it listed."
-msgstr ""
+msgstr "\"%1%\" ไม่ได้ติดตั้ง และไม่มีการสมัครใช้งานที่ทำให้ยังอยู่ในรายการ"
 
 # AI Translated
 msgid "Failed to unsubscribe plugin."
@@ -11957,15 +12185,17 @@ msgstr "ยกเลิกการติดตามปลั๊กอินไ
 msgid "Failed to delete plugin."
 msgstr "ไม่สามารถลบปลั๊กอินได้"
 
+# AI Translated
 #. TRN %1% is a plugin's name.
 #, boost-format
 msgid "\"%1%\" is a cloud plugin, which is installed again with its cache; leave clear_cache out."
-msgstr ""
+msgstr "\"%1%\" เป็นปลั๊กอินคลาวด์ ซึ่งจะติดตั้งใหม่พร้อมแคช: ไม่ต้องใส่ clear_cache"
 
+# AI Translated
 #. TRN %1% is a plugin's name.
 #, boost-format
 msgid "\"%1%\" is no longer available from the cloud, so it cannot be installed or loaded again."
-msgstr ""
+msgstr "\"%1%\" ไม่มีให้บริการบนคลาวด์แล้ว จึงติดตั้งหรือโหลดใหม่ไม่ได้"
 
 # AI Translated
 msgid "Plugin failed to load."
@@ -12021,44 +12251,57 @@ msgstr "แสดงหน้าจอเริ่มต้น"
 msgid "Show the splash screen during startup."
 msgstr "แสดงหน้าจอเริ่มต้นระหว่างการเริ่มต้น"
 
+# AI Translated
 msgid "Settings panel side"
-msgstr ""
+msgstr "ด้านของแผงการตั้งค่า"
 
+# AI Translated
 msgid "Right side"
-msgstr ""
+msgstr "ด้านขวา"
 
+# AI Translated
 msgid "Left side"
-msgstr ""
+msgstr "ด้านซ้าย"
 
+# AI Translated
 msgid "Side of the plater where the printer, filament and print settings panel is shown."
-msgstr ""
+msgstr "ด้านของพื้นที่จัดวางที่แสดงแผงการตั้งค่าเครื่องพิมพ์ เส้นพลาสติก และการพิมพ์"
 
+# AI Translated
 msgid "Touch mode"
-msgstr ""
+msgstr "โหมดสัมผัส"
 
+# AI Translated
 msgid "Automatic (tablet mode)"
-msgstr ""
+msgstr "อัตโนมัติ (โหมดแท็บเล็ต)"
 
+# AI Translated
 msgid "Always"
-msgstr ""
+msgstr "เสมอ"
 
+# AI Translated
 msgid "Never"
-msgstr ""
+msgstr "ไม่ใช้"
 
+# AI Translated
 msgid "Bigger toolbar icons on the plate, for fingers. Automatic: on when a hybrid PC switches to tablet mode."
-msgstr ""
+msgstr "ไอคอนแถบเครื่องมือบนเพลตใหญ่ขึ้นเพื่อใช้กับนิ้ว อัตโนมัติ: เปิดเมื่อพีซีไฮบริดสลับเป็นโหมดแท็บเล็ต"
 
+# AI Translated
 msgid "Tab bar position"
-msgstr ""
+msgstr "ตำแหน่งแถบแท็บ"
 
+# AI Translated
 msgid "At the top"
-msgstr ""
+msgstr "ด้านบน"
 
+# AI Translated
 msgid "At the bottom"
-msgstr ""
+msgstr "ด้านล่าง"
 
+# AI Translated
 msgid "Where the bar with Prepare, Preview, Device… is shown."
-msgstr ""
+msgstr "ตำแหน่งที่แสดงแถบซึ่งมี เตรียม พรีวิว อุปกรณ์…"
 
 msgid "Use window buttons on left side"
 msgstr "ใช้ปุ่มหน้าต่างทางด้านซ้าย"
@@ -12079,26 +12322,33 @@ msgstr "บนคอมพิวเตอร์ที่มี GPU สองต�
 msgid "Features"
 msgstr "คุณสมบัติ"
 
+# AI Translated
 msgid "Split an object with floating parts"
-msgstr ""
+msgstr "แยกวัตถุที่มีชิ้นส่วนลอย"
 
+# AI Translated
 msgid "Ask each time"
-msgstr ""
+msgstr "ถามทุกครั้ง"
 
+# AI Translated
 msgid "Keep the parts at their height"
-msgstr ""
+msgstr "คงชิ้นส่วนไว้ที่ความสูงเดิม"
 
+# AI Translated
 msgid "Drop the parts on the plate"
-msgstr ""
+msgstr "วางชิ้นส่วนลงบนเพลต"
 
+# AI Translated
 msgid "What to do when an object split to objects has parts above the plate."
-msgstr ""
+msgstr "สิ่งที่จะทำเมื่อวัตถุที่แยกเป็นวัตถุมีชิ้นส่วนลอยอยู่เหนือเพลต"
 
+# AI Translated
 msgid "Show the plate name"
-msgstr ""
+msgstr "แสดงชื่อเพลต"
 
+# AI Translated
 msgid "Show the name of each plate above it, with the button to rename it."
-msgstr ""
+msgstr "แสดงชื่อของแต่ละเพลตไว้ด้านบน พร้อมปุ่มเปลี่ยนชื่อ"
 
 msgid "Multi device management"
 msgstr "การจัดการอุปกรณ์หลายเครื่อง"
@@ -12114,30 +12364,37 @@ msgstr "ฟังก์ชัน CAD (ทดลอง)"
 msgid "With this option enabled, the Design tab is shown, where models can be built and edited parametrically. This feature is experimental and still under development."
 msgstr "เมื่อเปิดใช้ตัวเลือกนี้ จะแสดงแท็บออกแบบ ซึ่งสามารถสร้างและแก้ไขโมเดลแบบพาราเมตริกได้ ฟังก์ชันนี้อยู่ในขั้นทดลองและยังอยู่ระหว่างการพัฒนา"
 
+# AI Translated
 msgid "AI features"
-msgstr ""
+msgstr "ฟีเจอร์ AI"
 
+# AI Translated
 msgid "MCP server"
-msgstr ""
+msgstr "เซิร์ฟเวอร์ MCP"
 
+# AI Translated
 msgid "Run a local server that AI agents connect to through the Model Context Protocol (MCP)."
-msgstr ""
+msgstr "เรียกใช้เซิร์ฟเวอร์ภายในเครื่องที่เอเจนต์ AI เชื่อมต่อผ่าน Model Context Protocol (MCP)"
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: turning the MCP server off ends the connection of the agents that use it."
-msgstr ""
+msgstr "%1%: การปิดเซิร์ฟเวอร์ MCP จะตัดการเชื่อมต่อของเอเจนต์ที่ใช้งานอยู่"
 
+# AI Translated
 msgid "Server port"
-msgstr ""
+msgstr "พอร์ตเซิร์ฟเวอร์"
 
+# AI Translated
 msgid "Local port of the MCP server."
-msgstr ""
+msgstr "พอร์ตภายในเครื่องของเซิร์ฟเวอร์ MCP"
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: changing the port moves the MCP server the agents connect to."
-msgstr ""
+msgstr "%1%: การเปลี่ยนพอร์ตจะย้ายเซิร์ฟเวอร์ MCP ที่เอเจนต์เชื่อมต่ออยู่"
 
 msgid "Load behavior"
 msgstr "พฤติกรรมการโหลด"
@@ -12314,10 +12571,11 @@ msgstr "บิต"
 msgid "Associate files to OrcaSlicer"
 msgstr "เชื่อมโยงไฟล์กับ APslicer"
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: a file association is a setting of Windows."
-msgstr ""
+msgstr "%1%: การเชื่อมโยงไฟล์เป็นการตั้งค่าของ Windows"
 
 msgid "Associate 3MF files to OrcaSlicer"
 msgstr "เชื่อมโยงไฟล์ 3MF กับ APslicer"
@@ -12375,10 +12633,11 @@ msgstr "ลบข้อจำกัดอุณหภูมิแบบผสม
 msgid "With this option enabled, you can print materials with a large temperature difference together."
 msgstr "เมื่อเปิดใช้งานตัวเลือกนี้ คุณสามารถพิมพ์วัสดุที่มีอุณหภูมิแตกต่างกันมากร่วมกันได้"
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: turning it on asks to confirm a warning first."
-msgstr ""
+msgstr "%1%: การเปิดใช้งานจะต้องยืนยันคำเตือนก่อน"
 
 # AI Translated
 msgid "Remember last print action"
@@ -12406,15 +12665,19 @@ msgstr ""
 "ค่าอื่น ๆ จะเปิดประเภทมุมมองนั้นเสมอ\n"
 "คุณยังสามารถสลับประเภทมุมมองในพรีวิวได้ในภายหลัง"
 
+# AI Translated
 msgid "Simplify preview while dragging"
-msgstr ""
+msgstr "ลดรายละเอียดพรีวิวขณะลาก"
 
+# AI Translated
 msgid "Solid model"
-msgstr ""
+msgstr "ทรงตัน"
 
+# AI Translated
 msgid "Shell only"
-msgstr ""
+msgstr "เฉพาะผนัง"
 
+# AI Translated
 msgid ""
 "What the sliced preview draws while you drag the camera or a preview slider, or zoom with the mouse wheel, so that large prints stay responsive. The full toolpaths are restored as soon as you let go.\n"
 "Off: the full toolpaths.\n"
@@ -12422,13 +12685,20 @@ msgid ""
 "Shell only: every layer without its sparse infill, internal solid infill, internal bridges and gap fill, which lie under the walls and skins. Walls, top and bottom surfaces, bridges, supports and the prime tower are drawn whole, so the print looks the same from outside.\n"
 "The bottom and top layers of the visible range are always drawn whole; a layer with no infill of its own, as with infill combination, takes the layers down to the nearest one with infill along."
 msgstr ""
+"สิ่งที่พรีวิวการสไลซ์แสดงขณะคุณลากกล้องหรือแถบเลื่อนพรีวิว หรือซูมด้วยลูกกลิ้งเมาส์ เพื่อให้งานพิมพ์ขนาดใหญ่ยังตอบสนองได้ดี เส้นทางเครื่องมือทั้งหมดจะกลับมาทันทีที่ปล่อย\n"
+"ปิด: เส้นทางเครื่องมือทั้งหมด\n"
+"ทรงตัน: วัตถุที่สไลซ์แล้วและ Prime Tower แสดงเป็นรูปทรงตันด้วยสีของมุมมองปัจจุบัน ตัดตามช่วงเลเยอร์ที่มองเห็น โดยเลเยอร์ล่างสุดและบนสุดของช่วงและส่วนรองรับแสดงเป็นเส้นทางเครื่องมือ ปริมาตรลบจะไม่ถูกตัดออก งานพิมพ์ทีละวัตถุ หรืองานบนเครื่องพิมพ์สายพาน จะคงเส้นทางเครื่องมือทั้งหมดไว้\n"
+"เฉพาะผนัง: ทุกเลเยอร์โดยไม่มีไส้ในแบบโปร่ง ไส้ในแบบทึบ สะพานภายใน และการเติมช่องว่าง ซึ่งอยู่ใต้ผนังและผิว ผนัง ผิวด้านบนและด้านล่าง สะพาน ส่วนรองรับ และ Prime Tower แสดงครบทั้งหมด งานพิมพ์จึงดูเหมือนเดิมจากภายนอก\n"
+"เลเยอร์ล่างสุดและบนสุดของช่วงที่มองเห็นจะแสดงครบเสมอ เลเยอร์ที่ไม่มีไส้ในของตัวเอง เช่น เมื่อใช้การรวมไส้ใน จะแสดงเลเยอร์ด้านล่างไปด้วยจนถึงเลเยอร์ที่มีไส้ในที่ใกล้ที่สุด"
 
+# AI Translated
 msgid "Warn when the preview renders slowly"
-msgstr ""
+msgstr "เตือนเมื่อพรีวิวเรนเดอร์ช้า"
 
+# AI Translated
 #. TRN "Shell only" and "Solid model" are values of "Simplify preview while dragging" above; keep them as translated there.
 msgid "Show a notification when the sliced preview draws slower than 15 frames per second for 5 seconds while you drag it. It suggests Shell only, or Solid model when Shell only is already on or would not help."
-msgstr ""
+msgstr "แสดงการแจ้งเตือนเมื่อพรีวิวการสไลซ์แสดงผลช้ากว่า 15 เฟรมต่อวินาทีเป็นเวลา 5 วินาทีขณะลาก โดยจะแนะนำ เฉพาะผนัง หรือ ทรงตัน หากเปิด เฉพาะผนัง อยู่แล้วหรือไม่ช่วย"
 
 # AI Translated
 msgid "Dim lower layers"

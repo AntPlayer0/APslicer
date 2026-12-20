@@ -14402,33 +14402,39 @@ msgstr "Raderingen av filamentfack %1% avbröts."
 msgid "The filament slot was not deleted."
 msgstr "Filamentfacket raderades inte."
 
+# AI Translated
 #. TRN %1% is a filament slot number.
 #, boost-format
 msgid "Filament %1% is named twice: a mixed filament mixes each filament once."
-msgstr ""
+msgstr "Filament %1% anges två gånger: ett blandat filament blandar varje filament en gång."
 
+# AI Translated
 msgid "A mixed filament mixes two filaments or more."
-msgstr ""
+msgstr "Ett blandat filament blandar två eller fler filament."
 
+# AI Translated
 #. TRN %1% is the filament slot asked for, %2% the number of the last filament that can be mixed.
 #, boost-format
 msgid "Filament %1% does not exist: the filaments that mix are 1 to %2%."
-msgstr ""
+msgstr "Filament %1% finns inte: filamenten som kan blandas är 1 till %2%."
 
 # AI Translated
 msgid "Cannot mix different filament types"
 msgstr "Olika filamenttyper kan inte blandas"
 
+# AI Translated
 msgid "Give one ratio per filament, as percentages that add up to 100."
-msgstr ""
+msgstr "Ange en andel per filament, som procentsatser som tillsammans blir 100."
 
+# AI Translated
 msgid "No mixed filament was added."
-msgstr ""
+msgstr "Inget blandat filament lades till."
 
+# AI Translated
 #. TRN %1% is a filament slot number.
 #, boost-format
 msgid "Filament slot %1% is not a mixed filament."
-msgstr ""
+msgstr "Filamentfack %1% är inte ett blandat filament."
 
 # AI Translated
 msgid "Connect a printer to synchronize the AMS filament list."
@@ -14460,87 +14466,111 @@ msgstr "Alla filament i skrivaren är av okänd typ. Gå till skrivarens skärm 
 msgid "The currently connected printer on the device page is not %s. Please switch to %s before syncing."
 msgstr "Den skrivare som är ansluten på enhetssidan är inte %s. Byt till %s innan du synkroniserar."
 
+# AI Translated
+# Needs human review: 'Map' is the name of a filament-grouping action; check it matches the label the UI uses.
 msgid "Map takes a project with objects on a plate; with none, the filament list is overwritten."
-msgstr ""
+msgstr "Mappning kräver ett projekt med objekt på en platta; utan objekt skrivs filamentlistan över."
 
 msgid "There are no compatible filaments, and sync is not performed."
 msgstr "Det finns inga kompatibla filament och synkronisering utförs inte."
 
+# AI Translated
 msgid "This printer has no print host. Set one in the printer's connection settings."
-msgstr ""
+msgstr "Den här skrivaren har ingen utskriftsvärd. Ange en i skrivarens anslutningsinställningar."
 
+# AI Translated
 msgid "Not every plate is sliced and ready to print. Slice all plates first."
-msgstr ""
+msgstr "Alla plattor är inte beredda och klara för utskrift. Bered alla plattor först."
 
+# AI Translated
 msgid "The plate is not sliced and ready to print. Slice it first."
-msgstr ""
+msgstr "Plattan är inte beredd och klar för utskrift. Bered den först."
 
+# AI Translated
 msgid "For this printer the Print button offers no action on all plates. Name one plate."
-msgstr ""
+msgstr "För den här skrivaren erbjuder knappen Skriv ut ingen åtgärd för alla plattor. Ange en platta."
 
+# AI Translated
 msgid "This printer's kind of print host has no connection test."
-msgstr ""
+msgstr "Den här skrivarens typ av utskriftsvärd har inget anslutningstest."
 
+# AI Translated
 msgid "No printer is connected. Connect one on the Device tab."
-msgstr ""
+msgstr "Ingen skrivare är ansluten. Anslut en på fliken Enhet."
 
+# AI Translated
 #, boost-format
 msgid "The printer's state is %1%, in which its print cannot be paused."
-msgstr ""
+msgstr "Skrivarens status är %1%, där utskriften inte kan pausas."
 
+# AI Translated
 #, boost-format
 msgid "The printer's state is %1%, in which no print is paused to resume."
-msgstr ""
+msgstr "Skrivarens status är %1%, där ingen utskrift är pausad som kan återupptas."
 
+# AI Translated
 #, boost-format
 msgid "The printer's state is %1%, in which no print runs to stop."
-msgstr ""
+msgstr "Skrivarens status är %1%, där ingen utskrift pågår som kan stoppas."
 
+# AI Translated
 msgid "The printer does not support this command."
-msgstr ""
+msgstr "Skrivaren stöder inte det här kommandot."
 
+# AI Translated
 #, boost-format
 msgid "The command was not sent to the printer (error %1%)."
-msgstr ""
+msgstr "Kommandot skickades inte till skrivaren (fel %1%)."
 
+# AI Translated
 msgid "A cut object keeps its number of instances."
-msgstr ""
+msgstr "Ett skuret objekt behåller sitt antal instanser."
 
+# AI Translated
 msgid "The project has unsaved changes."
-msgstr ""
+msgstr "Projektet har osparade ändringar."
 
+# AI Translated
 #. TRN %1% is a file's path inside a ZIP archive.
 #, boost-format
 msgid "The archive holds no model file %1%."
-msgstr ""
+msgstr "Arkivet innehåller ingen modellfil %1%."
 
+# AI Translated
 #. TRN %1% is a file's path.
 #, boost-format
 msgid "%1% could not be read as a ZIP archive."
-msgstr ""
+msgstr "%1% kunde inte läsas som ett ZIP-arkiv."
 
+# AI Translated
 msgid "Nothing was imported."
-msgstr ""
+msgstr "Inget importerades."
 
+# AI Translated
 msgid "A project is saved without G-code, so its file name cannot end in .gcode.3mf. Export the sliced file instead."
-msgstr ""
+msgstr "Ett projekt sparas utan G-code, så dess filnamn kan inte sluta på .gcode.3mf. Exportera den beredda filen i stället."
 
+# AI Translated
 msgid "The project was not saved."
-msgstr ""
+msgstr "Projektet sparades inte."
 
+# AI Translated
 msgid "Make every instance of the object printable first."
-msgstr ""
+msgstr "Gör först varje instans av objektet utskriftsbar."
 
+# AI Translated
 #. TRN %1% is an object's name.
 #, boost-format
 msgid "\"%1%\" has one instance, and an object keeps at least one."
-msgstr ""
+msgstr "\"%1%\" har en instans, och ett objekt behåller minst en."
 
+# AI Translated
 msgid "The number of instances is a whole number from 1 to 1000."
-msgstr ""
+msgstr "Antalet instanser är ett heltal från 1 till 1000."
 
+# AI Translated
 msgid "Close the gizmo that is editing the object first."
-msgstr ""
+msgstr "Stäng först gizmon som redigerar objektet."
 
 msgctxt "Layers"
 msgid "Top"
@@ -14896,8 +14926,10 @@ msgctxt "IDEX/IQEX role"
 msgid "Span"
 msgstr "Span"
 
+# AI Translated
+# Needs human review: Check that the quoted label matches the translation of the 'Tool 1 Position' setting above it.
 msgid "Drives every sliced path. Always tool 1 — use Tool 1 Position above to choose which corner of the bed it occupies. It cannot be moved from the grid."
-msgstr ""
+msgstr "Styr varje beredd bana. Alltid verktyg 1 – använd ”Position för verktyg 1” ovan för att välja vilket hörn av byggplattan det tar. Det kan inte flyttas från rutnätet."
 
 # AI Translated
 msgid "Follows the Primary at the firmware level, printing the same paths offset into its own zone."
@@ -15115,24 +15147,29 @@ msgstr "Det finns nozzeltyper som inte är angivna. Ange nozzeltyp för alla ext
 msgid "Sync extruder infomation"
 msgstr "Synkronisera extruderinformation"
 
+# AI Translated
 msgid "Delete this printer"
-msgstr ""
+msgstr "Radera den här skrivaren"
 
 # AI Translated
 msgid "Synchronize nozzle information and the number of AMS"
 msgstr "Synkronisera nozzelinformation och antalet AMS"
 
+# AI Translated
 msgid "+ Add"
-msgstr ""
+msgstr "+ Lägg till"
 
+# AI Translated
 msgid "Add another printer (brand and model)"
-msgstr ""
+msgstr "Lägg till en annan skrivare (märke och modell)"
 
+# AI Translated
 msgid "+ Create"
-msgstr ""
+msgstr "+ Skapa"
 
+# AI Translated
 msgid "Create a custom printer (your own settings)"
-msgstr ""
+msgstr "Skapa en anpassad skrivare (egna inställningar)"
 
 msgid "Click to edit preset"
 msgstr "Tryck för att redigera inställningar"
@@ -15165,11 +15202,13 @@ msgstr "Ta bort senaste filamentet"
 msgid "Synchronize filament list from AMS"
 msgstr "Synkronisera filament listan från AMS"
 
+# AI Translated
 msgid "+ More filaments"
-msgstr ""
+msgstr "+ Fler filament"
 
+# AI Translated
 msgid "Add other filaments (brands and types)"
-msgstr ""
+msgstr "Lägg till andra filament (märken och typer)"
 
 msgid "Set filaments to use"
 msgstr "Ställ in filament som ska användas"
@@ -15201,8 +15240,9 @@ msgstr "Sök platta, objekt och del."
 msgid "Pellets"
 msgstr "Pellets"
 
+# AI Translated
 msgid "The settings of this printer come from a single source (firmware or web search). Check the bed size, the first layer and the retraction before a long print."
-msgstr ""
+msgstr "Den här skrivarens inställningar kommer från en enda källa (fast programvara eller webbsökning). Kontrollera byggplattans storlek, första lagret och retraktionen före en lång utskrift."
 
 # AI Translated
 msgid "Mixed filament has broken component references"
@@ -15219,8 +15259,9 @@ msgid_plural "Remove all %1% mixed filaments?"
 msgstr[0] "Ta bort %1% blandat filament?"
 msgstr[1] "Ta bort alla %1% blandade filament?"
 
+# AI Translated
 msgid "Removing this filament will shift the tool numbers of later filament slots. Check that the filament assignments still match your printer's physical tools. Continue?"
-msgstr ""
+msgstr "Om du tar bort det här filamentet förskjuts verktygsnumren för senare filamentfack. Kontrollera att filamenttilldelningarna fortfarande stämmer med skrivarens fysiska verktyg. Fortsätta?"
 
 # AI Translated
 msgid "The target mixed filament uses this physical filament as a component. Merging will remove this physical filament and may invalidate the mixed filament. Continue?"
@@ -15455,8 +15496,9 @@ msgstr "Vill du synkronisera skrivarinformationen och byta förinställning auto
 msgid "This project contains a model made in the Design tab and no other geometry. Enable \"CAD feature (experimental)\" in Preferences and restart to see and edit it; it is kept when the project is saved."
 msgstr "Det här projektet innehåller en modell som skapats i fliken Design och ingen annan geometri. Aktivera \"CAD-funktion (experimentell)\" i Inställningar och starta om för att visa och redigera den; den behålls när projektet sparas."
 
+# AI Translated
 msgid "The invalid area has been removed, so please define it again using a valid polygon."
-msgstr ""
+msgstr "Det ogiltiga området har tagits bort, så definiera det igen med en giltig polygon."
 
 msgid "Your object appears to be too large, do you want to scale it down to fit the print bed automatically?"
 msgstr "Objektet verkar vara för stort, vill du skala ner det så att det passar byggplattan automatiskt?"
@@ -15591,9 +15633,10 @@ msgstr "Ogiltlig data"
 msgid "Slicing Canceled"
 msgstr "Beredning avbruten"
 
+# AI Translated
 #, boost-format
 msgid "Filament %1%: this print needs %2% g, but only %3% g are left on the spool."
-msgstr ""
+msgstr "Filament %1%: den här utskriften behöver %2% g, men bara %3% g finns kvar på spolen."
 
 # AI Translated
 #, c-format, boost-format
@@ -15874,9 +15917,10 @@ msgstr "Öppna som projekt"
 msgid "Import geometry only"
 msgstr "Importera endast geometrin"
 
+# AI Translated
 #, boost-format
 msgid "This project was made for another printer (%1%): only the parts were loaded, your printer and settings are kept."
-msgstr ""
+msgstr "Det här projektet gjordes för en annan skrivare (%1%): bara delarna lästes in, din skrivare och dina inställningar behålls."
 
 # AI Translated
 msgid "Only one G-code file can be opened at a time."
@@ -16001,10 +16045,13 @@ msgstr ""
 "Skriv ut per Objekt:\n"
 "Rekommenderar att auto-placering för att undvika kollisioner under utskrift."
 
+# AI Translated
 msgid ""
 "Arrange is not available when printing by object with a per-object skirt and Skirt minimum extrusion length is not zero.\n"
 "Please set Skirt minimum extrusion length to zero or change the print sequence or skirt type to use Arrange."
 msgstr ""
+"”Arrangera” är inte tillgängligt vid utskrift per objekt med en skirt per objekt när ”Minsta extruderingslängd för skirt” inte är noll.\n"
+"Ställ in ”Minsta extruderingslängd för skirt” på noll eller ändra utskriftssekvensen eller skirt-typen för att använda ”Arrangera”."
 
 # AI Translated
 msgid "Send G-code"
@@ -16121,10 +16168,11 @@ msgstr "Trianglar: %1%\n"
 msgid "Use \"Fix Model\" to repair the mesh."
 msgstr "Använd \"Reparera modell\" för att reparera meshen."
 
+# AI Translated
 #. TRN %1%: plate number, %2%: filament number, %3%: filament preset name, %4%: build plate type, such as "Textured PEI Plate"
 #, boost-format
 msgid "Plate %1%: filament %2% (%3%) has a bed temperature of 0 on the %4%. Filament presets use 0 for plates that do not suit the filament; if you did not set it on purpose, choose another plate."
-msgstr ""
+msgstr "Platta %1%: filament %2% (%3%) har byggplattstemperaturen 0 på %4%. Filamentförinställningar använder 0 för plattor som inte passar filamentet; om du inte ställde in det med avsikt, välj en annan platta."
 
 #, c-format, boost-format
 msgid "Plate %d: %s is not suggested for use printing filament %s (%s). If you still want to do this print job, please set this filament's bed temperature to a number that is not zero."
@@ -16249,11 +16297,13 @@ msgstr "Välj Nedladdnings Register"
 msgid "Another OrcaSlicer window is serving agents. This window takes over when it closes."
 msgstr "Another APslicer window is serving agents. This window takes over when it closes."
 
+# AI Translated
 msgid "Not running"
-msgstr ""
+msgstr "Körs inte"
 
+# AI Translated
 msgid "The port must be between 1024 and 65535"
-msgstr ""
+msgstr "Porten måste vara mellan 1024 och 65535"
 
 msgid "The agent connects to the open OrcaSlicer while the MCP server is on. The setup holds the access token, so don't share it."
 msgstr "The agent connects to the open APslicer while the MCP server is on. The setup holds the access token, so don't share it."
@@ -16261,37 +16311,47 @@ msgstr "The agent connects to the open APslicer while the MCP server is on. The 
 msgid "The agent starts this copy of OrcaSlicer when it isn't open, so set the agent up again after OrcaSlicer moves."
 msgstr "The agent starts this copy of APslicer when it isn't open, so set the agent up again after APslicer moves."
 
+# AI Translated
 msgid "Run the copied command in a terminal, then start a new Claude Code session."
-msgstr ""
+msgstr "Kör det kopierade kommandot i en terminal och starta sedan en ny Claude Code-session."
 
+# AI Translated
 msgid "Add the copied lines to config.toml in the .codex folder of your home folder, then start a new Codex session."
-msgstr ""
+msgstr "Lägg till de kopierade raderna i config.toml i mappen .codex i din hemmapp och starta sedan en ny Codex-session."
 
+# AI Translated
 msgid "Add the copied setting to opencode.json in the .config/opencode folder of your home folder, then restart opencode."
-msgstr ""
+msgstr "Lägg till den kopierade inställningen i opencode.json i mappen .config/opencode i din hemmapp och starta sedan om opencode."
 
+# AI Translated
 msgid "Add the copied entry to cordis.patch.yml in the .dsh folder of your home folder, then restart DeepSeek Harness."
-msgstr ""
+msgstr "Lägg till den kopierade posten i cordis.patch.yml i mappen .dsh i din hemmapp och starta sedan om DeepSeek Harness."
 
+# AI Translated
 msgid "Other apps"
-msgstr ""
+msgstr "Andra appar"
 
+# AI Translated
 msgid "Add the copied settings to the app's MCP configuration file. For an app that can't connect over HTTP, choose stdio."
-msgstr ""
+msgstr "Lägg till de kopierade inställningarna i appens MCP-konfigurationsfil. Välj stdio för en app som inte kan ansluta via HTTP."
 
+# AI Translated
 #. TRN Preferences, after a setting that a command line option turned on until OrcaSlicer closes. The row
 #. shows the saved setting, which the option does not change.
 msgid "(on for this run by the command line)"
-msgstr ""
+msgstr "(på för den här körningen via kommandoraden)"
 
+# AI Translated
 msgid "Unrestricted"
-msgstr ""
+msgstr "Obegränsad"
 
+# AI Translated
 msgid "Restricted"
-msgstr ""
+msgstr "Begränsad"
 
+# AI Translated
 msgid "Change"
-msgstr ""
+msgstr "Ändra"
 
 # AI Translated
 #, c-format, boost-format
@@ -16424,32 +16484,38 @@ msgstr "Brittisk standard"
 msgid "Let AI agents such as Claude Code and Codex open and slice models, change settings and take screenshots while OrcaSlicer is open. Only programs on this computer can connect."
 msgstr "Let AI agents such as Claude Code and Codex open and slice models, change settings and take screenshots while APslicer is open. Only programs on this computer can connect."
 
+# AI Translated
 msgid "Toolbar"
-msgstr ""
+msgstr "Verktygsfält"
 
 msgid "Customize"
 msgstr "Anpassa"
 
+# AI Translated
 msgid "Server address"
-msgstr ""
+msgstr "Serveradress"
 
+# AI Translated
 msgid "The address agents connect to over HTTP, with the access token."
-msgstr ""
+msgstr "Adressen som agenter ansluter till via HTTP, med åtkomsttoken."
 
+# AI Translated
 msgid "Connection type"
-msgstr ""
+msgstr "Anslutningstyp"
 
 msgid "How the agent you set up below connects to OrcaSlicer."
 msgstr "How the agent you set up below connects to APslicer."
 
+# AI Translated
 msgid "Add to an agent"
-msgstr ""
+msgstr "Lägg till i en agent"
 
 msgid "Copy the setup that connects the chosen agent to OrcaSlicer."
 msgstr "Copy the setup that connects the chosen agent to APslicer."
 
+# AI Translated
 msgid "Whether Python scripts are subject to the same permission checks as plugins, or bypass them."
-msgstr ""
+msgstr "Om Python-skript omfattas av samma behörighetskontroller som insticksmoduler, eller kringgår dem."
 
 # AI Translated
 msgid "File associations for the Microsoft Store version are managed by Windows Settings."
@@ -16463,20 +16529,25 @@ msgstr "Öppna Windows-inställningar för standardappar"
 msgid "Associate web links to OrcaSlicer"
 msgstr "Koppla webblänkar till APslicer"
 
+# AI Translated
 msgid "The configured outline color is invalid."
-msgstr ""
+msgstr "Den konfigurerade konturfärgen är ogiltig."
 
+# AI Translated
 msgid "Persistent color"
-msgstr ""
+msgstr "Beständig färg"
 
+# AI Translated
 msgid "Choose the color of the persistent outlines of unselected objects."
-msgstr ""
+msgstr "Välj färgen på de beständiga konturerna för objekt som inte är markerade."
 
+# AI Translated
 msgid "Selection color"
-msgstr ""
+msgstr "Markeringsfärg"
 
+# AI Translated
 msgid "Choose the color of the outlines of selected objects."
-msgstr ""
+msgstr "Välj färgen på konturerna för markerade objekt."
 
 # AI Translated
 msgid "3D scene benchmark"
@@ -16736,8 +16807,9 @@ msgstr "Filament %d (blandat)"
 msgid "%1% needs %2%, whose material will not be published."
 msgstr "%1% behöver %2%, vars material inte kommer att publiceras."
 
+# AI Translated
 msgid "To publish a mixed filament, publish every filament it uses."
-msgstr ""
+msgstr "För att publicera ett blandat filament, publicera varje filament som det använder."
 
 # AI Translated
 msgid "Publish anyway"
@@ -16767,23 +16839,28 @@ msgstr "Fullständig publicering"
 msgid "Embed the entire filament of this slot in the 3MF file"
 msgstr "Bädda in hela filamentet från den här platsen i 3MF-filen"
 
+# AI Translated
 msgctxt "Publish"
 msgid "Color"
-msgstr ""
+msgstr "Färg"
 
+# AI Translated
 msgid "Publish this filament slot's color in the 3MF file"
-msgstr ""
+msgstr "Publicera det här filamentfackets färg i 3MF-filen"
 
+# AI Translated
 msgctxt "Publish"
 msgid "Type"
-msgstr ""
+msgstr "Typ"
 
+# AI Translated
 msgid "Publish this filament slot's material type in the 3MF file"
-msgstr ""
+msgstr "Publicera det här filamentfackets materialtyp i 3MF-filen"
 
+# AI Translated
 #, c-format, boost-format
 msgid "Slot %d uses \"%s\". Select that filament in the sidebar first to edit its settings."
-msgstr ""
+msgstr "Fack %d använder \"%s\". Välj det filamentet i sidofältet först för att redigera dess inställningar."
 
 # AI Translated
 msgid "Filter non-selected"
@@ -16840,10 +16917,13 @@ msgstr "Förinställning \"%1%\" finns redan och fungerar inte med nuvarande skr
 msgid "Please note that saving will overwrite the current preset."
 msgstr "Observera att om du sparar kommer den aktuella förinställningen att skrivas över"
 
+# AI Translated
 msgid ""
 "Name is invalid;\n"
 "control characters are not allowed."
 msgstr ""
+"Namnet är ogiltigt;\n"
+"kontrolltecken är inte tillåtna."
 
 # AI Translated
 msgid "The name is a reserved system name."
@@ -18027,8 +18107,9 @@ msgstr "fullständigt profilnamn"
 msgid "symbolic profile name"
 msgstr "symboliskt profilnamn"
 
+# AI Translated
 msgid "Layers and perimeters"
-msgstr ""
+msgstr "Lager och perimetrar"
 
 msgid "Walls"
 msgstr "Väggar"
@@ -18047,8 +18128,9 @@ msgstr "Väggar och ytor"
 msgid "Bridging"
 msgstr "Bridging"
 
+# AI Translated
 msgid "Skirt and brim"
-msgstr ""
+msgstr "Skirt och brim"
 
 # AI Translated
 msgid "Raft"
@@ -18065,8 +18147,9 @@ msgstr "Strykning av support"
 msgid "Tree supports"
 msgstr "Tree support"
 
+# AI Translated
 msgid "Speed definition"
-msgstr ""
+msgstr "Hastighetsdefinition"
 
 msgid "First layer speed"
 msgstr "Hastighet på första lager"
@@ -18081,8 +18164,9 @@ msgstr "Hastighet vid överhäng"
 msgid "Set speed for external and internal bridges"
 msgstr "Ange hastighet för yttre och inre bridges"
 
+# AI Translated
 msgid "Set volumetric speed for external and internal bridges"
-msgstr ""
+msgstr "Ange volymetrisk hastighet för yttre och inre bridges"
 
 msgid "Travel speed"
 msgstr "Förflyttnings hastighet"
@@ -18119,8 +18203,9 @@ msgstr "Z-konturering"
 msgid "Special mode"
 msgstr "Special läge"
 
+# AI Translated
 msgid "Output options"
-msgstr ""
+msgstr "Utdataalternativ"
 
 # AI Translated
 msgid "G-code output"
@@ -18156,8 +18241,9 @@ msgstr "Återkommande"
 msgid "Custom filament print order is unavailable while the plate contains mixed-color filaments."
 msgstr "Anpassad utskriftsordning för filament är inte tillgänglig när plattan innehåller blandade filament."
 
+# AI Translated
 msgid "Fuzzy Skin"
-msgstr ""
+msgstr "Ojämn yta"
 
 #, c-format, boost-format
 msgid ""
@@ -18405,11 +18491,13 @@ msgstr "Den valda skrivaren stöder inte styrning av kammarens temperatur."
 msgid "Set nonzero volumetric speed coefficients before enabling adaptive volumetric speed."
 msgstr "Ange koefficienter för volymetrisk hastighet som inte är noll innan du aktiverar adaptiv volymetrisk hastighet."
 
+# AI Translated
 msgid "Select wipe tower Type 1 in the printer settings to use this setting."
-msgstr ""
+msgstr "Välj ”Typ 1” för prime tornet i skrivarinställningarna för att använda den här inställningen."
 
+# AI Translated
 msgid "Select wipe tower Type 1 on a printer whose extruder holds more than one nozzle to use this setting."
-msgstr ""
+msgstr "Välj ”Typ 1” för prime tornet på en skrivare vars extruder har mer än en nozzel för att använda den här inställningen."
 
 # AI Translated
 msgid "Enable multitool ramming to edit this setting."
@@ -18607,8 +18695,9 @@ msgstr "Lagerhöjds begränsning"
 msgid "Z-Hop"
 msgstr "Z-Hop"
 
+# AI Translated
 msgid "Rarely used setting: switch to Expert mode to see it."
-msgstr ""
+msgstr "Sällan använd inställning: byt till Expert-läget för att se den."
 
 # AI Translated
 msgid "Power loss recovery requires a Bambu Lab printer or the Marlin firmware G-code flavor."
@@ -18967,10 +19056,11 @@ msgctxt "Nozzle flow type"
 msgid "XHF"
 msgstr "XHF"
 
+# AI Translated
 #. TRN Printer settings extruder tab: the extruder's name, e.g. "Extruder 2", and its nozzle flow tag, e.g. "HF".
 #, c-format, boost-format
 msgid "%s: %s"
-msgstr ""
+msgstr "%s: %s"
 
 # AI Translated
 msgid "No modifications need to be copied."
@@ -18990,10 +19080,11 @@ msgstr "Ändra parametrar för %s"
 msgid "Do you want to modify the following parameters of the %s to that of the %s?"
 msgstr "Vill du ändra följande parametrar för %s till dem som gäller för %s?"
 
+# AI Translated
 #. TRN %1% is the extruder (or nozzle variant) the values are copied from, %2% the list of those they are copied to, as the switch names them, e.g. "T2 HF, T3 HF".
 #, boost-format
 msgid "Do you want to copy the following parameters of %1% to %2%?"
-msgstr ""
+msgstr "Vill du kopiera följande parametrar från %1% till %2%?"
 
 msgid "Click to reset current value and attach to the global value."
 msgstr "Klicka för att återställa aktuellt värde och koppla till det övergripande värdet."
@@ -19146,14 +19237,17 @@ msgstr ""
 "\n"
 "Du kan förkasta de förinställningsvärden du har ändrat, eller välja att överföra de ändrade värdena till det nya projektet"
 
+# AI Translated
 msgid "Click the compare button to see the full value."
-msgstr ""
+msgstr "Klicka på jämförelseknappen för att se hela värdet."
 
+# AI Translated
 msgid "Process settings"
-msgstr ""
+msgstr "Processinställningar"
 
+# AI Translated
 msgid "Compare the full values"
-msgstr ""
+msgstr "Jämför de fullständiga värdena"
 
 msgid "Others"
 msgstr "Andra"
@@ -19554,122 +19648,159 @@ msgctxt "Printer vendor"
 msgid "Custom"
 msgstr "Anpassade"
 
+# AI Translated
 msgid "All brands"
-msgstr ""
+msgstr "Alla märken"
 
+# AI Translated
 msgid "Is your printer modified?"
-msgstr ""
+msgstr "Är din skrivare modifierad?"
 
+# AI Translated
 msgid "For example another extruder, Klipper firmware, a levelling probe or another nozzle. APslicer then adapts the settings."
-msgstr ""
+msgstr "Till exempel en annan extruder, Klipper-firmware, en nivelleringssensor eller en annan nozzel. APslicer anpassar då inställningarna."
 
+# AI Translated
 msgid "No, it is original"
-msgstr ""
+msgstr "Nej, den är original"
 
+# AI Translated
 msgid "Yes, it is modified"
-msgstr ""
+msgstr "Ja, den är modifierad"
 
+# AI Translated
 msgid "Direct drive: the motor sits on the print head. Bowden: the motor is on the frame and pushes the filament through a tube."
-msgstr ""
+msgstr "Direct Drive: motorn sitter på skrivhuvudet. Bowden: motorn sitter på ramen och trycker filamentet genom ett rör."
 
+# AI Translated
 msgid "Original (unchanged)"
-msgstr ""
+msgstr "Original (oförändrad)"
 
 # AI Translated
 msgid "Firmware"
 msgstr "Firmware"
 
+# AI Translated
 msgid "The program inside the printer's board. Klipper also needs a small computer (Raspberry Pi, Sonic Pad…)."
-msgstr ""
+msgstr "Programmet på skrivarens kretskort. Klipper behöver också en liten dator (Raspberry Pi, Sonic Pad…)."
 
+# AI Translated
 msgid "Levelling probe"
-msgstr ""
+msgstr "Nivelleringssensor"
 
+# AI Translated
 msgid "A probe (BLTouch, CR Touch…) measures the bed before each print."
-msgstr ""
+msgstr "En sensor (BLTouch, CR Touch…) mäter byggplattan före varje utskrift."
 
+# AI Translated
 msgid "Added"
-msgstr ""
+msgstr "Tillagd"
 
+# AI Translated
 msgid "Layer heights follow the nozzle: from 25 to 75 percent of its diameter."
-msgstr ""
+msgstr "Lagerhöjderna följer nozzeln: från 25 till 75 procent av dess diameter."
 
+# AI Translated
 #. TRN %s are the step number and the number of steps
 #, c-format, boost-format
 msgid "Step %s of %s"
-msgstr ""
+msgstr "Steg %s av %s"
 
+# AI Translated
 msgid "Details or exact reference (optional, for \"Other\"):"
-msgstr ""
+msgstr "Detaljer eller exakt referens (valfritt, för ”Andra”):"
 
+# AI Translated
 msgid "Hotend (print head)"
-msgstr ""
+msgstr "Hotend (skrivhuvud)"
 
+# AI Translated
 msgid "The part that melts the filament. A high-flow hotend can print faster; its limit is set in the filament settings."
-msgstr ""
+msgstr "Delen som smälter filamentet. En high-flow-hotend kan skriva ut snabbare; dess gräns anges i filamentinställningarna."
 
+# AI Translated
 msgid "Standard (V6, MK8…)"
-msgstr ""
+msgstr "Standard (V6, MK8…)"
 
+# AI Translated
 msgid "High flow (Volcano, CHT, Rapido…)"
-msgstr ""
+msgstr "High flow (Volcano, CHT, Rapido…)"
 
+# AI Translated
 msgid "Klipper start and end macros"
-msgstr ""
+msgstr "Start- och slutmakron för Klipper"
 
+# AI Translated
 msgid "Only for Klipper. Many profiles start with PRINT_START and end with PRINT_END. If your printer.cfg does not have these macros, the print cannot start: choose the universal start."
-msgstr ""
+msgstr "Endast för Klipper. Många profiler börjar med PRINT_START och slutar med PRINT_END. Om din printer.cfg inte har dessa makron kan utskriften inte starta: välj den universella starten."
 
+# AI Translated
 msgid "Do not change"
-msgstr ""
+msgstr "Ändra inte"
 
+# AI Translated
 msgid "My printer.cfg has PRINT_START and PRINT_END"
-msgstr ""
+msgstr "Min printer.cfg har PRINT_START och PRINT_END"
 
+# AI Translated
 msgid "I don't know / no macros: universal start"
-msgstr ""
+msgstr "Vet inte / inga makron: universell start"
 
+# AI Translated
 msgid "My macro has another name"
-msgstr ""
+msgstr "Mitt makro har ett annat namn"
 
+# AI Translated
 msgid "Frame and motion"
-msgstr ""
+msgstr "Ram och rörelse"
 
+# AI Translated
 msgid "For example linear rails, or a reinforced frame (Anet A8 to AM8, aluminium extrusions). Noted in the printer's notes; speeds are not raised automatically."
-msgstr ""
+msgstr "Till exempel linjärskenor eller en förstärkt ram (Anet A8 till AM8, aluminiumprofiler). Noteras i skrivarens anteckningar; hastigheterna höjs inte automatiskt."
 
+# AI Translated
 msgid "Linear rails"
-msgstr ""
+msgstr "Linjärskenor"
 
+# AI Translated
 msgid "Reinforced frame"
-msgstr ""
+msgstr "Förstärkt ram"
 
+# AI Translated
 msgid "Linear rails and reinforced frame"
-msgstr ""
+msgstr "Linjärskenor och förstärkt ram"
 
+# AI Translated
 msgid "Added (BLTouch, CR Touch…)"
-msgstr ""
+msgstr "Tillagd (BLTouch, CR Touch…)"
 
+# AI Translated
 msgid "Layer heights follow the nozzle: from 20 to 75 percent of its diameter."
-msgstr ""
+msgstr "Lagerhöjderna följer nozzeln: från 20 till 75 procent av dess diameter."
 
+# AI Translated
 msgid "Start and end G-code"
-msgstr ""
+msgstr "Start- och slut-G-code"
 
+# AI Translated
 msgid "The commands sent before and after each print. If you changed them on your printer, or if the print does not start, choose the universal start: it works on every firmware, without macros."
-msgstr ""
+msgstr "Kommandona som skickas före och efter varje utskrift. Om du har ändrat dem på din skrivare, eller om utskriften inte startar, välj den universella starten: den fungerar med all fast programvara, utan makron."
 
+# AI Translated
 msgid "Universal start and end (no macro needed)"
-msgstr ""
+msgstr "Universell start och slut (inget makro behövs)"
 
+# AI Translated
 msgid "My own: I will paste them in Printer settings > Machine G-code"
-msgstr ""
+msgstr "Egna: jag klistrar in dem i Skrivarens inställningar > Maskinens G-code"
 
+# AI Translated
 msgid "Anything else?"
-msgstr ""
+msgstr "Något mer?"
 
+# AI Translated
 msgid "Optional: other modifications or exact part references. They are saved in the printer's notes."
-msgstr ""
+msgstr "Valfritt: andra modifieringar eller exakta artikelnummer för delar. De sparas i skrivarens anteckningar."
 
 # AI Translated
 msgid "Welcome to Orca Slicer"
@@ -20697,8 +20828,9 @@ msgstr "Prime tornet är för nära ett undantagsområde. Det kan förekomma kol
 msgid "Prime tower is too close to the clumping detection area. There may be collisions when printing."
 msgstr "Prime tornet ligger för nära området för klumpdetektering. Det kan uppstå kollisioner vid utskrift."
 
+# AI Translated
 msgid "The extruder printable areas share no common area, so the prime tower cannot be printed.\n"
-msgstr ""
+msgstr "Extrudrarnas utskrivbara områden har ingen gemensam yta, så prime tornet kan inte skrivas ut.\n"
 
 # AI Translated
 msgid "Prime tower is partially outside the printable area, and it cannot be printed.\n"
@@ -20738,10 +20870,11 @@ msgstr "Prime Tower stöds endast om alla objekt har samma variabla lagerhöjd."
 msgid "No extrusions under current settings."
 msgstr "Nuvarande inställning har ingen extrudering."
 
+# AI Translated
 #. TRN %1% is a comma-separated list of 1-based filament slots, %2% the configured tool count.
 #, boost-format
 msgid "The print uses filament slots past the configured tool count (used: %1%; configured: %2%). The generated G-code may use a tool the printer does not have."
-msgstr ""
+msgstr "Utskriften använder filamentfack utöver det konfigurerade antalet verktyg (använda: %1%; konfigurerade: %2%). Den genererade G-coden kan använda ett verktyg som skrivaren inte har."
 
 # AI Translated
 #. TRN %1% is the filament number as shown in the filament list, starting from 1.
@@ -20824,9 +20957,10 @@ msgstr "Bandrensningstornet är aktiverat men projektet har inget rensningstorno
 msgid "The project contains multiple managed belt purge towers. Reload the plate or toggle the belt purge tower off and on to regenerate it."
 msgstr "Projektet innehåller flera hanterade bandrensningstorn. Läs in plattan igen eller stäng av och slå på bandrensningstornet för att generera om det."
 
+# AI Translated
 #. TRN "Precise Z height" is a print setting, "prime tower" the tower that purges the nozzle between filaments.
 msgid "Precise Z height is not applied: with the prime tower, objects of different heights that use variable layer height have to share their layers."
-msgstr ""
+msgstr "”Exakt Z-höjd” tillämpas inte: med prime tornet måste objekt med olika höjd som använder variabel lagerhöjd dela sina lager."
 
 msgid "Enabling both precise Z height and the prime tower may cause slicing errors."
 msgstr "Att aktivera både exakt Z-höjd och rengöringstornet kan orsaka skärningsfel."
@@ -20844,10 +20978,12 @@ msgstr "Kontrollera \"Per objekt\" utskrifts sekvens för att skriva ut multipla
 msgid "Spiral vase mode needs no sparse infill, one wall loop and no top shell layers, but the object %1% uses other values, so it will not print as a continuous spiral."
 msgstr "Spiralvasläget kräver en vägg, ingen sparsam ifyllnad och inga övre skallager, men objektet %1% använder andra värden och skrivs därför inte ut som en sammanhängande spiral."
 
+# AI Translated
+# Needs human review: Check that the quoted strategy names match the translated choices of the sparse infill strategy setting (Crossing / Non-crossing).
 #. TRN %1% is the object name.
 #, boost-format
 msgid "The sparse infill of the object %1% uses the Crossing strategy with more than 3 lines. Its walls overlap over a large area at every crossing, which can over-extrude there and make the nozzle scrape the infill. Use the Non-crossing strategy or fewer lines."
-msgstr ""
+msgstr "Den sparsamma ifyllnaden i objektet %1% använder strategin ”Korsande” med fler än 3 linjer. Dess väggar överlappar över en stor yta vid varje korsning, vilket kan ge överextrudering där och få nozzeln att skrapa ifyllnaden. Använd strategin ”Icke-korsande” eller färre linjer."
 
 # AI Translated
 #, boost-format
@@ -20871,8 +21007,9 @@ msgstr "Objektet %1% överskrider byggvolymens maximala höjd."
 msgid "Variable layer height is not supported with Organic supports."
 msgstr "Variabel lagerhöjd stöds inte med organiska support."
 
+# AI Translated
 msgid "The brim filament cannot be a mixed filament."
-msgstr ""
+msgstr "Filamentet för brim kan inte vara ett blandat filament."
 
 # AI Translated
 msgid "The wipe tower filament cannot be a mixed filament."
@@ -21069,10 +21206,11 @@ msgstr "Exporterar G-code"
 msgid "Generating G-code"
 msgstr "Skapar G-code"
 
+# AI Translated
 #. TRN %1% is the object name.
 #, boost-format
 msgid "The prime tower is printed at the height of a spiral vase height range of the object %1%. These layers will not print as a continuous spiral."
-msgstr ""
+msgstr "Prime tornet skrivs ut på höjden av ett höjdintervall med spiral vas i objektet %1%. Dessa lager skrivs inte ut som en sammanhängande spiral."
 
 # AI Translated
 #. TRN %1% is a file path.
@@ -21174,17 +21312,21 @@ msgstr "Anpassad byggplattas textur"
 msgid "Bed custom model"
 msgstr "Anpassad byggplattas typ"
 
+# AI Translated
 msgid "Printer asset plugins"
-msgstr ""
+msgstr "Insticksmoduler för skrivarresurser"
 
+# AI Translated
 msgid "Resource printer asset plugins whose bed model or texture this printer uses."
-msgstr ""
+msgstr "Resursinsticksmoduler för skrivarresurser vars byggplattsmodell eller textur den här skrivaren använder."
 
+# AI Translated
 msgid "Printer plugins used"
-msgstr ""
+msgstr "Använda skrivarinsticksmoduler"
 
+# AI Translated
 msgid "Plugin capabilities referenced by this printer preset, stored as name;uuid;capability."
-msgstr ""
+msgstr "Insticksmodulers förmågor som den här skrivarförinställningen refererar till, lagrade som name;uuid;capability."
 
 msgid "Elephant foot compensation"
 msgstr "Elefant fots kompensation"
@@ -21443,8 +21585,9 @@ msgstr "Inträngningslager för färgläggning, botten"
 msgid "The number of layers, including the bottom surface layer, that take the color painted on a bottom surface. Set to 0 to use the bottom shell layers. A value larger than the bottom shell also colors the sparse infill above the painted area."
 msgstr "Antalet lager, inklusive bottenytans lager, som får färgen som färglagts på en bottenyta. Sätt till 0 för att använda bottenskalets lager. Ett värde som överstiger bottenskalets lager färgar även den sparsamma ifyllnaden ovanför det färglagda området."
 
+# AI Translated
 msgid "When enabled on a height range modifier, this Z band is printed in spiral vase mode (single continuous wall, no infill or top solid layers). Use with wall loops = 1 and zero infill. Global Spiral vase in print settings overrides this. Unlike global Spiral vase, there are no solid bottom layers inside the band: spiral slicing starts on the first layer of the modifier. Place solid floors and walls in the print settings below the band; the slicer adds top solid layers on the last normal layer before the band."
-msgstr ""
+msgstr "När det är aktiverat på en modifierare för höjdintervall skrivs det här Z-bandet ut i spiral vas-läge (en enda sammanhängande vägg, utan ifyllnad eller övre solida lager). Använd med antal väggar = 1 och noll ifyllnad. Global spiral vas i utskriftsinställningarna går före. Till skillnad från global spiral vas finns det inga solida bottenlager inuti bandet: den spiralformade beredningen börjar på modifierarens första lager. Placera solida golv och väggar i utskriftsinställningarna under bandet; slicern lägger till övre solida lager på det sista normala lagret före bandet."
 
 # AI Translated
 msgid "Smooth Spiral"
@@ -22024,6 +22167,7 @@ msgstr "Aktivera detta val för att sänka hastigheten för olika överhängs gr
 msgid "Slow down for curled perimeters"
 msgstr "Sakta ner för uppböjda perimetrar"
 
+# AI Translated
 #, no-c-format, no-boost-format
 msgid ""
 "Enable this option to slow down printing in areas where perimeters may have curled upwards.\n"
@@ -22041,17 +22185,36 @@ msgid ""
 "Note: When this option is enabled, overhang perimeters are treated like overhangs, meaning the overhang speed is applied even if the overhanging perimeter is part of a bridge.\n"
 "For example, when the perimeters are 100% overhanging, with no wall supporting them from underneath, the 75-87% overhang speed will be applied, limited by the bridge speed."
 msgstr ""
+"Aktivera det här alternativet för att sakta ner utskriften i områden där perimetrar kan ha böjts uppåt.\n"
+"Till exempel tillämpas extra nedsaktning vid utskrift av överhäng på skarpa hörn som fören på Benchys skrov, vilket minskar uppböjningen som förstärks över flera lager.\n"
+"\n"
+"Det rekommenderas i allmänhet att ha det här alternativet påslaget, om inte skrivarens kylning är tillräckligt kraftig eller utskriftshastigheten tillräckligt låg för att perimetrar inte ska böjas upp.\n"
+"Vid utskrift med hög hastighet för yttre perimetrar kan den här parametern ge artefakter i väggen vid nedsaktning, eftersom de potentiellt stora skillnaderna i utskriftshastighet gör att extrudern inte hinner med den begärda flödesändringen.\n"
+"Grundorsaken till dessa artefakter är oftast en något felaktig PA-kalibrering, särskilt i kombination med en lång utjämningstid för PA.\n"
+"\n"
+"Rekommendationer när det här alternativet aktiveras:\n"
+"1. Minska utjämningstiden för Pressure Advance till 0.015 - 0.02 så att extrudern reagerar snabbt på hastighetsändringarna.\n"
+"2. Öka de lägsta utskriftshastigheterna för att begränsa nedsaktningens storlek och minska skillnaden mellan snabba och långsamma segment.\n"
+"3. Om artefakter fortfarande uppstår, aktivera ”Utjämning av extruderingshastighet” (ERS) för att jämna ut flödesövergångarna ytterligare.\n"
+"\n"
+"Obs: När det här alternativet är aktiverat behandlas överhängande perimetrar som överhäng, vilket innebär att överhängshastigheten tillämpas även om den överhängande perimetern är en del av en bridge.\n"
+"Till exempel, när perimetrarna överhänger till 100 % utan någon vägg som stöder dem underifrån, tillämpas överhängshastigheten för 75-87 %, begränsad av bridge-hastigheten."
 
+# AI Translated
 #, no-c-format, no-boost-format
 msgid ""
 "Speeds for walls that overhang the layer below, by how much of their line width overhangs. The speed blends from the wall speed at 10% to each speed in turn, and reaches each one at the top of its range.\n"
 "Above 87%, the last speed holds while \"Slow down for curled perimeters\" is on. Otherwise the speed blends into the external bridge speed at 100%.\n"
 "A percentage is taken of the outer wall speed for outer walls, and of the inner wall speed for inner walls. 0 keeps the wall speed at that point."
 msgstr ""
+"Hastigheter för väggar som hänger över lagret under, efter hur stor del av deras linjebredd som hänger över. Hastigheten övergår från vägghastigheten vid 10 % till varje hastighet i tur och ordning, och når var och en vid toppen av dess intervall.\n"
+"Över 87 % gäller den sista hastigheten medan ”Sakta ner för uppböjda perimetrar” är på. Annars övergår hastigheten till hastigheten för yttre bridges vid 100 %.\n"
+"En procentsats räknas på den yttre väggens hastighet för yttre väggar och på den inre väggens hastighet för inre väggar. 0 behåller vägghastigheten vid den punkten."
 
 msgid "mm/s or %"
 msgstr "mm/s eller %."
 
+# AI Translated
 msgid ""
 "Speed of the externally visible bridge extrusions.\n"
 "\n"
@@ -22059,12 +22222,21 @@ msgid ""
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and \"Max external volumetric speed\"."
 msgstr ""
+"Hastighet för de utvändigt synliga bridge-extruderingarna.\n"
+"\n"
+"Dessutom är detta, om ”Sakta ner för uppböjda perimetrar” är inaktiverat, utskriftshastigheten för överhängande väggar som stöds till mindre än 13 %, oavsett om de är en del av en bridge eller ett överhäng.\n"
+"\n"
+"Den resulterande hastigheten begränsas av filamentets ”Max volymetrisk hastighet” och ”Max extern volymetrisk hastighet”."
 
+# AI Translated
 msgid ""
 "Speed of internal bridges. If the value is expressed as a percentage, it will be calculated based on the bridge_speed. Default value is 150%.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Hastighet för inre bridges. Om värdet anges i procent beräknas det utifrån bridge_speed. Standardvärdet är 150%.\n"
+"\n"
+"Den resulterande hastigheten begränsas av filamentets ”Max volymetrisk hastighet”."
 
 msgid "This is the distance from the model to the outermost brim line."
 msgstr "Avståndet från modellen till yttersta brim linjen"
@@ -22165,10 +22337,13 @@ msgstr "Kombinera brim"
 msgid "Combine multiple brims into one when they are close to each other. This can improve brim adhesion."
 msgstr "Slå ihop flera brim till en när de ligger nära varandra. Det kan förbättra brimmets vidhäftning."
 
+# AI Translated
 msgid ""
 "Filament to print the brim.\n"
 "\"Default\" prints it with the first filament that prints the object on the first layer."
 msgstr ""
+"Filament för att skriva ut brim.\n"
+"”Standard” skriver ut den med det första filamentet som skriver ut objektet på första lagret."
 
 # AI Translated
 msgid "Only draw brim over the sharp edges of the model."
@@ -22192,11 +22367,15 @@ msgstr ""
 msgid "Brim ear detection radius"
 msgstr "Detekteringsradie för brim-öra"
 
+# AI Translated
 msgid ""
 "The direction change at a corner is measured over a window of this length along the outline.\n"
 "The window grows while the outline keeps curving, so a rounded corner counts as one corner once its whole turn is seen.\n"
 "0 to measure the angle at every vertex without smoothing."
 msgstr ""
+"Riktningsändringen vid ett hörn mäts över ett fönster av den här längden längs konturen.\n"
+"Fönstret växer medan konturen fortsätter att böja sig, så att ett rundat hörn räknas som ett hörn när hela dess vridning har setts.\n"
+"0 för att mäta vinkeln vid varje hörnpunkt utan utjämning."
 
 # AI Translated
 msgid "Brim ears outer only"
@@ -22669,20 +22848,28 @@ msgstr "Linjemönster för inre solid ifyllnad. Om detektering av smal inre soli
 msgid "Line width of outer wall. If expressed as a %, it will be computed over the nozzle diameter."
 msgstr "Linjebredd för ytterväggen. Om värdet anges i % beräknas det utifrån nozzeldiametern."
 
+# AI Translated
 msgid ""
 "This is the printing speed for the outer walls of parts. These are generally printed slower than inner walls for higher quality.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and \"Max external volumetric speed\"."
 msgstr ""
+"Detta är utskriftshastigheten för delarnas yttre väggar. De skrivs i allmänhet ut långsammare än inre väggar för högre kvalitet.\n"
+"\n"
+"Den resulterande hastigheten begränsas av filamentets ”Max volymetrisk hastighet” och ”Max extern volymetrisk hastighet”."
 
 msgid "Small perimeters"
 msgstr "Små perimetrar"
 
+# AI Translated
 msgid ""
 "This separate setting will affect the speed of perimeters having radius <= small_perimeter_threshold (usually holes). If expressed as percentage (for example: 80%) it will be calculated on the outer wall speed setting above.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and, on outer walls, \"Max external volumetric speed\"."
 msgstr ""
+"Den här separata inställningen påverkar hastigheten för perimetrar med en radie <= small_perimeter_threshold (vanligtvis hål). Om den anges i procent (till exempel: 80%) beräknas den på inställningen för yttre väggens hastighet ovan.\n"
+"\n"
+"Den resulterande hastigheten begränsas av filamentets ”Max volymetrisk hastighet” och, på yttre väggar, av ”Max extern volymetrisk hastighet”."
 
 # AI Translated
 msgid "Small perimeters threshold"
@@ -22695,11 +22882,15 @@ msgstr "Detta ställer in tröskelvärdet för liten perimeterlängd. Standardgr
 msgid "Small support perimeters"
 msgstr "Små supportperimetrar"
 
+# AI Translated
 msgid ""
 "Same as \"Small perimeters\", but for supports. This separate setting will affect the speed of support for areas <= `small_support_perimeter_threshold`. If expressed as a percentage (for example: 80%), it will be calculated on the support or support interface speed setting above.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Samma som ”Små perimetrar”, men för support. Den här separata inställningen påverkar hastigheten för support i områden <= `small_support_perimeter_threshold`. Om den anges i procent (till exempel: 80%) beräknas den på inställningen för hastigheten för support eller support kontaktyta ovan.\n"
+"\n"
+"Den resulterande hastigheten begränsas av filamentets ”Max volymetrisk hastighet”."
 
 # AI Translated
 msgid "Small support perimeters threshold"
@@ -22709,32 +22900,49 @@ msgstr "Tröskel för små supportperimetrar"
 msgid "This sets the threshold for small support perimeter length. The default threshold is 0mm."
 msgstr "Detta anger tröskeln för längden på små supportperimetrar. Standardtröskeln är 0 mm."
 
+# AI Translated
 msgid "Volumetric speeds"
-msgstr ""
+msgstr "Volymetriska hastigheter"
 
+# AI Translated
 msgid ""
 "Set the speed of each feature as a volumetric flow (mm³/s) instead of a linear speed (mm/s). Each line is then printed at its feature's flow divided by the line's cross section, so lines of different width or height extrude the same flow. A volumetric speed expressed as a percentage is calculated on the filament's \"Max volumetric speed\", which still limits every speed, as \"Max external volumetric speed\" does for the visible features.\n"
 "\n"
 "Small perimeter, overhang, ironing and travel speeds keep their own settings, applied over the resulting speeds. Calibration prints ignore this option."
 msgstr ""
+"Ange hastigheten för varje linjetyp som ett volymetriskt flöde (mm³/s) i stället för en linjär hastighet (mm/s). Varje linje skrivs då ut med linjetypens flöde delat med linjens tvärsnitt, så att linjer med olika bredd eller höjd extruderar samma flöde. En volymetrisk hastighet angiven i procent beräknas på filamentets ”Max volymetrisk hastighet”, som fortfarande begränsar varje hastighet, liksom ”Max extern volymetrisk hastighet” gör för de synliga linjetyperna.\n"
+"\n"
+"Hastigheterna för små perimetrar, överhäng, strykning och förflyttning behåller sina egna inställningar, som tillämpas på de resulterande hastigheterna. Kalibreringsutskrifter ignorerar det här alternativet."
 
+# AI Translated
 msgid ""
 "Volumetric flow of this feature when volumetric speeds are enabled. If expressed as a percentage, it is calculated on the filament's \"Max volumetric speed\".\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Volymetriskt flöde för den här linjetypen när volymetriska hastigheter är aktiverade. Om det anges i procent beräknas det på filamentets ”Max volymetrisk hastighet”.\n"
+"\n"
+"Den resulterande hastigheten begränsas av filamentets ”Max volymetrisk hastighet”."
 
+# AI Translated
 msgid ""
 "Volumetric flow of this feature when volumetric speeds are enabled. If expressed as a percentage, it is calculated on the filament's \"Max volumetric speed\".\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and, on outer walls, \"Max external volumetric speed\"."
 msgstr ""
+"Volymetriskt flöde för den här linjetypen när volymetriska hastigheter är aktiverade. Om det anges i procent beräknas det på filamentets ”Max volymetrisk hastighet”.\n"
+"\n"
+"Den resulterande hastigheten begränsas av filamentets ”Max volymetrisk hastighet” och, på yttre väggar, av ”Max extern volymetrisk hastighet”."
 
+# AI Translated
 msgid ""
 "Volumetric flow of this feature when volumetric speeds are enabled. If expressed as a percentage, it is calculated on the filament's \"Max volumetric speed\".\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and \"Max external volumetric speed\"."
 msgstr ""
+"Volymetriskt flöde för den här linjetypen när volymetriska hastigheter är aktiverade. Om det anges i procent beräknas det på filamentets ”Max volymetrisk hastighet”.\n"
+"\n"
+"Den resulterande hastigheten begränsas av filamentets ”Max volymetrisk hastighet” och ”Max extern volymetrisk hastighet”."
 
 msgid ""
 "Volumetric flow of this feature when volumetric speeds are enabled. If expressed as a percentage, it is calculated on the filament's \"Max volumetric speed\".\n"

@@ -14291,33 +14291,39 @@ msgstr "Het verwijderen van filamentslot %1% is geannuleerd."
 msgid "The filament slot was not deleted."
 msgstr "Het filamentslot is niet verwijderd."
 
+# AI Translated
 #. TRN %1% is a filament slot number.
 #, boost-format
 msgid "Filament %1% is named twice: a mixed filament mixes each filament once."
-msgstr ""
+msgstr "Filament %1% is twee keer genoemd: een gemengd filament mengt elk filament maar één keer."
 
+# AI Translated
 msgid "A mixed filament mixes two filaments or more."
-msgstr ""
+msgstr "Een gemengd filament mengt twee of meer filamenten."
 
+# AI Translated
 #. TRN %1% is the filament slot asked for, %2% the number of the last filament that can be mixed.
 #, boost-format
 msgid "Filament %1% does not exist: the filaments that mix are 1 to %2%."
-msgstr ""
+msgstr "Filament %1% bestaat niet: de filamenten die kunnen mengen zijn 1 tot en met %2%."
 
 # AI Translated
 msgid "Cannot mix different filament types"
 msgstr "Verschillende filamenttypen kunnen niet worden gemengd"
 
+# AI Translated
 msgid "Give one ratio per filament, as percentages that add up to 100."
-msgstr ""
+msgstr "Geef één verhouding per filament op, als percentages die samen 100 zijn."
 
+# AI Translated
 msgid "No mixed filament was added."
-msgstr ""
+msgstr "Er is geen gemengd filament toegevoegd."
 
+# AI Translated
 #. TRN %1% is a filament slot number.
 #, boost-format
 msgid "Filament slot %1% is not a mixed filament."
-msgstr ""
+msgstr "Filamentslot %1% is geen gemengd filament."
 
 # AI Translated
 msgid "Connect a printer to synchronize the AMS filament list."
@@ -14349,87 +14355,111 @@ msgstr "De filamenten in de printer zijn allemaal van een onbekend type. Ga naar
 msgid "The currently connected printer on the device page is not %s. Please switch to %s before syncing."
 msgstr "De momenteel verbonden printer op de apparaatpagina is niet %s. Schakel over naar %s voordat u synchroniseert."
 
+# AI Translated
+# Needs human review: 'Map' is the name of a filament-grouping action; check it matches the label the UI uses.
 msgid "Map takes a project with objects on a plate; with none, the filament list is overwritten."
-msgstr ""
+msgstr "Toewijzen vereist een project met objecten op een printbed; zonder objecten wordt de filamentlijst overschreven."
 
 msgid "There are no compatible filaments, and sync is not performed."
 msgstr "Er zijn geen compatibele filamenten en er wordt geen synchronisatie uitgevoerd."
 
+# AI Translated
 msgid "This printer has no print host. Set one in the printer's connection settings."
-msgstr ""
+msgstr "Deze printer heeft geen printhost. Stel er een in bij de verbindingsinstellingen van de printer."
 
+# AI Translated
 msgid "Not every plate is sliced and ready to print. Slice all plates first."
-msgstr ""
+msgstr "Niet elk printbed is gesliced en klaar om te printen. Slice eerst alle printbedden."
 
+# AI Translated
 msgid "The plate is not sliced and ready to print. Slice it first."
-msgstr ""
+msgstr "Het printbed is niet gesliced en klaar om te printen. Slice het eerst."
 
+# AI Translated
 msgid "For this printer the Print button offers no action on all plates. Name one plate."
-msgstr ""
+msgstr "Voor deze printer biedt de knop Printen geen actie voor alle printbedden. Noem één printbed."
 
+# AI Translated
 msgid "This printer's kind of print host has no connection test."
-msgstr ""
+msgstr "Het type printhost van deze printer heeft geen verbindingstest."
 
+# AI Translated
 msgid "No printer is connected. Connect one on the Device tab."
-msgstr ""
+msgstr "Er is geen printer verbonden. Verbind er een op het tabblad Apparaat."
 
+# AI Translated
 #, boost-format
 msgid "The printer's state is %1%, in which its print cannot be paused."
-msgstr ""
+msgstr "De printerstatus is %1%, waarin de print niet kan worden gepauzeerd."
 
+# AI Translated
 #, boost-format
 msgid "The printer's state is %1%, in which no print is paused to resume."
-msgstr ""
+msgstr "De printerstatus is %1%, waarin geen print is gepauzeerd om te hervatten."
 
+# AI Translated
 #, boost-format
 msgid "The printer's state is %1%, in which no print runs to stop."
-msgstr ""
+msgstr "De printerstatus is %1%, waarin geen print loopt om te stoppen."
 
+# AI Translated
 msgid "The printer does not support this command."
-msgstr ""
+msgstr "De printer ondersteunt deze opdracht niet."
 
+# AI Translated
 #, boost-format
 msgid "The command was not sent to the printer (error %1%)."
-msgstr ""
+msgstr "De opdracht is niet naar de printer verzonden (fout %1%)."
 
+# AI Translated
 msgid "A cut object keeps its number of instances."
-msgstr ""
+msgstr "Een gesneden object behoudt zijn aantal instanties."
 
+# AI Translated
 msgid "The project has unsaved changes."
-msgstr ""
+msgstr "Het project heeft niet-opgeslagen wijzigingen."
 
+# AI Translated
 #. TRN %1% is a file's path inside a ZIP archive.
 #, boost-format
 msgid "The archive holds no model file %1%."
-msgstr ""
+msgstr "Het archief bevat geen modelbestand %1%."
 
+# AI Translated
 #. TRN %1% is a file's path.
 #, boost-format
 msgid "%1% could not be read as a ZIP archive."
-msgstr ""
+msgstr "%1% kon niet als ZIP-archief worden gelezen."
 
+# AI Translated
 msgid "Nothing was imported."
-msgstr ""
+msgstr "Er is niets geïmporteerd."
 
+# AI Translated
 msgid "A project is saved without G-code, so its file name cannot end in .gcode.3mf. Export the sliced file instead."
-msgstr ""
+msgstr "Een project wordt zonder G-code opgeslagen, dus de bestandsnaam mag niet eindigen op .gcode.3mf. Exporteer in plaats daarvan het geslicede bestand."
 
+# AI Translated
 msgid "The project was not saved."
-msgstr ""
+msgstr "Het project is niet opgeslagen."
 
+# AI Translated
 msgid "Make every instance of the object printable first."
-msgstr ""
+msgstr "Maak eerst elke instantie van het object afdrukbaar."
 
+# AI Translated
 #. TRN %1% is an object's name.
 #, boost-format
 msgid "\"%1%\" has one instance, and an object keeps at least one."
-msgstr ""
+msgstr "\"%1%\" heeft één instantie, en een object houdt er minstens één."
 
+# AI Translated
 msgid "The number of instances is a whole number from 1 to 1000."
-msgstr ""
+msgstr "Het aantal instanties is een geheel getal van 1 tot 1000."
 
+# AI Translated
 msgid "Close the gizmo that is editing the object first."
-msgstr ""
+msgstr "Sluit eerst de gizmo die het object bewerkt."
 
 msgctxt "Layers"
 msgid "Top"
@@ -14782,8 +14812,10 @@ msgctxt "IDEX/IQEX role"
 msgid "Span"
 msgstr "Span"
 
+# AI Translated
+# Needs human review: Check that the quoted label matches the translation of the 'Tool 1 Position' setting above it.
 msgid "Drives every sliced path. Always tool 1 — use Tool 1 Position above to choose which corner of the bed it occupies. It cannot be moved from the grid."
-msgstr ""
+msgstr "Stuurt elk gesliced pad aan. Altijd tool 1 – kies met ‘Positie van tool 1’ hierboven welke hoek van het printbed het inneemt. Het kan niet uit het raster worden verplaatst."
 
 # AI Translated
 msgid "Follows the Primary at the firmware level, printing the same paths offset into its own zone."
@@ -15004,24 +15036,29 @@ msgstr "Er zijn mondstuktypes die niet zijn ingesteld. Stel de mondstuktypes van
 msgid "Sync extruder infomation"
 msgstr "Extruderinformatie synchroniseren"
 
+# AI Translated
 msgid "Delete this printer"
-msgstr ""
+msgstr "Deze printer verwijderen"
 
 # AI Translated
 msgid "Synchronize nozzle information and the number of AMS"
 msgstr "Synchroniseer de mondstukinformatie en het aantal AMS-eenheden"
 
+# AI Translated
 msgid "+ Add"
-msgstr ""
+msgstr "+ Toevoegen"
 
+# AI Translated
 msgid "Add another printer (brand and model)"
-msgstr ""
+msgstr "Nog een printer toevoegen (merk en model)"
 
+# AI Translated
 msgid "+ Create"
-msgstr ""
+msgstr "+ Maken"
 
+# AI Translated
 msgid "Create a custom printer (your own settings)"
-msgstr ""
+msgstr "Een aangepaste printer maken (eigen instellingen)"
 
 msgid "Click to edit preset"
 msgstr "Klik om de instelling te veranderen"
@@ -15053,11 +15090,13 @@ msgstr "Verwijder het laatste filament"
 msgid "Synchronize filament list from AMS"
 msgstr "Synchroniseer filamentlijst vanuit AMS"
 
+# AI Translated
 msgid "+ More filaments"
-msgstr ""
+msgstr "+ Meer filamenten"
 
+# AI Translated
 msgid "Add other filaments (brands and types)"
-msgstr ""
+msgstr "Andere filamenten toevoegen (merken en typen)"
 
 msgid "Set filaments to use"
 msgstr "Stel filamenten in om te gebruiken"
@@ -15089,8 +15128,9 @@ msgstr "Zoek plaat, object en onderdeel."
 msgid "Pellets"
 msgstr "Pellets"
 
+# AI Translated
 msgid "The settings of this printer come from a single source (firmware or web search). Check the bed size, the first layer and the retraction before a long print."
-msgstr ""
+msgstr "De instellingen van deze printer komen uit één bron (firmware of zoeken op internet). Controleer de grootte van het printbed, de eerste laag en het terugtrekken vóór een lange print."
 
 # AI Translated
 msgid "Mixed filament has broken component references"
@@ -15107,8 +15147,9 @@ msgid_plural "Remove all %1% mixed filaments?"
 msgstr[0] "%1% gemengd filament verwijderen?"
 msgstr[1] "Alle %1% gemengde filamenten verwijderen?"
 
+# AI Translated
 msgid "Removing this filament will shift the tool numbers of later filament slots. Check that the filament assignments still match your printer's physical tools. Continue?"
-msgstr ""
+msgstr "Het verwijderen van dit filament verschuift de toolnummers van de latere filamentslots. Controleer of de filamenttoewijzingen nog overeenkomen met de fysieke tools van uw printer. Doorgaan?"
 
 # AI Translated
 msgid "The target mixed filament uses this physical filament as a component. Merging will remove this physical filament and may invalidate the mixed filament. Continue?"
@@ -15343,8 +15384,9 @@ msgstr "Wilt u de printerinformatie synchroniseren en automatisch van voorinstel
 msgid "This project contains a model made in the Design tab and no other geometry. Enable \"CAD feature (experimental)\" in Preferences and restart to see and edit it; it is kept when the project is saved."
 msgstr "Dit project bevat een model dat in het tabblad Ontwerp is gemaakt en geen andere geometrie. Schakel \"CAD-functie (experimenteel)\" in bij Voorkeuren en start opnieuw om het te bekijken en te bewerken; het blijft behouden wanneer het project wordt opgeslagen."
 
+# AI Translated
 msgid "The invalid area has been removed, so please define it again using a valid polygon."
-msgstr ""
+msgstr "Het ongeldige gebied is verwijderd; definieer het opnieuw met een geldige veelhoek."
 
 msgid "Your object appears to be too large, do you want to scale it down to fit the print bed automatically?"
 msgstr "Uw object lijkt te groot. Wilt u het verkleinen zodat het automatisch op het printbed past?"
@@ -15481,9 +15523,10 @@ msgstr "Interne solide vulling (infill)"
 msgid "Slicing Canceled"
 msgstr "Slicing Geannuleerd"
 
+# AI Translated
 #, boost-format
 msgid "Filament %1%: this print needs %2% g, but only %3% g are left on the spool."
-msgstr ""
+msgstr "Filament %1%: deze print heeft %2% g nodig, maar er is nog maar %3% g over op de spoel."
 
 # AI Translated
 # Needs human review: Unsettled glossary term (⚠) "Tool (printer)": this entry uses "gereedschap"; align it once the term is settled.
@@ -15758,9 +15801,10 @@ msgstr "Open als project"
 msgid "Import geometry only"
 msgstr "Alleen geometrische data importeren"
 
+# AI Translated
 #, boost-format
 msgid "This project was made for another printer (%1%): only the parts were loaded, your printer and settings are kept."
-msgstr ""
+msgstr "Dit project is gemaakt voor een andere printer (%1%): alleen de onderdelen zijn geladen, uw printer en instellingen blijven behouden."
 
 msgid "Only one G-code file can be opened at a time."
 msgstr "Er kan slechts 1 G-code bestand tegelijkertijd geopend worden."
@@ -15881,10 +15925,13 @@ msgstr ""
 "Afdrukken per object:\n"
 "Het wordt geadviseerd om automatisch rangschikken te gebruiken om botsingen tijdens het afdrukken te voorkomen."
 
+# AI Translated
 msgid ""
 "Arrange is not available when printing by object with a per-object skirt and Skirt minimum extrusion length is not zero.\n"
 "Please set Skirt minimum extrusion length to zero or change the print sequence or skirt type to use Arrange."
 msgstr ""
+"‘Rangschikken’ is niet beschikbaar bij printen per object met een skirt per object en een ‘Minimale extrusielengte van de skirt’ die niet nul is.\n"
+"Stel ‘Minimale extrusielengte van de skirt’ in op nul of wijzig de afdrukvolgorde of het skirt-type om ‘Rangschikken’ te gebruiken."
 
 msgid "Send G-code"
 msgstr "Verstuur G-code"
@@ -16002,10 +16049,11 @@ msgstr "Driehoeken: %1%\n"
 msgid "Use \"Fix Model\" to repair the mesh."
 msgstr "Gebruik \"Repareer model\" om de mesh te repareren."
 
+# AI Translated
 #. TRN %1%: plate number, %2%: filament number, %3%: filament preset name, %4%: build plate type, such as "Textured PEI Plate"
 #, boost-format
 msgid "Plate %1%: filament %2% (%3%) has a bed temperature of 0 on the %4%. Filament presets use 0 for plates that do not suit the filament; if you did not set it on purpose, choose another plate."
-msgstr ""
+msgstr "Printbed %1%: filament %2% (%3%) heeft een printbedtemperatuur van 0 op de %4%. Filamentvoorinstellingen gebruiken 0 voor platen die niet bij het filament passen; als u dit niet bewust hebt ingesteld, kies dan een andere plaat."
 
 # AI Translated
 #, c-format, boost-format
@@ -16129,11 +16177,13 @@ msgstr "Kies Downloadmap"
 msgid "Another OrcaSlicer window is serving agents. This window takes over when it closes."
 msgstr "Another APslicer window is serving agents. This window takes over when it closes."
 
+# AI Translated
 msgid "Not running"
-msgstr ""
+msgstr "Niet actief"
 
+# AI Translated
 msgid "The port must be between 1024 and 65535"
-msgstr ""
+msgstr "De poort moet tussen 1024 en 65535 liggen"
 
 msgid "The agent connects to the open OrcaSlicer while the MCP server is on. The setup holds the access token, so don't share it."
 msgstr "The agent connects to the open APslicer while the MCP server is on. The setup holds the access token, so don't share it."
@@ -16141,37 +16191,47 @@ msgstr "The agent connects to the open APslicer while the MCP server is on. The 
 msgid "The agent starts this copy of OrcaSlicer when it isn't open, so set the agent up again after OrcaSlicer moves."
 msgstr "The agent starts this copy of APslicer when it isn't open, so set the agent up again after APslicer moves."
 
+# AI Translated
 msgid "Run the copied command in a terminal, then start a new Claude Code session."
-msgstr ""
+msgstr "Voer de gekopieerde opdracht uit in een terminal en start daarna een nieuwe Claude Code-sessie."
 
+# AI Translated
 msgid "Add the copied lines to config.toml in the .codex folder of your home folder, then start a new Codex session."
-msgstr ""
+msgstr "Voeg de gekopieerde regels toe aan config.toml in de map .codex van uw thuismap en start daarna een nieuwe Codex-sessie."
 
+# AI Translated
 msgid "Add the copied setting to opencode.json in the .config/opencode folder of your home folder, then restart opencode."
-msgstr ""
+msgstr "Voeg de gekopieerde instelling toe aan opencode.json in de map .config/opencode van uw thuismap en start opencode daarna opnieuw."
 
+# AI Translated
 msgid "Add the copied entry to cordis.patch.yml in the .dsh folder of your home folder, then restart DeepSeek Harness."
-msgstr ""
+msgstr "Voeg het gekopieerde item toe aan cordis.patch.yml in de map .dsh van uw thuismap en start DeepSeek Harness daarna opnieuw."
 
+# AI Translated
 msgid "Other apps"
-msgstr ""
+msgstr "Andere apps"
 
+# AI Translated
 msgid "Add the copied settings to the app's MCP configuration file. For an app that can't connect over HTTP, choose stdio."
-msgstr ""
+msgstr "Voeg de gekopieerde instellingen toe aan het MCP-configuratiebestand van de app. Kies stdio voor een app die geen verbinding kan maken via HTTP."
 
+# AI Translated
 #. TRN Preferences, after a setting that a command line option turned on until OrcaSlicer closes. The row
 #. shows the saved setting, which the option does not change.
 msgid "(on for this run by the command line)"
-msgstr ""
+msgstr "(voor deze sessie ingeschakeld via de opdrachtregel)"
 
+# AI Translated
 msgid "Unrestricted"
-msgstr ""
+msgstr "Onbeperkt"
 
+# AI Translated
 msgid "Restricted"
-msgstr ""
+msgstr "Beperkt"
 
+# AI Translated
 msgid "Change"
-msgstr ""
+msgstr "Wijzigen"
 
 # AI Translated
 #, c-format, boost-format
@@ -16300,32 +16360,38 @@ msgstr "Imperiaal"
 msgid "Let AI agents such as Claude Code and Codex open and slice models, change settings and take screenshots while OrcaSlicer is open. Only programs on this computer can connect."
 msgstr "Let AI agents such as Claude Code and Codex open and slice models, change settings and take screenshots while APslicer is open. Only programs on this computer can connect."
 
+# AI Translated
 msgid "Toolbar"
-msgstr ""
+msgstr "Werkbalk"
 
 msgid "Customize"
 msgstr "Aanpassen"
 
+# AI Translated
 msgid "Server address"
-msgstr ""
+msgstr "Serveradres"
 
+# AI Translated
 msgid "The address agents connect to over HTTP, with the access token."
-msgstr ""
+msgstr "Het adres waarmee agents via HTTP verbinding maken, met het toegangstoken."
 
+# AI Translated
 msgid "Connection type"
-msgstr ""
+msgstr "Verbindingstype"
 
 msgid "How the agent you set up below connects to OrcaSlicer."
 msgstr "How the agent you set up below connects to APslicer."
 
+# AI Translated
 msgid "Add to an agent"
-msgstr ""
+msgstr "Toevoegen aan een agent"
 
 msgid "Copy the setup that connects the chosen agent to OrcaSlicer."
 msgstr "Copy the setup that connects the chosen agent to APslicer."
 
+# AI Translated
 msgid "Whether Python scripts are subject to the same permission checks as plugins, or bypass them."
-msgstr ""
+msgstr "Of Python-scripts aan dezelfde machtigingscontroles zijn onderworpen als plug-ins, of deze overslaan."
 
 # AI Translated
 msgid "File associations for the Microsoft Store version are managed by Windows Settings."
@@ -16338,20 +16404,25 @@ msgstr "Windows-instellingen voor standaard-apps openen"
 msgid "Associate web links to OrcaSlicer"
 msgstr "Koppel weblinks aan APslicer"
 
+# AI Translated
 msgid "The configured outline color is invalid."
-msgstr ""
+msgstr "De ingestelde omtrekkleur is ongeldig."
 
+# AI Translated
 msgid "Persistent color"
-msgstr ""
+msgstr "Permanente kleur"
 
+# AI Translated
 msgid "Choose the color of the persistent outlines of unselected objects."
-msgstr ""
+msgstr "Kies de kleur van de permanente omtrek van niet-geselecteerde objecten."
 
+# AI Translated
 msgid "Selection color"
-msgstr ""
+msgstr "Selectiekleur"
 
+# AI Translated
 msgid "Choose the color of the outlines of selected objects."
-msgstr ""
+msgstr "Kies de kleur van de omtrek van geselecteerde objecten."
 
 # AI Translated
 msgid "3D scene benchmark"
@@ -16609,8 +16680,9 @@ msgstr "Filament %d (gemengd)"
 msgid "%1% needs %2%, whose material will not be published."
 msgstr "%1% heeft %2% nodig, waarvan het materiaal niet wordt gepubliceerd."
 
+# AI Translated
 msgid "To publish a mixed filament, publish every filament it uses."
-msgstr ""
+msgstr "Publiceer elk filament dat een gemengd filament gebruikt om dat gemengde filament te publiceren."
 
 # AI Translated
 msgid "Publish anyway"
@@ -16640,23 +16712,28 @@ msgstr "Volledig publiceren"
 msgid "Embed the entire filament of this slot in the 3MF file"
 msgstr "Het volledige filament van deze sleuf insluiten in het 3MF-bestand"
 
+# AI Translated
 msgctxt "Publish"
 msgid "Color"
-msgstr ""
+msgstr "Kleur"
 
+# AI Translated
 msgid "Publish this filament slot's color in the 3MF file"
-msgstr ""
+msgstr "De kleur van dit filamentslot publiceren in het 3MF-bestand"
 
+# AI Translated
 msgctxt "Publish"
 msgid "Type"
-msgstr ""
+msgstr "Type"
 
+# AI Translated
 msgid "Publish this filament slot's material type in the 3MF file"
-msgstr ""
+msgstr "Het materiaaltype van dit filamentslot publiceren in het 3MF-bestand"
 
+# AI Translated
 #, c-format, boost-format
 msgid "Slot %d uses \"%s\". Select that filament in the sidebar first to edit its settings."
-msgstr ""
+msgstr "Slot %d gebruikt \"%s\". Selecteer dat filament eerst in de zijbalk om de instellingen ervan te bewerken."
 
 # AI Translated
 msgid "Filter non-selected"
@@ -16713,10 +16790,13 @@ msgstr "Voorinstelling \"%1%\" bestaat al en is niet compatibel met de huidige p
 msgid "Please note that saving will overwrite the current preset."
 msgstr "Let er aub op dat opslaan de voorinstelling zal overschrijven"
 
+# AI Translated
 msgid ""
 "Name is invalid;\n"
 "control characters are not allowed."
 msgstr ""
+"De naam is ongeldig;\n"
+"besturingstekens zijn niet toegestaan."
 
 # AI Translated
 msgid "The name is a reserved system name."
@@ -17871,8 +17951,9 @@ msgstr "volledige profielnaam"
 msgid "symbolic profile name"
 msgstr "symbolische profielnaam"
 
+# AI Translated
 msgid "Layers and perimeters"
-msgstr ""
+msgstr "Lagen en perimeters"
 
 msgid "Walls"
 msgstr "Wanden"
@@ -17889,8 +17970,9 @@ msgstr "Wanden en oppervlakten"
 msgid "Bridging"
 msgstr "Overbruggen"
 
+# AI Translated
 msgid "Skirt and brim"
-msgstr ""
+msgstr "Skirt en rand"
 
 msgid "Raft"
 msgstr "Vlot"
@@ -17904,8 +17986,9 @@ msgstr "Ondersteuning strijken"
 msgid "Tree supports"
 msgstr "Boomondersteuningen"
 
+# AI Translated
 msgid "Speed definition"
-msgstr ""
+msgstr "Snelheidsdefinitie"
 
 msgid "First layer speed"
 msgstr "Printsnelheid van de eerste laag"
@@ -17919,8 +18002,9 @@ msgstr "Snelheid voor overhangende gebieden"
 msgid "Set speed for external and internal bridges"
 msgstr "Snelheid instellen voor externe en interne bruggen"
 
+# AI Translated
 msgid "Set volumetric speed for external and internal bridges"
-msgstr ""
+msgstr "Volumetrische snelheid instellen voor externe en interne bruggen"
 
 msgid "Travel speed"
 msgstr "Verplaatsing-sneleheid"
@@ -17954,8 +18038,9 @@ msgstr "Z-contourvolging"
 msgid "Special mode"
 msgstr "Speciale modus"
 
+# AI Translated
 msgid "Output options"
-msgstr ""
+msgstr "Uitvoeropties"
 
 msgid "G-code output"
 msgstr "G-code uitvoer"
@@ -17990,8 +18075,9 @@ msgstr "Veelgebruikt"
 msgid "Custom filament print order is unavailable while the plate contains mixed-color filaments."
 msgstr "Een aangepaste printvolgorde van de filamenten is niet beschikbaar zolang het printbed gemengde filamenten bevat."
 
+# AI Translated
 msgid "Fuzzy Skin"
-msgstr ""
+msgstr "Vage buitenkant"
 
 #, c-format, boost-format
 msgid ""
@@ -18230,11 +18316,13 @@ msgstr "De geselecteerde printer ondersteunt geen regeling van de kamertemperatu
 msgid "Set nonzero volumetric speed coefficients before enabling adaptive volumetric speed."
 msgstr "Stel coëfficiënten voor de volumetrische snelheid in die niet nul zijn, voordat u 'Adaptieve volumetrische snelheid' inschakelt."
 
+# AI Translated
 msgid "Select wipe tower Type 1 in the printer settings to use this setting."
-msgstr ""
+msgstr "Selecteer 'Type 1' bij 'Type spoeltoren' in de printerinstellingen om deze instelling te gebruiken."
 
+# AI Translated
 msgid "Select wipe tower Type 1 on a printer whose extruder holds more than one nozzle to use this setting."
-msgstr ""
+msgstr "Selecteer 'Type 1' bij 'Type spoeltoren' op een printer waarvan de extruder meer dan één mondstuk heeft om deze instelling te gebruiken."
 
 # AI Translated
 msgid "Enable multitool ramming to edit this setting."
@@ -18419,8 +18507,9 @@ msgstr "Limieten voor laaghoogte"
 msgid "Z-Hop"
 msgstr "Z-hop"
 
+# AI Translated
 msgid "Rarely used setting: switch to Expert mode to see it."
-msgstr ""
+msgstr "Zelden gebruikte instelling: schakel over naar de Expert-modus om deze te zien."
 
 # AI Translated
 msgid "Power loss recovery requires a Bambu Lab printer or the Marlin firmware G-code flavor."
@@ -18782,10 +18871,11 @@ msgctxt "Nozzle flow type"
 msgid "XHF"
 msgstr "XHF"
 
+# AI Translated
 #. TRN Printer settings extruder tab: the extruder's name, e.g. "Extruder 2", and its nozzle flow tag, e.g. "HF".
 #, c-format, boost-format
 msgid "%s: %s"
-msgstr ""
+msgstr "%s: %s"
 
 # AI Translated
 msgid "No modifications need to be copied."
@@ -18805,10 +18895,11 @@ msgstr "Parameters van %s wijzigen"
 msgid "Do you want to modify the following parameters of the %s to that of the %s?"
 msgstr "Wilt u de volgende parameters van de %s wijzigen naar die van de %s?"
 
+# AI Translated
 #. TRN %1% is the extruder (or nozzle variant) the values are copied from, %2% the list of those they are copied to, as the switch names them, e.g. "T2 HF, T3 HF".
 #, boost-format
 msgid "Do you want to copy the following parameters of %1% to %2%?"
-msgstr ""
+msgstr "Wilt u de volgende parameters van %1% kopiëren naar %2%?"
 
 msgid "Click to reset current value and attach to the global value."
 msgstr "Klik om de huidige waarde terug te zetten en de globale waarde toe te passen."
@@ -18961,14 +19052,17 @@ msgstr ""
 "\n"
 "U kunt de gewijzigde waarden van de voorinstelling verwerpen, of ervoor kiezen de gewijzigde waarden over te zetten naar het nieuwe project"
 
+# AI Translated
 msgid "Click the compare button to see the full value."
-msgstr ""
+msgstr "Klik op de vergelijkknop om de volledige waarde te zien."
 
+# AI Translated
 msgid "Process settings"
-msgstr ""
+msgstr "Procesinstellingen"
 
+# AI Translated
 msgid "Compare the full values"
-msgstr ""
+msgstr "De volledige waarden vergelijken"
 
 msgid "Others"
 msgstr "Andere"
@@ -19368,122 +19462,159 @@ msgctxt "Printer vendor"
 msgid "Custom"
 msgstr "Aangepast"
 
+# AI Translated
 msgid "All brands"
-msgstr ""
+msgstr "Alle merken"
 
+# AI Translated
 msgid "Is your printer modified?"
-msgstr ""
+msgstr "Is uw printer aangepast?"
 
+# AI Translated
 msgid "For example another extruder, Klipper firmware, a levelling probe or another nozzle. APslicer then adapts the settings."
-msgstr ""
+msgstr "Bijvoorbeeld een andere extruder, Klipper-firmware, een levelingsensor of een ander mondstuk. APslicer past dan de instellingen aan."
 
+# AI Translated
 msgid "No, it is original"
-msgstr ""
+msgstr "Nee, hij is origineel"
 
+# AI Translated
 msgid "Yes, it is modified"
-msgstr ""
+msgstr "Ja, hij is aangepast"
 
+# AI Translated
 msgid "Direct drive: the motor sits on the print head. Bowden: the motor is on the frame and pushes the filament through a tube."
-msgstr ""
+msgstr "Direct Drive: de motor zit op de printkop. Bowden: de motor zit op het frame en duwt het filament door een buis."
 
+# AI Translated
 msgid "Original (unchanged)"
-msgstr ""
+msgstr "Origineel (ongewijzigd)"
 
 # AI Translated
 msgid "Firmware"
 msgstr "Firmware"
 
+# AI Translated
 msgid "The program inside the printer's board. Klipper also needs a small computer (Raspberry Pi, Sonic Pad…)."
-msgstr ""
+msgstr "Het programma op het moederbord van de printer. Klipper heeft ook een kleine computer nodig (Raspberry Pi, Sonic Pad…)."
 
+# AI Translated
 msgid "Levelling probe"
-msgstr ""
+msgstr "Levelingsensor"
 
+# AI Translated
 msgid "A probe (BLTouch, CR Touch…) measures the bed before each print."
-msgstr ""
+msgstr "Een sensor (BLTouch, CR Touch…) meet het printbed vóór elke print."
 
+# AI Translated
 msgid "Added"
-msgstr ""
+msgstr "Toegevoegd"
 
+# AI Translated
 msgid "Layer heights follow the nozzle: from 25 to 75 percent of its diameter."
-msgstr ""
+msgstr "Laaghoogtes volgen het mondstuk: van 25 tot 75 procent van de diameter."
 
+# AI Translated
 #. TRN %s are the step number and the number of steps
 #, c-format, boost-format
 msgid "Step %s of %s"
-msgstr ""
+msgstr "Stap %s van %s"
 
+# AI Translated
 msgid "Details or exact reference (optional, for \"Other\"):"
-msgstr ""
+msgstr "Details of exacte referentie (optioneel, voor ‘Anders’):"
 
+# AI Translated
 msgid "Hotend (print head)"
-msgstr ""
+msgstr "Hotend (printkop)"
 
+# AI Translated
 msgid "The part that melts the filament. A high-flow hotend can print faster; its limit is set in the filament settings."
-msgstr ""
+msgstr "Het onderdeel dat het filament smelt. Een high-flow-hotend kan sneller printen; de limiet ervan staat in de filamentinstellingen."
 
+# AI Translated
 msgid "Standard (V6, MK8…)"
-msgstr ""
+msgstr "Standaard (V6, MK8…)"
 
+# AI Translated
 msgid "High flow (Volcano, CHT, Rapido…)"
-msgstr ""
+msgstr "High flow (Volcano, CHT, Rapido…)"
 
+# AI Translated
 msgid "Klipper start and end macros"
-msgstr ""
+msgstr "Klipper start- en eindmacro's"
 
+# AI Translated
 msgid "Only for Klipper. Many profiles start with PRINT_START and end with PRINT_END. If your printer.cfg does not have these macros, the print cannot start: choose the universal start."
-msgstr ""
+msgstr "Alleen voor Klipper. Veel profielen beginnen met PRINT_START en eindigen met PRINT_END. Als uw printer.cfg deze macro's niet heeft, kan de print niet starten: kies de universele start."
 
+# AI Translated
 msgid "Do not change"
-msgstr ""
+msgstr "Niet wijzigen"
 
+# AI Translated
 msgid "My printer.cfg has PRINT_START and PRINT_END"
-msgstr ""
+msgstr "Mijn printer.cfg heeft PRINT_START en PRINT_END"
 
+# AI Translated
 msgid "I don't know / no macros: universal start"
-msgstr ""
+msgstr "Weet ik niet / geen macro's: universele start"
 
+# AI Translated
 msgid "My macro has another name"
-msgstr ""
+msgstr "Mijn macro heeft een andere naam"
 
+# AI Translated
 msgid "Frame and motion"
-msgstr ""
+msgstr "Frame en beweging"
 
+# AI Translated
 msgid "For example linear rails, or a reinforced frame (Anet A8 to AM8, aluminium extrusions). Noted in the printer's notes; speeds are not raised automatically."
-msgstr ""
+msgstr "Bijvoorbeeld lineaire rails, of een versterkt frame (Anet A8 naar AM8, aluminium profielen). Wordt vermeld in de notities van de printer; snelheden worden niet automatisch verhoogd."
 
+# AI Translated
 msgid "Linear rails"
-msgstr ""
+msgstr "Lineaire rails"
 
+# AI Translated
 msgid "Reinforced frame"
-msgstr ""
+msgstr "Versterkt frame"
 
+# AI Translated
 msgid "Linear rails and reinforced frame"
-msgstr ""
+msgstr "Lineaire rails en versterkt frame"
 
+# AI Translated
 msgid "Added (BLTouch, CR Touch…)"
-msgstr ""
+msgstr "Toegevoegd (BLTouch, CR Touch…)"
 
+# AI Translated
 msgid "Layer heights follow the nozzle: from 20 to 75 percent of its diameter."
-msgstr ""
+msgstr "Laaghoogtes volgen het mondstuk: van 20 tot 75 procent van de diameter."
 
+# AI Translated
 msgid "Start and end G-code"
-msgstr ""
+msgstr "Start- en eind-G-code"
 
+# AI Translated
 msgid "The commands sent before and after each print. If you changed them on your printer, or if the print does not start, choose the universal start: it works on every firmware, without macros."
-msgstr ""
+msgstr "De opdrachten die vóór en na elke print worden verzonden. Als u ze op uw printer hebt gewijzigd, of als de print niet start, kies dan de universele start: die werkt met elke firmware, zonder macro's."
 
+# AI Translated
 msgid "Universal start and end (no macro needed)"
-msgstr ""
+msgstr "Universele start en einde (geen macro nodig)"
 
+# AI Translated
 msgid "My own: I will paste them in Printer settings > Machine G-code"
-msgstr ""
+msgstr "Eigen: ik plak ze in Printer instellingen > Machine-G-code"
 
+# AI Translated
 msgid "Anything else?"
-msgstr ""
+msgstr "Nog iets?"
 
+# AI Translated
 msgid "Optional: other modifications or exact part references. They are saved in the printer's notes."
-msgstr ""
+msgstr "Optioneel: andere aanpassingen of exacte onderdeelreferenties. Ze worden opgeslagen in de notities van de printer."
 
 # AI Translated
 msgid "Welcome to Orca Slicer"
@@ -20520,8 +20651,9 @@ msgstr "De prime toren bevindt zich te dicht bij het uitsluitingsgebied. Er kunn
 msgid "Prime tower is too close to the clumping detection area. There may be collisions when printing."
 msgstr "De prime toren ligt te dicht bij het gebied voor klontdetectie. Er kunnen botsingen optreden tijdens het printen."
 
+# AI Translated
 msgid "The extruder printable areas share no common area, so the prime tower cannot be printed.\n"
-msgstr ""
+msgstr "De printbare gebieden van de extruders hebben geen gemeenschappelijk gebied, dus de prime toren kan niet worden geprint.\n"
 
 # AI Translated
 # Needs human review: Unsettled glossary term (⚠) "Prime tower / Wipe tower": this entry uses "prime toren"; align it once the term is settled.
@@ -20563,10 +20695,11 @@ msgstr "De prime toren wordt alleen ondersteund als alle objecten dezelfde varia
 msgid "No extrusions under current settings."
 msgstr "Geen extrusion onder de huidige instellingen"
 
+# AI Translated
 #. TRN %1% is a comma-separated list of 1-based filament slots, %2% the configured tool count.
 #, boost-format
 msgid "The print uses filament slots past the configured tool count (used: %1%; configured: %2%). The generated G-code may use a tool the printer does not have."
-msgstr ""
+msgstr "De print gebruikt filamentslots boven het ingestelde aantal tools (gebruikt: %1%; ingesteld: %2%). De gegenereerde G-code kan een tool gebruiken die de printer niet heeft."
 
 # AI Translated
 #. TRN %1% is the filament number as shown in the filament list, starting from 1.
@@ -20650,9 +20783,10 @@ msgstr "De band-spoeltoren is ingeschakeld, maar het project heeft geen spoeltor
 msgid "The project contains multiple managed belt purge towers. Reload the plate or toggle the belt purge tower off and on to regenerate it."
 msgstr "Het project bevat meerdere beheerde band-spoeltorens. Laad het printbed opnieuw of schakel de band-spoeltoren uit en weer in om hem opnieuw te genereren."
 
+# AI Translated
 #. TRN "Precise Z height" is a print setting, "prime tower" the tower that purges the nozzle between filaments.
 msgid "Precise Z height is not applied: with the prime tower, objects of different heights that use variable layer height have to share their layers."
-msgstr ""
+msgstr "‘Precieze Z-hoogte’ wordt niet toegepast: met de prime toren moeten objecten van verschillende hoogte die variabele laaghoogte gebruiken hun lagen delen."
 
 msgid "Enabling both precise Z height and the prime tower may cause slicing errors."
 msgstr "Het inschakelen van zowel precieze Z-hoogte als de spoeltoren kan slicefouten veroorzaken."
@@ -20671,10 +20805,12 @@ msgstr "Selecteer de afdrukvolgorde \"per object\" om meerdere objecten in spira
 msgid "Spiral vase mode needs no sparse infill, one wall loop and no top shell layers, but the object %1% uses other values, so it will not print as a continuous spiral."
 msgstr "De spiraalvaasmodus gaat uit van één wand, geen dunne vulling en geen bovenste buitenlagen, maar object %1% gebruikt andere waarden en wordt daardoor niet als doorlopende spiraal geprint."
 
+# AI Translated
+# Needs human review: Check that the quoted strategy names match the translated choices of the sparse infill strategy setting (Crossing / Non-crossing).
 #. TRN %1% is the object name.
 #, boost-format
 msgid "The sparse infill of the object %1% uses the Crossing strategy with more than 3 lines. Its walls overlap over a large area at every crossing, which can over-extrude there and make the nozzle scrape the infill. Use the Non-crossing strategy or fewer lines."
-msgstr ""
+msgstr "De dunne vulling van object %1% gebruikt de strategie ‘Kruisend’ met meer dan 3 lijnen. De wanden ervan overlappen bij elke kruising over een groot gebied, wat daar tot overextrusie kan leiden en het mondstuk over de vulling kan laten schrapen. Gebruik de strategie ‘Niet-kruisend’ of minder lijnen."
 
 # AI Translated
 #, boost-format
@@ -20698,8 +20834,9 @@ msgstr "Object %1% overschrijdt de maximale hoogte van het bouwvolume."
 msgid "Variable layer height is not supported with Organic supports."
 msgstr "Variabele laaghoogte wordt niet ondersteund met organische steunen."
 
+# AI Translated
 msgid "The brim filament cannot be a mixed filament."
-msgstr ""
+msgstr "Het filament voor de rand mag geen gemengd filament zijn."
 
 # AI Translated
 # Needs human review: Unsettled glossary term (⚠) "Prime tower / Wipe tower": this entry uses "afveegblok"; align it once the term is settled.
@@ -20896,10 +21033,11 @@ msgstr "G-code exporteren"
 msgid "Generating G-code"
 msgstr "Genereer G-code"
 
+# AI Translated
 #. TRN %1% is the object name.
 #, boost-format
 msgid "The prime tower is printed at the height of a spiral vase height range of the object %1%. These layers will not print as a continuous spiral."
-msgstr ""
+msgstr "De prime toren wordt geprint op de hoogte van een spiraalvaas-hoogtebereik van object %1%. Deze lagen worden niet als doorlopende spiraal geprint."
 
 # AI Translated
 #. TRN %1% is a file path.
@@ -21000,17 +21138,21 @@ msgstr "Bed aangepaste textuur"
 msgid "Bed custom model"
 msgstr "Bed aangepast model"
 
+# AI Translated
 msgid "Printer asset plugins"
-msgstr ""
+msgstr "Printerasset-plug-ins"
 
+# AI Translated
 msgid "Resource printer asset plugins whose bed model or texture this printer uses."
-msgstr ""
+msgstr "Resource-plug-ins voor printerassets waarvan dit printer het printbedmodel of de textuur gebruikt."
 
+# AI Translated
 msgid "Printer plugins used"
-msgstr ""
+msgstr "Gebruikte printerplug-ins"
 
+# AI Translated
 msgid "Plugin capabilities referenced by this printer preset, stored as name;uuid;capability."
-msgstr ""
+msgstr "Plug-inmogelijkheden waarnaar deze printervoorinstelling verwijst, opgeslagen als name;uuid;capability."
 
 msgid "Elephant foot compensation"
 msgstr "\"Elephant foot\" compensatie"
@@ -21260,8 +21402,9 @@ msgstr "Onderste kleurdoordringingslagen"
 msgid "The number of layers, including the bottom surface layer, that take the color painted on a bottom surface. Set to 0 to use the bottom shell layers. A value larger than the bottom shell also colors the sparse infill above the painted area."
 msgstr "Het aantal lagen, inclusief de onderste oppervlaktelaag, waarin de op een onderoppervlak geschilderde kleur doordringt. Zet op 0 om het aantal onderste buitenlagen te gebruiken. Een waarde groter dan het aantal onderste buitenlagen kleurt ook de dunne vulling (infill) boven het geschilderde gebied."
 
+# AI Translated
 msgid "When enabled on a height range modifier, this Z band is printed in spiral vase mode (single continuous wall, no infill or top solid layers). Use with wall loops = 1 and zero infill. Global Spiral vase in print settings overrides this. Unlike global Spiral vase, there are no solid bottom layers inside the band: spiral slicing starts on the first layer of the modifier. Place solid floors and walls in the print settings below the band; the slicer adds top solid layers on the last normal layer before the band."
-msgstr ""
+msgstr "Indien ingeschakeld op een hoogtebereikaanpasser, wordt deze Z-band in spiraalvaasmodus geprint (één doorlopende wand, zonder vulling of bovenste solide lagen). Gebruik met wanden = 1 en nul vulling. Een globale spiraalvaas in de printinstellingen heeft voorrang. Anders dan bij de globale spiraalvaas zijn er binnen de band geen solide onderste lagen: het spiraalvormig slicen begint op de eerste laag van de aanpasser. Plaats solide bodems en wanden in de printinstellingen onder de band; de slicer voegt bovenste solide lagen toe op de laatste normale laag vóór de band."
 
 msgid "Smooth Spiral"
 msgstr "Vloeiende spiraal"
@@ -21837,6 +21980,7 @@ msgstr "Schakel deze optie in om langzamer te printen bij overhangen. De snelhed
 msgid "Slow down for curled perimeters"
 msgstr "Afremmen voor omgekrulde perimeters"
 
+# AI Translated
 #, no-c-format, no-boost-format
 msgid ""
 "Enable this option to slow down printing in areas where perimeters may have curled upwards.\n"
@@ -21854,17 +21998,36 @@ msgid ""
 "Note: When this option is enabled, overhang perimeters are treated like overhangs, meaning the overhang speed is applied even if the overhanging perimeter is part of a bridge.\n"
 "For example, when the perimeters are 100% overhanging, with no wall supporting them from underneath, the 75-87% overhang speed will be applied, limited by the bridge speed."
 msgstr ""
+"Schakel deze optie in om het printen te vertragen in gebieden waar perimeters omhoog kunnen zijn gekruld.\n"
+"Zo wordt er extra vertraagd bij het printen van overhangen op scherpe hoeken, zoals de voorkant van de romp van de Benchy, wat het omkrullen vermindert dat zich over meerdere lagen opstapelt.\n"
+"\n"
+"Het wordt over het algemeen aanbevolen deze optie aan te laten, tenzij de koeling van uw printer krachtig genoeg is of de printsnelheid laag genoeg is dat perimeters niet omkrullen.\n"
+"Bij printen met een hoge snelheid voor buitenste perimeters kan deze parameter bij het vertragen artefacten in de wand veroorzaken, doordat de mogelijk grote verschillen in printsnelheid ervoor zorgen dat de extruder de gevraagde flowverandering niet kan bijhouden.\n"
+"De oorzaak van deze artefacten is meestal een licht afwijkende PA-afstelling, vooral in combinatie met een hoge PA-afvlakkingstijd.\n"
+"\n"
+"Aanbevelingen bij het inschakelen van deze optie:\n"
+"1. Verlaag de afvlakkingstijd van Pressure Advance naar 0.015 - 0.02, zodat de extruder snel op snelheidswijzigingen reageert.\n"
+"2. Verhoog de minimale printsnelheden om de mate van vertraging te beperken en het verschil tussen snelle en langzame segmenten te verkleinen.\n"
+"3. Als er nog steeds artefacten verschijnen, schakel dan ‘Afvlakking van de extrusiesnelheid’ (ERS) in om de flowovergangen verder af te vlakken.\n"
+"\n"
+"Opmerking: als deze optie is ingeschakeld, worden overhangende perimeters als overhangen behandeld, wat betekent dat de overhangsnelheid wordt toegepast, ook als de overhangende perimeter deel uitmaakt van een brug.\n"
+"Bijvoorbeeld: als de perimeters 100% overhangen, zonder wand eronder die ze ondersteunt, wordt de overhangsnelheid voor 75-87% toegepast, begrensd door de brugsnelheid."
 
+# AI Translated
 #, no-c-format, no-boost-format
 msgid ""
 "Speeds for walls that overhang the layer below, by how much of their line width overhangs. The speed blends from the wall speed at 10% to each speed in turn, and reaches each one at the top of its range.\n"
 "Above 87%, the last speed holds while \"Slow down for curled perimeters\" is on. Otherwise the speed blends into the external bridge speed at 100%.\n"
 "A percentage is taken of the outer wall speed for outer walls, and of the inner wall speed for inner walls. 0 keeps the wall speed at that point."
 msgstr ""
+"Snelheden voor wanden die over de laag eronder uitsteken, naar gelang hoeveel van hun lijnbreedte overhangt. De snelheid gaat vanaf 10% geleidelijk over van de wandsnelheid naar elke snelheid op zijn beurt, en bereikt die aan de bovenkant van het bereik ervan.\n"
+"Boven 87% blijft de laatste snelheid gelden zolang ‘Afremmen voor omgekrulde perimeters’ aan staat. Anders gaat de snelheid bij 100% over in de snelheid voor externe bruggen.\n"
+"Een percentage wordt berekend op de snelheid van de buitenste wand voor buitenste wanden, en op de snelheid van de binnenste wand voor binnenste wanden. 0 behoudt de wandsnelheid op dat punt."
 
 msgid "mm/s or %"
 msgstr "mm/s of %"
 
+# AI Translated
 msgid ""
 "Speed of the externally visible bridge extrusions.\n"
 "\n"
@@ -21872,12 +22035,21 @@ msgid ""
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and \"Max external volumetric speed\"."
 msgstr ""
+"Snelheid van de van buiten zichtbare brugextrusies.\n"
+"\n"
+"Bovendien is dit, als ‘Afremmen voor omgekrulde perimeters’ is uitgeschakeld, de printsnelheid van overhangende wanden die voor minder dan 13% worden ondersteund, ongeacht of ze deel uitmaken van een brug of een overhang.\n"
+"\n"
+"De resulterende snelheid wordt begrensd door 'Maximale volumetrische snelheid' en 'Maximale externe volumetrische snelheid' van het filament."
 
+# AI Translated
 msgid ""
 "Speed of internal bridges. If the value is expressed as a percentage, it will be calculated based on the bridge_speed. Default value is 150%.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Snelheid van interne bruggen. Als de waarde als percentage wordt opgegeven, wordt deze berekend op basis van bridge_speed. De standaardwaarde is 150%.\n"
+"\n"
+"De resulterende snelheid wordt begrensd door 'Maximale volumetrische snelheid' van het filament."
 
 msgid "This is the distance from the model to the outermost brim line."
 msgstr "Dit is de afstand van het model tot de buitenste randlijn."
@@ -21981,10 +22153,13 @@ msgstr "Randen combineren"
 msgid "Combine multiple brims into one when they are close to each other. This can improve brim adhesion."
 msgstr "Voeg meerdere randen samen tot één wanneer ze dicht bij elkaar liggen. Dit kan de hechting van de rand verbeteren."
 
+# AI Translated
 msgid ""
 "Filament to print the brim.\n"
 "\"Default\" prints it with the first filament that prints the object on the first layer."
 msgstr ""
+"Filament om de rand te printen.\n"
+"‘Standaard’ print deze met het eerste filament dat het object op de eerste laag print."
 
 # AI Translated
 msgid "Only draw brim over the sharp edges of the model."
@@ -22008,11 +22183,15 @@ msgstr ""
 msgid "Brim ear detection radius"
 msgstr "Detectiestraal voor randoren"
 
+# AI Translated
 msgid ""
 "The direction change at a corner is measured over a window of this length along the outline.\n"
 "The window grows while the outline keeps curving, so a rounded corner counts as one corner once its whole turn is seen.\n"
 "0 to measure the angle at every vertex without smoothing."
 msgstr ""
+"De richtingsverandering bij een hoek wordt gemeten over een venster van deze lengte langs de omtrek.\n"
+"Het venster groeit zolang de omtrek blijft buigen, zodat een afgeronde hoek als één hoek telt zodra de hele draai ervan is gezien.\n"
+"0 om de hoek bij elk hoekpunt zonder afvlakking te meten."
 
 # AI Translated
 msgid "Brim ears outer only"
@@ -22480,20 +22659,28 @@ msgstr "Lijnpatroon van de interne solide vulling. Als het detecteren van smalle
 msgid "Line width of outer wall. If expressed as a %, it will be computed over the nozzle diameter."
 msgstr "Lijnbreedte van de buitenste wand. Als dit als % wordt uitgedrukt, wordt het berekend over de mondstukdiameter."
 
+# AI Translated
 msgid ""
 "This is the printing speed for the outer walls of parts. These are generally printed slower than inner walls for higher quality.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and \"Max external volumetric speed\"."
 msgstr ""
+"Dit is de printsnelheid voor de buitenste wanden van onderdelen. Deze worden voor een hogere kwaliteit doorgaans langzamer geprint dan binnenste wanden.\n"
+"\n"
+"De resulterende snelheid wordt begrensd door 'Maximale volumetrische snelheid' en 'Maximale externe volumetrische snelheid' van het filament."
 
 msgid "Small perimeters"
 msgstr "Kleine omtrek"
 
+# AI Translated
 msgid ""
 "This separate setting will affect the speed of perimeters having radius <= small_perimeter_threshold (usually holes). If expressed as percentage (for example: 80%) it will be calculated on the outer wall speed setting above.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and, on outer walls, \"Max external volumetric speed\"."
 msgstr ""
+"Deze afzonderlijke instelling beïnvloedt de snelheid van perimeters met een straal <= small_perimeter_threshold (meestal gaten). Als percentage opgegeven (bijvoorbeeld: 80%) wordt deze berekend op de bovenstaande snelheid voor de buitenste wand.\n"
+"\n"
+"De resulterende snelheid wordt begrensd door 'Maximale volumetrische snelheid' van het filament en, bij buitenste wanden, door 'Maximale externe volumetrische snelheid'."
 
 # AI Translated
 msgid "Small perimeters threshold"
@@ -22506,11 +22693,15 @@ msgstr "Dit stelt de drempel voor kleine omtreklengte in. De standaarddrempel is
 msgid "Small support perimeters"
 msgstr "Kleine ondersteuningsperimeters"
 
+# AI Translated
 msgid ""
 "Same as \"Small perimeters\", but for supports. This separate setting will affect the speed of support for areas <= `small_support_perimeter_threshold`. If expressed as a percentage (for example: 80%), it will be calculated on the support or support interface speed setting above.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Hetzelfde als ‘Kleine omtrek’, maar voor ondersteuning. Deze afzonderlijke instelling beïnvloedt de snelheid van ondersteuning voor gebieden <= `small_support_perimeter_threshold`. Als percentage opgegeven (bijvoorbeeld: 80%) wordt deze berekend op de bovenstaande snelheid voor ondersteuning of ondersteuningsinterface.\n"
+"\n"
+"De resulterende snelheid wordt begrensd door 'Maximale volumetrische snelheid' van het filament."
 
 # AI Translated
 msgid "Small support perimeters threshold"
@@ -22520,32 +22711,49 @@ msgstr "Drempel voor kleine ondersteuningsperimeters"
 msgid "This sets the threshold for small support perimeter length. The default threshold is 0mm."
 msgstr "Hiermee stelt u de drempel voor de lengte van kleine ondersteuningsperimeters in. De standaarddrempel is 0 mm."
 
+# AI Translated
 msgid "Volumetric speeds"
-msgstr ""
+msgstr "Volumetrische snelheden"
 
+# AI Translated
 msgid ""
 "Set the speed of each feature as a volumetric flow (mm³/s) instead of a linear speed (mm/s). Each line is then printed at its feature's flow divided by the line's cross section, so lines of different width or height extrude the same flow. A volumetric speed expressed as a percentage is calculated on the filament's \"Max volumetric speed\", which still limits every speed, as \"Max external volumetric speed\" does for the visible features.\n"
 "\n"
 "Small perimeter, overhang, ironing and travel speeds keep their own settings, applied over the resulting speeds. Calibration prints ignore this option."
 msgstr ""
+"De snelheid van elk lijntype instellen als volumetrische flow (mm³/s) in plaats van een lineaire snelheid (mm/s). Elke lijn wordt dan geprint met de flow van het lijntype gedeeld door de doorsnede van de lijn, zodat lijnen van verschillende breedte of hoogte dezelfde flow extruderen. Een volumetrische snelheid die als percentage is opgegeven, wordt berekend op 'Maximale volumetrische snelheid' van het filament, die nog steeds elke snelheid begrenst, zoals 'Maximale externe volumetrische snelheid' dat doet voor de zichtbare lijntypes.\n"
+"\n"
+"De snelheden voor kleine perimeters, overhang, strijken en verplaatsen behouden hun eigen instellingen, die over de resulterende snelheden worden toegepast. Kalibratieprints negeren deze optie."
 
+# AI Translated
 msgid ""
 "Volumetric flow of this feature when volumetric speeds are enabled. If expressed as a percentage, it is calculated on the filament's \"Max volumetric speed\".\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Volumetrische flow van dit lijntype als volumetrische snelheden zijn ingeschakeld. Als percentage opgegeven wordt deze berekend op 'Maximale volumetrische snelheid' van het filament.\n"
+"\n"
+"De resulterende snelheid wordt begrensd door 'Maximale volumetrische snelheid' van het filament."
 
+# AI Translated
 msgid ""
 "Volumetric flow of this feature when volumetric speeds are enabled. If expressed as a percentage, it is calculated on the filament's \"Max volumetric speed\".\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and, on outer walls, \"Max external volumetric speed\"."
 msgstr ""
+"Volumetrische flow van dit lijntype als volumetrische snelheden zijn ingeschakeld. Als percentage opgegeven wordt deze berekend op 'Maximale volumetrische snelheid' van het filament.\n"
+"\n"
+"De resulterende snelheid wordt begrensd door 'Maximale volumetrische snelheid' van het filament en, bij buitenste wanden, door 'Maximale externe volumetrische snelheid'."
 
+# AI Translated
 msgid ""
 "Volumetric flow of this feature when volumetric speeds are enabled. If expressed as a percentage, it is calculated on the filament's \"Max volumetric speed\".\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and \"Max external volumetric speed\"."
 msgstr ""
+"Volumetrische flow van dit lijntype als volumetrische snelheden zijn ingeschakeld. Als percentage opgegeven wordt deze berekend op 'Maximale volumetrische snelheid' van het filament.\n"
+"\n"
+"De resulterende snelheid wordt begrensd door 'Maximale volumetrische snelheid' en 'Maximale externe volumetrische snelheid' van het filament."
 
 msgid ""
 "Volumetric flow of this feature when volumetric speeds are enabled. If expressed as a percentage, it is calculated on the filament's \"Max volumetric speed\".\n"
