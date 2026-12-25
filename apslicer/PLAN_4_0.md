@@ -82,7 +82,7 @@ Mis à jour le 25/12/2026 à 23 h 20. ✅ fait et vu à l'écran · 🟡 codé, 
 ## Imprimantes vues par Antho sur Le Bon Coin et absentes du catalogue
 - ❌ Raise3D Pro2 et Pro2 Plus (305×305×300 et 305×305×605, 280 de large à 2 têtes, G-code accepté)
 - ❌ Dagoma Discovery200 (200×200×200, réglages dans dagoma3d/CuraByDagoma), EasyThreeD K10, FoldaRap, UP Box, UP Mini,
-  QIDI X-one2, 3D Systems Cube / CubeX / CubePro, Totem / Sentry (nom à confirmer)
+  QIDI X-one2, Bresser Raptor, 3D Systems Cube / CubeX / CubePro, Totem / Sentry (nom à confirmer)
 - Fermées, à indiquer clairement au lieu de les cacher : Zortrax (fichiers .zcode) ; à vérifier pour Cube/CubeX et UP
 - 13 modèles sans image
 
