@@ -2035,4 +2035,6 @@ def appliquer_confiance(patch):
     # Très grandes machines (delta de 2 m) : la hauteur maximale par tête était limitée à 1 m et bloquait la découpe
     patch('src/libslic3r/PrintConfig.cpp', [
         (re.compile(r'(this->add\("extruder_printable_height", coFloats\);(?:\n    def->[^\n]*){4}\n    def->max      = )1000;'), r'\g<1>10000;'),
+        # Creality K2 : 30 mm chez le fabricant ; 0 = non utilisé
+        (re.compile(r'(this->add\("retraction_distances_when_cut",coFloats\);(?:\n    def->[^\n]*){3}\n    def->min = )10;\n    def->max = 18;'), r'\g<1>0;\n    def->max = 100;'),
     ])
