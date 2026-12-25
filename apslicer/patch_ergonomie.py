@@ -117,6 +117,8 @@ def appliquer(patch):
     appliquer_boutons_bas(patch)
     appliquer_icone_fenetre(patch)
     appliquer_question_gcode(patch)
+    appliquer_reglages_sous_barre(patch)
+    appliquer_demarrage_adaptatif(patch)
     patch('src/slic3r/GUI/GUI_Utils.hpp', [
         (": P(parent, id, title, pos, size, style, name)\n    {\n        int dpi = get_dpi_for_window(this);",
          ": P(parent, id, title, pos, size,\n"
@@ -1293,4 +1295,145 @@ def appliquer_question_gcode(patch):
 		  aide: T("aps_gcode_help", "The commands sent before and after each print. If you changed them on your printer, or if the print does not start, choose the universal start: it works on every firmware, without macros."),
 		  options: [o, T("aps_gcode_universal", "Universal start and end (no macro needed)"), T("aps_gcode_own", "My own: I will paste them in Printer settings > Machine G-code")] },
 '''),
+    ])
+
+
+def appliquer_reglages_sous_barre(patch):
+    # Pages de réglages : la barre du haut (préréglage, Simple/Avancé/Expert, recherche) prend toute la largeur,
+    # et dessous on a les catégories à gauche puis les réglages juste à côté (façon PrusaSlicer).
+    # Avant, les réglages commençaient après toute la largeur de la barre du haut : ils flottaient loin à droite.
+    # La zone des réglages (partagée par les onglets du panneau) est accueillie par l'onglet affiché.
+    patch('src/slic3r/GUI/Tab.hpp', [
+        (re.compile(r'(    wxScrolledWindow\* page_view\(\) const \{ return m_page_view; \}[^\n]*\n)(?!    // APslicer : la zone des réglages)'),
+         r'\1    // APslicer : la zone des réglages vient se placer à droite des catégories, sous la barre du haut\n'
+         r'    void aps_accueillir_page(wxWindow* zone);\n'),
+        (re.compile(r'(\tTabCtrl\*\t\t\tm_tabctrl;\n)(?!\twxBoxSizer\* m_aps_corps)'),
+         r'\1\twxBoxSizer* m_aps_corps {nullptr};  // APslicer : catégories | réglages\n'
+         r'\twxBoxSizer* m_aps_gauche {nullptr}; // APslicer : catégories (+ sélecteur de buse)\n'),
+    ])
+    patch('src/slic3r/GUI/Tab.cpp', [
+        ('    m_tabctrl->Bind(wxEVT_KEY_DOWN, &Tab::OnKeyDown, this);\n\n    m_main_sizer->Add(m_tabctrl, 0, wxEXPAND | wxALL, 0 );\n',
+         '    m_tabctrl->Bind(wxEVT_KEY_DOWN, &Tab::OnKeyDown, this);\n\n'
+         '    // APslicer : catégories à gauche, réglages juste à droite, le tout sous la barre du haut\n'
+         '    m_aps_corps  = new wxBoxSizer(wxHORIZONTAL);\n'
+         '    m_aps_gauche = new wxBoxSizer(wxVERTICAL);\n'
+         '    m_aps_gauche->Add(m_tabctrl, 0, wxEXPAND | wxALL, 0 );\n'
+         '    m_aps_corps->Add(m_aps_gauche, 0, wxEXPAND);\n'
+         '    m_main_sizer->Add(m_aps_corps, 1, wxEXPAND);\n'),
+        ('        m_main_sizer->Add(m_variant_sizer, 0, wxEXPAND | wxTOP, m_em_unit);\n    } else if (dynamic_cast<TabFilament *>(this)) {\n',
+         '        (m_aps_gauche ? m_aps_gauche : m_main_sizer)->Add(m_variant_sizer, 0, wxEXPAND | wxTOP, m_em_unit); // APslicer : sous les catégories\n    } else if (dynamic_cast<TabFilament *>(this)) {\n'),
+        ('        m_main_sizer->Add(m_variant_sizer, 0, wxEXPAND | wxTOP, m_em_unit);\n    }\n}\n',
+         '        (m_aps_gauche ? m_aps_gauche : m_main_sizer)->Add(m_variant_sizer, 0, wxEXPAND | wxTOP, m_em_unit); // APslicer : sous les catégories\n    }\n}\n'),
+        ('        m_main_sizer->Show(m_tabctrl);\n', '        m_main_sizer->Show(m_tabctrl, true, true); // APslicer : la liste est dans un sous-ensemble\n'),
+        ('        m_main_sizer->Hide(m_tabctrl);\n', '        m_main_sizer->Hide(m_tabctrl, true); // APslicer : la liste est dans un sous-ensemble\n'),
+        ('    m_main_sizer->Show(m_variant_sizer, show);\n', '    m_main_sizer->Show(m_variant_sizer, show, true); // APslicer : sous les catégories\n'),
+        (re.compile(r'(void Tab::activate_selected_page\(std::function<void\(\)> throw_if_canceled\)\n\{\n    if \(!m_active_page\)\n        return;\n)(?!    // APslicer : l onglet qui dessine)'),
+         r'\1    // APslicer : l onglet qui dessine ses réglages accueille la zone, à droite de ses catégories\n'
+         r'    if (m_page_view && m_page_view->GetParent() != this)\n'
+         r'        aps_accueillir_page(m_page_view);\n'),
+        (re.compile(r'\A(?![\s\S]*void Tab::aps_accueillir_page)([\s\S]*?)(// BBS: open/close this tab\nvoid Tab::set_expanded)'),
+         r'\1// APslicer : la zone des réglages (partagée par les onglets du panneau) vient à droite des catégories\n'
+         r'void Tab::aps_accueillir_page(wxWindow* zone)\n'
+         r'{\n'
+         r'    if (zone == nullptr || m_aps_corps == nullptr)\n'
+         r'        return;\n'
+         r'    if (zone->GetParent() != this) {\n'
+         r'        if (wxSizer* s = zone->GetContainingSizer())\n'
+         r'            s->Detach(zone);\n'
+         r'        zone->Reparent(this);\n'
+         r'    }\n'
+         r'    if (m_aps_corps->GetItem(zone) == nullptr)\n'
+         r'        m_aps_corps->Add(zone, 1, wxEXPAND | wxLEFT, FromDIP(SidebarProps::ContentMargin()));\n'
+         r'    zone->Show();\n'
+         r'    Layout();\n'
+         r'}\n\n\2'),
+    ])
+    patch('src/slic3r/GUI/ParamsPanel.cpp', [
+        ('    apsl_row->Add(m_left_sizer, 0, wxEXPAND);\n',
+         '    apsl_row->Add(m_left_sizer, 1, wxEXPAND); // APslicer : l onglet affiché accueille aussi la zone des réglages\n'),
+        ('        m_left_sizer->Add( m_tab_print, 0, wxEXPAND );\n', '        m_left_sizer->Add( m_tab_print, 1, wxEXPAND );\n'),
+        ('        m_left_sizer->Add(m_tab_print_plate, 0, wxEXPAND);\n', '        m_left_sizer->Add(m_tab_print_plate, 1, wxEXPAND);\n'),
+        ('        m_left_sizer->Add( m_tab_print_object, 0, wxEXPAND );\n', '        m_left_sizer->Add( m_tab_print_object, 1, wxEXPAND );\n'),
+        ('        m_left_sizer->Add( m_tab_print_part, 0, wxEXPAND );\n', '        m_left_sizer->Add( m_tab_print_part, 1, wxEXPAND );\n'),
+        ('        m_left_sizer->Add(m_tab_print_layer, 0, wxEXPAND);\n', '        m_left_sizer->Add(m_tab_print_layer, 1, wxEXPAND);\n'),
+        ('        m_left_sizer->Add( m_tab_filament, 0, wxEXPAND );\n', '        m_left_sizer->Add( m_tab_filament, 1, wxEXPAND );\n'),
+        ('        m_left_sizer->Add( m_tab_printer, 0, wxEXPAND );\n', '        m_left_sizer->Add( m_tab_printer, 1, wxEXPAND );\n'),
+        ('#if __WXOSX__\n    apsl_row->Add(m_tmp_panel, 1, wxEXPAND | wxALL, 0);\n    m_tmp_panel->GetSizer()->Add( m_page_view, 1, wxEXPAND );\n#else\n'
+         '    apsl_row->Add( m_page_view, 1, wxEXPAND | wxTOP, 3 * em_unit(this) + 2 * FromDIP(SidebarProps::ContentMarginV()) + FromDIP(4) ); // APslicer : aligné sur la 1re catégorie\n#endif\n',
+         '    // APslicer : la zone des réglages est accueillie par l onglet affiché (à droite de ses catégories)\n'
+         '    if (Tab* t = dynamic_cast<Tab*>(m_current_tab))\n'
+         '        t->aps_accueillir_page(m_page_view);\n'
+         '#if __WXOSX__\n    m_tmp_panel->Hide();\n#endif\n'),
+        (re.compile(r'(?<!onglet affiché\n)(    m_left_sizer->Layout\(\);\n    if \(auto dialog = dynamic_cast<wxDialog\*>\(GetParent\(\)\)\) \{\n)'),
+         r'    cur_tab->aps_accueillir_page(m_page_view); // APslicer : réglages à droite des catégories de l onglet affiché\n\1'),
+    ])
+
+
+def appliquer_demarrage_adaptatif(patch):
+    # Écran de démarrage : sa taille suit l'écran (moitié de la largeur, en 16:9, sans dépasser 70 % de la hauteur),
+    # le logo et les textes suivent cette taille, et le bloc de gauche est centré.
+    patch('src/slic3r/GUI/GUI_App.cpp', [
+        (re.compile(r'\A(?![\s\S]*static wxSize aps_taille_demarrage)([\s\S]*?)(    SplashScreen\(wxPoint pos = wxDefaultPosition\)\n)'),
+         r'\1    // APslicer : taille de l écran de démarrage selon l écran où il s ouvre\n'
+         r'    static wxSize aps_taille_demarrage(const wxPoint& pos)\n'
+         r'    {\n'
+         r'        int idx = pos == wxDefaultPosition ? wxNOT_FOUND : wxDisplay::GetFromPoint(pos);\n'
+         r'        if (idx == wxNOT_FOUND) idx = 0;\n'
+         r'        const wxRect zone = wxDisplay(unsigned(idx)).GetClientArea();\n'
+         r'        int w = std::clamp(zone.GetWidth() / 2, std::min(640, zone.GetWidth()), 1600);\n'
+         r'        int h = w * 9 / 16;\n'
+         r'        if (h > zone.GetHeight() * 7 / 10) { h = zone.GetHeight() * 7 / 10; w = h * 16 / 9; }\n'
+         r'        return wxSize(std::max(w, 320), std::max(h, 180));\n'
+         r'    }\n\n\2'),
+        ('        : wxSplashScreen(wxBitmap(FromDIP(wxSize(960, 540), nullptr)), wxSPLASH_CENTRE_ON_SCREEN,',
+         '        : wxSplashScreen(wxBitmap(aps_taille_demarrage(pos)), wxSPLASH_CENTRE_ON_SCREEN,'),
+        (re.compile(r'(        scale_font\(m_font_version, 1\.15f\);\n)(?!        // APslicer : textes et logo)'),
+         r'\1        // APslicer : textes et logo à l échelle de l écran de démarrage\n'
+         r'        m_echelle = std::clamp(double(m_window->GetClientSize().GetHeight()) / m_window->FromDIP(540), 0.6, 2.5);\n'
+         r'        if (std::abs(m_echelle - 1.0) > 0.05)\n'
+         r'            for (wxFont* f : {&m_font_titre, &m_font_version, &m_font_action, &m_font_infos})\n'
+         r'                scale_font(*f, float(m_echelle));\n'),
+        ('        const int    logo    = m_window->FromDIP(96);\n',
+         '        const int    logo    = int(m_window->FromDIP(96) * m_echelle); // APslicer : suit la taille\n'),
+        (re.compile(r'(    wxFont m_font_infos   = Label::Body_13;\n)(?!    double m_echelle)'),
+         r'\1    double m_echelle      = 1.0; // APslicer : taille de l écran de démarrage / taille de base\n'),
+        ('        const int    marge  = m_window->FromDIP(28);\n',
+         '        auto E = [this](int v) { return int(m_window->FromDIP(v) * m_echelle + 0.5); }; // APslicer : à l échelle\n'
+         '        const int    marge  = E(28);\n'),
+        (re.compile(r'        int y = marge;\n        if \(m_logo_bmp\.IsOk\(\)\) \{\n            dc\.DrawBitmap\(m_logo_bmp, marge, y, true\);[\s\S]*?            y \+= m_window->FromDIP\(10\);\n        \}\n'),
+         '        // APslicer : bloc de gauche centré dans sa colonne\n'
+         '        auto centre = [gauche](int largeur_elt) { return std::max(0, (gauche - largeur_elt) / 2); };\n'
+         '        int y = marge;\n'
+         '        if (m_logo_bmp.IsOk()) {\n'
+         '            dc.DrawBitmap(m_logo_bmp, centre(m_logo_bmp.GetWidth()), y, true);\n'
+         '            y += m_logo_bmp.GetHeight() + E(18);\n'
+         '        }\n'
+         '        dc.SetTextForeground(wxColour("#F2F2F2"));\n'
+         '        dc.SetFont(m_font_titre);\n'
+         '        dc.DrawText("APslicer", centre(dc.GetTextExtent("APslicer").GetWidth()), y);\n'
+         '        y += dc.GetTextExtent("APslicer").GetHeight() + E(2);\n'
+         '\n'
+         '        dc.SetFont(m_font_version);\n'
+         '        dc.DrawText(m_text_version, centre(dc.GetTextExtent(m_text_version).GetWidth()), y);\n'
+         '        y += dc.GetTextExtent(m_text_version).GetHeight() + E(14);\n'
+         '\n'
+         '        dc.SetTextForeground(wxColour("#E8590C"));\n'
+         '        dc.SetFont(m_font_action);\n'
+         '        for (const wxString& l : couper(dc, m_text_action, gauche - 2 * marge)) {\n'
+         '            dc.DrawText(l, centre(dc.GetTextExtent(l).GetWidth()), y);\n'
+         '            y += dc.GetTextExtent("Ag").GetHeight();\n'
+         '        }\n'
+         '        y += E(26);\n'
+         '\n'
+         '        dc.SetTextForeground(wxColour("#C9CBD0"));\n'
+         '        dc.SetFont(m_font_infos);\n'
+         '        const int largeur = gauche - 2 * marge;\n'
+         '        const int ligne_h = dc.GetTextExtent("Ag").GetHeight();\n'
+         '        for (const wxString& para : { _L("Free and open-source slicer for every FDM 3D printer: more than 2,500 printers and their filaments, ready to use."),\n'
+         '                                      format_wxstr(_L("Based on %1%, itself based on Bambu Studio, PrusaSlicer and Slic3r by Alessandro Ranellucci and the RepRap community."), "OrcaSlicer"),\n'
+         '                                      _L("Made by AntPlayer. Licensed under the GNU AGPLv3.") }) {\n'
+         '            for (const wxString& l : couper(dc, para, largeur)) { dc.DrawText(l, centre(dc.GetTextExtent(l).GetWidth()), y); y += ligne_h; }\n'
+         '            y += E(10);\n'
+         '        }\n'),
+        ('        const int    progress_h = m_window->FromDIP(4);\n', '        const int    progress_h = E(4);\n'),
     ])

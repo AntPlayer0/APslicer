@@ -459,36 +459,36 @@ void ParamsPanel::create_layout()
         //m_print_sizer = new wxBoxSizer( wxHORIZONTAL );
         //m_print_sizer->Add( m_tab_print, 1, wxEXPAND | wxALL, 5 );
         //m_left_sizer->Add( m_print_sizer, 1, wxEXPAND, 5 );
-        m_left_sizer->Add( m_tab_print, 0, wxEXPAND );
+        m_left_sizer->Add( m_tab_print, 1, wxEXPAND );
     }
 
     if (m_tab_print_plate) {
-        m_left_sizer->Add(m_tab_print_plate, 0, wxEXPAND);
+        m_left_sizer->Add(m_tab_print_plate, 1, wxEXPAND);
     }
 
     if (m_tab_print_object) {
-        m_left_sizer->Add( m_tab_print_object, 0, wxEXPAND );
+        m_left_sizer->Add( m_tab_print_object, 1, wxEXPAND );
     }
 
     if (m_tab_print_part) {
-        m_left_sizer->Add( m_tab_print_part, 0, wxEXPAND );
+        m_left_sizer->Add( m_tab_print_part, 1, wxEXPAND );
     }
 
     if (m_tab_print_layer) {
-        m_left_sizer->Add(m_tab_print_layer, 0, wxEXPAND);
+        m_left_sizer->Add(m_tab_print_layer, 1, wxEXPAND);
     }
 
     if (m_tab_filament) {
         //m_filament_sizer = new wxBoxSizer( wxVERTICAL );
         //m_filament_sizer->Add( m_tab_filament, 1, wxEXPAND | wxALL, 5 );
        // m_left_sizer->Add( m_filament_sizer, 1, wxEXPAND, 5 );
-        m_left_sizer->Add( m_tab_filament, 0, wxEXPAND );
+        m_left_sizer->Add( m_tab_filament, 1, wxEXPAND );
     }
 
     if (m_tab_printer) {
         //m_printer_sizer = new wxBoxSizer( wxVERTICAL );
         //m_printer_sizer->Add( m_tab_printer, 1, wxEXPAND | wxALL, 5 );
-        m_left_sizer->Add( m_tab_printer, 0, wxEXPAND );
+        m_left_sizer->Add( m_tab_printer, 1, wxEXPAND );
     }
 
     //m_left_sizer->Add( m_printer_sizer, 1, wxEXPAND, 1 );
@@ -503,7 +503,7 @@ void ParamsPanel::create_layout()
 
     // APslicer : rangée « catégories à gauche | réglages à droite », façon PrusaSlicer
     auto* apsl_row = new wxBoxSizer(wxHORIZONTAL);
-    apsl_row->Add(m_left_sizer, 0, wxEXPAND);
+    apsl_row->Add(m_left_sizer, 1, wxEXPAND); // APslicer : l onglet affiché accueille aussi la zone des réglages
     m_top_sizer->Add(apsl_row, 1, wxEXPAND);
 
     //m_right_sizer = new wxBoxSizer( wxVERTICAL );
@@ -513,11 +513,11 @@ void ParamsPanel::create_layout()
     //m_top_sizer->Add( m_right_sizer, 1, wxEXPAND, 5 );
     // BBS: new layout
     m_left_sizer->AddSpacer(6 * em_unit(this) / 10);
+    // APslicer : la zone des réglages est accueillie par l onglet affiché (à droite de ses catégories)
+    if (Tab* t = dynamic_cast<Tab*>(m_current_tab))
+        t->aps_accueillir_page(m_page_view);
 #if __WXOSX__
-    apsl_row->Add(m_tmp_panel, 1, wxEXPAND | wxALL, 0);
-    m_tmp_panel->GetSizer()->Add( m_page_view, 1, wxEXPAND );
-#else
-    apsl_row->Add( m_page_view, 1, wxEXPAND | wxTOP, 3 * em_unit(this) + 2 * FromDIP(SidebarProps::ContentMarginV()) + FromDIP(4) ); // APslicer : aligné sur la 1re catégorie
+    m_tmp_panel->Hide();
 #endif
 
     //this->SetSizer( m_top_sizer );
@@ -676,6 +676,7 @@ void ParamsPanel::set_active_tab(wxPanel* tab)
         t.second->Show(tab == t.first);
         //m_left_sizer->GetItem(t)->SetProportion(tab == t ? 1 : 0);
     }
+    cur_tab->aps_accueillir_page(m_page_view); // APslicer : réglages à droite des catégories de l onglet affiché
     m_left_sizer->Layout();
     if (auto dialog = dynamic_cast<wxDialog*>(GetParent())) {
         wxString title = cur_tab->type() == Preset::TYPE_FILAMENT ? _L("Material settings") : _L("Printer settings");

@@ -202,6 +202,8 @@ protected:
 	//wxBoxSizer*			m_hsizer;
 	//wxBoxSizer*			m_left_sizer;
 	TabCtrl*			m_tabctrl;
+	wxBoxSizer* m_aps_corps {nullptr};  // APslicer : catégories | réglages
+	wxBoxSizer* m_aps_gauche {nullptr}; // APslicer : catégories (+ sélecteur de buse)
 	wxImageList*		m_icons;
 
 	wxScrolledWindow*	m_page_view {nullptr};
@@ -475,6 +477,8 @@ public:
 
     virtual void    clear_pages();
     wxScrolledWindow* page_view() const { return m_page_view; } // APslicer : zone où l onglet dessine ses pages
+    // APslicer : la zone des réglages vient se placer à droite des catégories, sous la barre du haut
+    void aps_accueillir_page(wxWindow* zone);
     virtual void    update_description_lines();
     virtual void    activate_selected_page(std::function<void()> throw_if_canceled);
 
