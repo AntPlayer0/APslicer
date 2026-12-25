@@ -18,6 +18,8 @@
   #vue_camera video, #vue_camera img { width: 100%; height: 100%; object-fit: contain; }
   #msg { color: #ddd; padding: 24px; text-align: center; line-height: 1.6; max-width: 640px; }
   #vue_page { flex: 1; border: 0; background: #fff; display: none; min-height: 0; }
+  #filament { padding: 0 10px 8px; background: #2a2a2a; }
+  #filament .aps-fil { margin-top: 0; }
 </style>
 </head>
 <body>
@@ -28,8 +30,10 @@
     <button id="b_recharger"></button>
     <button id="b_navigateur"></button>
   </div>
+  <div id="filament"></div>
   <div id="vue_camera"><div id="msg">…</div></div>
   <iframe id="vue_page"></iframe>
+<script src="filament.js"></script>
 <script>
   var fr = (navigator.language || "").toLowerCase().indexOf("fr") === 0;
   var T = fr ? {
@@ -152,6 +156,35 @@
   document.getElementById("b_navigateur").onclick = function () { window.open("http://" + ip + "/", "_blank"); };
   window.addEventListener("beforeunload", fermer);
   if (ip) voirCamera();
+
+  // ---- filament restant (bobines du boîtier CFS lues par l'imprimante, ou bobine suivie par APslicer) ----
+  var fil = { cfs: null, utilise_mm: null, fichier: "" }, ws = null;
+  function dessinerFilament() {
+    var z = document.getElementById("filament");
+    z.innerHTML = "";
+    if (window.APSFilament && ip) z.appendChild(APSFilament.bloc(ip, fil, dessinerFilament));
+  }
+  function brancher() {
+    if (!ip || ws) return;
+    try { ws = new WebSocket("ws://" + ip + ":9999"); } catch (e) { ws = null; return; }
+    ws.onopen = function () { try { ws.send(JSON.stringify({ method: "get", params: { boxsInfo: 1 } })); } catch (e) {} };
+    ws.onmessage = function (m) {
+      var d; try { d = JSON.parse(m.data); } catch (e) { return; }
+      var change = false;
+      if (d.boxsInfo && Array.isArray(d.boxsInfo.materialBoxs)) { fil.cfs = d.boxsInfo.materialBoxs; change = true; }
+      if (d.printFileName != null) fil.fichier = String(d.printFileName).split("/").pop();
+      if (d.usedMaterialLength != null && +d.usedMaterialLength !== fil.utilise_mm) { fil.utilise_mm = +d.usedMaterialLength; change = true; }
+      if (change) dessinerFilament();
+    };
+    ws.onclose = function () { ws = null; };
+    ws.onerror = function () {};
+  }
+  dessinerFilament();
+  brancher();
+  setInterval(function () {
+    if (!ws) { brancher(); return; }
+    if (ws.readyState === 1) try { ws.send(JSON.stringify({ ModeCode: "heart_beat" })); ws.send(JSON.stringify({ method: "get", params: { boxsInfo: 1 } })); } catch (e) {}
+  }, 30000);
 </script>
 </body>
 </html>

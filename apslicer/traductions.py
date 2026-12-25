@@ -23,6 +23,8 @@ REMPLACEMENTS = [
     # « Orca » seul, y compris collé à un suffixe ou à du chinois/japonais/coréen,
     # mais pas OrcaFilamentLibrary, OrcaArena, orca_xxx ou un nom de fichier.
     (re.compile(r'(?<![A-Za-z])Orca(?![-_ ]?(Filament|Arena)|_|\.\w)'), 'APslicer'),
+    # reste d'un ancien remplacement : « Orca Slicer » était devenu « APslicer Slicer »
+    (re.compile(r'APslicer[ -]Slicer', re.I), 'APslicer'),
 ]
 # Ce qui doit rester tel quel : adresses, fichiers, identifiants techniques.
 GARDER = re.compile(r'(https?://\S+|[\w.-]+\.(json|ini|exe|dll|3mf|zip|conf)\b|orca[-_][a-z_]+|\{[^}]*\}|%\S)')

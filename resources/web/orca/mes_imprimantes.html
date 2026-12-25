@@ -205,6 +205,7 @@
 <script src="img/atelier/textures.js" onerror="void 0"></script>
 <script src="atelier3d.js"></script>
 <script src="mur.js"></script>
+<script src="filament.js"></script>
 <script>
 var fr = (navigator.language || "").toLowerCase().indexOf("fr") === 0;
 var T = fr ? {
@@ -275,7 +276,7 @@ function lireReseau(i) {
         return { code: st === "printing" ? "impression" : st === "paused" ? "pause" : st === "error" ? "erreur" : st === "complete" ? "fini" : "libre", duree: ps.print_duration,
                  buse: s.extruder && s.extruder.temperature, buseC: s.extruder && s.extruder.target,
                  plateau: s.heater_bed && s.heater_bed.temperature, plateauC: s.heater_bed && s.heater_bed.target,
-                 prog: s.display_status ? s.display_status.progress : null, fichier: ps.filename };
+                 prog: s.display_status ? s.display_status.progress : null, fichier: ps.filename, utilise_mm: ps.filament_used };
       });
     }
     var h = i.cle ? { "X-Api-Key": i.cle } : {};
@@ -301,6 +302,7 @@ function brancherCreality(i) {
   if (i.ws) return;
   var ip = hote(i).split(":")[0];
   try { i.ws = new WebSocket("ws://" + ip + ":9999"); } catch (e) { i.etat = { code: "horsligne" }; return; }
+  i.ws.onopen = function () { try { i.ws.send(JSON.stringify({ method: "get", params: { boxsInfo: 1 } })); } catch (e) {} };
   i.ws.onmessage = function (m) {
     var d; try { d = JSON.parse(m.data); } catch (e) { return; }
     var e = i.etat.code === "horsligne" || i.etat.code === "inconnu" ? { code: "libre" } : i.etat;
@@ -310,9 +312,16 @@ function brancherCreality(i) {
     if (d.targetBedTemp0 != null) e.plateauC = +d.targetBedTemp0;
     if (d.printProgress != null) e.prog = +d.printProgress / 100;
     if (d.printFileName != null) e.fichier = String(d.printFileName).split("/").pop();
-    if (d.state != null) e.code = +d.state === 1 ? "impression" : +d.state === 5 ? "pause" : "libre";
-    if (e.code === "libre" && e.prog > 0 && e.prog < 1) e.code = "impression"; // progression en cours : elle imprime
-    if (e.code === "libre" && e.prog >= 1) e.code = "fini";
+    if (d.usedMaterialLength != null) e.utilise_mm = +d.usedMaterialLength; // mm, impression en cours
+    if (d.boxsInfo && Array.isArray(d.boxsInfo.materialBoxs)) e.cfs = d.boxsInfo.materialBoxs; // bobines du boîtier CFS
+    if (d.state != null) e.etat_brut = +d.state;
+    // État comme Creality : 1 impression, 5 pause ; « terminé » seulement s'il reste un fichier fini à 100 %
+    // (avant, une imprimante au repos restait « Terminé » à cause de la progression de la dernière impression)
+    if (e.etat_brut === 1) e.code = "impression";
+    else if (e.etat_brut === 5) e.code = "pause";
+    else if (e.fichier && e.prog >= 1) e.code = "fini";
+    else if (e.etat_brut == null && e.prog > 0 && e.prog < 1) e.code = "impression"; // pas d'état reçu : la progression parle
+    else e.code = "libre";
     if (d.printJobTime != null) e.duree = +d.printJobTime;
     i.etat = e; dessiner();
   };
@@ -327,7 +336,14 @@ function envoyerCreality(i, params) {
 function actualiser() {
   visibles().forEach(function (i) {
     if (i.type === "local") { i.etat = { code: "horsligne" }; return; }   // pas d'adresse réseau : case hors ligne
-    if (i.type === "creality") { brancherCreality(i); if (i.ws && i.ws.readyState === 1) try { i.ws.send(JSON.stringify({ ModeCode: "heart_beat" })); } catch (e) {} return; }
+    if (i.type === "creality") {
+      brancherCreality(i);
+      if (i.ws && i.ws.readyState === 1) try {
+        i.ws.send(JSON.stringify({ ModeCode: "heart_beat" }));
+        if (!i.cfsQuand || Date.now() - i.cfsQuand > 30000) { i.cfsQuand = Date.now(); i.ws.send(JSON.stringify({ method: "get", params: { boxsInfo: 1 } })); } // filament restant
+      } catch (e) {}
+      return;
+    }
     if (i.lecture) return;
     i.lecture = true;
     lireReseau(i).then(function (e) { i.etat = e; i.lecture = false; dessiner(); }, function () { i.lecture = false; });
@@ -375,6 +391,7 @@ function remplirFiche(i, zone) {
   zone.appendChild(a);
   var e = i.etat, st = document.createElement("span"); st.className = "etat e-" + e.code; st.textContent = T[e.code] || T.inconnu; zone.appendChild(st);
   var t = document.createElement("div"); t.className = "temps"; t.textContent = T.buse + " " + deg(e.buse, e.buseC) + "   " + T.plateau + " " + deg(e.plateau, e.plateauC); zone.appendChild(t);
+  if (window.APSFilament) zone.appendChild(APSFilament.bloc(hote(i).split(":")[0], { cfs: e.cfs, utilise_mm: e.utilise_mm, fichier: e.fichier }, dessiner)); // filament restant
   if (e.prog != null && (e.code === "impression" || e.code === "pause" || e.code === "fini")) {
     var p = document.createElement("div"); p.className = "prog"; var pi = document.createElement("div"); pi.style.width = Math.round(e.prog * 100) + "%";
     if (e.code === "fini") pi.style.background = "#2f8f46";
