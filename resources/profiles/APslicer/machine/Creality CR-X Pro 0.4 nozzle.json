@@ -60,7 +60,7 @@
 	"min_layer_height": [
 		"0.08"
 	],
-	"printer_notes": "APslicer - source : APslicer (fait main). Confiance : non évaluée. Profil fait main.  Vérifie la 1re couche et la rétraction avant une longue impression.",
+	"printer_notes": "APslicer - source : APslicer (fait main). Confiance : une seule source (slicer reconnu : Cura pour la taille, l'accélération et les à-coups).  Vérifie la 1re couche et la rétraction avant une longue impression.",
 	"retraction_length": [
 		"5",
 		"5",
@@ -76,5 +76,21 @@
 		"0.2",
 		"0.2"
 	],
-	"default_print_profile": "0.20mm Standard @APslicer"
+	"default_print_profile": "0.20mm Standard @APslicer",
+	"machine_max_jerk_x": [
+		"5",
+		"5",
+		"5",
+		"5",
+		"5",
+		"5"
+	],
+	"machine_max_jerk_y": [
+		"5",
+		"5",
+		"5",
+		"5",
+		"5",
+		"5"
+	]
 }

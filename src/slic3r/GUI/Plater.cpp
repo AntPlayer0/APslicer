@@ -4,6 +4,7 @@
 #include "APslicerModeleDevine.hpp"
 #include "APslicerCreality.hpp"
 #include "APslicerSupprimer.hpp"
+#include "APslicerConfiance.hpp"
 #include "slic3r/GUI/APslicerTheme.hpp"
 #include "LazyPage.hpp"
 #include "../Utils/NetworkAgent.hpp"
@@ -3894,6 +3895,7 @@ void Sidebar::remove_unused_filament_combos(const size_t current_extruder_count)
 void Sidebar::update_all_preset_comboboxes(bool update_filament_combos)
 {
     PresetBundle &preset_bundle = *wxGetApp().preset_bundle;
+    apslicer_avertir_non_verifiee(preset_bundle.printers.get_edited_preset().config);
     const auto print_tech = preset_bundle.printers.get_edited_preset().printer_technology();
 
     bool is_bbl_vendor = preset_bundle.is_bbl_vendor();

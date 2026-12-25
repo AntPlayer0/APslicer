@@ -280,7 +280,8 @@ def crx(nom, pro, deux):
                 start=CRX_START.format(nom=nom, palpage=palpage), end=CRX_END, relative='1',
                 retract=5.0, retract_speed=45.0, zhop=0.2, delta=False, structure='i3', cfg={})
     info['cfg'].update({'machine_max_acceleration_x': ['500'], 'machine_max_acceleration_y': ['500'],
-                        'machine_max_speed_x': ['180'], 'machine_max_speed_y': ['180']})
+                        'machine_max_speed_x': ['180'], 'machine_max_speed_y': ['180'],
+                        'machine_max_jerk_x': ['5'], 'machine_max_jerk_y': ['5']})  # taille, accélération, à-coups : Cura
     if deux:
         info['cfg'].update({'single_extruder_multi_material': '1', 'wipe_tower_type': 'type2',
                             'parking_pos_retraction': '92', 'cooling_tube_length': '0', 'cooling_tube_retraction': '0',
@@ -385,7 +386,7 @@ def main():
             for deux in (False, True):
                 nom = c['modele'] + (' double extrudeur' if deux else '')
                 printers.append(dict(name=nom, brand='Creality', info=crx(c['modele'], pro, deux), src='APslicer (fait main)',
-                                     cat=c, note='Profil fait main. ' + ('Mode double extrudeur (2 filaments, 1 buse) : expérimental, à tester sur une petite pièce.' if deux else '')))
+                                     cat=c, note='Taille, accélération et à-coups confirmés par Cura. ' + ('Mode double extrudeur (2 filaments, 1 buse) : expérimental, à tester sur une petite pièce.' if deux else '')))
             statut[c['key']] = ('ant', 'fait main, 1 et 2 couleurs'); continue
         if any('makerbot' in (p.get('flavor') or '').lower() or 'x3g' in (p.get('flavor') or '').lower() for p in ps):
             statut[c['key']] = ('non', 'format x3g (MakerBot) : pas de G-code standard'); continue
