@@ -102,7 +102,7 @@ def dedans(x, y, poly, marge=1.0):
 
 
 # Ces machines font leur mise à zéro toutes seules au lancement (firmware du fabricant, pas de G28 dans ses fichiers)
-MAISON = re.compile(r'Flashforge|Chuanying|Raise3D|iQ TiQ', re.I)
+MAISON = re.compile(r'Flashforge|Chuanying|Raise3D|TiQ', re.I)
 
 
 def analyse(gcode, m):
@@ -145,7 +145,7 @@ def analyse(gcode, m):
     return prob
 
 
-def analyse_supports(gcode):
+def analyse_supports(gcode, couche):
     """Le support existe, porte une interface, et laisse un vide sous le tablier (z = 12 mm)."""
     z = 0.0; h = 0.2; role = ''; types = set(); supports = set(); piece = {}
     for l in gcode.splitlines():
@@ -163,16 +163,22 @@ def analyse_supports(gcode):
     prob = []
     if not any('interface' in t for t in types): prob.append('pas d\'interface de support')
     if piece:
-        zp = min(piece); vide = zp - piece[zp] - max([x for x in supports if x < zp + 1e-6] or [0])
+        zp = min(piece); vide = zp - couche - max([x for x in supports if x < zp + 1e-6] or [0])
         if vide < 0.099: prob.append(f'support collé au pont (vide de {vide:.2f} mm)')
     return prob
 
 
 # G-codes d'origine du fabricant volontairement différents (vérifiés un par un) : signalés, pas comptés comme erreurs
 EXCEPTIONS = {
+    'Anycubic Kobra S1 Max': "ligne de purge du fabricant 2 mm derrière le plateau",
+    'IdeaFormer IR3': "imprimante à tapis : Z n'a pas de fin",
+    'BabyBelt': "imprimante à tapis : les supports suivent un autre axe",
+    're3D': "granulés : la chauffe est dans le profil de matière re3D",
+    'FELIX Food': "imprimante alimentaire : pas de supports",
     'Airwolf 3D Axiom': "le fabricant amorce la buse sur place avant la mise à zéro",
     'MP Mini Delta': "le fabricant amorce la buse sur place (firmware d'origine)",
     'Cocoa Press': "imprimante à chocolat : pas de chauffe de buse classique",
+    'Lulzbot Taz': "nettoyage de buse LulzBot sur le bord du plateau",
     'Taz6 Aero': "nettoyage de buse LulzBot sur le bord du plateau",
 }
 
@@ -213,6 +219,7 @@ for n, marque in noms:
         pnom = compatibles[0] if compatibles else '0.20mm Standard @APslicer'
         if pnom not in process: process = CATALOGUE['APslicer'][1]
     p = aplatit(pnom, process)
+    if len(m.get('nozzle_diameter') or []) > 1: p['enable_prime_tower'] = '0'  # une seule matière dans ce test
     p['compatible_printers'] = []; p['compatible_printers_condition'] = ''
     fil = dict(pla); fil['compatible_printers'] = []; fil['compatible_printers_condition'] = ''
     with tempfile.TemporaryDirectory() as t:
@@ -228,7 +235,7 @@ for n, marque in noms:
             if (marque, pnom) not in ponts_faits:
                 ponts_faits.add((marque, pnom))
                 pont, code, jl = tranche(m, dict(p, enable_support='1'), fil, PONT, t, 'pont')
-                ps = analyse_supports(pont) if pont else [f'pont avec supports impossible (code {code}) : ' + cause(jl)]
+                ps = analyse_supports(pont, float(p.get('layer_height') or 0.2)) if pont else [f'pont avec supports impossible (code {code}) : ' + cause(jl)]
                 resultats[n]['supports'] = ps or 'ok'
                 if ps: resultats[n]['ok'] = False; resultats[n]['problemes'] += ps
     exc = next((v for k, v in EXCEPTIONS.items() if n.startswith(k)), None)

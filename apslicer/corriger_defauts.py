@@ -4,7 +4,8 @@ Trouvés par apslicer/test_decoupe.py. Aucune valeur d'impression n'est inventé
 - réglage par défaut : jamais une couche plus haute que ce que la buse accepte ; on prend un autre réglage déjà fait
   pour cette imprimante, sinon on limite la couche dans une copie du réglage ;
 - rétraction faite par l'imprimante : l'essuyage du slicer, incompatible, est coupé ;
-- rétraction à la coupe : 0 n'est pas une valeur valide, on remet celle du slicer (18 mm), utilisée seulement si activée.
+- compteur d'extrusion : remis à zéro à chaque couche quand le slicer l'exige, jamais en extrusion absolue ;
+- fichiers du fabricant marqués « à vérifier » par lui-même (KINARB) : APslicer prévient la personne.
 usage : corriger_defauts.py <resources/profiles> [--essai]"""
 import collections, json, math, os, re, sys
 
@@ -61,8 +62,13 @@ for marque in sorted(os.listdir(dest)):
         pointe, branche = premier(val(process, r, 'tree_support_tip_diameter'), 1.2), premier(val(process, r, 'tree_support_branch_diameter_organic'), 4)
         # 5 % de plus : le slicer compare à la largeur réelle du trait
         p2 = max(pointe, math.ceil(largeur * 10.5) / 10); b2 = max(branche, math.ceil(largeur * 21) / 10, p2)
-        if p2 > pointe or b2 > branche:
-            d = process[r][0]
+        d = process[r][0]
+        if b2 > 10:  # trait trop gros pour des branches (limite du slicer : 10 mm) : supports classiques
+            if val(process, r, 'support_type') != 'normal(auto)':
+                d['support_type'] = 'normal(auto)'; d['support_style'] = 'default'
+                d['tree_support_tip_diameter'] = '10'; d['tree_support_branch_diameter_organic'] = '10'
+                modifies.add(('process', r)); bilan['supports classiques (très grosse buse)'] += 1
+        elif p2 > pointe or b2 > branche:
             d['tree_support_tip_diameter'] = f'{p2:g}'; d['tree_support_branch_diameter_organic'] = f'{b2:g}'
             modifies.add(('process', r)); bilan['pointes de support élargies'] += 1
 
@@ -71,11 +77,21 @@ for marque in sorted(os.listdir(dest)):
         # 2. rétraction faite par l'imprimante et essuyage
         if premier(val(machines, m, 'use_firmware_retraction')) and any(premier(x) for x in (val(machines, m, 'wipe') or ['1'])):
             d['wipe'] = ['0'] * max(1, len(val(machines, m, 'nozzle_diameter') or [0])); modifies.add(('machine', m)); bilan['essuyage coupé'] += 1
-        # 3. rétraction à la coupe
-        v = val(machines, m, 'retraction_distances_when_cut')
-        if isinstance(v, list) and any(x != 'nil' and premier(x) < 10 for x in v):
-            d['retraction_distances_when_cut'] = ['18' if x != 'nil' and premier(x) < 10 else x for x in v]
-            modifies.add(('machine', m)); bilan['rétraction à la coupe'] += 1
+        # 3. extrusion relative : le compteur doit repartir de zéro à chaque couche, sinon le slicer refuse de découper
+        relatif = val(machines, m, 'use_relative_e_distances')
+        relatif = relatif is None or premier(relatif) != 0
+        avant, apres = (str(val(machines, m, c) or '') for c in ('before_layer_change_gcode', 'layer_change_gcode'))
+        marlin = str(val(machines, m, 'gcode_flavor') or 'marlin') in ('marlin', 'marlin2')  # seul cas où le slicer l'exige
+        if relatif and marlin and 'G92 E0' not in (avant + apres) and 'bambu' not in marque.lower() and marque != 'BBL':
+            d['before_layer_change_gcode'] = avant.rstrip('\n') + ('\n' if avant else '') + 'G92 E0\n'
+            modifies.add(('machine', m)); bilan['remise à zéro du compteur ajoutée'] += 1
+        elif not relatif and re.search(r'^G92 E0', avant, re.M):
+            d['before_layer_change_gcode'] = re.sub(r'^G92 E0[^\n]*\n?', '', avant, flags=re.M)
+            modifies.add(('machine', m)); bilan['remise à zéro retirée (extrusion absolue)'] += 1
+        depart = str(val(machines, m, 'machine_start_gcode') or '')
+        if marque == 'Pragostroj' and 'G28' not in depart and 'Confiance' not in str(d.get('printer_notes', '')):
+            d['printer_notes'] = 'APslicer - Confiance : À VÉRIFIER. Le G-code de départ du fabricant ne contient pas la mise à zéro (G28).'
+            modifies.add(('machine', m)); bilan['à vérifier signalé'] += 1
         # 4. réglage par défaut trop épais pour la buse
         buse = premier(val(machines, m, 'nozzle_diameter')); defaut = val(machines, m, 'default_print_profile')
         limite = premier(val(machines, m, 'max_layer_height')) or 0.75 * buse

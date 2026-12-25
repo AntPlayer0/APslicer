@@ -28,6 +28,9 @@ FORME = {
     'tree_support_branch_diameter_angle': '8',
     'tree_support_wall_count': '2',
     'tree_support_auto_brim': '0',
+    # sans ces deux lignes à 0, un pont restait sans support même avec les supports activés (Anycubic, SeeMeCNC, TwoTrees…)
+    'bridge_no_support': '0',
+    'support_critical_regions_only': '0',
 }
 ECART = ('support_top_z_distance', 'support_bottom_z_distance')
 
@@ -61,6 +64,11 @@ for marque in sorted(os.listdir(dest)):
         avant = json.dumps(d, sort_keys=True)
         racine = not d.get('inherits') or d.get('inherits') not in par_nom
         for cle, v in FORME.items():
+            # réglage adapté à une grosse buse par corriger_defauts.py : on n'y touche pas
+            if d.get('instantiation') == 'true' and cle in ('tree_support_tip_diameter', 'tree_support_branch_diameter_organic',
+                                                            'support_type', 'support_style') and \
+               float(d.get('tree_support_tip_diameter') or 0) > 1.2:
+                continue
             if cle in d or racine:
                 d[cle] = v
         # couche épaisse : l'écart ne peut pas être plus petit que la couche
