@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 14:42+0100\n"
+"POT-Creation-Date: 2026-12-25 20:52+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Ian A. Bassi <>\n"
 "Language-Team: \n"
@@ -3297,6 +3297,16 @@ msgstr "Mostrar Etiquetas"
 msgid "Instances"
 msgstr "Instancias"
 
+# AI Translated
+msgid "Auto orient"
+msgstr "Orientación automática"
+
+msgid "Arrange"
+msgstr "Organizar"
+
+msgid "Select All"
+msgstr "Seleccionar Todo"
+
 msgid "Auto orientation"
 msgstr "Orientación automática"
 
@@ -3330,9 +3340,6 @@ msgstr "Descomponer color"
 msgid "Delete this filament"
 msgstr "Eliminar este filamento"
 
-msgid "Select All"
-msgstr "Seleccionar Todo"
-
 msgid "Select all objects on the current plate"
 msgstr "Seleccionar todos los objetos de la cama actual"
 
@@ -3347,9 +3354,6 @@ msgstr "Borrar todo"
 
 msgid "Delete all objects on the current plate"
 msgstr "Eliminar todos los objetos de la cama actual"
-
-msgid "Arrange"
-msgstr "Organizar"
 
 msgid "Arrange current plate"
 msgstr "Organizar la cama actual"
@@ -8398,6 +8402,12 @@ msgstr "Preparar"
 
 msgid "Preview"
 msgstr "Previsualización"
+
+# AI Translated
+#. TRN Short name of the tab with the print settings (quality, supports, speed...). Noun, one word if possible.
+msgctxt "Main tab"
+msgid "Printing"
+msgstr "Impresión"
 
 msgid "Printers"
 msgstr "Impresoras"
@@ -41063,10 +41073,6 @@ msgid "Separator"
 msgstr "Separador"
 
 # AI Translated
-msgid "Auto orient"
-msgstr "Orientación automática"
-
-# AI Translated
 msgid "Group name"
 msgstr "Nombre del grupo"
 
@@ -43448,7 +43454,8 @@ msgstr ""
 "Divide tus impresiones en camas\n"
 "¿Sabías que puedes dividir un modelo con muchas piezas en camas individuales listas para imprimir? Esto simplificará el proceso de seguimiento de todas las piezas."
 
-#: resources/data/hints.ini: [hint:Speed up your print with Adaptive Layer Height]
+#: resources/data/hints.ini: [hint:Speed up your print with Adaptive Layer
+#: Height]
 msgid ""
 "Speed up your print with Adaptive Layer Height\n"
 "Did you know that you can print a model even faster by using the Adaptive Layer Height option? Check it out!"
@@ -43520,7 +43527,8 @@ msgstr ""
 "Mejorar la resistencia\n"
 "¿Sabías que puedes utilizar más bucles de perímetro y mayor densidad de relleno de baja densidad para mejorar la resistencia del modelo?"
 
-#: resources/data/hints.ini: [hint:When do you need to print with the printer door opened]
+#: resources/data/hints.ini: [hint:When do you need to print with the printer
+#: door opened]
 msgid ""
 "When do you need to print with the printer door opened?\n"
 "Did you know that opening the printer door can reduce the probability of extruder/hotend clogging when printing lower temperature filament with a higher enclosure temperature? There is more info about this in the Wiki."

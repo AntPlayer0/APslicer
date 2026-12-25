@@ -5209,8 +5209,10 @@ void GUI_App::set_auto_toolbar_icon_scale(float scale) const
     const float icon_sc = m_em_unit * 0.1f;
 #endif // __APPLE__
 
-    long int_val = std::min(int(std::lround(scale / icon_sc * 100)), 100);
+    // APslicer : au moins 85 % ; en dessous, la barre défile avec des flèches
+    long int_val = std::max(85, std::min(int(std::lround(scale / icon_sc * 100)), 100));
     std::string val = std::to_string(int_val);
+    if (app_config->get("toolkit_size") == val) return;
 
     app_config->set("toolkit_size", val);
 }

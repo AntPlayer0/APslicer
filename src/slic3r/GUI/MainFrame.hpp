@@ -415,6 +415,8 @@ public:
 
 	void        update_title_colour_after_set_title();
     void        show_option(bool show);
+    void        apslicer_option_haut(); // APslicer : boutons du haut selon le panneau de gauche
+    bool        m_aps_option_voulue{true};
     // The tab bar's REC pill, shown while a recording runs.
     void        show_recording_indicator(bool show);
     void        init_tabpanel();

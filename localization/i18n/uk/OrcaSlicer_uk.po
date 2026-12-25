@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: orcaslicerua\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 14:42+0100\n"
+"POT-Creation-Date: 2026-12-25 20:52+0100\n"
 "PO-Revision-Date: 2026-07-17 16:25+0300\n"
 "Last-Translator: Andrij Mizyk <andm1zyk@proton.me>\n"
 "Language-Team: Ukrainian\n"
@@ -3386,6 +3386,16 @@ msgstr "Показати підписи"
 msgid "Instances"
 msgstr "Екземпляри"
 
+# AI Translated
+msgid "Auto orient"
+msgstr "Автоорієнтація"
+
+msgid "Arrange"
+msgstr "Впорядкувати"
+
+msgid "Select All"
+msgstr "Вибрати все"
+
 msgid "Auto orientation"
 msgstr "Автоматична орієнтація"
 
@@ -3420,9 +3430,6 @@ msgstr "Розкласти колір"
 msgid "Delete this filament"
 msgstr "Видалити цей філамент"
 
-msgid "Select All"
-msgstr "Вибрати все"
-
 msgid "Select all objects on the current plate"
 msgstr "Вибрати всі обʼєкти на поточній пластині"
 
@@ -3437,9 +3444,6 @@ msgstr "Видалити все"
 
 msgid "Delete all objects on the current plate"
 msgstr "Видалити всі обʼєкти на поточній пластині"
-
-msgid "Arrange"
-msgstr "Впорядкувати"
 
 msgid "Arrange current plate"
 msgstr "Впорядкувати поточну пластину"
@@ -8665,6 +8669,12 @@ msgstr "Підготовка"
 
 msgid "Preview"
 msgstr "Перегляд"
+
+# AI Translated
+#. TRN Short name of the tab with the print settings (quality, supports, speed...). Noun, one word if possible.
+msgctxt "Main tab"
+msgid "Printing"
+msgstr "Друк"
 
 msgid "Printers"
 msgstr "Принтери"
@@ -42415,10 +42425,6 @@ msgid "Separator"
 msgstr "Роздільник"
 
 # AI Translated
-msgid "Auto orient"
-msgstr "Автоорієнтація"
-
-# AI Translated
 msgid "Group name"
 msgstr "Назва групи"
 
@@ -44938,7 +44944,8 @@ msgstr ""
 "Розбийте відбитки на пластини\n"
 "Чи знаєте ви, що можна розділити модель з великою кількістю деталей на окремі столи, готові до друку? Це спростить процес відстеження всіхдеталей."
 
-#: resources/data/hints.ini: [hint:Speed up your print with Adaptive Layer Height]
+#: resources/data/hints.ini: [hint:Speed up your print with Adaptive Layer
+#: Height]
 msgid ""
 "Speed up your print with Adaptive Layer Height\n"
 "Did you know that you can print a model even faster by using the Adaptive Layer Height option? Check it out!"
@@ -45013,7 +45020,8 @@ msgstr ""
 "Підвищення міцності\n"
 "Чи знаєте ви, що для підвищення міцності моделі можна використовувати більшепериметрів та вищу щільність заповнення?"
 
-#: resources/data/hints.ini: [hint:When do you need to print with the printer door opened]
+#: resources/data/hints.ini: [hint:When do you need to print with the printer
+#: door opened]
 msgid ""
 "When do you need to print with the printer door opened?\n"
 "Did you know that opening the printer door can reduce the probability of extruder/hotend clogging when printing lower temperature filament with a higher enclosure temperature? There is more info about this in the Wiki."

@@ -1819,6 +1819,15 @@ void MenuFactory::create_extra_object_menu()
     m_object_transform_menu = append_menu_item_transform(&m_object_menu, false /*multi_selection*/, true /*mirror*/, true /*is_scalable*/);
     // Object Align/Distribute
     append_menu_item_align_distribute(&m_object_menu);
+    // APslicer : orienter, ranger, tout sélectionner
+    append_menu_item(&m_object_menu, wxID_ANY, _L("Auto orient"), "",
+        [](wxCommandEvent&) { plater()->set_prepare_state(Job::PREPARE_STATE_DEFAULT); plater()->orient(); }, "", nullptr,
+        []() { return plater()->can_arrange(); }, m_parent);
+    append_menu_item(&m_object_menu, wxID_ANY, _L("Arrange"), "",
+        [](wxCommandEvent&) { plater()->set_prepare_state(Job::PREPARE_STATE_DEFAULT); plater()->arrange(); }, "", nullptr,
+        []() { return plater()->can_arrange(); }, m_parent);
+    append_menu_item(&m_object_menu, wxID_ANY, _L("Select All"), "",
+        [](wxCommandEvent&) { plater()->select_all(); }, "", nullptr, []() { return true; }, m_parent);
     append_menu_item_modify(&m_object_menu, false /*multi_selection*/, true /*splittable*/, true /*mesh*/, true /*mesh_boolean*/);
     m_object_geometry_pos = m_object_menu.GetMenuItemCount(); // pos for property related items
     // Delete
@@ -2323,12 +2332,24 @@ wxMenu* MenuFactory::multi_selection_menu()
             menu->AppendSeparator();
             index++;
         }
+        append_menu_items_copy_paste(menu); // APslicer
+        append_menu_item_clone(menu);
+        menu->AppendSeparator();
         append_menu_item_center(menu);
         append_menu_item_drop(menu);
 
         auto transform_menu = append_menu_item_transform(menu, true /*multi_selection*/, false /*mirror*/, true /*is_scalable*/);
         append_menu_items_convert_unit(transform_menu);
         append_menu_item_align_distribute(menu);
+        // APslicer : orienter, ranger, tout sélectionner
+        append_menu_item(menu, wxID_ANY, _L("Auto orient"), "",
+            [](wxCommandEvent&) { plater()->set_prepare_state(Job::PREPARE_STATE_DEFAULT); plater()->orient(); }, "", nullptr,
+            []() { return plater()->can_arrange(); }, m_parent);
+        append_menu_item(menu, wxID_ANY, _L("Arrange"), "",
+            [](wxCommandEvent&) { plater()->set_prepare_state(Job::PREPARE_STATE_DEFAULT); plater()->arrange(); }, "", nullptr,
+            []() { return plater()->can_arrange(); }, m_parent);
+        append_menu_item(menu, wxID_ANY, _L("Select All"), "",
+            [](wxCommandEvent&) { plater()->select_all(); }, "", nullptr, []() { return true; }, m_parent);
         //ORCA switch to sub menus if new items added
         //append_menu_item_modify(menu, true /*multi_selection*/, false /*splittable*/, true /*is_mesh*/, false /*mesh_boolean*/);
         append_menu_item_fix_through_cgal(menu);

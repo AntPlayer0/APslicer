@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 14:42+0100\n"
+"POT-Creation-Date: 2026-12-25 20:52+0100\n"
 "PO-Revision-Date: 2026-06-19 13:40+0700\n"
 "Last-Translator: Icezaza\n"
 "Language-Team: Thai\n"
@@ -3405,6 +3405,16 @@ msgstr "แสดงป้ายชื่อ"
 msgid "Instances"
 msgstr "อินสแตนซ์"
 
+# AI Translated
+msgid "Auto orient"
+msgstr "ปรับทิศทางอัตโนมัติ"
+
+msgid "Arrange"
+msgstr "จัดเรียง"
+
+msgid "Select All"
+msgstr "เลือกทั้งหมด"
+
 msgid "Auto orientation"
 msgstr "การวางแนวอัตโนมัติ"
 
@@ -3439,9 +3449,6 @@ msgstr "แยกสี"
 msgid "Delete this filament"
 msgstr "ลบเส้นพลาสติกนี้"
 
-msgid "Select All"
-msgstr "เลือกทั้งหมด"
-
 msgid "Select all objects on the current plate"
 msgstr "เลือกวัตถุทั้งหมดบนจานปัจจุบัน"
 
@@ -3456,9 +3463,6 @@ msgstr "ลบทั้งหมด"
 
 msgid "Delete all objects on the current plate"
 msgstr "ลบวัตถุทั้งหมดบนแผ่นปัจจุบัน"
-
-msgid "Arrange"
-msgstr "จัดเรียง"
 
 msgid "Arrange current plate"
 msgstr "จัดจานปัจจุบัน"
@@ -8576,6 +8580,12 @@ msgstr "เตรียมพิมพ์"
 
 msgid "Preview"
 msgstr "พรีวิว"
+
+# AI Translated
+#. TRN Short name of the tab with the print settings (quality, supports, speed...). Noun, one word if possible.
+msgctxt "Main tab"
+msgid "Printing"
+msgstr "การพิมพ์"
 
 # AI Translated
 msgid "Printers"
@@ -41793,10 +41803,6 @@ msgid "Separator"
 msgstr "ตัวคั่น"
 
 # AI Translated
-msgid "Auto orient"
-msgstr "ปรับทิศทางอัตโนมัติ"
-
-# AI Translated
 msgid "Group name"
 msgstr "ชื่อกลุ่ม"
 
@@ -44119,7 +44125,8 @@ msgstr ""
 "แบ่งงานพิมพ์ของคุณออกเป็นจาน\n"
 "คุณรู้ไหมว่าคุณสามารถแบ่งแบบจำลองที่มีชิ้นส่วนจำนวนมากออกเป็นเพลตแต่ละอันที่พร้อมพิมพ์ได้ สิ่งนี้จะทำให้กระบวนการติดตามทุกส่วนง่ายขึ้น"
 
-#: resources/data/hints.ini: [hint:Speed up your print with Adaptive Layer Height]
+#: resources/data/hints.ini: [hint:Speed up your print with Adaptive Layer
+#: Height]
 msgid ""
 "Speed up your print with Adaptive Layer Height\n"
 "Did you know that you can print a model even faster by using the Adaptive Layer Height option? Check it out!"
@@ -44191,7 +44198,8 @@ msgstr ""
 "ปรับปรุงความแข็งแรง\n"
 "คุณรู้ไหมว่าคุณสามารถใช้ลูปติดผนังได้มากขึ้นและมีความหนาแน่นของไส้ในแบบโปร่งที่สูงขึ้นเพื่อปรับปรุงความแข็งแกร่งของแบบจำลอง"
 
-#: resources/data/hints.ini: [hint:When do you need to print with the printer door opened]
+#: resources/data/hints.ini: [hint:When do you need to print with the printer
+#: door opened]
 msgid ""
 "When do you need to print with the printer door opened?\n"
 "Did you know that opening the printer door can reduce the probability of extruder/hotend clogging when printing lower temperature filament with a higher enclosure temperature? There is more info about this in the Wiki."

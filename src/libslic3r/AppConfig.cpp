@@ -494,10 +494,10 @@ void AppConfig::set_defaults()
         set("slicer_uuid", to_string(uuid));
     }
 
-    if (get("apslicer_cloud_off").empty()) { // APslicer : pas de cloud d Orca
-        set("apslicer_cloud_off", "1");
-        set_bool("stealth_mode", true);
-        set_bool("hide_login_side_panel", true);
+    if (get("apslicer_cloud_dispo").empty()) { // APslicer : cloud disponible d office (rétabli une seule fois)
+        set("apslicer_cloud_dispo", "1");
+        set_bool("stealth_mode", false);
+        set_bool("hide_login_side_panel", false);
     }
     // Orca
     if (get("stealth_mode").empty()) {

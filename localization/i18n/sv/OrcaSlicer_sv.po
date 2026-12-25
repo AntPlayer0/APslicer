@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 14:42+0100\n"
+"POT-Creation-Date: 2026-12-25 20:52+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -3751,6 +3751,16 @@ msgstr "Visa Etiketter"
 msgid "Instances"
 msgstr "Instanser"
 
+# AI Translated
+msgid "Auto orient"
+msgstr "Orientera automatiskt"
+
+msgid "Arrange"
+msgstr "Arrangera"
+
+msgid "Select All"
+msgstr "Välj Alla"
+
 msgid "Auto orientation"
 msgstr "Auto placera"
 
@@ -3788,9 +3798,6 @@ msgstr "Dela upp färg"
 msgid "Delete this filament"
 msgstr "Radera detta filament"
 
-msgid "Select All"
-msgstr "Välj Alla"
-
 msgid "Select all objects on the current plate"
 msgstr "Välj alla objekt på plattan"
 
@@ -3807,9 +3814,6 @@ msgstr "Radera Allt"
 
 msgid "Delete all objects on the current plate"
 msgstr "Radera alla objekt på plattan"
-
-msgid "Arrange"
-msgstr "Arrangera"
 
 msgid "Arrange current plate"
 msgstr "Arrangera plattan"
@@ -9233,6 +9237,12 @@ msgstr "Förbered"
 
 msgid "Preview"
 msgstr "Förhandsvisning"
+
+# AI Translated
+#. TRN Short name of the tab with the print settings (quality, supports, speed...). Noun, one word if possible.
+msgctxt "Main tab"
+msgid "Printing"
+msgstr "Utskrift"
 
 # AI Translated
 msgid "Printers"
@@ -44195,10 +44205,6 @@ msgid "Separator"
 msgstr "Avgränsare"
 
 # AI Translated
-msgid "Auto orient"
-msgstr "Orientera automatiskt"
-
-# AI Translated
 msgid "Group name"
 msgstr "Gruppnamn"
 
@@ -46599,7 +46605,8 @@ msgstr ""
 "Visste du att du kan dela upp en modell med många delar i enskilda byggytor som är färdiga att skrivas ut? Detta förenklar processen att hålla reda på alla delar."
 
 # AI Translated
-#: resources/data/hints.ini: [hint:Speed up your print with Adaptive Layer Height]
+#: resources/data/hints.ini: [hint:Speed up your print with Adaptive Layer
+#: Height]
 msgid ""
 "Speed up your print with Adaptive Layer Height\n"
 "Did you know that you can print a model even faster by using the Adaptive Layer Height option? Check it out!"
@@ -46672,7 +46679,8 @@ msgstr ""
 "Förbättra styrkan\n"
 "Visste du att du kan använda fler väggslingor och högre gles fyllningstäthet för att förbättra modellens styrka?"
 
-#: resources/data/hints.ini: [hint:When do you need to print with the printer door opened]
+#: resources/data/hints.ini: [hint:When do you need to print with the printer
+#: door opened]
 msgid ""
 "When do you need to print with the printer door opened?\n"
 "Did you know that opening the printer door can reduce the probability of extruder/hotend clogging when printing lower temperature filament with a higher enclosure temperature? There is more info about this in the Wiki."

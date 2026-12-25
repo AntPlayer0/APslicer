@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 14:42+0100\n"
+"POT-Creation-Date: 2026-12-25 20:52+0100\n"
 "PO-Revision-Date: 2026-08-21 23:18+0300\n"
 "Last-Translator: GlauTech\n"
 "Language-Team: \n"
@@ -3434,6 +3434,16 @@ msgstr "Etiketleri göster"
 msgid "Instances"
 msgstr "Eş kopyalar"
 
+# AI Translated
+msgid "Auto orient"
+msgstr "Otomatik yönlendir"
+
+msgid "Arrange"
+msgstr "Hizala"
+
+msgid "Select All"
+msgstr "Hepsini seç"
+
 msgid "Auto orientation"
 msgstr "Otomatik yönlendirme"
 
@@ -3468,9 +3478,6 @@ msgstr "Rengi ayrıştır"
 msgid "Delete this filament"
 msgstr "Bu filamenti sil"
 
-msgid "Select All"
-msgstr "Hepsini seç"
-
 msgid "Select all objects on the current plate"
 msgstr "Mevcut plakadaki tüm nesneleri seç"
 
@@ -3485,9 +3492,6 @@ msgstr "Hepsini sil"
 
 msgid "Delete all objects on the current plate"
 msgstr "Mevcut tabladaki tüm nesneleri sil"
-
-msgid "Arrange"
-msgstr "Hizala"
 
 msgid "Arrange current plate"
 msgstr "Mevcut plakayı hizala"
@@ -8503,6 +8507,12 @@ msgstr "Hazırlık"
 
 msgid "Preview"
 msgstr "Ön İzleme"
+
+# AI Translated
+#. TRN Short name of the tab with the print settings (quality, supports, speed...). Noun, one word if possible.
+msgctxt "Main tab"
+msgid "Printing"
+msgstr "Baskı"
 
 # AI Translated
 msgid "Printers"
@@ -41870,10 +41880,6 @@ msgid "Separator"
 msgstr "Ayırıcı"
 
 # AI Translated
-msgid "Auto orient"
-msgstr "Otomatik yönlendir"
-
-# AI Translated
 msgid "Group name"
 msgstr "Grup adı"
 
@@ -44258,7 +44264,8 @@ msgstr ""
 "Baskılarınızı plakalara ayırın\n"
 "Çok sayıda parçası olan bir modeli baskıya hazır ayrı kalıplara bölebileceğinizi biliyor muydunuz? Bu, tüm parçaları takip etme sürecini basitleştirecektir."
 
-#: resources/data/hints.ini: [hint:Speed up your print with Adaptive Layer Height]
+#: resources/data/hints.ini: [hint:Speed up your print with Adaptive Layer
+#: Height]
 msgid ""
 "Speed up your print with Adaptive Layer Height\n"
 "Did you know that you can print a model even faster by using the Adaptive Layer Height option? Check it out!"
@@ -44331,7 +44338,8 @@ msgstr ""
 "Gücü artırın\n"
 "Modelin gücünü artırmak için daha fazla duvar halkası ve daha yüksek seyrek dolgu yoğunluğu kullanabileceğinizi biliyor muydunuz?"
 
-#: resources/data/hints.ini: [hint:When do you need to print with the printer door opened]
+#: resources/data/hints.ini: [hint:When do you need to print with the printer
+#: door opened]
 msgid ""
 "When do you need to print with the printer door opened?\n"
 "Did you know that opening the printer door can reduce the probability of extruder/hotend clogging when printing lower temperature filament with a higher enclosure temperature? There is more info about this in the Wiki."

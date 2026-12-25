@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 14:42+0100\n"
+"POT-Creation-Date: 2026-12-25 20:52+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -3416,6 +3416,16 @@ msgstr "Címkék megjelenítése"
 msgid "Instances"
 msgstr "Példányok"
 
+# AI Translated
+msgid "Auto orient"
+msgstr "Automatikus tájolás"
+
+msgid "Arrange"
+msgstr "Elrendezés"
+
+msgid "Select All"
+msgstr "Összes kijelölése"
+
 msgid "Auto orientation"
 msgstr "Automatikus tájolás"
 
@@ -3450,9 +3460,6 @@ msgstr "Szín szétbontása"
 msgid "Delete this filament"
 msgstr "Filament törlése"
 
-msgid "Select All"
-msgstr "Összes kijelölése"
-
 msgid "Select all objects on the current plate"
 msgstr "Az aktuális tálca összes objektumának kijelölése"
 
@@ -3467,9 +3474,6 @@ msgstr "Összes törlése"
 
 msgid "Delete all objects on the current plate"
 msgstr "Az aktuális tálca összes objektumának törlése"
-
-msgid "Arrange"
-msgstr "Elrendezés"
 
 msgid "Arrange current plate"
 msgstr "Aktuális tálca elrendezése"
@@ -8625,6 +8629,12 @@ msgstr "Előkészítés"
 
 msgid "Preview"
 msgstr "Előnézet"
+
+# AI Translated
+#. TRN Short name of the tab with the print settings (quality, supports, speed...). Noun, one word if possible.
+msgctxt "Main tab"
+msgid "Printing"
+msgstr "Nyomtatás"
 
 # AI Translated
 msgid "Printers"
@@ -41974,10 +41984,6 @@ msgid "Separator"
 msgstr "Elválasztó"
 
 # AI Translated
-msgid "Auto orient"
-msgstr "Automatikus tájolás"
-
-# AI Translated
 msgid "Group name"
 msgstr "Csoport neve"
 
@@ -44363,7 +44369,8 @@ msgstr ""
 "Oszd fel a nyomatokat több tálcára\n"
 "Tudtad, hogy a sok részből álló modellt nyomtatásra kész tálcákra oszthatod? Így egyszerűbben nyomon követheted a nyomtatásra váró tárgyakat."
 
-#: resources/data/hints.ini: [hint:Speed up your print with Adaptive Layer Height]
+#: resources/data/hints.ini: [hint:Speed up your print with Adaptive Layer
+#: Height]
 msgid ""
 "Speed up your print with Adaptive Layer Height\n"
 "Did you know that you can print a model even faster by using the Adaptive Layer Height option? Check it out!"
@@ -44436,7 +44443,8 @@ msgstr ""
 "Tudtad, hogy több fal vagy nagyobb kitöltés használatával javíthatod a modell szilárdságát?"
 
 # AI Translated
-#: resources/data/hints.ini: [hint:When do you need to print with the printer door opened]
+#: resources/data/hints.ini: [hint:When do you need to print with the printer
+#: door opened]
 msgid ""
 "When do you need to print with the printer door opened?\n"
 "Did you know that opening the printer door can reduce the probability of extruder/hotend clogging when printing lower temperature filament with a higher enclosure temperature? There is more info about this in the Wiki."

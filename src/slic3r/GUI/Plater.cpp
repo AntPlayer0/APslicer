@@ -8968,6 +8968,8 @@ void Plater::priv::update_sidebar(bool force_update) {
         notification_manager->set_sidebar_collapsed(sidebar.IsShown());
         m_aui_mgr.Update();
     }
+    // APslicer : panneau caché ou montré = boutons du haut montrés ou cachés
+    if (wxGetApp().mainframe != nullptr) wxGetApp().mainframe->apslicer_option_haut();
 }
 
 void Plater::priv::reset_window_layout()
