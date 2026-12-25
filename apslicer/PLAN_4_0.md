@@ -66,6 +66,26 @@ Mis à jour le 25/12/2026 à 23 h 20. ✅ fait et vu à l'écran · 🟡 codé, 
 - ❌ Aide pour débutants : son beau-père bloque sur des choses simples
 - ⏸️ Microsoft Store : après validation de la version finale
 
+## Contrôle de TOUTES les imprimantes (nuit du 25 au 26/12)
+- ✅ `test_decoupe.py` passe maintenant sur les 3 515 imprimantes (73 marques) : cube + pont avec supports.
+  Départ : 3 208 bonnes (91 %). Après corrections : 3 458 (98,4 %). Relancer après chaque changement de réglages :
+  `gh workflow run apslicer_test_decoupe.yml --ref apslicer-reprise -f run_id=<run avec une version Linux>`
+- Corrigé partout : ponts laissés sans support (Anycubic, SeeMeCNC, TwoTrees…), pointes trop fines sur grosses buses,
+  réglage par défaut absent ou trop épais, extrusion relative sans remise à zéro, support demandé sur la 2e tête.
+- 🟡 Bornes agrandies dans le logiciel (Creality K2, SPARKX i7, SeeMeCNC 2 m) : à revérifier avec la version 3.3.7 compilée
+- ❌ KINARB : le départ du fabricant n'a pas de G28 ; la personne est prévenue. Chercher le vrai fichier
+- ❌ Snapmaker U1 et Prusa INDX : le test en ligne de commande s'arrête ; vérifier dans la vraie fenêtre
+- ❌ Anycubic Kobra 3 : zone interdite tout autour du plateau, voir si le test est trop sévère
+- ❌ Cube de 20 mm : 15 min en général ; regarder les 1 % au-dessus de 37 min
+- ❌ 562 imprimantes sans source sûre : message affiché ; chercher une 2e source, une par une
+
+## Imprimantes vues par Antho sur Le Bon Coin et absentes du catalogue
+- ❌ Raise3D Pro2 et Pro2 Plus (305×305×300 et 305×305×605, 280 de large à 2 têtes, G-code accepté)
+- ❌ Dagoma Discovery200 (200×200×200, réglages dans dagoma3d/CuraByDagoma), EasyThreeD K10, FoldaRap, UP Box, UP Mini,
+  QIDI X-one2, 3D Systems Cube / CubeX / CubePro, Totem / Sentry (nom à confirmer)
+- Fermées, à indiquer clairement au lieu de les cacher : Zortrax (fichiers .zcode) ; à vérifier pour Cube/CubeX et UP
+- 13 modèles sans image
+
 ## Ensuite, dans cet ordre
 1. ❌ Sécurité : relire tout ce qui ouvre un fichier (3MF, ZIP, STL, STEP, configurations), limites de taille,
    tests avec des fichiers piégés, reprendre les correctifs d'OrcaSlicer, empreinte SHA-256 publiée avec chaque
