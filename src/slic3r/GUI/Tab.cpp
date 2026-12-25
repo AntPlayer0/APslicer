@@ -369,7 +369,12 @@ void Tab::create_page_tree()
 
     m_tabctrl->Bind(wxEVT_KEY_DOWN, &Tab::OnKeyDown, this);
 
-    m_main_sizer->Add(m_tabctrl, 0, wxEXPAND | wxALL, 0 );
+    // APslicer : catégories à gauche, réglages juste à droite, le tout sous la barre du haut
+    m_aps_corps  = new wxBoxSizer(wxHORIZONTAL);
+    m_aps_gauche = new wxBoxSizer(wxVERTICAL);
+    m_aps_gauche->Add(m_tabctrl, 0, wxEXPAND | wxALL, 0 );
+    m_aps_corps->Add(m_aps_gauche, 0, wxEXPAND);
+    m_main_sizer->Add(m_aps_corps, 1, wxEXPAND);
 }
 
 // The extruder / nozzle-variant switch row shown above the pages.
@@ -431,7 +436,7 @@ void Tab::create_variant_switch()
         left_sizer->Add(icon               , 0, wxALIGN_CENTER | wxLEFT , m_em_unit);
         right_sizer->Add(m_extruder_sync_box, 0, wxALIGN_CENTER | wxRIGHT, m_em_unit);
 
-        m_main_sizer->Add(m_variant_sizer, 0, wxEXPAND | wxTOP, m_em_unit);
+        (m_aps_gauche ? m_aps_gauche : m_main_sizer)->Add(m_variant_sizer, 0, wxEXPAND | wxTOP, m_em_unit); // APslicer : sous les catégories
     } else if (dynamic_cast<TabFilament *>(this)) {
         m_variant_combo = new MultiSwitchButton(this);
         m_variant_combo->SetFont(Label::Body_11);
@@ -463,7 +468,7 @@ void Tab::create_variant_switch()
         m_variant_sizer = new wxBoxSizer(wxVERTICAL);
         m_variant_sizer->Add(top_sizer, 0, wxEXPAND | wxLEFT, m_em_unit);
 
-        m_main_sizer->Add(m_variant_sizer, 0, wxEXPAND | wxTOP, m_em_unit);
+        (m_aps_gauche ? m_aps_gauche : m_main_sizer)->Add(m_variant_sizer, 0, wxEXPAND | wxTOP, m_em_unit); // APslicer : sous les catégories
     }
 }
 
@@ -8515,19 +8520,35 @@ void Tab::unselect_tree_item()
     m_active_page = nullptr;
 }
 
+// APslicer : la zone des réglages (partagée par les onglets du panneau) vient à droite des catégories
+void Tab::aps_accueillir_page(wxWindow* zone)
+{
+    if (zone == nullptr || m_aps_corps == nullptr)
+        return;
+    if (zone->GetParent() != this) {
+        if (wxSizer* s = zone->GetContainingSizer())
+            s->Detach(zone);
+        zone->Reparent(this);
+    }
+    if (m_aps_corps->GetItem(zone) == nullptr)
+        m_aps_corps->Add(zone, 1, wxEXPAND | wxLEFT, FromDIP(SidebarProps::ContentMargin()));
+    zone->Show();
+    Layout();
+}
+
 // BBS: open/close this tab
 void Tab::set_expanded(bool value)
 {
     if (value) {
         if (m_presets_choice)
             m_main_sizer->Show(m_presets_choice);
-        m_main_sizer->Show(m_tabctrl);
+        m_main_sizer->Show(m_tabctrl, true, true); // APslicer : la liste est dans un sous-ensemble
     }
     else {
         m_active_page = NULL;
         if (m_presets_choice)
             m_main_sizer->Hide(m_presets_choice);
-        m_main_sizer->Hide(m_tabctrl);
+        m_main_sizer->Hide(m_tabctrl, true); // APslicer : la liste est dans un sous-ensemble
     }
 }
 
@@ -8566,6 +8587,9 @@ void Tab::activate_selected_page(std::function<void()> throw_if_canceled)
 {
     if (!m_active_page)
         return;
+    // APslicer : l onglet qui dessine ses réglages accueille la zone, à droite de ses catégories
+    if (m_page_view && m_page_view->GetParent() != this)
+        aps_accueillir_page(m_page_view);
 
 #ifdef __WXGTK__
     // Builds the page off screen, since GTK crashes when it desensitizes a multiline text view
@@ -9835,7 +9859,7 @@ void Tab::update_variant_sizer_visibility()
     if (!m_variant_sizer)
         return;
     const bool show = variant_switch_active() && m_active_page && !m_active_page->m_opt_id_map.empty();
-    m_main_sizer->Show(m_variant_sizer, show);
+    m_main_sizer->Show(m_variant_sizer, show, true); // APslicer : sous les catégories
     if (m_extruder_sync) {
         m_extruder_sync->Show(show);
         m_extruder_sync->Enable(extruder_sync_enabled());
