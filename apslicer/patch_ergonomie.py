@@ -2032,3 +2032,7 @@ def appliquer_confiance(patch):
         (re.compile(r'(void Sidebar::update_all_preset_comboboxes\(bool update_filament_combos\)\n\{\n    PresetBundle &preset_bundle = \*wxGetApp\(\)\.preset_bundle;\n)(?!    apslicer_avertir)'),
          r'\1    apslicer_avertir_non_verifiee(preset_bundle.printers.get_edited_preset().config);\n'),
     ])
+    # Très grandes machines (delta de 2 m) : la hauteur maximale par tête était limitée à 1 m et bloquait la découpe
+    patch('src/libslic3r/PrintConfig.cpp', [
+        (re.compile(r'(this->add\("extruder_printable_height", coFloats\);(?:\n    def->[^\n]*){4}\n    def->max      = )1000;'), r'\g<1>10000;'),
+    ])
