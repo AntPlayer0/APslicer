@@ -19,6 +19,8 @@
   #msg { color: #ddd; padding: 24px; text-align: center; line-height: 1.6; max-width: 640px; }
   #vue_page { flex: 1; border: 0; background: #fff; display: none; min-height: 0; }
   #filament { padding: 0 10px 8px; background: #2a2a2a; }
+  #l_video { font-size: 13px; color: #ccc; display: flex; align-items: center; gap: 4px; cursor: pointer; }
+  #b_video:disabled { opacity: .5; cursor: default; }
   #filament .aps-fil { margin-top: 0; }
 </style>
 </head>
@@ -29,6 +31,8 @@
     <button id="b_page"></button>
     <button id="b_recharger"></button>
     <button id="b_navigateur"></button>
+    <button id="b_video" title=""></button>
+    <label id="l_video"><input type="checkbox" id="c_video" /> <span></span></label>
   </div>
   <div id="filament"></div>
   <div id="vue_camera"><div id="msg">…</div></div>
@@ -39,11 +43,17 @@
   var T = fr ? {
     titre: "Imprimante", camera: "Caméra", page: "Contrôles de l'imprimante", recharger: "Actualiser", nav: "Ouvrir dans le navigateur",
     charge: "Connexion à la caméra…",
-    pas_cam: "Caméra indisponible pour l'instant. L'imprimante n'envoie la vidéo qu'à un seul appareil à la fois : ferme la caméra sur ton téléphone ou dans Creality Print. APslicer réessaie tout seul toutes les quelques secondes."
+    pas_cam: "Caméra indisponible pour l'instant. L'imprimante n'envoie la vidéo qu'à un seul appareil à la fois : ferme la caméra sur ton téléphone ou dans Creality Print. APslicer réessaie tout seul toutes les quelques secondes.",
+    video: "Télécharger la vidéo accélérée", images: "images", enreg: "Enregistrer la vidéo accélérée",
+    aideVideo: "Une image par couche, prise par la caméra pendant l'impression (garde la vue Caméra affichée).",
+    fabrique: "Fabrication de la vidéo…", aucune: "Pas encore d'images pour cette impression."
   } : {
     titre: "Printer", camera: "Camera", page: "Printer controls", recharger: "Refresh", nav: "Open in the browser",
     charge: "Connecting to the camera…",
-    pas_cam: "Camera unavailable for now. The printer sends video to one device at a time: close the camera on your phone or in Creality Print. APslicer retries by itself every few seconds."
+    pas_cam: "Camera unavailable for now. The printer sends video to one device at a time: close the camera on your phone or in Creality Print. APslicer retries by itself every few seconds.",
+    video: "Download the time-lapse video", images: "frames", enreg: "Record a time-lapse",
+    aideVideo: "One frame per layer, taken by the camera during the print (keep the Camera view shown).",
+    fabrique: "Making the video…", aucune: "No frames yet for this print."
   };
   var params = new URLSearchParams(location.search);
   var ip = params.get("ip") || "", locale = params.get("local") || "";
@@ -174,11 +184,97 @@
       if (d.boxsInfo && Array.isArray(d.boxsInfo.materialBoxs)) { fil.cfs = d.boxsInfo.materialBoxs; change = true; }
       if (d.printFileName != null) fil.fichier = String(d.printFileName).split("/").pop();
       if (d.usedMaterialLength != null && +d.usedMaterialLength !== fil.utilise_mm) { fil.utilise_mm = +d.usedMaterialLength; change = true; }
+      suivreImpression(d); // vidéo accélérée
       if (change) dessinerFilament();
     };
     ws.onclose = function () { ws = null; };
     ws.onerror = function () {};
   }
+  // ---- vidéo accélérée : une image par couche pendant l'impression, gardée sur cet ordinateur ----
+  // Les images viennent de la vidéo de la caméra affichée (WebRTC) ; la vidéo est fabriquée à la demande (WebM).
+  var bVideo = document.getElementById("b_video"), cVideo = document.getElementById("c_video");
+  document.querySelector("#l_video span").textContent = T.enreg;
+  document.getElementById("l_video").title = T.aideVideo;
+  var cleTl = "aps_tl_" + ip, tl = { id: "", n: 0, etat: 0, couche: -1 };
+  try { tl = JSON.parse(localStorage.getItem(cleTl)) || tl; } catch (e) {}
+  try { cVideo.checked = localStorage.getItem(cleTl + "_actif") !== "0"; } catch (e) { cVideo.checked = true; }
+  cVideo.onchange = function () { try { localStorage.setItem(cleTl + "_actif", cVideo.checked ? "1" : "0"); } catch (e) {} };
+  function garderTl() { try { localStorage.setItem(cleTl, JSON.stringify(tl)); } catch (e) {} }
+  function majBouton() { bVideo.textContent = T.video + (tl.n ? " (" + tl.n + " " + T.images + ")" : ""); bVideo.disabled = !tl.n; bVideo.title = tl.n ? "" : T.aucune; }
+  majBouton();
+
+  var base = null;
+  function bd() {
+    if (base) return Promise.resolve(base);
+    return new Promise(function (ok, ko) {
+      var r = indexedDB.open("aps_timelapse", 1);
+      r.onupgradeneeded = function () { var s = r.result.createObjectStore("images", { autoIncrement: true }); s.createIndex("job", "job"); };
+      r.onsuccess = function () { base = r.result; ok(base); };
+      r.onerror = function () { ko(r.error); };
+    });
+  }
+  function ajouterImage(job, n, blob) {
+    return bd().then(function (b) { return new Promise(function (ok) { var t = b.transaction("images", "readwrite"); t.objectStore("images").add({ job: job, n: n, blob: blob }); t.oncomplete = ok; t.onerror = ok; }); });
+  }
+  function images(job) {
+    return bd().then(function (b) { return new Promise(function (ok) {
+      var res = [], r = b.transaction("images").objectStore("images").index("job").openCursor(IDBKeyRange.only(job));
+      r.onsuccess = function () { var c = r.result; if (c) { res.push(c.value); c.continue(); } else ok(res.sort(function (a, z) { return a.n - z.n; })); };
+      r.onerror = function () { ok(res); };
+    }); });
+  }
+  function oublierAutres(job) { // on garde seulement l'impression en cours (ou la dernière)
+    return bd().then(function (b) { var t = b.transaction("images", "readwrite"), r = t.objectStore("images").openCursor();
+      r.onsuccess = function () { var c = r.result; if (c) { if (c.value.job !== job) c.delete(); c.continue(); } }; });
+  }
+  function capturer() {
+    var src = vueCam.querySelector("video");
+    if (!src || !src.videoWidth) return;
+    var w = Math.min(1280, src.videoWidth), h = Math.round(w * src.videoHeight / src.videoWidth);
+    var cv = document.createElement("canvas"); cv.width = w; cv.height = h;
+    cv.getContext("2d").drawImage(src, 0, 0, w, h);
+    var job = tl.id;
+    try { cv.toBlob(function (blob) { if (!blob || job !== tl.id) return; tl.n++; garderTl(); majBouton(); ajouterImage(job, tl.n, blob); }, "image/jpeg", 0.85); } catch (e) {}
+  }
+  function suivreImpression(d) {
+    if (d.state != null) {
+      var avant = tl.etat; tl.etat = +d.state;
+      if (tl.etat === 1 && avant !== 1 && avant !== 5) { // nouvelle impression
+        tl.id = String(d.printFileName || "impression") + "@" + Date.now(); tl.n = 0; tl.couche = -1; garderTl(); majBouton(); oublierAutres(tl.id);
+      }
+    }
+    if (d.layer != null && tl.etat === 1 && +d.layer !== tl.couche) {
+      tl.couche = +d.layer; garderTl();
+      if (cVideo.checked && tl.id) capturer();
+    }
+  }
+  bVideo.onclick = function () {
+    if (!tl.n || bVideo.disabled) return;
+    var job = tl.id; bVideo.disabled = true; bVideo.textContent = T.fabrique;
+    images(job).then(function (liste) {
+      if (!liste.length) { majBouton(); return; }
+      return createImageBitmap(liste[0].blob).then(function (premiere) {
+        var cv = document.createElement("canvas"); cv.width = premiere.width; cv.height = premiere.height;
+        var ctx = cv.getContext("2d"), flux = cv.captureStream(30), morceaux = [];
+        var type = MediaRecorder.isTypeSupported("video/webm;codecs=vp9") ? "video/webm;codecs=vp9" : "video/webm";
+        var rec = new MediaRecorder(flux, { mimeType: type, videoBitsPerSecond: 8000000 });
+        rec.ondataavailable = function (e) { if (e.data && e.data.size) morceaux.push(e.data); };
+        rec.onstop = function () {
+          var nom = "APslicer_video_acceleree_" + job.split("@")[0].replace(/\.[^.]*$/, "").replace(/[^\w-]+/g, "_") + ".webm";
+          var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(morceaux, { type: "video/webm" })); a.download = nom;
+          document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 60000);
+          majBouton();
+        };
+        rec.start();
+        var k = 0;
+        (function suivante() {
+          if (k >= liste.length) { setTimeout(function () { rec.stop(); }, 300); return; }
+          createImageBitmap(liste[k++].blob).then(function (im) { ctx.drawImage(im, 0, 0, cv.width, cv.height); setTimeout(suivante, 1000 / 30); }, function () { setTimeout(suivante, 0); });
+        })();
+      });
+    }).catch(function () { majBouton(); });
+  };
+
   dessinerFilament();
   brancher();
   setInterval(function () {
