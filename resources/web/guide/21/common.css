@@ -66,6 +66,10 @@
 	grid-template-columns: repeat(4, 1fr);
 	gap: 7px;
 }
+/* APslicer : le nombre de colonnes suit la largeur */
+#Content .PrinterArea { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.PrinterBlock { min-width: 0; box-sizing: border-box; }
+.PName { overflow-wrap: anywhere; }
 
 /* PRINTER BLOCK */
 .PrinterBlock {
@@ -209,7 +213,7 @@ img.ModelThumbnail {
 
 /* LAYOUT */
 #Content[layout="compact-list"] .PrinterArea {
-	grid-template-columns: repeat(4, 1fr);
+	grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
 }
 
 #Content[layout="compact-list"] .PImg {
@@ -221,7 +225,7 @@ img.ModelThumbnail {
 }
 
 #Content[layout="compact-cover"] .PrinterArea {
-	grid-template-columns: repeat(3, 1fr);
+	grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
 }
 
 #Content[layout="compact-cover"] .PImg {

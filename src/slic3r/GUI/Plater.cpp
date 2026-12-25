@@ -2933,7 +2933,6 @@ Sidebar::Sidebar(Plater *parent)
         h_sizer_title->Add(apsl_suppr, 0, wxALIGN_CENTER | wxRIGHT, FromDIP(SidebarProps::WideSpacing())); // APslicer
         h_sizer_title->Add(p->m_printer_connect , 0, wxALIGN_CENTER | wxRIGHT, FromDIP(SidebarProps::WideSpacing())); // used larger margin to prevent accidental clicks
         h_sizer_title->Add(p->m_printer_bbl_sync, 0, wxALIGN_CENTER | wxRIGHT, FromDIP(SidebarProps::WideSpacing())); // used larger margin to prevent accidental clicks
-        h_sizer_title->Add(aps_ajout_imprimante, 0, wxALIGN_CENTER | wxRIGHT, FromDIP(SidebarProps::WideSpacing())); // APslicer
         // APslicer : créer une imprimante (réglages entièrement personnalisés)
         auto* aps_creer_imprimante = new Button(p->m_panel_printer_title, _L("+ Create"));
         aps_creer_imprimante->SetStyle(ButtonStyle::Regular, ButtonType::Compact);

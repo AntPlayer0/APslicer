@@ -1,0 +1,97 @@
+name: APslicer - contrôle des langues
+
+# Ouvre la vraie application dans chaque langue sur un écran virtuel et range les captures dans la branche
+# "captures-langues". Se lance en poussant la branche apslicer-langues. Le fichier apslicer/langues_run.txt peut
+# contenir le numéro d'un run déjà construit : la construction est alors sautée, et les textes et pages web du
+# dépôt remplacent ceux de l'application.
+on:
+  push:
+    branches: [apslicer-langues]
+
+permissions:
+  contents: write
+  actions: write
+  id-token: write
+
+concurrency:
+  group: apslicer-langues
+  cancel-in-progress: true
+
+jobs:
+  choix:
+    runs-on: ubuntu-24.04
+    outputs:
+      run: ${{ steps.lire.outputs.run }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: lire
+        run: echo "run=$(tr -dc 0-9 < apslicer/langues_run.txt 2>/dev/null)" >> "$GITHUB_OUTPUT"
+  linux:
+    needs: choix
+    if: needs.choix.outputs.run == ''
+    uses: ./.github/workflows/build_check_cache.yml
+    with:
+      os: ubuntu-24.04
+      arch: ""
+    secrets: inherit
+  captures:
+    needs: [choix, linux]
+    if: ${{ !cancelled() && needs.choix.result == 'success' && needs.linux.result != 'failure' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        langues: ["fr en de es", "it pt_BR nl ca", "eu sv pl cs", "ru uk hu lt", "tr vi th ja", "ko zh_CN zh_TW"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: OrcaSlicer_Linux_ubuntu_2404_V*
+          path: ${{ runner.temp }}/appimage
+          run-id: ${{ needs.choix.outputs.run || github.run_id }}
+          github-token: ${{ github.token }}
+      - name: Installer l'écran virtuel, les langues et les polices
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends xvfb openbox dbus gettext locales-all \
+            fonts-noto-cjk fonts-thai-tlwg fonts-noto-core \
+            libopengl0 libgl1 libegl1 libgl1-mesa-dri libwebkit2gtk-4.1-0
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Extraire, puis mettre les textes et pages du dépôt
+        run: |
+          cd "$RUNNER_TEMP"
+          f=$(find appimage -name '*.AppImage' | head -1)
+          chmod +x "$f"; "$f" --appimage-extract > /dev/null
+          R=$(dirname "$(find squashfs-root -type d -path '*resources/i18n' | head -1)")
+          cp -r "$GITHUB_WORKSPACE"/resources/web "$GITHUB_WORKSPACE"/resources/images "$R"/
+          for d in "$GITHUB_WORKSPACE"/localization/i18n/*/; do
+            l=$(basename "$d"); mkdir -p "$R/i18n/$l"
+            msgfmt -o "$R/i18n/$l/APslicer.mo" "$d/OrcaSlicer_$l.po"
+          done
+          echo "APP=$PWD/squashfs-root/AppRun" >> "$GITHUB_ENV"
+      - name: Captures
+        run: dbus-run-session -- python3 apslicer/captures_langues.py "$APP" "$RUNNER_TEMP/captures" ${{ matrix.langues }}
+      - name: Nom du lot
+        id: lot
+        run: echo "nom=langues-$(echo '${{ matrix.langues }}' | tr ' ' '-')" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ steps.lot.outputs.nom }}
+          path: ${{ runner.temp }}/captures
+  ranger:
+    needs: captures
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: langues-*
+          merge-multiple: true
+          path: captures
+      - run: |
+          cd captures
+          git init -q -b captures-langues
+          git config user.name "APslicer"; git config user.email "apslicer@users.noreply.github.com"
+          git add -A; git commit -qm "Captures du run ${{ github.run_id }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" captures-langues

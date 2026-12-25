@@ -37,8 +37,8 @@ namespace Ops { struct Preference; }
 
 #define DESIGN_WINDOW_SIZE wxSize(FromDIP(640), FromDIP(640))
 #define DESIGN_TITLE_SIZE wxSize(FromDIP(280), -1)
-#define DESIGN_COMBOBOX_SIZE wxSize(FromDIP(120), -1)
-#define DESIGN_LARGE_COMBOBOX_SIZE wxSize(FromDIP(120), -1)
+#define DESIGN_COMBOBOX_SIZE wxSize(FromDIP(200), -1)
+#define DESIGN_LARGE_COMBOBOX_SIZE wxSize(FromDIP(200), -1)
 #define DESIGN_INPUT_SIZE wxSize(FromDIP(120), -1)
 #define DESIGN_LEFT_MARGIN 25
 

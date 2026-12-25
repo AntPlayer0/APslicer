@@ -119,6 +119,7 @@ def appliquer(patch):
     appliquer_question_gcode(patch)
     appliquer_reglages_sous_barre(patch)
     appliquer_demarrage_adaptatif(patch)
+    appliquer_textes_entiers(patch)
     patch('src/slic3r/GUI/GUI_Utils.hpp', [
         (": P(parent, id, title, pos, size, style, name)\n    {\n        int dpi = get_dpi_for_window(this);",
          ": P(parent, id, title, pos, size,\n"
@@ -654,7 +655,7 @@ def appliquer_ajout_visible(patch):
             wxGetApp().CallAfter([] { wxGetApp().run_wizard(RunReason::RR_USER, StartPage::SP_PRINTERS); });
         });
 \2"""),
-        (re.compile(r'(        h_sizer_title->Add\(p->m_printer_bbl_sync, 0, wxALIGN_CENTER \| wxRIGHT, FromDIP\(SidebarProps::WideSpacing\(\)\)\);[^\n]*\n)(?!        h_sizer_title->Add\(aps_ajout_imprimante)'),
+        (re.compile(r'\A(?![\s\S]*h_sizer_title->Add\(aps_ajout_imprimante)([\s\S]*?        h_sizer_title->Add\(p->m_printer_bbl_sync, 0, wxALIGN_CENTER \| wxRIGHT, FromDIP\(SidebarProps::WideSpacing\(\)\)\);[^\n]*\n)'),
          r"""\1        h_sizer_title->Add(aps_ajout_imprimante, 0, wxALIGN_CENTER | wxRIGHT, FromDIP(SidebarProps::WideSpacing())); // APslicer
 """),
         (re.compile(r'\A(?![\s\S]*aps_ajout_filaments)([\s\S]*?)(    ScalableButton\* set_btn = new ScalableButton\(p->m_panel_filament_title, wxID_ANY, "settings"\);\n)'),
@@ -1437,3 +1438,97 @@ def appliquer_demarrage_adaptatif(patch):
          '        }\n'),
         ('        const int    progress_h = m_window->FromDIP(4);\n', '        const int    progress_h = E(4);\n'),
     ])
+
+
+def appliquer_textes_entiers(patch):
+    # Aucun texte coupé, quelle que soit la langue ou la largeur de la fenêtre.
+    # Nom de l'application : au milieu de la fenêtre, et non au milieu de la place restante dans la barre
+    patch('src/slic3r/GUI/BBLTopbar.cpp', [
+        ('        int x = rect.x + wxMax(FromDIP(4), (rect.width - total_w) / 2);\n',
+         '        // APslicer : centré sur la fenêtre, sans sortir de la place disponible\n'
+         '        const int milieu = GetParent()->GetClientSize().GetWidth() / 2 - GetPosition().x;\n'
+         '        int x = rect.x + wxMax(FromDIP(4), wxMin(milieu - total_w / 2, rect.width - total_w - FromDIP(4)));\n'),
+    ])
+    # Onglets du haut : largeur selon le texte (avant : largeur fixe) ; réduit à son icône, un onglet dit son nom au survol
+    patch('src/slic3r/GUI/Notebook.cpp', [
+        (re.compile(r'\A(?![\s\S]*aps_largeur_onglet)([\s\S]*?)(void ButtonsListCtrl::Rescale\(\)\n)'),
+         r"""\1// APslicer : largeur d'un onglet selon son texte (icône + texte + marges)
+static int aps_largeur_onglet(Button* btn, const wxString& texte, int em)
+{
+    if (texte.empty())
+        return 40 * em / 10;
+    wxClientDC dc(btn);
+    dc.SetFont(btn->GetFont());
+    return wxMax(90 * em / 10, dc.GetTextExtent(texte).GetWidth() + 54 * em / 10);
+}
+
+\2"""),
+        ('btn->SetMinSize({(btn->GetLabel().empty() ? 40 : 132) * em / 10, 36 * em / 10});', 'btn->SetMinSize({aps_largeur_onglet(btn, btn->GetLabel(), em), 36 * em / 10});'),
+        ('btn->SetMinSize({(text.empty() ? 40 : 136) * em / 10, 36 * em / 10});', 'btn->SetMinSize({aps_largeur_onglet(btn, text, em), 36 * em / 10});'),
+        ('    btn->SetMinSize({(compact ? 40 : 136) * em / 10, 36 * em / 10});\n',
+         '    btn->SetMinSize({aps_largeur_onglet(btn, compact ? wxString() : m_pageLabels[n], em), 36 * em / 10});\n'
+         '    btn->SetToolTip(compact ? m_pageLabels[n] : wxString());\n'),
+    ])
+    # Global / Objets : si les deux textes ne tiennent pas à largeur égale, chaque moitié prend la largeur de son texte
+    patch('src/slic3r/GUI/ParamsPanel.cpp', [
+        ('m_mode_region->SetMaxSize({em_unit(this) * 12, -1});', 'm_mode_region->SetMaxSize({em_unit(this) * 15, -1}); // APslicer : 12 coupait les langues longues'),
+    ])
+    patch('src/slic3r/GUI/Widgets/SwitchButton.cpp', [
+        ('		float fontScale = 0;\n		{\n			thumbSize = textSize[0];\n',
+         '		float fontScale = 0;\n		int   aps_moitie[2] = {0, 0}; // APslicer : largeur de chaque moitié\n		{\n			thumbSize = textSize[0];\n'),
+        ('			if (trackSize.x > maxWidth) {\n                fontScale   = float(maxWidth) / trackSize.x;\n                thumbSize.x -= (trackSize.x - maxWidth) / 2;\n                trackSize.x = maxWidth;\n			}\n',
+         '			aps_moitie[0] = aps_moitie[1] = thumbSize.x;\n'
+         '			if (maxWidth > 0 && trackSize.x > maxWidth) {\n'
+         '                // APslicer : d abord des moitiés inégales, puis un texte plus petit seulement si ça ne suffit pas\n'
+         '                aps_moitie[0] = textSize[0].x + BS * 12;\n'
+         '                aps_moitie[1] = textSize[1].x + BS * 12;\n'
+         '                trackSize.x   = aps_moitie[0] + aps_moitie[1] + BS * 2;\n'
+         '                if (trackSize.x > maxWidth) {\n'
+         '                    fontScale     = float(maxWidth) / trackSize.x;\n'
+         '                    aps_moitie[0] = int(aps_moitie[0] * fontScale);\n'
+         '                    aps_moitie[1] = maxWidth - BS * 2 - aps_moitie[0];\n'
+         '                    trackSize.x   = maxWidth;\n'
+         '                }\n'
+         '			}\n'),
+        ('			fontScale = scale;\n', '			const float aps_texte = (fontScale > 0 ? fontScale : 1.f) * scale; // APslicer : garde la réduction du texte\n'),
+        ('#endif\n            if (fontScale) {\n                memdc.SetFont(dc.GetFont().Scaled(fontScale));\n',
+         '#else\n            const float aps_texte = fontScale;\n#endif\n            if (aps_texte) {\n                memdc.SetFont(dc.GetFont().Scaled(aps_texte));\n'),
+        ('wxRect({ i == 0 ? BS : (trackSize.x - thumbSize.x - BS), BS}, thumbSize)', 'wxRect({ i == 0 ? BS : (trackSize.x - aps_moitie[1] - BS), BS}, wxSize(aps_moitie[i], thumbSize.y))'),
+        ('{BS + (thumbSize.x - textSize[0].x) / 2, text_y}', '{BS + (aps_moitie[0] - textSize[0].x) / 2, text_y}'),
+        ('{trackSize.x - thumbSize.x - BS + (thumbSize.x - textSize[1].x) / 2, text_y_1}', '{trackSize.x - aps_moitie[1] - BS + (aps_moitie[1] - textSize[1].x) / 2, text_y_1}'),
+    ])
+    # Préférences : listes plus larges ; noms de langues écrits dans leur langue
+    patch('src/slic3r/GUI/Preferences.hpp', [
+        ('#define DESIGN_COMBOBOX_SIZE wxSize(FromDIP(120), -1)', '#define DESIGN_COMBOBOX_SIZE wxSize(FromDIP(200), -1)'),
+        ('#define DESIGN_LARGE_COMBOBOX_SIZE wxSize(FromDIP(120), -1)', '#define DESIGN_LARGE_COMBOBOX_SIZE wxSize(FromDIP(200), -1)'),
+    ])
+    patch('src/slic3r/GUI/Preferences.cpp', [
+        ('wxString::FromUTF8("Czech")', 'wxString::FromUTF8("Čeština")'),
+        ('wxString::FromUTF8("Ukrainian")', 'wxString::FromUTF8("Українська")'),
+        ('wxString::FromUTF8("Turkish")', 'wxString::FromUTF8("Türkçe")'),
+        ('wxString::FromUTF8("Catalan")', 'wxString::FromUTF8("Català")'),
+    ])
+    # Ctrl+P, F5… dans une page web de l'application : pas de fenêtre d'impression ni de rechargement façon navigateur
+    patch('src/slic3r/GUI/Widgets/WebView.cpp', [
+        (re.compile(r'(        webView->EnableContextMenu\(true\);\n)(?!        webView->EnableBrowserAcceleratorKeys)'),
+         r'\1        webView->EnableBrowserAcceleratorKeys(false); // APslicer : pas de raccourcis de navigateur\n'),
+    ])
+    # Assistant : autant d'imprimantes par ligne que la fenêtre le permet, aucune coupée au bord
+    patch('resources/web/guide/21/common.css', [
+        ('	gap: 7px;\n}\n\n/* PRINTER BLOCK */', '	gap: 7px;\n}\n/* APslicer : le nombre de colonnes suit la largeur */\n#Content .PrinterArea { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }\n.PrinterBlock { min-width: 0; box-sizing: border-box; }\n.PName { overflow-wrap: anywhere; }\n\n/* PRINTER BLOCK */'),
+        ('#Content[layout="compact-list"] .PrinterArea {\n	grid-template-columns: repeat(4, 1fr);', '#Content[layout="compact-list"] .PrinterArea {\n	grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));'),
+        ('#Content[layout="compact-cover"] .PrinterArea {\n	grid-template-columns: repeat(3, 1fr);', '#Content[layout="compact-cover"] .PrinterArea {\n	grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));'),
+    ])
+    # Accueil : les dessins servent de masque ; une image à part est refusée par le navigateur sur une page locale
+    plus = "%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='6' y='6' width='52' height='52' rx='8'/%3E%3Cpath d='M32 18v28M18 32h28'/%3E%3C/svg%3E"
+    ouvrir = "%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M38 6h12a8 8 0 0 1 8 8v36a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8V16'/%3E%3Cpath d='M12 6c12 0 20 6 20 18v22M18 32l14 14 14-14'/%3E%3C/svg%3E"
+    patch('resources/web/homepage/css/home.css', [
+        ('-webkit-mask-image: url(../img/i4.png); mask-image: url(../img/i4.png);', f'-webkit-mask-image: url("data:image/svg+xml,{plus}"); mask-image: url("data:image/svg+xml,{plus}");'),
+        ('-webkit-mask-image: url(../img/i5.png); mask-image: url(../img/i5.png);', f'-webkit-mask-image: url("data:image/svg+xml,{ouvrir}"); mask-image: url("data:image/svg+xml,{ouvrir}");'),
+    ])
+    # Icônes des messages : le signe seul, sans l'orque ni les vagues d'OrcaSlicer
+    for nom in ('question', 'exclamation', 'info', 'notification_slicing_complete', 'block_notification_error'):
+        patch(f'resources/images/{nom}.svg', [
+            (re.compile(r'<path d="(?:M23\.527,29\.084|M19\.774,28|M26\.361,28\.441|M1\.5,30\.5)[^>]*/>'), ''),
+            ('viewBox="0 0 32 32"', 'viewBox="-1 -1 27 27"'),
+        ])

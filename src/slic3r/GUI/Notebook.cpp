@@ -110,13 +110,23 @@ void ButtonsListCtrl::UpdateMode()
     //m_mode_sizer->SetMode(Slic3r::GUI::wxGetApp().get_mode());
 }
 
+// APslicer : largeur d'un onglet selon son texte (icône + texte + marges)
+static int aps_largeur_onglet(Button* btn, const wxString& texte, int em)
+{
+    if (texte.empty())
+        return 40 * em / 10;
+    wxClientDC dc(btn);
+    dc.SetFont(btn->GetFont());
+    return wxMax(90 * em / 10, dc.GetTextExtent(texte).GetWidth() + 54 * em / 10);
+}
+
 void ButtonsListCtrl::Rescale()
 {
     //m_mode_sizer->msw_rescale();
     int em = em_unit(this);
     for (Button* btn : m_pageButtons) {
         //BBS
-        btn->SetMinSize({(btn->GetLabel().empty() ? 40 : 132) * em / 10, 36 * em / 10});
+        btn->SetMinSize({aps_largeur_onglet(btn, btn->GetLabel(), em), 36 * em / 10});
         btn->Rescale();
     }
 
@@ -187,7 +197,7 @@ bool ButtonsListCtrl::InsertPage(size_t n, const wxString &text, bool bSelect /*
 
     int em = em_unit(this);
     //BBS set size for button
-    btn->SetMinSize({(text.empty() ? 40 : 136) * em / 10, 36 * em / 10});
+    btn->SetMinSize({aps_largeur_onglet(btn, text, em), 36 * em / 10});
 
     StateColor bg_color = StateColor(
         std::pair{wxColour(107, 107, 107), (int) StateColor::Hovered},
@@ -267,7 +277,8 @@ void ButtonsListCtrl::SetCompact(size_t n, bool compact)
 {
     int em = em_unit(this);
     Button* btn = m_pageButtons[n];
-    btn->SetMinSize({(compact ? 40 : 136) * em / 10, 36 * em / 10});
+    btn->SetMinSize({aps_largeur_onglet(btn, compact ? wxString() : m_pageLabels[n], em), 36 * em / 10});
+    btn->SetToolTip(compact ? m_pageLabels[n] : wxString());
     btn->SetLabel(compact ? "" : m_pageLabels[n]);
 }
 

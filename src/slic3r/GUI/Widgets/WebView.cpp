@@ -446,6 +446,7 @@ wxWebView* WebView::CreateWebView(wxWindow * parent, wxString const & url)
         });
 #endif
         webView->EnableContextMenu(true);
+        webView->EnableBrowserAcceleratorKeys(false); // APslicer : pas de raccourcis de navigateur
     } else {
         BOOST_LOG_TRIVIAL(info) << __FUNCTION__ << ": failed. Use fake web view.";
         webView = new FakeWebView;
