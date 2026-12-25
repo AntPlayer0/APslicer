@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 09:49+0100\n"
+"POT-Creation-Date: 2026-12-25 14:42+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -2459,7 +2459,7 @@ msgid ""
 msgstr ""
 "A Microsoft WebView2 Runtime telepítése nem sikerült.\n"
 "Egyes funkciók, köztük a beállítási varázsló, üresen jelenhetnek meg a telepítéséig.\n"
-"Kérlek, telepítsd kézzel innen: %1%, majd indítsd újra az APslicer Slicert."
+"Kérlek, telepítsd kézzel innen: %1%, majd indítsd újra az APslicert."
 
 #, c-format, boost-format
 msgid "Resources path does not exist or is not a directory: %s"
@@ -5123,8 +5123,10 @@ msgstr "A szkript leállt."
 msgid "The script ran out of time."
 msgstr "A szkript futási ideje lejárt."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Python is not available in this OrcaSlicer."
-msgstr "Python is not available in this APslicer."
+msgstr "A Python nem érhető el ebben az APslicerben."
 
 # AI Translated
 msgid "The script could not run."
@@ -5184,9 +5186,11 @@ msgstr "Visszajátszási fájl"
 msgid "Write a replay here, or open one."
 msgstr "Írj ide egy visszajátszást, vagy nyiss meg egyet."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #. TRN The first comment line a new replay starts with. MCP is the protocol AI agents use to drive OrcaSlicer.
 msgid "A replay file runs OrcaSlicer's tools in order, the way an AI agent does through MCP."
-msgstr "A replay file runs APslicer's tools in order, the way an AI agent does through MCP."
+msgstr "A visszajátszási fájl sorban futtatja az APslicer eszközeit, ahogy egy MI-ügynök teszi az MCP-n keresztül."
 
 # AI Translated
 #. TRN A comment line a new replay starts with. "tool", "args" and "expect" are the file's keys and stay in English.
@@ -5267,11 +5271,15 @@ msgstr "%s. lépés fut"
 msgid "Running step %s of %s"
 msgstr "%s. lépés fut (összesen %s)"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Don't use OrcaSlicer until the replay finishes."
-msgstr "Don't use APslicer until the replay finishes."
+msgstr "Ne használd az APslicert, amíg a visszajátszás be nem fejeződik."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "OrcaSlicer is still starting…"
-msgstr "APslicer is still starting…"
+msgstr "Az APslicer még indul…"
 
 # AI Translated
 msgid "Open a replay file"
@@ -5335,13 +5343,17 @@ msgstr ""
 msgid "Don't save"
 msgstr "Ne mentsd"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Replays can't run while OrcaSlicer is starting or closing."
-msgstr "Replays can't run while APslicer is starting or closing."
+msgstr "Visszajátszás nem futtatható, amíg az APslicer indul vagy bezárul."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #. TRN %1% is a step number, %2% the name of the tool the replay asks for.
 #, boost-format
 msgid "Step %1% uses a tool this version of OrcaSlicer doesn't have: %2%"
-msgstr "Step %1% uses a tool this version of APslicer doesn't have: %2%"
+msgstr "A(z) %1%. lépés olyan eszközt használ, amely az APslicer ezen verziójában nincs meg: %2%"
 
 # AI Translated
 #, boost-format
@@ -6333,11 +6345,15 @@ msgstr "Válassz egy fájlt az asztal textúrájának importálásához (PNG/SVG
 msgid "Choose an STL file to import bed model from:"
 msgstr "Válassz egy STL fájlt az asztal textúrájának importálásához:"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "No installed printer asset pack has a bed model (.stl). Subscribe to a Resource printer assets plugin on Orca Cloud first."
-msgstr "No installed printer asset pack has a bed model (.stl). Subscribe to a Resource printer assets plugin on Cloud first."
+msgstr "Egyik telepített nyomtató-erőforráscsomagban sincs asztalmodell (.stl). Előbb iratkozz fel egy Resource printer assets bővítményre az Cloudon."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "No installed printer asset pack has a bed texture (.png or .svg). Subscribe to a Resource printer assets plugin on Orca Cloud first."
-msgstr "No installed printer asset pack has a bed texture (.png or .svg). Subscribe to a Resource printer assets plugin on Cloud first."
+msgstr "Egyik telepített nyomtató-erőforráscsomagban sincs asztaltextúra (.png vagy .svg). Előbb iratkozz fel egy Resource printer assets bővítményre az Cloudon."
 
 # AI Translated
 msgid "From asset pack"
@@ -10150,9 +10166,11 @@ msgstr "A Python-szkriptekre ugyanazok az engedélyellenőrzések vonatkoznak, m
 msgid "Run Python scripts unrestricted"
 msgstr "Python-szkriptek korlátozás nélküli futtatása"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #. TRN Python scripts window. --unrestricted-scripts is a command line option: keep it as it is.
 msgid "OrcaSlicer was started with --unrestricted-scripts, so scripts run unrestricted until it closes, whatever this setting says."
-msgstr "APslicer was started with --unrestricted-scripts, so scripts run unrestricted until it closes, whatever this setting says."
+msgstr "Az APslicer a --unrestricted-scripts kapcsolóval indult, így a szkriptek a bezárásáig korlátozás nélkül futnak, ettől a beállítástól függetlenül."
 
 # AI Translated
 msgid "Small file"
@@ -10294,9 +10312,11 @@ msgstr "Felvétel folyamatban. Kattints a leállításhoz."
 msgid "List the objects"
 msgstr "Objektumok listázása"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #. TRN A comment line of a new script in the Run Script panel. orca.host is the name of OrcaSlicer's Python API.
 msgid "Run Script runs Python with OrcaSlicer's tools and the orca.host API."
-msgstr "Run Script runs Python with APslicer's tools and the orca.host API."
+msgstr "A Szkript futtatása Pythont futtat az APslicer eszközeivel és az orca.host API-val."
 
 # AI Translated
 #. TRN A comment line of a new script. %1% is the cell marker "# %%", written as is; %2% and %3% are keys, such as
@@ -10404,8 +10424,10 @@ msgstr "%s. cella fut (összesen %s)"
 msgid "Running the file"
 msgstr "A fájl fut"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Don't use OrcaSlicer until the script finishes."
-msgstr "Don't use APslicer until the script finishes."
+msgstr "Ne használd az APslicert, amíg a szkript be nem fejeződik."
 
 # AI Translated
 #. TRN The heading of the console's block for a cell; %s is its number.
@@ -10547,10 +10569,12 @@ msgstr "Nyiss meg egy szkriptet, vagy kezdj egy újat."
 msgid "Start a script"
 msgstr "Szkript indítása"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #. TRN %s is the cell marker "# %%", written as is. orca.host is the name of OrcaSlicer's Python API.
 #, c-format, boost-format
 msgid "A Python script runs inside OrcaSlicer and can call every tool an AI agent can, plus the whole orca.host API. Split it into cells with %s and try one cell at a time."
-msgstr "A Python script runs inside APslicer and can call every tool an AI agent can, plus the whole orca.host API. Split it into cells with %s and try one cell at a time."
+msgstr "A Python-szkript az APslicerben fut, és minden olyan eszközt meghívhat, amelyet egy MI-ügynök is, valamint a teljes orca.host API-t. Oszd cellákra a(z) %s jelöléssel, és próbáld ki egyenként a cellákat."
 
 # AI Translated
 #. TRN A line in the console of the Run Script panel, where Run all started a new session.
@@ -10596,8 +10620,10 @@ msgstr "A(z) %1% nem menthető a saját kódolásában (%2%): %3%"
 msgid "%1% can't be read as Python source: %2%"
 msgstr "A(z) %1% nem olvasható be Python-forráskódként: %2%"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Scripts can't run while OrcaSlicer is starting or closing."
-msgstr "Scripts can't run while APslicer is starting or closing."
+msgstr "Szkript nem futtatható, amíg az APslicer indul vagy bezárul."
 
 msgid "The device cannot handle more conversations. Please retry later."
 msgstr "Az eszköz nem tud több kapcsolatot kezelni. Kérlek, próbáld újra később."
@@ -10787,7 +10813,7 @@ msgstr "Nem sikerült feldolgozni a modellinformációkat"
 
 # AI Translated
 msgid "The .gcode.3mf file contains no G-code data. Please slice it with Orca Slicer and export a new .gcode.3mf file."
-msgstr "A .gcode.3mf fájl nem tartalmaz G-code adatot. Szeleteld újra APslicer Slicerrel, majd exportálj egy új .gcode.3mf fájlt."
+msgstr "A .gcode.3mf fájl nem tartalmaz G-code adatot. Szeleteld újra APslicerrel, majd exportálj egy új .gcode.3mf fájlt."
 
 #, c-format, boost-format
 msgid "File '%s' was lost! Please download it again."
@@ -12291,10 +12317,12 @@ msgstr "A bővítmény újratöltve, de az inaktív állapotot nem sikerült vis
 msgid "Language"
 msgstr "Nyelv"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: changing the language restarts OrcaSlicer."
-msgstr "%1%: changing the language restarts APslicer."
+msgstr "%1%: a nyelv módosítása újraindítja az APslicert."
 
 msgid "Units"
 msgstr "Mértékegység"
@@ -12374,8 +12402,9 @@ msgstr "Felül"
 msgid "At the bottom"
 msgstr "Alul"
 
+# AI Translated
 msgid "Where the bar with Prepare, Preview, Device… is shown."
-msgstr ""
+msgstr "Hol jelenjen meg az Előkészítés, Előnézet, Nyomtató… lapokat tartalmazó sáv."
 
 msgid "Use window buttons on left side"
 msgstr "Használd a bal oldalon lévő ablakgombokat"
@@ -12396,26 +12425,33 @@ msgstr "Két GPU-val rendelkező számítógépen az APslicer a kijelzőt meghaj
 msgid "Features"
 msgstr "Funkciók"
 
+# AI Translated
 msgid "Split an object with floating parts"
-msgstr ""
+msgstr "Lebegő tárgyakat tartalmazó objektum felosztása"
 
+# AI Translated
 msgid "Ask each time"
-msgstr ""
+msgstr "Rákérdezés minden alkalommal"
 
+# AI Translated
 msgid "Keep the parts at their height"
-msgstr ""
+msgstr "A tárgyak maradjanak a magasságukban"
 
+# AI Translated
 msgid "Drop the parts on the plate"
-msgstr ""
+msgstr "A tárgyak leejtése a tálcára"
 
+# AI Translated
 msgid "What to do when an object split to objects has parts above the plate."
-msgstr ""
+msgstr "Mi történjen, ha egy objektumokra felosztott objektumnak a tálca felett lévő tárgyai vannak."
 
+# AI Translated
 msgid "Show the plate name"
-msgstr ""
+msgstr "Tálca nevének megjelenítése"
 
+# AI Translated
 msgid "Show the name of each plate above it, with the button to rename it."
-msgstr ""
+msgstr "Minden tálca felett megjeleníti a nevét az átnevezés gombjával együtt."
 
 msgid "Multi device management"
 msgstr "Többeszközös kezelés"
@@ -12431,30 +12467,37 @@ msgstr "CAD funkció (kísérleti)"
 msgid "With this option enabled, the Design tab is shown, where models can be built and edited parametrically. This feature is experimental and still under development."
 msgstr "Ha ez az opció be van kapcsolva, megjelenik a Tervezés fül, ahol a modellek parametrikusan építhetők és szerkeszthetők. Ez a funkció kísérleti, és még fejlesztés alatt áll."
 
+# AI Translated
 msgid "AI features"
-msgstr ""
+msgstr "MI-funkciók"
 
+# AI Translated
 msgid "MCP server"
-msgstr ""
+msgstr "MCP-kiszolgáló"
 
+# AI Translated
 msgid "Run a local server that AI agents connect to through the Model Context Protocol (MCP)."
-msgstr ""
+msgstr "Helyi kiszolgálót futtat, amelyhez az MI-ügynökök a Model Context Protocol (MCP) segítségével csatlakoznak."
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: turning the MCP server off ends the connection of the agents that use it."
-msgstr ""
+msgstr "%1%: az MCP-kiszolgáló kikapcsolása megszakítja az azt használó ügynökök kapcsolatát."
 
+# AI Translated
 msgid "Server port"
-msgstr ""
+msgstr "Kiszolgáló portja"
 
+# AI Translated
 msgid "Local port of the MCP server."
-msgstr ""
+msgstr "Az MCP-kiszolgáló helyi portja."
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: changing the port moves the MCP server the agents connect to."
-msgstr ""
+msgstr "%1%: a port módosítása áthelyezi az MCP-kiszolgálót, amelyhez az ügynökök csatlakoznak."
 
 msgid "Load behavior"
 msgstr "Betöltési viselkedés"
@@ -12632,10 +12675,11 @@ msgstr "bit"
 msgid "Associate files to OrcaSlicer"
 msgstr "Fájlok társítása az APslicerhez"
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: a file association is a setting of Windows."
-msgstr ""
+msgstr "%1%: a fájltársítás a Windows beállítása."
 
 msgid "Associate 3MF files to OrcaSlicer"
 msgstr ".3mf fájlok társítása az APslicerhez"
@@ -12693,10 +12737,11 @@ msgstr "Vegyes hőmérséklet korlátozás feloldása"
 msgid "With this option enabled, you can print materials with a large temperature difference together."
 msgstr "Ha ez engedélyezve van, együtt is nyomtathatsz jelentősen eltérő hőmérsékletű anyagokat."
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: turning it on asks to confirm a warning first."
-msgstr ""
+msgstr "%1%: bekapcsolásakor előbb egy figyelmeztetést kell megerősíteni."
 
 # AI Translated
 msgid "Remember last print action"
@@ -12724,15 +12769,19 @@ msgstr ""
 "Bármely más érték mindig az adott nézettípust nyitja meg.\n"
 "A nézettípust az előnézetben utána is átválthatod."
 
+# AI Translated
 msgid "Simplify preview while dragging"
-msgstr ""
+msgstr "Előnézet egyszerűsítése húzás közben"
 
+# AI Translated
 msgid "Solid model"
-msgstr ""
+msgstr "Tömör modell"
 
+# AI Translated
 msgid "Shell only"
-msgstr ""
+msgstr "Csak héj"
 
+# AI Translated
 msgid ""
 "What the sliced preview draws while you drag the camera or a preview slider, or zoom with the mouse wheel, so that large prints stay responsive. The full toolpaths are restored as soon as you let go.\n"
 "Off: the full toolpaths.\n"
@@ -12740,13 +12789,20 @@ msgid ""
 "Shell only: every layer without its sparse infill, internal solid infill, internal bridges and gap fill, which lie under the walls and skins. Walls, top and bottom surfaces, bridges, supports and the prime tower are drawn whole, so the print looks the same from outside.\n"
 "The bottom and top layers of the visible range are always drawn whole; a layer with no infill of its own, as with infill combination, takes the layers down to the nearest one with infill along."
 msgstr ""
+"Mit rajzol a szeletelt előnézet, amíg a kamerát vagy egy előnézeti csúszkát húzod, vagy az egérgörgővel nagyítasz, hogy a nagy nyomatok is gördülékenyek maradjanak. A teljes szerszámutak az elengedéskor azonnal visszaállnak.\n"
+"Ki: a teljes szerszámutak.\n"
+"Tömör modell: a szeletelt objektumok és a törlőtorony tömör alakzatként, az aktuális nézet színeivel, a látható réteg-tartományra vágva; az alsó és felső rétegei és a támaszok szerszámútként jelennek meg. A negatív térfogatok nincsenek kivágva. Az objektumonként készülő vagy szalagos nyomtatón készülő nyomtatás megtartja a teljes szerszámutakat.\n"
+"Csak héj: minden réteg a kitöltés, a belső szilárd kitöltés, a belső hidak és a hézagkitöltés nélkül, amelyek a falak és a felületek alatt vannak. A falak, a felső és alsó felületek, az áthidalások, a támaszok és a törlőtorony teljes egészében megjelennek, így kívülről a nyomat ugyanúgy néz ki.\n"
+"A látható tartomány alsó és felső rétege mindig teljes egészében megjelenik; a saját kitöltés nélküli réteg (mint a kitöltés összevonásánál) a lefelé legközelebbi, kitöltéssel rendelkező rétegig tartó rétegekkel együtt jelenik meg."
 
+# AI Translated
 msgid "Warn when the preview renders slowly"
-msgstr ""
+msgstr "Figyelmeztetés lassú előnézet esetén"
 
+# AI Translated
 #. TRN "Shell only" and "Solid model" are values of "Simplify preview while dragging" above; keep them as translated there.
 msgid "Show a notification when the sliced preview draws slower than 15 frames per second for 5 seconds while you drag it. It suggests Shell only, or Solid model when Shell only is already on or would not help."
-msgstr ""
+msgstr "Értesítést jelenít meg, ha a szeletelt előnézet húzás közben 5 másodpercig 15 képkocka/másodpercnél lassabban jelenik meg. A Csak héj módot javasolja, vagy a Tömör modellt, ha a Csak héj már be van kapcsolva, vagy nem segítene."
 
 # AI Translated
 msgid "Dim lower layers"
@@ -12917,44 +12973,57 @@ msgstr "Jobb egérhúzás"
 msgid "Set the action that dragging the right mouse button should perform."
 msgstr "Állítsd be a jobb egérgomb húzásával végrehajtandó műveletet."
 
+# AI Translated
 msgid "Colours"
-msgstr ""
+msgstr "Színek"
 
+# AI Translated
 msgid "Main colour"
-msgstr ""
+msgstr "Fő szín"
 
+# AI Translated
 msgid "Colour of the buttons, highlights and icons, for example #E8590C (orange), #7C3AED (purple) or #16A34A (green). Leave empty for the default colour."
-msgstr ""
+msgstr "A gombok, kiemelések és ikonok színe, például #E8590C (narancs), #7C3AED (lila) vagy #16A34A (zöld). Hagyd üresen az alapértelmezett színhez."
 
+# AI Translated
 msgid "Plate colour"
-msgstr ""
+msgstr "Tálca színe"
 
+# AI Translated
 msgid "Colour of the print plate in the 3D view, for example #3A3A3A. Leave empty for the default colour."
-msgstr ""
+msgstr "A nyomtatótálca színe a 3D nézetben, például #3A3A3A. Hagyd üresen az alapértelmezett színhez."
 
+# AI Translated
 msgid "Text colour"
-msgstr ""
+msgstr "Szöveg színe"
 
+# AI Translated
 msgid "Colour of the text in the windows and panels, for example #1E1E1E. Leave empty for the default colour."
-msgstr ""
+msgstr "A szöveg színe az ablakokban és paneleken, például #1E1E1E. Hagyd üresen az alapértelmezett színhez."
 
+# AI Translated
 msgid "Background colour"
-msgstr ""
+msgstr "Háttérszín"
 
+# AI Translated
 msgid "Colour of the background of the windows and panels, for example #FAF7F2. Leave empty for the default colour."
-msgstr ""
+msgstr "Az ablakok és panelek háttérszíne, például #FAF7F2. Hagyd üresen az alapértelmezett színhez."
 
+# AI Translated
 msgid "Background around the plate"
-msgstr ""
+msgstr "Háttér a tálca körül"
 
+# AI Translated
 msgid "Colour of the 3D view around the plate. Leave empty to follow the background colour."
-msgstr ""
+msgstr "A 3D nézet színe a tálca körül. Hagyd üresen, hogy a háttérszínt kövesse."
 
+# AI Translated
 msgid "Plate takes the colour of the first filament"
-msgstr ""
+msgstr "A tálca az első filament színét veszi fel"
 
+# AI Translated
 msgid "The plate in the 3D view takes the colour of the first filament. Useful with multicolour printers."
-msgstr ""
+msgstr "A tálca a 3D nézetben az első filament színét veszi fel. Többszínű nyomtatóknál hasznos."
 
 msgid "General"
 msgstr "Általános"
@@ -13046,11 +13115,13 @@ msgstr ""
 "Valósághű nézetben az Előnézet szerszámútjait fényes műanyagként emeli ki.\n"
 "Kikapcsolva az áttetsző filament matt, az átlátszatlan pedig megtartja az alapnézet fénypontját."
 
+# AI Translated
 msgid "Persistent"
-msgstr ""
+msgstr "Állandó"
 
+# AI Translated
 msgid "When Outline is enabled in the 3D canvas menu, outlines visible objects even when they are not selected."
-msgstr ""
+msgstr "Ha a 3D vászon menüjében a Körvonal be van kapcsolva, a látható objektumokat akkor is körvonalazza, ha nincsenek kijelölve."
 
 msgid "Anti-aliasing"
 msgstr "Élsimítás"
@@ -13181,10 +13252,11 @@ msgstr "Kapcsolat"
 msgid "Login region"
 msgstr "Régió"
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: changing the login region signs out of the cloud account."
-msgstr ""
+msgstr "%1%: a bejelentkezési régió módosítása kijelentkeztet a felhőfiókból."
 
 msgid "Stealth mode"
 msgstr "Lopakodó mód"
@@ -13245,10 +13317,11 @@ msgstr "Bambu hálózati bővítmény"
 msgid "Enable Bambu network plug-in"
 msgstr "Bambu hálózati bővítmény engedélyezése"
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: enabling the Bambu network plug-in downloads and installs it."
-msgstr ""
+msgstr "%1%: a Bambu hálózati bővítmény engedélyezése letölti és telepíti azt."
 
 msgid "Network plug-in version"
 msgstr "Hálózati bővítmény verzió"
@@ -13256,10 +13329,11 @@ msgstr "Hálózati bővítmény verzió"
 msgid "Select the network plug-in version to use"
 msgstr "A használandó hálózati bővítmény verzió kiválasztása"
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: switching the version downloads or reloads the network plug-in."
-msgstr ""
+msgstr "%1%: a verzió váltása letölti vagy újratölti a hálózati bővítményt."
 
 msgid "Skip AMS blacklist check"
 msgstr "AMS tiltólista ellenőrzés kihagyása"
@@ -13336,208 +13410,256 @@ msgstr "hibakeresés"
 msgid "trace"
 msgstr "követés"
 
+# AI Translated
 #. TRN %1% is a preference's key.
 #, boost-format
 msgid "%1% is a checkbox: give true or false."
-msgstr ""
+msgstr "A(z) %1% jelölőnégyzet: adj meg true vagy false értéket."
 
+# AI Translated
 #. TRN %1% is a preference's key, %2% the value a call gave it.
 #, boost-format
 msgid "%1% has no choice \"%2%\"."
-msgstr ""
+msgstr "A(z) %1% beállításnak nincs \"%2%\" választási lehetősége."
 
+# AI Translated
 #. TRN %1% is a preference's key.
 #, boost-format
 msgid "%1% takes a number."
-msgstr ""
+msgstr "A(z) %1% számot vár."
 
+# AI Translated
 #. TRN %1% is a preference's key.
 #, boost-format
 msgid "%1% takes a whole number."
-msgstr ""
+msgstr "A(z) %1% egész számot vár."
 
+# AI Translated
 #. TRN %1% is a preference's key, %2% and %3% the lowest and highest numbers it takes.
 #, boost-format
 msgid "%1% takes a number from %2% to %3%."
-msgstr ""
+msgstr "A(z) %1% %2% és %3% közötti számot vár."
 
+# AI Translated
 #. TRN %1% is a preference's key, %2% the lowest number it takes.
 #, boost-format
 msgid "%1% takes a number of at least %2%."
-msgstr ""
+msgstr "A(z) %1% legalább %2% értékű számot vár."
 
+# AI Translated
 #. TRN %1% is a preference's key, %2% the highest number it takes.
 #, boost-format
 msgid "%1% takes a number of at most %2%."
-msgstr ""
+msgstr "A(z) %1% legfeljebb %2% értékű számot vár."
 
+# AI Translated
 #. TRN %1% is a preference's key.
 #, boost-format
 msgid "%1% takes a text."
-msgstr ""
+msgstr "A(z) %1% szöveget vár."
 
+# AI Translated
 #. TRN %1% is a preference's key, %2% the text a call gave it.
 #, boost-format
 msgid "%1% takes the absolute path of an existing folder, which \"%2%\" is not."
-msgstr ""
+msgstr "A(z) %1% egy létező mappa abszolút elérési útját várja, a(z) \"%2%\" viszont nem az."
 
+# AI Translated
 #. TRN %1% is the name of a setting a call asked for.
 #, boost-format
 msgid "%1% is not a setting of the Preferences dialog."
-msgstr ""
+msgstr "A(z) %1% nem a Beállítások párbeszédablak beállítása."
 
+# AI Translated
 #. TRN %1% is the name of a setting that the Preferences dialog shows only in some cases.
 #, boost-format
 msgid "The Preferences dialog does not show %1% now."
-msgstr ""
+msgstr "A Beállítások párbeszédablak most nem jeleníti meg ezt: %1%."
 
+# AI Translated
 #, boost-format
 msgid "\"%1%\" names several hidden presets. Use the preset's internal name."
-msgstr ""
+msgstr "A(z) \"%1%\" több rejtett beállítást is jelöl. Használd a beállítás belső nevét."
 
+# AI Translated
 #, boost-format
 msgid "\"%1%\" is not compatible with the selected printer."
-msgstr ""
+msgstr "A(z) \"%1%\" nem kompatibilis a kiválasztott nyomtatóval."
 
+# AI Translated
 #. TRN %1% is a preset name, %2% a filament slot number.
 #, boost-format
 msgid "The selector of filament slot %2% does not offer \"%1%\"."
-msgstr ""
+msgstr "A(z) %2%. filament-férőhely választója nem kínálja ezt: \"%1%\"."
 
+# AI Translated
 #, boost-format
 msgid "The preset selector does not offer \"%1%\"."
-msgstr ""
+msgstr "A beállításválasztó nem kínálja ezt: \"%1%\"."
 
+# AI Translated
 #, boost-format
 msgid "The name \"%1%\" is ambiguous in the selector of filament slot %2%. Use the preset's internal name."
-msgstr ""
+msgstr "A(z) \"%1%\" név nem egyértelmű a(z) %2%. filament-férőhely választójában. Használd a beállítás belső nevét."
 
+# AI Translated
 #, boost-format
 msgid "The name \"%1%\" is ambiguous in the preset selector. Use the preset's internal name."
-msgstr ""
+msgstr "A(z) \"%1%\" név nem egyértelmű a beállításválasztóban. Használd a beállítás belső nevét."
 
+# AI Translated
 msgid "The settings tab is not available."
-msgstr ""
+msgstr "A beállítások lap nem érhető el."
 
+# AI Translated
 #. TRN %1% is the filament slot number asked for, %2% the last slot's number.
 #, boost-format
 msgid "Filament slot %1% does not exist (the slots are 1..%2%)"
-msgstr ""
+msgstr "A(z) %1%. filament-férőhely nem létezik (a férőhelyek: 1..%2%)"
 
+# AI Translated
 msgid "The unsaved changes cannot be transferred: a printer's changes stay with it."
-msgstr ""
+msgstr "A nem mentett módosítások nem vihetők át: a nyomtató módosításai a nyomtatónál maradnak."
 
+# AI Translated
 #, boost-format
 msgid "The unsaved changes cannot be transferred: \"%1%\" is a filament of another type."
-msgstr ""
+msgstr "A nem mentett módosítások nem vihetők át: a(z) \"%1%\" más típusú filament."
 
+# AI Translated
 #, boost-format
 msgid "Filament slot %1% is a mixed-color virtual slot, which has no filament preset of its own."
-msgstr ""
+msgstr "A(z) %1%. filament-férőhely kevert színű virtuális férőhely, amelynek nincs saját filamentbeállítása."
 
+# AI Translated
 #, boost-format
 msgid "Selecting \"%1%\" was cancelled."
-msgstr ""
+msgstr "A(z) \"%1%\" kiválasztása megszakítva."
 
+# AI Translated
 #. TRN %1% is the preset asked for, %2% the one that is selected.
 #, boost-format
 msgid "\"%2%\" was selected instead of \"%1%\"."
-msgstr ""
+msgstr "A(z) \"%1%\" helyett a(z) \"%2%\" lett kiválasztva."
 
+# AI Translated
 msgid ""
 "No presets were imported.\n"
 "Hint: Make sure you have added the corresponding printer before importing the configs."
 msgstr ""
+"Nem lett importálva egyetlen beállítás sem.\n"
+"Tipp: ellenőrizd, hogy a megfelelő nyomtató hozzá van adva a konfigurációk importálása előtt."
 
 # AI Translated
 msgid "Sign in to sync presets."
 msgstr "Jelentkezz be a beállítások szinkronizálásához."
 
+# AI Translated
 msgid "Filament slots belong to a filament (FFF) project, not to a G-code file."
-msgstr ""
+msgstr "A filament-férőhelyek filamentes (FFF) projekthez tartoznak, nem G-code fájlhoz."
 
+# AI Translated
 msgid "No more filament slots can be added."
-msgstr ""
+msgstr "Több filament-férőhely nem adható hozzá."
 
+# AI Translated
 msgid "The only filament slot cannot be deleted."
-msgstr ""
+msgstr "Az egyetlen filament-férőhely nem törölhető."
 
+# AI Translated
 msgid "Give the filaments and their ratios together, or neither for the dialog."
-msgstr ""
+msgstr "A filamenteket és arányaikat együtt add meg, vagy egyiket se a párbeszédablakhoz."
 
+# AI Translated
 msgid "No filament slot was added."
-msgstr ""
+msgstr "Nem lett filament-férőhely hozzáadva."
 
+# AI Translated
 #. TRN %1% is the number of the last filament slot.
 #, boost-format
 msgid "Filament slot must be 1 to %1%."
-msgstr ""
+msgstr "A filament-férőhelynek 1 és %1% között kell lennie."
 
+# AI Translated
 #. TRN %1% is the number of the last filament slot.
 #, boost-format
 msgid "The slot to merge into must be 1 to %1%."
-msgstr ""
+msgstr "Az egyesítés célférőhelyének 1 és %1% között kell lennie."
 
+# AI Translated
 msgid "A filament slot cannot be merged into itself."
-msgstr ""
+msgstr "Egy filament-férőhely nem egyesíthető önmagával."
 
+# AI Translated
 #. TRN %1% is a filament slot number.
 #, boost-format
 msgid "Filament slot %1% is a mixed filament, which can be deleted but not merged."
-msgstr ""
+msgstr "A(z) %1%. filament-férőhely kevert filament, amely törölhető, de nem egyesíthető."
 
+# AI Translated
 msgid "With one physical filament the mixed filaments are hidden and cannot be deleted; add a filament slot first."
-msgstr ""
+msgstr "Egyetlen fizikai filament esetén a kevert filamentek rejtettek és nem törölhetők; előbb adj hozzá egy filament-férőhelyet."
 
+# AI Translated
 #, boost-format
 msgid "Deleting filament slot %1% shifts the tool numbers of the slots after it."
-msgstr ""
+msgstr "A(z) %1%. filament-férőhely törlése eltolja az utána következő férőhelyek szerszámszámait."
 
+# AI Translated
 #. TRN %1% is a filament slot number, %2% the slot of the mixed filament that mixes it.
 #, boost-format
 msgid "Merging filament slot %1% into the mixed filament of slot %2% removes a filament that mixed filament mixes."
-msgstr ""
+msgstr "A(z) %1%. filament-férőhely egyesítése a(z) %2%. férőhely kevert filamentjébe eltávolít egy filamentet, amelyet ez a kevert filament kever."
 
+# AI Translated
 #. TRN %1% is a filament slot number.
 #, boost-format
 msgid "Merging filament slot %1% was cancelled."
-msgstr ""
+msgstr "A(z) %1%. filament-férőhely egyesítése megszakítva."
 
+# AI Translated
 #. TRN %1% is a filament slot number.
 #, boost-format
 msgid "Deleting filament slot %1% was cancelled."
-msgstr ""
+msgstr "A(z) %1%. filament-férőhely törlése megszakítva."
 
+# AI Translated
 msgid "The filament slot was not deleted."
-msgstr ""
+msgstr "A filament-férőhely nem lett törölve."
 
+# AI Translated
 #. TRN %1% is a filament slot number.
 #, boost-format
 msgid "Filament %1% is named twice: a mixed filament mixes each filament once."
-msgstr ""
+msgstr "A(z) %1%. filament kétszer szerepel: a kevert filament minden filamentet csak egyszer kever."
 
+# AI Translated
 msgid "A mixed filament mixes two filaments or more."
-msgstr ""
+msgstr "A kevert filament két vagy több filamentet kever."
 
+# AI Translated
 #. TRN %1% is the filament slot asked for, %2% the number of the last filament that can be mixed.
 #, boost-format
 msgid "Filament %1% does not exist: the filaments that mix are 1 to %2%."
-msgstr ""
+msgstr "A(z) %1%. filament nem létezik: az 1–%2%. filamentek keverhetők."
 
 # AI Translated
 msgid "Cannot mix different filament types"
 msgstr "Különböző filamenttípusok nem keverhetők"
 
+# AI Translated
 msgid "Give one ratio per filament, as percentages that add up to 100."
-msgstr ""
+msgstr "Minden filamenthez adj meg egy arányt, százalékban, amelyek összege 100."
 
+# AI Translated
 msgid "No mixed filament was added."
-msgstr ""
+msgstr "Nem lett kevert filament hozzáadva."
 
+# AI Translated
 #. TRN %1% is a filament slot number.
 #, boost-format
 msgid "Filament slot %1% is not a mixed filament."
-msgstr ""
+msgstr "A(z) %1%. filament-férőhely nem kevert filament."
 
 # AI Translated
 msgid "Connect a printer to synchronize the AMS filament list."
@@ -13565,87 +13687,110 @@ msgstr "A nyomtatón lévő filamentek mind ismeretlen típusúak. Állítsd be 
 msgid "The currently connected printer on the device page is not %s. Please switch to %s before syncing."
 msgstr "Az Eszköz oldalon jelenleg csatlakoztatott nyomtató nem %s. Szinkronizálás előtt válts erre: %s."
 
+# AI Translated
 msgid "Map takes a project with objects on a plate; with none, the filament list is overwritten."
-msgstr ""
+msgstr "A hozzárendeléshez tálcán lévő objektumokat tartalmazó projekt kell; ezek nélkül a filamentlista felülíródik."
 
 msgid "There are no compatible filaments, and sync is not performed."
 msgstr "Nincs kompatibilis filament és nem történt szinkronizálás."
 
+# AI Translated
 msgid "This printer has no print host. Set one in the printer's connection settings."
-msgstr ""
+msgstr "Ennek a nyomtatónak nincs nyomtatókiszolgálója. Állíts be egyet a nyomtató kapcsolati beállításaiban."
 
+# AI Translated
 msgid "Not every plate is sliced and ready to print. Slice all plates first."
-msgstr ""
+msgstr "Nem minden tálca van szeletelve és nyomtatásra készen. Előbb szeleteld az összes tálcát."
 
+# AI Translated
 msgid "The plate is not sliced and ready to print. Slice it first."
-msgstr ""
+msgstr "A tálca nincs szeletelve és nyomtatásra készen. Előbb szeleteld."
 
+# AI Translated
 msgid "For this printer the Print button offers no action on all plates. Name one plate."
-msgstr ""
+msgstr "Ennél a nyomtatónál a Nyomtatás gomb nem kínál műveletet az összes tálcára. Nevezz meg egy tálcát."
 
+# AI Translated
 msgid "This printer's kind of print host has no connection test."
-msgstr ""
+msgstr "Ennek a nyomtatónak a nyomtatókiszolgáló-típusához nincs kapcsolatteszt."
 
+# AI Translated
 msgid "No printer is connected. Connect one on the Device tab."
-msgstr ""
+msgstr "Nincs csatlakoztatott nyomtató. Csatlakoztass egyet a Nyomtató lapon."
 
+# AI Translated
 #, boost-format
 msgid "The printer's state is %1%, in which its print cannot be paused."
-msgstr ""
+msgstr "A nyomtató állapota %1%, amelyben a nyomtatás nem szüneteltethető."
 
+# AI Translated
 #, boost-format
 msgid "The printer's state is %1%, in which no print is paused to resume."
-msgstr ""
+msgstr "A nyomtató állapota %1%, amelyben nincs folytatható, szüneteltetett nyomtatás."
 
+# AI Translated
 #, boost-format
 msgid "The printer's state is %1%, in which no print runs to stop."
-msgstr ""
+msgstr "A nyomtató állapota %1%, amelyben nem fut leállítható nyomtatás."
 
+# AI Translated
 msgid "The printer does not support this command."
-msgstr ""
+msgstr "A nyomtató nem támogatja ezt a parancsot."
 
+# AI Translated
 #, boost-format
 msgid "The command was not sent to the printer (error %1%)."
-msgstr ""
+msgstr "A parancs nem lett elküldve a nyomtatónak (hiba: %1%)."
 
+# AI Translated
 msgid "A cut object keeps its number of instances."
-msgstr ""
+msgstr "A vágott objektum megtartja a példányszámát."
 
+# AI Translated
 msgid "The project has unsaved changes."
-msgstr ""
+msgstr "A projektben nem mentett módosítások vannak."
 
+# AI Translated
 #. TRN %1% is a file's path inside a ZIP archive.
 #, boost-format
 msgid "The archive holds no model file %1%."
-msgstr ""
+msgstr "Az archívum nem tartalmazza a(z) %1% modellfájlt."
 
+# AI Translated
 #. TRN %1% is a file's path.
 #, boost-format
 msgid "%1% could not be read as a ZIP archive."
-msgstr ""
+msgstr "A(z) %1% nem olvasható be ZIP-archívumként."
 
+# AI Translated
 msgid "Nothing was imported."
-msgstr ""
+msgstr "Semmi sem lett importálva."
 
+# AI Translated
 msgid "A project is saved without G-code, so its file name cannot end in .gcode.3mf. Export the sliced file instead."
-msgstr ""
+msgstr "A projekt G-code nélkül mentődik, ezért a fájlneve nem végződhet .gcode.3mf-re. Helyette a szeletelt fájlt exportáld."
 
+# AI Translated
 msgid "The project was not saved."
-msgstr ""
+msgstr "A projekt nem lett mentve."
 
+# AI Translated
 msgid "Make every instance of the object printable first."
-msgstr ""
+msgstr "Előbb tedd nyomtathatóvá az objektum összes példányát."
 
+# AI Translated
 #. TRN %1% is an object's name.
 #, boost-format
 msgid "\"%1%\" has one instance, and an object keeps at least one."
-msgstr ""
+msgstr "A(z) \"%1%\" objektumnak egy példánya van, és egy objektumnak legalább egy példánya mindig megmarad."
 
+# AI Translated
 msgid "The number of instances is a whole number from 1 to 1000."
-msgstr ""
+msgstr "A példányszám 1 és 1000 közötti egész szám."
 
+# AI Translated
 msgid "Close the gizmo that is editing the object first."
-msgstr ""
+msgstr "Előbb zárd be az objektumot szerkesztő gizmót."
 
 msgctxt "Layers"
 msgid "Top"
@@ -13976,8 +14121,9 @@ msgctxt "IDEX/IQEX role"
 msgid "Span"
 msgstr "Span"
 
+# AI Translated
 msgid "Drives every sliced path. Always tool 1 — use Tool 1 Position above to choose which corner of the bed it occupies. It cannot be moved from the grid."
-msgstr ""
+msgstr "Ez vezérli az összes szeletelt utat. Mindig az 1. szerszám – a fenti 1. szerszám helyzete beállítással választhatod ki, melyik asztalsarkot foglalja el. A rácsról nem mozdítható el."
 
 # AI Translated
 msgid "Follows the Primary at the firmware level, printing the same paths offset into its own zone."
@@ -14174,23 +14320,28 @@ msgstr "Néhány fúvókatípus nincs beállítva. Állítsd be az összes extru
 msgid "Sync extruder infomation"
 msgstr "Extruder információk szinkronizálása"
 
+# AI Translated
 msgid "Delete this printer"
-msgstr ""
+msgstr "Ezen nyomtató törlése"
 
 msgid "Synchronize nozzle information and the number of AMS"
 msgstr "Fúvóka-információk és AMS darabszám szinkronizálása"
 
+# AI Translated
 msgid "+ Add"
-msgstr ""
+msgstr "+ Hozzáadás"
 
+# AI Translated
 msgid "Add another printer (brand and model)"
-msgstr ""
+msgstr "Másik nyomtató hozzáadása (márka és modell)"
 
+# AI Translated
 msgid "+ Create"
-msgstr ""
+msgstr "+ Létrehozás"
 
+# AI Translated
 msgid "Create a custom printer (your own settings)"
-msgstr ""
+msgstr "Egyéni nyomtató létrehozása (saját beállítások)"
 
 msgid "Click to edit preset"
 msgstr "Kattints a beállítás szerkesztéséhez"
@@ -14222,11 +14373,13 @@ msgstr "Az utolsó filament eltávolítása"
 msgid "Synchronize filament list from AMS"
 msgstr "Filamentlista szinkronizálása az AMS-ből"
 
+# AI Translated
 msgid "+ More filaments"
-msgstr ""
+msgstr "+ További filamentek"
 
+# AI Translated
 msgid "Add other filaments (brands and types)"
-msgstr ""
+msgstr "További filamentek hozzáadása (márkák és típusok)"
 
 msgid "Set filaments to use"
 msgstr "Használni kívánt filament beállítása"
@@ -14257,8 +14410,9 @@ msgstr "Tálca, objektum és tárgy keresése."
 msgid "Pellets"
 msgstr "Pelletek"
 
+# AI Translated
 msgid "The settings of this printer come from a single source (firmware or web search). Check the bed size, the first layer and the retraction before a long print."
-msgstr ""
+msgstr "Ennek a nyomtatónak a beállításai egyetlen forrásból származnak (firmware vagy webes keresés). Hosszú nyomtatás előtt ellenőrizd az asztal méretét, az első réteget és a visszahúzást."
 
 # AI Translated
 msgid "Mixed filament has broken component references"
@@ -14275,8 +14429,9 @@ msgid_plural "Remove all %1% mixed filaments?"
 msgstr[0] "Eltávolítod a(z) %1% kevert filamentet?"
 msgstr[1] "Eltávolítod mind a(z) %1% kevert filamentet?"
 
+# AI Translated
 msgid "Removing this filament will shift the tool numbers of later filament slots. Check that the filament assignments still match your printer's physical tools. Continue?"
-msgstr ""
+msgstr "A filament eltávolítása eltolja a későbbi filament-férőhelyek szerszámszámait. Ellenőrizd, hogy a filament-hozzárendelések továbbra is egyeznek-e a nyomtatód fizikai szerszámaival. Folytatod?"
 
 # AI Translated
 msgid "The target mixed filament uses this physical filament as a component. Merging will remove this physical filament and may invalidate the mixed filament. Continue?"
@@ -14291,7 +14446,7 @@ msgid ""
 "Please update Orca Slicer or restart Orca Slicer to check if there is an update to system presets."
 msgstr ""
 "Néhány ismeretlen vagy inkompatibilis filament általános beállításhoz van rendelve.\n"
-"Frissítsd az APslicer Slicert, vagy indítsd újra, hogy ellenőrizhesd a rendszerbeállítások frissítését."
+"Frissítsd az APslicert, vagy indítsd újra, hogy ellenőrizhesd a rendszerbeállítások frissítését."
 
 msgid "Sync filaments with AMS"
 msgstr "Filamentek szinkronizálása az AMS-sel"
@@ -14496,8 +14651,9 @@ msgstr "Szeretnéd szinkronizálni a nyomtató adatait és automatikusan átvál
 msgid "This project contains a model made in the Design tab and no other geometry. Enable \"CAD feature (experimental)\" in Preferences and restart to see and edit it; it is kept when the project is saved."
 msgstr "Ez a projekt a Tervezés fülön készült modellt tartalmaz, más geometriát nem. A megtekintéséhez és szerkesztéséhez engedélyezd a \"CAD funkció (kísérleti)\" opciót a Beállításokban, majd indítsd újra a programot; a modell a projekt mentésekor megmarad."
 
+# AI Translated
 msgid "The invalid area has been removed, so please define it again using a valid polygon."
-msgstr ""
+msgstr "Az érvénytelen terület el lett távolítva, ezért határozd meg újra egy érvényes sokszöggel."
 
 msgid "Your object appears to be too large, do you want to scale it down to fit the print bed automatically?"
 msgstr "Úgy tűnik, hogy az objektum túl nagy. Szeretnéd átméretezni, hogy illeszkedjen a nyomtatótér méretéhez?"
@@ -14621,9 +14777,10 @@ msgstr "Érvénytelen adat"
 msgid "Slicing Canceled"
 msgstr "Szeletelés megszakítva"
 
+# AI Translated
 #, boost-format
 msgid "Filament %1%: this print needs %2% g, but only %3% g are left on the spool."
-msgstr ""
+msgstr "%1%. filament: ehhez a nyomtatáshoz %2% g kell, de a tekercsen csak %3% g maradt."
 
 # AI Translated
 #, c-format, boost-format
@@ -14766,7 +14923,7 @@ msgid "Download failed; unknown file format."
 msgstr "Letöltés sikertelen, ismeretlen fájlformátum."
 
 msgid "Importing to Orca Slicer failed. Please download the file and manually import it."
-msgstr "Az APslicer Slicerbe importálás sikertelen. Töltsd le a fájlt, majd importáld kézzel."
+msgstr "Az APslicerbe importálás sikertelen. Töltsd le a fájlt, majd importáld kézzel."
 
 msgid "Downloading project..."
 msgstr "Projekt letöltése..."
@@ -14890,9 +15047,10 @@ msgstr "Megnyitás projektként"
 msgid "Import geometry only"
 msgstr "Csak a geometria importálása"
 
+# AI Translated
 #, boost-format
 msgid "This project was made for another printer (%1%): only the parts were loaded, your printer and settings are kept."
-msgstr ""
+msgstr "Ez a projekt másik nyomtatóhoz készült (%1%): csak a tárgyak lettek betöltve, a nyomtatód és a beállításaid megmaradtak."
 
 # AI Translated
 msgid "Only one G-code file can be opened at a time."
@@ -15006,10 +15164,13 @@ msgstr ""
 "Nyomtatás tárgyanként:\n"
 "Javasoljuk, hogy használd az automatikus elrendezést az ütközések elkerülése érdekében."
 
+# AI Translated
 msgid ""
 "Arrange is not available when printing by object with a per-object skirt and Skirt minimum extrusion length is not zero.\n"
 "Please set Skirt minimum extrusion length to zero or change the print sequence or skirt type to use Arrange."
 msgstr ""
+"Az Elrendezés nem érhető el objektumonkénti nyomtatásnál objektumonkénti szoknyával, ha a Szoknya minimális extrudálási hossza nem nulla.\n"
+"Az Elrendezés használatához állítsd nullára a Szoknya minimális extrudálási hosszát, vagy módosítsd a nyomtatás sorrendjét vagy a szoknya típusát."
 
 # AI Translated
 msgid "Send G-code"
@@ -15121,10 +15282,11 @@ msgstr "Háromszögek: %1%\n"
 msgid "Use \"Fix Model\" to repair the mesh."
 msgstr "A háló javításához használd a „Modell rögzítése” lehetőséget."
 
+# AI Translated
 #. TRN %1%: plate number, %2%: filament number, %3%: filament preset name, %4%: build plate type, such as "Textured PEI Plate"
 #, boost-format
 msgid "Plate %1%: filament %2% (%3%) has a bed temperature of 0 on the %4%. Filament presets use 0 for plates that do not suit the filament; if you did not set it on purpose, choose another plate."
-msgstr ""
+msgstr "%1%. tálca: a(z) %2%. filament (%3%) asztalhőmérséklete 0 ezen: %4%. A filamentbeállítások a filamenthez nem illő tálcáknál 0-t használnak; ha nem szándékosan állítottad be, válassz másik tálcát."
 
 #, c-format, boost-format
 msgid "Plate %d: %s is not suggested for use printing filament %s (%s). If you still want to do this print job, please set this filament's bed temperature to a number that is not zero."
@@ -15234,52 +15396,70 @@ msgstr "Mappa kiválasztása a letöltött elemekhez"
 msgid "Choose Download Directory"
 msgstr "Válassz letöltési mappát"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Another OrcaSlicer window is serving agents. This window takes over when it closes."
-msgstr "Another APslicer window is serving agents. This window takes over when it closes."
+msgstr "Egy másik APslicer-ablak szolgálja ki az ügynököket. Ez az ablak veszi át a szerepét, amikor bezárul."
 
+# AI Translated
 msgid "Not running"
-msgstr ""
+msgstr "Nem fut"
 
+# AI Translated
 msgid "The port must be between 1024 and 65535"
-msgstr ""
+msgstr "A portnak 1024 és 65535 között kell lennie"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "The agent connects to the open OrcaSlicer while the MCP server is on. The setup holds the access token, so don't share it."
-msgstr "The agent connects to the open APslicer while the MCP server is on. The setup holds the access token, so don't share it."
+msgstr "Az ügynök a megnyitott APslicerhez csatlakozik, amíg az MCP-kiszolgáló be van kapcsolva. A beállítás tartalmazza a hozzáférési tokent, ezért ne oszd meg."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "The agent starts this copy of OrcaSlicer when it isn't open, so set the agent up again after OrcaSlicer moves."
-msgstr "The agent starts this copy of APslicer when it isn't open, so set the agent up again after APslicer moves."
+msgstr "Az ügynök elindítja az APslicer ezen példányát, ha nincs megnyitva, ezért az APslicer áthelyezése után állítsd be újra az ügynököt."
 
+# AI Translated
 msgid "Run the copied command in a terminal, then start a new Claude Code session."
-msgstr ""
+msgstr "Futtasd a másolt parancsot egy terminálban, majd indíts új Claude Code-munkamenetet."
 
+# AI Translated
 msgid "Add the copied lines to config.toml in the .codex folder of your home folder, then start a new Codex session."
-msgstr ""
+msgstr "Add hozzá a másolt sorokat a saját mappád .codex mappájában lévő config.toml fájlhoz, majd indíts új Codex-munkamenetet."
 
+# AI Translated
 msgid "Add the copied setting to opencode.json in the .config/opencode folder of your home folder, then restart opencode."
-msgstr ""
+msgstr "Add hozzá a másolt beállítást a saját mappád .config/opencode mappájában lévő opencode.json fájlhoz, majd indítsd újra az opencode-ot."
 
+# AI Translated
 msgid "Add the copied entry to cordis.patch.yml in the .dsh folder of your home folder, then restart DeepSeek Harness."
-msgstr ""
+msgstr "Add hozzá a másolt bejegyzést a saját mappád .dsh mappájában lévő cordis.patch.yml fájlhoz, majd indítsd újra a DeepSeek Harnesst."
 
+# AI Translated
 msgid "Other apps"
-msgstr ""
+msgstr "Más alkalmazások"
 
+# AI Translated
 msgid "Add the copied settings to the app's MCP configuration file. For an app that can't connect over HTTP, choose stdio."
-msgstr ""
+msgstr "Add hozzá a másolt beállításokat az alkalmazás MCP-konfigurációs fájljához. Ha egy alkalmazás nem tud HTTP-n csatlakozni, válaszd a stdio lehetőséget."
 
+# AI Translated
 #. TRN Preferences, after a setting that a command line option turned on until OrcaSlicer closes. The row
 #. shows the saved setting, which the option does not change.
 msgid "(on for this run by the command line)"
-msgstr ""
+msgstr "(erre a futtatásra a parancssor bekapcsolta)"
 
+# AI Translated
 msgid "Unrestricted"
-msgstr ""
+msgstr "Korlátlan"
 
+# AI Translated
 msgid "Restricted"
-msgstr ""
+msgstr "Korlátozott"
 
+# AI Translated
 msgid "Change"
-msgstr ""
+msgstr "Módosítás"
 
 #, c-format, boost-format
 msgid ""
@@ -15392,35 +15572,47 @@ msgstr "Metrikus"
 msgid "Imperial"
 msgstr "Angolszász"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Let AI agents such as Claude Code and Codex open and slice models, change settings and take screenshots while OrcaSlicer is open. Only programs on this computer can connect."
-msgstr "Let AI agents such as Claude Code and Codex open and slice models, change settings and take screenshots while APslicer is open. Only programs on this computer can connect."
+msgstr "Lehetővé teszi, hogy az MI-ügynökök, például a Claude Code és a Codex, modelleket nyissanak meg és szeleteljenek, beállításokat módosítsanak és képernyőképeket készítsenek, amíg az APslicer nyitva van. Csak ezen a számítógépen futó programok csatlakozhatnak."
 
+# AI Translated
 msgid "Toolbar"
-msgstr ""
+msgstr "Eszköztár"
 
 msgid "Customize"
 msgstr "Testreszabás"
 
+# AI Translated
 msgid "Server address"
-msgstr ""
+msgstr "Kiszolgáló címe"
 
+# AI Translated
 msgid "The address agents connect to over HTTP, with the access token."
-msgstr ""
+msgstr "A cím, amelyhez az ügynökök HTTP-n, a hozzáférési tokennel csatlakoznak."
 
+# AI Translated
 msgid "Connection type"
-msgstr ""
+msgstr "Kapcsolat típusa"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "How the agent you set up below connects to OrcaSlicer."
-msgstr "How the agent you set up below connects to APslicer."
+msgstr "Hogyan csatlakozik az APslicerhez az alább beállított ügynök."
 
+# AI Translated
 msgid "Add to an agent"
-msgstr ""
+msgstr "Hozzáadás egy ügynökhöz"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Copy the setup that connects the chosen agent to OrcaSlicer."
-msgstr "Copy the setup that connects the chosen agent to APslicer."
+msgstr "Másold a beállítást, amely a kiválasztott ügynököt az APslicerhez csatlakoztatja."
 
+# AI Translated
 msgid "Whether Python scripts are subject to the same permission checks as plugins, or bypass them."
-msgstr ""
+msgstr "A Python-szkriptekre ugyanazok az engedélyellenőrzések vonatkozzanak-e, mint a bővítményekre, vagy megkerüljék azokat."
 
 # AI Translated
 msgid "File associations for the Microsoft Store version are managed by Windows Settings."
@@ -15433,20 +15625,25 @@ msgstr "A Windows alapértelmezett alkalmazások beállításainak megnyitása"
 msgid "Associate web links to OrcaSlicer"
 msgstr "Webhivatkozások társítása APslicerhez"
 
+# AI Translated
 msgid "The configured outline color is invalid."
-msgstr ""
+msgstr "A beállított körvonalszín érvénytelen."
 
+# AI Translated
 msgid "Persistent color"
-msgstr ""
+msgstr "Állandó szín"
 
+# AI Translated
 msgid "Choose the color of the persistent outlines of unselected objects."
-msgstr ""
+msgstr "Válaszd ki a nem kijelölt objektumok állandó körvonalainak színét."
 
+# AI Translated
 msgid "Selection color"
-msgstr ""
+msgstr "Kijelölés színe"
 
+# AI Translated
 msgid "Choose the color of the outlines of selected objects."
-msgstr ""
+msgstr "Válaszd ki a kijelölt objektumok körvonalainak színét."
 
 # AI Translated
 msgid "3D scene benchmark"
@@ -15696,8 +15893,9 @@ msgstr "%d. filament (kevert)"
 msgid "%1% needs %2%, whose material will not be published."
 msgstr "%1% a következőt igényli: %2%, amelynek az anyaga nem lesz közzétéve."
 
+# AI Translated
 msgid "To publish a mixed filament, publish every filament it uses."
-msgstr ""
+msgstr "Kevert filament közzétételéhez tedd közzé az összes általa használt filamentet."
 
 # AI Translated
 msgid "Publish anyway"
@@ -15727,23 +15925,28 @@ msgstr "Teljes közzététel"
 msgid "Embed the entire filament of this slot in the 3MF file"
 msgstr "Ennek a helynek a teljes filamentjét beágyazza a 3MF fájlba"
 
+# AI Translated
 msgctxt "Publish"
 msgid "Color"
-msgstr ""
+msgstr "Szín"
 
+# AI Translated
 msgid "Publish this filament slot's color in the 3MF file"
-msgstr ""
+msgstr "Ennek a filament-férőhelynek a színét közzéteszi a 3MF-fájlban"
 
+# AI Translated
 msgctxt "Publish"
 msgid "Type"
-msgstr ""
+msgstr "Típus"
 
+# AI Translated
 msgid "Publish this filament slot's material type in the 3MF file"
-msgstr ""
+msgstr "Ennek a filament-férőhelynek az anyagtípusát közzéteszi a 3MF-fájlban"
 
+# AI Translated
 #, c-format, boost-format
 msgid "Slot %d uses \"%s\". Select that filament in the sidebar first to edit its settings."
-msgstr ""
+msgstr "A(z) %d. férőhely ezt használja: \"%s\". A beállításai szerkesztéséhez előbb válaszd ki ezt a filamentet az oldalsávon."
 
 # AI Translated
 msgid "Filter non-selected"
@@ -15799,10 +16002,13 @@ msgstr "A(z) \"%1%\" már létezik és nem kompatibilis a jelenlegi nyomtatóval
 msgid "Please note that saving will overwrite the current preset."
 msgstr "Figyelem, a mentési művelet lecseréli ezt a beállítást"
 
+# AI Translated
 msgid ""
 "Name is invalid;\n"
 "control characters are not allowed."
 msgstr ""
+"A név érvénytelen;\n"
+"vezérlőkarakterek nem megengedettek."
 
 # AI Translated
 msgid "The name is a reserved system name."
@@ -16574,7 +16780,7 @@ msgstr "A nyomtató nem kompatibilis a kiválasztott nyomtatóbeállításokkal.
 
 # AI Translated
 msgid "The printer is required to be on the same LAN as Orca Slicer."
-msgstr "A nyomtatónak ugyanazon a helyi hálózaton (LAN) kell lennie, mint az APslicer Slicernek."
+msgstr "A nyomtatónak ugyanazon a helyi hálózaton (LAN) kell lennie, mint az APslicernek."
 
 msgid "The printer does not support sending to printer storage."
 msgstr "A nyomtató nem támogatja a nyomtató tárhelyére küldést."
@@ -16889,8 +17095,9 @@ msgstr "teljes profil név"
 msgid "symbolic profile name"
 msgstr "szimbolikus profil név"
 
+# AI Translated
 msgid "Layers and perimeters"
-msgstr ""
+msgstr "Rétegek és peremek"
 
 msgid "Walls"
 msgstr "Falak"
@@ -16907,8 +17114,9 @@ msgstr "Falak és felületek"
 msgid "Bridging"
 msgstr "Hídnyomtatás"
 
+# AI Translated
 msgid "Skirt and brim"
-msgstr ""
+msgstr "Szoknya és perem"
 
 msgid "Raft"
 msgstr "Tutaj"
@@ -16922,8 +17130,9 @@ msgstr "Támasz vasalása"
 msgid "Tree supports"
 msgstr "Fatámaszok"
 
+# AI Translated
 msgid "Speed definition"
-msgstr ""
+msgstr "Sebesség meghatározása"
 
 msgid "First layer speed"
 msgstr "Kezdőréteg sebessége"
@@ -16937,8 +17146,9 @@ msgstr "Sebesség túlnyúlásnál"
 msgid "Set speed for external and internal bridges"
 msgstr "Sebesség beállítása a külső és belső hidakhoz"
 
+# AI Translated
 msgid "Set volumetric speed for external and internal bridges"
-msgstr ""
+msgstr "Volumetrikus sebesség beállítása a külső és belső hidakhoz"
 
 msgid "Travel speed"
 msgstr "Mozgás sebessége"
@@ -16970,8 +17180,9 @@ msgstr "Z kontúrozás"
 msgid "Special mode"
 msgstr "Speciális mód"
 
+# AI Translated
 msgid "Output options"
-msgstr ""
+msgstr "Kimeneti beállítások"
 
 # AI Translated
 msgid "G-code output"
@@ -17006,8 +17217,9 @@ msgstr "Gyakori"
 msgid "Custom filament print order is unavailable while the plate contains mixed-color filaments."
 msgstr "Az egyéni filament-nyomtatási sorrend nem érhető el, amíg a tálcán kevert színű filamentek vannak."
 
+# AI Translated
 msgid "Fuzzy Skin"
-msgstr ""
+msgstr "Barázdált felület"
 
 #, c-format, boost-format
 msgid ""
@@ -17243,11 +17455,13 @@ msgstr "A kiválasztott nyomtató nem támogatja a kamrahőmérséklet-szabályo
 msgid "Set nonzero volumetric speed coefficients before enabling adaptive volumetric speed."
 msgstr "Az „Adaptív volumetrikus sebesség” bekapcsolása előtt adj meg nullától eltérő volumetrikus sebességi együtthatókat."
 
+# AI Translated
 msgid "Select wipe tower Type 1 in the printer settings to use this setting."
-msgstr ""
+msgstr "A beállítás használatához válaszd az „1. típus” törlőtorony-típust a nyomtatóbeállításokban."
 
+# AI Translated
 msgid "Select wipe tower Type 1 on a printer whose extruder holds more than one nozzle to use this setting."
-msgstr ""
+msgstr "A beállítás használatához válaszd az „1. típus” törlőtorony-típust egy olyan nyomtatón, amelynek extruderében több fúvóka van."
 
 # AI Translated
 msgid "Enable multitool ramming to edit this setting."
@@ -17429,8 +17643,9 @@ msgstr "Rétegmagasság limitek"
 msgid "Z-Hop"
 msgstr "Z-emelés"
 
+# AI Translated
 msgid "Rarely used setting: switch to Expert mode to see it."
-msgstr ""
+msgstr "Ritkán használt beállítás: a megjelenítéséhez válts Szakértő módra."
 
 # AI Translated
 msgid "Power loss recovery requires a Bambu Lab printer or the Marlin firmware G-code flavor."
@@ -17782,10 +17997,11 @@ msgctxt "Nozzle flow type"
 msgid "XHF"
 msgstr "XHF"
 
+# AI Translated
 #. TRN Printer settings extruder tab: the extruder's name, e.g. "Extruder 2", and its nozzle flow tag, e.g. "HF".
 #, c-format, boost-format
 msgid "%s: %s"
-msgstr ""
+msgstr "%s: %s"
 
 # AI Translated
 msgid "No modifications need to be copied."
@@ -17805,10 +18021,11 @@ msgstr "A(z) %s paramétereinek módosítása"
 msgid "Do you want to modify the following parameters of the %s to that of the %s?"
 msgstr "Módosítani szeretnéd a(z) %s alábbi paramétereit a(z) %s paramétereire?"
 
+# AI Translated
 #. TRN %1% is the extruder (or nozzle variant) the values are copied from, %2% the list of those they are copied to, as the switch names them, e.g. "T2 HF, T3 HF".
 #, boost-format
 msgid "Do you want to copy the following parameters of %1% to %2%?"
-msgstr ""
+msgstr "Szeretnéd átmásolni a(z) %1% alábbi paramétereit ide: %2%?"
 
 msgid "Click to reset current value and attach to the global value."
 msgstr "Kattints ide az érték visszaállításához és a globális érték használatához."
@@ -17952,14 +18169,17 @@ msgstr ""
 "\n"
 "Elvetheted a módosított előbeállítási értékeket, vagy átviheted a módosított értékeket az új projektbe"
 
+# AI Translated
 msgid "Click the compare button to see the full value."
-msgstr ""
+msgstr "A teljes érték megtekintéséhez kattints az összehasonlítás gombra."
 
+# AI Translated
 msgid "Process settings"
-msgstr ""
+msgstr "Folyamatbeállítások"
 
+# AI Translated
 msgid "Compare the full values"
-msgstr ""
+msgstr "A teljes értékek összehasonlítása"
 
 msgid "Others"
 msgstr "Egyéb"
@@ -18313,122 +18533,159 @@ msgctxt "Printer vendor"
 msgid "Custom"
 msgstr "Egyéni"
 
+# AI Translated
 msgid "All brands"
-msgstr ""
+msgstr "Összes márka"
 
+# AI Translated
 msgid "Is your printer modified?"
-msgstr ""
+msgstr "Módosítva van a nyomtatód?"
 
+# AI Translated
 msgid "For example another extruder, Klipper firmware, a levelling probe or another nozzle. APslicer then adapts the settings."
-msgstr ""
+msgstr "Például másik extruder, Klipper firmware, szintezőszonda vagy másik fúvóka. Az APslicer ezután hozzáigazítja a beállításokat."
 
+# AI Translated
 msgid "No, it is original"
-msgstr ""
+msgstr "Nem, eredeti"
 
+# AI Translated
 msgid "Yes, it is modified"
-msgstr ""
+msgstr "Igen, módosítva van"
 
+# AI Translated
 msgid "Direct drive: the motor sits on the print head. Bowden: the motor is on the frame and pushes the filament through a tube."
-msgstr ""
+msgstr "Direct Drive: a motor a nyomtatófejen ül. Bowden: a motor a vázon van, és csövön keresztül tolja a filamentet."
 
+# AI Translated
 msgid "Original (unchanged)"
-msgstr ""
+msgstr "Eredeti (változatlan)"
 
 # AI Translated
 msgid "Firmware"
 msgstr "Firmware"
 
+# AI Translated
 msgid "The program inside the printer's board. Klipper also needs a small computer (Raspberry Pi, Sonic Pad…)."
-msgstr ""
+msgstr "A nyomtató alaplapján futó program. A Klipperhez egy kis számítógép is kell (Raspberry Pi, Sonic Pad…)."
 
+# AI Translated
 msgid "Levelling probe"
-msgstr ""
+msgstr "Szintezőszonda"
 
+# AI Translated
 msgid "A probe (BLTouch, CR Touch…) measures the bed before each print."
-msgstr ""
+msgstr "A szonda (BLTouch, CR Touch…) minden nyomtatás előtt felméri az asztalt."
 
+# AI Translated
 msgid "Added"
-msgstr ""
+msgstr "Hozzáadva"
 
+# AI Translated
 msgid "Layer heights follow the nozzle: from 25 to 75 percent of its diameter."
-msgstr ""
+msgstr "A rétegmagasság a fúvókához igazodik: az átmérője 25–75 százaléka."
 
+# AI Translated
 #. TRN %s are the step number and the number of steps
 #, c-format, boost-format
 msgid "Step %s of %s"
-msgstr ""
+msgstr "%s. lépés (összesen %s)"
 
+# AI Translated
 msgid "Details or exact reference (optional, for \"Other\"):"
-msgstr ""
+msgstr "Részletek vagy pontos típusjelzés (nem kötelező, az „Egyéb” esetén):"
 
+# AI Translated
 msgid "Hotend (print head)"
-msgstr ""
+msgstr "Fejegység (nyomtatófej)"
 
+# AI Translated
 msgid "The part that melts the filament. A high-flow hotend can print faster; its limit is set in the filament settings."
-msgstr ""
+msgstr "A filamentet megolvasztó alkatrész. Egy nagy áramlású fejegység gyorsabban nyomtathat; a korlátja a filamentbeállításokban adható meg."
 
+# AI Translated
 msgid "Standard (V6, MK8…)"
-msgstr ""
+msgstr "Szabványos (V6, MK8…)"
 
+# AI Translated
 msgid "High flow (Volcano, CHT, Rapido…)"
-msgstr ""
+msgstr "Nagy áramlású (Volcano, CHT, Rapido…)"
 
+# AI Translated
 msgid "Klipper start and end macros"
-msgstr ""
+msgstr "Klipper kezdő és záró makrók"
 
+# AI Translated
 msgid "Only for Klipper. Many profiles start with PRINT_START and end with PRINT_END. If your printer.cfg does not have these macros, the print cannot start: choose the universal start."
-msgstr ""
+msgstr "Csak Klipperhez. Sok profil PRINT_START-tal kezd és PRINT_END-del zár. Ha a printer.cfg fájlodban nincsenek ilyen makrók, a nyomtatás nem tud elindulni: válaszd az univerzális indítást."
 
+# AI Translated
 msgid "Do not change"
-msgstr ""
+msgstr "Nincs módosítás"
 
+# AI Translated
 msgid "My printer.cfg has PRINT_START and PRINT_END"
-msgstr ""
+msgstr "A printer.cfg fájlomban van PRINT_START és PRINT_END"
 
+# AI Translated
 msgid "I don't know / no macros: universal start"
-msgstr ""
+msgstr "Nem tudom / nincsenek makrók: univerzális indítás"
 
+# AI Translated
 msgid "My macro has another name"
-msgstr ""
+msgstr "A makróm neve más"
 
+# AI Translated
 msgid "Frame and motion"
-msgstr ""
+msgstr "Váz és mozgás"
 
+# AI Translated
 msgid "For example linear rails, or a reinforced frame (Anet A8 to AM8, aluminium extrusions). Noted in the printer's notes; speeds are not raised automatically."
-msgstr ""
+msgstr "Például lineáris sínek vagy megerősített váz (Anet A8-ból AM8, alumíniumprofilok). Bekerül a nyomtató jegyzeteibe; a sebességek nem nőnek automatikusan."
 
+# AI Translated
 msgid "Linear rails"
-msgstr ""
+msgstr "Lineáris sínek"
 
+# AI Translated
 msgid "Reinforced frame"
-msgstr ""
+msgstr "Megerősített váz"
 
+# AI Translated
 msgid "Linear rails and reinforced frame"
-msgstr ""
+msgstr "Lineáris sínek és megerősített váz"
 
+# AI Translated
 msgid "Added (BLTouch, CR Touch…)"
-msgstr ""
+msgstr "Hozzáadva (BLTouch, CR Touch…)"
 
+# AI Translated
 msgid "Layer heights follow the nozzle: from 20 to 75 percent of its diameter."
-msgstr ""
+msgstr "A rétegmagasság a fúvókához igazodik: az átmérője 20–75 százaléka."
 
+# AI Translated
 msgid "Start and end G-code"
-msgstr ""
+msgstr "Kezdő és záró G-code"
 
+# AI Translated
 msgid "The commands sent before and after each print. If you changed them on your printer, or if the print does not start, choose the universal start: it works on every firmware, without macros."
-msgstr ""
+msgstr "Az egyes nyomtatások előtt és után küldött parancsok. Ha módosítottad őket a nyomtatón, vagy ha a nyomtatás nem indul el, válaszd az univerzális indítást: minden firmware-rel működik, makrók nélkül."
 
+# AI Translated
 msgid "Universal start and end (no macro needed)"
-msgstr ""
+msgstr "Univerzális indítás és befejezés (makró nélkül)"
 
+# AI Translated
 msgid "My own: I will paste them in Printer settings > Machine G-code"
-msgstr ""
+msgstr "Saját: beillesztem őket ide: Nyomtatóbeállítások > Gép G-code"
 
+# AI Translated
 msgid "Anything else?"
-msgstr ""
+msgstr "Még valami?"
 
+# AI Translated
 msgid "Optional: other modifications or exact part references. They are saved in the printer's notes."
-msgstr ""
+msgstr "Nem kötelező: egyéb módosítások vagy pontos alkatrész-azonosítók. A nyomtató jegyzeteibe kerülnek."
 
 # AI Translated
 msgid "Welcome to Orca Slicer"
@@ -19425,8 +19682,9 @@ msgstr "A törlőtorony túl közel van a tiltott területhez, a nyomtatás sor�
 msgid "Prime tower is too close to the clumping detection area. There may be collisions when printing."
 msgstr "A törlőtorony túl közel van a csomósodásészlelési területhez, a nyomtatás során előfordulhatnak ütközések."
 
+# AI Translated
 msgid "The extruder printable areas share no common area, so the prime tower cannot be printed.\n"
-msgstr ""
+msgstr "Az extruderek nyomtatható területeinek nincs közös része, ezért a törlőtorony nem nyomtatható ki.\n"
 
 # AI Translated
 msgid "Prime tower is partially outside the printable area, and it cannot be printed.\n"
@@ -19462,10 +19720,11 @@ msgstr "A törlőtorony használatához minden objektumnak azonos változó rét
 msgid "No extrusions under current settings."
 msgstr "A jelenlegi beállításokkal nincsenek extrudálások."
 
+# AI Translated
 #. TRN %1% is a comma-separated list of 1-based filament slots, %2% the configured tool count.
 #, boost-format
 msgid "The print uses filament slots past the configured tool count (used: %1%; configured: %2%). The generated G-code may use a tool the printer does not have."
-msgstr ""
+msgstr "A nyomtatás a beállított szerszámszámon túli filament-férőhelyeket használ (használt: %1%; beállított: %2%). A létrehozott G-code olyan szerszámot is használhat, amely a nyomtatón nincs."
 
 # AI Translated
 #. TRN %1% is the filament number as shown in the filament list, starting from 1.
@@ -19547,9 +19806,10 @@ msgstr "A szalagos törlőtorony engedélyezve van, de a projektben nincs törl�
 msgid "The project contains multiple managed belt purge towers. Reload the plate or toggle the belt purge tower off and on to regenerate it."
 msgstr "A projekt több kezelt szalagos törlőtornyot tartalmaz. Töltsd újra a tálcát, vagy kapcsold ki és be a szalagos törlőtornyot az újragenerálásához."
 
+# AI Translated
 #. TRN "Precise Z height" is a print setting, "prime tower" the tower that purges the nozzle between filaments.
 msgid "Precise Z height is not applied: with the prime tower, objects of different heights that use variable layer height have to share their layers."
-msgstr ""
+msgstr "A pontos Z-magasság nem érvényesül: törlőtorony mellett a változó rétegmagasságot használó, eltérő magasságú objektumoknak közös rétegeket kell használniuk."
 
 msgid "Enabling both precise Z height and the prime tower may cause slicing errors."
 msgstr "A pontos Z magasság és a törlőtorony egyidejű engedélyezése szeletelési hibákat okozhat."
@@ -19566,10 +19826,11 @@ msgstr "Kérlek, válaszd a \"Tárgyanként\" nyomtatási sorrendet több tárgy
 msgid "Spiral vase mode needs no sparse infill, one wall loop and no top shell layers, but the object %1% uses other values, so it will not print as a continuous spiral."
 msgstr "A „Spirál (váza)” mód kitöltés nélkül, egyetlen falhurokkal és felső héjrétegek nélkül működik, de a(z) %1% objektum más értékeket használ, ezért nem folytonos spirálként lesz kinyomtatva."
 
+# AI Translated
 #. TRN %1% is the object name.
 #, boost-format
 msgid "The sparse infill of the object %1% uses the Crossing strategy with more than 3 lines. Its walls overlap over a large area at every crossing, which can over-extrude there and make the nozzle scrape the infill. Use the Non-crossing strategy or fewer lines."
-msgstr ""
+msgstr "A(z) %1% objektum kitöltése a Keresztező stratégiát használja 3-nál több vonallal. A falai minden kereszteződésnél nagy felületen átfedik egymást, ami ott túlextrudálást okozhat, és a fúvóka súrolhatja a kitöltést. Használd a Nem keresztező stratégiát vagy kevesebb vonalat."
 
 #, boost-format
 msgid "While the object %1% itself fits the build volume, it exceeds the maximum build volume height because of material shrinkage compensation."
@@ -19589,8 +19850,9 @@ msgstr "A(z) %1% objektum túllépi a maximális nyomtatási magasságot."
 msgid "Variable layer height is not supported with Organic supports."
 msgstr "A változó rétegmagasság nem működik az organikus támaszokkal."
 
+# AI Translated
 msgid "The brim filament cannot be a mixed filament."
-msgstr ""
+msgstr "A perem filamentje nem lehet kevert filament."
 
 # AI Translated
 msgid "The wipe tower filament cannot be a mixed filament."
@@ -19769,10 +20031,11 @@ msgstr "G-code exportálása"
 msgid "Generating G-code"
 msgstr "G-code generálása"
 
+# AI Translated
 #. TRN %1% is the object name.
 #, boost-format
 msgid "The prime tower is printed at the height of a spiral vase height range of the object %1%. These layers will not print as a continuous spiral."
-msgstr ""
+msgstr "A törlőtorony a(z) %1% objektum spirál (váza) magasságtartományának magasságában nyomtatódik. Ezek a rétegek nem folytonos spirálként készülnek el."
 
 # AI Translated
 #. TRN %1% is a file path.
@@ -19872,17 +20135,21 @@ msgstr "Egyedi asztaltextúra"
 msgid "Bed custom model"
 msgstr "Egyedi asztalmodell"
 
+# AI Translated
 msgid "Printer asset plugins"
-msgstr ""
+msgstr "Nyomtató-erőforrás bővítmények"
 
+# AI Translated
 msgid "Resource printer asset plugins whose bed model or texture this printer uses."
-msgstr ""
+msgstr "Nyomtató-erőforrás bővítmények (Resource printer asset), amelyek asztalmodelljét vagy -textúráját ez a nyomtató használja."
 
+# AI Translated
 msgid "Printer plugins used"
-msgstr ""
+msgstr "Használt nyomtatóbővítmények"
 
+# AI Translated
 msgid "Plugin capabilities referenced by this printer preset, stored as name;uuid;capability."
-msgstr ""
+msgstr "A nyomtatóbeállítás által hivatkozott bővítményképességek, name;uuid;capability formában tárolva."
 
 msgid "Elephant foot compensation"
 msgstr "Elefántláb kompenzáció"
@@ -20123,8 +20390,9 @@ msgstr "Alsó színfestés-behatolási rétegek"
 msgid "The number of layers, including the bottom surface layer, that take the color painted on a bottom surface. Set to 0 to use the bottom shell layers. A value larger than the bottom shell also colors the sparse infill above the painted area."
 msgstr "Az alsó felületre festett színt felvevő rétegek száma, az alsó felületi réteget is beleértve. 0-ra állítva az alsó héjrétegek számát használja. Az alsó héjrétegek számánál nagyobb érték a festett terület feletti kitöltést is befesti."
 
+# AI Translated
 msgid "When enabled on a height range modifier, this Z band is printed in spiral vase mode (single continuous wall, no infill or top solid layers). Use with wall loops = 1 and zero infill. Global Spiral vase in print settings overrides this. Unlike global Spiral vase, there are no solid bottom layers inside the band: spiral slicing starts on the first layer of the modifier. Place solid floors and walls in the print settings below the band; the slicer adds top solid layers on the last normal layer before the band."
-msgstr ""
+msgstr "Ha egy magasságtartomány-módosítón be van kapcsolva, ez a Z-sáv spirál (váza) módban nyomtatódik (egyetlen folytonos fal, kitöltés és felső tömör rétegek nélkül). Használd falak száma = 1 és nulla kitöltés mellett. A nyomtatási beállítások globális Spirál (váza) beállítása felülírja ezt. A globális Spirál (vázával) ellentétben a sávon belül nincsenek alsó tömör rétegek: a spirális szeletelés a módosító első rétegén kezdődik. A tömör aljakat és falakat a nyomtatási beállításokban a sáv alá helyezd; a szeletelő a sáv előtti utolsó normál rétegre felső tömör rétegeket tesz."
 
 msgid "Smooth Spiral"
 msgstr "Sima spirál"
@@ -20636,6 +20904,7 @@ msgstr "Engedélyezd ezt az opciót a túlnyúlások nyomtatásakor történő l
 msgid "Slow down for curled perimeters"
 msgstr "Lassítás felkunkorodó kerületeknél"
 
+# AI Translated
 #, no-c-format, no-boost-format
 msgid ""
 "Enable this option to slow down printing in areas where perimeters may have curled upwards.\n"
@@ -20653,17 +20922,36 @@ msgid ""
 "Note: When this option is enabled, overhang perimeters are treated like overhangs, meaning the overhang speed is applied even if the overhanging perimeter is part of a bridge.\n"
 "For example, when the perimeters are 100% overhanging, with no wall supporting them from underneath, the 75-87% overhang speed will be applied, limited by the bridge speed."
 msgstr ""
+"Kapcsold be ezt a beállítást a nyomtatás lassításához azokon a területeken, ahol a kerületek felfelé kunkorodhattak.\n"
+"Például további lassítás érvényesül éles sarkokon lévő túlnyúlások nyomtatásakor, mint a Benchy hajótestének eleje, így csökken a több rétegen át halmozódó felkunkorodás.\n"
+"\n"
+"Általában ajánlott bekapcsolva tartani, kivéve ha a nyomtató hűtése elég erős, vagy a nyomtatási sebesség elég lassú ahhoz, hogy a kerületek ne kunkorodjanak fel.\n"
+"Nagy külső kerületsebességnél ez a paraméter lassításkor falhibákat okozhat, mert a nyomtatási sebességek potenciálisan nagy eltérése miatt az extruder nem tud lépést tartani a kért áramlásváltozással.\n"
+"Ezeknek a hibáknak a fő oka valószínűleg a kissé pontatlan PA-hangolás, különösen hosszú PA-simítási idővel kombinálva.\n"
+"\n"
+"Ajánlások a beállítás bekapcsolásakor:\n"
+"1. Csökkentsd a Pressure Advance simítási idejét 0,015–0,02-re, hogy az extruder gyorsan reagáljon a sebességváltozásokra.\n"
+"2. Növeld a minimális nyomtatási sebességeket, hogy korlátozd a lassítás mértékét, és csökkentsd a gyors és lassú szakaszok közti eltérést.\n"
+"3. Ha a hibák továbbra is jelentkeznek, kapcsold be az extrudálási sebesség simítását (ERS) az áramlási átmenetek további simításához.\n"
+"\n"
+"Megjegyzés: ha ez a beállítás be van kapcsolva, a túlnyúló kerületeket túlnyúlásként kezeli, vagyis a túlnyúlási sebesség akkor is érvényesül, ha a túlnyúló kerület egy áthidalás része.\n"
+"Például ha a kerületek 100%-ban túlnyúlnak, és alulról egyetlen fal sem támasztja őket, a 75–87%-os túlnyúlási sebesség érvényesül, az áthidalási sebességgel korlátozva."
 
+# AI Translated
 #, no-c-format, no-boost-format
 msgid ""
 "Speeds for walls that overhang the layer below, by how much of their line width overhangs. The speed blends from the wall speed at 10% to each speed in turn, and reaches each one at the top of its range.\n"
 "Above 87%, the last speed holds while \"Slow down for curled perimeters\" is on. Otherwise the speed blends into the external bridge speed at 100%.\n"
 "A percentage is taken of the outer wall speed for outer walls, and of the inner wall speed for inner walls. 0 keeps the wall speed at that point."
 msgstr ""
+"Sebességek az alattuk lévő réteg fölé túlnyúló falakhoz aszerint, hogy a vonalszélességük mekkora része nyúlik túl. A sebesség 10%-nál a fal sebességéből sorban átmegy az egyes sebességekbe, és mindegyiket a tartománya tetején éri el.\n"
+"87% felett az utolsó sebesség marad érvényben, amíg a „Lassítás felkunkorodó kerületeknél” be van kapcsolva. Egyébként a sebesség 100%-nál átmegy a külső áthidalás sebességébe.\n"
+"A százalék külső falaknál a külső fal sebességére, belső falaknál a belső fal sebességére vonatkozik. 0 esetén az adott pontban a fal sebessége marad."
 
 msgid "mm/s or %"
 msgstr "mm/s vagy %"
 
+# AI Translated
 msgid ""
 "Speed of the externally visible bridge extrusions.\n"
 "\n"
@@ -20671,12 +20959,21 @@ msgid ""
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and \"Max external volumetric speed\"."
 msgstr ""
+"A kívülről látható áthidalási extrudálások sebessége.\n"
+"\n"
+"Emellett ha a Lassítás felkunkorodó kerületeknél ki van kapcsolva, ez lesz a 13 százaléknál kevésbé alátámasztott túlnyúló falak nyomtatási sebessége, akár áthidalás, akár túlnyúlás részei.\n"
+"\n"
+"Az eredő sebességet a filament „Max. volumetrikus sebesség” és „Max. külső volumetrikus sebesség” értéke korlátozza."
 
+# AI Translated
 msgid ""
 "Speed of internal bridges. If the value is expressed as a percentage, it will be calculated based on the bridge_speed. Default value is 150%.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"A belső hidak sebessége. Ha az érték százalékban van megadva, a bridge_speed alapján számolódik. Az alapértelmezett érték 150%.\n"
+"\n"
+"Az eredő sebességet a filament „Max. volumetrikus sebesség” értéke korlátozza."
 
 msgid "This is the distance from the model to the outermost brim line."
 msgstr "A modell és a legkülső peremvonal közötti távolság"
@@ -20773,10 +21070,13 @@ msgstr "Peremek egyesítése"
 msgid "Combine multiple brims into one when they are close to each other. This can improve brim adhesion."
 msgstr "Karimák egybevonása, ha azok közel vannak egymáshoz. Ez javíthatja a perem tapadását."
 
+# AI Translated
 msgid ""
 "Filament to print the brim.\n"
 "\"Default\" prints it with the first filament that prints the object on the first layer."
 msgstr ""
+"A perem nyomtatásához használt filament.\n"
+"Az „Alapértelmezett” azzal az első filamenttel nyomtatja, amely az objektumot az első rétegen nyomtatja."
 
 msgid "Only draw brim over the sharp edges of the model."
 msgstr "Csak a modell éles szélei fölé rajzoljon peremet."
@@ -20796,11 +21096,15 @@ msgstr ""
 msgid "Brim ear detection radius"
 msgstr "Peremfül-észlelési sugár"
 
+# AI Translated
 msgid ""
 "The direction change at a corner is measured over a window of this length along the outline.\n"
 "The window grows while the outline keeps curving, so a rounded corner counts as one corner once its whole turn is seen.\n"
 "0 to measure the angle at every vertex without smoothing."
 msgstr ""
+"A sarkoknál az irányváltozást a körvonal mentén ilyen hosszú ablakon méri.\n"
+"Az ablak addig nő, amíg a körvonal tovább görbül, így egy lekerekített sarok egyetlen saroknak számít, amint a teljes fordulata látható.\n"
+"0 esetén minden csúcspontban simítás nélkül méri a szöget."
 
 # AI Translated
 msgid "Brim ears outer only"
@@ -21240,20 +21544,28 @@ msgstr "A belső tömör kitöltés vonalmintája. Ha a keskeny belső tömör k
 msgid "Line width of outer wall. If expressed as a %, it will be computed over the nozzle diameter."
 msgstr "A külső fal vonalszélessége. Ha százalékban van megadva, a fúvókaátmérő alapján lesz kiszámítva."
 
+# AI Translated
 msgid ""
 "This is the printing speed for the outer walls of parts. These are generally printed slower than inner walls for higher quality.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and \"Max external volumetric speed\"."
 msgstr ""
+"Ez a tárgyak külső falainak nyomtatási sebessége. Ezeket a jobb minőség érdekében általában lassabban nyomtatja, mint a belső falakat.\n"
+"\n"
+"Az eredő sebességet a filament „Max. volumetrikus sebesség” és „Max. külső volumetrikus sebesség” értéke korlátozza."
 
 msgid "Small perimeters"
 msgstr "Kis peremek"
 
+# AI Translated
 msgid ""
 "This separate setting will affect the speed of perimeters having radius <= small_perimeter_threshold (usually holes). If expressed as percentage (for example: 80%) it will be calculated on the outer wall speed setting above.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and, on outer walls, \"Max external volumetric speed\"."
 msgstr ""
+"Ez a külön beállítás a small_perimeter_threshold értéknél nem nagyobb sugarú kerületek (általában lyukak) sebességére hat. Ha százalékban van megadva (például: 80%), a fenti külső fal sebesség beállításból számolódik.\n"
+"\n"
+"Az eredő sebességet a filament „Max. volumetrikus sebesség” értéke, külső falaknál pedig a „Max. külső volumetrikus sebesség” korlátozza."
 
 msgid "Small perimeters threshold"
 msgstr "Kis kerületek küszöbértéke"
@@ -21265,11 +21577,15 @@ msgstr "A kis peremek hosszának küszöbértékét határozza meg. Az alapérte
 msgid "Small support perimeters"
 msgstr "Kis támaszfalak"
 
+# AI Translated
 msgid ""
 "Same as \"Small perimeters\", but for supports. This separate setting will affect the speed of support for areas <= `small_support_perimeter_threshold`. If expressed as a percentage (for example: 80%), it will be calculated on the support or support interface speed setting above.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Ugyanaz, mint a „Kis peremek”, de támaszokhoz. Ez a külön beállítás a `small_support_perimeter_threshold` értéknél nem nagyobb területek támaszsebességére hat. Ha százalékban van megadva (például: 80%), a fenti támasz vagy támasz érintkező felület sebesség beállításból számolódik.\n"
+"\n"
+"Az eredő sebességet a filament „Max. volumetrikus sebesség” értéke korlátozza."
 
 # AI Translated
 msgid "Small support perimeters threshold"
@@ -21279,81 +21595,114 @@ msgstr "Kis támaszfalak küszöbértéke"
 msgid "This sets the threshold for small support perimeter length. The default threshold is 0mm."
 msgstr "Ez állítja be a kis támaszfalak hosszának küszöbértékét. Az alapértelmezett küszöbérték 0 mm."
 
+# AI Translated
 msgid "Volumetric speeds"
-msgstr ""
+msgstr "Volumetrikus sebességek"
 
+# AI Translated
 msgid ""
 "Set the speed of each feature as a volumetric flow (mm³/s) instead of a linear speed (mm/s). Each line is then printed at its feature's flow divided by the line's cross section, so lines of different width or height extrude the same flow. A volumetric speed expressed as a percentage is calculated on the filament's \"Max volumetric speed\", which still limits every speed, as \"Max external volumetric speed\" does for the visible features.\n"
 "\n"
 "Small perimeter, overhang, ironing and travel speeds keep their own settings, applied over the resulting speeds. Calibration prints ignore this option."
 msgstr ""
+"Minden vonaltípus sebességét volumetrikus áramlásként (mm³/s) adja meg lineáris sebesség (mm/s) helyett. Minden vonal ezután a típusa áramlásának és a vonal keresztmetszetének hányadosával nyomtatódik, így a különböző szélességű vagy magasságú vonalak ugyanazt az áramlást extrudálják. A százalékban megadott volumetrikus sebesség a filament „Max. volumetrikus sebesség” értékéből számolódik, amely továbbra is minden sebességet korlátoz, ahogy a „Max. külső volumetrikus sebesség” a látható vonaltípusokat.\n"
+"\n"
+"A kis kerületek, túlnyúlások, vasalás és mozgás sebessége megtartja saját beállításait, amelyek az eredő sebességekre érvényesülnek. A kalibrációs nyomatok figyelmen kívül hagyják ezt a beállítást."
 
+# AI Translated
 msgid ""
 "Volumetric flow of this feature when volumetric speeds are enabled. If expressed as a percentage, it is calculated on the filament's \"Max volumetric speed\".\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Ennek a vonaltípusnak a volumetrikus áramlása, ha a volumetrikus sebességek be vannak kapcsolva. Ha százalékban van megadva, a filament „Max. volumetrikus sebesség” értékéből számolódik.\n"
+"\n"
+"Az eredő sebességet a filament „Max. volumetrikus sebesség” értéke korlátozza."
 
+# AI Translated
 msgid ""
 "Volumetric flow of this feature when volumetric speeds are enabled. If expressed as a percentage, it is calculated on the filament's \"Max volumetric speed\".\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and, on outer walls, \"Max external volumetric speed\"."
 msgstr ""
+"Ennek a vonaltípusnak a volumetrikus áramlása, ha a volumetrikus sebességek be vannak kapcsolva. Ha százalékban van megadva, a filament „Max. volumetrikus sebesség” értékéből számolódik.\n"
+"\n"
+"Az eredő sebességet a filament „Max. volumetrikus sebesség” értéke, külső falaknál pedig a „Max. külső volumetrikus sebesség” korlátozza."
 
+# AI Translated
 msgid ""
 "Volumetric flow of this feature when volumetric speeds are enabled. If expressed as a percentage, it is calculated on the filament's \"Max volumetric speed\".\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and \"Max external volumetric speed\"."
 msgstr ""
+"Ennek a vonaltípusnak a volumetrikus áramlása, ha a volumetrikus sebességek be vannak kapcsolva. Ha százalékban van megadva, a filament „Max. volumetrikus sebesség” értékéből számolódik.\n"
+"\n"
+"Az eredő sebességet a filament „Max. volumetrikus sebesség” és „Max. külső volumetrikus sebesség” értéke korlátozza."
 
+# AI Translated
 msgid ""
 "Volumetric flow of this feature when volumetric speeds are enabled. If expressed as a percentage, it is calculated on the filament's \"Max volumetric speed\".\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and, unless the surface is ironed, \"Max external volumetric speed\"."
 msgstr ""
+"Ennek a vonaltípusnak a volumetrikus áramlása, ha a volumetrikus sebességek be vannak kapcsolva. Ha százalékban van megadva, a filament „Max. volumetrikus sebesség” értékéből számolódik.\n"
+"\n"
+"Az eredő sebességet a filament „Max. volumetrikus sebesség” értéke, és ha a felület nincs vasalva, a „Max. külső volumetrikus sebesség” korlátozza."
 
+# AI Translated
 msgid "First layer volumetric speed"
-msgstr ""
+msgstr "Kezdőréteg volumetrikus sebessége"
 
+# AI Translated
 msgid "mm³/s or %"
-msgstr ""
+msgstr "mm³/s vagy %"
 
 msgid "First layer infill"
 msgstr "Kezdőréteg kitöltése"
 
+# AI Translated
 msgid "First layer infill volumetric speed"
-msgstr ""
+msgstr "Kezdőréteg kitöltésének volumetrikus sebessége"
 
 # AI Translated
 msgid "Outer wall volumetric speed"
 msgstr "Külső fal volumetrikus sebessége"
 
+# AI Translated
 msgid "Inner wall volumetric speed"
-msgstr ""
+msgstr "Belső fal volumetrikus sebessége"
 
+# AI Translated
 msgid "Sparse infill volumetric speed"
-msgstr ""
+msgstr "Kitöltés volumetrikus sebessége"
 
+# AI Translated
 msgid "Internal solid infill volumetric speed"
-msgstr ""
+msgstr "Belső szilárd kitöltés volumetrikus sebessége"
 
+# AI Translated
 msgid "Top surface volumetric speed"
-msgstr ""
+msgstr "Felső felület volumetrikus sebessége"
 
+# AI Translated
 msgid "Gap infill volumetric speed"
-msgstr ""
+msgstr "Hézagok kitöltésének volumetrikus sebessége"
 
+# AI Translated
 msgid "Support volumetric speed"
-msgstr ""
+msgstr "Támasz volumetrikus sebessége"
 
+# AI Translated
 msgid "Support interface volumetric speed"
-msgstr ""
+msgstr "Támasz érintkező felület volumetrikus sebessége"
 
+# AI Translated
 msgid "External bridge volumetric speed"
-msgstr ""
+msgstr "Külső áthidalás volumetrikus sebessége"
 
+# AI Translated
 msgid "Internal bridge volumetric speed"
-msgstr ""
+msgstr "Belső híd volumetrikus sebessége"
 
 msgid "Walls printing order"
 msgstr "Falak nyomtatási sorrendje"
@@ -21693,14 +22042,19 @@ msgstr "A filament öblítésekor használt volumetrikus sebesség. A 0 a maxim�
 msgid "This setting is the volume of filament that can be melted and extruded per second. Printing speed is limited by max volumetric speed, in case of too high and unreasonable speed setting. This value cannot be zero."
 msgstr "Ezzel a beállítással adhatod meg a másodpercenként megolvasztható és extrudálható maximális filamentmennyiséget. A nyomtatási sebességet a maximális térfogatsebesség korlátozhatja, túl magas és ésszerűtlen sebesség esetén. Ez az érték nem lehet 0."
 
+# AI Translated
 msgid "Max external volumetric speed"
-msgstr ""
+msgstr "Max. külső volumetrikus sebesség"
 
+# AI Translated
 msgid ""
 "Lower volumetric speed limit for the visible external features: outer walls, external bridges and overhang walls, and top surfaces that are not ironed. It applies on top of the max volumetric speed. 0 means no extra limit.\n"
 "\n"
 "Set it to the highest flow at which this material still prints glossy, to keep the surface finish while the rest of the print runs at the max volumetric speed."
 msgstr ""
+"Alacsonyabb volumetrikus sebességkorlát a látható külső vonaltípusokhoz: külső falak, külső áthidalások és túlnyúló falak, valamint a nem vasalt felső felületek. A max. volumetrikus sebesség mellett érvényesül. 0 esetén nincs további korlát.\n"
+"\n"
+"Állítsd arra a legnagyobb áramlásra, amelynél ez az anyag még fényesen nyomtat, így megmarad a felület minősége, miközben a nyomat többi része a max. volumetrikus sebességgel készül."
 
 msgid "Filament load time"
 msgstr "Filament betöltési idő"
@@ -22036,11 +22390,13 @@ msgstr "A filament ára, kizárólag statisztikai célokra."
 msgid "money/kg"
 msgstr "pénz/kg"
 
+# AI Translated
 msgid "Filament left on spool"
-msgstr ""
+msgstr "A tekercsen maradt filament"
 
+# AI Translated
 msgid "Weight of filament still on the spool. After slicing, APslicer warns you if the print needs more. 0 = unknown."
-msgstr ""
+msgstr "A tekercsen még meglévő filament tömege. Szeletelés után az APslicer figyelmeztet, ha a nyomtatáshoz több kell. 0 = ismeretlen."
 
 msgid "Vendor of filament. For show only."
 msgstr "Filamentgyártó."
@@ -22115,21 +22471,29 @@ msgstr "Többvonalas kitöltés"
 msgid "Using multiple lines for the infill pattern, if supported by infill pattern."
 msgstr "Több vonal használata a kitöltési mintához, ha azt a kitöltési minta támogatja."
 
+# AI Translated
 msgid "Sparse infill strategy"
-msgstr ""
+msgstr "Kitöltési stratégia"
 
+# AI Translated
 msgid ""
 "How the lines of the Grid, Triangles, Tri-hexagon, Cubic, Quarter Cubic, Adaptive Cubic and Support Cubic patterns meet.\n"
 " - Default: crossing with a single line, non-crossing with multiline infill.\n"
 " - Crossing: the lines run straight across each other. With multiline infill, the lines of two walls overlap where they cross.\n"
 " - Non-crossing: the lines turn back where they meet instead of crossing, so the walls touch without overlapping."
 msgstr ""
+"Hogyan találkoznak a Rács, Háromszögek, Háromszögletű, Kockás, Negyed kocka, Adaptív kocka és Támasz kocka mintázatok vonalai.\n"
+" - Alapértelmezett: egyetlen vonalnál keresztező, többvonalas kitöltésnél nem keresztező.\n"
+" - Keresztező: a vonalak egyenesen keresztezik egymást. Többvonalas kitöltésnél két fal vonalai a kereszteződésben átfedik egymást.\n"
+" - Nem keresztező: a vonalak a találkozásnál keresztezés helyett visszafordulnak, így a falak átfedés nélkül érintkeznek."
 
+# AI Translated
 msgid "Crossing"
-msgstr ""
+msgstr "Keresztező"
 
+# AI Translated
 msgid "Non-crossing"
-msgstr ""
+msgstr "Nem keresztező"
 
 # AI Translated
 msgid "Adaptive density (experimental)"
@@ -22368,17 +22732,25 @@ msgstr "Kezdő rétegmagasság"
 msgid "Height of the first layer. Making the first layer height thicker can improve build plate adhesion."
 msgstr "Kezdőréteg magassága. A vastagabb kezdőréteg javíthatja a tárgy asztalhoz való tapadását"
 
+# AI Translated
 msgid ""
 "This is the speed for the walls and brim of the first layer.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and, on outer walls, \"Max external volumetric speed\"."
 msgstr ""
+"Ez a kezdőréteg falainak és peremének sebessége.\n"
+"\n"
+"Az eredő sebességet a filament „Max. volumetrikus sebesség” értéke, külső falaknál pedig a „Max. külső volumetrikus sebesség” korlátozza."
 
+# AI Translated
 msgid ""
 "This is the speed for the first layer except for walls and brim, such as infill, gap fill and support.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Ez a kezdőréteg sebessége a falak és a perem kivételével, például a kitöltésé, a hézagok kitöltéséé és a támaszé.\n"
+"\n"
+"Az eredő sebességet a filament „Max. volumetrikus sebesség” értéke korlátozza."
 
 msgid "First layer travel speed"
 msgstr "Első réteg mozgási sebessége"
@@ -22652,11 +23024,15 @@ msgstr "Rétegek és peremek"
 msgid "Don't print gap fill with a length is smaller than the threshold specified (in mm). This setting applies to top, bottom and solid infill and, if using the classic perimeter generator, to wall gap fill."
 msgstr "Nem nyomtat a megadott küszöbértéknél rövidebb hézagkitöltést. Ez a beállítás a felső, alsó és tömör kitöltésre, valamint klasszikus falgenerátornál a falak közötti hézagkitöltésre vonatkozik."
 
+# AI Translated
 msgid ""
 "This is the speed for gap infill. Gaps usually have irregular line width and should be printed more slowly.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Ez a hézagok kitöltésének sebessége. A hézagok vonalszélessége általában szabálytalan, ezért lassabban kell nyomtatni őket.\n"
+"\n"
+"Az eredő sebességet a filament „Max. volumetrikus sebesség” értéke korlátozza."
 
 msgid "Precise Z height"
 msgstr "Pontos Z-magasság"
@@ -23189,11 +23565,15 @@ msgstr "Felső/alsó tömör kitöltés és fal átfedése"
 msgid "Top solid infill area is enlarged slightly to overlap with wall for better bonding and to minimize the appearance of pinholes where the top infill meets the walls. A value of 25-30% is a good starting point, minimizing the appearance of pinholes. The percentage value is relative to the inner wall line width."
 msgstr "A jobb kötés és a felső kitöltés falhoz csatlakozásánál megjelenő apró lyukak csökkentése érdekében kissé megnöveli a felső tömör kitöltés területét, hogy az átfedje a falat. Jó kiindulási érték a 25-30%. A százalékos érték a belső fal vonalszélességéhez viszonyított."
 
+# AI Translated
 msgid ""
 "This is the speed for internal sparse infill.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Ez a belső kitöltés sebessége.\n"
+"\n"
+"Az eredő sebességet a filament „Max. volumetrikus sebesség” értéke korlátozza."
 
 msgid "Inherits profile"
 msgstr "Örököli a profilt"
@@ -23290,11 +23670,15 @@ msgstr "A vasaláshoz használt vonalak közötti távolság."
 msgid "The distance to keep from the edges. A value of 0 sets this to half of the nozzle diameter."
 msgstr "Az élektől tartandó távolság. A 0 érték ezt a fúvókaátmérő felére állítja."
 
+# AI Translated
 msgid ""
 "This is the print speed for ironing lines.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Ez a vasalási vonalak nyomtatási sebessége.\n"
+"\n"
+"Az eredő sebességet a filament „Max. volumetrikus sebesség” értéke korlátozza."
 
 msgid "Ironing angle offset"
 msgstr "Vasalási szögeltolás"
@@ -23908,11 +24292,15 @@ msgstr ""
 msgid "Line width of inner wall. If expressed as a %, it will be computed over the nozzle diameter."
 msgstr "A belső fal vonalszélessége. Ha százalékban van megadva, a fúvókaátmérő alapján lesz kiszámítva."
 
+# AI Translated
 msgid ""
 "This is the speed for inner walls.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Ez a belső falak sebessége.\n"
+"\n"
+"Az eredő sebességet a filament „Max. volumetrikus sebesség” értéke korlátozza."
 
 msgid "This is the number of walls per layer."
 msgstr "Ez a falak száma rétegenként."
@@ -24393,14 +24781,19 @@ msgstr ""
 "\n"
 "Ez hasznos Külső/Belső vagy Belső/Külső/Belső falnyomtatási sorrendnél, mivel ezekben a módokban nagyobb az esélye annak, hogy egy külső kerület közvetlenül egy visszatöltési mozdulat után nyomtatódik."
 
+# AI Translated
 msgid "Retract after outer wall"
-msgstr ""
+msgstr "Visszahúzás a külső fal után"
 
+# AI Translated
 msgid ""
 "Always retract when the nozzle leaves an outer wall, even if the travel is shorter than the travel distance threshold.\n"
 "\n"
 "Without a retraction, a very short travel, for example to gap infill inside a thin wall, can drag the end of the outer wall inward and leave a visible dent at the seam."
 msgstr ""
+"Mindig húzzon vissza, amikor a fúvóka elhagy egy külső falat, még ha a mozgás rövidebb is a mozgás távolságának küszöbértékénél.\n"
+"\n"
+"Visszahúzás nélkül egy nagyon rövid mozgás, például egy vékony falon belüli hézagkitöltéshez, befelé húzhatja a külső fal végét, és látható horpadást hagyhat a varratnál."
 
 msgid "Wipe speed"
 msgstr "Törlés sebessége"
@@ -24518,14 +24911,19 @@ msgstr ""
 msgid "Line width of internal solid infill. If expressed as a %, it will be computed over the nozzle diameter."
 msgstr "A belső tömör kitöltés vonalszélessége. Ha százalékban van megadva, a fúvókaátmérő alapján lesz kiszámítva."
 
+# AI Translated
 msgid ""
 "This is the speed for internal solid infill, not including the top or bottom surface.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Ez a belső szilárd kitöltés sebessége, a felső és alsó felület nélkül.\n"
+"\n"
+"Az eredő sebességet a filament „Max. volumetrikus sebesség” értéke korlátozza."
 
+# AI Translated
 msgid "This enables spiraling, which smooths out the Z moves of the outer contour and turns a solid model into a single walled print with solid bottom layers. The final generated model has no seam. Global Spiral vase overrides height-range spiral modifiers."
-msgstr ""
+msgstr "Bekapcsolja a spirális nyomtatást, amely kisimítja a külső kontúr Z-mozgásait, és a tömör modellt egyfalú nyomattá alakítja tömör alsó rétegekkel. A kész modellen nincs varrat. A globális Spirál (váza) felülírja a magasságtartomány spirálmódosítóit."
 
 msgid ""
 "If smooth or traditional mode is selected, a timelapse video will be generated for each print. After each layer is printed, a snapshot is taken with the chamber camera. All of these snapshots are composed into a timelapse video when printing completes.\n"
@@ -24626,11 +25024,13 @@ msgstr "Szerszámok portálonként"
 msgid "Number of independent toolheads per gantry along X. 2 for IDEX-style."
 msgstr "A független szerszámfejek száma portálonként az X tengely mentén. IDEX típusnál 2."
 
+# AI Translated
 msgid "Tool 1 Position"
-msgstr ""
+msgstr "1. szerszám helyzete"
 
+# AI Translated
 msgid "Physical position on the bed where tool T1 is located. Determines how tool indices map to bed zones. For single-gantry setups (IDEX) only left/right matters; for dual-gantry setups (IQEX) all four corners are selectable (front = lower Y / near the operator, rear = higher Y / back of machine)."
-msgstr ""
+msgstr "Az asztalon az a fizikai hely, ahol a T1 szerszám található. Meghatározza, hogyan rendelődnek a szerszámindexek az asztal zónáihoz. Egyportálos kialakításnál (IDEX) csak a bal/jobb számít; kétportálos kialakításnál (IQEX) mind a négy sarok választható (elöl = kisebb Y / a kezelő felé, hátul = nagyobb Y / a gép hátulja)."
 
 # AI Translated
 msgid "Nozzle Clearance X"
@@ -25014,11 +25414,15 @@ msgstr "Alső érintkező réteg térköz"
 msgid "This is the spacing of bottom interface lines. 0 means solid interface."
 msgstr "Az alsó érintkező réteg vonalai közötti távolság. A nulla tömör érintkező réteget jelent"
 
+# AI Translated
 msgid ""
 "This is the speed for support interfaces.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Ez a támasz érintkező felületek sebessége.\n"
+"\n"
+"Az eredő sebességet a filament „Max. volumetrikus sebesség” értéke korlátozza."
 
 msgid "Base pattern"
 msgstr "Alap mintázata"
@@ -25063,11 +25467,15 @@ msgstr "Normál támasz kibővítése"
 msgid "Expand (+) or shrink (-) the horizontal span of normal support."
 msgstr "Megnöveli (+) vagy összehúzza (-) a normál támaszt vízszintes irányban"
 
+# AI Translated
 msgid ""
 "This is the speed for support.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Ez a támasz sebessége.\n"
+"\n"
+"Az eredő sebességet a filament „Max. volumetrikus sebesség” értéke korlátozza."
 
 msgid ""
 "Style and shape of the support.\n"
@@ -25441,11 +25849,15 @@ msgstr "Az APslicer akkor illeszti be ezt a G-code-ot, amikor megváltozik az ak
 msgid "Line width for top surfaces. If expressed as a %, it will be computed over the nozzle diameter."
 msgstr "A felső felületek vonalszélessége. Ha %-ban van megadva, a rendszer a fúvóka átmérője alapján számítja ki."
 
+# AI Translated
 msgid ""
 "This is the speed for solid top surface infill.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and, unless the surface is ironed, \"Max external volumetric speed\"."
 msgstr ""
+"Ez a felső felület szilárd kitöltésének sebessége.\n"
+"\n"
+"Az eredő sebességet a filament „Max. volumetrikus sebesség” értéke, és ha a felület nincs vasalva, a „Max. külső volumetrikus sebesség” korlátozza."
 
 msgid "Top shell layers"
 msgstr "Felső héj rétegek"
@@ -26270,44 +26682,57 @@ msgstr "Adatkönyvtár"
 msgid "Load and store settings at the given directory. This is useful for maintaining different profiles or including configurations from a network storage."
 msgstr "A beállítások betöltése és tárolása a megadott könyvtárban. Ez hasznos a különböző profilok karbantartásához vagy a hálózaton tárolt konfigurációk beviteléhez."
 
+# AI Translated
 msgid "Start the MCP server for AI agents on 127.0.0.1 for this run, whatever the preference says."
-msgstr ""
+msgstr "Erre a futtatásra elindítja az MI-ügynököknek szóló MCP-kiszolgálót a 127.0.0.1 címen, a beállítástól függetlenül."
 
+# AI Translated
 msgid "MCP server port"
-msgstr ""
+msgstr "MCP-kiszolgáló portja"
 
+# AI Translated
 msgid "Start the MCP server for this run on this port, as --mcp does. 0 takes the port from the preference, or 13619."
-msgstr ""
+msgstr "Erre a futtatásra ezen a porton indítja el az MCP-kiszolgálót, ahogy a --mcp. 0 esetén a portot a beállításból veszi, vagy 13619."
 
+# AI Translated
 msgid "MCP stdio bridge"
-msgstr ""
+msgstr "MCP stdio híd"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Act as an MCP server on standard input and output for clients that cannot use HTTP, forwarding to the running OrcaSlicer (started with --mcp when none answers)."
-msgstr "Act as an MCP server on standard input and output for clients that cannot use HTTP, forwarding to the running APslicer (started with --mcp when none answers)."
+msgstr "MCP-kiszolgálóként működik a szabványos bemeneten és kimeneten azoknak a klienseknek, amelyek nem tudnak HTTP-t használni, és a futó APslicerhez továbbít (amelyet a --mcp kapcsolóval indít, ha egyik sem válaszol)."
 
+# AI Translated
 msgid "Run a replay or script"
-msgstr ""
+msgstr "Visszajátszás vagy szkript futtatása"
 
+# AI Translated
 msgid "Run a replay (.json) or a Python script (.py) once the GUI is ready, then exit: 0 when it passed or finished, 1 when a step failed or the script did not finish, 2 when the file is invalid or cannot be read."
-msgstr ""
+msgstr "Amint a grafikus felület készen áll, lefuttat egy visszajátszást (.json) vagy Python-szkriptet (.py), majd kilép: 0, ha sikeres volt vagy befejeződött, 1, ha egy lépés sikertelen volt vagy a szkript nem fejeződött be, 2, ha a fájl érvénytelen vagy nem olvasható."
 
+# AI Translated
 msgid "Unrestricted Python scripts"
-msgstr ""
+msgstr "Korlátlan Python-szkriptek"
 
+# AI Translated
 msgid "Let Python scripts bypass the permission checks for this run, whatever the preference says."
-msgstr ""
+msgstr "Erre a futtatásra engedi, hogy a Python-szkriptek megkerüljék az engedélyellenőrzéseket, a beállítástól függetlenül."
 
+# AI Translated
 msgid "Design tab"
-msgstr ""
+msgstr "Tervezés lap"
 
+# AI Translated
 msgid "Show the Design tab and offer its commands for this run, whatever the CAD feature preference says."
-msgstr ""
+msgstr "Erre a futtatásra megjeleníti a Tervezés lapot és felkínálja a parancsait, a CAD funkció beállításától függetlenül."
 
 msgid "Output directory"
 msgstr "Kimeneti mappa"
 
+# AI Translated
 msgid "This is the output directory for exported files. With --run, it is where the run's files go: a replay's result.json and screenshots, and the files saved without a path."
-msgstr ""
+msgstr "Ez az exportált fájlok kimeneti mappája. A --run kapcsolóval ide kerülnek a futtatás fájljai: a visszajátszás result.json fájlja és képernyőképei, valamint az elérési út nélkül mentett fájlok."
 
 # AI Translated
 msgid "Export statistics"
@@ -27428,10 +27853,11 @@ msgstr ""
 "Lehetséges értékek:\n"
 "[\"Perimeter\", \"ExternalPerimeter\", \"OverhangPerimeter\", \"InternalInfill\", \"SolidInfill\", \"TopSolidInfill\", \"BottomSurface\", \"BridgeInfill\", \"GapFill\", \"Ironing\", \"Skirt\", \"Brim\", \"SupportMaterial\", \"SupportMaterialInterface\", \"SupportTransition\", \"WipeTower\", \"Mixed\"]"
 
+# AI Translated
 #. TRN %1% is the filament slot number, %2% the variant the printer requires, %3% the variant whose values are published.
 #, boost-format
 msgid "Slot %1%: the printer needs the \"%2%\" variant, which the filament does not define. Publishing the values printed with \"%3%\"."
-msgstr ""
+msgstr "%1%. férőhely: a nyomtatónak a(z) \"%2%\" változat kell, amelyet a filament nem határoz meg. A(z) \"%3%\" változattal nyomtatott értékek kerülnek közzétételre."
 
 msgid "Error in zip archive"
 msgstr "Hiba a zip fájlban"
@@ -28456,13 +28882,15 @@ msgstr ""
 "Ha a méretezési opció be van kapcsolva (ajánlott), a modell dinamikusan átméreteződik az aktuális fúvókaátmérőhöz és egy megfelelő rétegmagassághoz, így a teszt pontos és jól leolvasható lesz.\n"
 "Csak akkor kapcsold ki a méretezést, ha a referenciamodellt pontosan az eredeti formájában szeretnéd kinyomtatni."
 
+# AI Translated
 msgid "Filament: "
-msgstr ""
+msgstr "Filament: "
 
+# AI Translated
 #. TRN %1% is a filament preset name, %2% the number of the extruder that prints it.
 #, boost-format
 msgid "%1% (Extruder %2%)"
-msgstr ""
+msgstr "%1% (%2%. extruder)"
 
 msgid "PA Calibration"
 msgstr "PA kalibrálás"
@@ -28873,8 +29301,9 @@ msgstr "Timelapse"
 msgid "Enable IFS"
 msgstr "IFS engedélyezése"
 
+# AI Translated
 msgid "Flow calibration"
-msgstr ""
+msgstr "Anyagáramlás kalibrálása"
 
 # AI Translated
 #, c-format, boost-format
@@ -29654,8 +30083,9 @@ msgstr "Nem található érvényes munkamenet. Folytatod a bejelentkezést a 3DP
 msgid "Success!"
 msgstr "Sikerült!"
 
+# AI Translated
 msgid "Tip: a printer that has just been switched on can take up to a minute to answer. Wait a little and test again. The computer and the printer must be on the same network (box or router); one can be on a cable and the other on Wi-Fi."
-msgstr ""
+msgstr "Tipp: egy éppen bekapcsolt nyomtatónak akár egy percig is tarthat, mire válaszol. Várj egy kicsit, és teszteld újra. A számítógépnek és a nyomtatónak ugyanazon a hálózaton kell lennie (modem vagy router); az egyik lehet kábelen, a másik Wi-Fi-n."
 
 # AI Translated
 msgid "Generate API Key"
@@ -29672,17 +30102,21 @@ msgstr "API-kulcs létrehozva."
 msgid "Are you sure to log out?"
 msgstr "Biztosan kijelentkezel?"
 
+# AI Translated
 msgid "Wi-Fi IP address"
-msgstr ""
+msgstr "Wi-Fi IP-cím"
 
+# AI Translated
 msgid "Cable (RJ45) IP address"
-msgstr ""
+msgstr "Kábeles (RJ45) IP-cím"
 
+# AI Translated
 msgid "Optional. The address of the printer on its network cable (RJ45). APslicer uses the Wi-Fi address or the cable address, whichever answers, and switches by itself if one stops answering."
-msgstr ""
+msgstr "Nem kötelező. A nyomtató címe a hálózati kábelén (RJ45). Az APslicer a Wi-Fi vagy a kábeles címet használja, amelyik válaszol, és magától vált, ha az egyik nem válaszol többé."
 
+# AI Translated
 msgid "Enter the cable (RJ45) IP address first."
-msgstr ""
+msgstr "Előbb add meg a kábeles (RJ45) IP-címet."
 
 msgid "View print host webui in Device tab"
 msgstr "Nyomtatási gazdagép webes felületének megjelenítése az Eszköz oldalon"
@@ -32967,11 +33401,12 @@ msgstr "A vázlat üres — nincs mit véglegesíteni"
 msgid "Sketch updated"
 msgstr "Vázlat frissítve"
 
+# AI Translated
 #. TRN Design tab status after Confirm on a sketch re-opened for editing. %1% is why the model could
 #. not be rebuilt with the edited sketch, such as a fillet that no longer fits.
 #, boost-format
 msgid "The sketch could not be replaced: %1%"
-msgstr ""
+msgstr "A vázlatot nem sikerült lecserélni: %1%"
 
 # AI Translated
 #, c-format
@@ -33108,10 +33543,11 @@ msgstr[1] "%d szabadságfok"
 msgid "Sketch %d"
 msgstr "Vázlat %d"
 
+# AI Translated
 #. TRN %1% is the name of the sketch being edited, as its Feature tree row shows it.
 #, boost-format
 msgid "Editing: %1%   ·   N = look normal to the plane   ·   Confirm or Cancel in the toolbar"
-msgstr ""
+msgstr "Szerkesztés: %1%   ·   N = merőleges nézet a síkra   ·   Megerősítés vagy Mégse az eszköztáron"
 
 # AI Translated
 #, c-format, boost-format
@@ -33805,8 +34241,9 @@ msgstr "Húzz egy sarkot az átméretezéshez, a közepét a mozgatáshoz  ·  h
 msgid "  ·  Esc goes back to Select"
 msgstr "  ·  Esc: vissza a Kijelöléshez"
 
+# AI Translated
 msgid "  ·  click a constraint badge to select it"
-msgstr ""
+msgstr "  ·  kényszerjelvényre kattintva kijelölheted"
 
 # AI Translated
 #, c-format, boost-format
@@ -34251,10 +34688,11 @@ msgstr "Kényszer"
 msgid "Constraints (%d)"
 msgstr "Kényszerek (%d)"
 
+# AI Translated
 #. TRN Design tab status line. %1% names the selected sketch constraint, e.g. "Horizontal E0·P0 — E0·P1".
 #, boost-format
 msgid "%1% selected — Delete removes it"
-msgstr ""
+msgstr "Kijelölve: %1% – a Delete eltávolítja"
 
 # AI Translated
 msgid "Constraint deleted"
@@ -35070,8 +35508,9 @@ msgstr "Átnevezés…"
 msgid "Select a feature, or a body, to rename it"
 msgstr "Az átnevezéshez jelölj ki egy jellemzőt vagy egy testet"
 
+# AI Translated
 msgid "Give the selected feature, or the selected body, a name you will recognise in its list"
-msgstr ""
+msgstr "Adj a kijelölt jellemzőnek vagy testnek olyan nevet, amelyről felismered a listában"
 
 # AI Translated
 msgctxt "Design"
@@ -35419,145 +35858,180 @@ msgstr "Szög / távolság…"
 msgid "Type the angle between two lines, or the distance between the two picks"
 msgstr "Írd be a két vonal közötti szöget vagy a két kijelölés közötti távolságot"
 
+# AI Translated
 msgctxt "Design"
 msgid "Describe design"
-msgstr ""
+msgstr "Terv leírása"
 
+# AI Translated
 msgctxt "Design"
 msgid "Feature describe"
-msgstr ""
+msgstr "Jellemző leírása"
 
+# AI Translated
 msgctxt "Design"
 msgid "Body describe"
-msgstr ""
+msgstr "Test leírása"
 
+# AI Translated
 msgctxt "Design"
 msgid "Body section"
-msgstr ""
+msgstr "Test metszete"
 
+# AI Translated
 msgctxt "Design"
 msgid "Body compare"
-msgstr ""
+msgstr "Testek összehasonlítása"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch describe"
-msgstr ""
+msgstr "Vázlat leírása"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch validate"
-msgstr ""
+msgstr "Vázlat ellenőrzése"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch list constraints"
-msgstr ""
+msgstr "Vázlat kényszereinek listája"
 
+# AI Translated
 msgctxt "Design"
 msgid "Import step"
-msgstr ""
+msgstr "STEP importálása"
 
+# AI Translated
 msgctxt "Design"
 msgid "Import mesh"
-msgstr ""
+msgstr "Háló importálása"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch blend curve"
-msgstr ""
+msgstr "Vázlat átmeneti görbéje"
 
+# AI Translated
 msgctxt "Design"
 msgid "Set variable"
-msgstr ""
+msgstr "Változó beállítása"
 
+# AI Translated
 msgctxt "Design"
 msgid "Feature set expression"
-msgstr ""
+msgstr "Jellemző kifejezése"
 
+# AI Translated
 msgctxt "Design"
 msgid "Feature move"
-msgstr ""
+msgstr "Jellemző áthelyezése"
 
+# AI Translated
 msgctxt "Design"
 msgid "Feature suppress"
-msgstr ""
+msgstr "Jellemző elnyomása"
 
+# AI Translated
 msgctxt "Design"
 msgid "Feature rename"
-msgstr ""
+msgstr "Jellemző átnevezése"
 
+# AI Translated
 msgctxt "Design"
 msgid "Body set"
-msgstr ""
+msgstr "Test beállítása"
 
+# AI Translated
 msgctxt "Design"
 msgid "Commit to plate"
-msgstr ""
+msgstr "Tálcára küldés"
 
+# AI Translated
 msgctxt "Design"
 msgid "New design"
-msgstr ""
+msgstr "Új terv"
 
+# AI Translated
 msgctxt "Design"
 msgid "Export step"
-msgstr ""
+msgstr "STEP exportálása"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch finish"
-msgstr ""
+msgstr "Vázlat befejezése"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch cancel"
-msgstr ""
+msgstr "Vázlat elvetése"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch edit"
-msgstr ""
+msgstr "Vázlat szerkesztése"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch draw"
-msgstr ""
+msgstr "Rajzolás vázlatban"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch select"
-msgstr ""
+msgstr "Kijelölés vázlatban"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch repair"
-msgstr ""
+msgstr "Vázlat javítása"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch set value"
-msgstr ""
+msgstr "Érték beállítása vázlatban"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch transform"
-msgstr ""
+msgstr "Vázlat transzformálása"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch pattern"
-msgstr ""
+msgstr "Sokszorozás vázlatban"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch delete constraint"
-msgstr ""
+msgstr "Vázlatkényszer törlése"
 
+# AI Translated
 msgctxt "Design"
 msgid "Align types"
-msgstr ""
+msgstr "Igazítási típusok"
 
+# AI Translated
 msgctxt "Design"
 msgid "Select geometry"
-msgstr ""
+msgstr "Geometria kijelölése"
 
+# AI Translated
 msgctxt "Design"
 msgid "Confirm tool"
-msgstr ""
+msgstr "Eszköz megerősítése"
 
+# AI Translated
 msgctxt "Design"
 msgid "Cancel tool"
-msgstr ""
+msgstr "Eszköz elvetése"
 
+# AI Translated
 msgctxt "Design"
 msgid "Place body"
-msgstr ""
+msgstr "Test elhelyezése"
 
 # AI Translated
 msgid "Type the text to insert"
@@ -35995,8 +36469,9 @@ msgstr "mindkét végén hengeres lap szükséges — a(z) %1% csatlakozó sík 
 msgid "needs a cylindrical face at both ends — connector %1% is on a curved face"
 msgstr "mindkét végén hengeres lap szükséges — a(z) %1% csatlakozó íves lapon van"
 
+# AI Translated
 msgid "A picked face or edge is no longer on the model — pick it again"
-msgstr ""
+msgstr "A kijelölt felület vagy él már nincs a modellen – jelöld ki újra"
 
 # AI Translated
 msgid "An angled plane needs an edge to tilt about — pick Edge A"
@@ -36689,8 +37164,9 @@ msgstr "Normál mód javaslatai"
 msgid "Target Color"
 msgstr "Célszín"
 
+# AI Translated
 msgid "Matching Color"
-msgstr ""
+msgstr "Egyező szín"
 
 # AI Translated
 msgid "Select Color Decomposition"
@@ -36817,12 +37293,14 @@ msgstr "Színátmenet vége"
 msgid "Gradient color"
 msgstr "Színátmenet színe"
 
+# AI Translated
 #. TRN: Co-extruded filament has two or more solid colors side by side along its length (e.g. dual color silk).
 msgid "Add co-extruded color"
-msgstr ""
+msgstr "Koextrudált szín hozzáadása"
 
+# AI Translated
 msgid "Co-extruded color"
-msgstr ""
+msgstr "Koextrudált szín"
 
 # AI Translated
 msgid "Add color"
@@ -40112,15 +40590,17 @@ msgstr "Kattints az arány szerkesztéséhez"
 msgid "Effect Preview"
 msgstr "Hatás előnézete"
 
+# AI Translated
 msgid "Mixed Materials"
-msgstr ""
+msgstr "Kevert anyagok"
 
 # AI Translated
 msgid "Remove the third material"
 msgstr "A harmadik anyag eltávolítása"
 
+# AI Translated
 msgid "Add material"
-msgstr ""
+msgstr "Anyag hozzáadása"
 
 # AI Translated
 msgid "Gradient Effect"
@@ -40130,8 +40610,9 @@ msgstr "Színátmenet-hatás"
 msgid "Enable per-part gradient effect"
 msgstr "Tárgyankénti színátmenet-hatás engedélyezése"
 
+# AI Translated
 msgid "Recommendations"
-msgstr ""
+msgstr "Ajánlások"
 
 # AI Translated
 msgid "-- Select --"
@@ -40627,44 +41108,56 @@ msgctxt "Permission category"
 msgid "Events"
 msgstr "Események"
 
+# AI Translated
 msgid "Enter an absolute path on this computer. Add /* at the end to include the folder and everything below it; no other wildcard is accepted. A read/write grant can create files through open(), but does not cover create or delete events such as os.mkdir and os.remove."
-msgstr ""
+msgstr "Adj meg egy abszolút elérési utat ezen a számítógépen. A végére írt /* a mappát és minden alatta lévőt is magában foglal; más helyettesítő karakter nem elfogadott. Az olvasási/írási engedély lehetővé teszi fájlok létrehozását az open() segítségével, de nem fedi le az olyan létrehozási vagy törlési eseményeket, mint az os.mkdir és az os.remove."
 
+# AI Translated
 msgctxt "Permission access"
 msgid "Create"
-msgstr ""
+msgstr "Létrehozás"
 
+# AI Translated
 msgctxt "Permission access"
 msgid "Delete"
-msgstr ""
+msgstr "Törlés"
 
+# AI Translated
 msgid "File system: Create"
-msgstr ""
+msgstr "Fájlrendszer: létrehozás"
 
+# AI Translated
 msgid "File system: Delete"
-msgstr ""
+msgstr "Fájlrendszer: törlés"
 
+# AI Translated
 msgid "Choose none, selected folders, or all folders. Enter an absolute folder path to allow operations directly inside it, or add /* to include all nested folders. No other wildcard is accepted. Delete access allows deleting files and folders inside the granted scope; deleting the granted folder itself requires access to its parent. Some folders are allowed automatically, while protected paths remain blocked. Other operations may require approval. A background operation needing approval is denied first; after approval, a retry may succeed."
-msgstr ""
+msgstr "Válassz: egyik sem, kijelölt mappák vagy minden mappa. Adj meg egy abszolút mappautat, hogy közvetlenül abban engedélyezd a műveleteket, vagy írd hozzá a /* jelet az összes almappa bevonásához. Más helyettesítő karakter nem elfogadott. A törlési hozzáférés lehetővé teszi fájlok és mappák törlését a megadott körön belül; magának a megadott mappának a törléséhez a szülőmappájához kell hozzáférés. Egyes mappák automatikusan engedélyezettek, a védett utak viszont tiltva maradnak. Más műveletekhez jóváhagyás kellhet. A jóváhagyást igénylő háttérműveletet először elutasítja; jóváhagyás után az újrapróbálkozás sikerülhet."
 
+# AI Translated
 msgctxt "Permission access"
 msgid "None"
-msgstr ""
+msgstr "Nincs"
 
+# AI Translated
 msgid "Selected folders"
-msgstr ""
+msgstr "Kijelölt mappák"
 
+# AI Translated
 msgid "All folders"
-msgstr ""
+msgstr "Minden mappa"
 
+# AI Translated
 msgid "Absolute folder path"
-msgstr ""
+msgstr "Abszolút mappaútvonal"
 
+# AI Translated
 msgid "Add a folder to save selected-folder access. No selected folders are saved until you add one."
-msgstr ""
+msgstr "Adj hozzá egy mappát a kijelölt mappákhoz való hozzáférés mentéséhez. Amíg nem adsz hozzá egyet, egyetlen kijelölt mappa sem mentődik."
 
+# AI Translated
 msgid "The wildcard is ignored when combined with folder paths. Remove it or choose all folders."
-msgstr ""
+msgstr "A helyettesítő karaktert mappautakkal együtt figyelmen kívül hagyja. Távolítsd el, vagy válaszd a minden mappát."
 
 # AI Translated
 msgid "C:\\path\\to\\directory\\*"
@@ -40678,22 +41171,28 @@ msgstr "/path/to/directory/*"
 msgid "Enter a full http:// or https:// URL; only its scheme and host are saved, so the grant covers every port, path, and query on that host. A network socket grant also accepts a bare host name or IP address, with or without a port, and covers every port on that host. Other schemes are not accepted. Grants in either list are checked for HTTP and socket access."
 msgstr "Adj meg egy teljes http:// vagy https:// URL-t; a program csak a sémát és a gazdagépet menti el, így az engedély az adott gazdagép minden portjára, elérési útjára és lekérdezésére kiterjed. A hálózati socket-engedély önálló gazdagépnevet vagy IP-címet is elfogad, porttal vagy anélkül, és az adott gazdagép minden portjára kiterjed. Más sémák nem fogadhatók el. Mindkét lista engedélyeit a program a HTTP- és a socket-hozzáférésnél is ellenőrzi."
 
+# AI Translated
 msgid "Executable grants cover all arguments. CommandLine: entries cover only the exact command line."
-msgstr ""
+msgstr "A futtatható fájlra adott engedélyek minden argumentumot lefednek. A CommandLine: bejegyzések csak a pontos parancssort fedik le."
 
+# AI Translated
 msgid "Executable or command name"
-msgstr ""
+msgstr "Futtatható fájl vagy parancsnév"
 
 # AI Translated
 msgid "Allow this plugin to create threads."
 msgstr "Engedélyezd, hogy ez a bővítmény szálakat hozzon létre."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #. TRN The name of a plugin permission: calling OrcaSlicer's tools, the commands AI agents call (MCP tools).
 msgid "OrcaSlicer tools"
-msgstr "APslicer tools"
+msgstr "APslicer-eszközök"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Allow this plugin to call OrcaSlicer's tools, as AI agents do: change your project, presets and files, run post-processing scripts, and answer dialogs, permission requests included."
-msgstr "Allow this plugin to call APslicer's tools, as AI agents do: change your project, presets and files, run post-processing scripts, and answer dialogs, permission requests included."
+msgstr "Engedélyezd, hogy ez a bővítmény meghívja az APslicer eszközeit, ahogy az MI-ügynökök: módosíthatja a projektedet, beállításaidat és fájljaidat, utófeldolgozó szkripteket futtathat, és válaszolhat a párbeszédablakokra, az engedélykérésekre is."
 
 # AI Translated
 msgid "Enter a category and event separated by a colon, such as Socket:socket.__new__."
@@ -40803,20 +41302,23 @@ msgstr "Hozzáadás"
 msgid "Add value to %s"
 msgstr "Érték hozzáadása ehhez: %s"
 
+# AI Translated
 #. TRN %s is the original permission value that was removed outside this dialog.
 #, c-format, boost-format
 msgid "The original value is no longer granted: %s. Add the edited value or discard it."
-msgstr ""
+msgstr "Az eredeti érték már nincs engedélyezve: %s. Add hozzá a módosított értéket, vagy vesd el."
 
+# AI Translated
 #. TRN %s is the original permission value before the user's unsaved edit.
 #, c-format, boost-format
 msgid "Unsaved edit of: %s"
-msgstr ""
+msgstr "Nem mentett szerkesztés: %s"
 
+# AI Translated
 #. TRN %s is the original permission value whose unsaved edit will be discarded.
 #, c-format, boost-format
 msgid "Discard edit of %s"
-msgstr ""
+msgstr "%s szerkesztésének elvetése"
 
 # AI Translated
 msgctxt "Permission value"
@@ -40937,6 +41439,8 @@ msgstr "Hiányzó bővítmények"
 msgid "Refreshing plugins data"
 msgstr "Bővítményadatok frissítése"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #, c-format, boost-format
 msgid ""
 "Enable full access for \"%s\"?\n"
@@ -40945,29 +41449,37 @@ msgid ""
 "\n"
 "Only enable this for a plugin you trust."
 msgstr ""
-"Enable full access for \"%s\"?\n"
+"Engedélyezed a teljes hozzáférést a(z) \"%s\" számára?\n"
 "\n"
-"Full access turns off permission auditing for this plugin: its file system, network, process, thread, event and APslicer tools permissions are no longer checked. The plugin can read and write most files your user account can access, including startup scripts, SSH keys and a writable APslicer installation. Modifying startup or application files can let code run outside these checks. Direct Python access to APslicer's configuration, secret, certificate and install-state paths stays blocked, but subprocesses are not restricted. Full access is not a sandbox.\n"
+"A teljes hozzáférés kikapcsolja a bővítmény engedélyeinek ellenőrzését: a fájlrendszerre, hálózatra, folyamatokra, szálakra, eseményekre és az APslicer eszközeire vonatkozó engedélyeit többé nem ellenőrzi. A bővítmény olvashatja és írhatja a felhasználói fiókod által elérhető legtöbb fájlt, beleértve az indítási szkripteket, az SSH-kulcsokat és egy írható APslicer-telepítést. Az indítási vagy alkalmazásfájlok módosítása lehetővé teheti, hogy kód fusson ezeken az ellenőrzéseken kívül. Az APslicer konfigurációs, titkos, tanúsítvány- és telepítésiállapot-útvonalaihoz való közvetlen Python-hozzáférés tiltva marad, de az alfolyamatok nincsenek korlátozva. A teljes hozzáférés nem sandbox.\n"
 "\n"
-"Only enable this for a plugin you trust."
+"Csak megbízható bővítménynek engedélyezd."
 
 # AI Translated
 msgid "Invalid permission save request."
 msgstr "Érvénytelen engedélymentési kérés."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Allow \"%s\" to delete entries in all folders?\n"
 "\n"
 "This includes deleting existing files and folders accessible to your account. Protected paths remain blocked. Only allow this for a plugin you trust."
 msgstr ""
+"Engedélyezed, hogy a(z) \"%s\" minden mappában töröljön bejegyzéseket?\n"
+"\n"
+"Ez a fiókod számára elérhető meglévő fájlok és mappák törlését is jelenti. A védett utak tiltva maradnak. Csak megbízható bővítménynek engedélyezd."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Allow \"%s\" to create entries in all folders?\n"
 "\n"
 "This includes creating files and folders accessible to your account. Protected paths remain blocked. Only allow this for a plugin you trust."
 msgstr ""
+"Engedélyezed, hogy a(z) \"%s\" minden mappában hozzon létre bejegyzéseket?\n"
+"\n"
+"Ez a fiókod számára elérhető fájlok és mappák létrehozását jelenti. A védett utak tiltva maradnak. Csak megbízható bővítménynek engedélyezd."
 
 # AI Translated
 msgid "Failed to save permissions."
@@ -40978,19 +41490,27 @@ msgstr "Nem sikerült menteni az engedélyeket."
 msgid "Cannot save \"%1%\": %2%"
 msgstr "A(z) \"%1%\" nem menthető: %2%"
 
+# AI Translated
 #, boost-format
 msgid ""
 "Allow \"%1%\" to delete entries throughout \"%2%\"?\n"
 "\n"
 "This covers the entire filesystem, drive, or network share named by this path, including existing files and folders in nested folders. Protected paths remain blocked. Only allow this for a plugin you trust."
 msgstr ""
+"Engedélyezed, hogy a(z) \"%1%\" a teljes \"%2%\" helyen töröljön bejegyzéseket?\n"
+"\n"
+"Ez az útvonal által megnevezett teljes fájlrendszerre, meghajtóra vagy hálózati megosztásra vonatkozik, beleértve az almappákban lévő meglévő fájlokat és mappákat is. A védett utak tiltva maradnak. Csak megbízható bővítménynek engedélyezd."
 
+# AI Translated
 #, boost-format
 msgid ""
 "Allow \"%1%\" to create entries throughout \"%2%\"?\n"
 "\n"
 "This covers the entire filesystem, drive, or network share named by this path, including nested folders. Protected paths remain blocked. Only allow this for a plugin you trust."
 msgstr ""
+"Engedélyezed, hogy a(z) \"%1%\" a teljes \"%2%\" helyen hozzon létre bejegyzéseket?\n"
+"\n"
+"Ez az útvonal által megnevezett teljes fájlrendszerre, meghajtóra vagy hálózati megosztásra vonatkozik, beleértve az almappákat is. A védett utak tiltva maradnak. Csak megbízható bővítménynek engedélyezd."
 
 # AI Translated
 #, c-format, boost-format
@@ -41145,20 +41665,25 @@ msgstr "Nyomtatókapcsolat"
 msgid "Please set up your printer connection to view the device."
 msgstr "Az eszköz megtekintéséhez állítsd be a nyomtatókapcsolatot."
 
+# AI Translated
 msgid "In the Prepare tab, click the Wi-Fi icon next to your printer."
-msgstr ""
+msgstr "Az Előkészítés lapon kattints a nyomtatód melletti Wi-Fi ikonra."
 
+# AI Translated
 msgid "Enter the printer's IP address: Wi-Fi, cable (RJ45), or both. APslicer uses whichever answers."
-msgstr ""
+msgstr "Add meg a nyomtató IP-címét: Wi-Fi, kábeles (RJ45) vagy mindkettő. Az APslicer azt használja, amelyik válaszol."
 
+# AI Translated
 msgid "The IP address is shown on the printer's screen, in its network or Wi-Fi settings."
-msgstr ""
+msgstr "Az IP-cím a nyomtató kijelzőjén látható, a hálózati vagy Wi-Fi-beállításoknál."
 
+# AI Translated
 msgid "Click OK: this Device tab then shows your printer."
-msgstr ""
+msgstr "Kattints az OK gombra: ez a Nyomtató lap ezután a nyomtatódat mutatja."
 
+# AI Translated
 msgid "A printer that has just been switched on can take up to a minute to answer: wait a little, then click Refresh."
-msgstr ""
+msgstr "Egy éppen bekapcsolt nyomtatónak akár egy percig is tarthat, mire válaszol: várj egy kicsit, majd kattints a Frissítés gombra."
 
 # AI Translated
 msgid "No model information"
@@ -41444,67 +41969,83 @@ msgstr "Nem sikerült beolvasni a textúrafájlt."
 msgid "Projection frame - drag over the model, then Apply"
 msgstr "Vetítési keret - húzd a modell fölé, majd Alkalmaz"
 
+# AI Translated
 msgid "Separator"
-msgstr ""
+msgstr "Elválasztó"
 
+# AI Translated
 msgid "Auto orient"
-msgstr ""
+msgstr "Automatikus tájolás"
 
+# AI Translated
 msgid "Group name"
-msgstr ""
+msgstr "Csoport neve"
 
+# AI Translated
 msgid "Customize Toolbar"
-msgstr ""
+msgstr "Eszköztár testreszabása"
 
+# AI Translated
 msgid "Uncheck an icon to hide it. Select a row and move it to change the order."
-msgstr ""
+msgstr "Egy ikon elrejtéséhez vedd ki a jelölését. A sorrend módosításához jelölj ki egy sort, és mozgasd."
 
+# AI Translated
 msgid "Object tools"
-msgstr ""
+msgstr "Objektumeszközök"
 
+# AI Translated
 msgid "Reset to default"
-msgstr ""
+msgstr "Alapértelmezés visszaállítása"
 
+# AI Translated
 msgctxt "Move a row"
 msgid "Up"
-msgstr ""
+msgstr "Fel"
 
+# AI Translated
 msgctxt "Move a row"
 msgid "Down"
-msgstr ""
+msgstr "Le"
 
+# AI Translated
 msgctxt "Verb"
 msgid "Group"
-msgstr ""
+msgstr "Csoportosítás"
 
+# AI Translated
 msgid "Ungroup"
-msgstr ""
+msgstr "Csoport bontása"
 
+# AI Translated
 #. TRN Tooltip of the Move up button in the Customize Toolbar dialog. %1% is a key chord such as "Alt+Arrow Up".
 #. TRN Tooltip of a row's arrow in the Customize Toolbar dialog. %1% is a key chord such as "Alt+Arrow Up".
 #, boost-format
 msgid "Move up (%1%)"
-msgstr ""
+msgstr "Mozgatás fel (%1%)"
 
+# AI Translated
 #. TRN Tooltip of the Move down button in the Customize Toolbar dialog. %1% is a key chord such as "Alt+Arrow Down".
 #. TRN Tooltip of a row's arrow in the Customize Toolbar dialog. %1% is a key chord such as "Alt+Arrow Down".
 #, boost-format
 msgid "Move down (%1%)"
-msgstr ""
+msgstr "Mozgatás le (%1%)"
 
+# AI Translated
 #. TRN Tooltip of the "Group" button. %1% and %2% are key names such as "Ctrl" and "Shift".
 #, boost-format
 msgid "%1%+click or %2%+click icons of one list to select several, then group them under one toolbar button."
-msgstr ""
+msgstr "%1%+kattintással vagy %2%+kattintással jelölj ki több ikont egy listából, majd csoportosítsd őket egyetlen eszköztárgomb alá."
 
+# AI Translated
 #. TRN Default name of a new toolbar group in the Customize Toolbar dialog. %1% is a number.
 #, boost-format
 msgid "Group %1%"
-msgstr ""
+msgstr "%1%. csoport"
 
+# AI Translated
 #. TRN Shown next to a toolbar icon the current printer or selection leaves off the toolbar.
 msgid "(not on the toolbar right now)"
-msgstr ""
+msgstr "(jelenleg nincs az eszköztáron)"
 
 # AI Translated
 msgid "Moving island  |  release to drop, Esc to cancel"
@@ -41901,19 +42442,27 @@ msgstr "Ne jelenjen meg többé ez a tipp"
 msgid "Tip: You can review and change this plugin's saved permissions in the Plugins dialog, on the Permissions tab."
 msgstr "Tipp: Ennek a bővítménynek a mentett engedélyeit a \"Bővítmények\" párbeszédablak \"Engedélyek\" fülén tekintheted át és módosíthatod."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to create files anywhere on this computer.\n"
 "\n"
 "Paths the host denies stay blocked."
 msgstr ""
+"A(z) \"%s\" bővítmény fájlok létrehozását kéri bárhol ezen a számítógépen.\n"
+"\n"
+"A gazdaalkalmazás által tiltott utak tiltva maradnak."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to delete files anywhere on this computer.\n"
 "\n"
 "Paths the host denies stay blocked."
 msgstr ""
+"A(z) \"%s\" bővítmény fájlok törlését kéri bárhol ezen a számítógépen.\n"
+"\n"
+"A gazdaalkalmazás által tiltott utak tiltva maradnak."
 
 # AI Translated
 #, c-format, boost-format
@@ -41926,6 +42475,7 @@ msgstr ""
 "\n"
 "Ez a művelet nem ad meg olyan célt, amelyet az audit hook meg tudna jeleníteni."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to create files in the following folder:\n"
@@ -41938,8 +42488,17 @@ msgid_plural ""
 "\n"
 "Approval covers creating entries directly inside each listed folder. Only targets ending in /* or \\* also include their folder's subfolders, at any depth. Exact folder targets cover the entries directly inside that folder only. A target that is a filesystem, drive, or network share root, such as /*, C:\\*, or \\\\server\\share\\*, covers that entire filesystem, drive, or network share."
 msgstr[0] ""
+"A(z) \"%s\" bővítmény fájlok létrehozását kéri a következő mappában:\n"
+"%s\n"
+"\n"
+"A jóváhagyás a felsorolt mappán belüli közvetlen bejegyzések létrehozására vonatkozik. A mappa almappáit tetszőleges mélységig csak a /* vagy \\* végű cél foglalja magában. A pontos mappacél csak a közvetlenül abban a mappában lévő bejegyzésekre vonatkozik. Egy fájlrendszer, meghajtó vagy hálózati megosztás gyökerét jelölő cél, például /*, C:\\* vagy \\\\server\\share\\*, a teljes fájlrendszerre, meghajtóra vagy hálózati megosztásra vonatkozik."
 msgstr[1] ""
+"A(z) \"%s\" bővítmény fájlok létrehozását kéri a következő mappákban:\n"
+"%s\n"
+"\n"
+"A jóváhagyás az egyes felsorolt mappákon belüli közvetlen bejegyzések létrehozására vonatkozik. A mappájuk almappáit tetszőleges mélységig csak a /* vagy \\* végű célok foglalják magukban. A pontos mappacélok csak a közvetlenül az adott mappában lévő bejegyzésekre vonatkoznak. Egy fájlrendszer, meghajtó vagy hálózati megosztás gyökerét jelölő cél, például /*, C:\\* vagy \\\\server\\share\\*, a teljes fájlrendszerre, meghajtóra vagy hálózati megosztásra vonatkozik."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to delete files in the following folder:\n"
@@ -41952,8 +42511,17 @@ msgid_plural ""
 "\n"
 "Approval covers deleting entries directly inside each listed folder. Only targets ending in /* or \\* also include their folder's subfolders, at any depth. Exact folder targets cover the entries directly inside that folder only. A target that is a filesystem, drive, or network share root, such as /*, C:\\*, or \\\\server\\share\\*, covers that entire filesystem, drive, or network share."
 msgstr[0] ""
+"A(z) \"%s\" bővítmény fájlok törlését kéri a következő mappában:\n"
+"%s\n"
+"\n"
+"A jóváhagyás a felsorolt mappán belüli közvetlen bejegyzések törlésére vonatkozik. A mappa almappáit tetszőleges mélységig csak a /* vagy \\* végű cél foglalja magában. A pontos mappacél csak a közvetlenül abban a mappában lévő bejegyzésekre vonatkozik. Egy fájlrendszer, meghajtó vagy hálózati megosztás gyökerét jelölő cél, például /*, C:\\* vagy \\\\server\\share\\*, a teljes fájlrendszerre, meghajtóra vagy hálózati megosztásra vonatkozik."
 msgstr[1] ""
+"A(z) \"%s\" bővítmény fájlok törlését kéri a következő mappákban:\n"
+"%s\n"
+"\n"
+"A jóváhagyás az egyes felsorolt mappákon belüli közvetlen bejegyzések törlésére vonatkozik. A mappájuk almappáit tetszőleges mélységig csak a /* vagy \\* végű célok foglalják magukban. A pontos mappacélok csak a közvetlenül az adott mappában lévő bejegyzésekre vonatkoznak. Egy fájlrendszer, meghajtó vagy hálózati megosztás gyökerét jelölő cél, például /*, C:\\* vagy \\\\server\\share\\*, a teljes fájlrendszerre, meghajtóra vagy hálózati megosztásra vonatkozik."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to create files in the following folder:\n"
@@ -41966,8 +42534,17 @@ msgid_plural ""
 "\n"
 "Approval covers creating entries directly inside each listed folder. Only targets ending in /* or \\* also include their folder's subfolders, at any depth. Exact folder targets cover the entries directly inside that folder only."
 msgstr[0] ""
+"A(z) \"%s\" bővítmény fájlok létrehozását kéri a következő mappában:\n"
+"%s\n"
+"\n"
+"A jóváhagyás a felsorolt mappán belüli közvetlen bejegyzések létrehozására vonatkozik. A mappa almappáit tetszőleges mélységig csak a /* vagy \\* végű cél foglalja magában. A pontos mappacél csak a közvetlenül abban a mappában lévő bejegyzésekre vonatkozik."
 msgstr[1] ""
+"A(z) \"%s\" bővítmény fájlok létrehozását kéri a következő mappákban:\n"
+"%s\n"
+"\n"
+"A jóváhagyás az egyes felsorolt mappákon belüli közvetlen bejegyzések létrehozására vonatkozik. A mappájuk almappáit tetszőleges mélységig csak a /* vagy \\* végű célok foglalják magukban. A pontos mappacélok csak a közvetlenül az adott mappában lévő bejegyzésekre vonatkoznak."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to delete files in the following folder:\n"
@@ -41980,7 +42557,15 @@ msgid_plural ""
 "\n"
 "Approval covers deleting entries directly inside each listed folder. Only targets ending in /* or \\* also include their folder's subfolders, at any depth. Exact folder targets cover the entries directly inside that folder only."
 msgstr[0] ""
+"A(z) \"%s\" bővítmény fájlok törlését kéri a következő mappában:\n"
+"%s\n"
+"\n"
+"A jóváhagyás a felsorolt mappán belüli közvetlen bejegyzések törlésére vonatkozik. A mappa almappáit tetszőleges mélységig csak a /* vagy \\* végű cél foglalja magában. A pontos mappacél csak a közvetlenül abban a mappában lévő bejegyzésekre vonatkozik."
 msgstr[1] ""
+"A(z) \"%s\" bővítmény fájlok törlését kéri a következő mappákban:\n"
+"%s\n"
+"\n"
+"A jóváhagyás az egyes felsorolt mappákon belüli közvetlen bejegyzések törlésére vonatkozik. A mappájuk almappáit tetszőleges mélységig csak a /* vagy \\* végű célok foglalják magukban. A pontos mappacélok csak a közvetlenül az adott mappában lévő bejegyzésekre vonatkoznak."
 
 # AI Translated
 #, c-format, boost-format
@@ -42012,6 +42597,7 @@ msgstr[1] ""
 "A(z) \"%s\" bővítmény a következő fájlok olvasását/írását kéri:\n"
 "%s"
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to create files in the following folder:\n"
@@ -42024,8 +42610,17 @@ msgid_plural ""
 "\n"
 "Approval covers creating entries directly inside each listed folder. It does not cover their subfolders."
 msgstr[0] ""
+"A(z) \"%s\" bővítmény fájlok létrehozását kéri a következő mappában:\n"
+"%s\n"
+"\n"
+"A jóváhagyás a felsorolt mappán belüli közvetlen bejegyzések létrehozására vonatkozik. Az almappáira nem vonatkozik."
 msgstr[1] ""
+"A(z) \"%s\" bővítmény fájlok létrehozását kéri a következő mappákban:\n"
+"%s\n"
+"\n"
+"A jóváhagyás az egyes felsorolt mappákon belüli közvetlen bejegyzések létrehozására vonatkozik. Az almappáikra nem vonatkozik."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to delete files in the following folder:\n"
@@ -42038,7 +42633,15 @@ msgid_plural ""
 "\n"
 "Approval covers deleting entries directly inside each listed folder. It does not cover their subfolders."
 msgstr[0] ""
+"A(z) \"%s\" bővítmény fájlok törlését kéri a következő mappában:\n"
+"%s\n"
+"\n"
+"A jóváhagyás a felsorolt mappán belüli közvetlen bejegyzések törlésére vonatkozik. Az almappáira nem vonatkozik."
 msgstr[1] ""
+"A(z) \"%s\" bővítmény fájlok törlését kéri a következő mappákban:\n"
+"%s\n"
+"\n"
+"A jóváhagyás az egyes felsorolt mappákon belüli közvetlen bejegyzések törlésére vonatkozik. Az almappáikra nem vonatkozik."
 
 # AI Translated
 #, c-format, boost-format
@@ -42066,6 +42669,7 @@ msgstr ""
 "\n"
 "A jóváhagyás a felsorolt gazdagépekhez való nyers hálózati kapcsolatokra vonatkozik. A portokat nem korlátozza."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to run the following exact command line:\n"
@@ -42078,8 +42682,17 @@ msgid_plural ""
 "\n"
 "Approval is saved for each exact command line, including its arguments, and covers only that line. A different command line, including different arguments, asks again. The full command lines are shown and saved, so they may contain sensitive values."
 msgstr[0] ""
+"A(z) \"%s\" bővítmény a következő pontos parancssor futtatását kéri:\n"
+"%s\n"
+"\n"
+"A jóváhagyás erre a pontos parancssorra, az argumentumaival együtt mentődik, és csak erre vonatkozik. Egy eltérő parancssor, eltérő argumentumokkal is, újra rákérdez. A teljes parancssor megjelenik és mentődik, így érzékeny adatokat is tartalmazhat."
 msgstr[1] ""
+"A(z) \"%s\" bővítmény a következő pontos parancssorok futtatását kéri:\n"
+"%s\n"
+"\n"
+"A jóváhagyás minden pontos parancssorra, az argumentumaival együtt mentődik, és csak arra a sorra vonatkozik. Egy eltérő parancssor, eltérő argumentumokkal is, újra rákérdez. A teljes parancssorok megjelennek és mentődnek, így érzékeny adatokat is tartalmazhatnak."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to run the following commands:\n"
@@ -42092,8 +42705,17 @@ msgid_plural ""
 "\n"
 "Approval covers the listed executables with any arguments. Each listed exact command line is saved with its arguments and covers only that command line. Exact command lines are shown and saved in full, so they may contain sensitive values. Approving a shell allows it to run any command."
 msgstr[0] ""
+"A(z) \"%s\" bővítmény a következő parancsok futtatását kéri:\n"
+"%s\n"
+"\n"
+"A jóváhagyás a felsorolt futtatható fájlokra vonatkozik, bármilyen argumentummal. A felsorolt pontos parancssor az argumentumaival együtt mentődik, és csak erre a parancssorra vonatkozik. A pontos parancssorok teljes egészükben megjelennek és mentődnek, így érzékeny adatokat is tartalmazhatnak. Egy shell jóváhagyása lehetővé teszi, hogy bármilyen parancsot futtasson."
 msgstr[1] ""
+"A(z) \"%s\" bővítmény a következő parancsok futtatását kéri:\n"
+"%s\n"
+"\n"
+"A jóváhagyás a felsorolt futtatható fájlokra vonatkozik, bármilyen argumentummal. Minden felsorolt pontos parancssor az argumentumaival együtt mentődik, és csak erre a parancssorra vonatkozik. A pontos parancssorok teljes egészükben megjelennek és mentődnek, így érzékeny adatokat is tartalmazhatnak. Egy shell jóváhagyása lehetővé teszi, hogy bármilyen parancsot futtasson."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to run the following command:\n"
@@ -42106,13 +42728,23 @@ msgid_plural ""
 "\n"
 "Approval covers any arguments. Approving a shell allows it to run any command."
 msgstr[0] ""
+"A(z) \"%s\" bővítmény a következő parancs futtatását kéri:\n"
+"%s\n"
+"\n"
+"A jóváhagyás bármilyen argumentumra vonatkozik. Egy shell jóváhagyása lehetővé teszi, hogy bármilyen parancsot futtasson."
 msgstr[1] ""
+"A(z) \"%s\" bővítmény a következő parancsok futtatását kéri:\n"
+"%s\n"
+"\n"
+"A jóváhagyás bármilyen argumentumra vonatkozik. Egy shell jóváhagyása lehetővé teszi, hogy bármilyen parancsot futtasson."
 
 # AI Translated
 #, c-format, boost-format
 msgid "Plugin \"%s\" is requesting permission to create a thread."
 msgstr "A(z) \"%s\" bővítmény engedélyt kér egy szál létrehozására."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #. TRN %s is the plugin's name. "OrcaSlicer's tools" are the commands AI agents call (MCP tools).
 #, c-format, boost-format
 msgid ""
@@ -42120,10 +42752,11 @@ msgid ""
 "\n"
 "Allow it only for a plugin you trust."
 msgstr ""
-"Plugin \"%s\" asks to call APslicer's tools, as AI agents do. With them it can change your project, presets and files, run post-processing scripts and other programs, work in APslicer's window while you use it, and answer dialogs, permission requests included, so it can also give itself any other permission.\n"
+"A(z) \"%s\" bővítmény az APslicer eszközeinek meghívását kéri, ahogy az MI-ügynökök. Ezekkel módosíthatja a projektedet, beállításaidat és fájljaidat, utófeldolgozó szkripteket és más programokat futtathat, dolgozhat az APslicer ablakában, miközben használod, és válaszolhat a párbeszédablakokra, az engedélykérésekre is, így bármilyen más engedélyt is megadhat magának.\n"
 "\n"
-"Allow it only for a plugin you trust."
+"Csak megbízható bővítménynek engedélyezd."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to replace the running application with:\n"
@@ -42131,12 +42764,17 @@ msgid ""
 "\n"
 "Approval covers any arguments. Approving a shell allows it to run any command."
 msgstr ""
+"A(z) \"%s\" bővítmény a futó alkalmazás lecserélését kéri erre:\n"
+"%s\n"
+"\n"
+"A jóváhagyás bármilyen argumentumra vonatkozik. Egy shell jóváhagyása lehetővé teszi, hogy bármilyen parancsot futtasson."
 
 # AI Translated
 #, c-format, boost-format
 msgid "Plugin \"%s\" is requesting permission for the Python audit event \"%s\"."
 msgstr "A(z) \"%s\" bővítmény engedélyt kér a(z) \"%s\" Python audit eseményhez."
 
+# AI Translated
 #. TRN %1% is the path the plugin tried to create or delete; %2% is the folder saved as a
 #. grant if the user approves.
 #, boost-format
@@ -42144,7 +42782,10 @@ msgid ""
 "Target: %1%\n"
 "Saved folder: %2%"
 msgstr ""
+"Cél: %1%\n"
+"Mentett mappa: %2%"
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to create the following entry:\n"
@@ -42157,8 +42798,17 @@ msgid_plural ""
 "\n"
 "If you approve, the folder shown with each target is saved as a grant for future operations. Each grant covers creating entries directly inside its folder. It does not cover the subfolders inside that folder."
 msgstr[0] ""
+"A(z) \"%1%\" bővítmény a következő bejegyzés létrehozását kéri:\n"
+"%2%\n"
+"\n"
+"Ha jóváhagyod, az ennél a célnál látható mappa engedélyként mentődik a későbbi műveletekhez. Az engedély a közvetlenül abban a mappában lévő bejegyzések létrehozására vonatkozik. Az adott mappa almappáira nem vonatkozik."
 msgstr[1] ""
+"A(z) \"%1%\" bővítmény a következő bejegyzések létrehozását kéri:\n"
+"%2%\n"
+"\n"
+"Ha jóváhagyod, az egyes céloknál látható mappa engedélyként mentődik a későbbi műveletekhez. Minden engedély a közvetlenül a saját mappájában lévő bejegyzések létrehozására vonatkozik. Az adott mappa almappáira nem vonatkozik."
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to delete the following entry:\n"
@@ -42171,7 +42821,15 @@ msgid_plural ""
 "\n"
 "If you approve, the folder shown with each target is saved as a grant for future operations. Each grant covers deleting entries directly inside its folder. It does not cover the subfolders inside that folder."
 msgstr[0] ""
+"A(z) \"%1%\" bővítmény a következő bejegyzés törlését kéri:\n"
+"%2%\n"
+"\n"
+"Ha jóváhagyod, az ennél a célnál látható mappa engedélyként mentődik a későbbi műveletekhez. Az engedély a közvetlenül abban a mappában lévő bejegyzések törlésére vonatkozik. Az adott mappa almappáira nem vonatkozik."
 msgstr[1] ""
+"A(z) \"%1%\" bővítmény a következő bejegyzések törlését kéri:\n"
+"%2%\n"
+"\n"
+"Ha jóváhagyod, az egyes céloknál látható mappa engedélyként mentődik a későbbi műveletekhez. Minden engedély a közvetlenül a saját mappájában lévő bejegyzések törlésére vonatkozik. Az adott mappa almappáira nem vonatkozik."
 
 # AI Translated
 msgid "Plugin permission request"
@@ -42181,6 +42839,7 @@ msgstr "Bővítmény engedélykérése"
 msgid "Plugin permissions"
 msgstr "Bővítményengedélyek"
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to recursively delete the following folder:\n"
@@ -42188,7 +42847,12 @@ msgid ""
 "\n"
 "This target is a filesystem, drive, or network share root. Approval covers that entire filesystem, drive, or network share, and applies to the next matching attempt within one minute after you approve. The current attempt has already been denied. It is not saved as a permission and cannot be reused for another operation. Protected paths stay blocked."
 msgstr ""
+"A(z) \"%1%\" bővítmény a következő mappa rekurzív törlését kéri:\n"
+"%2%\n"
+"\n"
+"Ez a cél egy fájlrendszer, meghajtó vagy hálózati megosztás gyökere. A jóváhagyás a teljes fájlrendszerre, meghajtóra vagy hálózati megosztásra vonatkozik, és a jóváhagyás utáni egy percen belüli következő egyező próbálkozásra érvényes. A jelenlegi próbálkozás már el lett utasítva. Nem mentődik engedélyként, és nem használható fel újra másik művelethez. A védett utak tiltva maradnak."
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to recursively delete the following folder:\n"
@@ -42196,7 +42860,12 @@ msgid ""
 "\n"
 "This target is a filesystem, drive, or network share root. Approval covers that entire filesystem, drive, or network share while this operation runs. It is not saved as a permission and cannot be reused for another operation. Protected paths stay blocked."
 msgstr ""
+"A(z) \"%1%\" bővítmény a következő mappa rekurzív törlését kéri:\n"
+"%2%\n"
+"\n"
+"Ez a cél egy fájlrendszer, meghajtó vagy hálózati megosztás gyökere. A jóváhagyás a teljes fájlrendszerre, meghajtóra vagy hálózati megosztásra vonatkozik, amíg ez a művelet fut. Nem mentődik engedélyként, és nem használható fel újra másik művelethez. A védett utak tiltva maradnak."
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to recursively delete the following folder:\n"
@@ -42204,7 +42873,12 @@ msgid ""
 "\n"
 "Approval covers deleting the entries in this folder and everything inside it, and applies to the next matching attempt within one minute after you approve. The current attempt has already been denied. It is not saved as a permission and cannot be reused for another operation. Protected paths stay blocked."
 msgstr ""
+"A(z) \"%1%\" bővítmény a következő mappa rekurzív törlését kéri:\n"
+"%2%\n"
+"\n"
+"A jóváhagyás a mappában lévő bejegyzések és a benne lévő összes tartalom törlésére vonatkozik, és a jóváhagyás utáni egy percen belüli következő egyező próbálkozásra érvényes. A jelenlegi próbálkozás már el lett utasítva. Nem mentődik engedélyként, és nem használható fel újra másik művelethez. A védett utak tiltva maradnak."
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to recursively delete the following folder:\n"
@@ -42212,6 +42886,10 @@ msgid ""
 "\n"
 "Approval covers deleting the entries in this folder and everything inside it while this operation runs. It is not saved as a permission and cannot be reused for another operation. Protected paths stay blocked."
 msgstr ""
+"A(z) \"%1%\" bővítmény a következő mappa rekurzív törlését kéri:\n"
+"%2%\n"
+"\n"
+"A jóváhagyás a mappában lévő bejegyzések és a benne lévő összes tartalom törlésére vonatkozik, amíg ez a művelet fut. Nem mentődik engedélyként, és nem használható fel újra másik művelethez. A védett utak tiltva maradnak."
 
 # AI Translated
 msgid "The preset stores invalid plugin capability configuration JSON."
@@ -42257,8 +42935,9 @@ msgstr "Szeletelési folyamat"
 msgid "Resource Texture"
 msgstr "Erőforrás-textúra"
 
+# AI Translated
 msgid "Resource Printer Asset"
-msgstr ""
+msgstr "Nyomtató-erőforrás"
 
 # AI Translated
 msgid "The plugin's configuration UI was empty. Showing the default editor."
@@ -42426,20 +43105,25 @@ msgstr "Az erőforrás-textúra mappája a bővítmény mappáján kívül van"
 msgid "Resource texture directory could not be read"
 msgstr "Az erőforrás-textúra mappáját nem sikerült beolvasni"
 
+# AI Translated
 msgid "Printer asset directory is not set"
-msgstr ""
+msgstr "A nyomtató-erőforrás mappája nincs beállítva"
 
+# AI Translated
 msgid "Printer asset directory could not be resolved"
-msgstr ""
+msgstr "A nyomtató-erőforrás mappája nem határozható meg"
 
+# AI Translated
 msgid "Printer asset path is not a directory"
-msgstr ""
+msgstr "A nyomtató-erőforrás útvonala nem mappa"
 
+# AI Translated
 msgid "Printer asset directory is outside the plugin folder"
-msgstr ""
+msgstr "A nyomtató-erőforrás mappája a bővítmény mappáján kívül van"
 
+# AI Translated
 msgid "Printer asset directory could not be read"
-msgstr ""
+msgstr "A nyomtató-erőforrás mappája nem olvasható"
 
 # AI Translated
 #. TRN %1% is the system error message.
@@ -42478,10 +43162,11 @@ msgstr "A Python-értelmező nincs inicializálva: %1%"
 msgid "Plugin manifest is invalid: %1%"
 msgstr "A bővítményjegyzék (manifest) érvénytelen: %1%"
 
+# AI Translated
 #. TRN %1% is the uv/installation error detail.
 #, boost-format
 msgid "Failed to install plugin wheel: %1%"
-msgstr ""
+msgstr "Nem sikerült telepíteni a bővítmény wheel-csomagját: %1%"
 
 # AI Translated
 #, boost-format
@@ -42543,12 +43228,15 @@ msgstr "A felhőbővítmény UUID-ja nem érvényes azonosító: %1%"
 msgid "Failed to create plugin directory %1%: %2%"
 msgstr "Nem sikerült létrehozni a(z) %1% bővítménykönyvtárat: %2%"
 
+# AI Translated
 #. TRN %1% is the name of a TOML table, %2% an example of the comment block that holds it.
 #, boost-format
 msgid ""
 "The plugin has no name. Its PEP 723 block needs a %1% table with a name, as in:\n"
 "%2%"
 msgstr ""
+"A bővítménynek nincs neve. A PEP 723 blokkjának egy névvel ellátott %1% táblára van szüksége, például:\n"
+"%2%"
 
 # AI Translated
 #. TRN %1% is a folder path, %2% the system error message.
@@ -42587,8 +43275,9 @@ msgstr "Duplikált bővítménykulcs található: %1%"
 msgid "Plugin load is still in progress"
 msgstr "A bővítmény betöltése még folyamatban van"
 
+# AI Translated
 msgid "Plugin update is in progress."
-msgstr ""
+msgstr "A bővítmény frissítése folyamatban."
 
 # AI Translated
 #, boost-format
@@ -42614,8 +43303,9 @@ msgstr "Váratlan bővítménybetöltési hiba"
 msgid "Plugin manifest not found: %1%"
 msgstr "A bővítményjegyzék (manifest) nem található: %1%"
 
+# AI Translated
 msgid "Plugin discovery is still running"
-msgstr ""
+msgstr "A bővítmények keresése még folyamatban"
 
 # AI Translated
 msgid "Failed to fetch plugins from the cloud. See logs for details."
@@ -42641,38 +43331,45 @@ msgstr "Nem sikerült letölteni a felhőbővítményt."
 msgid "Only cloud plugins can be updated."
 msgstr "Csak a felhőbővítményeket lehet frissíteni."
 
+# AI Translated
 msgid "A plugin update is already in progress."
-msgstr ""
+msgstr "A bővítmény frissítése már folyamatban van."
 
 # AI Translated
 msgid "No update is available for this plugin."
 msgstr "Ehhez a bővítményhez nem érhető el frissítés."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Sign in to OrcaCloud to update this plugin."
-msgstr "Sign in to Cloud to update this plugin."
+msgstr "A bővítmény frissítéséhez jelentkezz be az Cloudba."
 
 # AI Translated
 #, boost-format
 msgid "Failed to read plugin install state: %1%"
 msgstr "Nem sikerült beolvasni a bővítmény telepítési állapotát: %1%"
 
+# AI Translated
 msgid "The cloud account changed while the plugin was updating. Please try again."
-msgstr ""
+msgstr "A bővítmény frissítése közben megváltozott a felhőfiók. Próbáld újra."
 
 # AI Translated
 msgid "Refusing to delete a plugin outside the known plugin directories."
 msgstr "Az ismert bővítménykönyvtárakon kívüli bővítmény törlése megtagadva."
 
+# AI Translated
 #, boost-format
 msgid "The previous version also failed to reload: %1%"
-msgstr ""
+msgstr "Az előző verziót sem sikerült újratölteni: %1%"
 
+# AI Translated
 msgid "The previous plugin files could not be restored."
-msgstr ""
+msgstr "A bővítmény korábbi fájljait nem sikerült visszaállítani."
 
+# AI Translated
 #, boost-format
 msgid "Updated the plugin, but failed to reload it: %1%"
-msgstr ""
+msgstr "A bővítmény frissült, de nem sikerült újratölteni: %1%"
 
 # AI Translated
 msgid "Refusing to update a plugin outside the known plugin directories."
@@ -43144,242 +43841,316 @@ msgstr "Becsült idő:"
 msgid "Remaining time:"
 msgstr "Hátralévő idő:"
 
+# AI Translated
 msgid "Suggestions"
-msgstr ""
+msgstr "Javaslatok"
 
+# AI Translated
 #. TRN Read by a screen reader for the line numbers beside the code editor.
 msgid "Line numbers. Press Enter to use the fold buttons with the arrow keys, and Escape to leave them."
-msgstr ""
+msgstr "Sorszámok. Nyomd meg az Entert a csukógombok nyílbillentyűkkel való használatához, az Escape-et pedig a kilépéshez."
 
+# AI Translated
 msgid "Line numbers"
-msgstr ""
+msgstr "Sorszámok"
 
+# AI Translated
 #. TRN Read by a screen reader for the code editor's text.
 msgid "Code. Press Enter to start editing, and Escape to leave the editor."
-msgstr ""
+msgstr "Kód. Nyomd meg az Entert a szerkesztés megkezdéséhez, az Escape-et pedig a szerkesztőből való kilépéshez."
 
+# AI Translated
 msgid "Code editor"
-msgstr ""
+msgstr "Kódszerkesztő"
 
+# AI Translated
 #. TRN Shown when a person types in the code editor while a script runs.
 msgid "You can edit once the run ends."
-msgstr ""
+msgstr "A futtatás végeztével szerkesztheted."
 
+# AI Translated
 #. TRN The two %s are line numbers.
 #, c-format, boost-format
 msgid "Unfold lines %s to %s"
-msgstr ""
+msgstr "Sorok kibontása: %s–%s"
 
+# AI Translated
 #. TRN A button beside the code editor's line numbers that shows lines it hid.
 msgctxt "Code editor"
 msgid "Unfold"
-msgstr ""
+msgstr "Kibontás"
 
+# AI Translated
 #. TRN %s is a line number.
 #, c-format, boost-format
 msgid "Fold the lines from line %s"
-msgstr ""
+msgstr "Sorok összecsukása a(z) %s. sortól"
 
+# AI Translated
 #. TRN A button beside the code editor's line numbers that hides the lines of a block.
 msgctxt "Code editor"
 msgid "Fold"
-msgstr ""
+msgstr "Összecsukás"
 
+# AI Translated
 #. TRN The two %s are line numbers.
 #, c-format, boost-format
 msgid "Fold or unfold lines %s to %s"
-msgstr ""
+msgstr "Sorok összecsukása vagy kibontása: %s–%s"
 
+# AI Translated
 msgid "Find all"
-msgstr ""
+msgstr "Összes keresése"
 
+# AI Translated
 msgid "Search for"
-msgstr ""
+msgstr "Keresés"
 
+# AI Translated
 msgid "Replace all"
-msgstr ""
+msgstr "Összes cseréje"
 
+# AI Translated
 #. TRN A button of the code editor's search box that replaces the next match.
 msgctxt "Code editor"
 msgid "Replace"
-msgstr ""
+msgstr "Csere"
 
+# AI Translated
 msgid "Replace with"
-msgstr ""
+msgstr "Csere erre"
 
+# AI Translated
 #. TRN The code editor's search box: the first %s is the match the cursor is on, the second how many there are.
 #, c-format, boost-format
 msgid "%s of %s"
-msgstr ""
+msgstr "%s / %s"
 
+# AI Translated
 msgid "Search in the selection"
-msgstr ""
+msgstr "Keresés a kijelölésben"
 
+# AI Translated
 msgid "Use a regular expression"
-msgstr ""
+msgstr "Reguláris kifejezés használata"
 
+# AI Translated
 #. TRN Shows or hides the replace field of the code editor's search box.
 msgid "Show or hide Replace"
-msgstr ""
+msgstr "Csere megjelenítése vagy elrejtése"
 
+# AI Translated
 msgid "Match whole words"
-msgstr ""
+msgstr "Csak teljes szavak"
 
+# AI Translated
 #. TRN Read by a screen reader as the cursor moves in the code editor; %s is a line number.
 #, c-format, boost-format
 msgid "Cursor on line %s"
-msgstr ""
+msgstr "Kurzor a(z) %s. sorban"
 
+# AI Translated
 msgid "Model downloaded"
-msgstr ""
+msgstr "Modell letöltve"
 
+# AI Translated
 #, boost-format
 msgid "\"%1%\" is ready. What do you want to do?"
-msgstr ""
+msgstr "A(z) „%1%” elkészült. Mit szeretnél tenni?"
 
+# AI Translated
 msgid "Open in APslicer"
-msgstr ""
+msgstr "Megnyitás az APslicerben"
 
+# AI Translated
 msgid "Save on my PC"
-msgstr ""
+msgstr "Mentés a gépemre"
 
+# AI Translated
 msgid "Remember my choice (can be changed at the top of the Models tab)"
-msgstr ""
+msgstr "Választásom megjegyzése (a Modellek lap tetején módosítható)"
 
+# AI Translated
 msgid "After a download:"
-msgstr ""
+msgstr "Letöltés után:"
 
+# AI Translated
 msgid "Ask me"
-msgstr ""
+msgstr "Kérdezzen rá"
 
+# AI Translated
 msgid "Save the model"
-msgstr ""
+msgstr "Modell mentése"
 
+# AI Translated
 #, boost-format
 msgid "Could not save the file: %1%"
-msgstr ""
+msgstr "A fájlt nem sikerült menteni: %1%"
 
+# AI Translated
 #, boost-format
 msgid "Delete the printer \"%1%\" from your list?"
-msgstr ""
+msgstr "Eltávolítod a(z) „%1%” nyomtatót a listádról?"
 
+# AI Translated
 msgid "This is your only printer. Add the new one first, then you can delete this one."
-msgstr ""
+msgstr "Ez az egyetlen nyomtatód. Előbb add hozzá az újat, utána törölheted ezt."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: the quoted control changed to the + Add button
 #, boost-format
 msgid ""
 "Delete the printer \"%1%\" from your list?\n"
-"You can add it back at any time with \"Add or remove printers\"."
+"You can add it back at any time with the \"+ Add\" button."
 msgstr ""
+"Eltávolítod a(z) „%1%” nyomtatót a listádról?\n"
+"Bármikor visszaadhatod a „+ Hozzáadás” gombbal."
 
+# AI Translated
 msgid "Supports:"
-msgstr ""
+msgstr "Támaszok:"
 
+# AI Translated
 msgid "Support on build plate only"
-msgstr ""
+msgstr "Támasz csak az asztalról"
 
+# AI Translated
 msgid "Infill:"
-msgstr ""
+msgstr "Kitöltés:"
 
+# AI Translated
 msgid "Tell APslicer what you changed on your printer. The settings adapt and are saved as a new printer, the original one is kept."
-msgstr ""
+msgstr "Mondd el az APslicernek, mit módosítottál a nyomtatódon. A beállítások hozzáigazodnak, és új nyomtatóként mentődnek, az eredeti megmarad."
 
+# AI Translated
 #, boost-format
 msgid "Step %1% of %2%"
-msgstr ""
+msgstr "%1%. lépés (összesen %2%)"
 
+# AI Translated
 msgid "Nothing changed: choose at least one modification, or press Cancel."
-msgstr ""
+msgstr "Nem változott semmi: válassz legalább egy módosítást, vagy nyomd meg a Mégse gombot."
 
+# AI Translated
 msgid "Direct drive: retraction 0.8 mm at 40 mm/s."
-msgstr ""
+msgstr "Direct Drive: visszahúzás 0,8 mm, 40 mm/s sebességgel."
 
+# AI Translated
 msgid "Bowden: retraction 5 mm at 45 mm/s."
-msgstr ""
+msgstr "Bowden: visszahúzás 5 mm, 45 mm/s sebességgel."
 
+# AI Translated
 msgid "Hotend noted in the printer's notes."
-msgstr ""
+msgstr "A fejegység bekerült a nyomtató jegyzeteibe."
 
+# AI Translated
 msgid "Firmware changed."
-msgstr ""
+msgstr "Firmware módosítva."
 
+# AI Translated
 msgid "Firmware not recognised: kept as it is, noted in the printer's notes."
-msgstr ""
+msgstr "A firmware nem ismerhető fel: változatlan marad, és bekerül a nyomtató jegyzeteibe."
 
+# AI Translated
 msgid "Universal Klipper start and end G-code (no macro needed)."
-msgstr ""
+msgstr "Univerzális Klipper kezdő és záró G-code (makró nélkül)."
 
+# AI Translated
 #, boost-format
 msgid "Start macro renamed to %1%, end macro to %2%."
-msgstr ""
+msgstr "A kezdő makró új neve %1%, a záró makróé %2%."
 
+# AI Translated
 msgid "Frame and motion noted in the printer's notes (speeds unchanged)."
-msgstr ""
+msgstr "A váz és a mozgás bekerült a nyomtató jegyzeteibe (a sebességek változatlanok)."
 
+# AI Translated
 msgid "Automatic levelling added after homing."
-msgstr ""
+msgstr "Az alaphelyzetbe mozgatás után automatikus szintezés hozzáadva."
 
+# AI Translated
 #, boost-format
 msgid "Nozzle %1% mm: layer heights from %2% to %3% mm."
-msgstr ""
+msgstr "%1% mm-es fúvóka: rétegmagasság %2% és %3% mm között."
 
+# AI Translated
 msgid "Universal start and end G-code (no macro needed)."
-msgstr ""
+msgstr "Univerzális kezdő és záró G-code (makró nélkül)."
 
+# AI Translated
 msgid "Universal start and end G-code"
-msgstr ""
+msgstr "Univerzális kezdő és záró G-code"
 
+# AI Translated
 msgid "Paste your own start and end G-code in Printer settings > Machine G-code."
-msgstr ""
+msgstr "Illeszd be a saját kezdő és záró G-code-odat ide: Nyomtatóbeállítások > Gép G-code."
 
+# AI Translated
 msgid "Own start and end G-code (to paste in Printer settings)"
-msgstr ""
+msgstr "Saját kezdő és záró G-code (a nyomtatóbeállításokba kell beilleszteni)"
 
+# AI Translated
 msgid "Your notes are saved with the printer."
-msgstr ""
+msgstr "A jegyzeteid a nyomtatóval együtt mentődnek."
 
+# AI Translated
 #, boost-format
 msgid "Saved as \"%1%\"."
-msgstr ""
+msgstr "Mentve ezen a néven: „%1%”."
 
+# AI Translated
 msgid "Choose what this button does: print, send or export"
-msgstr ""
+msgstr "Válaszd ki, mit csináljon ez a gomb: nyomtatás, küldés vagy exportálás"
 
+# AI Translated
 msgid "Choose what to slice: this plate or all plates"
-msgstr ""
+msgstr "Válaszd ki, mit szeletelj: ezt a tálcát vagy az összes tálcát"
 
+# AI Translated
 msgid "Dark grey"
-msgstr ""
+msgstr "Sötétszürke"
 
+# AI Translated
 msgid "Grey"
-msgstr ""
+msgstr "Szürke"
 
+# AI Translated
 msgid ""
 "The text colour and the background colour are too close: the text will be hard or impossible to read.\n"
 "\n"
 "Apply anyway?"
 msgstr ""
+"A szöveg színe és a háttérszín túl közel van egymáshoz: a szöveg nehezen vagy egyáltalán nem lesz olvasható.\n"
+"\n"
+"Mégis alkalmazod?"
 
+# AI Translated
 msgid "Colours hard to read"
-msgstr ""
+msgstr "Nehezen olvasható színek"
 
+# AI Translated
 msgid "Other…"
-msgstr ""
+msgstr "Egyéb…"
 
+# AI Translated
 msgid "Search a printer"
-msgstr ""
+msgstr "Nyomtató keresése"
 
+# AI Translated
 msgid "Edit printer settings"
-msgstr ""
+msgstr "Nyomtatóbeállítások szerkesztése"
 
+# AI Translated
 msgid "Drag to resize the window"
-msgstr ""
+msgstr "Húzással átméretezheted az ablakot"
 
+# AI Translated
 msgid "Drag to change the height of this field"
-msgstr ""
+msgstr "Húzással módosíthatod a mező magasságát"
 
+# AI Translated
 msgid "Drag to change the width of this field"
-msgstr ""
+msgstr "Húzással módosíthatod a mező szélességét"
 
 #: resources/data/hints.ini: [hint:Precise wall]
 msgid ""
@@ -43556,7 +44327,7 @@ msgid ""
 "Did you know that you can subtract one mesh from another using the Negative part modifier? That way you can, for example, create easily resizable holes directly in Orca Slicer."
 msgstr ""
 "Alkatrész kivonása\n"
-"Tudtad, hogy a Negatív alkatrész módosítóval kivonhatsz egy hálót egy másikból? Így például könnyen átméretezhető lyukakat hozhatsz létre közvetlenül az APslicer Slicerben."
+"Tudtad, hogy a Negatív alkatrész módosítóval kivonhatsz egy hálót egy másikból? Így például könnyen átméretezhető lyukakat hozhatsz létre közvetlenül az APslicerben."
 
 #: resources/data/hints.ini: [hint:STEP]
 msgid ""

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 09:49+0100\n"
+"POT-Creation-Date: 2026-12-25 14:42+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -5541,8 +5541,10 @@ msgstr "Skriptet stoppades."
 msgid "The script ran out of time."
 msgstr "Skriptet överskred tidsgränsen."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: The previous msgstr was the untranslated English text.
 msgid "Python is not available in this OrcaSlicer."
-msgstr "Python is not available in this APslicer."
+msgstr "Python är inte tillgängligt i den här APslicer."
 
 # AI Translated
 msgid "The script could not run."
@@ -5602,9 +5604,11 @@ msgstr "Uppspelningsfil"
 msgid "Write a replay here, or open one."
 msgstr "Skriv en uppspelning här eller öppna en."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: The previous msgstr was the untranslated English text.
 #. TRN The first comment line a new replay starts with. MCP is the protocol AI agents use to drive OrcaSlicer.
 msgid "A replay file runs OrcaSlicer's tools in order, the way an AI agent does through MCP."
-msgstr "A replay file runs APslicer's tools in order, the way an AI agent does through MCP."
+msgstr "En uppspelningsfil kör APslicers verktyg i tur och ordning, på samma sätt som en AI-agent gör via MCP."
 
 # AI Translated
 #. TRN A comment line a new replay starts with. "tool", "args" and "expect" are the file's keys and stay in English.
@@ -5685,11 +5689,15 @@ msgstr "Kör steg %s"
 msgid "Running step %s of %s"
 msgstr "Kör steg %s av %s"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: The previous msgstr was the untranslated English text.
 msgid "Don't use OrcaSlicer until the replay finishes."
-msgstr "Don't use APslicer until the replay finishes."
+msgstr "Använd inte APslicer förrän uppspelningen är klar."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: The previous msgstr was the untranslated English text.
 msgid "OrcaSlicer is still starting…"
-msgstr "APslicer is still starting…"
+msgstr "APslicer startar fortfarande…"
 
 # AI Translated
 msgid "Open a replay file"
@@ -5753,13 +5761,17 @@ msgstr ""
 msgid "Don't save"
 msgstr "Spara inte"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: The previous msgstr was the untranslated English text.
 msgid "Replays can't run while OrcaSlicer is starting or closing."
-msgstr "Replays can't run while APslicer is starting or closing."
+msgstr "Uppspelningar kan inte köras medan APslicer startar eller stängs."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: The previous msgstr was the untranslated English text.
 #. TRN %1% is a step number, %2% the name of the tool the replay asks for.
 #, boost-format
 msgid "Step %1% uses a tool this version of OrcaSlicer doesn't have: %2%"
-msgstr "Step %1% uses a tool this version of APslicer doesn't have: %2%"
+msgstr "Steg %1% använder ett verktyg som den här versionen av APslicer inte har: %2%"
 
 # AI Translated
 #, boost-format
@@ -6780,11 +6792,15 @@ msgstr "Välj fil att importera byggplattans textur från (PNG/SVG):"
 msgid "Choose an STL file to import bed model from:"
 msgstr "Välj  en STL fil att importera byggplattans model från:"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: The previous msgstr was the untranslated English text.
 msgid "No installed printer asset pack has a bed model (.stl). Subscribe to a Resource printer assets plugin on Orca Cloud first."
-msgstr "No installed printer asset pack has a bed model (.stl). Subscribe to a Resource printer assets plugin on Cloud first."
+msgstr "Inget installerat resurspaket för skrivare har en byggplattsmodell (.stl). Prenumerera först på en resursinsticksmodul för skrivarresurser i Cloud."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: The previous msgstr was the untranslated English text.
 msgid "No installed printer asset pack has a bed texture (.png or .svg). Subscribe to a Resource printer assets plugin on Orca Cloud first."
-msgstr "No installed printer asset pack has a bed texture (.png or .svg). Subscribe to a Resource printer assets plugin on Cloud first."
+msgstr "Inget installerat resurspaket för skrivare har en byggplattstextur (.png eller .svg). Prenumerera först på en resursinsticksmodul för skrivarresurser i Cloud."
 
 # AI Translated
 msgid "From asset pack"
@@ -10793,9 +10809,11 @@ msgstr "Python-skript omfattas av samma behörighetskontroller som insticksmodul
 msgid "Run Python scripts unrestricted"
 msgstr "Kör Python-skript utan begränsningar"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: The previous msgstr was the untranslated English text.
 #. TRN Python scripts window. --unrestricted-scripts is a command line option: keep it as it is.
 msgid "OrcaSlicer was started with --unrestricted-scripts, so scripts run unrestricted until it closes, whatever this setting says."
-msgstr "APslicer was started with --unrestricted-scripts, so scripts run unrestricted until it closes, whatever this setting says."
+msgstr "APslicer startades med --unrestricted-scripts, så skript körs utan begränsningar tills det stängs, oavsett den här inställningen."
 
 # AI Translated
 msgid "Small file"
@@ -10937,9 +10955,11 @@ msgstr "Spelar in. Klicka för att stoppa."
 msgid "List the objects"
 msgstr "Lista objekten"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: The previous msgstr was the untranslated English text.
 #. TRN A comment line of a new script in the Run Script panel. orca.host is the name of OrcaSlicer's Python API.
 msgid "Run Script runs Python with OrcaSlicer's tools and the orca.host API."
-msgstr "Run Script runs Python with APslicer's tools and the orca.host API."
+msgstr "”Kör skript” kör Python med APslicers verktyg och orca.host-API:t."
 
 # AI Translated
 #. TRN A comment line of a new script. %1% is the cell marker "# %%", written as is; %2% and %3% are keys, such as
@@ -11047,8 +11067,10 @@ msgstr "Kör cell %s av %s"
 msgid "Running the file"
 msgstr "Kör filen"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: The previous msgstr was the untranslated English text.
 msgid "Don't use OrcaSlicer until the script finishes."
-msgstr "Don't use APslicer until the script finishes."
+msgstr "Använd inte APslicer förrän skriptet är klart."
 
 # AI Translated
 #. TRN The heading of the console's block for a cell; %s is its number.
@@ -11190,10 +11212,12 @@ msgstr "Öppna ett skript eller börja ett nytt."
 msgid "Start a script"
 msgstr "Börja ett skript"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: The previous msgstr was the untranslated English text.
 #. TRN %s is the cell marker "# %%", written as is. orca.host is the name of OrcaSlicer's Python API.
 #, c-format, boost-format
 msgid "A Python script runs inside OrcaSlicer and can call every tool an AI agent can, plus the whole orca.host API. Split it into cells with %s and try one cell at a time."
-msgstr "A Python script runs inside APslicer and can call every tool an AI agent can, plus the whole orca.host API. Split it into cells with %s and try one cell at a time."
+msgstr "Ett Python-skript körs inuti APslicer och kan anropa alla verktyg som en AI-agent kan, plus hela orca.host-API:t. Dela upp det i celler med %s och prova en cell i taget."
 
 # AI Translated
 #. TRN A line in the console of the Run Script panel, where Run all started a new session.
@@ -11239,8 +11263,10 @@ msgstr "Kan inte spara %1% i dess teckenkodning, %2%: %3%"
 msgid "%1% can't be read as Python source: %2%"
 msgstr "%1% kan inte läsas som Python-källkod: %2%"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: The previous msgstr was the untranslated English text.
 msgid "Scripts can't run while OrcaSlicer is starting or closing."
-msgstr "Scripts can't run while APslicer is starting or closing."
+msgstr "Skript kan inte köras medan APslicer startar eller stängs."
 
 msgid "The device cannot handle more conversations. Please retry later."
 msgstr "Enhetenen kan inte hantera fler konversationer. Försök igen senare."
@@ -12340,13 +12366,11 @@ msgid "Model file downloaded."
 msgstr "Modellfil nedladdad."
 
 # AI Translated
-# Needs human review: Check that the quoted option matches the translated 'Solid model' choice of 'Simplify preview while dragging' in Preferences.
 #. TRN Links in the slow preview notification. "Shell only" and "Solid model" are options of "Simplify preview while dragging" in Preferences.
 msgid "Use Solid model"
 msgstr "Använd Solid modell"
 
 # AI Translated
-# Needs human review: Check that the quoted option matches the translated 'Shell only' choice of 'Simplify preview while dragging' in Preferences.
 msgid "Use Shell only"
 msgstr "Använd Endast skal"
 
@@ -13015,10 +13039,12 @@ msgstr "Insticksmodulen lästes in igen, men det inaktiva tillståndet kunde int
 msgid "Language"
 msgstr "Språk"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: The previous msgstr was the untranslated English text.
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: changing the language restarts OrcaSlicer."
-msgstr "%1%: changing the language restarts APslicer."
+msgstr "%1%: att byta språk startar om APslicer."
 
 msgid "Units"
 msgstr "Enheter"
@@ -14927,7 +14953,6 @@ msgid "Span"
 msgstr "Span"
 
 # AI Translated
-# Needs human review: Check that the quoted label matches the translation of the 'Tool 1 Position' setting above it.
 msgid "Drives every sliced path. Always tool 1 — use Tool 1 Position above to choose which corner of the bed it occupies. It cannot be moved from the grid."
 msgstr "Styr varje beredd bana. Alltid verktyg 1 – använd ”Position för verktyg 1” ovan för att välja vilket hörn av byggplattan det tar. Det kan inte flyttas från rutnätet."
 
@@ -16294,8 +16319,10 @@ msgstr "Välj mapp för nedladdade objekt"
 msgid "Choose Download Directory"
 msgstr "Välj Nedladdnings Register"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: The previous msgstr was the untranslated English text.
 msgid "Another OrcaSlicer window is serving agents. This window takes over when it closes."
-msgstr "Another APslicer window is serving agents. This window takes over when it closes."
+msgstr "Ett annat APslicer-fönster betjänar agenter. Det här fönstret tar över när det stängs."
 
 # AI Translated
 msgid "Not running"
@@ -16305,11 +16332,15 @@ msgstr "Körs inte"
 msgid "The port must be between 1024 and 65535"
 msgstr "Porten måste vara mellan 1024 och 65535"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: The previous msgstr was the untranslated English text.
 msgid "The agent connects to the open OrcaSlicer while the MCP server is on. The setup holds the access token, so don't share it."
-msgstr "The agent connects to the open APslicer while the MCP server is on. The setup holds the access token, so don't share it."
+msgstr "Agenten ansluter till den öppna APslicer medan MCP-servern är på. Konfigurationen innehåller åtkomsttoken, så dela den inte."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: The previous msgstr was the untranslated English text.
 msgid "The agent starts this copy of OrcaSlicer when it isn't open, so set the agent up again after OrcaSlicer moves."
-msgstr "The agent starts this copy of APslicer when it isn't open, so set the agent up again after APslicer moves."
+msgstr "Agenten startar den här kopian av APslicer när den inte är öppen, så konfigurera agenten igen efter att APslicer har flyttats."
 
 # AI Translated
 msgid "Run the copied command in a terminal, then start a new Claude Code session."
@@ -16481,8 +16512,10 @@ msgstr "Metrisk"
 msgid "Imperial"
 msgstr "Brittisk standard"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: The previous msgstr was the untranslated English text.
 msgid "Let AI agents such as Claude Code and Codex open and slice models, change settings and take screenshots while OrcaSlicer is open. Only programs on this computer can connect."
-msgstr "Let AI agents such as Claude Code and Codex open and slice models, change settings and take screenshots while APslicer is open. Only programs on this computer can connect."
+msgstr "Låt AI-agenter som Claude Code och Codex öppna och bereda modeller, ändra inställningar och ta skärmbilder medan APslicer är öppet. Endast program på den här datorn kan ansluta."
 
 # AI Translated
 msgid "Toolbar"
@@ -16503,15 +16536,19 @@ msgstr "Adressen som agenter ansluter till via HTTP, med åtkomsttoken."
 msgid "Connection type"
 msgstr "Anslutningstyp"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: The previous msgstr was the untranslated English text.
 msgid "How the agent you set up below connects to OrcaSlicer."
-msgstr "How the agent you set up below connects to APslicer."
+msgstr "Hur agenten du konfigurerar nedan ansluter till APslicer."
 
 # AI Translated
 msgid "Add to an agent"
 msgstr "Lägg till i en agent"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: The previous msgstr was the untranslated English text.
 msgid "Copy the setup that connects the chosen agent to OrcaSlicer."
-msgstr "Copy the setup that connects the chosen agent to APslicer."
+msgstr "Kopiera konfigurationen som ansluter den valda agenten till APslicer."
 
 # AI Translated
 msgid "Whether Python scripts are subject to the same permission checks as plugins, or bypass them."
@@ -20979,7 +21016,6 @@ msgid "Spiral vase mode needs no sparse infill, one wall loop and no top shell l
 msgstr "Spiralvasläget kräver en vägg, ingen sparsam ifyllnad och inga övre skallager, men objektet %1% använder andra värden och skrivs därför inte ut som en sammanhängande spiral."
 
 # AI Translated
-# Needs human review: Check that the quoted strategy names match the translated choices of the sparse infill strategy setting (Crossing / Non-crossing).
 #. TRN %1% is the object name.
 #, boost-format
 msgid "The sparse infill of the object %1% uses the Crossing strategy with more than 3 lines. Its walls overlap over a large area at every crossing, which can over-extrude there and make the nozzle scrape the infill. Use the Non-crossing strategy or fewer lines."
@@ -22944,54 +22980,70 @@ msgstr ""
 "\n"
 "Den resulterande hastigheten begränsas av filamentets ”Max volymetrisk hastighet” och ”Max extern volymetrisk hastighet”."
 
+# AI Translated
 msgid ""
 "Volumetric flow of this feature when volumetric speeds are enabled. If expressed as a percentage, it is calculated on the filament's \"Max volumetric speed\".\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and, unless the surface is ironed, \"Max external volumetric speed\"."
 msgstr ""
+"Volymetriskt flöde för den här linjetypen när volymetriska hastigheter är aktiverade. Om det anges i procent beräknas det på filamentets ”Max volymetrisk hastighet”.\n"
+"\n"
+"Den resulterande hastigheten begränsas av filamentets ”Max volymetrisk hastighet” och, om ytan inte stryks, av ”Max extern volymetrisk hastighet”."
 
+# AI Translated
 msgid "First layer volumetric speed"
-msgstr ""
+msgstr "Volymetrisk hastighet för första lagret"
 
+# AI Translated
 msgid "mm³/s or %"
-msgstr ""
+msgstr "mm³/s eller %"
 
 msgid "First layer infill"
 msgstr "Första lager ifyllnad"
 
+# AI Translated
 msgid "First layer infill volumetric speed"
-msgstr ""
+msgstr "Volymetrisk hastighet för första lagrets ifyllnad"
 
 # AI Translated
 msgid "Outer wall volumetric speed"
 msgstr "Volymetrisk hastighet för yttre vägg"
 
+# AI Translated
 msgid "Inner wall volumetric speed"
-msgstr ""
+msgstr "Volymetrisk hastighet för inre vägg"
 
+# AI Translated
 msgid "Sparse infill volumetric speed"
-msgstr ""
+msgstr "Volymetrisk hastighet för sparsam ifyllnad"
 
+# AI Translated
 msgid "Internal solid infill volumetric speed"
-msgstr ""
+msgstr "Volymetrisk hastighet för invändig solid fyllnad"
 
+# AI Translated
 msgid "Top surface volumetric speed"
-msgstr ""
+msgstr "Volymetrisk hastighet för toppyta"
 
+# AI Translated
 msgid "Gap infill volumetric speed"
-msgstr ""
+msgstr "Volymetrisk hastighet för mellanrumsifyllnad"
 
+# AI Translated
 msgid "Support volumetric speed"
-msgstr ""
+msgstr "Volymetrisk hastighet för support"
 
+# AI Translated
 msgid "Support interface volumetric speed"
-msgstr ""
+msgstr "Volymetrisk hastighet för supportens kontaktyta"
 
+# AI Translated
 msgid "External bridge volumetric speed"
-msgstr ""
+msgstr "Volymetrisk hastighet för yttre bridges"
 
+# AI Translated
 msgid "Internal bridge volumetric speed"
-msgstr ""
+msgstr "Volymetrisk hastighet för inre bridges"
 
 # AI Translated
 msgid "Walls printing order"
@@ -23365,14 +23417,19 @@ msgstr "Volymetrisk hastighet vid rensning av filament. 0 innebär den maximala 
 msgid "This setting is the volume of filament that can be melted and extruded per second. Printing speed is limited by max volumetric speed, in case of too high and unreasonable speed setting. This value cannot be zero."
 msgstr "Den här inställningen är volymen filament som kan smältas och extruderas per sekund. Utskriftshastigheten begränsas av den maximala volymhastigheten om hastigheten är för hög och orimlig. Det här värdet kan inte vara noll."
 
+# AI Translated
 msgid "Max external volumetric speed"
-msgstr ""
+msgstr "Max extern volymetrisk hastighet"
 
+# AI Translated
 msgid ""
 "Lower volumetric speed limit for the visible external features: outer walls, external bridges and overhang walls, and top surfaces that are not ironed. It applies on top of the max volumetric speed. 0 means no extra limit.\n"
 "\n"
 "Set it to the highest flow at which this material still prints glossy, to keep the surface finish while the rest of the print runs at the max volumetric speed."
 msgstr ""
+"Lägre gräns för volymetrisk hastighet för de synliga yttre linjetyperna: yttre väggar, yttre bridges och överhängande väggar samt toppytor som inte stryks. Den gäller utöver den maximala volymetriska hastigheten. 0 betyder ingen extra gräns.\n"
+"\n"
+"Ställ in den på det högsta flöde där materialet fortfarande blir blankt, för att behålla ytfinishen medan resten av utskriften körs med den maximala volymetriska hastigheten."
 
 msgid "Filament load time"
 msgstr "Inmatningstid för filament"
@@ -23772,11 +23829,13 @@ msgstr "Filament pris, endast för statistiska ändamål"
 msgid "money/kg"
 msgstr "pris/kg"
 
+# AI Translated
 msgid "Filament left on spool"
-msgstr ""
+msgstr "Filament kvar på spolen"
 
+# AI Translated
 msgid "Weight of filament still on the spool. After slicing, APslicer warns you if the print needs more. 0 = unknown."
-msgstr ""
+msgstr "Vikten på filamentet som finns kvar på spolen. Efter beredningen varnar APslicer dig om utskriften behöver mer. 0 = okänt."
 
 msgid "Vendor of filament. For show only."
 msgstr "Försäljare av filament. Endast för visning"
@@ -23859,21 +23918,29 @@ msgstr "Flerlinjig fyllning"
 msgid "Using multiple lines for the infill pattern, if supported by infill pattern."
 msgstr "Använder flera linjer för ifyllnadsmönstret, om mönstret stöder det."
 
+# AI Translated
 msgid "Sparse infill strategy"
-msgstr ""
+msgstr "Strategi för sparsam ifyllnad"
 
+# AI Translated
 msgid ""
 "How the lines of the Grid, Triangles, Tri-hexagon, Cubic, Quarter Cubic, Adaptive Cubic and Support Cubic patterns meet.\n"
 " - Default: crossing with a single line, non-crossing with multiline infill.\n"
 " - Crossing: the lines run straight across each other. With multiline infill, the lines of two walls overlap where they cross.\n"
 " - Non-crossing: the lines turn back where they meet instead of crossing, so the walls touch without overlapping."
 msgstr ""
+"Hur linjerna i mönstren Rutnät, Trianglar, Tri-hexagon, Kubisk, Kvartskubisk, Adaptiv Cubic och Kubik Support möts.\n"
+" - Standard: korsande med en enda linje, icke-korsande med flerlinjig fyllning.\n"
+" - Korsande: linjerna går rakt över varandra. Med flerlinjig fyllning överlappar två väggars linjer där de korsas.\n"
+" - Icke-korsande: linjerna vänder där de möts i stället för att korsas, så att väggarna rör vid varandra utan att överlappa."
 
+# AI Translated
 msgid "Crossing"
-msgstr ""
+msgstr "Korsande"
 
+# AI Translated
 msgid "Non-crossing"
-msgstr ""
+msgstr "Icke-korsande"
 
 # AI Translated
 msgid "Adaptive density (experimental)"
@@ -24134,17 +24201,25 @@ msgstr "Första lagerhöjd"
 msgid "Height of the first layer. Making the first layer height thicker can improve build plate adhesion."
 msgstr "Första lagerhöjd. Högre första lager kan förbättra objektets fäste på byggplattan"
 
+# AI Translated
 msgid ""
 "This is the speed for the walls and brim of the first layer.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and, on outer walls, \"Max external volumetric speed\"."
 msgstr ""
+"Detta är hastigheten för väggarna och brim på första lagret.\n"
+"\n"
+"Den resulterande hastigheten begränsas av filamentets ”Max volymetrisk hastighet” och, på yttre väggar, av ”Max extern volymetrisk hastighet”."
 
+# AI Translated
 msgid ""
 "This is the speed for the first layer except for walls and brim, such as infill, gap fill and support.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Detta är hastigheten för första lagret utom väggar och brim, till exempel ifyllnad, gap fyllning och support.\n"
+"\n"
+"Den resulterande hastigheten begränsas av filamentets ”Max volymetrisk hastighet”."
 
 # AI Translated
 msgid "First layer travel speed"
@@ -24456,11 +24531,15 @@ msgstr "Lager och perimetrar"
 msgid "Don't print gap fill with a length is smaller than the threshold specified (in mm). This setting applies to top, bottom and solid infill and, if using the classic perimeter generator, to wall gap fill."
 msgstr "Skriv inte ut gap fyllning som är kortare än den angivna tröskeln (i mm). Inställningen gäller övre, undre och solid ifyllnad samt, om den klassiska perimetergeneratorn används, gap fyllning i väggarna."
 
+# AI Translated
 msgid ""
 "This is the speed for gap infill. Gaps usually have irregular line width and should be printed more slowly.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Detta är hastigheten för mellanrumsifyllnad. Mellanrum har oftast oregelbunden linjebredd och bör skrivas ut långsammare.\n"
+"\n"
+"Den resulterande hastigheten begränsas av filamentets ”Max volymetrisk hastighet”."
 
 # AI Translated
 msgid "Precise Z height"
@@ -25054,11 +25133,15 @@ msgstr "Överlappning mellan övre/undre solid ifyllnad och vägg"
 msgid "Top solid infill area is enlarged slightly to overlap with wall for better bonding and to minimize the appearance of pinholes where the top infill meets the walls. A value of 25-30% is a good starting point, minimizing the appearance of pinholes. The percentage value is relative to the inner wall line width."
 msgstr "Området med övre solid ifyllnad förstoras något så att det överlappar väggen för bättre bindning och för att minimera synliga nålhål där den övre ifyllnaden möter väggarna. Ett värde på 25-30% är en bra utgångspunkt för att minimera nålhål. Procentvärdet är relativt den inre väggens linjebredd."
 
+# AI Translated
 msgid ""
 "This is the speed for internal sparse infill.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Detta är hastigheten för invändig sparsam ifyllnad.\n"
+"\n"
+"Den resulterande hastigheten begränsas av filamentets ”Max volymetrisk hastighet”."
 
 # AI Translated
 msgid "Inherits profile"
@@ -25173,11 +25256,15 @@ msgstr "Avståndet mellan linjerna när strykning utförs"
 msgid "The distance to keep from the edges. A value of 0 sets this to half of the nozzle diameter."
 msgstr "Avståndet som ska hållas till kanterna. Värdet 0 sätter det till halva nozzeldiametern."
 
+# AI Translated
 msgid ""
 "This is the print speed for ironing lines.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Detta är utskriftshastigheten för strykningslinjer.\n"
+"\n"
+"Den resulterande hastigheten begränsas av filamentets ”Max volymetrisk hastighet”."
 
 # AI Translated
 msgid "Ironing angle offset"
@@ -25853,11 +25940,15 @@ msgstr ""
 msgid "Line width of inner wall. If expressed as a %, it will be computed over the nozzle diameter."
 msgstr "Linjebredd för innerväggen. Om värdet anges i % beräknas det utifrån nozzeldiametern."
 
+# AI Translated
 msgid ""
 "This is the speed for inner walls.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Detta är hastigheten för inre väggar.\n"
+"\n"
+"Den resulterande hastigheten begränsas av filamentets ”Max volymetrisk hastighet”."
 
 msgid "This is the number of walls per layer."
 msgstr "Antal väggar för varje lager"
@@ -25882,7 +25973,7 @@ msgstr ""
 
 # AI Translated
 msgid "If you want to process the output G-code through custom scripts, just list their absolute paths here. Separate multiple scripts with a semicolon. Scripts will be passed the absolute path to the G-code file as the first argument, and they can access the Orca Slicer config settings by reading environment variables."
-msgstr "Om du vill bearbeta den utmatade G-code-filen med egna skript listar du bara deras absoluta sökvägar här. Separera flera skript med semikolon. Skripten får den absoluta sökvägen till G-code-filen som första argument och kan komma åt APslicer Slicers konfigurationsinställningar genom att läsa miljövariabler."
+msgstr "Om du vill bearbeta den utmatade G-code-filen med egna skript listar du bara deras absoluta sökvägar här. Separera flera skript med semikolon. Skripten får den absoluta sökvägen till G-code-filen som första argument och kan komma åt APslicers konfigurationsinställningar genom att läsa miljövariabler."
 
 # AI Translated
 msgid "Change extrusion role G-code (process)"
@@ -26412,14 +26503,19 @@ msgstr ""
 "\n"
 "Detta är användbart vid utskrift med väggordningen Yttre/Inre eller Inre/Yttre/Inre, eftersom det i dessa lägen är mer sannolikt att en ytterperimeter skrivs ut direkt efter en deretraktionsrörelse."
 
+# AI Translated
 msgid "Retract after outer wall"
-msgstr ""
+msgstr "Retraktion efter yttre vägg"
 
+# AI Translated
 msgid ""
 "Always retract when the nozzle leaves an outer wall, even if the travel is shorter than the travel distance threshold.\n"
 "\n"
 "Without a retraction, a very short travel, for example to gap infill inside a thin wall, can drag the end of the outer wall inward and leave a visible dent at the seam."
 msgstr ""
+"Gör alltid en retraktion när nozzeln lämnar en yttre vägg, även om förflyttningen är kortare än tröskeln för förflyttningsavstånd.\n"
+"\n"
+"Utan retraktion kan en mycket kort förflyttning, till exempel till mellanrumsifyllnad i en tunn vägg, dra in slutet av den yttre väggen och lämna en synlig grop vid sömmen."
 
 msgid "Wipe speed"
 msgstr "Hastighet för avtorkning"
@@ -26549,14 +26645,19 @@ msgstr ""
 msgid "Line width of internal solid infill. If expressed as a %, it will be computed over the nozzle diameter."
 msgstr "Linjebredd för inre solid ifyllnad. Om värdet anges i % beräknas det utifrån nozzeldiametern."
 
+# AI Translated
 msgid ""
 "This is the speed for internal solid infill, not including the top or bottom surface.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Detta är hastigheten för invändig solid fyllnad, utan topp- och bottenytan.\n"
+"\n"
+"Den resulterande hastigheten begränsas av filamentets ”Max volymetrisk hastighet”."
 
+# AI Translated
 msgid "This enables spiraling, which smooths out the Z moves of the outer contour and turns a solid model into a single walled print with solid bottom layers. The final generated model has no seam. Global Spiral vase overrides height-range spiral modifiers."
-msgstr ""
+msgstr "Detta aktiverar spiralisering, som jämnar ut den yttre konturens Z-rörelser och gör en solid modell till en utskrift med en enda vägg och solida bottenlager. Den slutliga genererade modellen har ingen söm. Global spiral vas går före spiralmodifierare för höjdintervall."
 
 msgid ""
 "If smooth or traditional mode is selected, a timelapse video will be generated for each print. After each layer is printed, a snapshot is taken with the chamber camera. All of these snapshots are composed into a timelapse video when printing completes.\n"
@@ -26665,11 +26766,13 @@ msgstr "Verktyg per portal"
 msgid "Number of independent toolheads per gantry along X. 2 for IDEX-style."
 msgstr "Antal oberoende verktygshuvuden per portal längs X. 2 för IDEX-typ."
 
+# AI Translated
 msgid "Tool 1 Position"
-msgstr ""
+msgstr "Position för verktyg 1"
 
+# AI Translated
 msgid "Physical position on the bed where tool T1 is located. Determines how tool indices map to bed zones. For single-gantry setups (IDEX) only left/right matters; for dual-gantry setups (IQEX) all four corners are selectable (front = lower Y / near the operator, rear = higher Y / back of machine)."
-msgstr ""
+msgstr "Fysisk position på byggplattan där verktyg T1 finns. Avgör hur verktygsindex mappas till zoner på byggplattan. För uppställningar med en portal (IDEX) spelar bara vänster/höger roll; för uppställningar med två portaler (IQEX) kan alla fyra hörnen väljas (fram = lägre Y / nära operatören, bak = högre Y / maskinens baksida)."
 
 # AI Translated
 msgid "Nozzle Clearance X"
@@ -27070,11 +27173,15 @@ msgstr "Botten gränssnitts mellanrum"
 msgid "This is the spacing of bottom interface lines. 0 means solid interface."
 msgstr "Mellanrummet på botten gränssnittets linjer. 0 betyder solid gränssnitt"
 
+# AI Translated
 msgid ""
 "This is the speed for support interfaces.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Detta är hastigheten för supportens kontaktytor.\n"
+"\n"
+"Den resulterande hastigheten begränsas av filamentets ”Max volymetrisk hastighet”."
 
 msgid "Base pattern"
 msgstr "Botten mönster"
@@ -27121,11 +27228,15 @@ msgstr "Expansion av normal support"
 msgid "Expand (+) or shrink (-) the horizontal span of normal support."
 msgstr "Expandera (+) eller krymp (-) det horisontella spännvidden för normalt stöd"
 
+# AI Translated
 msgid ""
 "This is the speed for support.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Detta är hastigheten för support.\n"
+"\n"
+"Den resulterande hastigheten begränsas av filamentets ”Max volymetrisk hastighet”."
 
 # AI Translated
 msgid ""
@@ -27527,11 +27638,15 @@ msgstr "Den här G-code:n infogas när extruderingstypen ändras för det aktiva
 msgid "Line width for top surfaces. If expressed as a %, it will be computed over the nozzle diameter."
 msgstr "Linjebredd för ovansidor. Om värdet anges i % beräknas det utifrån nozzeldiametern."
 
+# AI Translated
 msgid ""
 "This is the speed for solid top surface infill.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and, unless the surface is ironed, \"Max external volumetric speed\"."
 msgstr ""
+"Detta är hastigheten för solid ifyllnad av toppytan.\n"
+"\n"
+"Den resulterande hastigheten begränsas av filamentets ”Max volymetrisk hastighet” och, om ytan inte stryks, av ”Max extern volymetrisk hastighet”."
 
 msgid "Top shell layers"
 msgstr "Övre skal lager"
@@ -28430,44 +28545,57 @@ msgstr "Datamapp"
 msgid "Load and store settings at the given directory. This is useful for maintaining different profiles or including configurations from a network storage."
 msgstr "Läs in och lagra inställningar i den angivna mappen. Det är användbart för att ha olika profiler eller för att inkludera konfigurationer från en nätverkslagring."
 
+# AI Translated
 msgid "Start the MCP server for AI agents on 127.0.0.1 for this run, whatever the preference says."
-msgstr ""
+msgstr "Starta MCP-servern för AI-agenter på 127.0.0.1 för den här körningen, oavsett inställningen."
 
+# AI Translated
 msgid "MCP server port"
-msgstr ""
+msgstr "MCP-serverns port"
 
+# AI Translated
 msgid "Start the MCP server for this run on this port, as --mcp does. 0 takes the port from the preference, or 13619."
-msgstr ""
+msgstr "Starta MCP-servern för den här körningen på den här porten, som --mcp gör. 0 tar porten från inställningen, eller 13619."
 
+# AI Translated
 msgid "MCP stdio bridge"
-msgstr ""
+msgstr "MCP-stdio-brygga"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: The previous msgstr was the untranslated English text.
 msgid "Act as an MCP server on standard input and output for clients that cannot use HTTP, forwarding to the running OrcaSlicer (started with --mcp when none answers)."
-msgstr "Act as an MCP server on standard input and output for clients that cannot use HTTP, forwarding to the running APslicer (started with --mcp when none answers)."
+msgstr "Fungera som MCP-server på standard in och ut för klienter som inte kan använda HTTP, med vidarebefordran till den körande APslicer (startad med --mcp när ingen svarar)."
 
+# AI Translated
 msgid "Run a replay or script"
-msgstr ""
+msgstr "Kör en uppspelning eller ett skript"
 
+# AI Translated
 msgid "Run a replay (.json) or a Python script (.py) once the GUI is ready, then exit: 0 when it passed or finished, 1 when a step failed or the script did not finish, 2 when the file is invalid or cannot be read."
-msgstr ""
+msgstr "Kör en uppspelning (.json) eller ett Python-skript (.py) när gränssnittet är klart och avsluta sedan: 0 när den lyckades eller slutfördes, 1 när ett steg misslyckades eller skriptet inte slutfördes, 2 när filen är ogiltig eller inte kan läsas."
 
+# AI Translated
 msgid "Unrestricted Python scripts"
-msgstr ""
+msgstr "Obegränsade Python-skript"
 
+# AI Translated
 msgid "Let Python scripts bypass the permission checks for this run, whatever the preference says."
-msgstr ""
+msgstr "Låt Python-skript kringgå behörighetskontrollerna för den här körningen, oavsett inställningen."
 
+# AI Translated
 msgid "Design tab"
-msgstr ""
+msgstr "Fliken Design"
 
+# AI Translated
 msgid "Show the Design tab and offer its commands for this run, whatever the CAD feature preference says."
-msgstr ""
+msgstr "Visa fliken Design och erbjud dess kommandon för den här körningen, oavsett inställningen för CAD-funktionen."
 
 msgid "Output directory"
 msgstr "Mata ut katalog"
 
+# AI Translated
 msgid "This is the output directory for exported files. With --run, it is where the run's files go: a replay's result.json and screenshots, and the files saved without a path."
-msgstr ""
+msgstr "Detta är utdatamappen för exporterade filer. Med --run hamnar körningens filer här: en uppspelnings result.json och skärmbilder, och filer som sparas utan sökväg."
 
 # AI Translated
 msgid "Export statistics"
@@ -29689,10 +29817,11 @@ msgstr ""
 "Möjliga värden:\n"
 "[\"Perimeter\", \"ExternalPerimeter\", \"OverhangPerimeter\", \"InternalInfill\", \"SolidInfill\", \"TopSolidInfill\", \"BottomSurface\", \"BridgeInfill\", \"GapFill\", \"Ironing\", \"Skirt\", \"Brim\", \"SupportMaterial\", \"SupportMaterialInterface\", \"SupportTransition\", \"WipeTower\", \"Mixed\"]"
 
+# AI Translated
 #. TRN %1% is the filament slot number, %2% the variant the printer requires, %3% the variant whose values are published.
 #, boost-format
 msgid "Slot %1%: the printer needs the \"%2%\" variant, which the filament does not define. Publishing the values printed with \"%3%\"."
-msgstr ""
+msgstr "Fack %1%: skrivaren kräver varianten \"%2%\", som filamentet inte definierar. Värdena som skrivs ut med \"%3%\" publiceras."
 
 msgid "Error in zip archive"
 msgstr "Fel i zip arkiv"
@@ -30748,13 +30877,15 @@ msgstr ""
 "När skalningsalternativet är aktiverat (rekommenderas) ändras storleken dynamiskt så att den matchar din aktuella nozzeldiameter och en lämplig lagerhöjd, vilket gör testet både noggrant och lättläst.\n"
 "Stäng bara av skalningen om du vill skriva ut referensmodellen exakt som den är."
 
+# AI Translated
 msgid "Filament: "
-msgstr ""
+msgstr "Filament: "
 
+# AI Translated
 #. TRN %1% is a filament preset name, %2% the number of the extruder that prints it.
 #, boost-format
 msgid "%1% (Extruder %2%)"
-msgstr ""
+msgstr "%1% (extruder %2%)"
 
 msgid "PA Calibration"
 msgstr "PA kalibrering"
@@ -31213,8 +31344,9 @@ msgstr "Time-lapse"
 msgid "Enable IFS"
 msgstr "Aktivera IFS"
 
+# AI Translated
 msgid "Flow calibration"
-msgstr ""
+msgstr "Flödeskalibrering"
 
 # AI Translated
 #, c-format, boost-format
@@ -32028,8 +32160,9 @@ msgstr "Ingen giltig session upptäcktes. Vill du fortsätta med inloggning till
 msgid "Success!"
 msgstr "Lyckades!"
 
+# AI Translated
 msgid "Tip: a printer that has just been switched on can take up to a minute to answer. Wait a little and test again. The computer and the printer must be on the same network (box or router); one can be on a cable and the other on Wi-Fi."
-msgstr ""
+msgstr "Tips: en skrivare som nyss har slagits på kan behöva upp till en minut för att svara. Vänta en stund och testa igen. Datorn och skrivaren måste vara på samma nätverk (box eller router); den ena kan vara ansluten med kabel och den andra via Wi-Fi."
 
 # AI Translated
 msgid "Generate API Key"
@@ -32047,17 +32180,21 @@ msgstr "API-nyckel skapad."
 msgid "Are you sure to log out?"
 msgstr "Är du säker på att du vill logga ut?"
 
+# AI Translated
 msgid "Wi-Fi IP address"
-msgstr ""
+msgstr "IP-adress för Wi-Fi"
 
+# AI Translated
 msgid "Cable (RJ45) IP address"
-msgstr ""
+msgstr "IP-adress för kabel (RJ45)"
 
+# AI Translated
 msgid "Optional. The address of the printer on its network cable (RJ45). APslicer uses the Wi-Fi address or the cable address, whichever answers, and switches by itself if one stops answering."
-msgstr ""
+msgstr "Valfritt. Skrivarens adress via dess nätverkskabel (RJ45). APslicer använder Wi-Fi-adressen eller kabeladressen, den som svarar, och växlar själv om en slutar svara."
 
+# AI Translated
 msgid "Enter the cable (RJ45) IP address first."
-msgstr ""
+msgstr "Ange först IP-adressen för kabeln (RJ45)."
 
 # AI Translated
 msgid "View print host webui in Device tab"
@@ -35486,11 +35623,12 @@ msgstr "Skissen är tom — inget sparades"
 msgid "Sketch updated"
 msgstr "Skissen uppdaterad"
 
+# AI Translated
 #. TRN Design tab status after Confirm on a sketch re-opened for editing. %1% is why the model could
 #. not be rebuilt with the edited sketch, such as a fillet that no longer fits.
 #, boost-format
 msgid "The sketch could not be replaced: %1%"
-msgstr ""
+msgstr "Skissen kunde inte ersättas: %1%"
 
 # AI Translated
 #, c-format
@@ -35627,10 +35765,11 @@ msgstr[1] "%d frihetsgrader"
 msgid "Sketch %d"
 msgstr "Skiss %d"
 
+# AI Translated
 #. TRN %1% is the name of the sketch being edited, as its Feature tree row shows it.
 #, boost-format
 msgid "Editing: %1%   ·   N = look normal to the plane   ·   Confirm or Cancel in the toolbar"
-msgstr ""
+msgstr "Redigerar: %1%   ·   N = titta vinkelrätt mot planet   ·   Bekräfta eller Avbryt i verktygsfältet"
 
 # AI Translated
 #, c-format, boost-format
@@ -36324,8 +36463,9 @@ msgstr "Dra i ett hörn för att skala, i mitten för att flytta  ·  Enter elle
 msgid "  ·  Esc goes back to Select"
 msgstr "  ·  Esc går tillbaka till Välj"
 
+# AI Translated
 msgid "  ·  click a constraint badge to select it"
-msgstr ""
+msgstr "  ·  klicka på en villkorsetikett för att välja den"
 
 # AI Translated
 #, c-format, boost-format
@@ -36770,10 +36910,11 @@ msgstr "Villkor"
 msgid "Constraints (%d)"
 msgstr "Villkor (%d)"
 
+# AI Translated
 #. TRN Design tab status line. %1% names the selected sketch constraint, e.g. "Horizontal E0·P0 — E0·P1".
 #, boost-format
 msgid "%1% selected — Delete removes it"
-msgstr ""
+msgstr "%1% markerat – Delete tar bort det"
 
 # AI Translated
 msgid "Constraint deleted"
@@ -37589,8 +37730,9 @@ msgstr "Byt namn…"
 msgid "Select a feature, or a body, to rename it"
 msgstr "Välj en operation eller en kropp för att byta namn på den"
 
+# AI Translated
 msgid "Give the selected feature, or the selected body, a name you will recognise in its list"
-msgstr ""
+msgstr "Ge den markerade operationen eller kroppen ett namn som du känner igen i listan"
 
 # AI Translated
 msgctxt "Design"
@@ -37937,145 +38079,180 @@ msgstr "Vinkel / avstånd…"
 msgid "Type the angle between two lines, or the distance between the two picks"
 msgstr "Skriv in vinkeln mellan två linjer eller avståndet mellan de två valda objekten"
 
+# AI Translated
 msgctxt "Design"
 msgid "Describe design"
-msgstr ""
+msgstr "Beskriv designen"
 
+# AI Translated
 msgctxt "Design"
 msgid "Feature describe"
-msgstr ""
+msgstr "Beskriv operation"
 
+# AI Translated
 msgctxt "Design"
 msgid "Body describe"
-msgstr ""
+msgstr "Beskriv kropp"
 
+# AI Translated
 msgctxt "Design"
 msgid "Body section"
-msgstr ""
+msgstr "Snitt genom kropp"
 
+# AI Translated
 msgctxt "Design"
 msgid "Body compare"
-msgstr ""
+msgstr "Jämför kroppar"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch describe"
-msgstr ""
+msgstr "Beskriv skiss"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch validate"
-msgstr ""
+msgstr "Validera skiss"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch list constraints"
-msgstr ""
+msgstr "Lista skissens villkor"
 
+# AI Translated
 msgctxt "Design"
 msgid "Import step"
-msgstr ""
+msgstr "Importera STEP"
 
+# AI Translated
 msgctxt "Design"
 msgid "Import mesh"
-msgstr ""
+msgstr "Importera mesh"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch blend curve"
-msgstr ""
+msgstr "Övergångskurva i skiss"
 
+# AI Translated
 msgctxt "Design"
 msgid "Set variable"
-msgstr ""
+msgstr "Ange variabel"
 
+# AI Translated
 msgctxt "Design"
 msgid "Feature set expression"
-msgstr ""
+msgstr "Ange uttryck för operation"
 
+# AI Translated
 msgctxt "Design"
 msgid "Feature move"
-msgstr ""
+msgstr "Flytta operation"
 
+# AI Translated
 msgctxt "Design"
 msgid "Feature suppress"
-msgstr ""
+msgstr "Undertryck operation"
 
+# AI Translated
 msgctxt "Design"
 msgid "Feature rename"
-msgstr ""
+msgstr "Byt namn på operation"
 
+# AI Translated
 msgctxt "Design"
 msgid "Body set"
-msgstr ""
+msgstr "Ställ in kropp"
 
+# AI Translated
 msgctxt "Design"
 msgid "Commit to plate"
-msgstr ""
+msgstr "Överför till platta"
 
+# AI Translated
 msgctxt "Design"
 msgid "New design"
-msgstr ""
+msgstr "Ny design"
 
+# AI Translated
 msgctxt "Design"
 msgid "Export step"
-msgstr ""
+msgstr "Exportera STEP"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch finish"
-msgstr ""
+msgstr "Slutför skiss"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch cancel"
-msgstr ""
+msgstr "Avbryt skiss"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch edit"
-msgstr ""
+msgstr "Redigera skiss"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch draw"
-msgstr ""
+msgstr "Rita i skiss"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch select"
-msgstr ""
+msgstr "Välj i skiss"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch repair"
-msgstr ""
+msgstr "Reparera skiss"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch set value"
-msgstr ""
+msgstr "Ange värde i skiss"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch transform"
-msgstr ""
+msgstr "Transformera skiss"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch pattern"
-msgstr ""
+msgstr "Mönster i skiss"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch delete constraint"
-msgstr ""
+msgstr "Ta bort villkor i skiss"
 
+# AI Translated
 msgctxt "Design"
 msgid "Align types"
-msgstr ""
+msgstr "Justeringstyper"
 
+# AI Translated
 msgctxt "Design"
 msgid "Select geometry"
-msgstr ""
+msgstr "Välj geometri"
 
+# AI Translated
 msgctxt "Design"
 msgid "Confirm tool"
-msgstr ""
+msgstr "Bekräfta verktyg"
 
+# AI Translated
 msgctxt "Design"
 msgid "Cancel tool"
-msgstr ""
+msgstr "Avbryt verktyg"
 
+# AI Translated
 msgctxt "Design"
 msgid "Place body"
-msgstr ""
+msgstr "Placera kropp"
 
 # AI Translated
 msgid "Type the text to insert"
@@ -38520,8 +38697,9 @@ msgstr "kräver en cylindrisk yta i båda ändar — kopplingen %1% sitter på e
 msgid "needs a cylindrical face at both ends — connector %1% is on a curved face"
 msgstr "kräver en cylindrisk yta i båda ändar — kopplingen %1% sitter på en krökt yta"
 
+# AI Translated
 msgid "A picked face or edge is no longer on the model — pick it again"
-msgstr ""
+msgstr "En vald yta eller kant finns inte längre på modellen – välj den igen"
 
 # AI Translated
 msgid "An angled plane needs an edge to tilt about — pick Edge A"
@@ -39214,8 +39392,9 @@ msgstr "Rekommendationer för standardläge"
 msgid "Target Color"
 msgstr "Målfärg"
 
+# AI Translated
 msgid "Matching Color"
-msgstr ""
+msgstr "Matchande färg"
 
 # AI Translated
 msgid "Select Color Decomposition"
@@ -39342,12 +39521,14 @@ msgstr "Gradientslut"
 msgid "Gradient color"
 msgstr "Gradientfärg"
 
+# AI Translated
 #. TRN: Co-extruded filament has two or more solid colors side by side along its length (e.g. dual color silk).
 msgid "Add co-extruded color"
-msgstr ""
+msgstr "Lägg till samextruderad färg"
 
+# AI Translated
 msgid "Co-extruded color"
-msgstr ""
+msgstr "Samextruderad färg"
 
 # AI Translated
 msgid "Add color"
@@ -42628,15 +42809,17 @@ msgstr "Klicka för att redigera förhållandet"
 msgid "Effect Preview"
 msgstr "Förhandsvisning av effekt"
 
+# AI Translated
 msgid "Mixed Materials"
-msgstr ""
+msgstr "Blandade material"
 
 # AI Translated
 msgid "Remove the third material"
 msgstr "Ta bort det tredje materialet"
 
+# AI Translated
 msgid "Add material"
-msgstr ""
+msgstr "Lägg till material"
 
 # AI Translated
 msgid "Gradient Effect"
@@ -42646,8 +42829,9 @@ msgstr "Gradienteffekt"
 msgid "Enable per-part gradient effect"
 msgstr "Aktivera gradienteffekt per del"
 
+# AI Translated
 msgid "Recommendations"
-msgstr ""
+msgstr "Rekommendationer"
 
 # AI Translated
 msgid "-- Select --"
@@ -43144,44 +43328,56 @@ msgctxt "Permission category"
 msgid "Events"
 msgstr "Händelser"
 
+# AI Translated
 msgid "Enter an absolute path on this computer. Add /* at the end to include the folder and everything below it; no other wildcard is accepted. A read/write grant can create files through open(), but does not cover create or delete events such as os.mkdir and os.remove."
-msgstr ""
+msgstr "Ange en absolut sökväg på den här datorn. Lägg till /* i slutet för att ta med mappen och allt under den; inga andra jokertecken accepteras. En läs-/skrivbehörighet kan skapa filer via open(), men täcker inte skapande- eller raderingshändelser som os.mkdir och os.remove."
 
+# AI Translated
 msgctxt "Permission access"
 msgid "Create"
-msgstr ""
+msgstr "Skapa"
 
+# AI Translated
 msgctxt "Permission access"
 msgid "Delete"
-msgstr ""
+msgstr "Radera"
 
+# AI Translated
 msgid "File system: Create"
-msgstr ""
+msgstr "Filsystem: Skapa"
 
+# AI Translated
 msgid "File system: Delete"
-msgstr ""
+msgstr "Filsystem: Radera"
 
+# AI Translated
 msgid "Choose none, selected folders, or all folders. Enter an absolute folder path to allow operations directly inside it, or add /* to include all nested folders. No other wildcard is accepted. Delete access allows deleting files and folders inside the granted scope; deleting the granted folder itself requires access to its parent. Some folders are allowed automatically, while protected paths remain blocked. Other operations may require approval. A background operation needing approval is denied first; after approval, a retry may succeed."
-msgstr ""
+msgstr "Välj inga, valda eller alla mappar. Ange en absolut mappsökväg för att tillåta åtgärder direkt i den, eller lägg till /* för att ta med alla nästlade mappar. Inga andra jokertecken accepteras. Raderingsåtkomst tillåter radering av filer och mappar inom det beviljade området; att radera den beviljade mappen själv kräver åtkomst till dess överordnade mapp. Vissa mappar tillåts automatiskt, medan skyddade sökvägar förblir blockerade. Andra åtgärder kan kräva godkännande. En bakgrundsåtgärd som behöver godkännande nekas först; efter godkännande kan ett nytt försök lyckas."
 
+# AI Translated
 msgctxt "Permission access"
 msgid "None"
-msgstr ""
+msgstr "Ingen"
 
+# AI Translated
 msgid "Selected folders"
-msgstr ""
+msgstr "Valda mappar"
 
+# AI Translated
 msgid "All folders"
-msgstr ""
+msgstr "Alla mappar"
 
+# AI Translated
 msgid "Absolute folder path"
-msgstr ""
+msgstr "Absolut mappsökväg"
 
+# AI Translated
 msgid "Add a folder to save selected-folder access. No selected folders are saved until you add one."
-msgstr ""
+msgstr "Lägg till en mapp för att spara åtkomst till valda mappar. Inga valda mappar sparas förrän du lägger till en."
 
+# AI Translated
 msgid "The wildcard is ignored when combined with folder paths. Remove it or choose all folders."
-msgstr ""
+msgstr "Jokertecknet ignoreras tillsammans med mappsökvägar. Ta bort det eller välj alla mappar."
 
 # AI Translated
 msgid "C:\\path\\to\\directory\\*"
@@ -43195,22 +43391,28 @@ msgstr "/path/to/directory/*"
 msgid "Enter a full http:// or https:// URL; only its scheme and host are saved, so the grant covers every port, path, and query on that host. A network socket grant also accepts a bare host name or IP address, with or without a port, and covers every port on that host. Other schemes are not accepted. Grants in either list are checked for HTTP and socket access."
 msgstr "Ange en fullständig URL med http:// eller https://; endast dess schema och värd sparas, så behörigheten omfattar alla portar, sökvägar och frågesträngar på den värden. En nätverkssocketbehörighet accepterar också enbart ett värdnamn eller en IP-adress, med eller utan port, och omfattar alla portar på den värden. Andra scheman accepteras inte. Behörigheter i båda listorna kontrolleras för HTTP- och socketåtkomst."
 
+# AI Translated
 msgid "Executable grants cover all arguments. CommandLine: entries cover only the exact command line."
-msgstr ""
+msgstr "Behörigheter för körbara filer omfattar alla argument. CommandLine:-poster omfattar bara den exakta kommandoraden."
 
+# AI Translated
 msgid "Executable or command name"
-msgstr ""
+msgstr "Namn på körbar fil eller kommando"
 
 # AI Translated
 msgid "Allow this plugin to create threads."
 msgstr "Tillåt den här insticksmodulen att skapa trådar."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: The previous msgstr was the untranslated English text.
 #. TRN The name of a plugin permission: calling OrcaSlicer's tools, the commands AI agents call (MCP tools).
 msgid "OrcaSlicer tools"
-msgstr "APslicer tools"
+msgstr "APslicer-verktyg"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: The previous msgstr was the untranslated English text.
 msgid "Allow this plugin to call OrcaSlicer's tools, as AI agents do: change your project, presets and files, run post-processing scripts, and answer dialogs, permission requests included."
-msgstr "Allow this plugin to call APslicer's tools, as AI agents do: change your project, presets and files, run post-processing scripts, and answer dialogs, permission requests included."
+msgstr "Tillåt den här insticksmodulen att anropa APslicers verktyg, som AI-agenter gör: ändra ditt projekt, dina förinställningar och filer, köra efterbehandlingsskript och besvara dialogrutor, behörighetsförfrågningar inräknade."
 
 # AI Translated
 msgid "Enter a category and event separated by a colon, such as Socket:socket.__new__."
@@ -43320,20 +43522,23 @@ msgstr "Lägg till"
 msgid "Add value to %s"
 msgstr "Lägg till värde i %s"
 
+# AI Translated
 #. TRN %s is the original permission value that was removed outside this dialog.
 #, c-format, boost-format
 msgid "The original value is no longer granted: %s. Add the edited value or discard it."
-msgstr ""
+msgstr "Det ursprungliga värdet är inte längre beviljat: %s. Lägg till det redigerade värdet eller överge det."
 
+# AI Translated
 #. TRN %s is the original permission value before the user's unsaved edit.
 #, c-format, boost-format
 msgid "Unsaved edit of: %s"
-msgstr ""
+msgstr "Osparad redigering av: %s"
 
+# AI Translated
 #. TRN %s is the original permission value whose unsaved edit will be discarded.
 #, c-format, boost-format
 msgid "Discard edit of %s"
-msgstr ""
+msgstr "Överge redigeringen av %s"
 
 # AI Translated
 msgctxt "Permission value"
@@ -43454,6 +43659,8 @@ msgstr "Saknade insticksmoduler"
 msgid "Refreshing plugins data"
 msgstr "Uppdaterar data för insticksmoduler"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: The previous msgstr was the untranslated English text.
 #, c-format, boost-format
 msgid ""
 "Enable full access for \"%s\"?\n"
@@ -43462,29 +43669,37 @@ msgid ""
 "\n"
 "Only enable this for a plugin you trust."
 msgstr ""
-"Enable full access for \"%s\"?\n"
+"Aktivera full åtkomst för \"%s\"?\n"
 "\n"
-"Full access turns off permission auditing for this plugin: its file system, network, process, thread, event and APslicer tools permissions are no longer checked. The plugin can read and write most files your user account can access, including startup scripts, SSH keys and a writable APslicer installation. Modifying startup or application files can let code run outside these checks. Direct Python access to APslicer's configuration, secret, certificate and install-state paths stays blocked, but subprocesses are not restricted. Full access is not a sandbox.\n"
+"Full åtkomst stänger av behörighetsgranskningen för den här insticksmodulen: dess behörigheter för filsystem, nätverk, processer, trådar, händelser och APslicer-verktyg kontrolleras inte längre. Insticksmodulen kan läsa och skriva de flesta filer som ditt användarkonto har åtkomst till, inklusive startskript, SSH-nycklar och en skrivbar APslicer-installation. Att ändra start- eller programfiler kan låta kod köras utanför dessa kontroller. Direkt Python-åtkomst till APslicers sökvägar för konfiguration, hemligheter, certifikat och installationsstatus förblir blockerad, men underprocesser begränsas inte. Full åtkomst är ingen sandlåda.\n"
 "\n"
-"Only enable this for a plugin you trust."
+"Aktivera detta bara för en insticksmodul du litar på."
 
 # AI Translated
 msgid "Invalid permission save request."
 msgstr "Ogiltig begäran om att spara behörigheter."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Allow \"%s\" to delete entries in all folders?\n"
 "\n"
 "This includes deleting existing files and folders accessible to your account. Protected paths remain blocked. Only allow this for a plugin you trust."
 msgstr ""
+"Tillåta \"%s\" att radera poster i alla mappar?\n"
+"\n"
+"Detta omfattar radering av befintliga filer och mappar som ditt konto har åtkomst till. Skyddade sökvägar förblir blockerade. Tillåt detta bara för en insticksmodul du litar på."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Allow \"%s\" to create entries in all folders?\n"
 "\n"
 "This includes creating files and folders accessible to your account. Protected paths remain blocked. Only allow this for a plugin you trust."
 msgstr ""
+"Tillåta \"%s\" att skapa poster i alla mappar?\n"
+"\n"
+"Detta omfattar att skapa filer och mappar som ditt konto har åtkomst till. Skyddade sökvägar förblir blockerade. Tillåt detta bara för en insticksmodul du litar på."
 
 # AI Translated
 msgid "Failed to save permissions."
@@ -43495,19 +43710,27 @@ msgstr "Det gick inte att spara behörigheterna."
 msgid "Cannot save \"%1%\": %2%"
 msgstr "Det går inte att spara \"%1%\": %2%"
 
+# AI Translated
 #, boost-format
 msgid ""
 "Allow \"%1%\" to delete entries throughout \"%2%\"?\n"
 "\n"
 "This covers the entire filesystem, drive, or network share named by this path, including existing files and folders in nested folders. Protected paths remain blocked. Only allow this for a plugin you trust."
 msgstr ""
+"Tillåta \"%1%\" att radera poster i hela \"%2%\"?\n"
+"\n"
+"Detta omfattar hela filsystemet, enheten eller nätverksresursen som sökvägen anger, inklusive befintliga filer och mappar i nästlade mappar. Skyddade sökvägar förblir blockerade. Tillåt detta bara för en insticksmodul du litar på."
 
+# AI Translated
 #, boost-format
 msgid ""
 "Allow \"%1%\" to create entries throughout \"%2%\"?\n"
 "\n"
 "This covers the entire filesystem, drive, or network share named by this path, including nested folders. Protected paths remain blocked. Only allow this for a plugin you trust."
 msgstr ""
+"Tillåta \"%1%\" att skapa poster i hela \"%2%\"?\n"
+"\n"
+"Detta omfattar hela filsystemet, enheten eller nätverksresursen som sökvägen anger, inklusive nästlade mappar. Skyddade sökvägar förblir blockerade. Tillåt detta bara för en insticksmodul du litar på."
 
 # AI Translated
 #, c-format, boost-format
@@ -43662,20 +43885,25 @@ msgstr "Skrivaranslutning"
 msgid "Please set up your printer connection to view the device."
 msgstr "Konfigurera skrivaranslutningen för att visa enheten."
 
+# AI Translated
 msgid "In the Prepare tab, click the Wi-Fi icon next to your printer."
-msgstr ""
+msgstr "Klicka på Wi-Fi-ikonen bredvid din skrivare på fliken Förbered."
 
+# AI Translated
 msgid "Enter the printer's IP address: Wi-Fi, cable (RJ45), or both. APslicer uses whichever answers."
-msgstr ""
+msgstr "Ange skrivarens IP-adress: Wi-Fi, kabel (RJ45) eller båda. APslicer använder den som svarar."
 
+# AI Translated
 msgid "The IP address is shown on the printer's screen, in its network or Wi-Fi settings."
-msgstr ""
+msgstr "IP-adressen visas på skrivarens skärm, i dess nätverks- eller Wi-Fi-inställningar."
 
+# AI Translated
 msgid "Click OK: this Device tab then shows your printer."
-msgstr ""
+msgstr "Klicka på OK: den här fliken Enhet visar då din skrivare."
 
+# AI Translated
 msgid "A printer that has just been switched on can take up to a minute to answer: wait a little, then click Refresh."
-msgstr ""
+msgstr "En skrivare som nyss har slagits på kan behöva upp till en minut för att svara: vänta en stund och klicka sedan på Uppdatera."
 
 # AI Translated
 msgid "No model information"
@@ -43962,67 +44190,83 @@ msgstr "Det gick inte att läsa texturfilen."
 msgid "Projection frame - drag over the model, then Apply"
 msgstr "Projektionsram - dra över modellen och tryck sedan på Tillämpa"
 
+# AI Translated
 msgid "Separator"
-msgstr ""
+msgstr "Avgränsare"
 
+# AI Translated
 msgid "Auto orient"
-msgstr ""
+msgstr "Orientera automatiskt"
 
+# AI Translated
 msgid "Group name"
-msgstr ""
+msgstr "Gruppnamn"
 
+# AI Translated
 msgid "Customize Toolbar"
-msgstr ""
+msgstr "Anpassa verktygsfältet"
 
+# AI Translated
 msgid "Uncheck an icon to hide it. Select a row and move it to change the order."
-msgstr ""
+msgstr "Avmarkera en ikon för att dölja den. Välj en rad och flytta den för att ändra ordningen."
 
+# AI Translated
 msgid "Object tools"
-msgstr ""
+msgstr "Objektverktyg"
 
+# AI Translated
 msgid "Reset to default"
-msgstr ""
+msgstr "Återställ standard"
 
+# AI Translated
 msgctxt "Move a row"
 msgid "Up"
-msgstr ""
+msgstr "Upp"
 
+# AI Translated
 msgctxt "Move a row"
 msgid "Down"
-msgstr ""
+msgstr "Ned"
 
+# AI Translated
 msgctxt "Verb"
 msgid "Group"
-msgstr ""
+msgstr "Gruppera"
 
+# AI Translated
 msgid "Ungroup"
-msgstr ""
+msgstr "Dela upp grupp"
 
+# AI Translated
 #. TRN Tooltip of the Move up button in the Customize Toolbar dialog. %1% is a key chord such as "Alt+Arrow Up".
 #. TRN Tooltip of a row's arrow in the Customize Toolbar dialog. %1% is a key chord such as "Alt+Arrow Up".
 #, boost-format
 msgid "Move up (%1%)"
-msgstr ""
+msgstr "Flytta upp (%1%)"
 
+# AI Translated
 #. TRN Tooltip of the Move down button in the Customize Toolbar dialog. %1% is a key chord such as "Alt+Arrow Down".
 #. TRN Tooltip of a row's arrow in the Customize Toolbar dialog. %1% is a key chord such as "Alt+Arrow Down".
 #, boost-format
 msgid "Move down (%1%)"
-msgstr ""
+msgstr "Flytta ner (%1%)"
 
+# AI Translated
 #. TRN Tooltip of the "Group" button. %1% and %2% are key names such as "Ctrl" and "Shift".
 #, boost-format
 msgid "%1%+click or %2%+click icons of one list to select several, then group them under one toolbar button."
-msgstr ""
+msgstr "%1%+klicka eller %2%+klicka på ikoner i en lista för att välja flera och gruppera dem sedan under en knapp i verktygsfältet."
 
+# AI Translated
 #. TRN Default name of a new toolbar group in the Customize Toolbar dialog. %1% is a number.
 #, boost-format
 msgid "Group %1%"
-msgstr ""
+msgstr "Grupp %1%"
 
+# AI Translated
 #. TRN Shown next to a toolbar icon the current printer or selection leaves off the toolbar.
 msgid "(not on the toolbar right now)"
-msgstr ""
+msgstr "(inte i verktygsfältet just nu)"
 
 # AI Translated
 msgid "Moving island  |  release to drop, Esc to cancel"
@@ -44418,19 +44662,27 @@ msgstr "Visa inte det här tipset igen"
 msgid "Tip: You can review and change this plugin's saved permissions in the Plugins dialog, on the Permissions tab."
 msgstr "Tips: Du kan se över och ändra den här insticksmodulens sparade behörigheter i dialogrutan Insticksmoduler, på fliken Behörigheter."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to create files anywhere on this computer.\n"
 "\n"
 "Paths the host denies stay blocked."
 msgstr ""
+"Insticksmodulen \"%s\" begär att få skapa filer var som helst på den här datorn.\n"
+"\n"
+"Sökvägar som värden nekar förblir blockerade."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to delete files anywhere on this computer.\n"
 "\n"
 "Paths the host denies stay blocked."
 msgstr ""
+"Insticksmodulen \"%s\" begär att få radera filer var som helst på den här datorn.\n"
+"\n"
+"Sökvägar som värden nekar förblir blockerade."
 
 # AI Translated
 #, c-format, boost-format
@@ -44443,6 +44695,7 @@ msgstr ""
 "\n"
 "Den här åtgärden exponerar inget mål som granskningskroken kan visa."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to create files in the following folder:\n"
@@ -44455,8 +44708,17 @@ msgid_plural ""
 "\n"
 "Approval covers creating entries directly inside each listed folder. Only targets ending in /* or \\* also include their folder's subfolders, at any depth. Exact folder targets cover the entries directly inside that folder only. A target that is a filesystem, drive, or network share root, such as /*, C:\\*, or \\\\server\\share\\*, covers that entire filesystem, drive, or network share."
 msgstr[0] ""
+"Insticksmodulen \"%s\" begär att få skapa filer i följande mapp:\n"
+"%s\n"
+"\n"
+"Godkännandet gäller skapande av poster direkt i den angivna mappen. Endast ett mål som slutar på /* eller \\* omfattar även mappens undermappar, på alla djup. Ett exakt mappmål omfattar bara posterna direkt i den mappen. Ett mål som är roten i ett filsystem, en enhet eller en nätverksresurs, till exempel /*, C:\\* eller \\\\server\\share\\*, omfattar hela det filsystemet, den enheten eller den nätverksresursen."
 msgstr[1] ""
+"Insticksmodulen \"%s\" begär att få skapa filer i följande mappar:\n"
+"%s\n"
+"\n"
+"Godkännandet gäller skapande av poster direkt i varje angiven mapp. Endast mål som slutar på /* eller \\* omfattar även sin mapps undermappar, på alla djup. Exakta mappmål omfattar bara posterna direkt i den mappen. Ett mål som är roten i ett filsystem, en enhet eller en nätverksresurs, till exempel /*, C:\\* eller \\\\server\\share\\*, omfattar hela det filsystemet, den enheten eller den nätverksresursen."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to delete files in the following folder:\n"
@@ -44469,8 +44731,17 @@ msgid_plural ""
 "\n"
 "Approval covers deleting entries directly inside each listed folder. Only targets ending in /* or \\* also include their folder's subfolders, at any depth. Exact folder targets cover the entries directly inside that folder only. A target that is a filesystem, drive, or network share root, such as /*, C:\\*, or \\\\server\\share\\*, covers that entire filesystem, drive, or network share."
 msgstr[0] ""
+"Insticksmodulen \"%s\" begär att få radera filer i följande mapp:\n"
+"%s\n"
+"\n"
+"Godkännandet gäller radering av poster direkt i den angivna mappen. Endast ett mål som slutar på /* eller \\* omfattar även mappens undermappar, på alla djup. Ett exakt mappmål omfattar bara posterna direkt i den mappen. Ett mål som är roten i ett filsystem, en enhet eller en nätverksresurs, till exempel /*, C:\\* eller \\\\server\\share\\*, omfattar hela det filsystemet, den enheten eller den nätverksresursen."
 msgstr[1] ""
+"Insticksmodulen \"%s\" begär att få radera filer i följande mappar:\n"
+"%s\n"
+"\n"
+"Godkännandet gäller radering av poster direkt i varje angiven mapp. Endast mål som slutar på /* eller \\* omfattar även sin mapps undermappar, på alla djup. Exakta mappmål omfattar bara posterna direkt i den mappen. Ett mål som är roten i ett filsystem, en enhet eller en nätverksresurs, till exempel /*, C:\\* eller \\\\server\\share\\*, omfattar hela det filsystemet, den enheten eller den nätverksresursen."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to create files in the following folder:\n"
@@ -44483,8 +44754,17 @@ msgid_plural ""
 "\n"
 "Approval covers creating entries directly inside each listed folder. Only targets ending in /* or \\* also include their folder's subfolders, at any depth. Exact folder targets cover the entries directly inside that folder only."
 msgstr[0] ""
+"Insticksmodulen \"%s\" begär att få skapa filer i följande mapp:\n"
+"%s\n"
+"\n"
+"Godkännandet gäller skapande av poster direkt i den angivna mappen. Endast ett mål som slutar på /* eller \\* omfattar även mappens undermappar, på alla djup. Ett exakt mappmål omfattar bara posterna direkt i den mappen."
 msgstr[1] ""
+"Insticksmodulen \"%s\" begär att få skapa filer i följande mappar:\n"
+"%s\n"
+"\n"
+"Godkännandet gäller skapande av poster direkt i varje angiven mapp. Endast mål som slutar på /* eller \\* omfattar även sin mapps undermappar, på alla djup. Exakta mappmål omfattar bara posterna direkt i den mappen."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to delete files in the following folder:\n"
@@ -44497,7 +44777,15 @@ msgid_plural ""
 "\n"
 "Approval covers deleting entries directly inside each listed folder. Only targets ending in /* or \\* also include their folder's subfolders, at any depth. Exact folder targets cover the entries directly inside that folder only."
 msgstr[0] ""
+"Insticksmodulen \"%s\" begär att få radera filer i följande mapp:\n"
+"%s\n"
+"\n"
+"Godkännandet gäller radering av poster direkt i den angivna mappen. Endast ett mål som slutar på /* eller \\* omfattar även mappens undermappar, på alla djup. Ett exakt mappmål omfattar bara posterna direkt i den mappen."
 msgstr[1] ""
+"Insticksmodulen \"%s\" begär att få radera filer i följande mappar:\n"
+"%s\n"
+"\n"
+"Godkännandet gäller radering av poster direkt i varje angiven mapp. Endast mål som slutar på /* eller \\* omfattar även sin mapps undermappar, på alla djup. Exakta mappmål omfattar bara posterna direkt i den mappen."
 
 # AI Translated
 #, c-format, boost-format
@@ -44529,6 +44817,7 @@ msgstr[1] ""
 "Insticksmodulen \"%s\" begär att få läsa/skriva följande filer:\n"
 "%s"
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to create files in the following folder:\n"
@@ -44541,8 +44830,17 @@ msgid_plural ""
 "\n"
 "Approval covers creating entries directly inside each listed folder. It does not cover their subfolders."
 msgstr[0] ""
+"Insticksmodulen \"%s\" begär att få skapa filer i följande mapp:\n"
+"%s\n"
+"\n"
+"Godkännandet gäller skapande av poster direkt i den angivna mappen. Det omfattar inte dess undermappar."
 msgstr[1] ""
+"Insticksmodulen \"%s\" begär att få skapa filer i följande mappar:\n"
+"%s\n"
+"\n"
+"Godkännandet gäller skapande av poster direkt i varje angiven mapp. Det omfattar inte deras undermappar."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to delete files in the following folder:\n"
@@ -44555,7 +44853,15 @@ msgid_plural ""
 "\n"
 "Approval covers deleting entries directly inside each listed folder. It does not cover their subfolders."
 msgstr[0] ""
+"Insticksmodulen \"%s\" begär att få radera filer i följande mapp:\n"
+"%s\n"
+"\n"
+"Godkännandet gäller radering av poster direkt i den angivna mappen. Det omfattar inte dess undermappar."
 msgstr[1] ""
+"Insticksmodulen \"%s\" begär att få radera filer i följande mappar:\n"
+"%s\n"
+"\n"
+"Godkännandet gäller radering av poster direkt i varje angiven mapp. Det omfattar inte deras undermappar."
 
 # AI Translated
 #, c-format, boost-format
@@ -44583,6 +44889,7 @@ msgstr ""
 "\n"
 "Godkännandet omfattar råa nätverksanslutningar till de listade värdarna. Det begränsar inte portar."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to run the following exact command line:\n"
@@ -44595,8 +44902,17 @@ msgid_plural ""
 "\n"
 "Approval is saved for each exact command line, including its arguments, and covers only that line. A different command line, including different arguments, asks again. The full command lines are shown and saved, so they may contain sensitive values."
 msgstr[0] ""
+"Insticksmodulen \"%s\" begär att få köra följande exakta kommandorad:\n"
+"%s\n"
+"\n"
+"Godkännandet sparas för exakt den här kommandoraden, inklusive dess argument, och gäller bara den. En annan kommandorad, även med andra argument, frågar igen. Hela kommandoraden visas och sparas, så den kan innehålla känsliga värden."
 msgstr[1] ""
+"Insticksmodulen \"%s\" begär att få köra följande exakta kommandorader:\n"
+"%s\n"
+"\n"
+"Godkännandet sparas för varje exakt kommandorad, inklusive dess argument, och gäller bara den raden. En annan kommandorad, även med andra argument, frågar igen. Hela kommandoraderna visas och sparas, så de kan innehålla känsliga värden."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to run the following commands:\n"
@@ -44609,8 +44925,17 @@ msgid_plural ""
 "\n"
 "Approval covers the listed executables with any arguments. Each listed exact command line is saved with its arguments and covers only that command line. Exact command lines are shown and saved in full, so they may contain sensitive values. Approving a shell allows it to run any command."
 msgstr[0] ""
+"Insticksmodulen \"%s\" begär att få köra följande kommandon:\n"
+"%s\n"
+"\n"
+"Godkännandet gäller de angivna körbara filerna med valfria argument. En angiven exakt kommandorad sparas med sina argument och gäller bara den kommandoraden. Exakta kommandorader visas och sparas i sin helhet, så de kan innehålla känsliga värden. Om du godkänner ett skal kan det köra vilket kommando som helst."
 msgstr[1] ""
+"Insticksmodulen \"%s\" begär att få köra följande kommandon:\n"
+"%s\n"
+"\n"
+"Godkännandet gäller de angivna körbara filerna med valfria argument. Varje angiven exakt kommandorad sparas med sina argument och gäller bara den kommandoraden. Exakta kommandorader visas och sparas i sin helhet, så de kan innehålla känsliga värden. Om du godkänner ett skal kan det köra vilket kommando som helst."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to run the following command:\n"
@@ -44623,13 +44948,23 @@ msgid_plural ""
 "\n"
 "Approval covers any arguments. Approving a shell allows it to run any command."
 msgstr[0] ""
+"Insticksmodulen \"%s\" begär att få köra följande kommando:\n"
+"%s\n"
+"\n"
+"Godkännandet gäller valfria argument. Om du godkänner ett skal kan det köra vilket kommando som helst."
 msgstr[1] ""
+"Insticksmodulen \"%s\" begär att få köra följande kommandon:\n"
+"%s\n"
+"\n"
+"Godkännandet gäller valfria argument. Om du godkänner ett skal kan det köra vilket kommando som helst."
 
 # AI Translated
 #, c-format, boost-format
 msgid "Plugin \"%s\" is requesting permission to create a thread."
 msgstr "Insticksmodulen \"%s\" begär behörighet att skapa en tråd."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: The previous msgstr was the untranslated English text.
 #. TRN %s is the plugin's name. "OrcaSlicer's tools" are the commands AI agents call (MCP tools).
 #, c-format, boost-format
 msgid ""
@@ -44637,10 +44972,11 @@ msgid ""
 "\n"
 "Allow it only for a plugin you trust."
 msgstr ""
-"Plugin \"%s\" asks to call APslicer's tools, as AI agents do. With them it can change your project, presets and files, run post-processing scripts and other programs, work in APslicer's window while you use it, and answer dialogs, permission requests included, so it can also give itself any other permission.\n"
+"Insticksmodulen \"%s\" begär att få anropa APslicers verktyg, som AI-agenter gör. Med dem kan den ändra ditt projekt, dina förinställningar och filer, köra efterbehandlingsskript och andra program, arbeta i APslicers fönster medan du använder det, och besvara dialogrutor, behörighetsförfrågningar inräknade, så att den också kan ge sig själv vilken annan behörighet som helst.\n"
 "\n"
-"Allow it only for a plugin you trust."
+"Tillåt detta bara för en insticksmodul du litar på."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to replace the running application with:\n"
@@ -44648,12 +44984,17 @@ msgid ""
 "\n"
 "Approval covers any arguments. Approving a shell allows it to run any command."
 msgstr ""
+"Insticksmodulen \"%s\" begär att få ersätta det körande programmet med:\n"
+"%s\n"
+"\n"
+"Godkännandet gäller valfria argument. Om du godkänner ett skal kan det köra vilket kommando som helst."
 
 # AI Translated
 #, c-format, boost-format
 msgid "Plugin \"%s\" is requesting permission for the Python audit event \"%s\"."
 msgstr "Insticksmodulen \"%s\" begär behörighet för Python-granskningshändelsen \"%s\"."
 
+# AI Translated
 #. TRN %1% is the path the plugin tried to create or delete; %2% is the folder saved as a
 #. grant if the user approves.
 #, boost-format
@@ -44661,7 +45002,10 @@ msgid ""
 "Target: %1%\n"
 "Saved folder: %2%"
 msgstr ""
+"Mål: %1%\n"
+"Sparad mapp: %2%"
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to create the following entry:\n"
@@ -44674,8 +45018,17 @@ msgid_plural ""
 "\n"
 "If you approve, the folder shown with each target is saved as a grant for future operations. Each grant covers creating entries directly inside its folder. It does not cover the subfolders inside that folder."
 msgstr[0] ""
+"Insticksmodulen \"%1%\" begär att få skapa följande post:\n"
+"%2%\n"
+"\n"
+"Om du godkänner sparas mappen som visas vid det här målet som en behörighet för framtida åtgärder. Behörigheten gäller skapande av poster direkt i den mappen. Den omfattar inte mappens undermappar."
 msgstr[1] ""
+"Insticksmodulen \"%1%\" begär att få skapa följande poster:\n"
+"%2%\n"
+"\n"
+"Om du godkänner sparas mappen som visas vid varje mål som en behörighet för framtida åtgärder. Varje behörighet gäller skapande av poster direkt i sin mapp. Den omfattar inte mappens undermappar."
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to delete the following entry:\n"
@@ -44688,7 +45041,15 @@ msgid_plural ""
 "\n"
 "If you approve, the folder shown with each target is saved as a grant for future operations. Each grant covers deleting entries directly inside its folder. It does not cover the subfolders inside that folder."
 msgstr[0] ""
+"Insticksmodulen \"%1%\" begär att få radera följande post:\n"
+"%2%\n"
+"\n"
+"Om du godkänner sparas mappen som visas vid det här målet som en behörighet för framtida åtgärder. Behörigheten gäller radering av poster direkt i den mappen. Den omfattar inte mappens undermappar."
 msgstr[1] ""
+"Insticksmodulen \"%1%\" begär att få radera följande poster:\n"
+"%2%\n"
+"\n"
+"Om du godkänner sparas mappen som visas vid varje mål som en behörighet för framtida åtgärder. Varje behörighet gäller radering av poster direkt i sin mapp. Den omfattar inte mappens undermappar."
 
 # AI Translated
 msgid "Plugin permission request"
@@ -44698,6 +45059,7 @@ msgstr "Behörighetsbegäran från insticksmodul"
 msgid "Plugin permissions"
 msgstr "Behörigheter för insticksmodul"
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to recursively delete the following folder:\n"
@@ -44705,7 +45067,12 @@ msgid ""
 "\n"
 "This target is a filesystem, drive, or network share root. Approval covers that entire filesystem, drive, or network share, and applies to the next matching attempt within one minute after you approve. The current attempt has already been denied. It is not saved as a permission and cannot be reused for another operation. Protected paths stay blocked."
 msgstr ""
+"Insticksmodulen \"%1%\" begär att få radera följande mapp rekursivt:\n"
+"%2%\n"
+"\n"
+"Det här målet är roten i ett filsystem, en enhet eller en nätverksresurs. Godkännandet omfattar hela det filsystemet, den enheten eller den nätverksresursen och gäller nästa matchande försök inom en minut efter att du godkänner. Det aktuella försöket har redan nekats. Det sparas inte som en behörighet och kan inte återanvändas för en annan åtgärd. Skyddade sökvägar förblir blockerade."
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to recursively delete the following folder:\n"
@@ -44713,7 +45080,12 @@ msgid ""
 "\n"
 "This target is a filesystem, drive, or network share root. Approval covers that entire filesystem, drive, or network share while this operation runs. It is not saved as a permission and cannot be reused for another operation. Protected paths stay blocked."
 msgstr ""
+"Insticksmodulen \"%1%\" begär att få radera följande mapp rekursivt:\n"
+"%2%\n"
+"\n"
+"Det här målet är roten i ett filsystem, en enhet eller en nätverksresurs. Godkännandet omfattar hela det filsystemet, den enheten eller den nätverksresursen medan den här åtgärden pågår. Det sparas inte som en behörighet och kan inte återanvändas för en annan åtgärd. Skyddade sökvägar förblir blockerade."
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to recursively delete the following folder:\n"
@@ -44721,7 +45093,12 @@ msgid ""
 "\n"
 "Approval covers deleting the entries in this folder and everything inside it, and applies to the next matching attempt within one minute after you approve. The current attempt has already been denied. It is not saved as a permission and cannot be reused for another operation. Protected paths stay blocked."
 msgstr ""
+"Insticksmodulen \"%1%\" begär att få radera följande mapp rekursivt:\n"
+"%2%\n"
+"\n"
+"Godkännandet gäller radering av posterna i den här mappen och allt som finns i den och gäller nästa matchande försök inom en minut efter att du godkänner. Det aktuella försöket har redan nekats. Det sparas inte som en behörighet och kan inte återanvändas för en annan åtgärd. Skyddade sökvägar förblir blockerade."
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to recursively delete the following folder:\n"
@@ -44729,6 +45106,10 @@ msgid ""
 "\n"
 "Approval covers deleting the entries in this folder and everything inside it while this operation runs. It is not saved as a permission and cannot be reused for another operation. Protected paths stay blocked."
 msgstr ""
+"Insticksmodulen \"%1%\" begär att få radera följande mapp rekursivt:\n"
+"%2%\n"
+"\n"
+"Godkännandet gäller radering av posterna i den här mappen och allt som finns i den medan den här åtgärden pågår. Det sparas inte som en behörighet och kan inte återanvändas för en annan åtgärd. Skyddade sökvägar förblir blockerade."
 
 # AI Translated
 msgid "The preset stores invalid plugin capability configuration JSON."
@@ -44774,8 +45155,9 @@ msgstr "Beredningspipeline"
 msgid "Resource Texture"
 msgstr "Resurstextur"
 
+# AI Translated
 msgid "Resource Printer Asset"
-msgstr ""
+msgstr "Resurs för skrivarresurser"
 
 # AI Translated
 msgid "The plugin's configuration UI was empty. Showing the default editor."
@@ -44943,20 +45325,25 @@ msgstr "Mappen för resurstexturer ligger utanför insticksmodulens mapp"
 msgid "Resource texture directory could not be read"
 msgstr "Mappen för resurstexturer kunde inte läsas"
 
+# AI Translated
 msgid "Printer asset directory is not set"
-msgstr ""
+msgstr "Mappen för skrivarresurser är inte angiven"
 
+# AI Translated
 msgid "Printer asset directory could not be resolved"
-msgstr ""
+msgstr "Mappen för skrivarresurser kunde inte lösas upp"
 
+# AI Translated
 msgid "Printer asset path is not a directory"
-msgstr ""
+msgstr "Sökvägen för skrivarresurser är ingen mapp"
 
+# AI Translated
 msgid "Printer asset directory is outside the plugin folder"
-msgstr ""
+msgstr "Mappen för skrivarresurser ligger utanför insticksmodulens mapp"
 
+# AI Translated
 msgid "Printer asset directory could not be read"
-msgstr ""
+msgstr "Mappen för skrivarresurser kunde inte läsas"
 
 # AI Translated
 #. TRN %1% is the system error message.
@@ -44995,10 +45382,11 @@ msgstr "Python-tolken är inte initierad: %1%"
 msgid "Plugin manifest is invalid: %1%"
 msgstr "Insticksmodulens manifest är ogiltigt: %1%"
 
+# AI Translated
 #. TRN %1% is the uv/installation error detail.
 #, boost-format
 msgid "Failed to install plugin wheel: %1%"
-msgstr ""
+msgstr "Det gick inte att installera insticksmodulens wheel: %1%"
 
 # AI Translated
 #, boost-format
@@ -45062,12 +45450,15 @@ msgstr "UUID för molninsticksmodulen är inte en giltig identifierare: %1%"
 msgid "Failed to create plugin directory %1%: %2%"
 msgstr "Det gick inte att skapa insticksmodulens mapp %1%: %2%"
 
+# AI Translated
 #. TRN %1% is the name of a TOML table, %2% an example of the comment block that holds it.
 #, boost-format
 msgid ""
 "The plugin has no name. Its PEP 723 block needs a %1% table with a name, as in:\n"
 "%2%"
 msgstr ""
+"Insticksmodulen har inget namn. Dess PEP 723-block behöver en tabell %1% med ett namn, som i:\n"
+"%2%"
 
 # AI Translated
 #. TRN %1% is a folder path, %2% the system error message.
@@ -45106,8 +45497,9 @@ msgstr "En dubblerad insticksmodulsnyckel hittades: %1%"
 msgid "Plugin load is still in progress"
 msgstr "Inläsningen av insticksmodulen pågår fortfarande"
 
+# AI Translated
 msgid "Plugin update is in progress."
-msgstr ""
+msgstr "Insticksmodulen uppdateras."
 
 # AI Translated
 #, boost-format
@@ -45133,8 +45525,9 @@ msgstr "Oväntat fel vid inläsning av insticksmodulen"
 msgid "Plugin manifest not found: %1%"
 msgstr "Insticksmodulens manifest hittades inte: %1%"
 
+# AI Translated
 msgid "Plugin discovery is still running"
-msgstr ""
+msgstr "Sökningen efter insticksmoduler pågår fortfarande"
 
 # AI Translated
 msgid "Failed to fetch plugins from the cloud. See logs for details."
@@ -45160,38 +45553,45 @@ msgstr "Det gick inte att ladda ner molninsticksmodulen."
 msgid "Only cloud plugins can be updated."
 msgstr "Endast molninsticksmoduler kan uppdateras."
 
+# AI Translated
 msgid "A plugin update is already in progress."
-msgstr ""
+msgstr "En uppdatering av en insticksmodul pågår redan."
 
 # AI Translated
 msgid "No update is available for this plugin."
 msgstr "Ingen uppdatering finns tillgänglig för den här insticksmodulen."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: The previous msgstr was the untranslated English text.
 msgid "Sign in to OrcaCloud to update this plugin."
-msgstr "Sign in to Cloud to update this plugin."
+msgstr "Logga in på Cloud för att uppdatera den här insticksmodulen."
 
 # AI Translated
 #, boost-format
 msgid "Failed to read plugin install state: %1%"
 msgstr "Det gick inte att läsa insticksmodulens installationsstatus: %1%"
 
+# AI Translated
 msgid "The cloud account changed while the plugin was updating. Please try again."
-msgstr ""
+msgstr "Molnkontot ändrades medan insticksmodulen uppdaterades. Försök igen."
 
 # AI Translated
 msgid "Refusing to delete a plugin outside the known plugin directories."
 msgstr "Vägrar radera en insticksmodul utanför de kända mapparna för insticksmoduler."
 
+# AI Translated
 #, boost-format
 msgid "The previous version also failed to reload: %1%"
-msgstr ""
+msgstr "Den tidigare versionen kunde inte heller läsas in igen: %1%"
 
+# AI Translated
 msgid "The previous plugin files could not be restored."
-msgstr ""
+msgstr "De tidigare filerna för insticksmodulen kunde inte återställas."
 
+# AI Translated
 #, boost-format
 msgid "Updated the plugin, but failed to reload it: %1%"
-msgstr ""
+msgstr "Insticksmodulen uppdaterades men kunde inte läsas in igen: %1%"
 
 # AI Translated
 msgid "Refusing to update a plugin outside the known plugin directories."
@@ -45663,242 +46063,316 @@ msgstr "Uppskattad tid:"
 msgid "Remaining time:"
 msgstr "Återstående tid:"
 
+# AI Translated
 msgid "Suggestions"
-msgstr ""
+msgstr "Förslag"
 
+# AI Translated
 #. TRN Read by a screen reader for the line numbers beside the code editor.
 msgid "Line numbers. Press Enter to use the fold buttons with the arrow keys, and Escape to leave them."
-msgstr ""
+msgstr "Radnummer. Tryck på Retur för att använda vikningsknapparna med piltangenterna och på Escape för att lämna dem."
 
+# AI Translated
 msgid "Line numbers"
-msgstr ""
+msgstr "Radnummer"
 
+# AI Translated
 #. TRN Read by a screen reader for the code editor's text.
 msgid "Code. Press Enter to start editing, and Escape to leave the editor."
-msgstr ""
+msgstr "Kod. Tryck på Retur för att börja redigera och på Escape för att lämna redigeraren."
 
+# AI Translated
 msgid "Code editor"
-msgstr ""
+msgstr "Kodredigerare"
 
+# AI Translated
 #. TRN Shown when a person types in the code editor while a script runs.
 msgid "You can edit once the run ends."
-msgstr ""
+msgstr "Du kan redigera när körningen är klar."
 
+# AI Translated
 #. TRN The two %s are line numbers.
 #, c-format, boost-format
 msgid "Unfold lines %s to %s"
-msgstr ""
+msgstr "Fäll ut rad %s till %s"
 
+# AI Translated
 #. TRN A button beside the code editor's line numbers that shows lines it hid.
 msgctxt "Code editor"
 msgid "Unfold"
-msgstr ""
+msgstr "Fäll ut"
 
+# AI Translated
 #. TRN %s is a line number.
 #, c-format, boost-format
 msgid "Fold the lines from line %s"
-msgstr ""
+msgstr "Fäll ihop raderna från rad %s"
 
+# AI Translated
 #. TRN A button beside the code editor's line numbers that hides the lines of a block.
 msgctxt "Code editor"
 msgid "Fold"
-msgstr ""
+msgstr "Fäll ihop"
 
+# AI Translated
 #. TRN The two %s are line numbers.
 #, c-format, boost-format
 msgid "Fold or unfold lines %s to %s"
-msgstr ""
+msgstr "Fäll ihop eller ut rad %s till %s"
 
+# AI Translated
 msgid "Find all"
-msgstr ""
+msgstr "Sök alla"
 
+# AI Translated
 msgid "Search for"
-msgstr ""
+msgstr "Sök efter"
 
+# AI Translated
 msgid "Replace all"
-msgstr ""
+msgstr "Ersätt alla"
 
+# AI Translated
 #. TRN A button of the code editor's search box that replaces the next match.
 msgctxt "Code editor"
 msgid "Replace"
-msgstr ""
+msgstr "Ersätt"
 
+# AI Translated
 msgid "Replace with"
-msgstr ""
+msgstr "Ersätt med"
 
+# AI Translated
 #. TRN The code editor's search box: the first %s is the match the cursor is on, the second how many there are.
 #, c-format, boost-format
 msgid "%s of %s"
-msgstr ""
+msgstr "%s av %s"
 
+# AI Translated
 msgid "Search in the selection"
-msgstr ""
+msgstr "Sök i markeringen"
 
+# AI Translated
 msgid "Use a regular expression"
-msgstr ""
+msgstr "Använd ett reguljärt uttryck"
 
+# AI Translated
 #. TRN Shows or hides the replace field of the code editor's search box.
 msgid "Show or hide Replace"
-msgstr ""
+msgstr "Visa eller dölj Ersätt"
 
+# AI Translated
 msgid "Match whole words"
-msgstr ""
+msgstr "Matcha hela ord"
 
+# AI Translated
 #. TRN Read by a screen reader as the cursor moves in the code editor; %s is a line number.
 #, c-format, boost-format
 msgid "Cursor on line %s"
-msgstr ""
+msgstr "Markören på rad %s"
 
+# AI Translated
 msgid "Model downloaded"
-msgstr ""
+msgstr "Modellen har laddats ned"
 
+# AI Translated
 #, boost-format
 msgid "\"%1%\" is ready. What do you want to do?"
-msgstr ""
+msgstr "\"%1%\" är klar. Vad vill du göra?"
 
+# AI Translated
 msgid "Open in APslicer"
-msgstr ""
+msgstr "Öppna i APslicer"
 
+# AI Translated
 msgid "Save on my PC"
-msgstr ""
+msgstr "Spara på min dator"
 
+# AI Translated
 msgid "Remember my choice (can be changed at the top of the Models tab)"
-msgstr ""
+msgstr "Kom ihåg mitt val (kan ändras överst på fliken Modeller)"
 
+# AI Translated
 msgid "After a download:"
-msgstr ""
+msgstr "Efter en nedladdning:"
 
+# AI Translated
 msgid "Ask me"
-msgstr ""
+msgstr "Fråga mig"
 
+# AI Translated
 msgid "Save the model"
-msgstr ""
+msgstr "Spara modellen"
 
+# AI Translated
 #, boost-format
 msgid "Could not save the file: %1%"
-msgstr ""
+msgstr "Filen kunde inte sparas: %1%"
 
+# AI Translated
 #, boost-format
 msgid "Delete the printer \"%1%\" from your list?"
-msgstr ""
+msgstr "Radera skrivaren \"%1%\" från din lista?"
 
+# AI Translated
 msgid "This is your only printer. Add the new one first, then you can delete this one."
-msgstr ""
+msgstr "Det här är din enda skrivare. Lägg till den nya först, sedan kan du radera den här."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: the quoted control changed to the + Add button
 #, boost-format
 msgid ""
 "Delete the printer \"%1%\" from your list?\n"
-"You can add it back at any time with \"Add or remove printers\"."
+"You can add it back at any time with the \"+ Add\" button."
 msgstr ""
+"Radera skrivaren \"%1%\" från din lista?\n"
+"Du kan lägga tillbaka den när som helst med knappen ”+ Lägg till”."
 
+# AI Translated
 msgid "Supports:"
-msgstr ""
+msgstr "Support:"
 
+# AI Translated
 msgid "Support on build plate only"
-msgstr ""
+msgstr "Support endast på byggplattan"
 
+# AI Translated
 msgid "Infill:"
-msgstr ""
+msgstr "Ifyllnad:"
 
+# AI Translated
 msgid "Tell APslicer what you changed on your printer. The settings adapt and are saved as a new printer, the original one is kept."
-msgstr ""
+msgstr "Berätta för APslicer vad du har ändrat på din skrivare. Inställningarna anpassas och sparas som en ny skrivare, den ursprungliga behålls."
 
+# AI Translated
 #, boost-format
 msgid "Step %1% of %2%"
-msgstr ""
+msgstr "Steg %1% av %2%"
 
+# AI Translated
 msgid "Nothing changed: choose at least one modification, or press Cancel."
-msgstr ""
+msgstr "Inget har ändrats: välj minst en modifiering eller tryck på Avbryt."
 
+# AI Translated
 msgid "Direct drive: retraction 0.8 mm at 40 mm/s."
-msgstr ""
+msgstr "Direct Drive: retraktion 0,8 mm vid 40 mm/s."
 
+# AI Translated
 msgid "Bowden: retraction 5 mm at 45 mm/s."
-msgstr ""
+msgstr "Bowden: retraktion 5 mm vid 45 mm/s."
 
+# AI Translated
 msgid "Hotend noted in the printer's notes."
-msgstr ""
+msgstr "Hotend noterad i skrivarens anteckningar."
 
+# AI Translated
 msgid "Firmware changed."
-msgstr ""
+msgstr "Fast programvara ändrad."
 
+# AI Translated
 msgid "Firmware not recognised: kept as it is, noted in the printer's notes."
-msgstr ""
+msgstr "Fast programvara känns inte igen: behålls som den är, noterad i skrivarens anteckningar."
 
+# AI Translated
 msgid "Universal Klipper start and end G-code (no macro needed)."
-msgstr ""
+msgstr "Universell start- och slut-G-code för Klipper (inget makro behövs)."
 
+# AI Translated
 #, boost-format
 msgid "Start macro renamed to %1%, end macro to %2%."
-msgstr ""
+msgstr "Startmakrot har bytt namn till %1%, slutmakrot till %2%."
 
+# AI Translated
 msgid "Frame and motion noted in the printer's notes (speeds unchanged)."
-msgstr ""
+msgstr "Ram och rörelse noterade i skrivarens anteckningar (hastigheter oförändrade)."
 
+# AI Translated
 msgid "Automatic levelling added after homing."
-msgstr ""
+msgstr "Automatisk nivellering tillagd efter nollställning."
 
+# AI Translated
 #, boost-format
 msgid "Nozzle %1% mm: layer heights from %2% to %3% mm."
-msgstr ""
+msgstr "Nozzel %1% mm: lagerhöjder från %2% till %3% mm."
 
+# AI Translated
 msgid "Universal start and end G-code (no macro needed)."
-msgstr ""
+msgstr "Universell start- och slut-G-code (inget makro behövs)."
 
+# AI Translated
 msgid "Universal start and end G-code"
-msgstr ""
+msgstr "Universell start- och slut-G-code"
 
+# AI Translated
 msgid "Paste your own start and end G-code in Printer settings > Machine G-code."
-msgstr ""
+msgstr "Klistra in din egen start- och slut-G-code i Skrivarens inställningar > Maskinens G-code."
 
+# AI Translated
 msgid "Own start and end G-code (to paste in Printer settings)"
-msgstr ""
+msgstr "Egen start- och slut-G-code (att klistra in i skrivarinställningarna)"
 
+# AI Translated
 msgid "Your notes are saved with the printer."
-msgstr ""
+msgstr "Dina anteckningar sparas med skrivaren."
 
+# AI Translated
 #, boost-format
 msgid "Saved as \"%1%\"."
-msgstr ""
+msgstr "Sparad som \"%1%\"."
 
+# AI Translated
 msgid "Choose what this button does: print, send or export"
-msgstr ""
+msgstr "Välj vad den här knappen gör: skriva ut, skicka eller exportera"
 
+# AI Translated
 msgid "Choose what to slice: this plate or all plates"
-msgstr ""
+msgstr "Välj vad som ska beredas: den här plattan eller alla plattor"
 
+# AI Translated
 msgid "Dark grey"
-msgstr ""
+msgstr "Mörkgrå"
 
+# AI Translated
 msgid "Grey"
-msgstr ""
+msgstr "Grå"
 
+# AI Translated
 msgid ""
 "The text colour and the background colour are too close: the text will be hard or impossible to read.\n"
 "\n"
 "Apply anyway?"
 msgstr ""
+"Textfärgen och bakgrundsfärgen ligger för nära varandra: texten blir svår eller omöjlig att läsa.\n"
+"\n"
+"Tillämpa ändå?"
 
+# AI Translated
 msgid "Colours hard to read"
-msgstr ""
+msgstr "Svårlästa färger"
 
+# AI Translated
 msgid "Other…"
-msgstr ""
+msgstr "Annan…"
 
+# AI Translated
 msgid "Search a printer"
-msgstr ""
+msgstr "Sök en skrivare"
 
+# AI Translated
 msgid "Edit printer settings"
-msgstr ""
+msgstr "Redigera skrivarinställningar"
 
+# AI Translated
 msgid "Drag to resize the window"
-msgstr ""
+msgstr "Dra för att ändra fönstrets storlek"
 
+# AI Translated
 msgid "Drag to change the height of this field"
-msgstr ""
+msgstr "Dra för att ändra fältets höjd"
 
+# AI Translated
 msgid "Drag to change the width of this field"
-msgstr ""
+msgstr "Dra för att ändra fältets bredd"
 
 # AI Translated
 #: resources/data/hints.ini: [hint:Precise wall]

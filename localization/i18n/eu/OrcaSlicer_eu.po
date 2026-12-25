@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 09:49+0100\n"
+"POT-Creation-Date: 2026-12-25 14:42+0100\n"
 "PO-Revision-Date: 2026-10-19 18:56+0200\n"
 "Last-Translator: Manu Goiogana <mgoiogana@gmail.com>\n"
 "Language-Team: \n"
@@ -4990,8 +4990,10 @@ msgstr "Scripta gelditu egin da."
 msgid "The script ran out of time."
 msgstr "Scriptari denbora amaitu zaio."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Python is not available in this OrcaSlicer."
-msgstr "Python is not available in this APslicer."
+msgstr "Python ez dago erabilgarri APslicer honetan."
 
 # AI Translated
 msgid "The script could not run."
@@ -5051,9 +5053,11 @@ msgstr "Errepikapen-fitxategia"
 msgid "Write a replay here, or open one."
 msgstr "Idatzi errepikapen bat hemen, edo ireki bat."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #. TRN The first comment line a new replay starts with. MCP is the protocol AI agents use to drive OrcaSlicer.
 msgid "A replay file runs OrcaSlicer's tools in order, the way an AI agent does through MCP."
-msgstr "A replay file runs APslicer's tools in order, the way an AI agent does through MCP."
+msgstr "Errepikapen-fitxategi batek APslicer-en tresnak ordenan exekutatzen ditu, AA agente batek MCP bidez egiten duen bezala."
 
 # AI Translated
 #. TRN A comment line a new replay starts with. "tool", "args" and "expect" are the file's keys and stay in English.
@@ -5134,11 +5138,15 @@ msgstr "%s. urratsa exekutatzen"
 msgid "Running step %s of %s"
 msgstr "%s. urratsa exekutatzen (guztira %s)"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Don't use OrcaSlicer until the replay finishes."
-msgstr "Don't use APslicer until the replay finishes."
+msgstr "Ez erabili APslicer errepikapena amaitu arte."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "OrcaSlicer is still starting…"
-msgstr "APslicer is still starting…"
+msgstr "APslicer abiarazten ari da oraindik…"
 
 # AI Translated
 msgid "Open a replay file"
@@ -5201,13 +5209,17 @@ msgstr ""
 msgid "Don't save"
 msgstr "Ez gorde"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Replays can't run while OrcaSlicer is starting or closing."
-msgstr "Replays can't run while APslicer is starting or closing."
+msgstr "Errepikapenak ezin dira exekutatu APslicer abiarazten edo ixten ari den bitartean."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #. TRN %1% is a step number, %2% the name of the tool the replay asks for.
 #, boost-format
 msgid "Step %1% uses a tool this version of OrcaSlicer doesn't have: %2%"
-msgstr "Step %1% uses a tool this version of APslicer doesn't have: %2%"
+msgstr "%1%. urratsak APslicer-en bertsio honek ez duen tresna bat erabiltzen du: %2%"
 
 # AI Translated
 #, boost-format
@@ -6184,11 +6196,15 @@ msgstr "Aukeratu fitxategi bat ohearen testura bertatik inportatzeko (PNG/SVG):"
 msgid "Choose an STL file to import bed model from:"
 msgstr "Aukeratu STL fitxategi bat ohearen modeloa bertatik inportatzeko:"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "No installed printer asset pack has a bed model (.stl). Subscribe to a Resource printer assets plugin on Orca Cloud first."
-msgstr "No installed printer asset pack has a bed model (.stl). Subscribe to a Resource printer assets plugin on Cloud first."
+msgstr "Instalatutako inprimagailu-baliabideen paketerik batek ere ez du ohe-modelorik (.stl). Harpidetu lehenik inprimagailu-baliabideen plugin batera Cloud-en."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "No installed printer asset pack has a bed texture (.png or .svg). Subscribe to a Resource printer assets plugin on Orca Cloud first."
-msgstr "No installed printer asset pack has a bed texture (.png or .svg). Subscribe to a Resource printer assets plugin on Cloud first."
+msgstr "Instalatutako inprimagailu-baliabideen paketerik batek ere ez du ohe-testurarik (.png edo .svg). Harpidetu lehenik inprimagailu-baliabideen plugin batera Cloud-en."
 
 # AI Translated
 msgid "From asset pack"
@@ -9975,9 +9991,11 @@ msgstr "Python scriptek pluginen baimen-egiaztapen berberak dituzte: Exekutatu s
 msgid "Run Python scripts unrestricted"
 msgstr "Exekutatu Python scriptak murrizketarik gabe"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #. TRN Python scripts window. --unrestricted-scripts is a command line option: keep it as it is.
 msgid "OrcaSlicer was started with --unrestricted-scripts, so scripts run unrestricted until it closes, whatever this setting says."
-msgstr "APslicer was started with --unrestricted-scripts, so scripts run unrestricted until it closes, whatever this setting says."
+msgstr "APslicer --unrestricted-scripts aukerarekin abiarazi da; beraz, scriptak murrizketarik gabe exekutatzen dira itxi arte, ezarpen honek dioena dioela."
 
 # AI Translated
 msgid "Small file"
@@ -10119,9 +10137,11 @@ msgstr "Grabatzen. Egin klik gelditzeko."
 msgid "List the objects"
 msgstr "Zerrendatu objektuak"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #. TRN A comment line of a new script in the Run Script panel. orca.host is the name of OrcaSlicer's Python API.
 msgid "Run Script runs Python with OrcaSlicer's tools and the orca.host API."
-msgstr "Run Script runs Python with APslicer's tools and the orca.host API."
+msgstr "Exekutatu scripta panelak Python exekutatzen du APslicer-en tresnekin eta orca.host APIarekin."
 
 # AI Translated
 #. TRN A comment line of a new script. %1% is the cell marker "# %%", written as is; %2% and %3% are keys, such as
@@ -10229,8 +10249,10 @@ msgstr "%s. gelaxka exekutatzen (guztira %s)"
 msgid "Running the file"
 msgstr "Fitxategia exekutatzen"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Don't use OrcaSlicer until the script finishes."
-msgstr "Don't use APslicer until the script finishes."
+msgstr "Ez erabili APslicer scripta amaitu arte."
 
 # AI Translated
 #. TRN The heading of the console's block for a cell; %s is its number.
@@ -10372,10 +10394,12 @@ msgstr "Ireki script bat, edo hasi berri bat."
 msgid "Start a script"
 msgstr "Hasi script bat"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #. TRN %s is the cell marker "# %%", written as is. orca.host is the name of OrcaSlicer's Python API.
 #, c-format, boost-format
 msgid "A Python script runs inside OrcaSlicer and can call every tool an AI agent can, plus the whole orca.host API. Split it into cells with %s and try one cell at a time."
-msgstr "A Python script runs inside APslicer and can call every tool an AI agent can, plus the whole orca.host API. Split it into cells with %s and try one cell at a time."
+msgstr "Python script bat APslicer barruan exekutatzen da, eta AA agente batek dei ditzakeen tresna guztiei dei diezaieke, gehi orca.host API osoari. Zatitu gelaxkatan %s erabiliz eta probatu gelaxka bat aldi bakoitzean."
 
 # AI Translated
 #. TRN A line in the console of the Run Script panel, where Run all started a new session.
@@ -10421,8 +10445,10 @@ msgstr "Ezin da %1% gorde bere kodeketan, %2%: %3%"
 msgid "%1% can't be read as Python source: %2%"
 msgstr "%1% ezin da Python iturburu gisa irakurri: %2%"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Scripts can't run while OrcaSlicer is starting or closing."
-msgstr "Scripts can't run while APslicer is starting or closing."
+msgstr "Scriptak ezin dira exekutatu APslicer abiarazten edo ixten ari den bitartean."
 
 msgid "The device cannot handle more conversations. Please retry later."
 msgstr "Gailuak ezin ditu elkarrizketa gehiago kudeatu. Saiatu berriro geroago."
@@ -12056,10 +12082,11 @@ msgstr "Ez da pluginaren manifestua aurkitu."
 msgid "Plugin download failed."
 msgstr "Pluginaren deskargak huts egin du."
 
+# AI Translated
 #. TRN %1% is a plugin's name.
 #, boost-format
 msgid "\"%1%\" is not installed, and no subscription keeps it listed."
-msgstr ""
+msgstr "\"%1%\" ez dago instalatuta, eta ez dago zerrendan mantentzen duen harpidetzarik."
 
 # AI Translated
 msgid "Failed to unsubscribe plugin."
@@ -12069,15 +12096,17 @@ msgstr "Ezin izan da pluginaren harpidetza utzi."
 msgid "Failed to delete plugin."
 msgstr "Ezin izan da plugina ezabatu."
 
+# AI Translated
 #. TRN %1% is a plugin's name.
 #, boost-format
 msgid "\"%1%\" is a cloud plugin, which is installed again with its cache; leave clear_cache out."
-msgstr ""
+msgstr "\"%1%\" hodeiko plugin bat da, eta bere cachearekin batera instalatzen da berriro; ez erabili clear_cache."
 
+# AI Translated
 #. TRN %1% is a plugin's name.
 #, boost-format
 msgid "\"%1%\" is no longer available from the cloud, so it cannot be installed or loaded again."
-msgstr ""
+msgstr "\"%1%\" jada ez dago hodeian eskuragarri, beraz ezin da berriro instalatu edo kargatu."
 
 # AI Translated
 msgid "Plugin failed to load."
@@ -12098,10 +12127,12 @@ msgstr "Plugina birkargatu da, baina ezin izan da egoera inaktiboa berrezarri."
 msgid "Language"
 msgstr "Hizkuntza"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: changing the language restarts OrcaSlicer."
-msgstr "%1%: changing the language restarts APslicer."
+msgstr "%1%: hizkuntza aldatzeak APslicer berrabiarazten du."
 
 msgid "Units"
 msgstr "Unitateak"
@@ -12133,44 +12164,57 @@ msgstr "Erakutsi hasierako pantaila"
 msgid "Show the splash screen during startup."
 msgstr "Erakutsi hasierako pantaila abiaraztean."
 
+# AI Translated
 msgid "Settings panel side"
-msgstr ""
+msgstr "Ezarpen-panelaren aldea"
 
+# AI Translated
 msgid "Right side"
-msgstr ""
+msgstr "Eskuinean"
 
+# AI Translated
 msgid "Left side"
-msgstr ""
+msgstr "Ezkerrean"
 
+# AI Translated
 msgid "Side of the plater where the printer, filament and print settings panel is shown."
-msgstr ""
+msgstr "Inprimagailu-, filamentu- eta inprimatze-ezarpenen panela laneko eremuaren zein aldetan erakusten den."
 
+# AI Translated
 msgid "Touch mode"
-msgstr ""
+msgstr "Ukipen modua"
 
+# AI Translated
 msgid "Automatic (tablet mode)"
-msgstr ""
+msgstr "Automatikoa (tableta modua)"
 
+# AI Translated
 msgid "Always"
-msgstr ""
+msgstr "Beti"
 
+# AI Translated
 msgid "Never"
-msgstr ""
+msgstr "Inoiz ez"
 
+# AI Translated
 msgid "Bigger toolbar icons on the plate, for fingers. Automatic: on when a hybrid PC switches to tablet mode."
-msgstr ""
+msgstr "Plakako tresna-barrako ikono handiagoak, hatzekin erabiltzeko. Automatikoa: PC hibrido bat tableta modura aldatzen denean aktibatzen da."
 
+# AI Translated
 msgid "Tab bar position"
-msgstr ""
+msgstr "Fitxa-barraren kokapena"
 
+# AI Translated
 msgid "At the top"
-msgstr ""
+msgstr "Goian"
 
+# AI Translated
 msgid "At the bottom"
-msgstr ""
+msgstr "Behean"
 
+# AI Translated
 msgid "Where the bar with Prepare, Preview, Device… is shown."
-msgstr ""
+msgstr "Prestatu, Aurrebista, Gailua… dituen barra non erakusten den."
 
 msgid "Use window buttons on left side"
 msgstr "Erabili leiho-botoiak ezkerreko aldean"
@@ -12191,26 +12235,33 @@ msgstr "Bi GPU dituen ordenagailu batean, exekutatu APslicer GPU dedikatuan, pan
 msgid "Features"
 msgstr "Ezaugarriak"
 
+# AI Translated
 msgid "Split an object with floating parts"
-msgstr ""
+msgstr "Pieza flotagarriak dituen objektu bat zatitzean"
 
+# AI Translated
 msgid "Ask each time"
-msgstr ""
+msgstr "Galdetu aldiro"
 
+# AI Translated
 msgid "Keep the parts at their height"
-msgstr ""
+msgstr "Mantendu piezak beren altueran"
 
+# AI Translated
 msgid "Drop the parts on the plate"
-msgstr ""
+msgstr "Jaitsi piezak plakara"
 
+# AI Translated
 msgid "What to do when an object split to objects has parts above the plate."
-msgstr ""
+msgstr "Zer egin objektuetan zatitutako objektu batek plakaren gainetik piezak dituenean."
 
+# AI Translated
 msgid "Show the plate name"
-msgstr ""
+msgstr "Erakutsi plakaren izena"
 
+# AI Translated
 msgid "Show the name of each plate above it, with the button to rename it."
-msgstr ""
+msgstr "Erakutsi plaka bakoitzaren izena haren gainean, izena aldatzeko botoiarekin."
 
 msgid "Multi device management"
 msgstr "Gailu anitzen kudeaketa"
@@ -12226,30 +12277,37 @@ msgstr "CAD eginbidea (esperimentala)"
 msgid "With this option enabled, the Design tab is shown, where models can be built and edited parametrically. This feature is experimental and still under development."
 msgstr "Aukera hau gaituta dagoenean, Diseinua fitxa erakusten da; bertan modeloak modu parametrikoan sortu eta edita daitezke. Eginbide hau esperimentala da eta oraindik garatzen ari da."
 
+# AI Translated
 msgid "AI features"
-msgstr ""
+msgstr "AA eginbideak"
 
+# AI Translated
 msgid "MCP server"
-msgstr ""
+msgstr "MCP zerbitzaria"
 
+# AI Translated
 msgid "Run a local server that AI agents connect to through the Model Context Protocol (MCP)."
-msgstr ""
+msgstr "Exekutatu AA agenteak Model Context Protocol (MCP) bidez konektatzen diren zerbitzari lokal bat."
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: turning the MCP server off ends the connection of the agents that use it."
-msgstr ""
+msgstr "%1%: MCP zerbitzaria desaktibatzeak hura erabiltzen duten agenteen konexioa amaitzen du."
 
+# AI Translated
 msgid "Server port"
-msgstr ""
+msgstr "Zerbitzariaren ataka"
 
+# AI Translated
 msgid "Local port of the MCP server."
-msgstr ""
+msgstr "MCP zerbitzariaren ataka lokala."
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: changing the port moves the MCP server the agents connect to."
-msgstr ""
+msgstr "%1%: ataka aldatzeak agenteak konektatzen diren MCP zerbitzaria lekuz aldatzen du."
 
 msgid "Load behavior"
 msgstr "Kargatze-jokabidea"
@@ -12422,10 +12480,11 @@ msgstr "bit"
 msgid "Associate files to OrcaSlicer"
 msgstr "Esleitu fitxategiak APslicerri"
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: a file association is a setting of Windows."
-msgstr ""
+msgstr "%1%: fitxategi-elkartzea Windows-en ezarpen bat da."
 
 msgid "Associate 3MF files to OrcaSlicer"
 msgstr "Lotu 3MF fitxategiak APslicer-ekin"
@@ -12483,10 +12542,11 @@ msgstr "Kendu tenperatura nahasien murrizketa"
 msgid "With this option enabled, you can print materials with a large temperature difference together."
 msgstr "Aukera hau gaituta, tenperatura-alde handia duten materialak batera inprima ditzakezu."
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: turning it on asks to confirm a warning first."
-msgstr ""
+msgstr "%1%: aktibatzeko, lehenik abisu bat berretsi behar da."
 
 # AI Translated
 msgid "Remember last print action"
@@ -12514,15 +12574,19 @@ msgstr ""
 "Beste edozein balio: ikuspegi mota hori irekitzen da beti.\n"
 "Geroago ere alda dezakezu ikuspegi mota aurrebistan."
 
+# AI Translated
 msgid "Simplify preview while dragging"
-msgstr ""
+msgstr "Sinplifikatu aurrebista arrastatzean"
 
+# AI Translated
 msgid "Solid model"
-msgstr ""
+msgstr "Modelo solidoa"
 
+# AI Translated
 msgid "Shell only"
-msgstr ""
+msgstr "Oskola soilik"
 
+# AI Translated
 msgid ""
 "What the sliced preview draws while you drag the camera or a preview slider, or zoom with the mouse wheel, so that large prints stay responsive. The full toolpaths are restored as soon as you let go.\n"
 "Off: the full toolpaths.\n"
@@ -12530,13 +12594,20 @@ msgid ""
 "Shell only: every layer without its sparse infill, internal solid infill, internal bridges and gap fill, which lie under the walls and skins. Walls, top and bottom surfaces, bridges, supports and the prime tower are drawn whole, so the print looks the same from outside.\n"
 "The bottom and top layers of the visible range are always drawn whole; a layer with no infill of its own, as with infill combination, takes the layers down to the nearest one with infill along."
 msgstr ""
+"Xerratutako aurrebistak zer marrazten duen kamera edo aurrebistako graduatzaile bat arrastatzean, edo saguaren gurpilarekin zooma egitean, inprimaketa handiek erantzun azkarra izan dezaten. Inprimatze-ibilbide osoak askatu bezain laster leheneratzen dira.\n"
+"Desaktibatuta: inprimatze-ibilbide osoak.\n"
+"Modelo solidoa: objektu xerratuak eta purgatze-dorrea forma solido gisa, uneko ikuspegiaren koloreetan, geruza-tarte ikusgaira moztuta; beheko eta goiko geruzak eta euskarriak inprimatze-ibilbide gisa marrazten dira. Bolumen negatiboak ez dira kentzen. Objektuz objektu egindako inprimaketek, edo zinta-inprimagailu batekoek, inprimatze-ibilbide osoak mantentzen dituzte.\n"
+"Oskola soilik: geruza bakoitza dentsitate baxuko betegarririk, barruko betegarri solidorik, barruko zubirik eta hutsuneen betegarririk gabe; horiek hormen eta azalen azpian daude. Hormak, goiko eta beheko gainazalak, zubiak, euskarriak eta purgatze-dorrea osorik marrazten dira, beraz inprimaketak itxura bera du kanpotik.\n"
+"Tarte ikusgaiaren beheko eta goiko geruzak beti marrazten dira osorik; betegarri propiorik gabeko geruza batek, betegarri-konbinazioarekin gertatzen den bezala, betegarria duen hurbileneraino dauden geruzak ere marrazten ditu."
 
+# AI Translated
 msgid "Warn when the preview renders slowly"
-msgstr ""
+msgstr "Abisatu aurrebista motel errendatzen denean"
 
+# AI Translated
 #. TRN "Shell only" and "Solid model" are values of "Simplify preview while dragging" above; keep them as translated there.
 msgid "Show a notification when the sliced preview draws slower than 15 frames per second for 5 seconds while you drag it. It suggests Shell only, or Solid model when Shell only is already on or would not help."
-msgstr ""
+msgstr "Erakutsi jakinarazpen bat xerratutako aurrebista segundoko 15 fotograma baino motelago marrazten denean 5 segundoz arrastatzen duzun bitartean. Oskola soilik iradokitzen du, edo Modelo solidoa Oskola soilik aktibatuta badago edo lagunduko ez balu."
 
 # AI Translated
 msgid "Dim lower layers"
@@ -12707,44 +12778,57 @@ msgstr "Saguaren eskuineko botoiarekin arrastatu"
 msgid "Set the action that dragging the right mouse button should perform."
 msgstr "Ezarri saguaren eskuineko botoia arrastatzean egin beharreko ekintza."
 
+# AI Translated
 msgid "Colours"
-msgstr ""
+msgstr "Koloreak"
 
+# AI Translated
 msgid "Main colour"
-msgstr ""
+msgstr "Kolore nagusia"
 
+# AI Translated
 msgid "Colour of the buttons, highlights and icons, for example #E8590C (orange), #7C3AED (purple) or #16A34A (green). Leave empty for the default colour."
-msgstr ""
+msgstr "Botoien, nabarmentzeen eta ikonoen kolorea, adibidez #E8590C (laranja), #7C3AED (morea) edo #16A34A (berdea). Utzi hutsik kolore lehenetsia erabiltzeko."
 
+# AI Translated
 msgid "Plate colour"
-msgstr ""
+msgstr "Plakaren kolorea"
 
+# AI Translated
 msgid "Colour of the print plate in the 3D view, for example #3A3A3A. Leave empty for the default colour."
-msgstr ""
+msgstr "Inprimatze-plakaren kolorea 3D ikuspegian, adibidez #3A3A3A. Utzi hutsik kolore lehenetsia erabiltzeko."
 
+# AI Translated
 msgid "Text colour"
-msgstr ""
+msgstr "Testuaren kolorea"
 
+# AI Translated
 msgid "Colour of the text in the windows and panels, for example #1E1E1E. Leave empty for the default colour."
-msgstr ""
+msgstr "Leihoetako eta paneletako testuaren kolorea, adibidez #1E1E1E. Utzi hutsik kolore lehenetsia erabiltzeko."
 
+# AI Translated
 msgid "Background colour"
-msgstr ""
+msgstr "Atzeko planoaren kolorea"
 
+# AI Translated
 msgid "Colour of the background of the windows and panels, for example #FAF7F2. Leave empty for the default colour."
-msgstr ""
+msgstr "Leihoen eta panelen atzeko planoaren kolorea, adibidez #FAF7F2. Utzi hutsik kolore lehenetsia erabiltzeko."
 
+# AI Translated
 msgid "Background around the plate"
-msgstr ""
+msgstr "Plakaren inguruko atzeko planoa"
 
+# AI Translated
 msgid "Colour of the 3D view around the plate. Leave empty to follow the background colour."
-msgstr ""
+msgstr "3D ikuspegiaren kolorea plakaren inguruan. Utzi hutsik atzeko planoaren kolorea jarraitzeko."
 
+# AI Translated
 msgid "Plate takes the colour of the first filament"
-msgstr ""
+msgstr "Plakak lehen filamentuaren kolorea hartzen du"
 
+# AI Translated
 msgid "The plate in the 3D view takes the colour of the first filament. Useful with multicolour printers."
-msgstr ""
+msgstr "3D ikuspegiko plakak lehen filamentuaren kolorea hartzen du. Erabilgarria kolore anitzeko inprimagailuekin."
 
 msgid "General"
 msgstr "Orokorra"
@@ -12831,11 +12915,13 @@ msgstr ""
 "Aurrebistako inprimatze-ibilbideei plastiko distiratsuaren distira ematen die ikuspegi errealistan.\n"
 "Desaktibatuta, filamentu zeharrargi bat matea izaten da, eta opako batek ikuspegi arruntaren distira mantentzen du."
 
+# AI Translated
 msgid "Persistent"
-msgstr ""
+msgstr "Iraunkorra"
 
+# AI Translated
 msgid "When Outline is enabled in the 3D canvas menu, outlines visible objects even when they are not selected."
-msgstr ""
+msgstr "3D ikuspegiaren menuan Ingerada gaituta dagoenean, objektu ikusgaien ingerada erakusten du hautatuta ez daudenean ere."
 
 msgid "Anti-aliasing"
 msgstr "Antialiasing-a"
@@ -12966,10 +13052,11 @@ msgstr "Konexioa"
 msgid "Login region"
 msgstr "Saio-hasierako eskualdea"
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: changing the login region signs out of the cloud account."
-msgstr ""
+msgstr "%1%: saioa hasteko eskualdea aldatzeak hodeiko kontuaren saioa ixten du."
 
 msgid "Stealth mode"
 msgstr "Modu isila"
@@ -13025,10 +13112,11 @@ msgstr "Bambu sareko plugina"
 msgid "Enable Bambu network plug-in"
 msgstr "Gaitu Bambu sareko plugina"
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: enabling the Bambu network plug-in downloads and installs it."
-msgstr ""
+msgstr "%1%: Bambu sareko plugina gaitzeak deskargatu eta instalatu egiten du."
 
 msgid "Network plug-in version"
 msgstr "Sareko pluginaren bertsioa"
@@ -13036,10 +13124,11 @@ msgstr "Sareko pluginaren bertsioa"
 msgid "Select the network plug-in version to use"
 msgstr "Hautatu erabili beharreko sareko pluginaren bertsioa"
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: switching the version downloads or reloads the network plug-in."
-msgstr ""
+msgstr "%1%: bertsioa aldatzeak sareko plugina deskargatzen edo birkargatzen du."
 
 msgid "Skip AMS blacklist check"
 msgstr "Saltatu AMS zerrenda beltzaren egiaztapena"
@@ -13111,208 +13200,256 @@ msgstr "arazketa"
 msgid "trace"
 msgstr "traza"
 
+# AI Translated
 #. TRN %1% is a preference's key.
 #, boost-format
 msgid "%1% is a checkbox: give true or false."
-msgstr ""
+msgstr "%1% kontrol-laukia da: eman true edo false."
 
+# AI Translated
 #. TRN %1% is a preference's key, %2% the value a call gave it.
 #, boost-format
 msgid "%1% has no choice \"%2%\"."
-msgstr ""
+msgstr "%1% ezarpenak ez du \"%2%\" aukerarik."
 
+# AI Translated
 #. TRN %1% is a preference's key.
 #, boost-format
 msgid "%1% takes a number."
-msgstr ""
+msgstr "%1% ezarpenak zenbaki bat hartzen du."
 
+# AI Translated
 #. TRN %1% is a preference's key.
 #, boost-format
 msgid "%1% takes a whole number."
-msgstr ""
+msgstr "%1% ezarpenak zenbaki oso bat hartzen du."
 
+# AI Translated
 #. TRN %1% is a preference's key, %2% and %3% the lowest and highest numbers it takes.
 #, boost-format
 msgid "%1% takes a number from %2% to %3%."
-msgstr ""
+msgstr "%1% ezarpenak %2% eta %3% arteko zenbaki bat hartzen du."
 
+# AI Translated
 #. TRN %1% is a preference's key, %2% the lowest number it takes.
 #, boost-format
 msgid "%1% takes a number of at least %2%."
-msgstr ""
+msgstr "%1% ezarpenak gutxienez %2% den zenbaki bat hartzen du."
 
+# AI Translated
 #. TRN %1% is a preference's key, %2% the highest number it takes.
 #, boost-format
 msgid "%1% takes a number of at most %2%."
-msgstr ""
+msgstr "%1% ezarpenak gehienez %2% den zenbaki bat hartzen du."
 
+# AI Translated
 #. TRN %1% is a preference's key.
 #, boost-format
 msgid "%1% takes a text."
-msgstr ""
+msgstr "%1% ezarpenak testu bat hartzen du."
 
+# AI Translated
 #. TRN %1% is a preference's key, %2% the text a call gave it.
 #, boost-format
 msgid "%1% takes the absolute path of an existing folder, which \"%2%\" is not."
-msgstr ""
+msgstr "%1% ezarpenak lehendik dagoen karpeta baten bide absolutua hartzen du, eta \"%2%\" ez da halakoa."
 
+# AI Translated
 #. TRN %1% is the name of a setting a call asked for.
 #, boost-format
 msgid "%1% is not a setting of the Preferences dialog."
-msgstr ""
+msgstr "%1% ez da Hobespenak elkarrizketa-koadroko ezarpen bat."
 
+# AI Translated
 #. TRN %1% is the name of a setting that the Preferences dialog shows only in some cases.
 #, boost-format
 msgid "The Preferences dialog does not show %1% now."
-msgstr ""
+msgstr "Hobespenak elkarrizketa-koadroak ez du orain %1% erakusten."
 
+# AI Translated
 #, boost-format
 msgid "\"%1%\" names several hidden presets. Use the preset's internal name."
-msgstr ""
+msgstr "\"%1%\" izenak hainbat aurrezarpen ezkutu adierazten ditu. Erabili aurrezarpenaren barne-izena."
 
+# AI Translated
 #, boost-format
 msgid "\"%1%\" is not compatible with the selected printer."
-msgstr ""
+msgstr "\"%1%\" ez da bateragarria hautatutako inprimagailuarekin."
 
+# AI Translated
 #. TRN %1% is a preset name, %2% a filament slot number.
 #, boost-format
 msgid "The selector of filament slot %2% does not offer \"%1%\"."
-msgstr ""
+msgstr "%2% filamentu-artekaren hautatzaileak ez du \"%1%\" eskaintzen."
 
+# AI Translated
 #, boost-format
 msgid "The preset selector does not offer \"%1%\"."
-msgstr ""
+msgstr "Aurrezarpen-hautatzaileak ez du \"%1%\" eskaintzen."
 
+# AI Translated
 #, boost-format
 msgid "The name \"%1%\" is ambiguous in the selector of filament slot %2%. Use the preset's internal name."
-msgstr ""
+msgstr "\"%1%\" izena anbiguoa da %2% filamentu-artekaren hautatzailean. Erabili aurrezarpenaren barne-izena."
 
+# AI Translated
 #, boost-format
 msgid "The name \"%1%\" is ambiguous in the preset selector. Use the preset's internal name."
-msgstr ""
+msgstr "\"%1%\" izena anbiguoa da aurrezarpen-hautatzailean. Erabili aurrezarpenaren barne-izena."
 
+# AI Translated
 msgid "The settings tab is not available."
-msgstr ""
+msgstr "Ezarpenen fitxa ez dago erabilgarri."
 
+# AI Translated
 #. TRN %1% is the filament slot number asked for, %2% the last slot's number.
 #, boost-format
 msgid "Filament slot %1% does not exist (the slots are 1..%2%)"
-msgstr ""
+msgstr "%1% filamentu-arteka ez dago (artekak 1..%2% dira)"
 
+# AI Translated
 msgid "The unsaved changes cannot be transferred: a printer's changes stay with it."
-msgstr ""
+msgstr "Gorde gabeko aldaketak ezin dira transferitu: inprimagailu baten aldaketak harekin geratzen dira."
 
+# AI Translated
 #, boost-format
 msgid "The unsaved changes cannot be transferred: \"%1%\" is a filament of another type."
-msgstr ""
+msgstr "Gorde gabeko aldaketak ezin dira transferitu: \"%1%\" beste mota bateko filamentua da."
 
+# AI Translated
 #, boost-format
 msgid "Filament slot %1% is a mixed-color virtual slot, which has no filament preset of its own."
-msgstr ""
+msgstr "%1% filamentu-arteka kolore nahasiko arteka birtual bat da, eta ez du bere filamentu-aurrezarpenik."
 
+# AI Translated
 #, boost-format
 msgid "Selecting \"%1%\" was cancelled."
-msgstr ""
+msgstr "\"%1%\" hautatzea bertan behera utzi da."
 
+# AI Translated
 #. TRN %1% is the preset asked for, %2% the one that is selected.
 #, boost-format
 msgid "\"%2%\" was selected instead of \"%1%\"."
-msgstr ""
+msgstr "\"%2%\" hautatu da \"%1%\" ordez."
 
+# AI Translated
 msgid ""
 "No presets were imported.\n"
 "Hint: Make sure you have added the corresponding printer before importing the configs."
 msgstr ""
+"Ez da aurrezarpenik inportatu.\n"
+"Iradokizuna: Ziurtatu dagokion inprimagailua gehitu duzula konfigurazioak inportatu aurretik."
 
 # AI Translated
 msgid "Sign in to sync presets."
 msgstr "Hasi saioa aurrezarpenak sinkronizatzeko."
 
+# AI Translated
 msgid "Filament slots belong to a filament (FFF) project, not to a G-code file."
-msgstr ""
+msgstr "Filamentu-artekak filamentu-proiektu (FFF) batenak dira, ez G-code fitxategi batenak."
 
+# AI Translated
 msgid "No more filament slots can be added."
-msgstr ""
+msgstr "Ezin da filamentu-arteka gehiagorik gehitu."
 
+# AI Translated
 msgid "The only filament slot cannot be deleted."
-msgstr ""
+msgstr "Filamentu-arteka bakarra ezin da ezabatu."
 
+# AI Translated
 msgid "Give the filaments and their ratios together, or neither for the dialog."
-msgstr ""
+msgstr "Eman filamentuak eta haien proportzioak batera, edo bat ere ez elkarrizketa-koadroa erabiltzeko."
 
+# AI Translated
 msgid "No filament slot was added."
-msgstr ""
+msgstr "Ez da filamentu-artekarik gehitu."
 
+# AI Translated
 #. TRN %1% is the number of the last filament slot.
 #, boost-format
 msgid "Filament slot must be 1 to %1%."
-msgstr ""
+msgstr "Filamentu-artekak 1 eta %1% artean egon behar du."
 
+# AI Translated
 #. TRN %1% is the number of the last filament slot.
 #, boost-format
 msgid "The slot to merge into must be 1 to %1%."
-msgstr ""
+msgstr "Bateratzeko helburuko artekak 1 eta %1% artean egon behar du."
 
+# AI Translated
 msgid "A filament slot cannot be merged into itself."
-msgstr ""
+msgstr "Filamentu-arteka bat ezin da bere buruarekin bateratu."
 
+# AI Translated
 #. TRN %1% is a filament slot number.
 #, boost-format
 msgid "Filament slot %1% is a mixed filament, which can be deleted but not merged."
-msgstr ""
+msgstr "%1% filamentu-arteka filamentu nahasia da: ezaba daiteke, baina ez bateratu."
 
+# AI Translated
 msgid "With one physical filament the mixed filaments are hidden and cannot be deleted; add a filament slot first."
-msgstr ""
+msgstr "Filamentu fisiko bakarrarekin, filamentu nahasiak ezkutatuta daude eta ezin dira ezabatu; gehitu filamentu-arteka bat lehenik."
 
+# AI Translated
 #, boost-format
 msgid "Deleting filament slot %1% shifts the tool numbers of the slots after it."
-msgstr ""
+msgstr "%1% filamentu-arteka ezabatzeak hurrengo artekeen tresna-zenbakiak aldatzen ditu."
 
+# AI Translated
 #. TRN %1% is a filament slot number, %2% the slot of the mixed filament that mixes it.
 #, boost-format
 msgid "Merging filament slot %1% into the mixed filament of slot %2% removes a filament that mixed filament mixes."
-msgstr ""
+msgstr "%1% filamentu-arteka %2% artekako filamentu nahasiarekin bateratzeak filamentu nahasi horrek nahasten duen filamentu bat kentzen du."
 
+# AI Translated
 #. TRN %1% is a filament slot number.
 #, boost-format
 msgid "Merging filament slot %1% was cancelled."
-msgstr ""
+msgstr "%1% filamentu-arteka bateratzea bertan behera utzi da."
 
+# AI Translated
 #. TRN %1% is a filament slot number.
 #, boost-format
 msgid "Deleting filament slot %1% was cancelled."
-msgstr ""
+msgstr "%1% filamentu-arteka ezabatzea bertan behera utzi da."
 
+# AI Translated
 msgid "The filament slot was not deleted."
-msgstr ""
+msgstr "Filamentu-arteka ez da ezabatu."
 
+# AI Translated
 #. TRN %1% is a filament slot number.
 #, boost-format
 msgid "Filament %1% is named twice: a mixed filament mixes each filament once."
-msgstr ""
+msgstr "%1% filamentua bi aldiz aipatu da: filamentu nahasi batek filamentu bakoitza behin bakarrik nahasten du."
 
+# AI Translated
 msgid "A mixed filament mixes two filaments or more."
-msgstr ""
+msgstr "Filamentu nahasi batek bi filamentu edo gehiago nahasten ditu."
 
+# AI Translated
 #. TRN %1% is the filament slot asked for, %2% the number of the last filament that can be mixed.
 #, boost-format
 msgid "Filament %1% does not exist: the filaments that mix are 1 to %2%."
-msgstr ""
+msgstr "%1% filamentua ez dago: nahas daitezkeen filamentuak 1etik %2%ra bitartekoak dira."
 
 # AI Translated
 msgid "Cannot mix different filament types"
 msgstr "Ezin dira filamentu mota desberdinak nahastu"
 
+# AI Translated
 msgid "Give one ratio per filament, as percentages that add up to 100."
-msgstr ""
+msgstr "Eman proportzio bat filamentu bakoitzeko, guztira 100 egiten duten ehunekoetan."
 
+# AI Translated
 msgid "No mixed filament was added."
-msgstr ""
+msgstr "Ez da filamentu nahasirik gehitu."
 
+# AI Translated
 #. TRN %1% is a filament slot number.
 #, boost-format
 msgid "Filament slot %1% is not a mixed filament."
-msgstr ""
+msgstr "%1% filamentu-arteka ez da filamentu nahasia."
 
 # AI Translated
 msgid "Connect a printer to synchronize the AMS filament list."
@@ -13340,87 +13477,111 @@ msgstr "Inprimagailuko filamentu guztiek mota ezezaguna dute. Joan inprimagailua
 msgid "The currently connected printer on the device page is not %s. Please switch to %s before syncing."
 msgstr "Gailuaren orrian une honetan konektatutako inprimagailua ez da %s. Aldatu %s-ra sinkronizatu aurretik."
 
+# AI Translated
+# Needs human review: "Map" is an option value of a filament sync command; check it matches the label shown in the app
 msgid "Map takes a project with objects on a plate; with none, the filament list is overwritten."
-msgstr ""
+msgstr "Mapatzeak plaka batean objektuak dituen proiektu bat behar du; objekturik gabe, filamentu-zerrenda gainidazten da."
 
 msgid "There are no compatible filaments, and sync is not performed."
 msgstr "Ez dago filamentu bateragarririk, eta sinkronizazioa ez da egin."
 
+# AI Translated
 msgid "This printer has no print host. Set one in the printer's connection settings."
-msgstr ""
+msgstr "Inprimagailu honek ez du inprimatze-ostalaririk. Ezarri bat inprimagailuaren konexio-ezarpenetan."
 
+# AI Translated
 msgid "Not every plate is sliced and ready to print. Slice all plates first."
-msgstr ""
+msgstr "Plaka guztiak ez daude xerratuta eta inprimatzeko prest. Xerratu plaka guztiak lehenik."
 
+# AI Translated
 msgid "The plate is not sliced and ready to print. Slice it first."
-msgstr ""
+msgstr "Plaka ez dago xerratuta eta inprimatzeko prest. Xerratu lehenik."
 
+# AI Translated
 msgid "For this printer the Print button offers no action on all plates. Name one plate."
-msgstr ""
+msgstr "Inprimagailu honetan, Inprimatu botoiak ez du ekintzarik eskaintzen plaka guztietarako. Adierazi plaka bat."
 
+# AI Translated
 msgid "This printer's kind of print host has no connection test."
-msgstr ""
+msgstr "Inprimagailu honen inprimatze-ostalari motak ez du konexio-probarik."
 
+# AI Translated
 msgid "No printer is connected. Connect one on the Device tab."
-msgstr ""
+msgstr "Ez dago inprimagailurik konektatuta. Konektatu bat Gailua fitxan."
 
+# AI Translated
 #, boost-format
 msgid "The printer's state is %1%, in which its print cannot be paused."
-msgstr ""
+msgstr "Inprimagailuaren egoera %1% da, eta egoera horretan ezin da inprimaketa pausatu."
 
+# AI Translated
 #, boost-format
 msgid "The printer's state is %1%, in which no print is paused to resume."
-msgstr ""
+msgstr "Inprimagailuaren egoera %1% da, eta egoera horretan ez dago berrekiteko inprimaketa pausaturik."
 
+# AI Translated
 #, boost-format
 msgid "The printer's state is %1%, in which no print runs to stop."
-msgstr ""
+msgstr "Inprimagailuaren egoera %1% da, eta egoera horretan ez dago gelditzeko inprimaketarik martxan."
 
+# AI Translated
 msgid "The printer does not support this command."
-msgstr ""
+msgstr "Inprimagailuak ez du komando hau onartzen."
 
+# AI Translated
 #, boost-format
 msgid "The command was not sent to the printer (error %1%)."
-msgstr ""
+msgstr "Komandoa ez zaio inprimagailuari bidali (%1% errorea)."
 
+# AI Translated
 msgid "A cut object keeps its number of instances."
-msgstr ""
+msgstr "Objektu ebaki batek bere instantzia kopurua mantentzen du."
 
+# AI Translated
 msgid "The project has unsaved changes."
-msgstr ""
+msgstr "Proiektuak gorde gabeko aldaketak ditu."
 
+# AI Translated
 #. TRN %1% is a file's path inside a ZIP archive.
 #, boost-format
 msgid "The archive holds no model file %1%."
-msgstr ""
+msgstr "Artxiboak ez du %1% modelo-fitxategia."
 
+# AI Translated
 #. TRN %1% is a file's path.
 #, boost-format
 msgid "%1% could not be read as a ZIP archive."
-msgstr ""
+msgstr "Ezin izan da %1% ZIP artxibo gisa irakurri."
 
+# AI Translated
 msgid "Nothing was imported."
-msgstr ""
+msgstr "Ez da ezer inportatu."
 
+# AI Translated
 msgid "A project is saved without G-code, so its file name cannot end in .gcode.3mf. Export the sliced file instead."
-msgstr ""
+msgstr "Proiektu bat G-coderik gabe gordetzen da, beraz haren fitxategi-izena ezin da .gcode.3mf-z amaitu. Horren ordez, esportatu xerratutako fitxategia."
 
+# AI Translated
 msgid "The project was not saved."
-msgstr ""
+msgstr "Proiektua ez da gorde."
 
+# AI Translated
 msgid "Make every instance of the object printable first."
-msgstr ""
+msgstr "Egin lehenik objektuaren instantzia guztiak inprimagarri."
 
+# AI Translated
 #. TRN %1% is an object's name.
 #, boost-format
 msgid "\"%1%\" has one instance, and an object keeps at least one."
-msgstr ""
+msgstr "\"%1%\" objektuak instantzia bakarra du, eta objektu batek gutxienez bat mantentzen du."
 
+# AI Translated
 msgid "The number of instances is a whole number from 1 to 1000."
-msgstr ""
+msgstr "Instantzia kopurua 1 eta 1000 arteko zenbaki osoa da."
 
+# AI Translated
 msgid "Close the gizmo that is editing the object first."
-msgstr ""
+msgstr "Itxi lehenik objektua editatzen ari den tresna."
 
 msgctxt "Layers"
 msgid "Top"
@@ -13748,8 +13909,10 @@ msgctxt "IDEX/IQEX role"
 msgid "Span"
 msgstr "Span"
 
+# AI Translated
+# Needs human review: Check "1. tresnaren kokapena" matches the translation of the label "Tool 1 Position"
 msgid "Drives every sliced path. Always tool 1 — use Tool 1 Position above to choose which corner of the bed it occupies. It cannot be moved from the grid."
-msgstr ""
+msgstr "Xerratutako ibilbide guztiak gidatzen ditu. Beti 1. tresna: erabili goiko 1. tresnaren kokapena ohearen zein izkina hartzen duen aukeratzeko. Ezin da saretatik mugitu."
 
 # AI Translated
 msgid "Follows the Primary at the firmware level, printing the same paths offset into its own zone."
@@ -13944,23 +14107,28 @@ msgstr "Pita mota batzuk ez daude ezarrita. Ezarri estrusore guztien pita motak 
 msgid "Sync extruder infomation"
 msgstr "Sinkronizatu estrusorearen informazioa"
 
+# AI Translated
 msgid "Delete this printer"
-msgstr ""
+msgstr "Ezabatu inprimagailu hau"
 
 msgid "Synchronize nozzle information and the number of AMS"
 msgstr "Sinkronizatu pitaren informazioa eta AMS kopurua"
 
+# AI Translated
 msgid "+ Add"
-msgstr ""
+msgstr "+ Gehitu"
 
+# AI Translated
 msgid "Add another printer (brand and model)"
-msgstr ""
+msgstr "Gehitu beste inprimagailu bat (marka eta modeloa)"
 
+# AI Translated
 msgid "+ Create"
-msgstr ""
+msgstr "+ Sortu"
 
+# AI Translated
 msgid "Create a custom printer (your own settings)"
-msgstr ""
+msgstr "Sortu inprimagailu pertsonalizatu bat (zure ezarpenekin)"
 
 msgid "Click to edit preset"
 msgstr "Egin klik aurrezarpena editatzeko"
@@ -13991,11 +14159,13 @@ msgstr "Kendu azken filamentua"
 msgid "Synchronize filament list from AMS"
 msgstr "Sinkronizatu filamentuen zerrenda AMSarekin"
 
+# AI Translated
 msgid "+ More filaments"
-msgstr ""
+msgstr "+ Filamentu gehiago"
 
+# AI Translated
 msgid "Add other filaments (brands and types)"
-msgstr ""
+msgstr "Gehitu beste filamentu batzuk (markak eta motak)"
 
 msgid "Set filaments to use"
 msgstr "Ezarri erabili beharreko filamentuak"
@@ -14026,8 +14196,9 @@ msgstr "Bilatu plaka, objektua eta pieza."
 msgid "Pellets"
 msgstr "Pelletak"
 
+# AI Translated
 msgid "The settings of this printer come from a single source (firmware or web search). Check the bed size, the first layer and the retraction before a long print."
-msgstr ""
+msgstr "Inprimagailu honen ezarpenak iturri bakar batetik datoz (firmwarea edo web-bilaketa). Egiaztatu ohearen tamaina, lehen geruza eta atzera-egitea inprimaketa luze baten aurretik."
 
 # AI Translated
 msgid "Mixed filament has broken component references"
@@ -14044,8 +14215,9 @@ msgid_plural "Remove all %1% mixed filaments?"
 msgstr[0] "Kendu %1% filamentu nahasia?"
 msgstr[1] "Kendu %1% filamentu nahasi guztiak?"
 
+# AI Translated
 msgid "Removing this filament will shift the tool numbers of later filament slots. Check that the filament assignments still match your printer's physical tools. Continue?"
-msgstr ""
+msgstr "Filamentu hau kentzeak hurrengo filamentu-artekeen tresna-zenbakiak aldatuko ditu. Egiaztatu filamentuen esleipenek zure inprimagailuaren tresna fisikoekin bat egiten dutela oraindik. Jarraitu?"
 
 # AI Translated
 msgid "The target mixed filament uses this physical filament as a component. Merging will remove this physical filament and may invalidate the mixed filament. Continue?"
@@ -14259,8 +14431,9 @@ msgstr "Inprimagailuaren informazioa sinkronizatu eta aurrezarpena automatikoki 
 msgid "This project contains a model made in the Design tab and no other geometry. Enable \"CAD feature (experimental)\" in Preferences and restart to see and edit it; it is kept when the project is saved."
 msgstr "Proiektu honek Diseinua fitxan sortutako modelo bat dauka, eta ez du beste geometriarik. Gaitu \"CAD eginbidea (esperimentala)\" Hobespenetan eta berrabiarazi hura ikusi eta editatzeko; proiektua gordetzean mantendu egiten da."
 
+# AI Translated
 msgid "The invalid area has been removed, so please define it again using a valid polygon."
-msgstr ""
+msgstr "Eremu baliogabea kendu egin da; beraz, definitu berriro poligono baliozko bat erabiliz."
 
 msgid "Your object appears to be too large, do you want to scale it down to fit the print bed automatically?"
 msgstr "Zure objektua handiegia dela dirudi; automatikoki txikitu nahi duzu inprimatze-ohean kabitzeko?"
@@ -14380,9 +14553,10 @@ msgstr "Datu baliogabeak"
 msgid "Slicing Canceled"
 msgstr "Xerraketa bertan behera utzita"
 
+# AI Translated
 #, boost-format
 msgid "Filament %1%: this print needs %2% g, but only %3% g are left on the spool."
-msgstr ""
+msgstr "%1% filamentua: inprimaketa honek %2% g behar ditu, baina bobinan %3% g baino ez dira geratzen."
 
 # AI Translated
 #, c-format, boost-format
@@ -14646,9 +14820,10 @@ msgstr "Ireki proiektu gisa"
 msgid "Import geometry only"
 msgstr "Inportatu geometria bakarrik"
 
+# AI Translated
 #, boost-format
 msgid "This project was made for another printer (%1%): only the parts were loaded, your printer and settings are kept."
-msgstr ""
+msgstr "Proiektu hau beste inprimagailu baterako egin zen (%1%): piezak soilik kargatu dira, eta zure inprimagailua eta ezarpenak mantendu dira."
 
 msgid "Only one G-code file can be opened at a time."
 msgstr "G-code fitxategi bakarra ireki daiteke aldi berean."
@@ -14758,10 +14933,13 @@ msgstr ""
 "Objektuz objektu inprimatzea:\n"
 "Antolaketa automatikoa erabiltzea gomendatzen dugu inprimatzean talkak saihesteko."
 
+# AI Translated
 msgid ""
 "Arrange is not available when printing by object with a per-object skirt and Skirt minimum extrusion length is not zero.\n"
 "Please set Skirt minimum extrusion length to zero or change the print sequence or skirt type to use Arrange."
 msgstr ""
+"Antolatu ez dago erabilgarri objektuz objektu inprimatzean objektu bakoitzeko gonarekin eta Gonaren gutxieneko estrusio-luzera zero ez denean.\n"
+"Ezarri Gonaren gutxieneko estrusio-luzera zeroan, edo aldatu inprimatze-sekuentzia edo gona mota Antolatu erabiltzeko."
 
 msgid "Send G-code"
 msgstr "Bidali G-codea"
@@ -14861,10 +15039,11 @@ msgstr "Triangeluak: %1%\n"
 msgid "Use \"Fix Model\" to repair the mesh."
 msgstr "Erabili \"Konpondu modeloa\" sarea konpontzeko."
 
+# AI Translated
 #. TRN %1%: plate number, %2%: filament number, %3%: filament preset name, %4%: build plate type, such as "Textured PEI Plate"
 #, boost-format
 msgid "Plate %1%: filament %2% (%3%) has a bed temperature of 0 on the %4%. Filament presets use 0 for plates that do not suit the filament; if you did not set it on purpose, choose another plate."
-msgstr ""
+msgstr "%1% plaka: %2% filamentuak (%3%) 0ko ohe-tenperatura du %4% plakan. Filamentu-aurrezarpenek 0 erabiltzen dute filamenturako egokiak ez diren plaketarako; nahita ezarri ez baduzu, aukeratu beste plaka bat."
 
 #, c-format, boost-format
 msgid "Plate %d: %s is not suggested for use printing filament %s (%s). If you still want to do this print job, please set this filament's bed temperature to a number that is not zero."
@@ -14974,52 +15153,70 @@ msgstr "Hautatu deskargatutako elementuen karpeta"
 msgid "Choose Download Directory"
 msgstr "Aukeratu deskarga-direktorioa"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Another OrcaSlicer window is serving agents. This window takes over when it closes."
-msgstr "Another APslicer window is serving agents. This window takes over when it closes."
+msgstr "Beste APslicer leiho bat ari da agenteei zerbitzua ematen. Leiho honek hartuko du haren lekua hura ixten denean."
 
+# AI Translated
 msgid "Not running"
-msgstr ""
+msgstr "Ez dago martxan"
 
+# AI Translated
 msgid "The port must be between 1024 and 65535"
-msgstr ""
+msgstr "Atakak 1024 eta 65535 artean egon behar du"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "The agent connects to the open OrcaSlicer while the MCP server is on. The setup holds the access token, so don't share it."
-msgstr "The agent connects to the open APslicer while the MCP server is on. The setup holds the access token, so don't share it."
+msgstr "Agentea irekita dagoen APslicer-era konektatzen da MCP zerbitzaria aktibatuta dagoen bitartean. Konfigurazioak sarbide-tokena dauka; beraz, ez partekatu."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "The agent starts this copy of OrcaSlicer when it isn't open, so set the agent up again after OrcaSlicer moves."
-msgstr "The agent starts this copy of APslicer when it isn't open, so set the agent up again after APslicer moves."
+msgstr "Agenteak APslicer-en kopia hau abiarazten du irekita ez dagoenean; beraz, konfiguratu berriro agentea APslicer lekuz aldatzen bada."
 
+# AI Translated
 msgid "Run the copied command in a terminal, then start a new Claude Code session."
-msgstr ""
+msgstr "Exekutatu kopiatutako komandoa terminal batean, eta hasi Claude Code saio berri bat."
 
+# AI Translated
 msgid "Add the copied lines to config.toml in the .codex folder of your home folder, then start a new Codex session."
-msgstr ""
+msgstr "Gehitu kopiatutako lerroak zure etxeko karpetako .codex karpetako config.toml fitxategira, eta hasi Codex saio berri bat."
 
+# AI Translated
 msgid "Add the copied setting to opencode.json in the .config/opencode folder of your home folder, then restart opencode."
-msgstr ""
+msgstr "Gehitu kopiatutako ezarpena zure etxeko karpetako .config/opencode karpetako opencode.json fitxategira, eta berrabiarazi opencode."
 
+# AI Translated
 msgid "Add the copied entry to cordis.patch.yml in the .dsh folder of your home folder, then restart DeepSeek Harness."
-msgstr ""
+msgstr "Gehitu kopiatutako sarrera zure etxeko karpetako .dsh karpetako cordis.patch.yml fitxategira, eta berrabiarazi DeepSeek Harness."
 
+# AI Translated
 msgid "Other apps"
-msgstr ""
+msgstr "Beste aplikazio batzuk"
 
+# AI Translated
 msgid "Add the copied settings to the app's MCP configuration file. For an app that can't connect over HTTP, choose stdio."
-msgstr ""
+msgstr "Gehitu kopiatutako ezarpenak aplikazioaren MCP konfigurazio-fitxategira. HTTP bidez konektatu ezin den aplikazio baterako, aukeratu stdio."
 
+# AI Translated
 #. TRN Preferences, after a setting that a command line option turned on until OrcaSlicer closes. The row
 #. shows the saved setting, which the option does not change.
 msgid "(on for this run by the command line)"
-msgstr ""
+msgstr "(aktibatuta exekuzio honetarako komando-lerroaren bidez)"
 
+# AI Translated
 msgid "Unrestricted"
-msgstr ""
+msgstr "Murrizketarik gabe"
 
+# AI Translated
 msgid "Restricted"
-msgstr ""
+msgstr "Murriztua"
 
+# AI Translated
 msgid "Change"
-msgstr ""
+msgstr "Aldatu"
 
 #, c-format, boost-format
 msgid ""
@@ -15133,35 +15330,47 @@ msgstr "Metrikoa"
 msgid "Imperial"
 msgstr "Inperiala"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Let AI agents such as Claude Code and Codex open and slice models, change settings and take screenshots while OrcaSlicer is open. Only programs on this computer can connect."
-msgstr "Let AI agents such as Claude Code and Codex open and slice models, change settings and take screenshots while APslicer is open. Only programs on this computer can connect."
+msgstr "Utzi Claude Code eta Codex bezalako AA agenteei modeloak ireki eta xerratzen, ezarpenak aldatzen eta pantaila-argazkiak ateratzen APslicer irekita dagoen bitartean. Ordenagailu honetako programak soilik konekta daitezke."
 
+# AI Translated
 msgid "Toolbar"
-msgstr ""
+msgstr "Tresna-barra"
 
 msgid "Customize"
 msgstr "Pertsonalizatu"
 
+# AI Translated
 msgid "Server address"
-msgstr ""
+msgstr "Zerbitzariaren helbidea"
 
+# AI Translated
 msgid "The address agents connect to over HTTP, with the access token."
-msgstr ""
+msgstr "Agenteak HTTP bidez konektatzen diren helbidea, sarbide-tokenarekin."
 
+# AI Translated
 msgid "Connection type"
-msgstr ""
+msgstr "Konexio mota"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "How the agent you set up below connects to OrcaSlicer."
-msgstr "How the agent you set up below connects to APslicer."
+msgstr "Behean konfiguratzen duzun agentea APslicer-era nola konektatzen den."
 
+# AI Translated
 msgid "Add to an agent"
-msgstr ""
+msgstr "Gehitu agente bati"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Copy the setup that connects the chosen agent to OrcaSlicer."
-msgstr "Copy the setup that connects the chosen agent to APslicer."
+msgstr "Kopiatu aukeratutako agentea APslicer-era konektatzen duen konfigurazioa."
 
+# AI Translated
 msgid "Whether Python scripts are subject to the same permission checks as plugins, or bypass them."
-msgstr ""
+msgstr "Python scriptek pluginen baimen-egiaztapen berberak dituzten ala saihesten dituzten."
 
 msgid "File associations for the Microsoft Store version are managed by Windows Settings."
 msgstr "Microsoft Store bertsioko fitxategi-elkarteak Windows ezarpenen bidez kudeatzen dira."
@@ -15172,20 +15381,25 @@ msgstr "Ireki Windows-en aplikazio lehenetsien ezarpenak"
 msgid "Associate web links to OrcaSlicer"
 msgstr "Esleitu web-estekak APslicerri"
 
+# AI Translated
 msgid "The configured outline color is invalid."
-msgstr ""
+msgstr "Konfiguratutako ingerada-kolorea ez da baliozkoa."
 
+# AI Translated
 msgid "Persistent color"
-msgstr ""
+msgstr "Kolore iraunkorra"
 
+# AI Translated
 msgid "Choose the color of the persistent outlines of unselected objects."
-msgstr ""
+msgstr "Aukeratu hautatu gabeko objektuen ingerada iraunkorren kolorea."
 
+# AI Translated
 msgid "Selection color"
-msgstr ""
+msgstr "Hautapenaren kolorea"
 
+# AI Translated
 msgid "Choose the color of the outlines of selected objects."
-msgstr ""
+msgstr "Aukeratu hautatutako objektuen ingeraden kolorea."
 
 # AI Translated
 msgid "3D scene benchmark"
@@ -15427,8 +15641,9 @@ msgstr "%d filamentua (nahasia)"
 msgid "%1% needs %2%, whose material will not be published."
 msgstr "%1% filamentuak %2% behar du, baina haren materiala ez da argitaratuko."
 
+# AI Translated
 msgid "To publish a mixed filament, publish every filament it uses."
-msgstr ""
+msgstr "Filamentu nahasi bat argitaratzeko, argitaratu erabiltzen dituen filamentu guztiak."
 
 # AI Translated
 msgid "Publish anyway"
@@ -15458,23 +15673,28 @@ msgstr "Argitalpen osoa"
 msgid "Embed the entire filament of this slot in the 3MF file"
 msgstr "Kapsulatu erreten honetako filamentu osoa 3MF fitxategian"
 
+# AI Translated
 msgctxt "Publish"
 msgid "Color"
-msgstr ""
+msgstr "Kolorea"
 
+# AI Translated
 msgid "Publish this filament slot's color in the 3MF file"
-msgstr ""
+msgstr "Argitaratu filamentu-arteka honen kolorea 3MF fitxategian"
 
+# AI Translated
 msgctxt "Publish"
 msgid "Type"
-msgstr ""
+msgstr "Mota"
 
+# AI Translated
 msgid "Publish this filament slot's material type in the 3MF file"
-msgstr ""
+msgstr "Argitaratu filamentu-arteka honen material mota 3MF fitxategian"
 
+# AI Translated
 #, c-format, boost-format
 msgid "Slot %d uses \"%s\". Select that filament in the sidebar first to edit its settings."
-msgstr ""
+msgstr "%d artekak \"%s\" erabiltzen du. Hautatu lehenik filamentu hori alboko barran haren ezarpenak editatzeko."
 
 # AI Translated
 msgid "Filter non-selected"
@@ -15530,10 +15750,13 @@ msgstr "\"%1%\" aurrezarpena badago lehendik eta ez da bateragarria uneko inprim
 msgid "Please note that saving will overwrite the current preset."
 msgstr "Kontuan izan gordetzeak uneko aurrezarpena gainidatziko duela."
 
+# AI Translated
 msgid ""
 "Name is invalid;\n"
 "control characters are not allowed."
 msgstr ""
+"Izen baliogabea;\n"
+"kontrol-karaktereak ez dira onartzen."
 
 # AI Translated
 msgid "The name is a reserved system name."
@@ -16595,8 +16818,9 @@ msgstr "profilaren izen osoa"
 msgid "symbolic profile name"
 msgstr "profilaren izen sinbolikoa"
 
+# AI Translated
 msgid "Layers and perimeters"
-msgstr ""
+msgstr "Geruzak eta perimetroak"
 
 msgid "Walls"
 msgstr "Hormak"
@@ -16613,8 +16837,9 @@ msgstr "Hormak eta gainazalak"
 msgid "Bridging"
 msgstr "Zubigintza"
 
+# AI Translated
 msgid "Skirt and brim"
-msgstr ""
+msgstr "Gona eta itsaspen ertza"
 
 msgid "Raft"
 msgstr "Baltsa"
@@ -16628,8 +16853,9 @@ msgstr "Euskarrien lisatzea"
 msgid "Tree supports"
 msgstr "Zuhaitz-euskarriak"
 
+# AI Translated
 msgid "Speed definition"
-msgstr ""
+msgstr "Abiaduraren definizioa"
 
 msgid "First layer speed"
 msgstr "Lehen geruzaren abiadura"
@@ -16643,8 +16869,9 @@ msgstr "Irtenguneetako abiadura"
 msgid "Set speed for external and internal bridges"
 msgstr "Ezarri kanpoko eta barruko zubien abiadura"
 
+# AI Translated
 msgid "Set volumetric speed for external and internal bridges"
-msgstr ""
+msgstr "Ezarri kanpoko eta barruko zubien abiadura bolumetrikoa"
 
 msgid "Travel speed"
 msgstr "Lekualdatze-abiadura"
@@ -16676,8 +16903,9 @@ msgstr "Z sestra-doikuntza"
 msgid "Special mode"
 msgstr "Modu berezia"
 
+# AI Translated
 msgid "Output options"
-msgstr ""
+msgstr "Irteera-aukerak"
 
 msgid "G-code output"
 msgstr "G-code irteera"
@@ -16708,8 +16936,9 @@ msgstr "Ohikoak"
 msgid "Custom filament print order is unavailable while the plate contains mixed-color filaments."
 msgstr "Filamentuen inprimatze-ordena pertsonalizatua ez dago erabilgarri plakak kolore nahasiko filamentuak dituen bitartean."
 
+# AI Translated
 msgid "Fuzzy Skin"
-msgstr ""
+msgstr "Gainazal zimurra"
 
 #, c-format, boost-format
 msgid ""
@@ -16936,11 +17165,13 @@ msgstr "Hautatutako inprimagailuak ez du ganberako tenperaturaren kontrola onart
 msgid "Set nonzero volumetric speed coefficients before enabling adaptive volumetric speed."
 msgstr "Ezarri zero ez diren abiadura bolumetrikoaren koefizienteak abiadura bolumetriko egokigarria gaitu aurretik."
 
+# AI Translated
 msgid "Select wipe tower Type 1 in the printer settings to use this setting."
-msgstr ""
+msgstr "Hautatu 1. motako purgatze-dorrea inprimagailuaren ezarpenetan ezarpen hau erabiltzeko."
 
+# AI Translated
 msgid "Select wipe tower Type 1 on a printer whose extruder holds more than one nozzle to use this setting."
-msgstr ""
+msgstr "Ezarpen hau erabiltzeko, hautatu 1. motako purgatze-dorrea pita bat baino gehiago dituen estrusorea duen inprimagailu batean."
 
 # AI Translated
 msgid "Enable multitool ramming to edit this setting."
@@ -17109,8 +17340,9 @@ msgstr "Geruza-altueraren mugak"
 msgid "Z-Hop"
 msgstr "Z jauzia"
 
+# AI Translated
 msgid "Rarely used setting: switch to Expert mode to see it."
-msgstr ""
+msgstr "Gutxitan erabiltzen den ezarpena: aldatu Aditua modura ikusteko."
 
 # AI Translated
 msgid "Power loss recovery requires a Bambu Lab printer or the Marlin firmware G-code flavor."
@@ -17462,10 +17694,11 @@ msgctxt "Nozzle flow type"
 msgid "XHF"
 msgstr "XHF"
 
+# AI Translated
 #. TRN Printer settings extruder tab: the extruder's name, e.g. "Extruder 2", and its nozzle flow tag, e.g. "HF".
 #, c-format, boost-format
 msgid "%s: %s"
-msgstr ""
+msgstr "%s: %s"
 
 msgid "No modifications need to be copied."
 msgstr "Ez dago kopiatu beharreko aldaketarik."
@@ -17481,10 +17714,11 @@ msgstr "Aldatu %s-(r)en parametroak"
 msgid "Do you want to modify the following parameters of the %s to that of the %s?"
 msgstr "%s-(r)en ondorengo parametroak %s-(r)enekin ordezkatu nahi dituzu?"
 
+# AI Translated
 #. TRN %1% is the extruder (or nozzle variant) the values are copied from, %2% the list of those they are copied to, as the switch names them, e.g. "T2 HF, T3 HF".
 #, boost-format
 msgid "Do you want to copy the following parameters of %1% to %2%?"
-msgstr ""
+msgstr "%1%(r)en parametro hauek %2%(e)ra kopiatu nahi dituzu?"
 
 msgid "Click to reset current value and attach to the global value."
 msgstr "Egin klik uneko balioa berrezartzeko eta balio globalari lotzeko."
@@ -17632,14 +17866,17 @@ msgstr ""
 "\n"
 "Aldatutako aurrezarpen-balioak bazter ditzakezu, edo aldatu dituzun balioak proiektu berrira transferitzea aukeratu"
 
+# AI Translated
 msgid "Click the compare button to see the full value."
-msgstr ""
+msgstr "Egin klik konparazio-botoian balio osoa ikusteko."
 
+# AI Translated
 msgid "Process settings"
-msgstr ""
+msgstr "Prozesuaren ezarpenak"
 
+# AI Translated
 msgid "Compare the full values"
-msgstr ""
+msgstr "Konparatu balio osoak"
 
 msgid "Others"
 msgstr "Besteak"
@@ -17988,122 +18225,159 @@ msgctxt "Printer vendor"
 msgid "Custom"
 msgstr "Pertsonalizatua"
 
+# AI Translated
 msgid "All brands"
-msgstr ""
+msgstr "Marka guztiak"
 
+# AI Translated
 msgid "Is your printer modified?"
-msgstr ""
+msgstr "Zure inprimagailua aldatuta dago?"
 
+# AI Translated
 msgid "For example another extruder, Klipper firmware, a levelling probe or another nozzle. APslicer then adapts the settings."
-msgstr ""
+msgstr "Adibidez, beste estrusore bat, Klipper firmwarea, berdintze-zunda bat edo beste pita bat. Orduan, APslicer-ek ezarpenak egokitzen ditu."
 
+# AI Translated
 msgid "No, it is original"
-msgstr ""
+msgstr "Ez, jatorrizkoa da"
 
+# AI Translated
 msgid "Yes, it is modified"
-msgstr ""
+msgstr "Bai, aldatuta dago"
 
+# AI Translated
 msgid "Direct drive: the motor sits on the print head. Bowden: the motor is on the frame and pushes the filament through a tube."
-msgstr ""
+msgstr "Trakzio zuzeneko transmisioa: motorra inprimatze-buruan dago. Bowden: motorra egituran dago eta filamentua hodi batetik bultzatzen du."
 
+# AI Translated
 msgid "Original (unchanged)"
-msgstr ""
+msgstr "Jatorrizkoa (aldatu gabea)"
 
 # AI Translated
 msgid "Firmware"
 msgstr "Firmwarea"
 
+# AI Translated
 msgid "The program inside the printer's board. Klipper also needs a small computer (Raspberry Pi, Sonic Pad…)."
-msgstr ""
+msgstr "Inprimagailuaren plakaren barruko programa. Klipper-ek ordenagailu txiki bat ere behar du (Raspberry Pi, Sonic Pad…)."
 
+# AI Translated
 msgid "Levelling probe"
-msgstr ""
+msgstr "Berdintze-zunda"
 
+# AI Translated
 msgid "A probe (BLTouch, CR Touch…) measures the bed before each print."
-msgstr ""
+msgstr "Zunda batek (BLTouch, CR Touch…) ohea neurtzen du inprimaketa bakoitzaren aurretik."
 
+# AI Translated
 msgid "Added"
-msgstr ""
+msgstr "Gehituta"
 
+# AI Translated
 msgid "Layer heights follow the nozzle: from 25 to 75 percent of its diameter."
-msgstr ""
+msgstr "Geruza-altuerak pitaren araberakoak dira: haren diametroaren ehuneko 25etik 75era."
 
+# AI Translated
 #. TRN %s are the step number and the number of steps
 #, c-format, boost-format
 msgid "Step %s of %s"
-msgstr ""
+msgstr "%s. urratsa (guztira %s)"
 
+# AI Translated
 msgid "Details or exact reference (optional, for \"Other\"):"
-msgstr ""
+msgstr "Xehetasunak edo erreferentzia zehatza (aukerakoa, \"Bestelakoak\" aukerarako):"
 
+# AI Translated
 msgid "Hotend (print head)"
-msgstr ""
+msgstr "Hotend (inprimatze-burua)"
 
+# AI Translated
 msgid "The part that melts the filament. A high-flow hotend can print faster; its limit is set in the filament settings."
-msgstr ""
+msgstr "Filamentua urtzen duen pieza. Emari handiko hotend batek azkarrago inprima dezake; haren muga filamentuaren ezarpenetan ezartzen da."
 
+# AI Translated
 msgid "Standard (V6, MK8…)"
-msgstr ""
+msgstr "Estandarra (V6, MK8…)"
 
+# AI Translated
 msgid "High flow (Volcano, CHT, Rapido…)"
-msgstr ""
+msgstr "Emari handikoa (Volcano, CHT, Rapido…)"
 
+# AI Translated
 msgid "Klipper start and end macros"
-msgstr ""
+msgstr "Klipper-en hasiera- eta amaiera-makroak"
 
+# AI Translated
 msgid "Only for Klipper. Many profiles start with PRINT_START and end with PRINT_END. If your printer.cfg does not have these macros, the print cannot start: choose the universal start."
-msgstr ""
+msgstr "Klipper-erako soilik. Profil askok PRINT_START-ekin hasi eta PRINT_END-ekin amaitzen dute. Zure printer.cfg fitxategiak makro horiek ez baditu, inprimaketa ezin da hasi: aukeratu hasiera unibertsala."
 
+# AI Translated
 msgid "Do not change"
-msgstr ""
+msgstr "Ez aldatu"
 
+# AI Translated
 msgid "My printer.cfg has PRINT_START and PRINT_END"
-msgstr ""
+msgstr "Nire printer.cfg fitxategiak PRINT_START eta PRINT_END ditu"
 
+# AI Translated
 msgid "I don't know / no macros: universal start"
-msgstr ""
+msgstr "Ez dakit / makrorik ez: hasiera unibertsala"
 
+# AI Translated
 msgid "My macro has another name"
-msgstr ""
+msgstr "Nire makroak beste izen bat du"
 
+# AI Translated
 msgid "Frame and motion"
-msgstr ""
+msgstr "Egitura eta mugimendua"
 
+# AI Translated
 msgid "For example linear rails, or a reinforced frame (Anet A8 to AM8, aluminium extrusions). Noted in the printer's notes; speeds are not raised automatically."
-msgstr ""
+msgstr "Adibidez, errail linealak edo egitura sendotu bat (Anet A8tik AM8ra, aluminiozko profilak). Inprimagailuaren oharretan idazten da; abiadurak ez dira automatikoki handitzen."
 
+# AI Translated
 msgid "Linear rails"
-msgstr ""
+msgstr "Errail linealak"
 
+# AI Translated
 msgid "Reinforced frame"
-msgstr ""
+msgstr "Egitura sendotua"
 
+# AI Translated
 msgid "Linear rails and reinforced frame"
-msgstr ""
+msgstr "Errail linealak eta egitura sendotua"
 
+# AI Translated
 msgid "Added (BLTouch, CR Touch…)"
-msgstr ""
+msgstr "Gehituta (BLTouch, CR Touch…)"
 
+# AI Translated
 msgid "Layer heights follow the nozzle: from 20 to 75 percent of its diameter."
-msgstr ""
+msgstr "Geruza-altuerak pitaren araberakoak dira: haren diametroaren ehuneko 20tik 75era."
 
+# AI Translated
 msgid "Start and end G-code"
-msgstr ""
+msgstr "Hasierako eta amaierako G-codea"
 
+# AI Translated
 msgid "The commands sent before and after each print. If you changed them on your printer, or if the print does not start, choose the universal start: it works on every firmware, without macros."
-msgstr ""
+msgstr "Inprimaketa bakoitzaren aurretik eta ondoren bidaltzen diren komandoak. Zure inprimagailuan aldatu badituzu, edo inprimaketa hasten ez bada, aukeratu hasiera unibertsala: firmware guztietan dabil, makrorik gabe."
 
+# AI Translated
 msgid "Universal start and end (no macro needed)"
-msgstr ""
+msgstr "Hasiera eta amaiera unibertsalak (ez da makrorik behar)"
 
+# AI Translated
 msgid "My own: I will paste them in Printer settings > Machine G-code"
-msgstr ""
+msgstr "Nireak: Inprimagailuaren ezarpenak > Makinaren G-codea atalean itsatsiko ditut"
 
+# AI Translated
 msgid "Anything else?"
-msgstr ""
+msgstr "Besterik?"
 
+# AI Translated
 msgid "Optional: other modifications or exact part references. They are saved in the printer's notes."
-msgstr ""
+msgstr "Aukerakoa: beste aldaketa batzuk edo piezen erreferentzia zehatzak. Inprimagailuaren oharretan gordetzen dira."
 
 # AI Translated
 msgid "Welcome to Orca Slicer"
@@ -19086,8 +19360,9 @@ msgstr "Purgatze-dorrea bazterketa-eremu batetik gertuegi dago. Inprimatzean tal
 msgid "Prime tower is too close to the clumping detection area. There may be collisions when printing."
 msgstr "Purgatze-dorrea material-metaketa detektatzeko eremutik gertuegi dago. Inprimatzean talkak gerta daitezke."
 
+# AI Translated
 msgid "The extruder printable areas share no common area, so the prime tower cannot be printed.\n"
-msgstr ""
+msgstr "Estrusoreen inprimatze-eremuek ez dute eremu komunik, beraz purgatze-dorrea ezin da inprimatu.\n"
 
 # AI Translated
 msgid "Prime tower is partially outside the printable area, and it cannot be printed.\n"
@@ -19123,10 +19398,11 @@ msgstr "Purgatze-dorrea objektu guztiek geruza-altuera aldakor bera badute soili
 msgid "No extrusions under current settings."
 msgstr "Uneko ezarpenekin ez dago estrusiorik."
 
+# AI Translated
 #. TRN %1% is a comma-separated list of 1-based filament slots, %2% the configured tool count.
 #, boost-format
 msgid "The print uses filament slots past the configured tool count (used: %1%; configured: %2%). The generated G-code may use a tool the printer does not have."
-msgstr ""
+msgstr "Inprimaketak konfiguratutako tresna kopurutik haragoko filamentu-artekak erabiltzen ditu (erabiliak: %1%; konfiguratuak: %2%). Sortutako G-codeak inprimagailuak ez duen tresna bat erabil dezake."
 
 # AI Translated
 #. TRN %1% is the filament number as shown in the filament list, starting from 1.
@@ -19208,9 +19484,10 @@ msgstr "Zintaren purgatze-dorrea gaituta dago, baina proiektuak ez du purgatze-d
 msgid "The project contains multiple managed belt purge towers. Reload the plate or toggle the belt purge tower off and on to regenerate it."
 msgstr "Proiektuak kudeatutako zintaren purgatze-dorre bat baino gehiago ditu. Kargatu berriro plaka edo desaktibatu eta aktibatu zintaren purgatze-dorrea hura berriro sortzeko."
 
+# AI Translated
 #. TRN "Precise Z height" is a print setting, "prime tower" the tower that purges the nozzle between filaments.
 msgid "Precise Z height is not applied: with the prime tower, objects of different heights that use variable layer height have to share their layers."
-msgstr ""
+msgstr "Z altuera zehatza ez da aplikatzen: purgatze-dorrearekin, geruza-altuera aldakorra erabiltzen duten altuera desberdineko objektuek beren geruzak partekatu behar dituzte."
 
 msgid "Enabling both precise Z height and the prime tower may cause slicing errors."
 msgstr "Z altuera zehatza eta purgatze-dorrea batera gaitzeak xerratze-erroreak sor ditzake."
@@ -19227,10 +19504,12 @@ msgstr "Hautatu \"Objektuka\" inprimatze-sekuentzia hainbat objektu espiral form
 msgid "Spiral vase mode needs no sparse infill, one wall loop and no top shell layers, but the object %1% uses other values, so it will not print as a continuous spiral."
 msgstr "Espiral formako loreontzi moduak hormako begizta bakarra behar du, dentsitate baxuko betegarririk eta goiko oskolaren geruzarik gabe, baina %1% objektuak beste balio batzuk erabiltzen ditu; beraz, ez da espiral jarrai gisa inprimatuko."
 
+# AI Translated
+# Needs human review: Check "Gurutzatua"/"Gurutzatu gabea" match the translated values of Sparse infill strategy
 #. TRN %1% is the object name.
 #, boost-format
 msgid "The sparse infill of the object %1% uses the Crossing strategy with more than 3 lines. Its walls overlap over a large area at every crossing, which can over-extrude there and make the nozzle scrape the infill. Use the Non-crossing strategy or fewer lines."
-msgstr ""
+msgstr "%1% objektuaren dentsitate baxuko betegarriak Gurutzatua estrategia erabiltzen du 3 lerro baino gehiagorekin. Haren hormak eremu handi batean gainjartzen dira gurutze bakoitzean, eta horrek gehiegizko estrusioa eragin dezake eta pitak betegarria karrakatu. Erabili Gurutzatu gabea estrategia edo lerro gutxiago."
 
 #, boost-format
 msgid "While the object %1% itself fits the build volume, it exceeds the maximum build volume height because of material shrinkage compensation."
@@ -19250,8 +19529,9 @@ msgstr "%1% objektuak gehieneko eraikitze-bolumenaren altuera gainditzen du."
 msgid "Variable layer height is not supported with Organic supports."
 msgstr "Geruza-altuera aldakorra ez da onartzen euskarri organikoekin."
 
+# AI Translated
 msgid "The brim filament cannot be a mixed filament."
-msgstr ""
+msgstr "Itsaspen ertzaren filamentua ezin da filamentu nahasia izan."
 
 # AI Translated
 msgid "The wipe tower filament cannot be a mixed filament."
@@ -19424,10 +19704,11 @@ msgstr "G-codea esportatzen"
 msgid "Generating G-code"
 msgstr "G-codea sortzen"
 
+# AI Translated
 #. TRN %1% is the object name.
 #, boost-format
 msgid "The prime tower is printed at the height of a spiral vase height range of the object %1%. These layers will not print as a continuous spiral."
-msgstr ""
+msgstr "Purgatze-dorrea %1% objektuaren espiral formako loreontzi altuera-tarte baten altueran inprimatzen da. Geruza horiek ez dira espiral jarraitu gisa inprimatuko."
 
 # AI Translated
 #. TRN %1% is a file path.
@@ -19520,17 +19801,21 @@ msgstr "Ohearen testura pertsonalizatua"
 msgid "Bed custom model"
 msgstr "Ohearen modelo pertsonalizatua"
 
+# AI Translated
 msgid "Printer asset plugins"
-msgstr ""
+msgstr "Inprimagailu-baliabideen pluginak"
 
+# AI Translated
 msgid "Resource printer asset plugins whose bed model or texture this printer uses."
-msgstr ""
+msgstr "Inprimagailu honek ohe-modeloa edo ohe-testura erabiltzen dien inprimagailu-baliabideen pluginak."
 
+# AI Translated
 msgid "Printer plugins used"
-msgstr ""
+msgstr "Erabilitako inprimagailu-pluginak"
 
+# AI Translated
 msgid "Plugin capabilities referenced by this printer preset, stored as name;uuid;capability."
-msgstr ""
+msgstr "Inprimagailu-aurrezarpen honek erreferentziatutako plugin-gaitasunak; izena;uuid;gaitasuna formatuan gordeta."
 
 msgid "Elephant foot compensation"
 msgstr "Elefante-oinaren konpentsazioa"
@@ -19760,8 +20045,9 @@ msgstr "Beheko margotzearen barneratze-geruzak"
 msgid "The number of layers, including the bottom surface layer, that take the color painted on a bottom surface. Set to 0 to use the bottom shell layers. A value larger than the bottom shell also colors the sparse infill above the painted area."
 msgstr "Beheko gainazal batean margotutako kolorea hartzen duten geruzen kopurua, beheko gainazaleko geruza barne. Ezarri 0 beheko oskol-geruzak erabiltzeko. Beheko oskola baino handiagoa den balio batek margotutako eremuaren gaineko dentsitate baxuko betegarria ere koloreztatzen du."
 
+# AI Translated
 msgid "When enabled on a height range modifier, this Z band is printed in spiral vase mode (single continuous wall, no infill or top solid layers). Use with wall loops = 1 and zero infill. Global Spiral vase in print settings overrides this. Unlike global Spiral vase, there are no solid bottom layers inside the band: spiral slicing starts on the first layer of the modifier. Place solid floors and walls in the print settings below the band; the slicer adds top solid layers on the last normal layer before the band."
-msgstr ""
+msgstr "Altuera-tartearen aldatzaile batean gaitzen denean, Z banda hau espiral formako loreontzi moduan inprimatzen da (horma jarraitu bakarra, betegarririk eta goiko geruza solidorik gabe). Erabili hormako begiztak = 1 eta betegarri zeroarekin. Inprimaketa-ezarpenetako Espiral formako loreontzia orokorrak lehentasuna du honen gainean. Espiral formako loreontzia orokorrean ez bezala, bandaren barruan ez dago beheko geruza solidorik: espiral-xerratzea aldatzailearen lehen geruzan hasten da. Jarri zoru eta horma solidoak bandaren azpiko inprimaketa-ezarpenetan; xerratzaileak goiko geruza solidoak gehitzen ditu bandaren aurreko azken geruza arruntean."
 
 msgid "Smooth Spiral"
 msgstr "Espiral leuna"
@@ -20268,6 +20554,7 @@ msgstr "Gaitu aukera hau irtenguneak inprimatzean abiadura moteltzeko. Irtengune
 msgid "Slow down for curled perimeters"
 msgstr "Moteldu kiribildutako perimetroetan"
 
+# AI Translated
 #, no-c-format, no-boost-format
 msgid ""
 "Enable this option to slow down printing in areas where perimeters may have curled upwards.\n"
@@ -20285,17 +20572,36 @@ msgid ""
 "Note: When this option is enabled, overhang perimeters are treated like overhangs, meaning the overhang speed is applied even if the overhanging perimeter is part of a bridge.\n"
 "For example, when the perimeters are 100% overhanging, with no wall supporting them from underneath, the 75-87% overhang speed will be applied, limited by the bridge speed."
 msgstr ""
+"Gaitu aukera hau perimetroak gorantz kiribildu daitezkeen eremuetan inprimatzea moteltzeko.\n"
+"Adibidez, moteltze gehigarria aplikatuko da izkina zorrotzetako irtenguneak inprimatzean, Benchy-aren kroskoaren aurrealdean bezala, geruza askotan metatzen den kiribiltzea murriztuz.\n"
+"\n"
+"Oro har, aukera hau aktibatuta izatea gomendatzen da, salbu eta inprimagailuaren hoztea nahikoa indartsua bada edo inprimatze-abiadura nahikoa motela bada perimetroak kiribildu ez daitezen.\n"
+"Kanpoko perimetroaren abiadura handiarekin inprimatzean, parametro honek hormetan artefaktuak sor ditzake moteltzean, inprimatze-abiaduren aldakuntza handiak estrusoreak eskatutako fluxu-aldaketari jarraitu ezin izatea eragin dezakeelako.\n"
+"Artefaktu horien kausa nagusia, ziurrenik, PA doikuntza apur bat okerra da, batez ere PA leuntze-denbora handiarekin batera.\n"
+"\n"
+"Aukera hau gaitzean gomendioak:\n"
+"1. Murriztu Pressure Advance leuntze-denbora 0,015 - 0,02 balioetara, estrusoreak abiadura-aldaketei azkar erantzun diezaien.\n"
+"2. Handitu gutxieneko inprimatze-abiadurak, moteltzearen magnitudea mugatzeko eta segmentu azkar eta motelen arteko aldea murrizteko.\n"
+"3. Artefaktuak agertzen jarraitzen badute, gaitu estrusio-tasaren leuntzea (ERS) fluxu-trantsizioak are gehiago leuntzeko.\n"
+"\n"
+"Oharra: aukera hau gaituta dagoenean, irtengune-perimetroak irtengune gisa tratatzen dira; hau da, irtengune-abiadura aplikatzen da irtenguneko perimetroa zubi baten parte bada ere.\n"
+"Adibidez, perimetroak % 100ean irtenda daudenean, azpitik eusten dien hormarik gabe, % 75-87 irtengune-abiadura aplikatuko da, zubi-abiadurak mugatuta."
 
+# AI Translated
 #, no-c-format, no-boost-format
 msgid ""
 "Speeds for walls that overhang the layer below, by how much of their line width overhangs. The speed blends from the wall speed at 10% to each speed in turn, and reaches each one at the top of its range.\n"
 "Above 87%, the last speed holds while \"Slow down for curled perimeters\" is on. Otherwise the speed blends into the external bridge speed at 100%.\n"
 "A percentage is taken of the outer wall speed for outer walls, and of the inner wall speed for inner walls. 0 keeps the wall speed at that point."
 msgstr ""
+"Beheko geruzaren gainetik irteten diren hormen abiadurak, haien lerro-zabaleraren zenbat irteten den kontuan hartuta. Abiadura pixkanaka aldatzen da % 10eko hormaren abiaduratik abiadura bakoitzera txandaka, eta bakoitza bere tartearen goiko mugan lortzen du.\n"
+"% 87tik gora, azken abiadura mantentzen da \"Moteldu kiribildutako perimetroetan\" aktibatuta dagoen bitartean. Bestela, abiadura pixkanaka kanpoko zubien abiadurara iristen da % 100ean.\n"
+"Ehuneko bat kanpoko hormaren abiaduraren gainean kalkulatzen da kanpoko hormetarako, eta barruko hormaren abiaduraren gainean barruko hormetarako. 0 balioak hormaren abiadura mantentzen du puntu horretan."
 
 msgid "mm/s or %"
 msgstr "mm/s edo %"
 
+# AI Translated
 msgid ""
 "Speed of the externally visible bridge extrusions.\n"
 "\n"
@@ -20303,12 +20609,21 @@ msgid ""
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and \"Max external volumetric speed\"."
 msgstr ""
+"Kanpotik ikusgai dauden zubi-estrusioen abiadura.\n"
+"\n"
+"Gainera, Moteldu kiribildutako perimetroetan desgaituta badago, % 13 baino gutxiago eutsita dauden irtengune-hormen inprimatze-abiadura izango da, zubi edo irtengune baten parte izan.\n"
+"\n"
+"Ateratzen den abiadura filamentuaren \"Abiadura bolumetriko maximoa\" eta \"Kanpoko abiadura bolumetriko maximoa\" balioek mugatzen dute."
 
+# AI Translated
 msgid ""
 "Speed of internal bridges. If the value is expressed as a percentage, it will be calculated based on the bridge_speed. Default value is 150%.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Barruko zubien abiadura. Balioa ehunekotan adierazten bada, bridge_speed oinarri hartuta kalkulatuko da. Balio lehenetsia % 150 da.\n"
+"\n"
+"Ateratzen den abiadura filamentuaren \"Abiadura bolumetriko maximoa\" balioak mugatzen du."
 
 msgid "This is the distance from the model to the outermost brim line."
 msgstr "Hau da modelotik itsaspen ertzaren kanporen lerrora dagoen distantzia."
@@ -20406,10 +20721,13 @@ msgstr "Konbinatu itsaspen ertzak"
 msgid "Combine multiple brims into one when they are close to each other. This can improve brim adhesion."
 msgstr "Konbinatu elkarrengandik gertu dauden hainbat itsaspen ertz bakar batean. Horrek ertzen itsaspena hobetu dezake."
 
+# AI Translated
 msgid ""
 "Filament to print the brim.\n"
 "\"Default\" prints it with the first filament that prints the object on the first layer."
 msgstr ""
+"Itsaspen ertza inprimatzeko filamentua.\n"
+"\"Lehenetsia\" aukerak objektua lehen geruzan inprimatzen duen lehen filamentuarekin inprimatzen du."
 
 msgid "Only draw brim over the sharp edges of the model."
 msgstr "Marraztu itsaspen ertza modeloaren ertz zorrotzetan soilik."
@@ -20431,11 +20749,15 @@ msgstr ""
 msgid "Brim ear detection radius"
 msgstr "Itsaspen-belarriak detektatzeko erradioa"
 
+# AI Translated
 msgid ""
 "The direction change at a corner is measured over a window of this length along the outline.\n"
 "The window grows while the outline keeps curving, so a rounded corner counts as one corner once its whole turn is seen.\n"
 "0 to measure the angle at every vertex without smoothing."
 msgstr ""
+"Izkina bateko norabide-aldaketa ingeradan zehar luzera honetako leiho batean neurtzen da.\n"
+"Leihoa handitu egiten da ingerada kurbatzen jarraitzen duen bitartean; horrela, izkina biribildu bat izkina bakartzat hartzen da haren bira osoa ikusten denean.\n"
+"0 erpin bakoitzeko angelua leundu gabe neurtzeko."
 
 # AI Translated
 msgid "Brim ears outer only"
@@ -20861,20 +21183,28 @@ msgstr "Barruko betegarri solidoaren lerro-patroia. Barruko betegarri solido est
 msgid "Line width of outer wall. If expressed as a %, it will be computed over the nozzle diameter."
 msgstr "Kanpoko hormaren lerro-zabalera. % gisa adierazten bada, pitaren diametroaren arabera kalkulatuko da."
 
+# AI Translated
 msgid ""
 "This is the printing speed for the outer walls of parts. These are generally printed slower than inner walls for higher quality.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and \"Max external volumetric speed\"."
 msgstr ""
+"Hau da piezen kanpoko hormen inprimatze-abiadura. Oro har, barruko hormak baino motelago inprimatzen dira kalitate hobea lortzeko.\n"
+"\n"
+"Ateratzen den abiadura filamentuaren \"Abiadura bolumetriko maximoa\" eta \"Kanpoko abiadura bolumetriko maximoa\" balioek mugatzen dute."
 
 msgid "Small perimeters"
 msgstr "Perimetro txikiak"
 
+# AI Translated
 msgid ""
 "This separate setting will affect the speed of perimeters having radius <= small_perimeter_threshold (usually holes). If expressed as percentage (for example: 80%) it will be calculated on the outer wall speed setting above.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and, on outer walls, \"Max external volumetric speed\"."
 msgstr ""
+"Ezarpen bereizi honek erradioa <= small_perimeter_threshold duten perimetroen abiaduran eragiten du (normalean zuloak). Ehunekotan adierazten bada (adibidez: % 80), goiko kanpoko hormaren abiadura-ezarpenaren gainean kalkulatuko da.\n"
+"\n"
+"Ateratzen den abiadura filamentuaren \"Abiadura bolumetriko maximoa\" balioak mugatzen du, eta kanpoko hormetan \"Kanpoko abiadura bolumetriko maximoa\" balioak."
 
 msgid "Small perimeters threshold"
 msgstr "Perimetro txikien atalasea"
@@ -20885,11 +21215,15 @@ msgstr "Perimetro txikien luzeraren atalasea ezartzen du. Atalase lehenetsia 0 m
 msgid "Small support perimeters"
 msgstr "Euskarri-perimetro txikiak"
 
+# AI Translated
 msgid ""
 "Same as \"Small perimeters\", but for supports. This separate setting will affect the speed of support for areas <= `small_support_perimeter_threshold`. If expressed as a percentage (for example: 80%), it will be calculated on the support or support interface speed setting above.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"\"Perimetro txikiak\" bezala, baina euskarrietarako. Ezarpen bereizi honek <= `small_support_perimeter_threshold` eremuetako euskarrien abiaduran eragiten du. Ehunekotan adierazten bada (adibidez: % 80), goiko euskarriaren edo euskarri interfazearen abiadura-ezarpenaren gainean kalkulatuko da.\n"
+"\n"
+"Ateratzen den abiadura filamentuaren \"Abiadura bolumetriko maximoa\" balioak mugatzen du."
 
 msgid "Small support perimeters threshold"
 msgstr "Euskarri-perimetro txikien atalasea"
@@ -20897,81 +21231,114 @@ msgstr "Euskarri-perimetro txikien atalasea"
 msgid "This sets the threshold for small support perimeter length. The default threshold is 0mm."
 msgstr "Honek euskarri-perimetro txikien luzera-atalasea ezartzen du. Lehenetsitako atalasea 0 mm da."
 
+# AI Translated
 msgid "Volumetric speeds"
-msgstr ""
+msgstr "Abiadura bolumetrikoak"
 
+# AI Translated
 msgid ""
 "Set the speed of each feature as a volumetric flow (mm³/s) instead of a linear speed (mm/s). Each line is then printed at its feature's flow divided by the line's cross section, so lines of different width or height extrude the same flow. A volumetric speed expressed as a percentage is calculated on the filament's \"Max volumetric speed\", which still limits every speed, as \"Max external volumetric speed\" does for the visible features.\n"
 "\n"
 "Small perimeter, overhang, ironing and travel speeds keep their own settings, applied over the resulting speeds. Calibration prints ignore this option."
 msgstr ""
+"Ezarri lerro-mota bakoitzaren abiadura fluxu bolumetriko gisa (mm³/s), abiadura lineal gisa (mm/s) ordez. Lerro bakoitza bere motaren fluxua lerroaren sekzioaz zatituta inprimatzen da; horrela, zabalera edo altuera desberdineko lerroek fluxu bera estruitzen dute. Ehunekotan adierazitako abiadura bolumetrikoa filamentuaren \"Abiadura bolumetriko maximoa\" balioaren gainean kalkulatzen da, eta balio horrek abiadura guztiak mugatzen jarraitzen du, \"Kanpoko abiadura bolumetriko maximoa\" balioak alde ikusgaietan egiten duen bezala.\n"
+"\n"
+"Perimetro txikien, irtenguneen, lisaketaren eta desplazamenduen abiadurek beren ezarpenak mantentzen dituzte, ateratzen diren abiaduren gainean aplikatuta. Kalibrazio-inprimaketek ez diote aukera honi jaramonik egiten."
 
+# AI Translated
 msgid ""
 "Volumetric flow of this feature when volumetric speeds are enabled. If expressed as a percentage, it is calculated on the filament's \"Max volumetric speed\".\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Lerro-mota honen fluxu bolumetrikoa abiadura bolumetrikoak gaituta daudenean. Ehunekotan adierazten bada, filamentuaren \"Abiadura bolumetriko maximoa\" balioaren gainean kalkulatzen da.\n"
+"\n"
+"Ateratzen den abiadura filamentuaren \"Abiadura bolumetriko maximoa\" balioak mugatzen du."
 
+# AI Translated
 msgid ""
 "Volumetric flow of this feature when volumetric speeds are enabled. If expressed as a percentage, it is calculated on the filament's \"Max volumetric speed\".\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and, on outer walls, \"Max external volumetric speed\"."
 msgstr ""
+"Lerro-mota honen fluxu bolumetrikoa abiadura bolumetrikoak gaituta daudenean. Ehunekotan adierazten bada, filamentuaren \"Abiadura bolumetriko maximoa\" balioaren gainean kalkulatzen da.\n"
+"\n"
+"Ateratzen den abiadura filamentuaren \"Abiadura bolumetriko maximoa\" balioak mugatzen du, eta kanpoko hormetan \"Kanpoko abiadura bolumetriko maximoa\" balioak."
 
+# AI Translated
 msgid ""
 "Volumetric flow of this feature when volumetric speeds are enabled. If expressed as a percentage, it is calculated on the filament's \"Max volumetric speed\".\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and \"Max external volumetric speed\"."
 msgstr ""
+"Lerro-mota honen fluxu bolumetrikoa abiadura bolumetrikoak gaituta daudenean. Ehunekotan adierazten bada, filamentuaren \"Abiadura bolumetriko maximoa\" balioaren gainean kalkulatzen da.\n"
+"\n"
+"Ateratzen den abiadura filamentuaren \"Abiadura bolumetriko maximoa\" eta \"Kanpoko abiadura bolumetriko maximoa\" balioek mugatzen dute."
 
+# AI Translated
 msgid ""
 "Volumetric flow of this feature when volumetric speeds are enabled. If expressed as a percentage, it is calculated on the filament's \"Max volumetric speed\".\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and, unless the surface is ironed, \"Max external volumetric speed\"."
 msgstr ""
+"Lerro-mota honen fluxu bolumetrikoa abiadura bolumetrikoak gaituta daudenean. Ehunekotan adierazten bada, filamentuaren \"Abiadura bolumetriko maximoa\" balioaren gainean kalkulatzen da.\n"
+"\n"
+"Ateratzen den abiadura filamentuaren \"Abiadura bolumetriko maximoa\" balioak mugatzen du, eta gainazala lisatzen ez bada, \"Kanpoko abiadura bolumetriko maximoa\" balioak."
 
+# AI Translated
 msgid "First layer volumetric speed"
-msgstr ""
+msgstr "Lehen geruzaren abiadura bolumetrikoa"
 
+# AI Translated
 msgid "mm³/s or %"
-msgstr ""
+msgstr "mm³/s edo %"
 
 msgid "First layer infill"
 msgstr "Lehen geruzaren betegarria"
 
+# AI Translated
 msgid "First layer infill volumetric speed"
-msgstr ""
+msgstr "Lehen geruzaren betegarriaren abiadura bolumetrikoa"
 
 # AI Translated
 msgid "Outer wall volumetric speed"
 msgstr "Kanpoko hormaren abiadura bolumetrikoa"
 
+# AI Translated
 msgid "Inner wall volumetric speed"
-msgstr ""
+msgstr "Barruko hormaren abiadura bolumetrikoa"
 
+# AI Translated
 msgid "Sparse infill volumetric speed"
-msgstr ""
+msgstr "Dentsitate baxuko betegarriaren abiadura bolumetrikoa"
 
+# AI Translated
 msgid "Internal solid infill volumetric speed"
-msgstr ""
+msgstr "Barruko betegarri solidoaren abiadura bolumetrikoa"
 
+# AI Translated
 msgid "Top surface volumetric speed"
-msgstr ""
+msgstr "Goiko gainazalaren abiadura bolumetrikoa"
 
+# AI Translated
 msgid "Gap infill volumetric speed"
-msgstr ""
+msgstr "Tarte-betegarriaren abiadura bolumetrikoa"
 
+# AI Translated
 msgid "Support volumetric speed"
-msgstr ""
+msgstr "Euskarriaren abiadura bolumetrikoa"
 
+# AI Translated
 msgid "Support interface volumetric speed"
-msgstr ""
+msgstr "Euskarri interfazearen abiadura bolumetrikoa"
 
+# AI Translated
 msgid "External bridge volumetric speed"
-msgstr ""
+msgstr "Kanpoko zubien abiadura bolumetrikoa"
 
+# AI Translated
 msgid "Internal bridge volumetric speed"
-msgstr ""
+msgstr "Barruko zubien abiadura bolumetrikoa"
 
 msgid "Walls printing order"
 msgstr "Hormen inprimatze-ordena"
@@ -21304,14 +21671,19 @@ msgstr "Filamentua purgatzean erabiltzen den abiadura bolumetrikoa. 0 balioak ge
 msgid "This setting is the volume of filament that can be melted and extruded per second. Printing speed is limited by max volumetric speed, in case of too high and unreasonable speed setting. This value cannot be zero."
 msgstr "Ezarpen hau segundoko urtu eta estruitu daitekeen filamentuen bolumena da. Inprimatze-abiadura gehieneko abiadura bolumetrikoak mugatzen du, abiadura-ezarpena handiegia edo zentzugabea bada. Balio hau ezin da zero izan."
 
+# AI Translated
 msgid "Max external volumetric speed"
-msgstr ""
+msgstr "Kanpoko abiadura bolumetriko maximoa"
 
+# AI Translated
 msgid ""
 "Lower volumetric speed limit for the visible external features: outer walls, external bridges and overhang walls, and top surfaces that are not ironed. It applies on top of the max volumetric speed. 0 means no extra limit.\n"
 "\n"
 "Set it to the highest flow at which this material still prints glossy, to keep the surface finish while the rest of the print runs at the max volumetric speed."
 msgstr ""
+"Kanpoko alde ikusgaietarako abiadura bolumetrikoaren muga txikiagoa: kanpoko hormak, kanpoko zubiak eta irtengune-hormak, eta lisatzen ez diren goiko gainazalak. Abiadura bolumetriko maximoaz gain aplikatzen da. 0 balioak esan nahi du ez dagoela muga gehigarririk.\n"
+"\n"
+"Ezarri material honek oraindik distiratsu inprimatzen duen fluxu handienean, gainazalaren akabera mantentzeko inprimaketaren gainerakoa abiadura bolumetriko maximoan egiten den bitartean."
 
 msgid "Filament load time"
 msgstr "Filamentua kargatzeko denbora"
@@ -21644,11 +22016,13 @@ msgstr "Filamentuaren prezioa, estatistiketarako soilik."
 msgid "money/kg"
 msgstr "dirua/kg"
 
+# AI Translated
 msgid "Filament left on spool"
-msgstr ""
+msgstr "Bobinan geratzen den filamentua"
 
+# AI Translated
 msgid "Weight of filament still on the spool. After slicing, APslicer warns you if the print needs more. 0 = unknown."
-msgstr ""
+msgstr "Bobinan oraindik dagoen filamentuaren pisua. Xerratu ondoren, APslicer-ek abisatuko dizu inprimaketak gehiago behar badu. 0 = ezezaguna."
 
 msgid "Vendor of filament. For show only."
 msgstr "Filamentuaren hornitzailea. Bistaratzeko soilik."
@@ -21721,21 +22095,29 @@ msgstr "Lerro anitzeko betegarria"
 msgid "Using multiple lines for the infill pattern, if supported by infill pattern."
 msgstr "Erabili hainbat lerro betegarri-patroirako, betegarri-patroiak onartzen badu."
 
+# AI Translated
 msgid "Sparse infill strategy"
-msgstr ""
+msgstr "Dentsitate baxuko betegarriaren estrategia"
 
+# AI Translated
 msgid ""
 "How the lines of the Grid, Triangles, Tri-hexagon, Cubic, Quarter Cubic, Adaptive Cubic and Support Cubic patterns meet.\n"
 " - Default: crossing with a single line, non-crossing with multiline infill.\n"
 " - Crossing: the lines run straight across each other. With multiline infill, the lines of two walls overlap where they cross.\n"
 " - Non-crossing: the lines turn back where they meet instead of crossing, so the walls touch without overlapping."
 msgstr ""
+"Sareta, Triangeluak, Tri-hexagonoa, Kubikoa, Kubiko laurdena, Kubiko egokigarria eta Euskarri kubikoa patroien lerroak nola elkartzen diren.\n"
+" - Lehenetsia: gurutzatua lerro bakarrarekin, gurutzatu gabea lerro anitzeko betegarriarekin.\n"
+" - Gurutzatua: lerroak zuzen gurutzatzen dira elkarren artean. Lerro anitzeko betegarriarekin, bi hormen lerroak gainjarri egiten dira gurutzatzen diren tokian.\n"
+" - Gurutzatu gabea: lerroak elkartzen diren tokian atzera egiten dute gurutzatu ordez; horrela, hormak ukitu egiten dira gainjarri gabe."
 
+# AI Translated
 msgid "Crossing"
-msgstr ""
+msgstr "Gurutzatua"
 
+# AI Translated
 msgid "Non-crossing"
-msgstr ""
+msgstr "Gurutzatu gabea"
 
 # AI Translated
 msgid "Adaptive density (experimental)"
@@ -21975,17 +22357,25 @@ msgstr "Lehen geruzaren altuera"
 msgid "Height of the first layer. Making the first layer height thicker can improve build plate adhesion."
 msgstr "Lehen geruzaren altuera. Lehen geruza lodiagoak inprimatze-plakarekiko atxikimendua hobetu dezake."
 
+# AI Translated
 msgid ""
 "This is the speed for the walls and brim of the first layer.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and, on outer walls, \"Max external volumetric speed\"."
 msgstr ""
+"Hau da lehen geruzaren hormen eta itsaspen ertzaren abiadura.\n"
+"\n"
+"Ateratzen den abiadura filamentuaren \"Abiadura bolumetriko maximoa\" balioak mugatzen du, eta kanpoko hormetan \"Kanpoko abiadura bolumetriko maximoa\" balioak."
 
+# AI Translated
 msgid ""
 "This is the speed for the first layer except for walls and brim, such as infill, gap fill and support.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Hau da lehen geruzaren abiadura, hormak eta itsaspen ertza izan ezik, hala nola betegarria, hutsuneen betegarria eta euskarria.\n"
+"\n"
+"Ateratzen den abiadura filamentuaren \"Abiadura bolumetriko maximoa\" balioak mugatzen du."
 
 msgid "First layer travel speed"
 msgstr "Lehen geruzako mugimendu-abiadura"
@@ -22259,11 +22649,15 @@ msgstr "Geruzak eta perimetroak"
 msgid "Don't print gap fill with a length is smaller than the threshold specified (in mm). This setting applies to top, bottom and solid infill and, if using the classic perimeter generator, to wall gap fill."
 msgstr "Ez inprimatu zehaztutako atalasea baino laburragoa den hutsune-betetzerik (mm-tan). Ezarpen hau goiko, beheko eta betegarri solidoari aplikatzen zaie eta, perimetro-sorgailu klasikoa erabiliz gero, hormen hutsune-betetzeari ere bai."
 
+# AI Translated
 msgid ""
 "This is the speed for gap infill. Gaps usually have irregular line width and should be printed more slowly.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Hau da hutsuneen betegarriaren abiadura. Hutsuneek normalean lerro-zabalera irregularra dute eta motelago inprimatu behar dira.\n"
+"\n"
+"Ateratzen den abiadura filamentuaren \"Abiadura bolumetriko maximoa\" balioak mugatzen du."
 
 msgid "Precise Z height"
 msgstr "Z altuera zehatza"
@@ -22775,11 +23169,15 @@ msgstr "Goiko/Beheko betegarri solidoaren eta hormaren gainjartzea"
 msgid "Top solid infill area is enlarged slightly to overlap with wall for better bonding and to minimize the appearance of pinholes where the top infill meets the walls. A value of 25-30% is a good starting point, minimizing the appearance of pinholes. The percentage value is relative to the inner wall line width."
 msgstr "Goiko betegarri solidoaren eremua pixka bat handitzen da hormarekin gainjartzeko, lotura hobetzeko eta goiko betegarria hormekin elkartzen den tokian zulotxoen itxura minimizatzeko. %25-30 inguruko balioa abiapuntu ona da, zulotxoen itxura minimizatuz. Ehunekoa barruko hormaren lerro-zabalerarekiko da."
 
+# AI Translated
 msgid ""
 "This is the speed for internal sparse infill.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Hau da barruko dentsitate baxuko betegarriaren abiadura.\n"
+"\n"
+"Ateratzen den abiadura filamentuaren \"Abiadura bolumetriko maximoa\" balioak mugatzen du."
 
 msgid "Inherits profile"
 msgstr "Profila herentzian hartzen du"
@@ -22877,11 +23275,15 @@ msgstr "Hau da lisatze-lerroen arteko distantzia."
 msgid "The distance to keep from the edges. A value of 0 sets this to half of the nozzle diameter."
 msgstr "Ertzetatik mantendu beharreko distantzia. 0 balioak pitaren diametroaren erdian ezartzen du."
 
+# AI Translated
 msgid ""
 "This is the print speed for ironing lines.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Hau da lisaketa-lerroen inprimatze-abiadura.\n"
+"\n"
+"Ateratzen den abiadura filamentuaren \"Abiadura bolumetriko maximoa\" balioak mugatzen du."
 
 msgid "Ironing angle offset"
 msgstr "Lisatze-angeluaren desplazamendua"
@@ -23478,11 +23880,15 @@ msgstr ""
 msgid "Line width of inner wall. If expressed as a %, it will be computed over the nozzle diameter."
 msgstr "Barruko hormaren lerro-zabalera. % gisa adierazten bada, pitaren diametroaren arabera kalkulatuko da."
 
+# AI Translated
 msgid ""
 "This is the speed for inner walls.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Hau da barruko hormen abiadura.\n"
+"\n"
+"Ateratzen den abiadura filamentuaren \"Abiadura bolumetriko maximoa\" balioak mugatzen du."
 
 msgid "This is the number of walls per layer."
 msgstr "Hau da geruza bakoitzeko horma kopurua."
@@ -23956,14 +24362,19 @@ msgstr ""
 "\n"
 "Hau erabilgarria da Kanpoko/Barruko edo Barruko/Kanpoko/Barruko horma inprimatze ordenarekin inprimatzean; izan ere, modu horietan litekeena da kanpoko perimetro bat atzera-egitea lehengoratzeko mugimendu baten ondoren berehala inprimatzea."
 
+# AI Translated
 msgid "Retract after outer wall"
-msgstr ""
+msgstr "Atzera-egitea kanpoko hormaren ondoren"
 
+# AI Translated
 msgid ""
 "Always retract when the nozzle leaves an outer wall, even if the travel is shorter than the travel distance threshold.\n"
 "\n"
 "Without a retraction, a very short travel, for example to gap infill inside a thin wall, can drag the end of the outer wall inward and leave a visible dent at the seam."
 msgstr ""
+"Egin beti atzera-egitea pitak kanpoko horma bat uzten duenean, desplazamendua desplazamendu-distantziaren atalasea baino laburragoa bada ere.\n"
+"\n"
+"Atzera-egiterik gabe, desplazamendu oso labur batek, adibidez horma mehe baten barruko hutsuneen betegarrirantz, kanpoko hormaren amaiera barrurantz arrastatu dezake eta josturan zulo ikusgarri bat utzi."
 
 # AI Translated
 msgid "Wipe speed"
@@ -24078,14 +24489,19 @@ msgstr ""
 msgid "Line width of internal solid infill. If expressed as a %, it will be computed over the nozzle diameter."
 msgstr "Barruko betegarri solidoaren lerro-zabalera. % gisa adierazten bada, pitaren diametroaren arabera kalkulatuko da."
 
+# AI Translated
 msgid ""
 "This is the speed for internal solid infill, not including the top or bottom surface.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Hau da barruko betegarri solidoaren abiadura, goiko eta beheko gainazalak kenduta.\n"
+"\n"
+"Ateratzen den abiadura filamentuaren \"Abiadura bolumetriko maximoa\" balioak mugatzen du."
 
+# AI Translated
 msgid "This enables spiraling, which smooths out the Z moves of the outer contour and turns a solid model into a single walled print with solid bottom layers. The final generated model has no seam. Global Spiral vase overrides height-range spiral modifiers."
-msgstr ""
+msgstr "Espirala gaitzen du; horrek kanpoko ingeradaren Z mugimenduak leuntzen ditu eta modelo solido bat beheko geruza solidoak dituen horma bakarreko inprimaketa bihurtzen du. Azken modeloak ez du josturarik. Espiral formako loreontzia orokorrak lehentasuna du altuera-tarteko espiral-aldatzaileen gainean."
 
 msgid ""
 "If smooth or traditional mode is selected, a timelapse video will be generated for each print. After each layer is printed, a snapshot is taken with the chamber camera. All of these snapshots are composed into a timelapse video when printing completes.\n"
@@ -24181,11 +24597,13 @@ msgstr "Erreminta kopurua atari bakoitzeko"
 msgid "Number of independent toolheads per gantry along X. 2 for IDEX-style."
 msgstr "Atari bakoitzeko inprimatze-buru independenteen kopurua X ardatzean. 2 IDEX motakoetarako."
 
+# AI Translated
 msgid "Tool 1 Position"
-msgstr ""
+msgstr "1. tresnaren kokapena"
 
+# AI Translated
 msgid "Physical position on the bed where tool T1 is located. Determines how tool indices map to bed zones. For single-gantry setups (IDEX) only left/right matters; for dual-gantry setups (IQEX) all four corners are selectable (front = lower Y / near the operator, rear = higher Y / back of machine)."
-msgstr ""
+msgstr "T1 tresna oheko zein kokapen fisikotan dagoen. Tresna-indizeak oheko eremuekin nola lotzen diren zehazten du. Ataria bakarreko konfigurazioetan (IDEX) ezkerra/eskuina soilik dira garrantzitsuak; ataria bikoitzekoetan (IQEX) lau izkinak hauta daitezke (aurrealdea = Y txikiagoa / erabiltzailetik hurbil, atzealdea = Y handiagoa / makinaren atzealdea)."
 
 # AI Translated
 msgid "Nozzle Clearance X"
@@ -24562,11 +24980,15 @@ msgstr "Beheko interfazearen tartea"
 msgid "This is the spacing of bottom interface lines. 0 means solid interface."
 msgstr "Hau da beheko interfaze-lerroen arteko tartea. 0 balioak interfaze solidoa esan nahi du."
 
+# AI Translated
 msgid ""
 "This is the speed for support interfaces.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Hau da euskarri interfazeen abiadura.\n"
+"\n"
+"Ateratzen den abiadura filamentuaren \"Abiadura bolumetriko maximoa\" balioak mugatzen du."
 
 # AI Translated
 msgid "Base pattern"
@@ -24616,11 +25038,15 @@ msgstr "Euskarri arruntaren hedapena"
 msgid "Expand (+) or shrink (-) the horizontal span of normal support."
 msgstr "Hedatu (+) edo txikitu (-) euskarri normalaren hedadura horizontala."
 
+# AI Translated
 msgid ""
 "This is the speed for support.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Hau da euskarriaren abiadura.\n"
+"\n"
+"Ateratzen den abiadura filamentuaren \"Abiadura bolumetriko maximoa\" balioak mugatzen du."
 
 msgid ""
 "Style and shape of the support.\n"
@@ -24989,11 +25415,15 @@ msgstr "G-code hau filamentua aktibo dagoenean estrusio-funtzioa aldatzean txert
 msgid "Line width for top surfaces. If expressed as a %, it will be computed over the nozzle diameter."
 msgstr "Goiko gainazaletarako lerro-zabalera. Ehuneko gisa adierazten bada, pitaren diametroaren arabera kalkulatuko da."
 
+# AI Translated
 msgid ""
 "This is the speed for solid top surface infill.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and, unless the surface is ironed, \"Max external volumetric speed\"."
 msgstr ""
+"Hau da goiko gainazaleko betegarri solidoaren abiadura.\n"
+"\n"
+"Ateratzen den abiadura filamentuaren \"Abiadura bolumetriko maximoa\" balioak mugatzen du, eta gainazala lisatzen ez bada, \"Kanpoko abiadura bolumetriko maximoa\" balioak."
 
 msgid "Top shell layers"
 msgstr "Goiko oskolaren geruzak"
@@ -25798,44 +26228,57 @@ msgstr "Datuen direktorioa"
 msgid "Load and store settings at the given directory. This is useful for maintaining different profiles or including configurations from a network storage."
 msgstr "Kargatu eta gorde ezarpenak adierazitako direktorioan. Erabilgarria da profil desberdinak mantentzeko edo sareko biltegiratzeko konfigurazioak erabiltzeko."
 
+# AI Translated
 msgid "Start the MCP server for AI agents on 127.0.0.1 for this run, whatever the preference says."
-msgstr ""
+msgstr "Abiarazi AA agenteentzako MCP zerbitzaria 127.0.0.1 helbidean exekuzio honetarako, hobespenak dioena dioela."
 
+# AI Translated
 msgid "MCP server port"
-msgstr ""
+msgstr "MCP zerbitzariaren ataka"
 
+# AI Translated
 msgid "Start the MCP server for this run on this port, as --mcp does. 0 takes the port from the preference, or 13619."
-msgstr ""
+msgstr "Abiarazi MCP zerbitzaria exekuzio honetarako ataka honetan, --mcp aukerak egiten duen bezala. 0 balioak hobespeneko ataka hartzen du, edo 13619."
 
+# AI Translated
 msgid "MCP stdio bridge"
-msgstr ""
+msgstr "MCP stdio zubia"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Act as an MCP server on standard input and output for clients that cannot use HTTP, forwarding to the running OrcaSlicer (started with --mcp when none answers)."
-msgstr "Act as an MCP server on standard input and output for clients that cannot use HTTP, forwarding to the running APslicer (started with --mcp when none answers)."
+msgstr "Jardun MCP zerbitzari gisa sarrera eta irteera estandarrean HTTP erabili ezin duten bezeroentzat, exekutatzen ari den APslicer-era birbidaliz (--mcp aukerarekin abiarazten da inork erantzuten ez badu)."
 
+# AI Translated
 msgid "Run a replay or script"
-msgstr ""
+msgstr "Exekutatu errepikapen edo script bat"
 
+# AI Translated
 msgid "Run a replay (.json) or a Python script (.py) once the GUI is ready, then exit: 0 when it passed or finished, 1 when a step failed or the script did not finish, 2 when the file is invalid or cannot be read."
-msgstr ""
+msgstr "Exekutatu errepikapen bat (.json) edo Python script bat (.py) GUIa prest dagoenean, eta irten: 0 gainditu edo amaitu bada, 1 urratsen batek huts egin badu edo scripta amaitu ez bada, 2 fitxategia baliogabea bada edo ezin bada irakurri."
 
+# AI Translated
 msgid "Unrestricted Python scripts"
-msgstr ""
+msgstr "Python scriptak murrizketarik gabe"
 
+# AI Translated
 msgid "Let Python scripts bypass the permission checks for this run, whatever the preference says."
-msgstr ""
+msgstr "Utzi Python scriptei baimen-egiaztapenak saihesten exekuzio honetan, hobespenak dioena dioela."
 
+# AI Translated
 msgid "Design tab"
-msgstr ""
+msgstr "Diseinua fitxa"
 
+# AI Translated
 msgid "Show the Design tab and offer its commands for this run, whatever the CAD feature preference says."
-msgstr ""
+msgstr "Erakutsi Diseinua fitxa eta eskaini haren komandoak exekuzio honetan, CAD eginbideen hobespenak dioena dioela."
 
 msgid "Output directory"
 msgstr "Irteerako direktorioa"
 
+# AI Translated
 msgid "This is the output directory for exported files. With --run, it is where the run's files go: a replay's result.json and screenshots, and the files saved without a path."
-msgstr ""
+msgstr "Hau da esportatutako fitxategien irteera-direktorioa. --run aukerarekin, exekuzioaren fitxategiak hemen gordetzen dira: errepikapen baten result.json eta pantaila-argazkiak, eta biderik gabe gordetako fitxategiak."
 
 # AI Translated
 msgid "Export statistics"
@@ -26947,10 +27390,11 @@ msgstr ""
 "Balio posibleak:\n"
 "[\"Perimeter\", \"ExternalPerimeter\", \"OverhangPerimeter\", \"InternalInfill\", \"SolidInfill\", \"TopSolidInfill\", \"BottomSurface\", \"BridgeInfill\", \"GapFill\", \"Ironing\", \"Skirt\", \"Brim\", \"SupportMaterial\", \"SupportMaterialInterface\", \"SupportTransition\", \"WipeTower\", \"Mixed\"]"
 
+# AI Translated
 #. TRN %1% is the filament slot number, %2% the variant the printer requires, %3% the variant whose values are published.
 #, boost-format
 msgid "Slot %1%: the printer needs the \"%2%\" variant, which the filament does not define. Publishing the values printed with \"%3%\"."
-msgstr ""
+msgstr "%1% arteka: inprimagailuak \"%2%\" aldaera behar du, eta filamentuak ez du definitzen. \"%3%\" aldaerarekin inprimatutako balioak argitaratzen dira."
 
 msgid "Error in zip archive"
 msgstr "Errorea ZIP artxiboan"
@@ -27975,13 +28419,16 @@ msgstr ""
 "Eskalatze-aukera gaituta dagoenean (gomendatua), tamaina dinamikoki egokitzen zaie zure uneko pita-diametroari eta geruza-altuera egoki bati, testa zehatza eta irakurterraza izan dadin.\n"
 "Itzali eskalatzea erreferentzia-modeloa dagoen-dagoenean inprimatu nahi baduzu bakarrik."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Different string: a label, not "Filament %d"
 msgid "Filament: "
-msgstr ""
+msgstr "Filamentua: "
 
+# AI Translated
 #. TRN %1% is a filament preset name, %2% the number of the extruder that prints it.
 #, boost-format
 msgid "%1% (Extruder %2%)"
-msgstr ""
+msgstr "%1% (%2%. estrusorea)"
 
 msgid "PA Calibration"
 msgstr "PA kalibrazioa"
@@ -28389,8 +28836,9 @@ msgstr "Time-lapsea"
 msgid "Enable IFS"
 msgstr "Gaitu IFS"
 
+# AI Translated
 msgid "Flow calibration"
-msgstr ""
+msgstr "Fluxuaren kalibrazioa"
 
 # AI Translated
 #, c-format, boost-format
@@ -29144,8 +29592,9 @@ msgstr "Ez da baliozko saiorik detektatu. 3DPrinterOS-en saioa hasi nahi duzu?"
 msgid "Success!"
 msgstr "Ondo egin da!"
 
+# AI Translated
 msgid "Tip: a printer that has just been switched on can take up to a minute to answer. Wait a little and test again. The computer and the printer must be on the same network (box or router); one can be on a cable and the other on Wi-Fi."
-msgstr ""
+msgstr "Aholkua: piztu berri den inprimagailu batek minutu bat behar dezake erantzuteko. Itxaron pixka bat eta probatu berriro. Ordenagailuak eta inprimagailuak sare berean egon behar dute (bideratzailea edo routerra); bata kable bidez egon daiteke eta bestea Wi-Fi bidez."
 
 # AI Translated
 msgid "Generate API Key"
@@ -29162,17 +29611,21 @@ msgstr "API gakoa sortu da."
 msgid "Are you sure to log out?"
 msgstr "Ziur saioa amaitu nahi duzula?"
 
+# AI Translated
 msgid "Wi-Fi IP address"
-msgstr ""
+msgstr "Wi-Fi IP helbidea"
 
+# AI Translated
 msgid "Cable (RJ45) IP address"
-msgstr ""
+msgstr "Kable bidezko IP helbidea (RJ45)"
 
+# AI Translated
 msgid "Optional. The address of the printer on its network cable (RJ45). APslicer uses the Wi-Fi address or the cable address, whichever answers, and switches by itself if one stops answering."
-msgstr ""
+msgstr "Aukerakoa. Inprimagailuaren helbidea sare-kablean (RJ45). APslicer-ek Wi-Fi helbidea edo kable bidezkoa erabiltzen du, erantzuten duena, eta bere kabuz aldatzen da bat erantzuteari uzten badio."
 
+# AI Translated
 msgid "Enter the cable (RJ45) IP address first."
-msgstr ""
+msgstr "Idatzi lehenik kable bidezko IP helbidea (RJ45)."
 
 msgid "View print host webui in Device tab"
 msgstr "Ikusi inprimatze-ostalariaren web-interfazea Gailua fitxan"
@@ -32296,11 +32749,12 @@ msgstr "Krokisa hutsik — ez da ezer berretsi"
 msgid "Sketch updated"
 msgstr "Krokisa eguneratu da"
 
+# AI Translated
 #. TRN Design tab status after Confirm on a sketch re-opened for editing. %1% is why the model could
 #. not be rebuilt with the edited sketch, such as a fillet that no longer fits.
 #, boost-format
 msgid "The sketch could not be replaced: %1%"
-msgstr ""
+msgstr "Ezin izan da krokisa ordeztu: %1%"
 
 # AI Translated
 #, c-format
@@ -32437,10 +32891,11 @@ msgstr[1] "%d askatasun-gradu"
 msgid "Sketch %d"
 msgstr "Krokisa %d"
 
+# AI Translated
 #. TRN %1% is the name of the sketch being edited, as its Feature tree row shows it.
 #, boost-format
 msgid "Editing: %1%   ·   N = look normal to the plane   ·   Confirm or Cancel in the toolbar"
-msgstr ""
+msgstr "Editatzen: %1%   ·   N = begiratu planoarekiko normalean   ·   Berretsi edo Utzi tresna-barran"
 
 # AI Translated
 #, c-format, boost-format
@@ -33134,8 +33589,9 @@ msgstr "Arrastatu izkina bat eskalatzeko, zentroa mugitzeko  ·  Enter edo ✓ a
 msgid "  ·  Esc goes back to Select"
 msgstr "  ·  Esc teklak Hautatu tresnara itzultzen du"
 
+# AI Translated
 msgid "  ·  click a constraint badge to select it"
-msgstr ""
+msgstr "  ·  egin klik murrizketa baten etiketan hautatzeko"
 
 # AI Translated
 #, c-format, boost-format
@@ -33580,10 +34036,11 @@ msgstr "Murrizketa"
 msgid "Constraints (%d)"
 msgstr "Murrizketak (%d)"
 
+# AI Translated
 #. TRN Design tab status line. %1% names the selected sketch constraint, e.g. "Horizontal E0·P0 — E0·P1".
 #, boost-format
 msgid "%1% selected — Delete removes it"
-msgstr ""
+msgstr "%1% hautatuta: Ezabatu teklak kentzen du"
 
 # AI Translated
 msgid "Constraint deleted"
@@ -34400,8 +34857,9 @@ msgstr "Berrizendatu…"
 msgid "Select a feature, or a body, to rename it"
 msgstr "Hautatu eragiketa bat edo gorputz bat berrizendatzeko"
 
+# AI Translated
 msgid "Give the selected feature, or the selected body, a name you will recognise in its list"
-msgstr ""
+msgstr "Eman hautatutako eragiketari, edo hautatutako gorputzari, bere zerrendan ezagutuko duzun izen bat"
 
 # AI Translated
 msgctxt "Design"
@@ -34748,145 +35206,180 @@ msgstr "Angelua / distantzia…"
 msgid "Type the angle between two lines, or the distance between the two picks"
 msgstr "Idatzi bi lerroren arteko angelua edo bi hautapenen arteko distantzia"
 
+# AI Translated
 msgctxt "Design"
 msgid "Describe design"
-msgstr ""
+msgstr "Deskribatu diseinua"
 
+# AI Translated
 msgctxt "Design"
 msgid "Feature describe"
-msgstr ""
+msgstr "Deskribatu eragiketa"
 
+# AI Translated
 msgctxt "Design"
 msgid "Body describe"
-msgstr ""
+msgstr "Deskribatu gorputza"
 
+# AI Translated
 msgctxt "Design"
 msgid "Body section"
-msgstr ""
+msgstr "Gorputzaren sekzioa"
 
+# AI Translated
 msgctxt "Design"
 msgid "Body compare"
-msgstr ""
+msgstr "Konparatu gorputzak"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch describe"
-msgstr ""
+msgstr "Deskribatu krokisa"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch validate"
-msgstr ""
+msgstr "Balioztatu krokisa"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch list constraints"
-msgstr ""
+msgstr "Zerrendatu krokisaren murrizketak"
 
+# AI Translated
 msgctxt "Design"
 msgid "Import step"
-msgstr ""
+msgstr "Inportatu STEP"
 
+# AI Translated
 msgctxt "Design"
 msgid "Import mesh"
-msgstr ""
+msgstr "Inportatu sarea"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch blend curve"
-msgstr ""
+msgstr "Lotura-kurba krokisean"
 
+# AI Translated
 msgctxt "Design"
 msgid "Set variable"
-msgstr ""
+msgstr "Ezarri aldagaia"
 
+# AI Translated
 msgctxt "Design"
 msgid "Feature set expression"
-msgstr ""
+msgstr "Ezarri eragiketaren adierazpena"
 
+# AI Translated
 msgctxt "Design"
 msgid "Feature move"
-msgstr ""
+msgstr "Mugitu eragiketa"
 
+# AI Translated
 msgctxt "Design"
 msgid "Feature suppress"
-msgstr ""
+msgstr "Desaktibatu eragiketa"
 
+# AI Translated
 msgctxt "Design"
 msgid "Feature rename"
-msgstr ""
+msgstr "Berrizendatu eragiketa"
 
+# AI Translated
 msgctxt "Design"
 msgid "Body set"
-msgstr ""
+msgstr "Ezarri gorputza"
 
+# AI Translated
 msgctxt "Design"
 msgid "Commit to plate"
-msgstr ""
+msgstr "Bidali plakara"
 
+# AI Translated
 msgctxt "Design"
 msgid "New design"
-msgstr ""
+msgstr "Diseinu berria"
 
+# AI Translated
 msgctxt "Design"
 msgid "Export step"
-msgstr ""
+msgstr "Esportatu STEP"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch finish"
-msgstr ""
+msgstr "Amaitu krokisa"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch cancel"
-msgstr ""
+msgstr "Utzi krokisa"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch edit"
-msgstr ""
+msgstr "Editatu krokisa"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch draw"
-msgstr ""
+msgstr "Marraztu krokisean"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch select"
-msgstr ""
+msgstr "Hautatu krokisean"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch repair"
-msgstr ""
+msgstr "Konpondu krokisa"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch set value"
-msgstr ""
+msgstr "Ezarri balioa krokisean"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch transform"
-msgstr ""
+msgstr "Eraldatu krokisa"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch pattern"
-msgstr ""
+msgstr "Errepikapena krokisean"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch delete constraint"
-msgstr ""
+msgstr "Ezabatu krokisaren murrizketa"
 
+# AI Translated
 msgctxt "Design"
 msgid "Align types"
-msgstr ""
+msgstr "Lerrokatu motak"
 
+# AI Translated
 msgctxt "Design"
 msgid "Select geometry"
-msgstr ""
+msgstr "Hautatu geometria"
 
+# AI Translated
 msgctxt "Design"
 msgid "Confirm tool"
-msgstr ""
+msgstr "Berretsi tresna"
 
+# AI Translated
 msgctxt "Design"
 msgid "Cancel tool"
-msgstr ""
+msgstr "Utzi tresna"
 
+# AI Translated
 msgctxt "Design"
 msgid "Place body"
-msgstr ""
+msgstr "Kokatu gorputza"
 
 # AI Translated
 msgid "Type the text to insert"
@@ -35325,8 +35818,9 @@ msgstr "aurpegi zilindrikoa behar da bi muturretan — %1% konektorea aurpegi la
 msgid "needs a cylindrical face at both ends — connector %1% is on a curved face"
 msgstr "aurpegi zilindrikoa behar da bi muturretan — %1% konektorea aurpegi kurbatu batean dago"
 
+# AI Translated
 msgid "A picked face or edge is no longer on the model — pick it again"
-msgstr ""
+msgstr "Hautatutako aurpegi edo ertz bat jada ez dago modeloan: hautatu berriro"
 
 # AI Translated
 msgid "An angled plane needs an edge to tilt about — pick Edge A"
@@ -36022,8 +36516,9 @@ msgstr "Modu estandarreko gomendioak"
 msgid "Target Color"
 msgstr "Helburuko kolorea"
 
+# AI Translated
 msgid "Matching Color"
-msgstr ""
+msgstr "Bat datorren kolorea"
 
 # AI Translated
 msgid "Select Color Decomposition"
@@ -36150,12 +36645,14 @@ msgstr "Gradientearen amaiera"
 msgid "Gradient color"
 msgstr "Gradientearen kolorea"
 
+# AI Translated
 #. TRN: Co-extruded filament has two or more solid colors side by side along its length (e.g. dual color silk).
 msgid "Add co-extruded color"
-msgstr ""
+msgstr "Gehitu batera estruitutako kolorea"
 
+# AI Translated
 msgid "Co-extruded color"
-msgstr ""
+msgstr "Batera estruitutako kolorea"
 
 # AI Translated
 msgid "Add color"
@@ -39442,15 +39939,17 @@ msgstr "Egin klik ratioa editatzeko"
 msgid "Effect Preview"
 msgstr "Efektuaren aurrebista"
 
+# AI Translated
 msgid "Mixed Materials"
-msgstr ""
+msgstr "Material nahasiak"
 
 # AI Translated
 msgid "Remove the third material"
 msgstr "Kendu hirugarren materiala"
 
+# AI Translated
 msgid "Add material"
-msgstr ""
+msgstr "Gehitu materiala"
 
 # AI Translated
 msgid "Gradient Effect"
@@ -39460,8 +39959,9 @@ msgstr "Gradiente-efektua"
 msgid "Enable per-part gradient effect"
 msgstr "Gaitu piezaz piezako gradiente-efektua"
 
+# AI Translated
 msgid "Recommendations"
-msgstr ""
+msgstr "Gomendioak"
 
 # AI Translated
 msgid "-- Select --"
@@ -39957,44 +40457,56 @@ msgctxt "Permission category"
 msgid "Events"
 msgstr "Gertaerak"
 
+# AI Translated
 msgid "Enter an absolute path on this computer. Add /* at the end to include the folder and everything below it; no other wildcard is accepted. A read/write grant can create files through open(), but does not cover create or delete events such as os.mkdir and os.remove."
-msgstr ""
+msgstr "Idatzi ordenagailu honetako bide absolutu bat. Gehitu /* amaieran karpeta eta haren azpiko guztia sartzeko; ez da beste komodinik onartzen. Irakurtzeko/idazteko baimen batek fitxategiak sor ditzake open() bidez, baina ez ditu barne hartzen sortze- edo ezabatze-gertaerak, hala nola os.mkdir eta os.remove."
 
+# AI Translated
 msgctxt "Permission access"
 msgid "Create"
-msgstr ""
+msgstr "Sortzea"
 
+# AI Translated
 msgctxt "Permission access"
 msgid "Delete"
-msgstr ""
+msgstr "Ezabatzea"
 
+# AI Translated
 msgid "File system: Create"
-msgstr ""
+msgstr "Fitxategi-sistema: sortzea"
 
+# AI Translated
 msgid "File system: Delete"
-msgstr ""
+msgstr "Fitxategi-sistema: ezabatzea"
 
+# AI Translated
 msgid "Choose none, selected folders, or all folders. Enter an absolute folder path to allow operations directly inside it, or add /* to include all nested folders. No other wildcard is accepted. Delete access allows deleting files and folders inside the granted scope; deleting the granted folder itself requires access to its parent. Some folders are allowed automatically, while protected paths remain blocked. Other operations may require approval. A background operation needing approval is denied first; after approval, a retry may succeed."
-msgstr ""
+msgstr "Aukeratu bat ere ez, hautatutako karpetak edo karpeta guztiak. Idatzi karpeta baten bide absolutua haren barruan zuzenean eragiketak baimentzeko, edo gehitu /* habiaratutako karpeta guztiak sartzeko. Ez da beste komodinik onartzen. Ezabatzeko sarbideak baimendutako esparruaren barruko fitxategiak eta karpetak ezabatzea ahalbidetzen du; baimendutako karpeta bera ezabatzeko, haren karpeta gurasorako sarbidea behar da. Karpeta batzuk automatikoki baimentzen dira, eta bide babestuak blokeatuta geratzen dira. Beste eragiketa batzuek onarpena behar izan dezakete. Onarpena behar duen atzeko planoko eragiketa bat lehenik ukatu egiten da; onartu ondoren, berriro saiatzeak arrakasta izan dezake."
 
+# AI Translated
 msgctxt "Permission access"
 msgid "None"
-msgstr ""
+msgstr "Bat ere ez"
 
+# AI Translated
 msgid "Selected folders"
-msgstr ""
+msgstr "Hautatutako karpetak"
 
+# AI Translated
 msgid "All folders"
-msgstr ""
+msgstr "Karpeta guztiak"
 
+# AI Translated
 msgid "Absolute folder path"
-msgstr ""
+msgstr "Karpetaren bide absolutua"
 
+# AI Translated
 msgid "Add a folder to save selected-folder access. No selected folders are saved until you add one."
-msgstr ""
+msgstr "Gehitu karpeta bat hautatutako karpeten sarbidea gordetzeko. Ez da hautatutako karpetarik gordetzen bat gehitu arte."
 
+# AI Translated
 msgid "The wildcard is ignored when combined with folder paths. Remove it or choose all folders."
-msgstr ""
+msgstr "Komodina ez da kontuan hartzen karpeta-bideekin konbinatzen denean. Kendu edo aukeratu karpeta guztiak."
 
 # AI Translated
 msgid "C:\\path\\to\\directory\\*"
@@ -40008,22 +40520,28 @@ msgstr "/path/to/directory/*"
 msgid "Enter a full http:// or https:// URL; only its scheme and host are saved, so the grant covers every port, path, and query on that host. A network socket grant also accepts a bare host name or IP address, with or without a port, and covers every port on that host. Other schemes are not accepted. Grants in either list are checked for HTTP and socket access."
 msgstr "Sartu http:// edo https:// URL oso bat; eskema eta ostalaria soilik gordetzen dira, beraz baimenak ostalari horretako ataka, bide-izen eta kontsulta guztiak hartzen ditu barne. Sare-socket baten baimenak ostalari-izen edo IP helbide soil bat ere onartzen du, atakarekin edo gabe, eta ostalari horretako ataka guztiak hartzen ditu barne. Beste eskemarik ez da onartzen. Bi zerrendetako edozeinetako baimenak HTTP eta socket sarbiderako egiaztatzen dira."
 
+# AI Translated
 msgid "Executable grants cover all arguments. CommandLine: entries cover only the exact command line."
-msgstr ""
+msgstr "Exekutagarrien baimenek argumentu guztiak hartzen dituzte. CommandLine: sarrerek komando-lerro zehatza soilik hartzen dute."
 
+# AI Translated
 msgid "Executable or command name"
-msgstr ""
+msgstr "Exekutagarriaren edo komandoaren izena"
 
 # AI Translated
 msgid "Allow this plugin to create threads."
 msgstr "Baimendu plugin honi exekuzio-hariak sortzea."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #. TRN The name of a plugin permission: calling OrcaSlicer's tools, the commands AI agents call (MCP tools).
 msgid "OrcaSlicer tools"
-msgstr "APslicer tools"
+msgstr "APslicer-en tresnak"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Allow this plugin to call OrcaSlicer's tools, as AI agents do: change your project, presets and files, run post-processing scripts, and answer dialogs, permission requests included."
-msgstr "Allow this plugin to call APslicer's tools, as AI agents do: change your project, presets and files, run post-processing scripts, and answer dialogs, permission requests included."
+msgstr "Utzi plugin honi APslicer-en tresnei deitzen, AA agenteek egiten duten bezala: zure proiektua, aurrezarpenak eta fitxategiak aldatu, post-prozesatze scriptak exekutatu, eta elkarrizketa-koadroei erantzun, baimen-eskaerak barne."
 
 # AI Translated
 msgid "Enter a category and event separated by a colon, such as Socket:socket.__new__."
@@ -40133,20 +40651,23 @@ msgstr "Gehitu"
 msgid "Add value to %s"
 msgstr "Gehitu balioa hemen: %s"
 
+# AI Translated
 #. TRN %s is the original permission value that was removed outside this dialog.
 #, c-format, boost-format
 msgid "The original value is no longer granted: %s. Add the edited value or discard it."
-msgstr ""
+msgstr "Jatorrizko balioa jada ez dago baimenduta: %s. Gehitu editatutako balioa edo baztertu."
 
+# AI Translated
 #. TRN %s is the original permission value before the user's unsaved edit.
 #, c-format, boost-format
 msgid "Unsaved edit of: %s"
-msgstr ""
+msgstr "Gorde gabeko edizioa: %s"
 
+# AI Translated
 #. TRN %s is the original permission value whose unsaved edit will be discarded.
 #, c-format, boost-format
 msgid "Discard edit of %s"
-msgstr ""
+msgstr "Baztertu %s(r)en edizioa"
 
 # AI Translated
 msgctxt "Permission value"
@@ -40267,6 +40788,8 @@ msgstr "Falta diren pluginak"
 msgid "Refreshing plugins data"
 msgstr "Pluginen datuak freskatzen"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #, c-format, boost-format
 msgid ""
 "Enable full access for \"%s\"?\n"
@@ -40275,29 +40798,37 @@ msgid ""
 "\n"
 "Only enable this for a plugin you trust."
 msgstr ""
-"Enable full access for \"%s\"?\n"
+"Sarbide osoa gaitu nahi duzu \"%s\" pluginarentzat?\n"
 "\n"
-"Full access turns off permission auditing for this plugin: its file system, network, process, thread, event and APslicer tools permissions are no longer checked. The plugin can read and write most files your user account can access, including startup scripts, SSH keys and a writable APslicer installation. Modifying startup or application files can let code run outside these checks. Direct Python access to APslicer's configuration, secret, certificate and install-state paths stays blocked, but subprocesses are not restricted. Full access is not a sandbox.\n"
+"Sarbide osoak plugin honen baimen-ikuskapena desaktibatzen du: jada ez dira egiaztatzen haren fitxategi-sistema, sare, prozesu, exekuzio-hari, gertaera eta APslicer-en tresnen baimenak. Pluginak zure erabiltzaile-kontuak eskura dituen fitxategi gehienak irakurri eta idatz ditzake, abioko scriptak, SSH gakoak eta idazteko moduko APslicer instalazio bat barne. Abioko edo aplikazioko fitxategiak aldatzeak kodea egiaztapen horietatik kanpo exekutatzea ahalbide dezake. Python-en bidezko sarbide zuzena APslicer-en konfigurazio-, sekretu-, ziurtagiri- eta instalazio-egoeraren bideetara blokeatuta geratzen da, baina azpiprozesuak ez daude mugatuta. Sarbide osoa ez da sandbox bat.\n"
 "\n"
-"Only enable this for a plugin you trust."
+"Gaitu hau fidagarria den plugin batentzat soilik."
 
 # AI Translated
 msgid "Invalid permission save request."
 msgstr "Baimenak gordetzeko eskaera ez da baliozkoa."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Allow \"%s\" to delete entries in all folders?\n"
 "\n"
 "This includes deleting existing files and folders accessible to your account. Protected paths remain blocked. Only allow this for a plugin you trust."
 msgstr ""
+"\"%s\" pluginari karpeta guztietako sarrerak ezabatzen utzi nahi diozu?\n"
+"\n"
+"Horrek zure kontuak eskura dituen fitxategi eta karpetak ezabatzea barne hartzen du. Bide babestuak blokeatuta geratzen dira. Baimendu hau fidagarria den plugin batentzat soilik."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Allow \"%s\" to create entries in all folders?\n"
 "\n"
 "This includes creating files and folders accessible to your account. Protected paths remain blocked. Only allow this for a plugin you trust."
 msgstr ""
+"\"%s\" pluginari karpeta guztietan sarrerak sortzen utzi nahi diozu?\n"
+"\n"
+"Horrek zure kontuak eskura dituen fitxategi eta karpetak sortzea barne hartzen du. Bide babestuak blokeatuta geratzen dira. Baimendu hau fidagarria den plugin batentzat soilik."
 
 # AI Translated
 msgid "Failed to save permissions."
@@ -40308,19 +40839,27 @@ msgstr "Ezin izan dira baimenak gorde."
 msgid "Cannot save \"%1%\": %2%"
 msgstr "Ezin da \"%1%\" gorde: %2%"
 
+# AI Translated
 #, boost-format
 msgid ""
 "Allow \"%1%\" to delete entries throughout \"%2%\"?\n"
 "\n"
 "This covers the entire filesystem, drive, or network share named by this path, including existing files and folders in nested folders. Protected paths remain blocked. Only allow this for a plugin you trust."
 msgstr ""
+"\"%1%\" pluginari \"%2%\" osoko sarrerak ezabatzen utzi nahi diozu?\n"
+"\n"
+"Horrek bide honek adierazten duen fitxategi-sistema, unitate edo sareko partekatze osoa hartzen du, habiaratutako karpetetako fitxategi eta karpetak barne. Bide babestuak blokeatuta geratzen dira. Baimendu hau fidagarria den plugin batentzat soilik."
 
+# AI Translated
 #, boost-format
 msgid ""
 "Allow \"%1%\" to create entries throughout \"%2%\"?\n"
 "\n"
 "This covers the entire filesystem, drive, or network share named by this path, including nested folders. Protected paths remain blocked. Only allow this for a plugin you trust."
 msgstr ""
+"\"%1%\" pluginari \"%2%\" osoan sarrerak sortzen utzi nahi diozu?\n"
+"\n"
+"Horrek bide honek adierazten duen fitxategi-sistema, unitate edo sareko partekatze osoa hartzen du, habiaratutako karpetak barne. Bide babestuak blokeatuta geratzen dira. Baimendu hau fidagarria den plugin batentzat soilik."
 
 # AI Translated
 #, c-format, boost-format
@@ -40475,20 +41014,25 @@ msgstr "Inprimagailuaren konexioa"
 msgid "Please set up your printer connection to view the device."
 msgstr "Konfiguratu inprimagailuaren konexioa gailua ikusteko."
 
+# AI Translated
 msgid "In the Prepare tab, click the Wi-Fi icon next to your printer."
-msgstr ""
+msgstr "Prestatu fitxan, egin klik zure inprimagailuaren ondoko Wi-Fi ikonoan."
 
+# AI Translated
 msgid "Enter the printer's IP address: Wi-Fi, cable (RJ45), or both. APslicer uses whichever answers."
-msgstr ""
+msgstr "Idatzi inprimagailuaren IP helbidea: Wi-Fi, kable bidezkoa (RJ45) edo biak. APslicer-ek erantzuten duena erabiltzen du."
 
+# AI Translated
 msgid "The IP address is shown on the printer's screen, in its network or Wi-Fi settings."
-msgstr ""
+msgstr "IP helbidea inprimagailuaren pantailan agertzen da, sare- edo Wi-Fi ezarpenetan."
 
+# AI Translated
 msgid "Click OK: this Device tab then shows your printer."
-msgstr ""
+msgstr "Egin klik Ados botoian: Gailua fitxa honek zure inprimagailua erakutsiko du."
 
+# AI Translated
 msgid "A printer that has just been switched on can take up to a minute to answer: wait a little, then click Refresh."
-msgstr ""
+msgstr "Piztu berri den inprimagailu batek minutu bat behar dezake erantzuteko: itxaron pixka bat, eta egin klik Freskatu botoian."
 
 # AI Translated
 msgid "No model information"
@@ -40774,67 +41318,83 @@ msgstr "Ezin izan da testura-fitxategia irakurri."
 msgid "Projection frame - drag over the model, then Apply"
 msgstr "Proiekzio-markoa - arrastatu modeloaren gainera, eta gero Aplikatu"
 
+# AI Translated
 msgid "Separator"
-msgstr ""
+msgstr "Bereizlea"
 
+# AI Translated
 msgid "Auto orient"
-msgstr ""
+msgstr "Orientatu automatikoki"
 
+# AI Translated
 msgid "Group name"
-msgstr ""
+msgstr "Taldearen izena"
 
+# AI Translated
 msgid "Customize Toolbar"
-msgstr ""
+msgstr "Pertsonalizatu tresna-barra"
 
+# AI Translated
 msgid "Uncheck an icon to hide it. Select a row and move it to change the order."
-msgstr ""
+msgstr "Desmarkatu ikono bat ezkutatzeko. Hautatu errenkada bat eta mugitu ordena aldatzeko."
 
+# AI Translated
 msgid "Object tools"
-msgstr ""
+msgstr "Objektu-tresnak"
 
+# AI Translated
 msgid "Reset to default"
-msgstr ""
+msgstr "Berrezarri lehenetsiak"
 
+# AI Translated
 msgctxt "Move a row"
 msgid "Up"
-msgstr ""
+msgstr "Gora"
 
+# AI Translated
 msgctxt "Move a row"
 msgid "Down"
-msgstr ""
+msgstr "Behera"
 
+# AI Translated
 msgctxt "Verb"
 msgid "Group"
-msgstr ""
+msgstr "Multzokatu"
 
+# AI Translated
 msgid "Ungroup"
-msgstr ""
+msgstr "Banandu"
 
+# AI Translated
 #. TRN Tooltip of the Move up button in the Customize Toolbar dialog. %1% is a key chord such as "Alt+Arrow Up".
 #. TRN Tooltip of a row's arrow in the Customize Toolbar dialog. %1% is a key chord such as "Alt+Arrow Up".
 #, boost-format
 msgid "Move up (%1%)"
-msgstr ""
+msgstr "Mugitu gora (%1%)"
 
+# AI Translated
 #. TRN Tooltip of the Move down button in the Customize Toolbar dialog. %1% is a key chord such as "Alt+Arrow Down".
 #. TRN Tooltip of a row's arrow in the Customize Toolbar dialog. %1% is a key chord such as "Alt+Arrow Down".
 #, boost-format
 msgid "Move down (%1%)"
-msgstr ""
+msgstr "Mugitu behera (%1%)"
 
+# AI Translated
 #. TRN Tooltip of the "Group" button. %1% and %2% are key names such as "Ctrl" and "Shift".
 #, boost-format
 msgid "%1%+click or %2%+click icons of one list to select several, then group them under one toolbar button."
-msgstr ""
+msgstr "%1%+klik edo %2%+klik zerrenda bateko ikonoetan hainbat hautatzeko, eta multzokatu tresna-barrako botoi bakar baten azpian."
 
+# AI Translated
 #. TRN Default name of a new toolbar group in the Customize Toolbar dialog. %1% is a number.
 #, boost-format
 msgid "Group %1%"
-msgstr ""
+msgstr "%1% taldea"
 
+# AI Translated
 #. TRN Shown next to a toolbar icon the current printer or selection leaves off the toolbar.
 msgid "(not on the toolbar right now)"
-msgstr ""
+msgstr "(une honetan ez dago tresna-barran)"
 
 # AI Translated
 msgid "Moving island  |  release to drop, Esc to cancel"
@@ -41232,19 +41792,27 @@ msgstr "Ez erakutsi aholku hau berriro"
 msgid "Tip: You can review and change this plugin's saved permissions in the Plugins dialog, on the Permissions tab."
 msgstr "Aholkua: plugin honen gordetako baimenak berrikusi eta alda ditzakezu pluginen elkarrizketa-koadroan, Baimenak fitxan."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to create files anywhere on this computer.\n"
 "\n"
 "Paths the host denies stay blocked."
 msgstr ""
+"\"%s\" pluginak ordenagailu honetako edozein tokitan fitxategiak sortzeko baimena eskatzen du.\n"
+"\n"
+"Ostalariak ukatzen dituen bideak blokeatuta geratzen dira."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to delete files anywhere on this computer.\n"
 "\n"
 "Paths the host denies stay blocked."
 msgstr ""
+"\"%s\" pluginak ordenagailu honetako edozein tokitan fitxategiak ezabatzeko baimena eskatzen du.\n"
+"\n"
+"Ostalariak ukatzen dituen bideak blokeatuta geratzen dira."
 
 # AI Translated
 #, c-format, boost-format
@@ -41257,6 +41825,7 @@ msgstr ""
 "\n"
 "Eragiketa honek ez du ikuskaritza-kakoak erakuts dezakeen helbururik azaltzen."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to create files in the following folder:\n"
@@ -41269,8 +41838,17 @@ msgid_plural ""
 "\n"
 "Approval covers creating entries directly inside each listed folder. Only targets ending in /* or \\* also include their folder's subfolders, at any depth. Exact folder targets cover the entries directly inside that folder only. A target that is a filesystem, drive, or network share root, such as /*, C:\\*, or \\\\server\\share\\*, covers that entire filesystem, drive, or network share."
 msgstr[0] ""
+"\"%s\" pluginak karpeta honetan fitxategiak sortzeko baimena eskatzen du:\n"
+"%s\n"
+"\n"
+"Onarpenak zerrendatutako karpetaren barruan zuzenean sarrerak sortzea hartzen du. /* edo \\* amaierako helburu batek soilik hartzen ditu karpeta horren azpikarpetak ere, edozein sakoneratan. Karpeta zehatz bateko helburuak haren barruko sarrerak soilik hartzen ditu. Fitxategi-sistema, unitate edo sareko partekatze baten erroa den helburu batek, hala nola /*, C:\\* edo \\\\server\\share\\*, fitxategi-sistema, unitate edo sareko partekatze osoa hartzen du."
 msgstr[1] ""
+"\"%s\" pluginak karpeta hauetan fitxategiak sortzeko baimena eskatzen du:\n"
+"%s\n"
+"\n"
+"Onarpenak zerrendatutako karpeta bakoitzaren barruan zuzenean sarrerak sortzea hartzen du. /* edo \\* amaierako helburuek soilik hartzen dituzte beren karpetaren azpikarpetak ere, edozein sakoneratan. Karpeta zehatzetako helburuek haien barruko sarrerak soilik hartzen dituzte. Fitxategi-sistema, unitate edo sareko partekatze baten erroa den helburu batek, hala nola /*, C:\\* edo \\\\server\\share\\*, fitxategi-sistema, unitate edo sareko partekatze osoa hartzen du."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to delete files in the following folder:\n"
@@ -41283,8 +41861,17 @@ msgid_plural ""
 "\n"
 "Approval covers deleting entries directly inside each listed folder. Only targets ending in /* or \\* also include their folder's subfolders, at any depth. Exact folder targets cover the entries directly inside that folder only. A target that is a filesystem, drive, or network share root, such as /*, C:\\*, or \\\\server\\share\\*, covers that entire filesystem, drive, or network share."
 msgstr[0] ""
+"\"%s\" pluginak karpeta honetako fitxategiak ezabatzeko baimena eskatzen du:\n"
+"%s\n"
+"\n"
+"Onarpenak zerrendatutako karpetaren barruan zuzenean sarrerak ezabatzea hartzen du. /* edo \\* amaierako helburu batek soilik hartzen ditu karpeta horren azpikarpetak ere, edozein sakoneratan. Karpeta zehatz bateko helburuak haren barruko sarrerak soilik hartzen ditu. Fitxategi-sistema, unitate edo sareko partekatze baten erroa den helburu batek, hala nola /*, C:\\* edo \\\\server\\share\\*, fitxategi-sistema, unitate edo sareko partekatze osoa hartzen du."
 msgstr[1] ""
+"\"%s\" pluginak karpeta hauetako fitxategiak ezabatzeko baimena eskatzen du:\n"
+"%s\n"
+"\n"
+"Onarpenak zerrendatutako karpeta bakoitzaren barruan zuzenean sarrerak ezabatzea hartzen du. /* edo \\* amaierako helburuek soilik hartzen dituzte beren karpetaren azpikarpetak ere, edozein sakoneratan. Karpeta zehatzetako helburuek haien barruko sarrerak soilik hartzen dituzte. Fitxategi-sistema, unitate edo sareko partekatze baten erroa den helburu batek, hala nola /*, C:\\* edo \\\\server\\share\\*, fitxategi-sistema, unitate edo sareko partekatze osoa hartzen du."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to create files in the following folder:\n"
@@ -41297,8 +41884,17 @@ msgid_plural ""
 "\n"
 "Approval covers creating entries directly inside each listed folder. Only targets ending in /* or \\* also include their folder's subfolders, at any depth. Exact folder targets cover the entries directly inside that folder only."
 msgstr[0] ""
+"\"%s\" pluginak karpeta honetan fitxategiak sortzeko baimena eskatzen du:\n"
+"%s\n"
+"\n"
+"Onarpenak zerrendatutako karpetaren barruan zuzenean sarrerak sortzea hartzen du. /* edo \\* amaierako helburu batek soilik hartzen ditu karpeta horren azpikarpetak ere, edozein sakoneratan. Karpeta zehatz bateko helburuak haren barruko sarrerak soilik hartzen ditu."
 msgstr[1] ""
+"\"%s\" pluginak karpeta hauetan fitxategiak sortzeko baimena eskatzen du:\n"
+"%s\n"
+"\n"
+"Onarpenak zerrendatutako karpeta bakoitzaren barruan zuzenean sarrerak sortzea hartzen du. /* edo \\* amaierako helburuek soilik hartzen dituzte beren karpetaren azpikarpetak ere, edozein sakoneratan. Karpeta zehatzetako helburuek haien barruko sarrerak soilik hartzen dituzte."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to delete files in the following folder:\n"
@@ -41311,7 +41907,15 @@ msgid_plural ""
 "\n"
 "Approval covers deleting entries directly inside each listed folder. Only targets ending in /* or \\* also include their folder's subfolders, at any depth. Exact folder targets cover the entries directly inside that folder only."
 msgstr[0] ""
+"\"%s\" pluginak karpeta honetako fitxategiak ezabatzeko baimena eskatzen du:\n"
+"%s\n"
+"\n"
+"Onarpenak zerrendatutako karpetaren barruan zuzenean sarrerak ezabatzea hartzen du. /* edo \\* amaierako helburu batek soilik hartzen ditu karpeta horren azpikarpetak ere, edozein sakoneratan. Karpeta zehatz bateko helburuak haren barruko sarrerak soilik hartzen ditu."
 msgstr[1] ""
+"\"%s\" pluginak karpeta hauetako fitxategiak ezabatzeko baimena eskatzen du:\n"
+"%s\n"
+"\n"
+"Onarpenak zerrendatutako karpeta bakoitzaren barruan zuzenean sarrerak ezabatzea hartzen du. /* edo \\* amaierako helburuek soilik hartzen dituzte beren karpetaren azpikarpetak ere, edozein sakoneratan. Karpeta zehatzetako helburuek haien barruko sarrerak soilik hartzen dituzte."
 
 # AI Translated
 #, c-format, boost-format
@@ -41343,6 +41947,7 @@ msgstr[1] ""
 "\"%s\" pluginak fitxategi hauek irakurtzeko/idazteko baimena eskatzen du:\n"
 "%s"
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to create files in the following folder:\n"
@@ -41355,8 +41960,17 @@ msgid_plural ""
 "\n"
 "Approval covers creating entries directly inside each listed folder. It does not cover their subfolders."
 msgstr[0] ""
+"\"%s\" pluginak karpeta honetan fitxategiak sortzeko baimena eskatzen du:\n"
+"%s\n"
+"\n"
+"Onarpenak zerrendatutako karpetaren barruan zuzenean sarrerak sortzea hartzen du. Ez ditu haren azpikarpetak hartzen."
 msgstr[1] ""
+"\"%s\" pluginak karpeta hauetan fitxategiak sortzeko baimena eskatzen du:\n"
+"%s\n"
+"\n"
+"Onarpenak zerrendatutako karpeta bakoitzaren barruan zuzenean sarrerak sortzea hartzen du. Ez ditu haien azpikarpetak hartzen."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to delete files in the following folder:\n"
@@ -41369,7 +41983,15 @@ msgid_plural ""
 "\n"
 "Approval covers deleting entries directly inside each listed folder. It does not cover their subfolders."
 msgstr[0] ""
+"\"%s\" pluginak karpeta honetako fitxategiak ezabatzeko baimena eskatzen du:\n"
+"%s\n"
+"\n"
+"Onarpenak zerrendatutako karpetaren barruan zuzenean sarrerak ezabatzea hartzen du. Ez ditu haren azpikarpetak hartzen."
 msgstr[1] ""
+"\"%s\" pluginak karpeta hauetako fitxategiak ezabatzeko baimena eskatzen du:\n"
+"%s\n"
+"\n"
+"Onarpenak zerrendatutako karpeta bakoitzaren barruan zuzenean sarrerak ezabatzea hartzen du. Ez ditu haien azpikarpetak hartzen."
 
 # AI Translated
 #, c-format, boost-format
@@ -41397,6 +42019,7 @@ msgstr ""
 "\n"
 "Onarpenak zerrendako ostalarietarako sare-konexio gordinak hartzen ditu barne. Ez ditu atakak mugatzen."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to run the following exact command line:\n"
@@ -41409,8 +42032,17 @@ msgid_plural ""
 "\n"
 "Approval is saved for each exact command line, including its arguments, and covers only that line. A different command line, including different arguments, asks again. The full command lines are shown and saved, so they may contain sensitive values."
 msgstr[0] ""
+"\"%s\" pluginak komando-lerro zehatz hau exekutatzeko baimena eskatzen du:\n"
+"%s\n"
+"\n"
+"Onarpena komando-lerro zehatz honetarako gordetzen da, argumentuak barne, eta hura soilik hartzen du. Beste komando-lerro batek, argumentu desberdinak dituenak barne, berriro galdetuko du. Komando-lerro osoa erakutsi eta gorde egiten da; beraz, balio sentikorrak izan ditzake."
 msgstr[1] ""
+"\"%s\" pluginak komando-lerro zehatz hauek exekutatzeko baimena eskatzen du:\n"
+"%s\n"
+"\n"
+"Onarpena komando-lerro zehatz bakoitzerako gordetzen da, argumentuak barne, eta lerro hori soilik hartzen du. Beste komando-lerro batek, argumentu desberdinak dituenak barne, berriro galdetuko du. Komando-lerro osoak erakutsi eta gorde egiten dira; beraz, balio sentikorrak izan ditzakete."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to run the following commands:\n"
@@ -41423,8 +42055,17 @@ msgid_plural ""
 "\n"
 "Approval covers the listed executables with any arguments. Each listed exact command line is saved with its arguments and covers only that command line. Exact command lines are shown and saved in full, so they may contain sensitive values. Approving a shell allows it to run any command."
 msgstr[0] ""
+"\"%s\" pluginak komando hauek exekutatzeko baimena eskatzen du:\n"
+"%s\n"
+"\n"
+"Onarpenak zerrendatutako exekutagarriak hartzen ditu, edozein argumenturekin. Zerrendatutako komando-lerro zehatz bat bere argumentuekin gordetzen da eta komando-lerro hori soilik hartzen du. Komando-lerro zehatzak osorik erakutsi eta gordetzen dira; beraz, balio sentikorrak izan ditzakete. Shell bat onartzeak edozein komando exekutatzea ahalbidetzen dio."
 msgstr[1] ""
+"\"%s\" pluginak komando hauek exekutatzeko baimena eskatzen du:\n"
+"%s\n"
+"\n"
+"Onarpenak zerrendatutako exekutagarriak hartzen ditu, edozein argumenturekin. Zerrendatutako komando-lerro zehatz bakoitza bere argumentuekin gordetzen da eta komando-lerro hori soilik hartzen du. Komando-lerro zehatzak osorik erakutsi eta gordetzen dira; beraz, balio sentikorrak izan ditzakete. Shell bat onartzeak edozein komando exekutatzea ahalbidetzen dio."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to run the following command:\n"
@@ -41437,13 +42078,23 @@ msgid_plural ""
 "\n"
 "Approval covers any arguments. Approving a shell allows it to run any command."
 msgstr[0] ""
+"\"%s\" pluginak komando hau exekutatzeko baimena eskatzen du:\n"
+"%s\n"
+"\n"
+"Onarpenak edozein argumentu hartzen du. Shell bat onartzeak edozein komando exekutatzea ahalbidetzen dio."
 msgstr[1] ""
+"\"%s\" pluginak komando hauek exekutatzeko baimena eskatzen du:\n"
+"%s\n"
+"\n"
+"Onarpenak edozein argumentu hartzen du. Shell bat onartzeak edozein komando exekutatzea ahalbidetzen dio."
 
 # AI Translated
 #, c-format, boost-format
 msgid "Plugin \"%s\" is requesting permission to create a thread."
 msgstr "\"%s\" plugina exekuzio-hari bat sortzeko baimena eskatzen ari da."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #. TRN %s is the plugin's name. "OrcaSlicer's tools" are the commands AI agents call (MCP tools).
 #, c-format, boost-format
 msgid ""
@@ -41451,10 +42102,11 @@ msgid ""
 "\n"
 "Allow it only for a plugin you trust."
 msgstr ""
-"Plugin \"%s\" asks to call APslicer's tools, as AI agents do. With them it can change your project, presets and files, run post-processing scripts and other programs, work in APslicer's window while you use it, and answer dialogs, permission requests included, so it can also give itself any other permission.\n"
+"\"%s\" pluginak APslicer-en tresnei deitzeko baimena eskatzen du, AA agenteek egiten duten bezala. Haiekin zure proiektua, aurrezarpenak eta fitxategiak alda ditzake, post-prozesatze scriptak eta beste programa batzuk exekuta ditzake, APslicer-en leihoan lan egin dezake zuk erabiltzen duzun bitartean, eta elkarrizketa-koadroei erantzun diezaieke, baimen-eskaerak barne; beraz, beste edozein baimen ere eman diezaioke bere buruari.\n"
 "\n"
-"Allow it only for a plugin you trust."
+"Baimendu hau fidagarria den plugin batentzat soilik."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to replace the running application with:\n"
@@ -41462,12 +42114,17 @@ msgid ""
 "\n"
 "Approval covers any arguments. Approving a shell allows it to run any command."
 msgstr ""
+"\"%s\" pluginak exekutatzen ari den aplikazioa honekin ordezteko baimena eskatzen du:\n"
+"%s\n"
+"\n"
+"Onarpenak edozein argumentu hartzen du. Shell bat onartzeak edozein komando exekutatzea ahalbidetzen dio."
 
 # AI Translated
 #, c-format, boost-format
 msgid "Plugin \"%s\" is requesting permission for the Python audit event \"%s\"."
 msgstr "\"%s\" pluginak baimena eskatzen du \"%s\" Python ikuskaritza-gertaerarako."
 
+# AI Translated
 #. TRN %1% is the path the plugin tried to create or delete; %2% is the folder saved as a
 #. grant if the user approves.
 #, boost-format
@@ -41475,7 +42132,10 @@ msgid ""
 "Target: %1%\n"
 "Saved folder: %2%"
 msgstr ""
+"Helburua: %1%\n"
+"Gordetako karpeta: %2%"
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to create the following entry:\n"
@@ -41488,8 +42148,17 @@ msgid_plural ""
 "\n"
 "If you approve, the folder shown with each target is saved as a grant for future operations. Each grant covers creating entries directly inside its folder. It does not cover the subfolders inside that folder."
 msgstr[0] ""
+"\"%1%\" pluginak sarrera hau sortzeko baimena eskatzen du:\n"
+"%2%\n"
+"\n"
+"Onartzen baduzu, helburu honekin erakutsitako karpeta etorkizuneko eragiketetarako baimen gisa gordeko da. Baimenak karpeta horren barruan zuzenean sarrerak sortzea hartzen du. Ez ditu karpeta horren barruko azpikarpetak hartzen."
 msgstr[1] ""
+"\"%1%\" pluginak sarrera hauek sortzeko baimena eskatzen du:\n"
+"%2%\n"
+"\n"
+"Onartzen baduzu, helburu bakoitzarekin erakutsitako karpeta etorkizuneko eragiketetarako baimen gisa gordeko da. Baimen bakoitzak bere karpetaren barruan zuzenean sarrerak sortzea hartzen du. Ez ditu karpeta horren barruko azpikarpetak hartzen."
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to delete the following entry:\n"
@@ -41502,7 +42171,15 @@ msgid_plural ""
 "\n"
 "If you approve, the folder shown with each target is saved as a grant for future operations. Each grant covers deleting entries directly inside its folder. It does not cover the subfolders inside that folder."
 msgstr[0] ""
+"\"%1%\" pluginak sarrera hau ezabatzeko baimena eskatzen du:\n"
+"%2%\n"
+"\n"
+"Onartzen baduzu, helburu honekin erakutsitako karpeta etorkizuneko eragiketetarako baimen gisa gordeko da. Baimenak karpeta horren barruan zuzenean sarrerak ezabatzea hartzen du. Ez ditu karpeta horren barruko azpikarpetak hartzen."
 msgstr[1] ""
+"\"%1%\" pluginak sarrera hauek ezabatzeko baimena eskatzen du:\n"
+"%2%\n"
+"\n"
+"Onartzen baduzu, helburu bakoitzarekin erakutsitako karpeta etorkizuneko eragiketetarako baimen gisa gordeko da. Baimen bakoitzak bere karpetaren barruan zuzenean sarrerak ezabatzea hartzen du. Ez ditu karpeta horren barruko azpikarpetak hartzen."
 
 # AI Translated
 msgid "Plugin permission request"
@@ -41512,6 +42189,7 @@ msgstr "Pluginaren baimen-eskaera"
 msgid "Plugin permissions"
 msgstr "Pluginaren baimenak"
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to recursively delete the following folder:\n"
@@ -41519,7 +42197,12 @@ msgid ""
 "\n"
 "This target is a filesystem, drive, or network share root. Approval covers that entire filesystem, drive, or network share, and applies to the next matching attempt within one minute after you approve. The current attempt has already been denied. It is not saved as a permission and cannot be reused for another operation. Protected paths stay blocked."
 msgstr ""
+"\"%1%\" pluginak karpeta hau errekurtsiboki ezabatzeko baimena eskatzen du:\n"
+"%2%\n"
+"\n"
+"Helburu hau fitxategi-sistema, unitate edo sareko partekatze baten erroa da. Onarpenak fitxategi-sistema, unitate edo sareko partekatze osoa hartzen du, eta onartu eta minutu batean bat datorren hurrengo saiakerari aplikatzen zaio. Uneko saiakera ukatu da jada. Ez da baimen gisa gordetzen eta ezin da beste eragiketa baterako berrerabili. Bide babestuak blokeatuta geratzen dira."
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to recursively delete the following folder:\n"
@@ -41527,7 +42210,12 @@ msgid ""
 "\n"
 "This target is a filesystem, drive, or network share root. Approval covers that entire filesystem, drive, or network share while this operation runs. It is not saved as a permission and cannot be reused for another operation. Protected paths stay blocked."
 msgstr ""
+"\"%1%\" pluginak karpeta hau errekurtsiboki ezabatzeko baimena eskatzen du:\n"
+"%2%\n"
+"\n"
+"Helburu hau fitxategi-sistema, unitate edo sareko partekatze baten erroa da. Onarpenak fitxategi-sistema, unitate edo sareko partekatze osoa hartzen du eragiketa hau exekutatzen ari den bitartean. Ez da baimen gisa gordetzen eta ezin da beste eragiketa baterako berrerabili. Bide babestuak blokeatuta geratzen dira."
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to recursively delete the following folder:\n"
@@ -41535,7 +42223,12 @@ msgid ""
 "\n"
 "Approval covers deleting the entries in this folder and everything inside it, and applies to the next matching attempt within one minute after you approve. The current attempt has already been denied. It is not saved as a permission and cannot be reused for another operation. Protected paths stay blocked."
 msgstr ""
+"\"%1%\" pluginak karpeta hau errekurtsiboki ezabatzeko baimena eskatzen du:\n"
+"%2%\n"
+"\n"
+"Onarpenak karpeta honetako sarrerak eta haren barruko guztia ezabatzea hartzen du, eta onartu eta minutu batean bat datorren hurrengo saiakerari aplikatzen zaio. Uneko saiakera ukatu da jada. Ez da baimen gisa gordetzen eta ezin da beste eragiketa baterako berrerabili. Bide babestuak blokeatuta geratzen dira."
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to recursively delete the following folder:\n"
@@ -41543,6 +42236,10 @@ msgid ""
 "\n"
 "Approval covers deleting the entries in this folder and everything inside it while this operation runs. It is not saved as a permission and cannot be reused for another operation. Protected paths stay blocked."
 msgstr ""
+"\"%1%\" pluginak karpeta hau errekurtsiboki ezabatzeko baimena eskatzen du:\n"
+"%2%\n"
+"\n"
+"Onarpenak karpeta honetako sarrerak eta haren barruko guztia ezabatzea hartzen du eragiketa hau exekutatzen ari den bitartean. Ez da baimen gisa gordetzen eta ezin da beste eragiketa baterako berrerabili. Bide babestuak blokeatuta geratzen dira."
 
 # AI Translated
 msgid "The preset stores invalid plugin capability configuration JSON."
@@ -41588,8 +42285,9 @@ msgstr "Xerratze-kanalizazioa"
 msgid "Resource Texture"
 msgstr "Baliabide-testura"
 
+# AI Translated
 msgid "Resource Printer Asset"
-msgstr ""
+msgstr "Inprimagailu-baliabidea"
 
 # AI Translated
 msgid "The plugin's configuration UI was empty. Showing the default editor."
@@ -41757,20 +42455,25 @@ msgstr "Baliabide-testuren direktorioa pluginaren karpetatik kanpo dago"
 msgid "Resource texture directory could not be read"
 msgstr "Ezin izan da baliabide-testuren direktorioa irakurri"
 
+# AI Translated
 msgid "Printer asset directory is not set"
-msgstr ""
+msgstr "Inprimagailu-baliabideen direktorioa ez dago ezarrita"
 
+# AI Translated
 msgid "Printer asset directory could not be resolved"
-msgstr ""
+msgstr "Ezin izan da inprimagailu-baliabideen direktorioa ebatzi"
 
+# AI Translated
 msgid "Printer asset path is not a directory"
-msgstr ""
+msgstr "Inprimagailu-baliabideen bidea ez da direktorio bat"
 
+# AI Translated
 msgid "Printer asset directory is outside the plugin folder"
-msgstr ""
+msgstr "Inprimagailu-baliabideen direktorioa pluginaren karpetatik kanpo dago"
 
+# AI Translated
 msgid "Printer asset directory could not be read"
-msgstr ""
+msgstr "Ezin izan da inprimagailu-baliabideen direktorioa irakurri"
 
 # AI Translated
 #. TRN %1% is the system error message.
@@ -41809,10 +42512,11 @@ msgstr "Python interpretatzailea ez dago hasieratuta: %1%"
 msgid "Plugin manifest is invalid: %1%"
 msgstr "Pluginaren manifestua baliogabea da: %1%"
 
+# AI Translated
 #. TRN %1% is the uv/installation error detail.
 #, boost-format
 msgid "Failed to install plugin wheel: %1%"
-msgstr ""
+msgstr "Ezin izan da pluginaren wheel-a instalatu: %1%"
 
 # AI Translated
 #, boost-format
@@ -41874,12 +42578,15 @@ msgstr "Hodeiko pluginaren UUIDa ez da identifikatzaile baliozko bat: %1%"
 msgid "Failed to create plugin directory %1%: %2%"
 msgstr "Ezin izan da pluginaren direktorioa sortu %1%: %2%"
 
+# AI Translated
 #. TRN %1% is the name of a TOML table, %2% an example of the comment block that holds it.
 #, boost-format
 msgid ""
 "The plugin has no name. Its PEP 723 block needs a %1% table with a name, as in:\n"
 "%2%"
 msgstr ""
+"Pluginak ez du izenik. Bere PEP 723 blokeak izen bat duen %1% taula bat behar du, adibidez:\n"
+"%2%"
 
 # AI Translated
 #. TRN %1% is a folder path, %2% the system error message.
@@ -41918,8 +42625,9 @@ msgstr "Pluginaren gako bikoiztua aurkitu da: %1%"
 msgid "Plugin load is still in progress"
 msgstr "Pluginaren karga oraindik abian da"
 
+# AI Translated
 msgid "Plugin update is in progress."
-msgstr ""
+msgstr "Plugina eguneratzen ari da."
 
 # AI Translated
 #, boost-format
@@ -41945,8 +42653,9 @@ msgstr "Pluginaren kargak ustekabeko hutsegitea izan du"
 msgid "Plugin manifest not found: %1%"
 msgstr "Ez da pluginaren manifestua aurkitu: %1%"
 
+# AI Translated
 msgid "Plugin discovery is still running"
-msgstr ""
+msgstr "Pluginen bilaketa martxan dago oraindik"
 
 # AI Translated
 msgid "Failed to fetch plugins from the cloud. See logs for details."
@@ -41972,38 +42681,45 @@ msgstr "Ezin izan da hodeiko plugina deskargatu."
 msgid "Only cloud plugins can be updated."
 msgstr "Hodeiko pluginak bakarrik eguneratu daitezke."
 
+# AI Translated
 msgid "A plugin update is already in progress."
-msgstr ""
+msgstr "Plugin-eguneratze bat martxan dago jada."
 
 # AI Translated
 msgid "No update is available for this plugin."
 msgstr "Ez dago eguneratzerik plugin honetarako."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Sign in to OrcaCloud to update this plugin."
-msgstr "Sign in to Cloud to update this plugin."
+msgstr "Hasi saioa Cloud-en plugin hau eguneratzeko."
 
 # AI Translated
 #, boost-format
 msgid "Failed to read plugin install state: %1%"
 msgstr "Ezin izan da pluginaren instalazio-egoera irakurri: %1%"
 
+# AI Translated
 msgid "The cloud account changed while the plugin was updating. Please try again."
-msgstr ""
+msgstr "Hodeiko kontua aldatu egin da plugina eguneratzen ari zen bitartean. Saiatu berriro."
 
 # AI Translated
 msgid "Refusing to delete a plugin outside the known plugin directories."
 msgstr "Ez da onartzen ezagutzen diren plugin-direktorioetatik kanpoko plugin bat ezabatzea."
 
+# AI Translated
 #, boost-format
 msgid "The previous version also failed to reload: %1%"
-msgstr ""
+msgstr "Aurreko bertsioa birkargatzeak ere huts egin du: %1%"
 
+# AI Translated
 msgid "The previous plugin files could not be restored."
-msgstr ""
+msgstr "Ezin izan dira pluginaren aurreko fitxategiak leheneratu."
 
+# AI Translated
 #, boost-format
 msgid "Updated the plugin, but failed to reload it: %1%"
-msgstr ""
+msgstr "Plugina eguneratu da, baina ezin izan da birkargatu: %1%"
 
 # AI Translated
 msgid "Refusing to update a plugin outside the known plugin directories."
@@ -42475,242 +43191,316 @@ msgstr "Estimatutako denbora:"
 msgid "Remaining time:"
 msgstr "Geratzen den denbora:"
 
+# AI Translated
 msgid "Suggestions"
-msgstr ""
+msgstr "Iradokizunak"
 
+# AI Translated
 #. TRN Read by a screen reader for the line numbers beside the code editor.
 msgid "Line numbers. Press Enter to use the fold buttons with the arrow keys, and Escape to leave them."
-msgstr ""
+msgstr "Lerro-zenbakiak. Sakatu Sartu tolesteko botoiak gezi-teklekin erabiltzeko, eta Ihes haietatik irteteko."
 
+# AI Translated
 msgid "Line numbers"
-msgstr ""
+msgstr "Lerro-zenbakiak"
 
+# AI Translated
 #. TRN Read by a screen reader for the code editor's text.
 msgid "Code. Press Enter to start editing, and Escape to leave the editor."
-msgstr ""
+msgstr "Kodea. Sakatu Sartu editatzen hasteko, eta Ihes editoretik irteteko."
 
+# AI Translated
 msgid "Code editor"
-msgstr ""
+msgstr "Kode-editorea"
 
+# AI Translated
 #. TRN Shown when a person types in the code editor while a script runs.
 msgid "You can edit once the run ends."
-msgstr ""
+msgstr "Exekuzioa amaitzean editatu ahal izango duzu."
 
+# AI Translated
 #. TRN The two %s are line numbers.
 #, c-format, boost-format
 msgid "Unfold lines %s to %s"
-msgstr ""
+msgstr "Zabaldu %s-%s lerroak"
 
+# AI Translated
 #. TRN A button beside the code editor's line numbers that shows lines it hid.
 msgctxt "Code editor"
 msgid "Unfold"
-msgstr ""
+msgstr "Zabaldu"
 
+# AI Translated
 #. TRN %s is a line number.
 #, c-format, boost-format
 msgid "Fold the lines from line %s"
-msgstr ""
+msgstr "Tolestu lerroak %s. lerrotik aurrera"
 
+# AI Translated
 #. TRN A button beside the code editor's line numbers that hides the lines of a block.
 msgctxt "Code editor"
 msgid "Fold"
-msgstr ""
+msgstr "Tolestu"
 
+# AI Translated
 #. TRN The two %s are line numbers.
 #, c-format, boost-format
 msgid "Fold or unfold lines %s to %s"
-msgstr ""
+msgstr "Tolestu edo zabaldu %s-%s lerroak"
 
+# AI Translated
 msgid "Find all"
-msgstr ""
+msgstr "Bilatu guztiak"
 
+# AI Translated
 msgid "Search for"
-msgstr ""
+msgstr "Bilatu"
 
+# AI Translated
 msgid "Replace all"
-msgstr ""
+msgstr "Ordeztu guztiak"
 
+# AI Translated
 #. TRN A button of the code editor's search box that replaces the next match.
 msgctxt "Code editor"
 msgid "Replace"
-msgstr ""
+msgstr "Ordeztu"
 
+# AI Translated
 msgid "Replace with"
-msgstr ""
+msgstr "Ordeztu honekin"
 
+# AI Translated
 #. TRN The code editor's search box: the first %s is the match the cursor is on, the second how many there are.
 #, c-format, boost-format
 msgid "%s of %s"
-msgstr ""
+msgstr "%s / %s"
 
+# AI Translated
 msgid "Search in the selection"
-msgstr ""
+msgstr "Bilatu hautapenean"
 
+# AI Translated
 msgid "Use a regular expression"
-msgstr ""
+msgstr "Erabili adierazpen erregular bat"
 
+# AI Translated
 #. TRN Shows or hides the replace field of the code editor's search box.
 msgid "Show or hide Replace"
-msgstr ""
+msgstr "Erakutsi edo ezkutatu Ordeztu"
 
+# AI Translated
 msgid "Match whole words"
-msgstr ""
+msgstr "Hitz osoak"
 
+# AI Translated
 #. TRN Read by a screen reader as the cursor moves in the code editor; %s is a line number.
 #, c-format, boost-format
 msgid "Cursor on line %s"
-msgstr ""
+msgstr "Kurtsorea %s. lerroan"
 
+# AI Translated
 msgid "Model downloaded"
-msgstr ""
+msgstr "Modeloa deskargatuta"
 
+# AI Translated
 #, boost-format
 msgid "\"%1%\" is ready. What do you want to do?"
-msgstr ""
+msgstr "\"%1%\" prest dago. Zer egin nahi duzu?"
 
+# AI Translated
 msgid "Open in APslicer"
-msgstr ""
+msgstr "Ireki APslicer-en"
 
+# AI Translated
 msgid "Save on my PC"
-msgstr ""
+msgstr "Gorde nire ordenagailuan"
 
+# AI Translated
 msgid "Remember my choice (can be changed at the top of the Models tab)"
-msgstr ""
+msgstr "Gogoratu nire aukera (Modeloak fitxaren goialdean alda daiteke)"
 
+# AI Translated
 msgid "After a download:"
-msgstr ""
+msgstr "Deskarga baten ondoren:"
 
+# AI Translated
 msgid "Ask me"
-msgstr ""
+msgstr "Galdetu niri"
 
+# AI Translated
 msgid "Save the model"
-msgstr ""
+msgstr "Gorde modeloa"
 
+# AI Translated
 #, boost-format
 msgid "Could not save the file: %1%"
-msgstr ""
+msgstr "Ezin izan da fitxategia gorde: %1%"
 
+# AI Translated
 #, boost-format
 msgid "Delete the printer \"%1%\" from your list?"
-msgstr ""
+msgstr "\"%1%\" inprimagailua zure zerrendatik ezabatu nahi duzu?"
 
+# AI Translated
 msgid "This is your only printer. Add the new one first, then you can delete this one."
-msgstr ""
+msgstr "Hau da zure inprimagailu bakarra. Gehitu lehenik berria, eta gero hau ezabatu ahal izango duzu."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: the quoted control changed to the + Add button
 #, boost-format
 msgid ""
 "Delete the printer \"%1%\" from your list?\n"
-"You can add it back at any time with \"Add or remove printers\"."
+"You can add it back at any time with the \"+ Add\" button."
 msgstr ""
+"\"%1%\" inprimagailua zure zerrendatik ezabatu nahi duzu?\n"
+"Edozein unetan gehi dezakezu berriro \"+ Gehitu\" botoiarekin."
 
+# AI Translated
 msgid "Supports:"
-msgstr ""
+msgstr "Euskarriak:"
 
+# AI Translated
 msgid "Support on build plate only"
-msgstr ""
+msgstr "Euskarriak plakan bakarrik"
 
+# AI Translated
 msgid "Infill:"
-msgstr ""
+msgstr "Betegarria:"
 
+# AI Translated
 msgid "Tell APslicer what you changed on your printer. The settings adapt and are saved as a new printer, the original one is kept."
-msgstr ""
+msgstr "Esan APslicer-i zer aldatu duzun zure inprimagailuan. Ezarpenak egokitu eta inprimagailu berri gisa gordetzen dira; jatorrizkoa mantendu egiten da."
 
+# AI Translated
 #, boost-format
 msgid "Step %1% of %2%"
-msgstr ""
+msgstr "%1%. urratsa (guztira %2%)"
 
+# AI Translated
 msgid "Nothing changed: choose at least one modification, or press Cancel."
-msgstr ""
+msgstr "Ez da ezer aldatu: aukeratu gutxienez aldaketa bat, edo sakatu Utzi."
 
+# AI Translated
 msgid "Direct drive: retraction 0.8 mm at 40 mm/s."
-msgstr ""
+msgstr "Trakzio zuzeneko transmisioa: 0,8 mm-ko atzera-egitea 40 mm/s-an."
 
+# AI Translated
 msgid "Bowden: retraction 5 mm at 45 mm/s."
-msgstr ""
+msgstr "Bowden: 5 mm-ko atzera-egitea 45 mm/s-an."
 
+# AI Translated
 msgid "Hotend noted in the printer's notes."
-msgstr ""
+msgstr "Hotend-a inprimagailuaren oharretan idatzi da."
 
+# AI Translated
 msgid "Firmware changed."
-msgstr ""
+msgstr "Firmwarea aldatu da."
 
+# AI Translated
 msgid "Firmware not recognised: kept as it is, noted in the printer's notes."
-msgstr ""
+msgstr "Firmwarea ez da ezagutu: dagoen bezala utzi da, eta inprimagailuaren oharretan idatzi da."
 
+# AI Translated
 msgid "Universal Klipper start and end G-code (no macro needed)."
-msgstr ""
+msgstr "Klipper-erako hasierako eta amaierako G-code unibertsala (ez da makrorik behar)."
 
+# AI Translated
 #, boost-format
 msgid "Start macro renamed to %1%, end macro to %2%."
-msgstr ""
+msgstr "Hasierako makroa %1% izenarekin berrizendatu da, eta amaierakoa %2% izenarekin."
 
+# AI Translated
 msgid "Frame and motion noted in the printer's notes (speeds unchanged)."
-msgstr ""
+msgstr "Egitura eta mugimendua inprimagailuaren oharretan idatzi dira (abiadurak aldatu gabe)."
 
+# AI Translated
 msgid "Automatic levelling added after homing."
-msgstr ""
+msgstr "Berdintze automatikoa gehitu da jatorrira eraman ondoren."
 
+# AI Translated
 #, boost-format
 msgid "Nozzle %1% mm: layer heights from %2% to %3% mm."
-msgstr ""
+msgstr "%1% mm-ko pita: geruza-altuerak %2% eta %3% mm artean."
 
+# AI Translated
 msgid "Universal start and end G-code (no macro needed)."
-msgstr ""
+msgstr "Hasierako eta amaierako G-code unibertsala (ez da makrorik behar)."
 
+# AI Translated
 msgid "Universal start and end G-code"
-msgstr ""
+msgstr "Hasierako eta amaierako G-code unibertsala"
 
+# AI Translated
 msgid "Paste your own start and end G-code in Printer settings > Machine G-code."
-msgstr ""
+msgstr "Itsatsi zure hasierako eta amaierako G-codea Inprimagailuaren ezarpenak > Makinaren G-codea atalean."
 
+# AI Translated
 msgid "Own start and end G-code (to paste in Printer settings)"
-msgstr ""
+msgstr "Hasierako eta amaierako G-code propioa (Inprimagailuaren ezarpenetan itsasteko)"
 
+# AI Translated
 msgid "Your notes are saved with the printer."
-msgstr ""
+msgstr "Zure oharrak inprimagailuarekin batera gordetzen dira."
 
+# AI Translated
 #, boost-format
 msgid "Saved as \"%1%\"."
-msgstr ""
+msgstr "\"%1%\" izenarekin gorde da."
 
+# AI Translated
 msgid "Choose what this button does: print, send or export"
-msgstr ""
+msgstr "Aukeratu botoi honek zer egiten duen: inprimatu, bidali edo esportatu"
 
+# AI Translated
 msgid "Choose what to slice: this plate or all plates"
-msgstr ""
+msgstr "Aukeratu zer xerratu: plaka hau edo plaka guztiak"
 
+# AI Translated
 msgid "Dark grey"
-msgstr ""
+msgstr "Gris iluna"
 
+# AI Translated
 msgid "Grey"
-msgstr ""
+msgstr "Grisa"
 
+# AI Translated
 msgid ""
 "The text colour and the background colour are too close: the text will be hard or impossible to read.\n"
 "\n"
 "Apply anyway?"
 msgstr ""
+"Testuaren kolorea eta atzeko planoaren kolorea oso antzekoak dira: testua irakurtzen zaila edo ezinezkoa izango da.\n"
+"\n"
+"Aplikatu hala ere?"
 
+# AI Translated
 msgid "Colours hard to read"
-msgstr ""
+msgstr "Irakurtzen zailak diren koloreak"
 
+# AI Translated
 msgid "Other…"
-msgstr ""
+msgstr "Bestelakoa…"
 
+# AI Translated
 msgid "Search a printer"
-msgstr ""
+msgstr "Bilatu inprimagailu bat"
 
+# AI Translated
 msgid "Edit printer settings"
-msgstr ""
+msgstr "Editatu inprimagailuaren ezarpenak"
 
+# AI Translated
 msgid "Drag to resize the window"
-msgstr ""
+msgstr "Arrastatu leihoaren tamaina aldatzeko"
 
+# AI Translated
 msgid "Drag to change the height of this field"
-msgstr ""
+msgstr "Arrastatu eremu honen altuera aldatzeko"
 
+# AI Translated
 msgid "Drag to change the width of this field"
-msgstr ""
+msgstr "Arrastatu eremu honen zabalera aldatzeko"
 
 #: resources/data/hints.ini: [hint:Precise wall]
 msgid ""

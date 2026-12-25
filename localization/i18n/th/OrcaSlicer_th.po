@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 09:49+0100\n"
+"POT-Creation-Date: 2026-12-25 14:42+0100\n"
 "PO-Revision-Date: 2026-06-19 13:40+0700\n"
 "Last-Translator: Icezaza\n"
 "Language-Team: Thai\n"
@@ -4939,7 +4939,7 @@ msgstr "เพลตปัจจุบัน"
 
 # AI Translated
 msgid "All plates"
-msgstr "ทุกแผ่น"
+msgstr "ทุกเพลต"
 
 # AI Translated
 #. TRN %1% is a plate number, counted from 1.
@@ -5102,8 +5102,10 @@ msgstr "สคริปต์ถูกหยุดแล้ว"
 msgid "The script ran out of time."
 msgstr "สคริปต์ทำงานเกินเวลาที่กำหนด"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Python is not available in this OrcaSlicer."
-msgstr "Python is not available in this APslicer."
+msgstr "Python ใช้งานไม่ได้ใน APslicer นี้"
 
 # AI Translated
 msgid "The script could not run."
@@ -5163,9 +5165,11 @@ msgstr "ไฟล์รีเพลย์"
 msgid "Write a replay here, or open one."
 msgstr "เขียนรีเพลย์ที่นี่ หรือเปิดไฟล์รีเพลย์"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #. TRN The first comment line a new replay starts with. MCP is the protocol AI agents use to drive OrcaSlicer.
 msgid "A replay file runs OrcaSlicer's tools in order, the way an AI agent does through MCP."
-msgstr "A replay file runs APslicer's tools in order, the way an AI agent does through MCP."
+msgstr "ไฟล์รีเพลย์จะเรียกใช้เครื่องมือของ APslicer ตามลำดับ แบบเดียวกับที่เอเจนต์ AI ทำผ่าน MCP"
 
 # AI Translated
 #. TRN A comment line a new replay starts with. "tool", "args" and "expect" are the file's keys and stay in English.
@@ -5246,11 +5250,15 @@ msgstr "กำลังเรียกใช้ขั้นตอนที่ %s
 msgid "Running step %s of %s"
 msgstr "กำลังเรียกใช้ขั้นตอนที่ %s จาก %s"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Don't use OrcaSlicer until the replay finishes."
-msgstr "Don't use APslicer until the replay finishes."
+msgstr "อย่าใช้ APslicer จนกว่ารีเพลย์จะเสร็จ"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "OrcaSlicer is still starting…"
-msgstr "APslicer is still starting…"
+msgstr "APslicer ยังเริ่มทำงานไม่เสร็จ…"
 
 # AI Translated
 msgid "Open a replay file"
@@ -5313,13 +5321,17 @@ msgstr ""
 msgid "Don't save"
 msgstr "ไม่บันทึก"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Replays can't run while OrcaSlicer is starting or closing."
-msgstr "Replays can't run while APslicer is starting or closing."
+msgstr "ไม่สามารถเรียกใช้รีเพลย์ได้ขณะที่ APslicer กำลังเริ่มหรือปิด"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #. TRN %1% is a step number, %2% the name of the tool the replay asks for.
 #, boost-format
 msgid "Step %1% uses a tool this version of OrcaSlicer doesn't have: %2%"
-msgstr "Step %1% uses a tool this version of APslicer doesn't have: %2%"
+msgstr "ขั้นตอนที่ %1% ใช้เครื่องมือที่ APslicer เวอร์ชันนี้ไม่มี: %2%"
 
 # AI Translated
 #, boost-format
@@ -6288,11 +6300,15 @@ msgstr "เลือกไฟล์ที่จะนำเข้าพื้น
 msgid "Choose an STL file to import bed model from:"
 msgstr "เลือกไฟล์ STL ที่จะนำเข้าแบบจำลองฐานพิมพ์จาก:"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "No installed printer asset pack has a bed model (.stl). Subscribe to a Resource printer assets plugin on Orca Cloud first."
-msgstr "No installed printer asset pack has a bed model (.stl). Subscribe to a Resource printer assets plugin on Cloud first."
+msgstr "ไม่มีแพ็กแอสเซ็ตเครื่องพิมพ์ที่ติดตั้งซึ่งมีโมเดลฐานพิมพ์ (.stl) สมัครใช้งานปลั๊กอินแอสเซ็ตเครื่องพิมพ์แบบทรัพยากรบน Cloud ก่อน"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "No installed printer asset pack has a bed texture (.png or .svg). Subscribe to a Resource printer assets plugin on Orca Cloud first."
-msgstr "No installed printer asset pack has a bed texture (.png or .svg). Subscribe to a Resource printer assets plugin on Cloud first."
+msgstr "ไม่มีแพ็กแอสเซ็ตเครื่องพิมพ์ที่ติดตั้งซึ่งมีพื้นผิวฐานพิมพ์ (.png หรือ .svg) สมัครใช้งานปลั๊กอินแอสเซ็ตเครื่องพิมพ์แบบทรัพยากรบน Cloud ก่อน"
 
 # AI Translated
 msgid "From asset pack"
@@ -10092,9 +10108,11 @@ msgstr "สคริปต์ Python ต้องผ่านการตรว�
 msgid "Run Python scripts unrestricted"
 msgstr "เรียกใช้สคริปต์ Python แบบไม่จำกัดสิทธิ์"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #. TRN Python scripts window. --unrestricted-scripts is a command line option: keep it as it is.
 msgid "OrcaSlicer was started with --unrestricted-scripts, so scripts run unrestricted until it closes, whatever this setting says."
-msgstr "APslicer was started with --unrestricted-scripts, so scripts run unrestricted until it closes, whatever this setting says."
+msgstr "APslicer เริ่มทำงานด้วย --unrestricted-scripts สคริปต์จึงทำงานแบบไม่จำกัดสิทธิ์จนกว่าจะปิด ไม่ว่าการตั้งค่านี้จะเป็นอย่างไร"
 
 # AI Translated
 msgid "Small file"
@@ -10236,9 +10254,11 @@ msgstr "กำลังบันทึก คลิกเพื่อหยุ�
 msgid "List the objects"
 msgstr "แสดงรายการวัตถุ"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #. TRN A comment line of a new script in the Run Script panel. orca.host is the name of OrcaSlicer's Python API.
 msgid "Run Script runs Python with OrcaSlicer's tools and the orca.host API."
-msgstr "Run Script runs Python with APslicer's tools and the orca.host API."
+msgstr "เรียกใช้สคริปต์ จะรัน Python ด้วยเครื่องมือของ APslicer และ API orca.host"
 
 # AI Translated
 #. TRN A comment line of a new script. %1% is the cell marker "# %%", written as is; %2% and %3% are keys, such as
@@ -10346,8 +10366,10 @@ msgstr "กำลังเรียกใช้เซลล์ %s จาก %s"
 msgid "Running the file"
 msgstr "กำลังเรียกใช้ไฟล์"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Don't use OrcaSlicer until the script finishes."
-msgstr "Don't use APslicer until the script finishes."
+msgstr "อย่าใช้ APslicer จนกว่าสคริปต์จะเสร็จ"
 
 # AI Translated
 #. TRN The heading of the console's block for a cell; %s is its number.
@@ -10489,10 +10511,12 @@ msgstr "เปิดสคริปต์ หรือเริ่มสคร�
 msgid "Start a script"
 msgstr "เริ่มสคริปต์"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #. TRN %s is the cell marker "# %%", written as is. orca.host is the name of OrcaSlicer's Python API.
 #, c-format, boost-format
 msgid "A Python script runs inside OrcaSlicer and can call every tool an AI agent can, plus the whole orca.host API. Split it into cells with %s and try one cell at a time."
-msgstr "A Python script runs inside APslicer and can call every tool an AI agent can, plus the whole orca.host API. Split it into cells with %s and try one cell at a time."
+msgstr "สคริปต์ Python ทำงานภายใน APslicer และเรียกใช้ได้ทุกเครื่องมือที่เอเจนต์ AI ใช้ได้ รวมถึง API orca.host ทั้งหมด แบ่งเป็นเซลล์ด้วย %s แล้วลองทีละเซลล์"
 
 # AI Translated
 #. TRN A line in the console of the Run Script panel, where Run all started a new session.
@@ -10536,8 +10560,10 @@ msgstr "ไม่สามารถบันทึก %1% ด้วยการ�
 msgid "%1% can't be read as Python source: %2%"
 msgstr "ไม่สามารถอ่าน %1% เป็นซอร์ส Python ได้: %2%"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Scripts can't run while OrcaSlicer is starting or closing."
-msgstr "Scripts can't run while APslicer is starting or closing."
+msgstr "ไม่สามารถเรียกใช้สคริปต์ได้ขณะที่ APslicer กำลังเริ่มหรือปิด"
 
 msgid "The device cannot handle more conversations. Please retry later."
 msgstr "อุปกรณ์ไม่สามารถรองรับการสนทนาเพิ่มเติมได้ โปรดลองอีกครั้งในภายหลัง"
@@ -12216,10 +12242,12 @@ msgstr "โหลดปลั๊กอินใหม่แล้ว แต่�
 msgid "Language"
 msgstr "ภาษา"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: changing the language restarts OrcaSlicer."
-msgstr "%1%: changing the language restarts APslicer."
+msgstr "%1%: การเปลี่ยนภาษาจะรีสตาร์ท APslicer"
 
 msgid "Units"
 msgstr "หน่วย"
@@ -12301,7 +12329,7 @@ msgstr "ด้านล่าง"
 
 # AI Translated
 msgid "Where the bar with Prepare, Preview, Device… is shown."
-msgstr "ตำแหน่งที่แสดงแถบซึ่งมี เตรียม พรีวิว อุปกรณ์…"
+msgstr "ตำแหน่งที่แสดงแถบซึ่งมี เตรียมพิมพ์ พรีวิว อุปกรณ์…"
 
 msgid "Use window buttons on left side"
 msgstr "ใช้ปุ่มหน้าต่างทางด้านซ้าย"
@@ -12869,44 +12897,57 @@ msgstr "ลากเมาส์ขวา"
 msgid "Set the action that dragging the right mouse button should perform."
 msgstr "ตั้งค่าการดำเนินการที่ควรดำเนินการด้วยการลากปุ่มเมาส์ขวา"
 
+# AI Translated
 msgid "Colours"
-msgstr ""
+msgstr "สี"
 
+# AI Translated
 msgid "Main colour"
-msgstr ""
+msgstr "สีหลัก"
 
+# AI Translated
 msgid "Colour of the buttons, highlights and icons, for example #E8590C (orange), #7C3AED (purple) or #16A34A (green). Leave empty for the default colour."
-msgstr ""
+msgstr "สีของปุ่ม ไฮไลต์ และไอคอน เช่น #E8590C (ส้ม), #7C3AED (ม่วง) หรือ #16A34A (เขียว) เว้นว่างไว้เพื่อใช้สีเริ่มต้น"
 
+# AI Translated
 msgid "Plate colour"
-msgstr ""
+msgstr "สีเพลต"
 
+# AI Translated
 msgid "Colour of the print plate in the 3D view, for example #3A3A3A. Leave empty for the default colour."
-msgstr ""
+msgstr "สีของเพลตพิมพ์ในมุมมอง 3 มิติ เช่น #3A3A3A เว้นว่างไว้เพื่อใช้สีเริ่มต้น"
 
+# AI Translated
 msgid "Text colour"
-msgstr ""
+msgstr "สีข้อความ"
 
+# AI Translated
 msgid "Colour of the text in the windows and panels, for example #1E1E1E. Leave empty for the default colour."
-msgstr ""
+msgstr "สีของข้อความในหน้าต่างและแผง เช่น #1E1E1E เว้นว่างไว้เพื่อใช้สีเริ่มต้น"
 
+# AI Translated
 msgid "Background colour"
-msgstr ""
+msgstr "สีพื้นหลัง"
 
+# AI Translated
 msgid "Colour of the background of the windows and panels, for example #FAF7F2. Leave empty for the default colour."
-msgstr ""
+msgstr "สีพื้นหลังของหน้าต่างและแผง เช่น #FAF7F2 เว้นว่างไว้เพื่อใช้สีเริ่มต้น"
 
+# AI Translated
 msgid "Background around the plate"
-msgstr ""
+msgstr "พื้นหลังรอบเพลต"
 
+# AI Translated
 msgid "Colour of the 3D view around the plate. Leave empty to follow the background colour."
-msgstr ""
+msgstr "สีของมุมมอง 3 มิติรอบเพลต เว้นว่างไว้เพื่อใช้ตามสีพื้นหลัง"
 
+# AI Translated
 msgid "Plate takes the colour of the first filament"
-msgstr ""
+msgstr "เพลตใช้สีของเส้นพลาสติกเส้นแรก"
 
+# AI Translated
 msgid "The plate in the 3D view takes the colour of the first filament. Useful with multicolour printers."
-msgstr ""
+msgstr "เพลตในมุมมอง 3 มิติจะใช้สีของเส้นพลาสติกเส้นแรก มีประโยชน์กับเครื่องพิมพ์หลายสี"
 
 msgid "General"
 msgstr "ทั่วไป"
@@ -12992,11 +13033,13 @@ msgstr ""
 "ไฮไลต์เส้นทางเครื่องมือในพรีวิวให้เป็นพลาสติกมันเงาในมุมมองสมจริง\n"
 "เมื่อปิด เส้นพลาสติกโปร่งแสงจะด้าน และเส้นพลาสติกทึบแสงจะคงไฮไลต์ของมุมมองปกติ"
 
+# AI Translated
 msgid "Persistent"
-msgstr ""
+msgstr "แสดงตลอด"
 
+# AI Translated
 msgid "When Outline is enabled in the 3D canvas menu, outlines visible objects even when they are not selected."
-msgstr ""
+msgstr "เมื่อเปิด เส้นขอบ ในเมนูของพื้นที่ 3 มิติ จะแสดงเส้นขอบให้วัตถุที่มองเห็นแม้ไม่ได้เลือก"
 
 msgid "Anti-aliasing"
 msgstr "ต่อต้านนามแฝง"
@@ -13127,10 +13170,11 @@ msgstr "การเชื่อมต่อ"
 msgid "Login region"
 msgstr "เข้าสู่ระบบภูมิภาค"
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: changing the login region signs out of the cloud account."
-msgstr ""
+msgstr "%1%: การเปลี่ยนภูมิภาคการเข้าสู่ระบบจะออกจากระบบบัญชีคลาวด์"
 
 msgid "Stealth mode"
 msgstr "โหมดซ่อนตัว"
@@ -13186,10 +13230,11 @@ msgstr "ปลั๊กอินเครือข่าย Bambu"
 msgid "Enable Bambu network plug-in"
 msgstr "เปิดใช้งานปลั๊กอินเครือข่าย Bambu"
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: enabling the Bambu network plug-in downloads and installs it."
-msgstr ""
+msgstr "%1%: การเปิดใช้งานปลั๊กอินเครือข่าย Bambu จะดาวน์โหลดและติดตั้งปลั๊กอิน"
 
 msgid "Network plug-in version"
 msgstr "เวอร์ชันปลั๊กอินเครือข่าย"
@@ -13197,10 +13242,11 @@ msgstr "เวอร์ชันปลั๊กอินเครือข่า
 msgid "Select the network plug-in version to use"
 msgstr "เลือกเวอร์ชันปลั๊กอินเครือข่ายที่จะใช้"
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: switching the version downloads or reloads the network plug-in."
-msgstr ""
+msgstr "%1%: การเปลี่ยนเวอร์ชันจะดาวน์โหลดหรือโหลดปลั๊กอินเครือข่ายใหม่"
 
 msgid "Skip AMS blacklist check"
 msgstr "ข้ามการตรวจสอบบัญชีดำของ AMS"
@@ -13275,208 +13321,256 @@ msgstr "แก้ปัญหา"
 msgid "trace"
 msgstr "ติดตาม"
 
+# AI Translated
 #. TRN %1% is a preference's key.
 #, boost-format
 msgid "%1% is a checkbox: give true or false."
-msgstr ""
+msgstr "%1% เป็นช่องทำเครื่องหมาย: ระบุ true หรือ false"
 
+# AI Translated
 #. TRN %1% is a preference's key, %2% the value a call gave it.
 #, boost-format
 msgid "%1% has no choice \"%2%\"."
-msgstr ""
+msgstr "%1% ไม่มีตัวเลือก \"%2%\""
 
+# AI Translated
 #. TRN %1% is a preference's key.
 #, boost-format
 msgid "%1% takes a number."
-msgstr ""
+msgstr "%1% ต้องเป็นตัวเลข"
 
+# AI Translated
 #. TRN %1% is a preference's key.
 #, boost-format
 msgid "%1% takes a whole number."
-msgstr ""
+msgstr "%1% ต้องเป็นจำนวนเต็ม"
 
+# AI Translated
 #. TRN %1% is a preference's key, %2% and %3% the lowest and highest numbers it takes.
 #, boost-format
 msgid "%1% takes a number from %2% to %3%."
-msgstr ""
+msgstr "%1% ต้องเป็นตัวเลขตั้งแต่ %2% ถึง %3%"
 
+# AI Translated
 #. TRN %1% is a preference's key, %2% the lowest number it takes.
 #, boost-format
 msgid "%1% takes a number of at least %2%."
-msgstr ""
+msgstr "%1% ต้องเป็นตัวเลขอย่างน้อย %2%"
 
+# AI Translated
 #. TRN %1% is a preference's key, %2% the highest number it takes.
 #, boost-format
 msgid "%1% takes a number of at most %2%."
-msgstr ""
+msgstr "%1% ต้องเป็นตัวเลขไม่เกิน %2%"
 
+# AI Translated
 #. TRN %1% is a preference's key.
 #, boost-format
 msgid "%1% takes a text."
-msgstr ""
+msgstr "%1% ต้องเป็นข้อความ"
 
+# AI Translated
 #. TRN %1% is a preference's key, %2% the text a call gave it.
 #, boost-format
 msgid "%1% takes the absolute path of an existing folder, which \"%2%\" is not."
-msgstr ""
+msgstr "%1% ต้องเป็นพาธเต็มของโฟลเดอร์ที่มีอยู่ ซึ่ง \"%2%\" ไม่ใช่"
 
+# AI Translated
 #. TRN %1% is the name of a setting a call asked for.
 #, boost-format
 msgid "%1% is not a setting of the Preferences dialog."
-msgstr ""
+msgstr "%1% ไม่ใช่การตั้งค่าในกล่องโต้ตอบการตั้งค่า"
 
+# AI Translated
 #. TRN %1% is the name of a setting that the Preferences dialog shows only in some cases.
 #, boost-format
 msgid "The Preferences dialog does not show %1% now."
-msgstr ""
+msgstr "กล่องโต้ตอบการตั้งค่าไม่ได้แสดง %1% ในขณะนี้"
 
+# AI Translated
 #, boost-format
 msgid "\"%1%\" names several hidden presets. Use the preset's internal name."
-msgstr ""
+msgstr "\"%1%\" ตรงกับพรีเซ็ตที่ซ่อนอยู่หลายรายการ ให้ใช้ชื่อภายในของพรีเซ็ต"
 
+# AI Translated
 #, boost-format
 msgid "\"%1%\" is not compatible with the selected printer."
-msgstr ""
+msgstr "\"%1%\" ใช้ร่วมกับเครื่องพิมพ์ที่เลือกไม่ได้"
 
+# AI Translated
 #. TRN %1% is a preset name, %2% a filament slot number.
 #, boost-format
 msgid "The selector of filament slot %2% does not offer \"%1%\"."
-msgstr ""
+msgstr "ตัวเลือกของช่องเส้นพลาสติก %2% ไม่มี \"%1%\""
 
+# AI Translated
 #, boost-format
 msgid "The preset selector does not offer \"%1%\"."
-msgstr ""
+msgstr "ตัวเลือกพรีเซ็ตไม่มี \"%1%\""
 
+# AI Translated
 #, boost-format
 msgid "The name \"%1%\" is ambiguous in the selector of filament slot %2%. Use the preset's internal name."
-msgstr ""
+msgstr "ชื่อ \"%1%\" กำกวมในตัวเลือกของช่องเส้นพลาสติก %2% ให้ใช้ชื่อภายในของพรีเซ็ต"
 
+# AI Translated
 #, boost-format
 msgid "The name \"%1%\" is ambiguous in the preset selector. Use the preset's internal name."
-msgstr ""
+msgstr "ชื่อ \"%1%\" กำกวมในตัวเลือกพรีเซ็ต ให้ใช้ชื่อภายในของพรีเซ็ต"
 
+# AI Translated
 msgid "The settings tab is not available."
-msgstr ""
+msgstr "แท็บการตั้งค่าใช้งานไม่ได้"
 
+# AI Translated
 #. TRN %1% is the filament slot number asked for, %2% the last slot's number.
 #, boost-format
 msgid "Filament slot %1% does not exist (the slots are 1..%2%)"
-msgstr ""
+msgstr "ไม่มีช่องเส้นพลาสติก %1% (ช่องมี 1..%2%)"
 
+# AI Translated
 msgid "The unsaved changes cannot be transferred: a printer's changes stay with it."
-msgstr ""
+msgstr "ไม่สามารถโอนการเปลี่ยนแปลงที่ยังไม่ได้บันทึกได้: การเปลี่ยนแปลงของเครื่องพิมพ์จะอยู่กับเครื่องพิมพ์นั้น"
 
+# AI Translated
 #, boost-format
 msgid "The unsaved changes cannot be transferred: \"%1%\" is a filament of another type."
-msgstr ""
+msgstr "ไม่สามารถโอนการเปลี่ยนแปลงที่ยังไม่ได้บันทึกได้: \"%1%\" เป็นเส้นพลาสติกต่างประเภท"
 
+# AI Translated
 #, boost-format
 msgid "Filament slot %1% is a mixed-color virtual slot, which has no filament preset of its own."
-msgstr ""
+msgstr "ช่องเส้นพลาสติก %1% เป็นช่องเสมือนสีผสม ซึ่งไม่มีพรีเซ็ตเส้นพลาสติกของตัวเอง"
 
+# AI Translated
 #, boost-format
 msgid "Selecting \"%1%\" was cancelled."
-msgstr ""
+msgstr "การเลือก \"%1%\" ถูกยกเลิก"
 
+# AI Translated
 #. TRN %1% is the preset asked for, %2% the one that is selected.
 #, boost-format
 msgid "\"%2%\" was selected instead of \"%1%\"."
-msgstr ""
+msgstr "เลือก \"%2%\" แทน \"%1%\""
 
+# AI Translated
 msgid ""
 "No presets were imported.\n"
 "Hint: Make sure you have added the corresponding printer before importing the configs."
 msgstr ""
+"ไม่ได้นำเข้าพรีเซ็ตใด\n"
+"คำแนะนำ: ตรวจสอบให้แน่ใจว่าคุณได้เพิ่มเครื่องพิมพ์ที่เกี่ยวข้องก่อนที่จะนำเข้าการกำหนดค่า"
 
 # AI Translated
 msgid "Sign in to sync presets."
 msgstr "เข้าสู่ระบบเพื่อซิงค์พรีเซ็ต"
 
+# AI Translated
 msgid "Filament slots belong to a filament (FFF) project, not to a G-code file."
-msgstr ""
+msgstr "ช่องเส้นพลาสติกเป็นของโปรเจกต์เส้นพลาสติก (FFF) ไม่ใช่ของไฟล์ G-code"
 
+# AI Translated
 msgid "No more filament slots can be added."
-msgstr ""
+msgstr "ไม่สามารถเพิ่มช่องเส้นพลาสติกได้อีก"
 
+# AI Translated
 msgid "The only filament slot cannot be deleted."
-msgstr ""
+msgstr "ไม่สามารถลบช่องเส้นพลาสติกช่องเดียวที่มีได้"
 
+# AI Translated
 msgid "Give the filaments and their ratios together, or neither for the dialog."
-msgstr ""
+msgstr "ระบุเส้นพลาสติกและอัตราส่วนพร้อมกัน หรือไม่ระบุทั้งคู่เพื่อใช้กล่องโต้ตอบ"
 
+# AI Translated
 msgid "No filament slot was added."
-msgstr ""
+msgstr "ไม่ได้เพิ่มช่องเส้นพลาสติก"
 
+# AI Translated
 #. TRN %1% is the number of the last filament slot.
 #, boost-format
 msgid "Filament slot must be 1 to %1%."
-msgstr ""
+msgstr "ช่องเส้นพลาสติกต้องอยู่ระหว่าง 1 ถึง %1%"
 
+# AI Translated
 #. TRN %1% is the number of the last filament slot.
 #, boost-format
 msgid "The slot to merge into must be 1 to %1%."
-msgstr ""
+msgstr "ช่องที่จะรวมเข้าต้องอยู่ระหว่าง 1 ถึง %1%"
 
+# AI Translated
 msgid "A filament slot cannot be merged into itself."
-msgstr ""
+msgstr "ไม่สามารถรวมช่องเส้นพลาสติกเข้ากับตัวเองได้"
 
+# AI Translated
 #. TRN %1% is a filament slot number.
 #, boost-format
 msgid "Filament slot %1% is a mixed filament, which can be deleted but not merged."
-msgstr ""
+msgstr "ช่องเส้นพลาสติก %1% เป็นเส้นพลาสติกผสม ซึ่งลบได้แต่รวมไม่ได้"
 
+# AI Translated
 msgid "With one physical filament the mixed filaments are hidden and cannot be deleted; add a filament slot first."
-msgstr ""
+msgstr "เมื่อมีเส้นพลาสติกจริงเพียงเส้นเดียว เส้นพลาสติกผสมจะถูกซ่อนและลบไม่ได้ ให้เพิ่มช่องเส้นพลาสติกก่อน"
 
+# AI Translated
 #, boost-format
 msgid "Deleting filament slot %1% shifts the tool numbers of the slots after it."
-msgstr ""
+msgstr "การลบช่องเส้นพลาสติก %1% จะเลื่อนหมายเลขเครื่องมือของช่องที่อยู่ถัดไป"
 
+# AI Translated
 #. TRN %1% is a filament slot number, %2% the slot of the mixed filament that mixes it.
 #, boost-format
 msgid "Merging filament slot %1% into the mixed filament of slot %2% removes a filament that mixed filament mixes."
-msgstr ""
+msgstr "การรวมช่องเส้นพลาสติก %1% เข้ากับเส้นพลาสติกผสมของช่อง %2% จะลบเส้นพลาสติกที่เส้นพลาสติกผสมนั้นใช้ผสมออก"
 
+# AI Translated
 #. TRN %1% is a filament slot number.
 #, boost-format
 msgid "Merging filament slot %1% was cancelled."
-msgstr ""
+msgstr "การรวมช่องเส้นพลาสติก %1% ถูกยกเลิก"
 
+# AI Translated
 #. TRN %1% is a filament slot number.
 #, boost-format
 msgid "Deleting filament slot %1% was cancelled."
-msgstr ""
+msgstr "การลบช่องเส้นพลาสติก %1% ถูกยกเลิก"
 
+# AI Translated
 msgid "The filament slot was not deleted."
-msgstr ""
+msgstr "ไม่ได้ลบช่องเส้นพลาสติก"
 
+# AI Translated
 #. TRN %1% is a filament slot number.
 #, boost-format
 msgid "Filament %1% is named twice: a mixed filament mixes each filament once."
-msgstr ""
+msgstr "ระบุเส้นพลาสติก %1% ซ้ำสองครั้ง: เส้นพลาสติกผสมจะผสมเส้นพลาสติกแต่ละเส้นเพียงครั้งเดียว"
 
+# AI Translated
 msgid "A mixed filament mixes two filaments or more."
-msgstr ""
+msgstr "เส้นพลาสติกผสมต้องผสมเส้นพลาสติกตั้งแต่สองเส้นขึ้นไป"
 
+# AI Translated
 #. TRN %1% is the filament slot asked for, %2% the number of the last filament that can be mixed.
 #, boost-format
 msgid "Filament %1% does not exist: the filaments that mix are 1 to %2%."
-msgstr ""
+msgstr "ไม่มีเส้นพลาสติก %1%: เส้นพลาสติกที่ผสมได้คือ 1 ถึง %2%"
 
 # AI Translated
 msgid "Cannot mix different filament types"
 msgstr "ไม่สามารถผสมเส้นพลาสติกต่างประเภทกันได้"
 
+# AI Translated
 msgid "Give one ratio per filament, as percentages that add up to 100."
-msgstr ""
+msgstr "ระบุอัตราส่วนหนึ่งค่าต่อเส้นพลาสติก เป็นเปอร์เซ็นต์ที่รวมกันได้ 100"
 
+# AI Translated
 msgid "No mixed filament was added."
-msgstr ""
+msgstr "ไม่ได้เพิ่มเส้นพลาสติกผสม"
 
+# AI Translated
 #. TRN %1% is a filament slot number.
 #, boost-format
 msgid "Filament slot %1% is not a mixed filament."
-msgstr ""
+msgstr "ช่องเส้นพลาสติก %1% ไม่ใช่เส้นพลาสติกผสม"
 
 # AI Translated
 msgid "Connect a printer to synchronize the AMS filament list."
@@ -13504,87 +13598,110 @@ msgstr "เส้นพลาสติกบนเครื่องพิมพ
 msgid "The currently connected printer on the device page is not %s. Please switch to %s before syncing."
 msgstr "เครื่องพิมพ์ที่เชื่อมต่ออยู่ในหน้าอุปกรณ์ไม่ใช่ %s โปรดสลับไปที่ %s ก่อนที่จะทำการซิงค์"
 
+# AI Translated
 msgid "Map takes a project with objects on a plate; with none, the filament list is overwritten."
-msgstr ""
+msgstr "การจับคู่ต้องใช้โปรเจกต์ที่มีวัตถุบนเพลต หากไม่มี รายการเส้นพลาสติกจะถูกเขียนทับ"
 
 msgid "There are no compatible filaments, and sync is not performed."
 msgstr "ไม่มีเส้นพลาสติกที่เข้ากันได้ และไม่ได้ทำการซิงค์"
 
+# AI Translated
 msgid "This printer has no print host. Set one in the printer's connection settings."
-msgstr ""
+msgstr "เครื่องพิมพ์นี้ไม่มีโฮสต์การพิมพ์ ตั้งค่าได้ในการตั้งค่าการเชื่อมต่อของเครื่องพิมพ์"
 
+# AI Translated
 msgid "Not every plate is sliced and ready to print. Slice all plates first."
-msgstr ""
+msgstr "ไม่ใช่ทุกเพลตที่สไลซ์และพร้อมพิมพ์ สไลซ์ทุกเพลตก่อน"
 
+# AI Translated
 msgid "The plate is not sliced and ready to print. Slice it first."
-msgstr ""
+msgstr "เพลตยังไม่ได้สไลซ์และไม่พร้อมพิมพ์ สไลซ์ก่อน"
 
+# AI Translated
 msgid "For this printer the Print button offers no action on all plates. Name one plate."
-msgstr ""
+msgstr "สำหรับเครื่องพิมพ์นี้ ปุ่มพิมพ์ไม่มีการดำเนินการกับทุกเพลต ให้ระบุเพลตเดียว"
 
+# AI Translated
 msgid "This printer's kind of print host has no connection test."
-msgstr ""
+msgstr "โฮสต์การพิมพ์ประเภทนี้ของเครื่องพิมพ์ไม่มีการทดสอบการเชื่อมต่อ"
 
+# AI Translated
 msgid "No printer is connected. Connect one on the Device tab."
-msgstr ""
+msgstr "ไม่มีเครื่องพิมพ์เชื่อมต่ออยู่ เชื่อมต่อได้ที่แท็บอุปกรณ์"
 
+# AI Translated
 #, boost-format
 msgid "The printer's state is %1%, in which its print cannot be paused."
-msgstr ""
+msgstr "เครื่องพิมพ์อยู่ในสถานะ %1% ซึ่งหยุดการพิมพ์ชั่วคราวไม่ได้"
 
+# AI Translated
 #, boost-format
 msgid "The printer's state is %1%, in which no print is paused to resume."
-msgstr ""
+msgstr "เครื่องพิมพ์อยู่ในสถานะ %1% ซึ่งไม่มีงานพิมพ์ที่หยุดชั่วคราวให้พิมพ์ต่อ"
 
+# AI Translated
 #, boost-format
 msgid "The printer's state is %1%, in which no print runs to stop."
-msgstr ""
+msgstr "เครื่องพิมพ์อยู่ในสถานะ %1% ซึ่งไม่มีงานพิมพ์ให้หยุด"
 
+# AI Translated
 msgid "The printer does not support this command."
-msgstr ""
+msgstr "เครื่องพิมพ์ไม่รองรับคำสั่งนี้"
 
+# AI Translated
 #, boost-format
 msgid "The command was not sent to the printer (error %1%)."
-msgstr ""
+msgstr "ไม่ได้ส่งคำสั่งไปยังเครื่องพิมพ์ (ข้อผิดพลาด %1%)"
 
+# AI Translated
 msgid "A cut object keeps its number of instances."
-msgstr ""
+msgstr "วัตถุที่ถูกตัดจะคงจำนวนอินสแตนซ์ไว้"
 
+# AI Translated
 msgid "The project has unsaved changes."
-msgstr ""
+msgstr "โปรเจกต์มีการเปลี่ยนแปลงที่ยังไม่ได้บันทึก"
 
+# AI Translated
 #. TRN %1% is a file's path inside a ZIP archive.
 #, boost-format
 msgid "The archive holds no model file %1%."
-msgstr ""
+msgstr "ไฟล์บีบอัดไม่มีไฟล์โมเดล %1%"
 
+# AI Translated
 #. TRN %1% is a file's path.
 #, boost-format
 msgid "%1% could not be read as a ZIP archive."
-msgstr ""
+msgstr "ไม่สามารถอ่าน %1% เป็นไฟล์บีบอัด ZIP ได้"
 
+# AI Translated
 msgid "Nothing was imported."
-msgstr ""
+msgstr "ไม่ได้นำเข้าสิ่งใด"
 
+# AI Translated
 msgid "A project is saved without G-code, so its file name cannot end in .gcode.3mf. Export the sliced file instead."
-msgstr ""
+msgstr "โปรเจกต์บันทึกโดยไม่มี G-code ชื่อไฟล์จึงลงท้ายด้วย .gcode.3mf ไม่ได้ ให้ส่งออกไฟล์ที่สไลซ์แล้วแทน"
 
+# AI Translated
 msgid "The project was not saved."
-msgstr ""
+msgstr "ไม่ได้บันทึกโปรเจกต์"
 
+# AI Translated
 msgid "Make every instance of the object printable first."
-msgstr ""
+msgstr "ตั้งให้ทุกอินสแตนซ์ของวัตถุพิมพ์ได้ก่อน"
 
+# AI Translated
 #. TRN %1% is an object's name.
 #, boost-format
 msgid "\"%1%\" has one instance, and an object keeps at least one."
-msgstr ""
+msgstr "\"%1%\" มีอินสแตนซ์เดียว และวัตถุต้องมีอย่างน้อยหนึ่งอินสแตนซ์"
 
+# AI Translated
 msgid "The number of instances is a whole number from 1 to 1000."
-msgstr ""
+msgstr "จำนวนอินสแตนซ์เป็นจำนวนเต็มตั้งแต่ 1 ถึง 1000"
 
+# AI Translated
 msgid "Close the gizmo that is editing the object first."
-msgstr ""
+msgstr "ปิดกิสโม่ที่กำลังแก้ไขวัตถุก่อน"
 
 msgctxt "Layers"
 msgid "Top"
@@ -13919,8 +14036,9 @@ msgctxt "IDEX/IQEX role"
 msgid "Span"
 msgstr "Span"
 
+# AI Translated
 msgid "Drives every sliced path. Always tool 1 — use Tool 1 Position above to choose which corner of the bed it occupies. It cannot be moved from the grid."
-msgstr ""
+msgstr "ขับทุกเส้นทางที่สไลซ์ เป็นเครื่องมือ 1 เสมอ ใช้ ตำแหน่งเครื่องมือ 1 ด้านบนเพื่อเลือกมุมของฐานพิมพ์ที่ใช้ ย้ายออกจากกริดไม่ได้"
 
 # AI Translated
 msgid "Follows the Primary at the firmware level, printing the same paths offset into its own zone."
@@ -14116,23 +14234,28 @@ msgstr "มีประเภทหัวฉีดที่ไม่ได้ต
 msgid "Sync extruder infomation"
 msgstr "ซิงค์ข้อมูลชุดดันเส้น"
 
+# AI Translated
 msgid "Delete this printer"
-msgstr ""
+msgstr "ลบเครื่องพิมพ์นี้"
 
 msgid "Synchronize nozzle information and the number of AMS"
 msgstr "ประสานข้อมูลหัวฉีดและจำนวน AMS"
 
+# AI Translated
 msgid "+ Add"
-msgstr ""
+msgstr "+ เพิ่ม"
 
+# AI Translated
 msgid "Add another printer (brand and model)"
-msgstr ""
+msgstr "เพิ่มเครื่องพิมพ์อื่น (ยี่ห้อและรุ่น)"
 
+# AI Translated
 msgid "+ Create"
-msgstr ""
+msgstr "+ สร้าง"
 
+# AI Translated
 msgid "Create a custom printer (your own settings)"
-msgstr ""
+msgstr "สร้างเครื่องพิมพ์แบบกำหนดเอง (ตั้งค่าเอง)"
 
 msgid "Click to edit preset"
 msgstr "คลิกเพื่อแก้ไขค่าที่ตั้งล่วงหน้า"
@@ -14164,11 +14287,13 @@ msgstr "ลบเส้นพลาสติกสุดท้าย"
 msgid "Synchronize filament list from AMS"
 msgstr "ประสานรายการเส้นพลาสติกจาก AMS"
 
+# AI Translated
 msgid "+ More filaments"
-msgstr ""
+msgstr "+ เส้นพลาสติกเพิ่มเติม"
 
+# AI Translated
 msgid "Add other filaments (brands and types)"
-msgstr ""
+msgstr "เพิ่มเส้นพลาสติกอื่น (ยี่ห้อและประเภท)"
 
 msgid "Set filaments to use"
 msgstr "ตั้งค่าเส้นพลาสติกที่จะใช้"
@@ -14199,8 +14324,9 @@ msgstr "ค้นหาจาน วัตถุ และชิ้นส่ว�
 msgid "Pellets"
 msgstr "เม็ด"
 
+# AI Translated
 msgid "The settings of this printer come from a single source (firmware or web search). Check the bed size, the first layer and the retraction before a long print."
-msgstr ""
+msgstr "การตั้งค่าของเครื่องพิมพ์นี้มาจากแหล่งเดียว (เฟิร์มแวร์หรือการค้นหาเว็บ) ตรวจสอบขนาดฐานพิมพ์ เลเยอร์แรก และการดึงกลับก่อนพิมพ์งานที่ใช้เวลานาน"
 
 # AI Translated
 msgid "Mixed filament has broken component references"
@@ -14216,8 +14342,9 @@ msgid "Remove %1% mixed filament?"
 msgid_plural "Remove all %1% mixed filaments?"
 msgstr[0] "ลบเส้นพลาสติกผสมทั้งหมด %1% รายการหรือไม่?"
 
+# AI Translated
 msgid "Removing this filament will shift the tool numbers of later filament slots. Check that the filament assignments still match your printer's physical tools. Continue?"
-msgstr ""
+msgstr "การลบเส้นพลาสติกนี้จะเลื่อนหมายเลขเครื่องมือของช่องเส้นพลาสติกที่อยู่ถัดไป ตรวจสอบว่าการกำหนดเส้นพลาสติกยังตรงกับเครื่องมือจริงของเครื่องพิมพ์ ดำเนินการต่อหรือไม่?"
 
 # AI Translated
 msgid "The target mixed filament uses this physical filament as a component. Merging will remove this physical filament and may invalidate the mixed filament. Continue?"
@@ -14432,8 +14559,9 @@ msgstr "คุณต้องการซิงค์ข้อมูลเคร
 msgid "This project contains a model made in the Design tab and no other geometry. Enable \"CAD feature (experimental)\" in Preferences and restart to see and edit it; it is kept when the project is saved."
 msgstr "โปรเจกต์นี้มีโมเดลที่สร้างในแท็บออกแบบและไม่มีรูปทรงเรขาคณิตอื่น เปิดใช้ \"ฟังก์ชัน CAD (ทดลอง)\" ในการตั้งค่าแล้วรีสตาร์ทเพื่อดูและแก้ไขโมเดลนี้ โมเดลจะยังคงอยู่เมื่อบันทึกโปรเจกต์"
 
+# AI Translated
 msgid "The invalid area has been removed, so please define it again using a valid polygon."
-msgstr ""
+msgstr "พื้นที่ที่ไม่ถูกต้องถูกลบแล้ว กรุณากำหนดใหม่โดยใช้รูปหลายเหลี่ยมที่ถูกต้อง"
 
 msgid "Your object appears to be too large, do you want to scale it down to fit the print bed automatically?"
 msgstr "วัตถุของคุณดูใหญ่เกินไป คุณต้องการย่อขนาดให้พอดีกับฐานพิมพ์โดยอัตโนมัติหรือไม่"
@@ -14557,9 +14685,10 @@ msgstr "ข้อมูลไม่ถูกต้อง"
 msgid "Slicing Canceled"
 msgstr "ยกเลิกการสไลซ์แล้ว"
 
+# AI Translated
 #, boost-format
 msgid "Filament %1%: this print needs %2% g, but only %3% g are left on the spool."
-msgstr ""
+msgstr "เส้นพลาสติก %1%: งานพิมพ์นี้ต้องใช้ %2% g แต่เหลือบนสปูลเพียง %3% g"
 
 # AI Translated
 #, c-format, boost-format
@@ -14824,9 +14953,10 @@ msgstr "เปิดเป็นโครงการ"
 msgid "Import geometry only"
 msgstr "นำเข้ารูปทรงเรขาคณิตเท่านั้น"
 
+# AI Translated
 #, boost-format
 msgid "This project was made for another printer (%1%): only the parts were loaded, your printer and settings are kept."
-msgstr ""
+msgstr "โปรเจกต์นี้สร้างสำหรับเครื่องพิมพ์อื่น (%1%): โหลดเฉพาะชิ้นส่วน เครื่องพิมพ์และการตั้งค่าของคุณยังคงเดิม"
 
 msgid "Only one G-code file can be opened at a time."
 msgstr "สามารถเปิดไฟล์ G-code ได้เพียงไฟล์เดียวเท่านั้น"
@@ -14938,10 +15068,13 @@ msgstr ""
 "พิมพ์ตามวัตถุ:\n"
 "แนะนำให้ใช้การจัดเรียงอัตโนมัติเพื่อหลีกเลี่ยงการชนกันเมื่อพิมพ์"
 
+# AI Translated
 msgid ""
 "Arrange is not available when printing by object with a per-object skirt and Skirt minimum extrusion length is not zero.\n"
 "Please set Skirt minimum extrusion length to zero or change the print sequence or skirt type to use Arrange."
 msgstr ""
+"ไม่สามารถใช้ จัดเรียง ได้เมื่อพิมพ์ทีละวัตถุโดยใช้เส้นล้อมชิ้นงานแยกต่อวัตถุ และความยาวการอัดรีดขั้นต่ำของเส้นล้อมชิ้นงานไม่เป็นศูนย์\n"
+"กรุณาตั้งความยาวการอัดรีดขั้นต่ำของเส้นล้อมชิ้นงานเป็นศูนย์ หรือเปลี่ยนลำดับการพิมพ์หรือประเภทเส้นล้อมชิ้นงานเพื่อใช้ จัดเรียง"
 
 msgid "Send G-code"
 msgstr "ส่ง G-code"
@@ -15052,10 +15185,12 @@ msgstr "สามเหลี่ยม: %1%\n"
 msgid "Use \"Fix Model\" to repair the mesh."
 msgstr "ใช้ \"Fix Model\" เพื่อซ่อมแซมตาข่าย"
 
+# AI Translated
+# Needs human review: %4% is a build plate type; 'แผ่น' used for the sheet sense
 #. TRN %1%: plate number, %2%: filament number, %3%: filament preset name, %4%: build plate type, such as "Textured PEI Plate"
 #, boost-format
 msgid "Plate %1%: filament %2% (%3%) has a bed temperature of 0 on the %4%. Filament presets use 0 for plates that do not suit the filament; if you did not set it on purpose, choose another plate."
-msgstr ""
+msgstr "เพลต %1%: เส้นพลาสติก %2% (%3%) มีอุณหภูมิฐานพิมพ์เป็น 0 บน %4% พรีเซ็ตเส้นพลาสติกใช้ค่า 0 สำหรับแผ่นที่ไม่เหมาะกับเส้นพลาสติกนั้น หากคุณไม่ได้ตั้งใจตั้งค่านี้ ให้เลือกแผ่นอื่น"
 
 # AI Translated
 #, c-format, boost-format
@@ -15167,52 +15302,70 @@ msgstr "เลือกโฟลเดอร์สำหรับรายกา
 msgid "Choose Download Directory"
 msgstr "เลือกดาวน์โหลดไดเรกทอรี"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Another OrcaSlicer window is serving agents. This window takes over when it closes."
-msgstr "Another APslicer window is serving agents. This window takes over when it closes."
+msgstr "หน้าต่าง APslicer อื่นกำลังให้บริการเอเจนต์อยู่ หน้าต่างนี้จะรับช่วงต่อเมื่อหน้าต่างนั้นปิด"
 
+# AI Translated
 msgid "Not running"
-msgstr ""
+msgstr "ไม่ได้ทำงาน"
 
+# AI Translated
 msgid "The port must be between 1024 and 65535"
-msgstr ""
+msgstr "พอร์ตต้องอยู่ระหว่าง 1024 ถึง 65535"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "The agent connects to the open OrcaSlicer while the MCP server is on. The setup holds the access token, so don't share it."
-msgstr "The agent connects to the open APslicer while the MCP server is on. The setup holds the access token, so don't share it."
+msgstr "เอเจนต์จะเชื่อมต่อกับ APslicer ที่เปิดอยู่ขณะที่เซิร์ฟเวอร์ MCP เปิด การตั้งค่านี้มีโทเค็นการเข้าถึง จึงไม่ควรแชร์"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "The agent starts this copy of OrcaSlicer when it isn't open, so set the agent up again after OrcaSlicer moves."
-msgstr "The agent starts this copy of APslicer when it isn't open, so set the agent up again after APslicer moves."
+msgstr "เอเจนต์จะเปิด APslicer ชุดนี้เมื่อยังไม่ได้เปิดอยู่ ดังนั้นให้ตั้งค่าเอเจนต์ใหม่หลังจากย้าย APslicer"
 
+# AI Translated
 msgid "Run the copied command in a terminal, then start a new Claude Code session."
-msgstr ""
+msgstr "เรียกใช้คำสั่งที่คัดลอกในเทอร์มินัล แล้วเริ่มเซสชัน Claude Code ใหม่"
 
+# AI Translated
 msgid "Add the copied lines to config.toml in the .codex folder of your home folder, then start a new Codex session."
-msgstr ""
+msgstr "เพิ่มบรรทัดที่คัดลอกลงใน config.toml ในโฟลเดอร์ .codex ของโฟลเดอร์หลักของคุณ แล้วเริ่มเซสชัน Codex ใหม่"
 
+# AI Translated
 msgid "Add the copied setting to opencode.json in the .config/opencode folder of your home folder, then restart opencode."
-msgstr ""
+msgstr "เพิ่มการตั้งค่าที่คัดลอกลงใน opencode.json ในโฟลเดอร์ .config/opencode ของโฟลเดอร์หลักของคุณ แล้วรีสตาร์ท opencode"
 
+# AI Translated
 msgid "Add the copied entry to cordis.patch.yml in the .dsh folder of your home folder, then restart DeepSeek Harness."
-msgstr ""
+msgstr "เพิ่มรายการที่คัดลอกลงใน cordis.patch.yml ในโฟลเดอร์ .dsh ของโฟลเดอร์หลักของคุณ แล้วรีสตาร์ท DeepSeek Harness"
 
+# AI Translated
 msgid "Other apps"
-msgstr ""
+msgstr "แอปอื่นๆ"
 
+# AI Translated
 msgid "Add the copied settings to the app's MCP configuration file. For an app that can't connect over HTTP, choose stdio."
-msgstr ""
+msgstr "เพิ่มการตั้งค่าที่คัดลอกลงในไฟล์กำหนดค่า MCP ของแอป สำหรับแอปที่เชื่อมต่อผ่าน HTTP ไม่ได้ ให้เลือก stdio"
 
+# AI Translated
 #. TRN Preferences, after a setting that a command line option turned on until OrcaSlicer closes. The row
 #. shows the saved setting, which the option does not change.
 msgid "(on for this run by the command line)"
-msgstr ""
+msgstr "(เปิดสำหรับการทำงานครั้งนี้โดยบรรทัดคำสั่ง)"
 
+# AI Translated
 msgid "Unrestricted"
-msgstr ""
+msgstr "ไม่จำกัด"
 
+# AI Translated
 msgid "Restricted"
-msgstr ""
+msgstr "จำกัด"
 
+# AI Translated
 msgid "Change"
-msgstr ""
+msgstr "เปลี่ยน"
 
 #, c-format, boost-format
 msgid ""
@@ -15325,35 +15478,47 @@ msgstr "เมตริก"
 msgid "Imperial"
 msgstr "อิมพีเรียล"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Let AI agents such as Claude Code and Codex open and slice models, change settings and take screenshots while OrcaSlicer is open. Only programs on this computer can connect."
-msgstr "Let AI agents such as Claude Code and Codex open and slice models, change settings and take screenshots while APslicer is open. Only programs on this computer can connect."
+msgstr "ให้เอเจนต์ AI เช่น Claude Code และ Codex เปิดและสไลซ์โมเดล เปลี่ยนการตั้งค่า และจับภาพหน้าจอได้ขณะที่ APslicer เปิดอยู่ เฉพาะโปรแกรมบนคอมพิวเตอร์นี้เท่านั้นที่เชื่อมต่อได้"
 
+# AI Translated
 msgid "Toolbar"
-msgstr ""
+msgstr "แถบเครื่องมือ"
 
 msgid "Customize"
 msgstr "ปรับแต่ง"
 
+# AI Translated
 msgid "Server address"
-msgstr ""
+msgstr "ที่อยู่เซิร์ฟเวอร์"
 
+# AI Translated
 msgid "The address agents connect to over HTTP, with the access token."
-msgstr ""
+msgstr "ที่อยู่ที่เอเจนต์เชื่อมต่อผ่าน HTTP พร้อมโทเค็นการเข้าถึง"
 
+# AI Translated
 msgid "Connection type"
-msgstr ""
+msgstr "ประเภทการเชื่อมต่อ"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "How the agent you set up below connects to OrcaSlicer."
-msgstr "How the agent you set up below connects to APslicer."
+msgstr "วิธีที่เอเจนต์ที่คุณตั้งค่าด้านล่างเชื่อมต่อกับ APslicer"
 
+# AI Translated
 msgid "Add to an agent"
-msgstr ""
+msgstr "เพิ่มให้เอเจนต์"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Copy the setup that connects the chosen agent to OrcaSlicer."
-msgstr "Copy the setup that connects the chosen agent to APslicer."
+msgstr "คัดลอกการตั้งค่าที่เชื่อมต่อเอเจนต์ที่เลือกกับ APslicer"
 
+# AI Translated
 msgid "Whether Python scripts are subject to the same permission checks as plugins, or bypass them."
-msgstr ""
+msgstr "กำหนดว่าสคริปต์ Python ต้องผ่านการตรวจสอบสิทธิ์แบบเดียวกับปลั๊กอิน หรือข้ามการตรวจสอบ"
 
 msgid "File associations for the Microsoft Store version are managed by Windows Settings."
 msgstr "การเชื่อมโยงไฟล์สำหรับเวอร์ชัน Microsoft Store จัดการผ่านการตั้งค่า Windows"
@@ -15364,20 +15529,25 @@ msgstr "เปิดการตั้งค่าแอปเริ่มต้
 msgid "Associate web links to OrcaSlicer"
 msgstr "เชื่อมโยงเว็บลิงก์กับ APslicer"
 
+# AI Translated
 msgid "The configured outline color is invalid."
-msgstr ""
+msgstr "สีเส้นขอบที่ตั้งไว้ไม่ถูกต้อง"
 
+# AI Translated
 msgid "Persistent color"
-msgstr ""
+msgstr "สีเส้นขอบถาวร"
 
+# AI Translated
 msgid "Choose the color of the persistent outlines of unselected objects."
-msgstr ""
+msgstr "เลือกสีของเส้นขอบถาวรของวัตถุที่ไม่ได้เลือก"
 
+# AI Translated
 msgid "Selection color"
-msgstr ""
+msgstr "สีการเลือก"
 
+# AI Translated
 msgid "Choose the color of the outlines of selected objects."
-msgstr ""
+msgstr "เลือกสีของเส้นขอบของวัตถุที่เลือก"
 
 # AI Translated
 msgid "3D scene benchmark"
@@ -15624,8 +15794,9 @@ msgstr "เส้นพลาสติก %d (ผสม)"
 msgid "%1% needs %2%, whose material will not be published."
 msgstr "%1% ต้องใช้ %2% แต่วัสดุของมันจะไม่ถูกเผยแพร่"
 
+# AI Translated
 msgid "To publish a mixed filament, publish every filament it uses."
-msgstr ""
+msgstr "หากต้องการเผยแพร่เส้นพลาสติกผสม ให้เผยแพร่เส้นพลาสติกทุกเส้นที่ใช้"
 
 # AI Translated
 msgid "Publish anyway"
@@ -15655,23 +15826,28 @@ msgstr "เผยแพร่ทั้งหมด (Full Publish)"
 msgid "Embed the entire filament of this slot in the 3MF file"
 msgstr "ฝังการตั้งค่าเส้นพลาสติกทั้งหมดของช่องนี้ลงในไฟล์ 3MF"
 
+# AI Translated
 msgctxt "Publish"
 msgid "Color"
-msgstr ""
+msgstr "สี"
 
+# AI Translated
 msgid "Publish this filament slot's color in the 3MF file"
-msgstr ""
+msgstr "เผยแพร่สีของช่องเส้นพลาสติกนี้ในไฟล์ 3MF"
 
+# AI Translated
 msgctxt "Publish"
 msgid "Type"
-msgstr ""
+msgstr "ประเภท"
 
+# AI Translated
 msgid "Publish this filament slot's material type in the 3MF file"
-msgstr ""
+msgstr "เผยแพร่ประเภทวัสดุของช่องเส้นพลาสติกนี้ในไฟล์ 3MF"
 
+# AI Translated
 #, c-format, boost-format
 msgid "Slot %d uses \"%s\". Select that filament in the sidebar first to edit its settings."
-msgstr ""
+msgstr "ช่อง %d ใช้ \"%s\" เลือกเส้นพลาสติกนั้นในแถบด้านข้างก่อนเพื่อแก้ไขการตั้งค่า"
 
 # AI Translated
 msgid "Filter non-selected"
@@ -15727,10 +15903,13 @@ msgstr "ค่าที่ตั้งไว้ล่วงหน้า \"%1%\" 
 msgid "Please note that saving will overwrite the current preset."
 msgstr "โปรดทราบว่าการบันทึกจะเขียนทับค่าที่ตั้งล่วงหน้านี้"
 
+# AI Translated
 msgid ""
 "Name is invalid;\n"
 "control characters are not allowed."
 msgstr ""
+"ชื่อไม่ถูกต้อง\n"
+"ไม่อนุญาตให้ใช้อักขระควบคุม"
 
 # AI Translated
 msgid "The name is a reserved system name."
@@ -16817,8 +16996,9 @@ msgstr "ชื่อโปรไฟล์แบบเต็ม"
 msgid "symbolic profile name"
 msgstr "ชื่อโปรไฟล์สัญลักษณ์"
 
+# AI Translated
 msgid "Layers and perimeters"
-msgstr ""
+msgstr "เลเยอร์และเส้นรอบวง"
 
 msgid "Walls"
 msgstr "ผนัง"
@@ -16836,8 +17016,9 @@ msgstr "ผนังและพื้นผิว"
 msgid "Bridging"
 msgstr "การพิมพ์สะพาน"
 
+# AI Translated
 msgid "Skirt and brim"
-msgstr ""
+msgstr "เส้นล้อมชิ้นงานและขอบยึดชิ้นงาน"
 
 msgid "Raft"
 msgstr "ฐานรองชิ้นงาน"
@@ -16851,8 +17032,9 @@ msgstr "รีดผิวส่วนรองรับ"
 msgid "Tree supports"
 msgstr "ส่วนรองรับแบบต้นไม้"
 
+# AI Translated
 msgid "Speed definition"
-msgstr ""
+msgstr "การกำหนดความเร็ว"
 
 # AI Translated
 msgid "First layer speed"
@@ -16868,8 +17050,9 @@ msgstr "ความเร็วส่วนยื่น"
 msgid "Set speed for external and internal bridges"
 msgstr "ตั้งค่าความเร็วสำหรับบริดจ์ภายนอกและภายใน"
 
+# AI Translated
 msgid "Set volumetric speed for external and internal bridges"
-msgstr ""
+msgstr "ตั้งค่าความเร็วปริมาตรสำหรับบริดจ์ภายนอกและภายใน"
 
 msgid "Travel speed"
 msgstr "ความเร็วเดินหัวเปล่า"
@@ -16901,8 +17084,9 @@ msgstr "รูปร่าง Z"
 msgid "Special mode"
 msgstr "โหมดพิเศษ"
 
+# AI Translated
 msgid "Output options"
-msgstr ""
+msgstr "ตัวเลือกเอาต์พุต"
 
 # AI Translated
 msgid "G-code output"
@@ -16936,8 +17120,9 @@ msgstr "บ่อย"
 msgid "Custom filament print order is unavailable while the plate contains mixed-color filaments."
 msgstr "ลำดับเส้นพลาสติกแบบกำหนดเองใช้ไม่ได้ขณะที่เพลตมีเส้นพลาสติกผสม"
 
+# AI Translated
 msgid "Fuzzy Skin"
-msgstr ""
+msgstr "ผิวฟัซซี"
 
 #, c-format, boost-format
 msgid ""
@@ -17172,11 +17357,13 @@ msgstr "เครื่องพิมพ์ที่เลือกไม่ร
 msgid "Set nonzero volumetric speed coefficients before enabling adaptive volumetric speed."
 msgstr "ตั้งค่าค่าสัมประสิทธิ์ความเร็วปริมาตรที่ไม่เป็นศูนย์ก่อนเปิดใช้งานความเร็วตามปริมาตรแบบปรับได้"
 
+# AI Translated
 msgid "Select wipe tower Type 1 in the printer settings to use this setting."
-msgstr ""
+msgstr "เลือกชนิด Wipe Tower เป็น \"ประเภทที่ 1\" ในการตั้งค่าเครื่องพิมพ์เพื่อใช้การตั้งค่านี้"
 
+# AI Translated
 msgid "Select wipe tower Type 1 on a printer whose extruder holds more than one nozzle to use this setting."
-msgstr ""
+msgstr "เลือกชนิด Wipe Tower เป็น \"ประเภทที่ 1\" บนเครื่องพิมพ์ที่ชุดดันเส้นมีหัวฉีดมากกว่าหนึ่งหัว เพื่อใช้การตั้งค่านี้"
 
 # AI Translated
 # Needs human review: Ramming has no settled glossary term; this quotes the label 'เปิดใช้งานการกระแทกสำหรับการตั้งค่าหลายเครื่องมือ' (Enable ramming for multi-tool setups).
@@ -17349,8 +17536,9 @@ msgstr "การจำกัดความสูงของเลเยอร
 msgid "Z-Hop"
 msgstr "ยกแกน Z"
 
+# AI Translated
 msgid "Rarely used setting: switch to Expert mode to see it."
-msgstr ""
+msgstr "การตั้งค่าที่ใช้ไม่บ่อย: สลับเป็นโหมดผู้เชี่ยวชาญเพื่อดู"
 
 # AI Translated
 msgid "Power loss recovery requires a Bambu Lab printer or the Marlin firmware G-code flavor."
@@ -17694,10 +17882,11 @@ msgctxt "Nozzle flow type"
 msgid "XHF"
 msgstr "XHF"
 
+# AI Translated
 #. TRN Printer settings extruder tab: the extruder's name, e.g. "Extruder 2", and its nozzle flow tag, e.g. "HF".
 #, c-format, boost-format
 msgid "%s: %s"
-msgstr ""
+msgstr "%s: %s"
 
 # AI Translated
 msgid "No modifications need to be copied."
@@ -17717,10 +17906,11 @@ msgstr "แก้ไขพารามิเตอร์ของ %s"
 msgid "Do you want to modify the following parameters of the %s to that of the %s?"
 msgstr "คุณต้องการแก้ไขพารามิเตอร์ต่อไปนี้ของ %s ให้เป็นของ %s หรือไม่?"
 
+# AI Translated
 #. TRN %1% is the extruder (or nozzle variant) the values are copied from, %2% the list of those they are copied to, as the switch names them, e.g. "T2 HF, T3 HF".
 #, boost-format
 msgid "Do you want to copy the following parameters of %1% to %2%?"
-msgstr ""
+msgstr "คุณต้องการคัดลอกพารามิเตอร์ต่อไปนี้ของ %1% ไปยัง %2% หรือไม่?"
 
 msgid "Click to reset current value and attach to the global value."
 msgstr "คลิกเพื่อรีเซ็ตค่าปัจจุบันและแนบไปกับค่าส่วนกลาง"
@@ -17864,14 +18054,17 @@ msgstr ""
 "\n"
 "คุณสามารถละทิ้งค่าที่ตั้งไว้ล่วงหน้าที่คุณได้แก้ไข หรือเลือกที่จะถ่ายโอนค่าที่แก้ไขไปยังโปรเจ็กต์ใหม่"
 
+# AI Translated
 msgid "Click the compare button to see the full value."
-msgstr ""
+msgstr "คลิกปุ่มเปรียบเทียบเพื่อดูค่าทั้งหมด"
 
+# AI Translated
 msgid "Process settings"
-msgstr ""
+msgstr "การตั้งค่ากระบวนการ"
 
+# AI Translated
 msgid "Compare the full values"
-msgstr ""
+msgstr "เปรียบเทียบค่าทั้งหมด"
 
 msgid "Others"
 msgstr "อื่นๆ"
@@ -18225,122 +18418,159 @@ msgctxt "Printer vendor"
 msgid "Custom"
 msgstr "กำหนดเอง"
 
+# AI Translated
 msgid "All brands"
-msgstr ""
+msgstr "ทุกยี่ห้อ"
 
+# AI Translated
 msgid "Is your printer modified?"
-msgstr ""
+msgstr "เครื่องพิมพ์ของคุณถูกดัดแปลงหรือไม่?"
 
+# AI Translated
 msgid "For example another extruder, Klipper firmware, a levelling probe or another nozzle. APslicer then adapts the settings."
-msgstr ""
+msgstr "เช่น ชุดดันเส้นอื่น เฟิร์มแวร์ Klipper หัววัดปรับระดับ หรือหัวฉีดอื่น จากนั้น APslicer จะปรับการตั้งค่าให้"
 
+# AI Translated
 msgid "No, it is original"
-msgstr ""
+msgstr "ไม่ใช่ เป็นของเดิม"
 
+# AI Translated
 msgid "Yes, it is modified"
-msgstr ""
+msgstr "ใช่ ถูกดัดแปลงแล้ว"
 
+# AI Translated
 msgid "Direct drive: the motor sits on the print head. Bowden: the motor is on the frame and pushes the filament through a tube."
-msgstr ""
+msgstr "ขับตรง: มอเตอร์อยู่บนหัวพิมพ์ โบว์เดน: มอเตอร์อยู่บนโครงและดันเส้นพลาสติกผ่านท่อ"
 
+# AI Translated
 msgid "Original (unchanged)"
-msgstr ""
+msgstr "ของเดิม (ไม่เปลี่ยน)"
 
 # AI Translated
 msgid "Firmware"
 msgstr "เฟิร์มแวร์"
 
+# AI Translated
 msgid "The program inside the printer's board. Klipper also needs a small computer (Raspberry Pi, Sonic Pad…)."
-msgstr ""
+msgstr "โปรแกรมภายในบอร์ดของเครื่องพิมพ์ Klipper ต้องใช้คอมพิวเตอร์ขนาดเล็กด้วย (Raspberry Pi, Sonic Pad…)"
 
+# AI Translated
 msgid "Levelling probe"
-msgstr ""
+msgstr "หัววัดปรับระดับ"
 
+# AI Translated
 msgid "A probe (BLTouch, CR Touch…) measures the bed before each print."
-msgstr ""
+msgstr "หัววัด (BLTouch, CR Touch…) จะวัดฐานพิมพ์ก่อนการพิมพ์แต่ละครั้ง"
 
+# AI Translated
 msgid "Added"
-msgstr ""
+msgstr "เพิ่มแล้ว"
 
+# AI Translated
 msgid "Layer heights follow the nozzle: from 25 to 75 percent of its diameter."
-msgstr ""
+msgstr "ความสูงเลเยอร์เป็นไปตามหัวฉีด: ตั้งแต่ 25 ถึง 75 เปอร์เซ็นต์ของเส้นผ่านศูนย์กลาง"
 
+# AI Translated
 #. TRN %s are the step number and the number of steps
 #, c-format, boost-format
 msgid "Step %s of %s"
-msgstr ""
+msgstr "ขั้นตอนที่ %s จาก %s"
 
+# AI Translated
 msgid "Details or exact reference (optional, for \"Other\"):"
-msgstr ""
+msgstr "รายละเอียดหรือรุ่นที่แน่นอน (ไม่บังคับ สำหรับ \"อื่นๆ\"):"
 
+# AI Translated
 msgid "Hotend (print head)"
-msgstr ""
+msgstr "ฮอตเอนด์ (หัวพิมพ์)"
 
+# AI Translated
 msgid "The part that melts the filament. A high-flow hotend can print faster; its limit is set in the filament settings."
-msgstr ""
+msgstr "ชิ้นส่วนที่หลอมเส้นพลาสติก ฮอตเอนด์แบบอัตราไหลสูงพิมพ์ได้เร็วขึ้น โดยขีดจำกัดตั้งไว้ในการตั้งค่าเส้นพลาสติก"
 
+# AI Translated
 msgid "Standard (V6, MK8…)"
-msgstr ""
+msgstr "มาตรฐาน (V6, MK8…)"
 
+# AI Translated
 msgid "High flow (Volcano, CHT, Rapido…)"
-msgstr ""
+msgstr "อัตราไหลสูง (Volcano, CHT, Rapido…)"
 
+# AI Translated
 msgid "Klipper start and end macros"
-msgstr ""
+msgstr "มาโครเริ่มต้นและสิ้นสุดของ Klipper"
 
+# AI Translated
 msgid "Only for Klipper. Many profiles start with PRINT_START and end with PRINT_END. If your printer.cfg does not have these macros, the print cannot start: choose the universal start."
-msgstr ""
+msgstr "สำหรับ Klipper เท่านั้น โปรไฟล์จำนวนมากเริ่มด้วย PRINT_START และจบด้วย PRINT_END หาก printer.cfg ของคุณไม่มีมาโครเหล่านี้ การพิมพ์จะเริ่มไม่ได้: ให้เลือกการเริ่มต้นแบบสากล"
 
+# AI Translated
 msgid "Do not change"
-msgstr ""
+msgstr "ไม่เปลี่ยน"
 
+# AI Translated
 msgid "My printer.cfg has PRINT_START and PRINT_END"
-msgstr ""
+msgstr "printer.cfg ของฉันมี PRINT_START และ PRINT_END"
 
+# AI Translated
 msgid "I don't know / no macros: universal start"
-msgstr ""
+msgstr "ไม่ทราบ / ไม่มีมาโคร: การเริ่มต้นแบบสากล"
 
+# AI Translated
 msgid "My macro has another name"
-msgstr ""
+msgstr "มาโครของฉันใช้ชื่ออื่น"
 
+# AI Translated
 msgid "Frame and motion"
-msgstr ""
+msgstr "โครงและระบบเคลื่อนที่"
 
+# AI Translated
 msgid "For example linear rails, or a reinforced frame (Anet A8 to AM8, aluminium extrusions). Noted in the printer's notes; speeds are not raised automatically."
-msgstr ""
+msgstr "เช่น รางลิเนียร์ หรือโครงเสริมความแข็งแรง (Anet A8 เป็น AM8, อะลูมิเนียมโปรไฟล์) จะบันทึกไว้ในหมายเหตุของเครื่องพิมพ์ ความเร็วจะไม่ถูกเพิ่มโดยอัตโนมัติ"
 
+# AI Translated
 msgid "Linear rails"
-msgstr ""
+msgstr "รางลิเนียร์"
 
+# AI Translated
 msgid "Reinforced frame"
-msgstr ""
+msgstr "โครงเสริมความแข็งแรง"
 
+# AI Translated
 msgid "Linear rails and reinforced frame"
-msgstr ""
+msgstr "รางลิเนียร์และโครงเสริมความแข็งแรง"
 
+# AI Translated
 msgid "Added (BLTouch, CR Touch…)"
-msgstr ""
+msgstr "เพิ่มแล้ว (BLTouch, CR Touch…)"
 
+# AI Translated
 msgid "Layer heights follow the nozzle: from 20 to 75 percent of its diameter."
-msgstr ""
+msgstr "ความสูงเลเยอร์เป็นไปตามหัวฉีด: ตั้งแต่ 20 ถึง 75 เปอร์เซ็นต์ของเส้นผ่านศูนย์กลาง"
 
+# AI Translated
 msgid "Start and end G-code"
-msgstr ""
+msgstr "G-code เริ่มต้นและสิ้นสุด"
 
+# AI Translated
 msgid "The commands sent before and after each print. If you changed them on your printer, or if the print does not start, choose the universal start: it works on every firmware, without macros."
-msgstr ""
+msgstr "คำสั่งที่ส่งก่อนและหลังการพิมพ์แต่ละครั้ง หากคุณเปลี่ยนคำสั่งเหล่านี้บนเครื่องพิมพ์ หรือการพิมพ์เริ่มไม่ได้ ให้เลือกการเริ่มต้นแบบสากล: ใช้ได้กับทุกเฟิร์มแวร์โดยไม่ต้องใช้มาโคร"
 
+# AI Translated
 msgid "Universal start and end (no macro needed)"
-msgstr ""
+msgstr "เริ่มต้นและสิ้นสุดแบบสากล (ไม่ต้องใช้มาโคร)"
 
+# AI Translated
 msgid "My own: I will paste them in Printer settings > Machine G-code"
-msgstr ""
+msgstr "ของฉันเอง: ฉันจะวางไว้ใน การตั้งค่าเครื่องพิมพ์ > G-code ของเครื่อง"
 
+# AI Translated
 msgid "Anything else?"
-msgstr ""
+msgstr "มีอย่างอื่นอีกไหม?"
 
+# AI Translated
 msgid "Optional: other modifications or exact part references. They are saved in the printer's notes."
-msgstr ""
+msgstr "ไม่บังคับ: การดัดแปลงอื่นหรือรุ่นชิ้นส่วนที่แน่นอน จะบันทึกไว้ในหมายเหตุของเครื่องพิมพ์"
 
 # AI Translated
 msgid "Welcome to Orca Slicer"
@@ -19329,8 +19559,9 @@ msgstr "Prime Tower อยู่ใกล้พื้นที่ยกเว้
 msgid "Prime tower is too close to the clumping detection area. There may be collisions when printing."
 msgstr "Prime Tower อยู่ใกล้พื้นที่การตรวจจับการจับตัวกันมากเกินไป อาจเกิดการชนกันเมื่อพิมพ์"
 
+# AI Translated
 msgid "The extruder printable areas share no common area, so the prime tower cannot be printed.\n"
-msgstr ""
+msgstr "พื้นที่พิมพ์ได้ของชุดดันเส้นไม่มีพื้นที่ร่วมกัน จึงพิมพ์ Prime Tower ไม่ได้\n"
 
 # AI Translated
 msgid "Prime tower is partially outside the printable area, and it cannot be printed.\n"
@@ -19369,10 +19600,11 @@ msgstr "Prime Tower ได้รับส่วนรองรับก็ต่
 msgid "No extrusions under current settings."
 msgstr "ไม่มีการอัดขึ้นรูปภายใต้การตั้งค่าปัจจุบัน"
 
+# AI Translated
 #. TRN %1% is a comma-separated list of 1-based filament slots, %2% the configured tool count.
 #, boost-format
 msgid "The print uses filament slots past the configured tool count (used: %1%; configured: %2%). The generated G-code may use a tool the printer does not have."
-msgstr ""
+msgstr "งานพิมพ์ใช้ช่องเส้นพลาสติกเกินจำนวนเครื่องมือที่ตั้งไว้ (ใช้: %1%; ตั้งไว้: %2%) G-code ที่สร้างขึ้นอาจใช้เครื่องมือที่เครื่องพิมพ์ไม่มี"
 
 # AI Translated
 #. TRN %1% is the filament number as shown in the filament list, starting from 1.
@@ -19454,9 +19686,10 @@ msgstr "เปิดใช้งานหอไล่เส้นบนสาย
 msgid "The project contains multiple managed belt purge towers. Reload the plate or toggle the belt purge tower off and on to regenerate it."
 msgstr "โปรเจกต์มีหอไล่เส้นบนสายพานที่ระบบจัดการอยู่หลายหอ โหลดเพลตใหม่ หรือปิดแล้วเปิดหอไล่เส้นบนสายพานอีกครั้งเพื่อสร้างใหม่"
 
+# AI Translated
 #. TRN "Precise Z height" is a print setting, "prime tower" the tower that purges the nozzle between filaments.
 msgid "Precise Z height is not applied: with the prime tower, objects of different heights that use variable layer height have to share their layers."
-msgstr ""
+msgstr "ไม่ได้ใช้ความสูง Z แบบแม่นยำ: เมื่อมี Prime Tower วัตถุที่สูงต่างกันซึ่งใช้ความสูงเลเยอร์แบบแปรผันต้องใช้เลเยอร์ร่วมกัน"
 
 msgid "Enabling both precise Z height and the prime tower may cause slicing errors."
 msgstr "การเปิดใช้งานทั้งความสูง Z ที่แม่นยำและ Prime Tower อาจทำให้เกิดข้อผิดพลาดในการแบ่งส่วน"
@@ -19473,10 +19706,11 @@ msgstr "โปรดเลือกลำดับการพิมพ์ \"ต
 msgid "Spiral vase mode needs no sparse infill, one wall loop and no top shell layers, but the object %1% uses other values, so it will not print as a continuous spiral."
 msgstr "โหมดแจกันเกลียวต้องไม่มีไส้ในแบบโปร่ง มีผนัง 1 รอบ และไม่มีเลเยอร์ผนังด้านบน แต่วัตถุ %1% ใช้ค่าอื่น จึงจะไม่พิมพ์เป็นเกลียวต่อเนื่อง"
 
+# AI Translated
 #. TRN %1% is the object name.
 #, boost-format
 msgid "The sparse infill of the object %1% uses the Crossing strategy with more than 3 lines. Its walls overlap over a large area at every crossing, which can over-extrude there and make the nozzle scrape the infill. Use the Non-crossing strategy or fewer lines."
-msgstr ""
+msgstr "ไส้ในแบบโปร่งของวัตถุ %1% ใช้กลยุทธ์แบบตัดกันโดยมีมากกว่า 3 เส้น ผนังจะซ้อนทับกันเป็นบริเวณกว้างทุกจุดที่ตัดกัน ซึ่งอาจทำให้อัดรีดเกินตรงนั้นและหัวฉีดขูดไส้ใน ให้ใช้กลยุทธ์แบบไม่ตัดกันหรือลดจำนวนเส้น"
 
 #, boost-format
 msgid "While the object %1% itself fits the build volume, it exceeds the maximum build volume height because of material shrinkage compensation."
@@ -19496,8 +19730,9 @@ msgstr "วัตถุ %1% เกินความสูงของปริ�
 msgid "Variable layer height is not supported with Organic supports."
 msgstr "ไม่รองรับความสูงของเลเยอร์ที่แปรผันได้ด้วยการรองรับแบบออร์แกนิก"
 
+# AI Translated
 msgid "The brim filament cannot be a mixed filament."
-msgstr ""
+msgstr "เส้นพลาสติกของขอบยึดชิ้นงานเป็นเส้นพลาสติกผสมไม่ได้"
 
 # AI Translated
 msgid "The wipe tower filament cannot be a mixed filament."
@@ -19674,10 +19909,11 @@ msgstr "กำลังส่งออก G-code"
 msgid "Generating G-code"
 msgstr "กำลังสร้าง G-code"
 
+# AI Translated
 #. TRN %1% is the object name.
 #, boost-format
 msgid "The prime tower is printed at the height of a spiral vase height range of the object %1%. These layers will not print as a continuous spiral."
-msgstr ""
+msgstr "Prime Tower ถูกพิมพ์ที่ความสูงของช่วงความสูงแจกันเกลียวของวัตถุ %1% เลเยอร์เหล่านี้จะไม่พิมพ์เป็นเกลียวต่อเนื่อง"
 
 # AI Translated
 #. TRN %1% is a file path.
@@ -19772,17 +20008,21 @@ msgstr "พื้นผิวแบบกำหนดเองของฐาน
 msgid "Bed custom model"
 msgstr "ฐานพิมพ์รุ่นสั่งทำพิเศษ"
 
+# AI Translated
 msgid "Printer asset plugins"
-msgstr ""
+msgstr "ปลั๊กอินแอสเซ็ตเครื่องพิมพ์"
 
+# AI Translated
 msgid "Resource printer asset plugins whose bed model or texture this printer uses."
-msgstr ""
+msgstr "ปลั๊กอินแอสเซ็ตเครื่องพิมพ์ประเภททรัพยากรที่เครื่องพิมพ์นี้ใช้โมเดลหรือพื้นผิวฐานพิมพ์จากปลั๊กอินนั้น"
 
+# AI Translated
 msgid "Printer plugins used"
-msgstr ""
+msgstr "ปลั๊กอินเครื่องพิมพ์ที่ใช้"
 
+# AI Translated
 msgid "Plugin capabilities referenced by this printer preset, stored as name;uuid;capability."
-msgstr ""
+msgstr "ความสามารถของปลั๊กอินที่พรีเซ็ตเครื่องพิมพ์นี้อ้างถึง เก็บในรูปแบบ name;uuid;capability"
 
 msgid "Elephant foot compensation"
 msgstr "การชดเชยอาการฐานบาน"
@@ -20040,8 +20280,9 @@ msgstr "เลเยอร์การซึมของสีด้านล่
 msgid "The number of layers, including the bottom surface layer, that take the color painted on a bottom surface. Set to 0 to use the bottom shell layers. A value larger than the bottom shell also colors the sparse infill above the painted area."
 msgstr "จำนวนเลเยอร์ รวมเลเยอร์ผิวด้านล่าง ที่รับสีซึ่งระบายบนผิวด้านล่าง ตั้งเป็น 0 เพื่อใช้เลเยอร์ผนังด้านล่าง ค่าที่มากกว่าผนังด้านล่างจะระบายสีไส้ในแบบโปร่งเหนือพื้นที่ที่ระบายสีด้วย"
 
+# AI Translated
 msgid "When enabled on a height range modifier, this Z band is printed in spiral vase mode (single continuous wall, no infill or top solid layers). Use with wall loops = 1 and zero infill. Global Spiral vase in print settings overrides this. Unlike global Spiral vase, there are no solid bottom layers inside the band: spiral slicing starts on the first layer of the modifier. Place solid floors and walls in the print settings below the band; the slicer adds top solid layers on the last normal layer before the band."
-msgstr ""
+msgstr "เมื่อเปิดใช้บนตัวปรับแต่งช่วงความสูง ช่วง Z นี้จะพิมพ์ในโหมดแจกันเกลียว (ผนังชั้นเดียวต่อเนื่อง ไม่มีไส้ในหรือเลเยอร์ทึบด้านบน) ใช้ร่วมกับจำนวนรอบผนัง = 1 และไส้ในเป็นศูนย์ แจกันเกลียวแบบทั้งงานในการตั้งค่าการพิมพ์จะมีผลเหนือกว่าตัวเลือกนี้ ต่างจากแจกันเกลียวแบบทั้งงาน ภายในช่วงนี้จะไม่มีเลเยอร์ทึบด้านล่าง: การสไลซ์แบบเกลียวเริ่มที่เลเยอร์แรกของตัวปรับแต่ง ให้สร้างพื้นและผนังทึบด้วยการตั้งค่าการพิมพ์ใต้ช่วงนี้ สไลเซอร์จะเพิ่มเลเยอร์ทึบด้านบนที่เลเยอร์ปกติสุดท้ายก่อนถึงช่วงนี้"
 
 msgid "Smooth Spiral"
 msgstr "เกลียวเรียบ"
@@ -20572,6 +20813,7 @@ msgstr "เปิดตัวเลือกนี้เพื่อลดคว
 msgid "Slow down for curled perimeters"
 msgstr "ชะลอความเร็วลงสำหรับขอบเขตที่โค้งงอ"
 
+# AI Translated
 #, no-c-format, no-boost-format
 msgid ""
 "Enable this option to slow down printing in areas where perimeters may have curled upwards.\n"
@@ -20589,17 +20831,36 @@ msgid ""
 "Note: When this option is enabled, overhang perimeters are treated like overhangs, meaning the overhang speed is applied even if the overhanging perimeter is part of a bridge.\n"
 "For example, when the perimeters are 100% overhanging, with no wall supporting them from underneath, the 75-87% overhang speed will be applied, limited by the bridge speed."
 msgstr ""
+"เปิดตัวเลือกนี้เพื่อลดความเร็วในการพิมพ์บริเวณที่เส้นรอบวงอาจโค้งงอขึ้น\n"
+"ตัวอย่างเช่น จะลดความเร็วเพิ่มเติมเมื่อพิมพ์ส่วนยื่นที่มุมแหลม เช่น ด้านหน้าลำเรือ Benchy เพื่อลดการโค้งงอที่สะสมขึ้นเรื่อย ๆ หลายเลเยอร์\n"
+"\n"
+"โดยทั่วไปแนะนำให้เปิดตัวเลือกนี้ไว้ เว้นแต่การระบายความร้อนของเครื่องพิมพ์แรงพอ หรือความเร็วพิมพ์ช้าพอที่เส้นรอบวงจะไม่โค้งงอ\n"
+"หากพิมพ์ด้วยความเร็วเส้นรอบวงด้านนอกสูง พารามิเตอร์นี้อาจทำให้เกิดสิ่งแปลกปลอมบนผนังเมื่อชะลอความเร็ว เนื่องจากความเร็วพิมพ์ที่ต่างกันมากอาจทำให้ชุดดันเส้นปรับตามการเปลี่ยนแปลงอัตราการไหลไม่ทัน\n"
+"สาเหตุหลักของสิ่งแปลกปลอมเหล่านี้มักเป็นเพราะการปรับ PA คลาดเคลื่อนเล็กน้อย โดยเฉพาะเมื่อใช้เวลาปรับเรียบ PA สูง\n"
+"\n"
+"คำแนะนำเมื่อเปิดตัวเลือกนี้:\n"
+"1. ลดเวลาปรับเรียบของ Pressure Advance เป็น 0.015 - 0.02 เพื่อให้ชุดดันเส้นตอบสนองต่อการเปลี่ยนความเร็วได้เร็ว\n"
+"2. เพิ่มความเร็วพิมพ์ขั้นต่ำเพื่อจำกัดขนาดของการชะลอและลดความต่างระหว่างช่วงเร็วกับช่วงช้า\n"
+"3. หากยังมีสิ่งแปลกปลอม ให้เปิดอัตราการอัดรีดให้เรียบ (ERS) เพื่อให้การเปลี่ยนอัตราการไหลราบรื่นขึ้น\n"
+"\n"
+"หมายเหตุ: เมื่อเปิดตัวเลือกนี้ เส้นรอบวงที่ยื่นออกจะถูกถือเป็นส่วนยื่น หมายความว่าจะใช้ความเร็วส่วนยื่นแม้เส้นรอบวงที่ยื่นนั้นเป็นส่วนหนึ่งของสะพาน\n"
+"ตัวอย่างเช่น เมื่อเส้นรอบวงยื่นออก 100% โดยไม่มีผนังรองรับด้านล่าง จะใช้ความเร็วส่วนยื่น 75-87% โดยจำกัดด้วยความเร็วสะพาน"
 
+# AI Translated
 #, no-c-format, no-boost-format
 msgid ""
 "Speeds for walls that overhang the layer below, by how much of their line width overhangs. The speed blends from the wall speed at 10% to each speed in turn, and reaches each one at the top of its range.\n"
 "Above 87%, the last speed holds while \"Slow down for curled perimeters\" is on. Otherwise the speed blends into the external bridge speed at 100%.\n"
 "A percentage is taken of the outer wall speed for outer walls, and of the inner wall speed for inner walls. 0 keeps the wall speed at that point."
 msgstr ""
+"ความเร็วสำหรับผนังที่ยื่นออกจากเลเยอร์ด้านล่าง ตามสัดส่วนความกว้างเส้นที่ยื่นออก ความเร็วจะค่อย ๆ เปลี่ยนจากความเร็วผนังที่ 10% ไปยังแต่ละความเร็วตามลำดับ และถึงแต่ละค่าที่ขอบบนของช่วงนั้น\n"
+"เหนือ 87% ความเร็วสุดท้ายจะคงไว้ขณะเปิด \"ชะลอความเร็วลงสำหรับขอบเขตที่โค้งงอ\" มิฉะนั้นความเร็วจะค่อย ๆ เปลี่ยนเป็นความเร็วสะพานภายนอกที่ 100%\n"
+"เปอร์เซ็นต์คำนวณจากความเร็วผนังด้านนอกสำหรับผนังด้านนอก และจากความเร็วผนังด้านในสำหรับผนังด้านใน 0 จะคงความเร็วผนังไว้ที่จุดนั้น"
 
 msgid "mm/s or %"
 msgstr "มิลลิเมตร/วินาที หรือ %"
 
+# AI Translated
 msgid ""
 "Speed of the externally visible bridge extrusions.\n"
 "\n"
@@ -20607,12 +20868,21 @@ msgid ""
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and \"Max external volumetric speed\"."
 msgstr ""
+"ความเร็วของการพิมพ์สะพานที่มองเห็นจากภายนอก\n"
+"\n"
+"นอกจากนี้ หากปิด ชะลอความเร็วลงสำหรับขอบเขตที่โค้งงอ จะใช้เป็นความเร็วพิมพ์ของผนังส่วนยื่นที่มีส่วนรองรับน้อยกว่า 13% ไม่ว่าจะเป็นส่วนหนึ่งของสะพานหรือส่วนยื่น\n"
+"\n"
+"ความเร็วที่ได้จะถูกจำกัดด้วย \"ความเร็วปริมาตรสูงสุด\" และ \"ความเร็วปริมาตรภายนอกสูงสุด\" ของเส้นพลาสติก"
 
+# AI Translated
 msgid ""
 "Speed of internal bridges. If the value is expressed as a percentage, it will be calculated based on the bridge_speed. Default value is 150%.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"ความเร็วของสะพานภายใน หากระบุเป็นเปอร์เซ็นต์ จะคำนวณจาก bridge_speed ค่าเริ่มต้นคือ 150%\n"
+"\n"
+"ความเร็วที่ได้จะถูกจำกัดด้วย \"ความเร็วปริมาตรสูงสุด\" ของเส้นพลาสติก"
 
 msgid "This is the distance from the model to the outermost brim line."
 msgstr "ระยะห่างจากแบบจำลองถึงเส้นขอบยึดชิ้นงานด้านนอกสุด"
@@ -20711,10 +20981,13 @@ msgstr "รวมขอบยึดชิ้นงาน"
 msgid "Combine multiple brims into one when they are close to each other. This can improve brim adhesion."
 msgstr "รวมขอบยึดชิ้นงานหลายอันเป็นอันเดียวเมื่ออยู่ใกล้กัน วิธีนี้สามารถปรับปรุงการยึดเกาะของขอบยึดชิ้นงานได้"
 
+# AI Translated
 msgid ""
 "Filament to print the brim.\n"
 "\"Default\" prints it with the first filament that prints the object on the first layer."
 msgstr ""
+"เส้นพลาสติกสำหรับพิมพ์ขอบยึดชิ้นงาน\n"
+"\"ค่าเริ่มต้น\" จะพิมพ์ด้วยเส้นพลาสติกเส้นแรกที่พิมพ์วัตถุบนเลเยอร์แรก"
 
 msgid "Only draw brim over the sharp edges of the model."
 msgstr "วาดขอบยึดชิ้นงานไว้เหนือขอบคมของชิ้นงานเท่านั้น"
@@ -20734,11 +21007,15 @@ msgstr ""
 msgid "Brim ear detection radius"
 msgstr "รัศมีการตรวจจับขอบหู"
 
+# AI Translated
 msgid ""
 "The direction change at a corner is measured over a window of this length along the outline.\n"
 "The window grows while the outline keeps curving, so a rounded corner counts as one corner once its whole turn is seen.\n"
 "0 to measure the angle at every vertex without smoothing."
 msgstr ""
+"การเปลี่ยนทิศทางที่มุมวัดในช่วงความยาวนี้ตามเส้นขอบ\n"
+"ช่วงจะยาวขึ้นขณะที่เส้นขอบยังโค้งต่อไป มุมโค้งมนจึงนับเป็นมุมเดียวเมื่อเห็นการเลี้ยวทั้งหมด\n"
+"0 เพื่อวัดมุมที่ทุกจุดยอดโดยไม่ปรับให้เรียบ"
 
 # AI Translated
 msgid "Brim ears outer only"
@@ -21180,20 +21457,28 @@ msgstr "ลวดลายเส้นทึบภายใน หากเป�
 msgid "Line width of outer wall. If expressed as a %, it will be computed over the nozzle diameter."
 msgstr "ความกว้างของเส้นของผนังด้านนอก หากแสดงเป็น % จะคำนวณตามเส้นผ่านศูนย์กลางของหัวฉีด"
 
+# AI Translated
 msgid ""
 "This is the printing speed for the outer walls of parts. These are generally printed slower than inner walls for higher quality.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and \"Max external volumetric speed\"."
 msgstr ""
+"ความเร็วในการพิมพ์ผนังด้านนอกของชิ้นส่วน โดยทั่วไปจะพิมพ์ช้ากว่าผนังด้านในเพื่อคุณภาพที่สูงขึ้น\n"
+"\n"
+"ความเร็วที่ได้จะถูกจำกัดด้วย \"ความเร็วปริมาตรสูงสุด\" และ \"ความเร็วปริมาตรภายนอกสูงสุด\" ของเส้นพลาสติก"
 
 msgid "Small perimeters"
 msgstr "เส้นรอบวงเล็ก"
 
+# AI Translated
 msgid ""
 "This separate setting will affect the speed of perimeters having radius <= small_perimeter_threshold (usually holes). If expressed as percentage (for example: 80%) it will be calculated on the outer wall speed setting above.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and, on outer walls, \"Max external volumetric speed\"."
 msgstr ""
+"การตั้งค่าแยกนี้มีผลต่อความเร็วของเส้นรอบวงที่มีรัศมี <= small_perimeter_threshold (ปกติคือรู) หากระบุเป็นเปอร์เซ็นต์ (เช่น 80%) จะคำนวณจากการตั้งค่าความเร็วผนังด้านนอกด้านบน\n"
+"\n"
+"ความเร็วที่ได้จะถูกจำกัดด้วย \"ความเร็วปริมาตรสูงสุด\" ของเส้นพลาสติก และสำหรับผนังด้านนอกจะถูกจำกัดด้วย \"ความเร็วปริมาตรภายนอกสูงสุด\" ด้วย"
 
 msgid "Small perimeters threshold"
 msgstr "เกณฑ์ขอบเขตขนาดเล็ก"
@@ -21205,11 +21490,15 @@ msgstr "นี่เป็นการกำหนดเกณฑ์สำหร
 msgid "Small support perimeters"
 msgstr "เส้นรอบรูปส่วนรองรับขนาดเล็ก"
 
+# AI Translated
 msgid ""
 "Same as \"Small perimeters\", but for supports. This separate setting will affect the speed of support for areas <= `small_support_perimeter_threshold`. If expressed as a percentage (for example: 80%), it will be calculated on the support or support interface speed setting above.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"เหมือน \"เส้นรอบวงเล็ก\" แต่สำหรับส่วนรองรับ การตั้งค่าแยกนี้มีผลต่อความเร็วของส่วนรองรับสำหรับพื้นที่ <= `small_support_perimeter_threshold` หากระบุเป็นเปอร์เซ็นต์ (เช่น 80%) จะคำนวณจากการตั้งค่าความเร็วส่วนรองรับหรือผิวสัมผัสส่วนรองรับด้านบน\n"
+"\n"
+"ความเร็วที่ได้จะถูกจำกัดด้วย \"ความเร็วปริมาตรสูงสุด\" ของเส้นพลาสติก"
 
 # AI Translated
 msgid "Small support perimeters threshold"
@@ -21219,82 +21508,116 @@ msgstr "เกณฑ์เส้นรอบรูปส่วนรองรั
 msgid "This sets the threshold for small support perimeter length. The default threshold is 0mm."
 msgstr "ตั้งค่าเกณฑ์สำหรับความยาวเส้นรอบรูปส่วนรองรับขนาดเล็ก เกณฑ์เริ่มต้นคือ 0mm"
 
+# AI Translated
 msgid "Volumetric speeds"
-msgstr ""
+msgstr "ความเร็วปริมาตร"
 
+# AI Translated
 msgid ""
 "Set the speed of each feature as a volumetric flow (mm³/s) instead of a linear speed (mm/s). Each line is then printed at its feature's flow divided by the line's cross section, so lines of different width or height extrude the same flow. A volumetric speed expressed as a percentage is calculated on the filament's \"Max volumetric speed\", which still limits every speed, as \"Max external volumetric speed\" does for the visible features.\n"
 "\n"
 "Small perimeter, overhang, ironing and travel speeds keep their own settings, applied over the resulting speeds. Calibration prints ignore this option."
 msgstr ""
+"กำหนดความเร็วของแต่ละประเภทเส้นเป็นอัตราการไหลเชิงปริมาตร (mm³/s) แทนความเร็วเชิงเส้น (mm/s) จากนั้นแต่ละเส้นจะพิมพ์ด้วยอัตราการไหลของประเภทเส้นนั้นหารด้วยพื้นที่หน้าตัดของเส้น เส้นที่กว้างหรือสูงต่างกันจึงอัดรีดด้วยอัตราการไหลเท่ากัน ความเร็วปริมาตรที่ระบุเป็นเปอร์เซ็นต์จะคำนวณจาก \"ความเร็วปริมาตรสูงสุด\" ของเส้นพลาสติก ซึ่งยังคงจำกัดทุกความเร็ว เช่นเดียวกับที่ \"ความเร็วปริมาตรภายนอกสูงสุด\" จำกัดประเภทเส้นที่มองเห็นได้\n"
+"\n"
+"ความเร็วเส้นรอบวงเล็ก ส่วนยื่น การรีดผิว และการเดินหัวเปล่า ยังใช้การตั้งค่าของตัวเอง โดยใช้ทับบนความเร็วที่คำนวณได้ งานพิมพ์ปรับเทียบจะไม่สนใจตัวเลือกนี้"
 
+# AI Translated
 msgid ""
 "Volumetric flow of this feature when volumetric speeds are enabled. If expressed as a percentage, it is calculated on the filament's \"Max volumetric speed\".\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"อัตราการไหลเชิงปริมาตรของประเภทเส้นนี้เมื่อเปิดใช้งานความเร็วปริมาตร หากระบุเป็นเปอร์เซ็นต์ จะคำนวณจาก \"ความเร็วปริมาตรสูงสุด\" ของเส้นพลาสติก\n"
+"\n"
+"ความเร็วที่ได้จะถูกจำกัดด้วย \"ความเร็วปริมาตรสูงสุด\" ของเส้นพลาสติก"
 
+# AI Translated
 msgid ""
 "Volumetric flow of this feature when volumetric speeds are enabled. If expressed as a percentage, it is calculated on the filament's \"Max volumetric speed\".\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and, on outer walls, \"Max external volumetric speed\"."
 msgstr ""
+"อัตราการไหลเชิงปริมาตรของประเภทเส้นนี้เมื่อเปิดใช้งานความเร็วปริมาตร หากระบุเป็นเปอร์เซ็นต์ จะคำนวณจาก \"ความเร็วปริมาตรสูงสุด\" ของเส้นพลาสติก\n"
+"\n"
+"ความเร็วที่ได้จะถูกจำกัดด้วย \"ความเร็วปริมาตรสูงสุด\" ของเส้นพลาสติก และสำหรับผนังด้านนอกจะถูกจำกัดด้วย \"ความเร็วปริมาตรภายนอกสูงสุด\" ด้วย"
 
+# AI Translated
 msgid ""
 "Volumetric flow of this feature when volumetric speeds are enabled. If expressed as a percentage, it is calculated on the filament's \"Max volumetric speed\".\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and \"Max external volumetric speed\"."
 msgstr ""
+"อัตราการไหลเชิงปริมาตรของประเภทเส้นนี้เมื่อเปิดใช้งานความเร็วปริมาตร หากระบุเป็นเปอร์เซ็นต์ จะคำนวณจาก \"ความเร็วปริมาตรสูงสุด\" ของเส้นพลาสติก\n"
+"\n"
+"ความเร็วที่ได้จะถูกจำกัดด้วย \"ความเร็วปริมาตรสูงสุด\" และ \"ความเร็วปริมาตรภายนอกสูงสุด\" ของเส้นพลาสติก"
 
+# AI Translated
 msgid ""
 "Volumetric flow of this feature when volumetric speeds are enabled. If expressed as a percentage, it is calculated on the filament's \"Max volumetric speed\".\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and, unless the surface is ironed, \"Max external volumetric speed\"."
 msgstr ""
+"อัตราการไหลเชิงปริมาตรของประเภทเส้นนี้เมื่อเปิดใช้งานความเร็วปริมาตร หากระบุเป็นเปอร์เซ็นต์ จะคำนวณจาก \"ความเร็วปริมาตรสูงสุด\" ของเส้นพลาสติก\n"
+"\n"
+"ความเร็วที่ได้จะถูกจำกัดด้วย \"ความเร็วปริมาตรสูงสุด\" ของเส้นพลาสติก และหากไม่ได้รีดผิวพื้นผิวนั้น จะถูกจำกัดด้วย \"ความเร็วปริมาตรภายนอกสูงสุด\" ด้วย"
 
+# AI Translated
 msgid "First layer volumetric speed"
-msgstr ""
+msgstr "ความเร็วปริมาตรเลเยอร์แรก"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: unit changed to mm³/s; written as in the sibling 'mm/s² or %' entry (มม.)
 msgid "mm³/s or %"
-msgstr ""
+msgstr "มม.³/วินาที หรือ %"
 
 # AI Translated
 msgid "First layer infill"
 msgstr "ไส้ในเลเยอร์แรก"
 
+# AI Translated
 msgid "First layer infill volumetric speed"
-msgstr ""
+msgstr "ความเร็วปริมาตรไส้ในเลเยอร์แรก"
 
 # AI Translated
 msgid "Outer wall volumetric speed"
 msgstr "ความเร็วปริมาตรผนังด้านนอก"
 
+# AI Translated
 msgid "Inner wall volumetric speed"
-msgstr ""
+msgstr "ความเร็วปริมาตรผนังด้านใน"
 
+# AI Translated
 msgid "Sparse infill volumetric speed"
-msgstr ""
+msgstr "ความเร็วปริมาตรไส้ในแบบโปร่ง"
 
+# AI Translated
 msgid "Internal solid infill volumetric speed"
-msgstr ""
+msgstr "ความเร็วปริมาตรไส้ในแบบทึบ"
 
+# AI Translated
 msgid "Top surface volumetric speed"
-msgstr ""
+msgstr "ความเร็วปริมาตรผิวด้านบน"
 
+# AI Translated
 msgid "Gap infill volumetric speed"
-msgstr ""
+msgstr "ความเร็วปริมาตรเติมช่องว่าง"
 
+# AI Translated
 msgid "Support volumetric speed"
-msgstr ""
+msgstr "ความเร็วปริมาตรส่วนรองรับ"
 
+# AI Translated
 msgid "Support interface volumetric speed"
-msgstr ""
+msgstr "ความเร็วปริมาตรผิวสัมผัสส่วนรองรับ"
 
+# AI Translated
 msgid "External bridge volumetric speed"
-msgstr ""
+msgstr "ความเร็วปริมาตรสะพานภายนอก"
 
+# AI Translated
 msgid "Internal bridge volumetric speed"
-msgstr ""
+msgstr "ความเร็วปริมาตรสะพานภายใน"
 
 msgid "Walls printing order"
 msgstr "สั่งพิมพ์ผนัง"
@@ -21630,14 +21953,19 @@ msgstr "ความเร็วตามปริมาตรเมื่อท
 msgid "This setting is the volume of filament that can be melted and extruded per second. Printing speed is limited by max volumetric speed, in case of too high and unreasonable speed setting. This value cannot be zero."
 msgstr "การตั้งค่านี้หมายถึงปริมาณเส้นพลาสติกที่สามารถหลอมและอัดขึ้นรูปต่อวินาทีได้ ความเร็วในการพิมพ์จะถูกจำกัดด้วยความเร็วปริมาตรสูงสุด ในกรณีที่ตั้งค่าความเร็วไว้สูงเกินไปและไม่เหมาะสม ไม่สามารถเป็นศูนย์ได้"
 
+# AI Translated
 msgid "Max external volumetric speed"
-msgstr ""
+msgstr "ความเร็วปริมาตรภายนอกสูงสุด"
 
+# AI Translated
 msgid ""
 "Lower volumetric speed limit for the visible external features: outer walls, external bridges and overhang walls, and top surfaces that are not ironed. It applies on top of the max volumetric speed. 0 means no extra limit.\n"
 "\n"
 "Set it to the highest flow at which this material still prints glossy, to keep the surface finish while the rest of the print runs at the max volumetric speed."
 msgstr ""
+"ขีดจำกัดความเร็วปริมาตรที่ต่ำกว่าสำหรับประเภทเส้นภายนอกที่มองเห็นได้: ผนังด้านนอก สะพานภายนอกและผนังส่วนยื่น และผิวด้านบนที่ไม่ได้รีดผิว ใช้เพิ่มเติมจากความเร็วปริมาตรสูงสุด 0 หมายถึงไม่มีขีดจำกัดเพิ่ม\n"
+"\n"
+"ตั้งเป็นอัตราการไหลสูงสุดที่วัสดุนี้ยังพิมพ์ออกมาเงางาม เพื่อรักษาผิวสำเร็จไว้ ขณะที่ส่วนอื่นของงานพิมพ์ใช้ความเร็วปริมาตรสูงสุด"
 
 msgid "Filament load time"
 msgstr "เวลาในการโหลดเส้นพลาสติก"
@@ -21981,11 +22309,13 @@ msgstr "ราคาเส้นพลาสติก. สำหรับสถ�
 msgid "money/kg"
 msgstr "เงิน/กก."
 
+# AI Translated
 msgid "Filament left on spool"
-msgstr ""
+msgstr "เส้นพลาสติกที่เหลือบนสปูล"
 
+# AI Translated
 msgid "Weight of filament still on the spool. After slicing, APslicer warns you if the print needs more. 0 = unknown."
-msgstr ""
+msgstr "น้ำหนักของเส้นพลาสติกที่ยังเหลือบนสปูล หลังสไลซ์ APslicer จะเตือนหากงานพิมพ์ต้องใช้มากกว่านี้ 0 = ไม่ทราบ"
 
 msgid "Vendor of filament. For show only."
 msgstr "ผู้จำหน่ายเส้นพลาสติก. สำหรับการแสดงเท่านั้น"
@@ -22062,21 +22392,29 @@ msgstr "ไส้ในหลายบรรทัด"
 msgid "Using multiple lines for the infill pattern, if supported by infill pattern."
 msgstr "การใช้หลายบรรทัดสำหรับรูปแบบ ไส้ใน หากรองรับโดยรูปแบบ ไส้ใน"
 
+# AI Translated
 msgid "Sparse infill strategy"
-msgstr ""
+msgstr "กลยุทธ์ไส้ในแบบโปร่ง"
 
+# AI Translated
 msgid ""
 "How the lines of the Grid, Triangles, Tri-hexagon, Cubic, Quarter Cubic, Adaptive Cubic and Support Cubic patterns meet.\n"
 " - Default: crossing with a single line, non-crossing with multiline infill.\n"
 " - Crossing: the lines run straight across each other. With multiline infill, the lines of two walls overlap where they cross.\n"
 " - Non-crossing: the lines turn back where they meet instead of crossing, so the walls touch without overlapping."
 msgstr ""
+"วิธีที่เส้นของรูปแบบ กริด, สามเหลี่ยม, ไตรหกเหลี่ยม, คิวบิก, ควอเตอร์ลูกบาศก์, ลูกบาศก์แบบปรับได้ และ รองรับคิวบิก มาบรรจบกัน\n"
+" - ค่าเริ่มต้น: แบบตัดกันเมื่อใช้เส้นเดียว แบบไม่ตัดกันเมื่อใช้ไส้ในหลายบรรทัด\n"
+" - แบบตัดกัน: เส้นวิ่งตัดผ่านกันตรง ๆ เมื่อใช้ไส้ในหลายบรรทัด เส้นของผนังสองด้านจะซ้อนทับกันตรงจุดที่ตัดกัน\n"
+" - แบบไม่ตัดกัน: เส้นจะวกกลับตรงจุดที่บรรจบกันแทนการตัดผ่าน ผนังจึงสัมผัสกันโดยไม่ซ้อนทับ"
 
+# AI Translated
 msgid "Crossing"
-msgstr ""
+msgstr "แบบตัดกัน"
 
+# AI Translated
 msgid "Non-crossing"
-msgstr ""
+msgstr "แบบไม่ตัดกัน"
 
 # AI Translated
 msgid "Adaptive density (experimental)"
@@ -22322,17 +22660,25 @@ msgstr "ความสูงเลเยอร์แรก"
 msgid "Height of the first layer. Making the first layer height thicker can improve build plate adhesion."
 msgstr "ความสูงเลเยอร์แรก การเพิ่มความหนาของเลเยอร์แรกสามารถช่วยให้ยึดเกาะกับฐานพิมพ์ได้ดีขึ้น"
 
+# AI Translated
 msgid ""
 "This is the speed for the walls and brim of the first layer.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and, on outer walls, \"Max external volumetric speed\"."
 msgstr ""
+"ความเร็วสำหรับผนังและขอบยึดชิ้นงานของเลเยอร์แรก\n"
+"\n"
+"ความเร็วที่ได้จะถูกจำกัดด้วย \"ความเร็วปริมาตรสูงสุด\" ของเส้นพลาสติก และสำหรับผนังด้านนอกจะถูกจำกัดด้วย \"ความเร็วปริมาตรภายนอกสูงสุด\" ด้วย"
 
+# AI Translated
 msgid ""
 "This is the speed for the first layer except for walls and brim, such as infill, gap fill and support.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"ความเร็วสำหรับเลเยอร์แรกยกเว้นผนังและขอบยึดชิ้นงาน เช่น ไส้ใน การเติมช่องว่าง และส่วนรองรับ\n"
+"\n"
+"ความเร็วที่ได้จะถูกจำกัดด้วย \"ความเร็วปริมาตรสูงสุด\" ของเส้นพลาสติก"
 
 # AI Translated
 msgid "First layer travel speed"
@@ -22621,11 +22967,15 @@ msgstr "เลเยอร์และปริมณฑล"
 msgid "Don't print gap fill with a length is smaller than the threshold specified (in mm). This setting applies to top, bottom and solid infill and, if using the classic perimeter generator, to wall gap fill."
 msgstr "อย่าพิมพ์การเติมช่องว่างโดยมีความยาวน้อยกว่าเกณฑ์ที่ระบุ (เป็นมม.) การตั้งค่านี้ใช้กับการเติมช่องว่างด้านบน ด้านล่าง และทึบ และหากใช้เครื่องกำเนิดเส้นรอบวงแบบคลาสสิก ก็สามารถทำการเติมช่องว่างที่ผนังได้"
 
+# AI Translated
 msgid ""
 "This is the speed for gap infill. Gaps usually have irregular line width and should be printed more slowly.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"ความเร็วสำหรับการเติมช่องว่าง ช่องว่างมักมีความกว้างเส้นไม่สม่ำเสมอและควรพิมพ์ช้าลง\n"
+"\n"
+"ความเร็วที่ได้จะถูกจำกัดด้วย \"ความเร็วปริมาตรสูงสุด\" ของเส้นพลาสติก"
 
 msgid "Precise Z height"
 msgstr "ความสูง Z ที่แม่นยำ"
@@ -23156,11 +23506,15 @@ msgstr "ด้านบน/ด้านล่างของช่องทึ�
 msgid "Top solid infill area is enlarged slightly to overlap with wall for better bonding and to minimize the appearance of pinholes where the top infill meets the walls. A value of 25-30% is a good starting point, minimizing the appearance of pinholes. The percentage value is relative to the inner wall line width."
 msgstr "พื้นที่ไส้ในแบบทึบด้านบนจะถูกขยายให้ใหญ่ขึ้นเล็กน้อยเพื่อให้ทับซ้อนกับผนังเพื่อการยึดเกาะที่ดีขึ้น และเพื่อลดการเกิดรูเข็มที่ซึ่งไส้ในด้านบนบรรจบกับผนัง ค่า 25-30% ถือเป็นจุดเริ่มต้นที่ดี โดยช่วยลดการเกิดรูเข็มให้เหลือน้อยที่สุด ค่าเปอร์เซ็นต์สัมพันธ์กับความกว้างของเส้นของผนังด้านใน"
 
+# AI Translated
 msgid ""
 "This is the speed for internal sparse infill.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"ความเร็วสำหรับไส้ในแบบโปร่งภายใน\n"
+"\n"
+"ความเร็วที่ได้จะถูกจำกัดด้วย \"ความเร็วปริมาตรสูงสุด\" ของเส้นพลาสติก"
 
 msgid "Inherits profile"
 msgstr "สืบทอดโปรไฟล์"
@@ -23262,11 +23616,15 @@ msgstr "ระยะห่างระหว่างเส้นรีดผิ
 msgid "The distance to keep from the edges. A value of 0 sets this to half of the nozzle diameter."
 msgstr "ระยะห่างที่ต้องเก็บจากขอบ ค่า 0 ตั้งค่านี้เป็นครึ่งหนึ่งของเส้นผ่านศูนย์กลางหัวฉีด"
 
+# AI Translated
 msgid ""
 "This is the print speed for ironing lines.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"ความเร็วในการพิมพ์เส้นรีดผิว\n"
+"\n"
+"ความเร็วที่ได้จะถูกจำกัดด้วย \"ความเร็วปริมาตรสูงสุด\" ของเส้นพลาสติก"
 
 msgid "Ironing angle offset"
 msgstr "ชดเชยมุมรีดผิว"
@@ -23883,11 +24241,15 @@ msgstr ""
 msgid "Line width of inner wall. If expressed as a %, it will be computed over the nozzle diameter."
 msgstr "ความกว้างของเส้นของผนังด้านใน หากแสดงเป็น % จะคำนวณตามเส้นผ่านศูนย์กลางของหัวฉีด"
 
+# AI Translated
 msgid ""
 "This is the speed for inner walls.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"ความเร็วสำหรับผนังด้านใน\n"
+"\n"
+"ความเร็วที่ได้จะถูกจำกัดด้วย \"ความเร็วปริมาตรสูงสุด\" ของเส้นพลาสติก"
 
 # AI Translated
 msgid "This is the number of walls per layer."
@@ -24378,14 +24740,19 @@ msgstr ""
 "\n"
 "สิ่งนี้มีประโยชน์เมื่อพิมพ์ด้วยลำดับการพิมพ์ด้านนอก/ด้านในหรือด้านใน/ด้านนอก/ด้านใน เนื่องจากในโหมดเหล่านี้ มีแนวโน้มว่าปริมณฑลภายนอกจะถูกพิมพ์ทันทีหลังจากการยกเลิกการถอยกลับ"
 
+# AI Translated
 msgid "Retract after outer wall"
-msgstr ""
+msgstr "ดึงกลับหลังผนังด้านนอก"
 
+# AI Translated
 msgid ""
 "Always retract when the nozzle leaves an outer wall, even if the travel is shorter than the travel distance threshold.\n"
 "\n"
 "Without a retraction, a very short travel, for example to gap infill inside a thin wall, can drag the end of the outer wall inward and leave a visible dent at the seam."
 msgstr ""
+"ดึงกลับทุกครั้งเมื่อหัวฉีดออกจากผนังด้านนอก แม้ระยะเดินหัวเปล่าจะสั้นกว่าเกณฑ์ระยะเดินหัวเปล่า\n"
+"\n"
+"หากไม่มีการดึงกลับ การเดินหัวเปล่าระยะสั้นมาก เช่น ไปยังการเติมช่องว่างภายในผนังบาง อาจลากปลายผนังด้านนอกเข้าด้านในและทิ้งรอยบุ๋มที่มองเห็นได้ที่รอยตะเข็บ"
 
 msgid "Wipe speed"
 msgstr "ความเร็วเช็ดหัวฉีด"
@@ -24502,14 +24869,19 @@ msgstr ""
 msgid "Line width of internal solid infill. If expressed as a %, it will be computed over the nozzle diameter."
 msgstr "ความกว้างของเส้นของ ไส้ใน ทึบภายใน หากแสดงเป็น % จะคำนวณตามเส้นผ่านศูนย์กลางของหัวฉีด"
 
+# AI Translated
 msgid ""
 "This is the speed for internal solid infill, not including the top or bottom surface.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"ความเร็วสำหรับไส้ในแบบทึบ ไม่รวมผิวด้านบนหรือด้านล่าง\n"
+"\n"
+"ความเร็วที่ได้จะถูกจำกัดด้วย \"ความเร็วปริมาตรสูงสุด\" ของเส้นพลาสติก"
 
+# AI Translated
 msgid "This enables spiraling, which smooths out the Z moves of the outer contour and turns a solid model into a single walled print with solid bottom layers. The final generated model has no seam. Global Spiral vase overrides height-range spiral modifiers."
-msgstr ""
+msgstr "เปิดการพิมพ์แบบเกลียว ซึ่งทำให้การเคลื่อนที่แกน Z ของเส้นขอบนอกราบรื่น และเปลี่ยนโมเดลทึบเป็นงานพิมพ์ผนังชั้นเดียวที่มีเลเยอร์ทึบด้านล่าง โมเดลที่สร้างขึ้นจะไม่มีรอยตะเข็บ แจกันเกลียวแบบทั้งงานจะมีผลเหนือตัวปรับแต่งเกลียวแบบช่วงความสูง"
 
 # AI Translated
 msgid ""
@@ -24608,11 +24980,13 @@ msgstr "เครื่องมือต่อแกนทรี"
 msgid "Number of independent toolheads per gantry along X. 2 for IDEX-style."
 msgstr "จำนวนหัวพิมพ์อิสระต่อแกนทรีตามแนวแกน X 2 สำหรับแบบ IDEX"
 
+# AI Translated
 msgid "Tool 1 Position"
-msgstr ""
+msgstr "ตำแหน่งเครื่องมือ 1"
 
+# AI Translated
 msgid "Physical position on the bed where tool T1 is located. Determines how tool indices map to bed zones. For single-gantry setups (IDEX) only left/right matters; for dual-gantry setups (IQEX) all four corners are selectable (front = lower Y / near the operator, rear = higher Y / back of machine)."
-msgstr ""
+msgstr "ตำแหน่งจริงบนฐานพิมพ์ที่เครื่องมือ T1 อยู่ กำหนดวิธีจับคู่ดัชนีเครื่องมือกับโซนบนฐานพิมพ์ สำหรับระบบแกนทรีเดียว (IDEX) มีผลเฉพาะซ้าย/ขวา สำหรับระบบแกนทรีคู่ (IQEX) เลือกได้ทั้งสี่มุม (หน้า = Y ต่ำ / ใกล้ผู้ใช้งาน, หลัง = Y สูง / ด้านหลังเครื่อง)"
 
 # AI Translated
 msgid "Nozzle Clearance X"
@@ -24998,11 +25372,15 @@ msgstr "ระยะห่างของอินเทอร์เฟซด้
 msgid "This is the spacing of bottom interface lines. 0 means solid interface."
 msgstr "ระยะห่างของบรรทัดอินเทอร์เฟซด้านล่าง ศูนย์หมายถึงอินเทอร์เฟซที่มั่นคง"
 
+# AI Translated
 msgid ""
 "This is the speed for support interfaces.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"ความเร็วสำหรับผิวสัมผัสส่วนรองรับ\n"
+"\n"
+"ความเร็วที่ได้จะถูกจำกัดด้วย \"ความเร็วปริมาตรสูงสุด\" ของเส้นพลาสติก"
 
 msgid "Base pattern"
 msgstr "รูปแบบฐาน"
@@ -25047,11 +25425,15 @@ msgstr "การขยายส่วนรองรับปกติ"
 msgid "Expand (+) or shrink (-) the horizontal span of normal support."
 msgstr "ขยาย (+) หรือย่อ (-) ช่วงแนวนอนของแนวรับปกติ"
 
+# AI Translated
 msgid ""
 "This is the speed for support.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"ความเร็วสำหรับส่วนรองรับ\n"
+"\n"
+"ความเร็วที่ได้จะถูกจำกัดด้วย \"ความเร็วปริมาตรสูงสุด\" ของเส้นพลาสติก"
 
 msgid ""
 "Style and shape of the support.\n"
@@ -25426,11 +25808,15 @@ msgstr "G-code นี้จะถูกแทรกเมื่อมีกา�
 msgid "Line width for top surfaces. If expressed as a %, it will be computed over the nozzle diameter."
 msgstr "ความกว้างของเส้นสำหรับพื้นผิวด้านบน หากแสดงเป็น % จะคำนวณตามเส้นผ่านศูนย์กลางของหัวฉีด"
 
+# AI Translated
 msgid ""
 "This is the speed for solid top surface infill.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and, unless the surface is ironed, \"Max external volumetric speed\"."
 msgstr ""
+"ความเร็วสำหรับไส้ในผิวด้านบนแบบทึบ\n"
+"\n"
+"ความเร็วที่ได้จะถูกจำกัดด้วย \"ความเร็วปริมาตรสูงสุด\" ของเส้นพลาสติก และหากไม่ได้รีดผิวพื้นผิวนั้น จะถูกจำกัดด้วย \"ความเร็วปริมาตรภายนอกสูงสุด\" ด้วย"
 
 msgid "Top shell layers"
 msgstr "เลเยอร์ผนังด้านบน"
@@ -26272,44 +26658,57 @@ msgstr "ไดเร็กทอรีข้อมูล"
 msgid "Load and store settings at the given directory. This is useful for maintaining different profiles or including configurations from a network storage."
 msgstr "โหลดและจัดเก็บการตั้งค่าไว้ที่ไดเร็กทอรีที่กำหนด สิ่งนี้มีประโยชน์สำหรับการรักษาโปรไฟล์ที่แตกต่างกันหรือรวมถึงการกำหนดค่าจากที่จัดเก็บข้อมูลเครือข่าย"
 
+# AI Translated
 msgid "Start the MCP server for AI agents on 127.0.0.1 for this run, whatever the preference says."
-msgstr ""
+msgstr "เริ่มเซิร์ฟเวอร์ MCP สำหรับเอเจนต์ AI บน 127.0.0.1 สำหรับการทำงานครั้งนี้ ไม่ว่าการตั้งค่าจะเป็นอย่างไร"
 
+# AI Translated
 msgid "MCP server port"
-msgstr ""
+msgstr "พอร์ตเซิร์ฟเวอร์ MCP"
 
+# AI Translated
 msgid "Start the MCP server for this run on this port, as --mcp does. 0 takes the port from the preference, or 13619."
-msgstr ""
+msgstr "เริ่มเซิร์ฟเวอร์ MCP สำหรับการทำงานครั้งนี้บนพอร์ตนี้ เช่นเดียวกับ --mcp 0 จะใช้พอร์ตจากการตั้งค่า หรือ 13619"
 
+# AI Translated
 msgid "MCP stdio bridge"
-msgstr ""
+msgstr "บริดจ์ MCP stdio"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Act as an MCP server on standard input and output for clients that cannot use HTTP, forwarding to the running OrcaSlicer (started with --mcp when none answers)."
-msgstr "Act as an MCP server on standard input and output for clients that cannot use HTTP, forwarding to the running APslicer (started with --mcp when none answers)."
+msgstr "ทำงานเป็นเซิร์ฟเวอร์ MCP ผ่านอินพุตและเอาต์พุตมาตรฐานสำหรับไคลเอนต์ที่ใช้ HTTP ไม่ได้ โดยส่งต่อไปยัง APslicer ที่กำลังทำงาน (เริ่มด้วย --mcp หากไม่มีตัวใดตอบสนอง)"
 
+# AI Translated
 msgid "Run a replay or script"
-msgstr ""
+msgstr "เรียกใช้รีเพลย์หรือสคริปต์"
 
+# AI Translated
 msgid "Run a replay (.json) or a Python script (.py) once the GUI is ready, then exit: 0 when it passed or finished, 1 when a step failed or the script did not finish, 2 when the file is invalid or cannot be read."
-msgstr ""
+msgstr "เรียกใช้รีเพลย์ (.json) หรือสคริปต์ Python (.py) เมื่อ GUI พร้อม แล้วออก: 0 เมื่อผ่านหรือเสร็จสิ้น 1 เมื่อมีขั้นตอนล้มเหลวหรือสคริปต์ทำงานไม่เสร็จ 2 เมื่อไฟล์ไม่ถูกต้องหรืออ่านไม่ได้"
 
+# AI Translated
 msgid "Unrestricted Python scripts"
-msgstr ""
+msgstr "สคริปต์ Python แบบไม่จำกัดสิทธิ์"
 
+# AI Translated
 msgid "Let Python scripts bypass the permission checks for this run, whatever the preference says."
-msgstr ""
+msgstr "ให้สคริปต์ Python ข้ามการตรวจสอบสิทธิ์สำหรับการทำงานครั้งนี้ ไม่ว่าการตั้งค่าจะเป็นอย่างไร"
 
+# AI Translated
 msgid "Design tab"
-msgstr ""
+msgstr "แท็บออกแบบ"
 
+# AI Translated
 msgid "Show the Design tab and offer its commands for this run, whatever the CAD feature preference says."
-msgstr ""
+msgstr "แสดงแท็บออกแบบและเปิดให้ใช้คำสั่งของแท็บสำหรับการทำงานครั้งนี้ ไม่ว่าการตั้งค่าฟังก์ชัน CAD จะเป็นอย่างไร"
 
 msgid "Output directory"
 msgstr "ไดเร็กทอรีเอาต์พุต"
 
+# AI Translated
 msgid "This is the output directory for exported files. With --run, it is where the run's files go: a replay's result.json and screenshots, and the files saved without a path."
-msgstr ""
+msgstr "ไดเร็กทอรีผลลัพธ์สำหรับไฟล์ที่ส่งออก เมื่อใช้ --run จะเป็นที่เก็บไฟล์ของการทำงาน: result.json และภาพหน้าจอของรีเพลย์ และไฟล์ที่บันทึกโดยไม่ระบุพาธ"
 
 # AI Translated
 msgid "Export statistics"
@@ -27431,10 +27830,11 @@ msgstr ""
 "ค่าที่เป็นไปได้:\n"
 "[\"Perimeter\", \"ExternalPerimeter\", \"OverhangPerimeter\", \"InternalInfill\", \"SolidInfill\", \"TopSolidInfill\", \"BottomSurface\", \"BridgeInfill\", \"GapFill\", \"Ironing\", \"Skirt\", \"Brim\", \"SupportMaterial\", \"SupportMaterialInterface\", \"SupportTransition\", \"WipeTower\", \"Mixed\"]"
 
+# AI Translated
 #. TRN %1% is the filament slot number, %2% the variant the printer requires, %3% the variant whose values are published.
 #, boost-format
 msgid "Slot %1%: the printer needs the \"%2%\" variant, which the filament does not define. Publishing the values printed with \"%3%\"."
-msgstr ""
+msgstr "ช่อง %1%: เครื่องพิมพ์ต้องใช้รูปแบบ \"%2%\" ซึ่งเส้นพลาสติกไม่ได้กำหนดไว้ จะเผยแพร่ค่าที่พิมพ์ด้วย \"%3%\""
 
 msgid "Error in zip archive"
 msgstr "เกิดข้อผิดพลาดในไฟล์ zip"
@@ -28463,13 +28863,15 @@ msgstr ""
 "เมื่อเปิดใช้งานตัวเลือกการปรับขนาด (แนะนำ) โมเดลจะปรับขนาดแบบไดนามิกให้ตรงกับเส้นผ่านศูนย์กลางหัวฉีดปัจจุบันและความสูงเลเยอร์ที่เหมาะสม ทำให้การทดสอบทั้งแม่นยำและอ่านค่าได้ง่าย\n"
 "ปิดการปรับขนาดเฉพาะเมื่อคุณต้องการพิมพ์โมเดลอ้างอิงตามขนาดเดิมทุกประการ"
 
+# AI Translated
 msgid "Filament: "
-msgstr ""
+msgstr "เส้นพลาสติก: "
 
+# AI Translated
 #. TRN %1% is a filament preset name, %2% the number of the extruder that prints it.
 #, boost-format
 msgid "%1% (Extruder %2%)"
-msgstr ""
+msgstr "%1% (ชุดดันเส้น %2%)"
 
 msgid "PA Calibration"
 msgstr "ปรับเทียบ PA"
@@ -28876,8 +29278,9 @@ msgstr "ไทม์แลปส์"
 msgid "Enable IFS"
 msgstr "เปิดใช้ IFS"
 
+# AI Translated
 msgid "Flow calibration"
-msgstr ""
+msgstr "การปรับเทียบอัตราการไหล"
 
 # AI Translated
 #, c-format, boost-format
@@ -29631,8 +30034,9 @@ msgstr "ไม่พบเซสชันที่ถูกต้อง ดำ�
 msgid "Success!"
 msgstr "สำเร็จ!"
 
+# AI Translated
 msgid "Tip: a printer that has just been switched on can take up to a minute to answer. Wait a little and test again. The computer and the printer must be on the same network (box or router); one can be on a cable and the other on Wi-Fi."
-msgstr ""
+msgstr "เคล็ดลับ: เครื่องพิมพ์ที่เพิ่งเปิดอาจใช้เวลาตอบสนองนานถึงหนึ่งนาที รอสักครู่แล้วทดสอบอีกครั้ง คอมพิวเตอร์และเครื่องพิมพ์ต้องอยู่ในเครือข่ายเดียวกัน (กล่องอินเทอร์เน็ตหรือเราเตอร์) โดยเครื่องหนึ่งต่อสายและอีกเครื่องใช้ Wi-Fi ได้"
 
 # AI Translated
 msgid "Generate API Key"
@@ -29649,17 +30053,21 @@ msgstr "สร้าง API Key แล้ว"
 msgid "Are you sure to log out?"
 msgstr "คุณแน่ใจหรือว่าจะออกจากระบบ?"
 
+# AI Translated
 msgid "Wi-Fi IP address"
-msgstr ""
+msgstr "ที่อยู่ IP ของ Wi-Fi"
 
+# AI Translated
 msgid "Cable (RJ45) IP address"
-msgstr ""
+msgstr "ที่อยู่ IP ของสาย (RJ45)"
 
+# AI Translated
 msgid "Optional. The address of the printer on its network cable (RJ45). APslicer uses the Wi-Fi address or the cable address, whichever answers, and switches by itself if one stops answering."
-msgstr ""
+msgstr "ไม่บังคับ ที่อยู่ของเครื่องพิมพ์บนสายเครือข่าย (RJ45) APslicer จะใช้ที่อยู่ Wi-Fi หรือที่อยู่สาย แล้วแต่ว่าอันไหนตอบสนอง และสลับเองหากอันหนึ่งหยุดตอบสนอง"
 
+# AI Translated
 msgid "Enter the cable (RJ45) IP address first."
-msgstr ""
+msgstr "ป้อนที่อยู่ IP ของสาย (RJ45) ก่อน"
 
 msgid "View print host webui in Device tab"
 msgstr "ดู webui โฮสต์การพิมพ์ในแท็บอุปกรณ์"
@@ -32862,11 +33270,12 @@ msgstr "สเก็ตช์ว่างเปล่า — ไม่มีส�
 msgid "Sketch updated"
 msgstr "อัปเดตสเก็ตช์แล้ว"
 
+# AI Translated
 #. TRN Design tab status after Confirm on a sketch re-opened for editing. %1% is why the model could
 #. not be rebuilt with the edited sketch, such as a fillet that no longer fits.
 #, boost-format
 msgid "The sketch could not be replaced: %1%"
-msgstr ""
+msgstr "ไม่สามารถแทนที่สเก็ตช์ได้: %1%"
 
 # AI Translated
 #, c-format
@@ -32999,10 +33408,11 @@ msgstr[0] "%d องศาอิสระ"
 msgid "Sketch %d"
 msgstr "สเก็ตช์ %d"
 
+# AI Translated
 #. TRN %1% is the name of the sketch being edited, as its Feature tree row shows it.
 #, boost-format
 msgid "Editing: %1%   ·   N = look normal to the plane   ·   Confirm or Cancel in the toolbar"
-msgstr ""
+msgstr "กำลังแก้ไข: %1%   ·   N = มองตั้งฉากกับระนาบ   ·   ยืนยันหรือยกเลิกในแถบเครื่องมือ"
 
 # AI Translated
 #, c-format, boost-format
@@ -33685,8 +34095,9 @@ msgstr "ลากมุมเพื่อปรับขนาด ลากจ�
 msgid "  ·  Esc goes back to Select"
 msgstr "  ·  Esc เพื่อกลับไปที่เครื่องมือเลือก"
 
+# AI Translated
 msgid "  ·  click a constraint badge to select it"
-msgstr ""
+msgstr "  ·  คลิกป้ายเงื่อนไขบังคับเพื่อเลือก"
 
 # AI Translated
 #, c-format, boost-format
@@ -34128,10 +34539,11 @@ msgstr "เงื่อนไขบังคับ"
 msgid "Constraints (%d)"
 msgstr "เงื่อนไขบังคับ (%d)"
 
+# AI Translated
 #. TRN Design tab status line. %1% names the selected sketch constraint, e.g. "Horizontal E0·P0 — E0·P1".
 #, boost-format
 msgid "%1% selected — Delete removes it"
-msgstr ""
+msgstr "เลือก %1% แล้ว — Delete เพื่อลบ"
 
 # AI Translated
 msgid "Constraint deleted"
@@ -34940,8 +35352,9 @@ msgstr "เปลี่ยนชื่อ…"
 msgid "Select a feature, or a body, to rename it"
 msgstr "เลือกฟีเจอร์หรือบอดี้เพื่อเปลี่ยนชื่อ"
 
+# AI Translated
 msgid "Give the selected feature, or the selected body, a name you will recognise in its list"
-msgstr ""
+msgstr "ตั้งชื่อฟีเจอร์หรือบอดี้ที่เลือก ให้จำได้ในรายการ"
 
 # AI Translated
 msgctxt "Design"
@@ -35288,145 +35701,180 @@ msgstr "มุม / ระยะ…"
 msgid "Type the angle between two lines, or the distance between the two picks"
 msgstr "พิมพ์มุมระหว่างเส้นสองเส้น หรือระยะระหว่างสองตำแหน่งที่เลือก"
 
+# AI Translated
 msgctxt "Design"
 msgid "Describe design"
-msgstr ""
+msgstr "อธิบายการออกแบบ"
 
+# AI Translated
 msgctxt "Design"
 msgid "Feature describe"
-msgstr ""
+msgstr "อธิบายฟีเจอร์"
 
+# AI Translated
 msgctxt "Design"
 msgid "Body describe"
-msgstr ""
+msgstr "อธิบายบอดี้"
 
+# AI Translated
 msgctxt "Design"
 msgid "Body section"
-msgstr ""
+msgstr "ภาคตัดบอดี้"
 
+# AI Translated
 msgctxt "Design"
 msgid "Body compare"
-msgstr ""
+msgstr "เปรียบเทียบบอดี้"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch describe"
-msgstr ""
+msgstr "อธิบายสเก็ตช์"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch validate"
-msgstr ""
+msgstr "ตรวจสอบสเก็ตช์"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch list constraints"
-msgstr ""
+msgstr "แสดงเงื่อนไขบังคับของสเก็ตช์"
 
+# AI Translated
 msgctxt "Design"
 msgid "Import step"
-msgstr ""
+msgstr "นำเข้า STEP"
 
+# AI Translated
 msgctxt "Design"
 msgid "Import mesh"
-msgstr ""
+msgstr "นำเข้าเมช"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch blend curve"
-msgstr ""
+msgstr "เส้นโค้งเชื่อมในสเก็ตช์"
 
+# AI Translated
 msgctxt "Design"
 msgid "Set variable"
-msgstr ""
+msgstr "ตั้งค่าตัวแปร"
 
+# AI Translated
 msgctxt "Design"
 msgid "Feature set expression"
-msgstr ""
+msgstr "ตั้งนิพจน์ของฟีเจอร์"
 
+# AI Translated
 msgctxt "Design"
 msgid "Feature move"
-msgstr ""
+msgstr "ย้ายฟีเจอร์"
 
+# AI Translated
 msgctxt "Design"
 msgid "Feature suppress"
-msgstr ""
+msgstr "ระงับฟีเจอร์"
 
+# AI Translated
 msgctxt "Design"
 msgid "Feature rename"
-msgstr ""
+msgstr "เปลี่ยนชื่อฟีเจอร์"
 
+# AI Translated
 msgctxt "Design"
 msgid "Body set"
-msgstr ""
+msgstr "ตั้งค่าบอดี้"
 
+# AI Translated
 msgctxt "Design"
 msgid "Commit to plate"
-msgstr ""
+msgstr "ส่งไปยังเพลต"
 
+# AI Translated
 msgctxt "Design"
 msgid "New design"
-msgstr ""
+msgstr "การออกแบบใหม่"
 
+# AI Translated
 msgctxt "Design"
 msgid "Export step"
-msgstr ""
+msgstr "ส่งออก STEP"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch finish"
-msgstr ""
+msgstr "เสร็จสิ้นสเก็ตช์"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch cancel"
-msgstr ""
+msgstr "ยกเลิกสเก็ตช์"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch edit"
-msgstr ""
+msgstr "แก้ไขสเก็ตช์"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch draw"
-msgstr ""
+msgstr "วาดสเก็ตช์"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch select"
-msgstr ""
+msgstr "เลือกในสเก็ตช์"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch repair"
-msgstr ""
+msgstr "ซ่อมสเก็ตช์"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch set value"
-msgstr ""
+msgstr "ตั้งค่าในสเก็ตช์"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch transform"
-msgstr ""
+msgstr "แปลงรูปในสเก็ตช์"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch pattern"
-msgstr ""
+msgstr "แพทเทิร์นในสเก็ตช์"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch delete constraint"
-msgstr ""
+msgstr "ลบเงื่อนไขบังคับของสเก็ตช์"
 
+# AI Translated
 msgctxt "Design"
 msgid "Align types"
-msgstr ""
+msgstr "จัดแนวประเภท"
 
+# AI Translated
 msgctxt "Design"
 msgid "Select geometry"
-msgstr ""
+msgstr "เลือกรูปทรงเรขาคณิต"
 
+# AI Translated
 msgctxt "Design"
 msgid "Confirm tool"
-msgstr ""
+msgstr "ยืนยันเครื่องมือ"
 
+# AI Translated
 msgctxt "Design"
 msgid "Cancel tool"
-msgstr ""
+msgstr "ยกเลิกเครื่องมือ"
 
+# AI Translated
 msgctxt "Design"
 msgid "Place body"
-msgstr ""
+msgstr "วางบอดี้"
 
 # AI Translated
 msgid "Type the text to insert"
@@ -35864,8 +36312,9 @@ msgstr "ต้องมีผิวหน้าทรงกระบอกทั
 msgid "needs a cylindrical face at both ends — connector %1% is on a curved face"
 msgstr "ต้องมีผิวหน้าทรงกระบอกทั้งสองด้าน — ตัวเชื่อมต่อ %1% อยู่บนผิวหน้าโค้ง"
 
+# AI Translated
 msgid "A picked face or edge is no longer on the model — pick it again"
-msgstr ""
+msgstr "หน้าหรือขอบที่เลือกไม่อยู่บนโมเดลแล้ว — เลือกใหม่"
 
 # AI Translated
 msgid "An angled plane needs an edge to tilt about — pick Edge A"
@@ -36559,8 +37008,9 @@ msgstr "คำแนะนำโหมดมาตรฐาน"
 msgid "Target Color"
 msgstr "สีเป้าหมาย"
 
+# AI Translated
 msgid "Matching Color"
-msgstr ""
+msgstr "สีที่ใกล้เคียง"
 
 # AI Translated
 msgid "Select Color Decomposition"
@@ -36683,12 +37133,14 @@ msgstr "จุดสิ้นสุดการไล่ระดับสี"
 msgid "Gradient color"
 msgstr "สีของการไล่ระดับสี"
 
+# AI Translated
 #. TRN: Co-extruded filament has two or more solid colors side by side along its length (e.g. dual color silk).
 msgid "Add co-extruded color"
-msgstr ""
+msgstr "เพิ่มสีแบบอัดร่วม"
 
+# AI Translated
 msgid "Co-extruded color"
-msgstr ""
+msgstr "สีแบบอัดร่วม"
 
 # AI Translated
 msgid "Add color"
@@ -39957,15 +40409,17 @@ msgstr "คลิกเพื่อแก้ไขอัตราส่วน"
 msgid "Effect Preview"
 msgstr "พรีวิวเอฟเฟกต์"
 
+# AI Translated
 msgid "Mixed Materials"
-msgstr ""
+msgstr "วัสดุผสม"
 
 # AI Translated
 msgid "Remove the third material"
 msgstr "นำวัสดุที่สามออก"
 
+# AI Translated
 msgid "Add material"
-msgstr ""
+msgstr "เพิ่มวัสดุ"
 
 # AI Translated
 msgid "Gradient Effect"
@@ -39975,8 +40429,9 @@ msgstr "เอฟเฟกต์เกรเดียนต์"
 msgid "Enable per-part gradient effect"
 msgstr "เปิดใช้งานเอฟเฟกต์เกรเดียนต์แยกตามชิ้นส่วน"
 
+# AI Translated
 msgid "Recommendations"
-msgstr ""
+msgstr "คำแนะนำ"
 
 # AI Translated
 msgid "-- Select --"
@@ -40473,44 +40928,56 @@ msgctxt "Permission category"
 msgid "Events"
 msgstr "เหตุการณ์"
 
+# AI Translated
 msgid "Enter an absolute path on this computer. Add /* at the end to include the folder and everything below it; no other wildcard is accepted. A read/write grant can create files through open(), but does not cover create or delete events such as os.mkdir and os.remove."
-msgstr ""
+msgstr "ป้อนพาธเต็มบนคอมพิวเตอร์นี้ เพิ่ม /* ต่อท้ายเพื่อรวมโฟลเดอร์และทุกอย่างที่อยู่ภายใต้ ไม่รับไวลด์การ์ดแบบอื่น สิทธิ์อ่าน/เขียนสามารถสร้างไฟล์ผ่าน open() ได้ แต่ไม่ครอบคลุมเหตุการณ์สร้างหรือลบ เช่น os.mkdir และ os.remove"
 
+# AI Translated
 msgctxt "Permission access"
 msgid "Create"
-msgstr ""
+msgstr "สร้าง"
 
+# AI Translated
 msgctxt "Permission access"
 msgid "Delete"
-msgstr ""
+msgstr "ลบ"
 
+# AI Translated
 msgid "File system: Create"
-msgstr ""
+msgstr "ระบบไฟล์: สร้าง"
 
+# AI Translated
 msgid "File system: Delete"
-msgstr ""
+msgstr "ระบบไฟล์: ลบ"
 
+# AI Translated
 msgid "Choose none, selected folders, or all folders. Enter an absolute folder path to allow operations directly inside it, or add /* to include all nested folders. No other wildcard is accepted. Delete access allows deleting files and folders inside the granted scope; deleting the granted folder itself requires access to its parent. Some folders are allowed automatically, while protected paths remain blocked. Other operations may require approval. A background operation needing approval is denied first; after approval, a retry may succeed."
-msgstr ""
+msgstr "เลือก ไม่มี โฟลเดอร์ที่เลือก หรือทุกโฟลเดอร์ ป้อนพาธเต็มของโฟลเดอร์เพื่ออนุญาตการดำเนินการภายในโฟลเดอร์นั้นโดยตรง หรือเพิ่ม /* เพื่อรวมโฟลเดอร์ย่อยทั้งหมด ไม่รับไวลด์การ์ดแบบอื่น สิทธิ์ลบอนุญาตให้ลบไฟล์และโฟลเดอร์ภายในขอบเขตที่ได้รับสิทธิ์ การลบโฟลเดอร์ที่ได้รับสิทธิ์เองต้องมีสิทธิ์ในโฟลเดอร์แม่ บางโฟลเดอร์ได้รับอนุญาตโดยอัตโนมัติ ส่วนพาธที่ได้รับการป้องกันยังคงถูกบล็อก การดำเนินการอื่นอาจต้องได้รับอนุมัติ การดำเนินการเบื้องหลังที่ต้องได้รับอนุมัติจะถูกปฏิเสธก่อน หลังอนุมัติแล้วการลองใหม่อาจสำเร็จ"
 
+# AI Translated
 msgctxt "Permission access"
 msgid "None"
-msgstr ""
+msgstr "ไม่มี"
 
+# AI Translated
 msgid "Selected folders"
-msgstr ""
+msgstr "โฟลเดอร์ที่เลือก"
 
+# AI Translated
 msgid "All folders"
-msgstr ""
+msgstr "ทุกโฟลเดอร์"
 
+# AI Translated
 msgid "Absolute folder path"
-msgstr ""
+msgstr "พาธเต็มของโฟลเดอร์"
 
+# AI Translated
 msgid "Add a folder to save selected-folder access. No selected folders are saved until you add one."
-msgstr ""
+msgstr "เพิ่มโฟลเดอร์เพื่อบันทึกสิทธิ์แบบโฟลเดอร์ที่เลือก จะไม่มีการบันทึกโฟลเดอร์ที่เลือกจนกว่าคุณจะเพิ่ม"
 
+# AI Translated
 msgid "The wildcard is ignored when combined with folder paths. Remove it or choose all folders."
-msgstr ""
+msgstr "ไวลด์การ์ดจะถูกละเว้นเมื่อใช้ร่วมกับพาธโฟลเดอร์ ให้ลบออกหรือเลือกทุกโฟลเดอร์"
 
 # AI Translated
 msgid "C:\\path\\to\\directory\\*"
@@ -40524,22 +40991,28 @@ msgstr "/path/to/directory/*"
 msgid "Enter a full http:// or https:// URL; only its scheme and host are saved, so the grant covers every port, path, and query on that host. A network socket grant also accepts a bare host name or IP address, with or without a port, and covers every port on that host. Other schemes are not accepted. Grants in either list are checked for HTTP and socket access."
 msgstr "โปรดป้อน URL แบบเต็มของ http:// หรือ https:// ระบบจะบันทึกเฉพาะโปรโตคอลและโฮสต์ของ URL ดังนั้นการให้สิทธิ์จึงครอบคลุมทุกพอร์ต พาธ และคิวรีบนโฮสต์นั้น การให้สิทธิ์ซ็อกเก็ตเครือข่ายยังยอมรับชื่อโฮสต์หรือที่อยู่ IP เพียงอย่างเดียว ทั้งแบบมีและไม่มีพอร์ต และครอบคลุมทุกพอร์ตบนโฮสต์นั้น ไม่ยอมรับโปรโตคอลอื่น การให้สิทธิ์ในรายการใดก็ตามจะถูกตรวจสอบสำหรับการเข้าถึงทั้ง HTTP และซ็อกเก็ต"
 
+# AI Translated
 msgid "Executable grants cover all arguments. CommandLine: entries cover only the exact command line."
-msgstr ""
+msgstr "สิทธิ์สำหรับไฟล์ปฏิบัติการครอบคลุมทุกอาร์กิวเมนต์ รายการ CommandLine: ครอบคลุมเฉพาะบรรทัดคำสั่งที่ตรงกันทุกตัวอักษร"
 
+# AI Translated
 msgid "Executable or command name"
-msgstr ""
+msgstr "ชื่อไฟล์ปฏิบัติการหรือคำสั่ง"
 
 # AI Translated
 msgid "Allow this plugin to create threads."
 msgstr "อนุญาตให้ปลั๊กอินนี้สร้างเธรด"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #. TRN The name of a plugin permission: calling OrcaSlicer's tools, the commands AI agents call (MCP tools).
 msgid "OrcaSlicer tools"
-msgstr "APslicer tools"
+msgstr "เครื่องมือ APslicer"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Allow this plugin to call OrcaSlicer's tools, as AI agents do: change your project, presets and files, run post-processing scripts, and answer dialogs, permission requests included."
-msgstr "Allow this plugin to call APslicer's tools, as AI agents do: change your project, presets and files, run post-processing scripts, and answer dialogs, permission requests included."
+msgstr "อนุญาตให้ปลั๊กอินนี้เรียกเครื่องมือของ APslicer ได้เหมือนเอเจนต์ AI: เปลี่ยนโปรเจกต์ พรีเซ็ต และไฟล์ของคุณ เรียกใช้สคริปต์ประมวลผลภายหลัง และตอบกล่องโต้ตอบ รวมถึงคำขอสิทธิ์"
 
 # AI Translated
 msgid "Enter a category and event separated by a colon, such as Socket:socket.__new__."
@@ -40649,20 +41122,23 @@ msgstr "เพิ่ม"
 msgid "Add value to %s"
 msgstr "เพิ่มค่าไปยัง %s"
 
+# AI Translated
 #. TRN %s is the original permission value that was removed outside this dialog.
 #, c-format, boost-format
 msgid "The original value is no longer granted: %s. Add the edited value or discard it."
-msgstr ""
+msgstr "ค่าเดิมไม่ได้รับสิทธิ์แล้ว: %s เพิ่มค่าที่แก้ไขหรือทิ้งไป"
 
+# AI Translated
 #. TRN %s is the original permission value before the user's unsaved edit.
 #, c-format, boost-format
 msgid "Unsaved edit of: %s"
-msgstr ""
+msgstr "การแก้ไขที่ยังไม่บันทึกของ: %s"
 
+# AI Translated
 #. TRN %s is the original permission value whose unsaved edit will be discarded.
 #, c-format, boost-format
 msgid "Discard edit of %s"
-msgstr ""
+msgstr "ทิ้งการแก้ไขของ %s"
 
 # AI Translated
 msgctxt "Permission value"
@@ -40783,6 +41259,8 @@ msgstr "ปลั๊กอินที่หายไป"
 msgid "Refreshing plugins data"
 msgstr "กำลังรีเฟรชข้อมูลปลั๊กอิน"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #, c-format, boost-format
 msgid ""
 "Enable full access for \"%s\"?\n"
@@ -40791,29 +41269,37 @@ msgid ""
 "\n"
 "Only enable this for a plugin you trust."
 msgstr ""
-"Enable full access for \"%s\"?\n"
+"เปิดสิทธิ์เข้าถึงเต็มรูปแบบให้ \"%s\" หรือไม่?\n"
 "\n"
-"Full access turns off permission auditing for this plugin: its file system, network, process, thread, event and APslicer tools permissions are no longer checked. The plugin can read and write most files your user account can access, including startup scripts, SSH keys and a writable APslicer installation. Modifying startup or application files can let code run outside these checks. Direct Python access to APslicer's configuration, secret, certificate and install-state paths stays blocked, but subprocesses are not restricted. Full access is not a sandbox.\n"
+"สิทธิ์เข้าถึงเต็มรูปแบบจะปิดการตรวจสอบสิทธิ์ของปลั๊กอินนี้: สิทธิ์ด้านระบบไฟล์ เครือข่าย โพรเซส เธรด เหตุการณ์ และเครื่องมือ APslicer จะไม่ถูกตรวจสอบอีก ปลั๊กอินจะอ่านและเขียนไฟล์ส่วนใหญ่ที่บัญชีผู้ใช้ของคุณเข้าถึงได้ รวมถึงสคริปต์เริ่มต้นระบบ คีย์ SSH และการติดตั้ง APslicer ที่เขียนได้ การแก้ไขไฟล์เริ่มต้นระบบหรือไฟล์แอปพลิเคชันอาจทำให้โค้ดทำงานนอกการตรวจสอบเหล่านี้ได้ การเข้าถึงพาธการกำหนดค่า ข้อมูลลับ ใบรับรอง และสถานะการติดตั้งของ APslicer โดยตรงจาก Python ยังคงถูกบล็อก แต่โพรเซสย่อยไม่ถูกจำกัด สิทธิ์เข้าถึงเต็มรูปแบบไม่ใช่แซนด์บ็อกซ์\n"
 "\n"
-"Only enable this for a plugin you trust."
+"เปิดใช้เฉพาะกับปลั๊กอินที่คุณไว้ใจเท่านั้น"
 
 # AI Translated
 msgid "Invalid permission save request."
 msgstr "คำขอบันทึกสิทธิ์ไม่ถูกต้อง"
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Allow \"%s\" to delete entries in all folders?\n"
 "\n"
 "This includes deleting existing files and folders accessible to your account. Protected paths remain blocked. Only allow this for a plugin you trust."
 msgstr ""
+"อนุญาตให้ \"%s\" ลบรายการในทุกโฟลเดอร์หรือไม่?\n"
+"\n"
+"ซึ่งรวมถึงการลบไฟล์และโฟลเดอร์ที่มีอยู่ซึ่งบัญชีของคุณเข้าถึงได้ พาธที่ได้รับการป้องกันยังคงถูกบล็อก อนุญาตเฉพาะปลั๊กอินที่คุณไว้ใจเท่านั้น"
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Allow \"%s\" to create entries in all folders?\n"
 "\n"
 "This includes creating files and folders accessible to your account. Protected paths remain blocked. Only allow this for a plugin you trust."
 msgstr ""
+"อนุญาตให้ \"%s\" สร้างรายการในทุกโฟลเดอร์หรือไม่?\n"
+"\n"
+"ซึ่งรวมถึงการสร้างไฟล์และโฟลเดอร์ที่บัญชีของคุณเข้าถึงได้ พาธที่ได้รับการป้องกันยังคงถูกบล็อก อนุญาตเฉพาะปลั๊กอินที่คุณไว้ใจเท่านั้น"
 
 # AI Translated
 msgid "Failed to save permissions."
@@ -40824,19 +41310,27 @@ msgstr "บันทึกสิทธิ์ไม่สำเร็จ"
 msgid "Cannot save \"%1%\": %2%"
 msgstr "ไม่สามารถบันทึก \"%1%\": %2%"
 
+# AI Translated
 #, boost-format
 msgid ""
 "Allow \"%1%\" to delete entries throughout \"%2%\"?\n"
 "\n"
 "This covers the entire filesystem, drive, or network share named by this path, including existing files and folders in nested folders. Protected paths remain blocked. Only allow this for a plugin you trust."
 msgstr ""
+"อนุญาตให้ \"%1%\" ลบรายการทั่วทั้ง \"%2%\" หรือไม่?\n"
+"\n"
+"ครอบคลุมทั้งระบบไฟล์ ไดรฟ์ หรือการแชร์เครือข่ายที่พาธนี้ระบุ รวมถึงไฟล์และโฟลเดอร์ที่มีอยู่ในโฟลเดอร์ย่อย พาธที่ได้รับการป้องกันยังคงถูกบล็อก อนุญาตเฉพาะปลั๊กอินที่คุณไว้ใจเท่านั้น"
 
+# AI Translated
 #, boost-format
 msgid ""
 "Allow \"%1%\" to create entries throughout \"%2%\"?\n"
 "\n"
 "This covers the entire filesystem, drive, or network share named by this path, including nested folders. Protected paths remain blocked. Only allow this for a plugin you trust."
 msgstr ""
+"อนุญาตให้ \"%1%\" สร้างรายการทั่วทั้ง \"%2%\" หรือไม่?\n"
+"\n"
+"ครอบคลุมทั้งระบบไฟล์ ไดรฟ์ หรือการแชร์เครือข่ายที่พาธนี้ระบุ รวมถึงโฟลเดอร์ย่อย พาธที่ได้รับการป้องกันยังคงถูกบล็อก อนุญาตเฉพาะปลั๊กอินที่คุณไว้ใจเท่านั้น"
 
 # AI Translated
 #, c-format, boost-format
@@ -40991,20 +41485,25 @@ msgstr "การเชื่อมต่อเครื่องพิมพ์
 msgid "Please set up your printer connection to view the device."
 msgstr "โปรดตั้งค่าการเชื่อมต่อเครื่องพิมพ์เพื่อดูอุปกรณ์"
 
+# AI Translated
 msgid "In the Prepare tab, click the Wi-Fi icon next to your printer."
-msgstr ""
+msgstr "ในแท็บเตรียมพิมพ์ คลิกไอคอน Wi-Fi ข้างเครื่องพิมพ์ของคุณ"
 
+# AI Translated
 msgid "Enter the printer's IP address: Wi-Fi, cable (RJ45), or both. APslicer uses whichever answers."
-msgstr ""
+msgstr "ป้อนที่อยู่ IP ของเครื่องพิมพ์: Wi-Fi, สาย (RJ45) หรือทั้งสองอย่าง APslicer จะใช้อันที่ตอบสนอง"
 
+# AI Translated
 msgid "The IP address is shown on the printer's screen, in its network or Wi-Fi settings."
-msgstr ""
+msgstr "ที่อยู่ IP แสดงบนหน้าจอของเครื่องพิมพ์ ในการตั้งค่าเครือข่ายหรือ Wi-Fi"
 
+# AI Translated
 msgid "Click OK: this Device tab then shows your printer."
-msgstr ""
+msgstr "คลิก ตกลง: แท็บอุปกรณ์นี้จะแสดงเครื่องพิมพ์ของคุณ"
 
+# AI Translated
 msgid "A printer that has just been switched on can take up to a minute to answer: wait a little, then click Refresh."
-msgstr ""
+msgstr "เครื่องพิมพ์ที่เพิ่งเปิดอาจใช้เวลาตอบสนองนานถึงหนึ่งนาที: รอสักครู่ แล้วคลิก รีเฟรช"
 
 # AI Translated
 msgid "No model information"
@@ -41289,67 +41788,83 @@ msgstr "ไม่สามารถอ่านไฟล์พื้นผิว
 msgid "Projection frame - drag over the model, then Apply"
 msgstr "กรอบฉาย - ลากไปเหนือโมเดล แล้วกด ใช้"
 
+# AI Translated
 msgid "Separator"
-msgstr ""
+msgstr "ตัวคั่น"
 
+# AI Translated
 msgid "Auto orient"
-msgstr ""
+msgstr "ปรับทิศทางอัตโนมัติ"
 
+# AI Translated
 msgid "Group name"
-msgstr ""
+msgstr "ชื่อกลุ่ม"
 
+# AI Translated
 msgid "Customize Toolbar"
-msgstr ""
+msgstr "ปรับแต่งแถบเครื่องมือ"
 
+# AI Translated
 msgid "Uncheck an icon to hide it. Select a row and move it to change the order."
-msgstr ""
+msgstr "ยกเลิกการเลือกไอคอนเพื่อซ่อน เลือกแถวแล้วย้ายเพื่อเปลี่ยนลำดับ"
 
+# AI Translated
 msgid "Object tools"
-msgstr ""
+msgstr "เครื่องมือวัตถุ"
 
+# AI Translated
 msgid "Reset to default"
-msgstr ""
+msgstr "รีเซ็ตเป็นค่าเริ่มต้น"
 
+# AI Translated
 msgctxt "Move a row"
 msgid "Up"
-msgstr ""
+msgstr "ขึ้น"
 
+# AI Translated
 msgctxt "Move a row"
 msgid "Down"
-msgstr ""
+msgstr "ลง"
 
+# AI Translated
 msgctxt "Verb"
 msgid "Group"
-msgstr ""
+msgstr "จัดกลุ่ม"
 
+# AI Translated
 msgid "Ungroup"
-msgstr ""
+msgstr "ยกเลิกกลุ่ม"
 
+# AI Translated
 #. TRN Tooltip of the Move up button in the Customize Toolbar dialog. %1% is a key chord such as "Alt+Arrow Up".
 #. TRN Tooltip of a row's arrow in the Customize Toolbar dialog. %1% is a key chord such as "Alt+Arrow Up".
 #, boost-format
 msgid "Move up (%1%)"
-msgstr ""
+msgstr "ย้ายขึ้น (%1%)"
 
+# AI Translated
 #. TRN Tooltip of the Move down button in the Customize Toolbar dialog. %1% is a key chord such as "Alt+Arrow Down".
 #. TRN Tooltip of a row's arrow in the Customize Toolbar dialog. %1% is a key chord such as "Alt+Arrow Down".
 #, boost-format
 msgid "Move down (%1%)"
-msgstr ""
+msgstr "ย้ายลง (%1%)"
 
+# AI Translated
 #. TRN Tooltip of the "Group" button. %1% and %2% are key names such as "Ctrl" and "Shift".
 #, boost-format
 msgid "%1%+click or %2%+click icons of one list to select several, then group them under one toolbar button."
-msgstr ""
+msgstr "%1%+คลิก หรือ %2%+คลิกไอคอนในรายการเดียวเพื่อเลือกหลายรายการ แล้วจัดกลุ่มไว้ใต้ปุ่มแถบเครื่องมือเดียว"
 
+# AI Translated
 #. TRN Default name of a new toolbar group in the Customize Toolbar dialog. %1% is a number.
 #, boost-format
 msgid "Group %1%"
-msgstr ""
+msgstr "กลุ่ม %1%"
 
+# AI Translated
 #. TRN Shown next to a toolbar icon the current printer or selection leaves off the toolbar.
 msgid "(not on the toolbar right now)"
-msgstr ""
+msgstr "(ขณะนี้ไม่อยู่บนแถบเครื่องมือ)"
 
 # AI Translated
 msgid "Moving island  |  release to drop, Esc to cancel"
@@ -41742,19 +42257,27 @@ msgstr "อย่าแสดงเคล็ดลับนี้อีก"
 msgid "Tip: You can review and change this plugin's saved permissions in the Plugins dialog, on the Permissions tab."
 msgstr "เคล็ดลับ: คุณสามารถตรวจทานและเปลี่ยนสิทธิ์ที่บันทึกไว้ของปลั๊กอินนี้ได้ในกล่องโต้ตอบปลั๊กอิน บนแท็บสิทธิ์"
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to create files anywhere on this computer.\n"
 "\n"
 "Paths the host denies stay blocked."
 msgstr ""
+"ปลั๊กอิน \"%s\" กำลังขอสร้างไฟล์ได้ทุกที่บนคอมพิวเตอร์นี้\n"
+"\n"
+"พาธที่โฮสต์ปฏิเสธยังคงถูกบล็อก"
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to delete files anywhere on this computer.\n"
 "\n"
 "Paths the host denies stay blocked."
 msgstr ""
+"ปลั๊กอิน \"%s\" กำลังขอลบไฟล์ได้ทุกที่บนคอมพิวเตอร์นี้\n"
+"\n"
+"พาธที่โฮสต์ปฏิเสธยังคงถูกบล็อก"
 
 # AI Translated
 #, c-format, boost-format
@@ -41767,6 +42290,7 @@ msgstr ""
 "\n"
 "การดำเนินการนี้ไม่ได้ระบุเป้าหมายที่ audit hook สามารถแสดงได้"
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to create files in the following folder:\n"
@@ -41779,7 +42303,12 @@ msgid_plural ""
 "\n"
 "Approval covers creating entries directly inside each listed folder. Only targets ending in /* or \\* also include their folder's subfolders, at any depth. Exact folder targets cover the entries directly inside that folder only. A target that is a filesystem, drive, or network share root, such as /*, C:\\*, or \\\\server\\share\\*, covers that entire filesystem, drive, or network share."
 msgstr[0] ""
+"ปลั๊กอิน \"%s\" กำลังขอสร้างไฟล์ในโฟลเดอร์ต่อไปนี้:\n"
+"%s\n"
+"\n"
+"การอนุมัติครอบคลุมการสร้างไฟล์โดยตรงภายในแต่ละโฟลเดอร์ที่แสดง เฉพาะเป้าหมายที่ลงท้ายด้วย /* หรือ \\* เท่านั้นที่รวมโฟลเดอร์ย่อยของโฟลเดอร์นั้นทุกระดับ เป้าหมายที่เป็นโฟลเดอร์แบบระบุตรงครอบคลุมเฉพาะรายการที่อยู่ภายในโฟลเดอร์นั้นโดยตรง เป้าหมายที่เป็นรากของระบบไฟล์ ไดรฟ์ หรือการแชร์เครือข่าย เช่น /*, C:\\* หรือ \\\\server\\share\\* จะครอบคลุมทั้งระบบไฟล์ ไดรฟ์ หรือการแชร์เครือข่ายนั้น"
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to delete files in the following folder:\n"
@@ -41792,7 +42321,12 @@ msgid_plural ""
 "\n"
 "Approval covers deleting entries directly inside each listed folder. Only targets ending in /* or \\* also include their folder's subfolders, at any depth. Exact folder targets cover the entries directly inside that folder only. A target that is a filesystem, drive, or network share root, such as /*, C:\\*, or \\\\server\\share\\*, covers that entire filesystem, drive, or network share."
 msgstr[0] ""
+"ปลั๊กอิน \"%s\" กำลังขอลบไฟล์ในโฟลเดอร์ต่อไปนี้:\n"
+"%s\n"
+"\n"
+"การอนุมัติครอบคลุมการลบไฟล์โดยตรงภายในแต่ละโฟลเดอร์ที่แสดง เฉพาะเป้าหมายที่ลงท้ายด้วย /* หรือ \\* เท่านั้นที่รวมโฟลเดอร์ย่อยของโฟลเดอร์นั้นทุกระดับ เป้าหมายที่เป็นโฟลเดอร์แบบระบุตรงครอบคลุมเฉพาะรายการที่อยู่ภายในโฟลเดอร์นั้นโดยตรง เป้าหมายที่เป็นรากของระบบไฟล์ ไดรฟ์ หรือการแชร์เครือข่าย เช่น /*, C:\\* หรือ \\\\server\\share\\* จะครอบคลุมทั้งระบบไฟล์ ไดรฟ์ หรือการแชร์เครือข่ายนั้น"
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to create files in the following folder:\n"
@@ -41805,7 +42339,12 @@ msgid_plural ""
 "\n"
 "Approval covers creating entries directly inside each listed folder. Only targets ending in /* or \\* also include their folder's subfolders, at any depth. Exact folder targets cover the entries directly inside that folder only."
 msgstr[0] ""
+"ปลั๊กอิน \"%s\" กำลังขอสร้างไฟล์ในโฟลเดอร์ต่อไปนี้:\n"
+"%s\n"
+"\n"
+"การอนุมัติครอบคลุมการสร้างไฟล์โดยตรงภายในแต่ละโฟลเดอร์ที่แสดง เฉพาะเป้าหมายที่ลงท้ายด้วย /* หรือ \\* เท่านั้นที่รวมโฟลเดอร์ย่อยของโฟลเดอร์นั้นทุกระดับ เป้าหมายที่เป็นโฟลเดอร์แบบระบุตรงครอบคลุมเฉพาะรายการที่อยู่ภายในโฟลเดอร์นั้นโดยตรง"
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to delete files in the following folder:\n"
@@ -41818,6 +42357,10 @@ msgid_plural ""
 "\n"
 "Approval covers deleting entries directly inside each listed folder. Only targets ending in /* or \\* also include their folder's subfolders, at any depth. Exact folder targets cover the entries directly inside that folder only."
 msgstr[0] ""
+"ปลั๊กอิน \"%s\" กำลังขอลบไฟล์ในโฟลเดอร์ต่อไปนี้:\n"
+"%s\n"
+"\n"
+"การอนุมัติครอบคลุมการลบไฟล์โดยตรงภายในแต่ละโฟลเดอร์ที่แสดง เฉพาะเป้าหมายที่ลงท้ายด้วย /* หรือ \\* เท่านั้นที่รวมโฟลเดอร์ย่อยของโฟลเดอร์นั้นทุกระดับ เป้าหมายที่เป็นโฟลเดอร์แบบระบุตรงครอบคลุมเฉพาะรายการที่อยู่ภายในโฟลเดอร์นั้นโดยตรง"
 
 # AI Translated
 #, c-format, boost-format
@@ -41843,6 +42386,7 @@ msgstr[0] ""
 "ปลั๊กอิน \"%s\" กำลังขออ่าน/เขียนไฟล์ต่อไปนี้:\n"
 "%s"
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to create files in the following folder:\n"
@@ -41855,7 +42399,12 @@ msgid_plural ""
 "\n"
 "Approval covers creating entries directly inside each listed folder. It does not cover their subfolders."
 msgstr[0] ""
+"ปลั๊กอิน \"%s\" กำลังขอสร้างไฟล์ในโฟลเดอร์ต่อไปนี้:\n"
+"%s\n"
+"\n"
+"การอนุมัติครอบคลุมการสร้างไฟล์โดยตรงภายในแต่ละโฟลเดอร์ที่แสดง ไม่ครอบคลุมโฟลเดอร์ย่อย"
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to delete files in the following folder:\n"
@@ -41868,6 +42417,10 @@ msgid_plural ""
 "\n"
 "Approval covers deleting entries directly inside each listed folder. It does not cover their subfolders."
 msgstr[0] ""
+"ปลั๊กอิน \"%s\" กำลังขอลบไฟล์ในโฟลเดอร์ต่อไปนี้:\n"
+"%s\n"
+"\n"
+"การอนุมัติครอบคลุมการลบไฟล์โดยตรงภายในแต่ละโฟลเดอร์ที่แสดง ไม่ครอบคลุมโฟลเดอร์ย่อย"
 
 # AI Translated
 #, c-format, boost-format
@@ -41895,6 +42448,7 @@ msgstr ""
 "\n"
 "การอนุมัติครอบคลุมการเชื่อมต่อเครือข่ายโดยตรงไปยังโฮสต์ที่ระบุไว้ และไม่ได้จำกัดพอร์ต"
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to run the following exact command line:\n"
@@ -41907,7 +42461,12 @@ msgid_plural ""
 "\n"
 "Approval is saved for each exact command line, including its arguments, and covers only that line. A different command line, including different arguments, asks again. The full command lines are shown and saved, so they may contain sensitive values."
 msgstr[0] ""
+"ปลั๊กอิน \"%s\" กำลังขอเรียกใช้บรรทัดคำสั่งต่อไปนี้ตามที่ระบุทุกตัวอักษร:\n"
+"%s\n"
+"\n"
+"การอนุมัติจะบันทึกสำหรับบรรทัดคำสั่งนั้นพร้อมอาร์กิวเมนต์ และครอบคลุมเฉพาะบรรทัดนั้น บรรทัดคำสั่งอื่น รวมถึงที่มีอาร์กิวเมนต์ต่างกัน จะถามอีกครั้ง บรรทัดคำสั่งทั้งหมดจะแสดงและบันทึกไว้ จึงอาจมีค่าที่ละเอียดอ่อน"
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to run the following commands:\n"
@@ -41920,7 +42479,12 @@ msgid_plural ""
 "\n"
 "Approval covers the listed executables with any arguments. Each listed exact command line is saved with its arguments and covers only that command line. Exact command lines are shown and saved in full, so they may contain sensitive values. Approving a shell allows it to run any command."
 msgstr[0] ""
+"ปลั๊กอิน \"%s\" กำลังขอเรียกใช้คำสั่งต่อไปนี้:\n"
+"%s\n"
+"\n"
+"การอนุมัติครอบคลุมไฟล์ปฏิบัติการที่แสดงพร้อมอาร์กิวเมนต์ใดก็ได้ บรรทัดคำสั่งแบบระบุตรงที่แสดงจะบันทึกพร้อมอาร์กิวเมนต์และครอบคลุมเฉพาะบรรทัดนั้น บรรทัดคำสั่งแบบระบุตรงจะแสดงและบันทึกแบบเต็ม จึงอาจมีค่าที่ละเอียดอ่อน การอนุมัติเชลล์จะทำให้เชลล์เรียกใช้คำสั่งใดก็ได้"
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to run the following command:\n"
@@ -41933,12 +42497,18 @@ msgid_plural ""
 "\n"
 "Approval covers any arguments. Approving a shell allows it to run any command."
 msgstr[0] ""
+"ปลั๊กอิน \"%s\" กำลังขอเรียกใช้คำสั่งต่อไปนี้:\n"
+"%s\n"
+"\n"
+"การอนุมัติครอบคลุมอาร์กิวเมนต์ใดก็ได้ การอนุมัติเชลล์จะทำให้เชลล์เรียกใช้คำสั่งใดก็ได้"
 
 # AI Translated
 #, c-format, boost-format
 msgid "Plugin \"%s\" is requesting permission to create a thread."
 msgstr "ปลั๊กอิน \"%s\" กำลังขออนุญาตสร้างเธรด"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #. TRN %s is the plugin's name. "OrcaSlicer's tools" are the commands AI agents call (MCP tools).
 #, c-format, boost-format
 msgid ""
@@ -41946,10 +42516,11 @@ msgid ""
 "\n"
 "Allow it only for a plugin you trust."
 msgstr ""
-"Plugin \"%s\" asks to call APslicer's tools, as AI agents do. With them it can change your project, presets and files, run post-processing scripts and other programs, work in APslicer's window while you use it, and answer dialogs, permission requests included, so it can also give itself any other permission.\n"
+"ปลั๊กอิน \"%s\" ขอเรียกเครื่องมือของ APslicer เหมือนเอเจนต์ AI ด้วยเครื่องมือเหล่านี้ ปลั๊กอินจะเปลี่ยนโปรเจกต์ พรีเซ็ต และไฟล์ของคุณ เรียกใช้สคริปต์ประมวลผลภายหลังและโปรแกรมอื่น ทำงานในหน้าต่างของ APslicer ขณะที่คุณใช้งาน และตอบกล่องโต้ตอบ รวมถึงคำขอสิทธิ์ จึงให้สิทธิ์อื่นใดแก่ตัวเองได้ด้วย\n"
 "\n"
-"Allow it only for a plugin you trust."
+"อนุญาตเฉพาะปลั๊กอินที่คุณไว้ใจเท่านั้น"
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to replace the running application with:\n"
@@ -41957,12 +42528,17 @@ msgid ""
 "\n"
 "Approval covers any arguments. Approving a shell allows it to run any command."
 msgstr ""
+"ปลั๊กอิน \"%s\" กำลังขอแทนที่แอปพลิเคชันที่กำลังทำงานด้วย:\n"
+"%s\n"
+"\n"
+"การอนุมัติครอบคลุมอาร์กิวเมนต์ใดก็ได้ การอนุมัติเชลล์จะทำให้เชลล์เรียกใช้คำสั่งใดก็ได้"
 
 # AI Translated
 #, c-format, boost-format
 msgid "Plugin \"%s\" is requesting permission for the Python audit event \"%s\"."
 msgstr "ปลั๊กอิน \"%s\" กำลังขอสิทธิ์สำหรับเหตุการณ์ตรวจสอบ Python \"%s\""
 
+# AI Translated
 #. TRN %1% is the path the plugin tried to create or delete; %2% is the folder saved as a
 #. grant if the user approves.
 #, boost-format
@@ -41970,7 +42546,10 @@ msgid ""
 "Target: %1%\n"
 "Saved folder: %2%"
 msgstr ""
+"เป้าหมาย: %1%\n"
+"โฟลเดอร์ที่บันทึก: %2%"
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to create the following entry:\n"
@@ -41983,7 +42562,12 @@ msgid_plural ""
 "\n"
 "If you approve, the folder shown with each target is saved as a grant for future operations. Each grant covers creating entries directly inside its folder. It does not cover the subfolders inside that folder."
 msgstr[0] ""
+"ปลั๊กอิน \"%1%\" กำลังขอสร้างรายการต่อไปนี้:\n"
+"%2%\n"
+"\n"
+"หากคุณอนุมัติ โฟลเดอร์ที่แสดงกับแต่ละเป้าหมายจะถูกบันทึกเป็นสิทธิ์สำหรับการดำเนินการในอนาคต สิทธิ์แต่ละรายการครอบคลุมการสร้างรายการโดยตรงภายในโฟลเดอร์นั้น ไม่ครอบคลุมโฟลเดอร์ย่อยภายในโฟลเดอร์นั้น"
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to delete the following entry:\n"
@@ -41996,6 +42580,10 @@ msgid_plural ""
 "\n"
 "If you approve, the folder shown with each target is saved as a grant for future operations. Each grant covers deleting entries directly inside its folder. It does not cover the subfolders inside that folder."
 msgstr[0] ""
+"ปลั๊กอิน \"%1%\" กำลังขอลบรายการต่อไปนี้:\n"
+"%2%\n"
+"\n"
+"หากคุณอนุมัติ โฟลเดอร์ที่แสดงกับแต่ละเป้าหมายจะถูกบันทึกเป็นสิทธิ์สำหรับการดำเนินการในอนาคต สิทธิ์แต่ละรายการครอบคลุมการลบรายการโดยตรงภายในโฟลเดอร์นั้น ไม่ครอบคลุมโฟลเดอร์ย่อยภายในโฟลเดอร์นั้น"
 
 # AI Translated
 msgid "Plugin permission request"
@@ -42005,6 +42593,7 @@ msgstr "คำขอสิทธิ์ของปลั๊กอิน"
 msgid "Plugin permissions"
 msgstr "สิทธิ์ของปลั๊กอิน"
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to recursively delete the following folder:\n"
@@ -42012,7 +42601,12 @@ msgid ""
 "\n"
 "This target is a filesystem, drive, or network share root. Approval covers that entire filesystem, drive, or network share, and applies to the next matching attempt within one minute after you approve. The current attempt has already been denied. It is not saved as a permission and cannot be reused for another operation. Protected paths stay blocked."
 msgstr ""
+"ปลั๊กอิน \"%1%\" กำลังขอลบโฟลเดอร์ต่อไปนี้แบบเรียกซ้ำ (รวมทุกอย่างภายใน):\n"
+"%2%\n"
+"\n"
+"เป้าหมายนี้เป็นรากของระบบไฟล์ ไดรฟ์ หรือการแชร์เครือข่าย การอนุมัติครอบคลุมทั้งระบบไฟล์ ไดรฟ์ หรือการแชร์เครือข่ายนั้น และมีผลกับความพยายามครั้งถัดไปที่ตรงกันภายในหนึ่งนาทีหลังจากคุณอนุมัติ ความพยายามครั้งปัจจุบันถูกปฏิเสธไปแล้ว จะไม่บันทึกเป็นสิทธิ์และนำไปใช้กับการดำเนินการอื่นไม่ได้ พาธที่ได้รับการป้องกันยังคงถูกบล็อก"
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to recursively delete the following folder:\n"
@@ -42020,7 +42614,12 @@ msgid ""
 "\n"
 "This target is a filesystem, drive, or network share root. Approval covers that entire filesystem, drive, or network share while this operation runs. It is not saved as a permission and cannot be reused for another operation. Protected paths stay blocked."
 msgstr ""
+"ปลั๊กอิน \"%1%\" กำลังขอลบโฟลเดอร์ต่อไปนี้แบบเรียกซ้ำ (รวมทุกอย่างภายใน):\n"
+"%2%\n"
+"\n"
+"เป้าหมายนี้เป็นรากของระบบไฟล์ ไดรฟ์ หรือการแชร์เครือข่าย การอนุมัติครอบคลุมทั้งระบบไฟล์ ไดรฟ์ หรือการแชร์เครือข่ายนั้น และมีผลขณะที่การดำเนินการนี้ทำงาน จะไม่บันทึกเป็นสิทธิ์และนำไปใช้กับการดำเนินการอื่นไม่ได้ พาธที่ได้รับการป้องกันยังคงถูกบล็อก"
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to recursively delete the following folder:\n"
@@ -42028,7 +42627,12 @@ msgid ""
 "\n"
 "Approval covers deleting the entries in this folder and everything inside it, and applies to the next matching attempt within one minute after you approve. The current attempt has already been denied. It is not saved as a permission and cannot be reused for another operation. Protected paths stay blocked."
 msgstr ""
+"ปลั๊กอิน \"%1%\" กำลังขอลบโฟลเดอร์ต่อไปนี้แบบเรียกซ้ำ (รวมทุกอย่างภายใน):\n"
+"%2%\n"
+"\n"
+"การอนุมัติครอบคลุมการลบรายการในโฟลเดอร์นี้และทุกอย่างภายใน และมีผลกับความพยายามครั้งถัดไปที่ตรงกันภายในหนึ่งนาทีหลังจากคุณอนุมัติ ความพยายามครั้งปัจจุบันถูกปฏิเสธไปแล้ว จะไม่บันทึกเป็นสิทธิ์และนำไปใช้กับการดำเนินการอื่นไม่ได้ พาธที่ได้รับการป้องกันยังคงถูกบล็อก"
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to recursively delete the following folder:\n"
@@ -42036,6 +42640,10 @@ msgid ""
 "\n"
 "Approval covers deleting the entries in this folder and everything inside it while this operation runs. It is not saved as a permission and cannot be reused for another operation. Protected paths stay blocked."
 msgstr ""
+"ปลั๊กอิน \"%1%\" กำลังขอลบโฟลเดอร์ต่อไปนี้แบบเรียกซ้ำ (รวมทุกอย่างภายใน):\n"
+"%2%\n"
+"\n"
+"การอนุมัติครอบคลุมการลบรายการในโฟลเดอร์นี้และทุกอย่างภายใน และมีผลขณะที่การดำเนินการนี้ทำงาน จะไม่บันทึกเป็นสิทธิ์และนำไปใช้กับการดำเนินการอื่นไม่ได้ พาธที่ได้รับการป้องกันยังคงถูกบล็อก"
 
 # AI Translated
 msgid "The preset stores invalid plugin capability configuration JSON."
@@ -42081,8 +42689,9 @@ msgstr "ไปป์ไลน์การสไลซ์"
 msgid "Resource Texture"
 msgstr "พื้นผิวทรัพยากร"
 
+# AI Translated
 msgid "Resource Printer Asset"
-msgstr ""
+msgstr "แอสเซ็ตเครื่องพิมพ์แบบทรัพยากร"
 
 # AI Translated
 msgid "The plugin's configuration UI was empty. Showing the default editor."
@@ -42250,20 +42859,25 @@ msgstr "โฟลเดอร์พื้นผิวทรัพยากรอ
 msgid "Resource texture directory could not be read"
 msgstr "ไม่สามารถอ่านโฟลเดอร์พื้นผิวทรัพยากรได้"
 
+# AI Translated
 msgid "Printer asset directory is not set"
-msgstr ""
+msgstr "ยังไม่ได้ตั้งไดเร็กทอรีแอสเซ็ตเครื่องพิมพ์"
 
+# AI Translated
 msgid "Printer asset directory could not be resolved"
-msgstr ""
+msgstr "ไม่สามารถระบุตำแหน่งไดเร็กทอรีแอสเซ็ตเครื่องพิมพ์ได้"
 
+# AI Translated
 msgid "Printer asset path is not a directory"
-msgstr ""
+msgstr "พาธแอสเซ็ตเครื่องพิมพ์ไม่ใช่ไดเร็กทอรี"
 
+# AI Translated
 msgid "Printer asset directory is outside the plugin folder"
-msgstr ""
+msgstr "ไดเร็กทอรีแอสเซ็ตเครื่องพิมพ์อยู่นอกโฟลเดอร์ปลั๊กอิน"
 
+# AI Translated
 msgid "Printer asset directory could not be read"
-msgstr ""
+msgstr "ไม่สามารถอ่านไดเร็กทอรีแอสเซ็ตเครื่องพิมพ์ได้"
 
 # AI Translated
 #. TRN %1% is the system error message.
@@ -42302,10 +42916,11 @@ msgstr "ตัวแปลภาษา Python ยังไม่ได้เร�
 msgid "Plugin manifest is invalid: %1%"
 msgstr "manifest ของปลั๊กอินไม่ถูกต้อง: %1%"
 
+# AI Translated
 #. TRN %1% is the uv/installation error detail.
 #, boost-format
 msgid "Failed to install plugin wheel: %1%"
-msgstr ""
+msgstr "ติดตั้ง wheel ของปลั๊กอินไม่สำเร็จ: %1%"
 
 # AI Translated
 #, boost-format
@@ -42369,12 +42984,15 @@ msgstr "UUID ของปลั๊กอินบนคลาวด์ไม่�
 msgid "Failed to create plugin directory %1%: %2%"
 msgstr "สร้างไดเรกทอรีปลั๊กอิน %1% ไม่สำเร็จ: %2%"
 
+# AI Translated
 #. TRN %1% is the name of a TOML table, %2% an example of the comment block that holds it.
 #, boost-format
 msgid ""
 "The plugin has no name. Its PEP 723 block needs a %1% table with a name, as in:\n"
 "%2%"
 msgstr ""
+"ปลั๊กอินไม่มีชื่อ บล็อก PEP 723 ต้องมีตาราง %1% ที่มีชื่อ เช่น:\n"
+"%2%"
 
 # AI Translated
 #. TRN %1% is a folder path, %2% the system error message.
@@ -42413,8 +43031,9 @@ msgstr "พบคีย์ปลั๊กอินซ้ำ: %1%"
 msgid "Plugin load is still in progress"
 msgstr "การโหลดปลั๊กอินยังดำเนินการอยู่"
 
+# AI Translated
 msgid "Plugin update is in progress."
-msgstr ""
+msgstr "กำลังอัปเดตปลั๊กอิน"
 
 # AI Translated
 #, boost-format
@@ -42440,8 +43059,9 @@ msgstr "โหลดปลั๊กอินล้มเหลวโดยไม
 msgid "Plugin manifest not found: %1%"
 msgstr "ไม่พบ manifest ของปลั๊กอิน: %1%"
 
+# AI Translated
 msgid "Plugin discovery is still running"
-msgstr ""
+msgstr "ยังค้นหาปลั๊กอินอยู่"
 
 # AI Translated
 msgid "Failed to fetch plugins from the cloud. See logs for details."
@@ -42467,38 +43087,45 @@ msgstr "ดาวน์โหลดปลั๊กอินบนคลาวด
 msgid "Only cloud plugins can be updated."
 msgstr "อัปเดตได้เฉพาะปลั๊กอินบนคลาวด์เท่านั้น"
 
+# AI Translated
 msgid "A plugin update is already in progress."
-msgstr ""
+msgstr "มีการอัปเดตปลั๊กอินอยู่แล้ว"
 
 # AI Translated
 msgid "No update is available for this plugin."
 msgstr "ไม่มีอัปเดตสำหรับปลั๊กอินนี้"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Sign in to OrcaCloud to update this plugin."
-msgstr "Sign in to Cloud to update this plugin."
+msgstr "ลงชื่อเข้าใช้ Cloud เพื่ออัปเดตปลั๊กอินนี้"
 
 # AI Translated
 #, boost-format
 msgid "Failed to read plugin install state: %1%"
 msgstr "อ่านสถานะการติดตั้งปลั๊กอินไม่สำเร็จ: %1%"
 
+# AI Translated
 msgid "The cloud account changed while the plugin was updating. Please try again."
-msgstr ""
+msgstr "บัญชีคลาวด์เปลี่ยนไประหว่างอัปเดตปลั๊กอิน กรุณาลองอีกครั้ง"
 
 # AI Translated
 msgid "Refusing to delete a plugin outside the known plugin directories."
 msgstr "ปฏิเสธการลบปลั๊กอินที่อยู่นอกไดเรกทอรีปลั๊กอินที่รู้จัก"
 
+# AI Translated
 #, boost-format
 msgid "The previous version also failed to reload: %1%"
-msgstr ""
+msgstr "เวอร์ชันก่อนหน้าก็โหลดใหม่ไม่สำเร็จเช่นกัน: %1%"
 
+# AI Translated
 msgid "The previous plugin files could not be restored."
-msgstr ""
+msgstr "ไม่สามารถกู้คืนไฟล์ปลั๊กอินเดิมได้"
 
+# AI Translated
 #, boost-format
 msgid "Updated the plugin, but failed to reload it: %1%"
-msgstr ""
+msgstr "อัปเดตปลั๊กอินแล้ว แต่โหลดใหม่ไม่สำเร็จ: %1%"
 
 # AI Translated
 msgid "Refusing to update a plugin outside the known plugin directories."
@@ -42970,242 +43597,316 @@ msgstr "เวลาโดยประมาณ:"
 msgid "Remaining time:"
 msgstr "เวลาที่เหลือ:"
 
+# AI Translated
 msgid "Suggestions"
-msgstr ""
+msgstr "คำแนะนำ"
 
+# AI Translated
 #. TRN Read by a screen reader for the line numbers beside the code editor.
 msgid "Line numbers. Press Enter to use the fold buttons with the arrow keys, and Escape to leave them."
-msgstr ""
+msgstr "หมายเลขบรรทัด กด Enter เพื่อใช้ปุ่มพับด้วยปุ่มลูกศร และกด Escape เพื่อออก"
 
+# AI Translated
 msgid "Line numbers"
-msgstr ""
+msgstr "หมายเลขบรรทัด"
 
+# AI Translated
 #. TRN Read by a screen reader for the code editor's text.
 msgid "Code. Press Enter to start editing, and Escape to leave the editor."
-msgstr ""
+msgstr "โค้ด กด Enter เพื่อเริ่มแก้ไข และกด Escape เพื่อออกจากตัวแก้ไข"
 
+# AI Translated
 msgid "Code editor"
-msgstr ""
+msgstr "ตัวแก้ไขโค้ด"
 
+# AI Translated
 #. TRN Shown when a person types in the code editor while a script runs.
 msgid "You can edit once the run ends."
-msgstr ""
+msgstr "แก้ไขได้เมื่อการทำงานสิ้นสุด"
 
+# AI Translated
 #. TRN The two %s are line numbers.
 #, c-format, boost-format
 msgid "Unfold lines %s to %s"
-msgstr ""
+msgstr "คลี่บรรทัด %s ถึง %s"
 
+# AI Translated
 #. TRN A button beside the code editor's line numbers that shows lines it hid.
 msgctxt "Code editor"
 msgid "Unfold"
-msgstr ""
+msgstr "คลี่"
 
+# AI Translated
 #. TRN %s is a line number.
 #, c-format, boost-format
 msgid "Fold the lines from line %s"
-msgstr ""
+msgstr "พับบรรทัดตั้งแต่บรรทัด %s"
 
+# AI Translated
 #. TRN A button beside the code editor's line numbers that hides the lines of a block.
 msgctxt "Code editor"
 msgid "Fold"
-msgstr ""
+msgstr "พับ"
 
+# AI Translated
 #. TRN The two %s are line numbers.
 #, c-format, boost-format
 msgid "Fold or unfold lines %s to %s"
-msgstr ""
+msgstr "พับหรือคลี่บรรทัด %s ถึง %s"
 
+# AI Translated
 msgid "Find all"
-msgstr ""
+msgstr "ค้นหาทั้งหมด"
 
+# AI Translated
 msgid "Search for"
-msgstr ""
+msgstr "ค้นหา"
 
+# AI Translated
 msgid "Replace all"
-msgstr ""
+msgstr "แทนที่ทั้งหมด"
 
+# AI Translated
 #. TRN A button of the code editor's search box that replaces the next match.
 msgctxt "Code editor"
 msgid "Replace"
-msgstr ""
+msgstr "แทนที่"
 
+# AI Translated
 msgid "Replace with"
-msgstr ""
+msgstr "แทนที่ด้วย"
 
+# AI Translated
 #. TRN The code editor's search box: the first %s is the match the cursor is on, the second how many there are.
 #, c-format, boost-format
 msgid "%s of %s"
-msgstr ""
+msgstr "%s จาก %s"
 
+# AI Translated
 msgid "Search in the selection"
-msgstr ""
+msgstr "ค้นหาในส่วนที่เลือก"
 
+# AI Translated
 msgid "Use a regular expression"
-msgstr ""
+msgstr "ใช้นิพจน์ทั่วไป"
 
+# AI Translated
 #. TRN Shows or hides the replace field of the code editor's search box.
 msgid "Show or hide Replace"
-msgstr ""
+msgstr "แสดงหรือซ่อนการแทนที่"
 
+# AI Translated
 msgid "Match whole words"
-msgstr ""
+msgstr "ตรงกันทั้งคำ"
 
+# AI Translated
 #. TRN Read by a screen reader as the cursor moves in the code editor; %s is a line number.
 #, c-format, boost-format
 msgid "Cursor on line %s"
-msgstr ""
+msgstr "เคอร์เซอร์อยู่ที่บรรทัด %s"
 
+# AI Translated
 msgid "Model downloaded"
-msgstr ""
+msgstr "ดาวน์โหลดโมเดลแล้ว"
 
+# AI Translated
 #, boost-format
 msgid "\"%1%\" is ready. What do you want to do?"
-msgstr ""
+msgstr "\"%1%\" พร้อมแล้ว ต้องการทำอะไร?"
 
+# AI Translated
 msgid "Open in APslicer"
-msgstr ""
+msgstr "เปิดใน APslicer"
 
+# AI Translated
 msgid "Save on my PC"
-msgstr ""
+msgstr "บันทึกลงในพีซีของฉัน"
 
+# AI Translated
 msgid "Remember my choice (can be changed at the top of the Models tab)"
-msgstr ""
+msgstr "จดจำตัวเลือกของฉัน (เปลี่ยนได้ที่ด้านบนของแท็บโมเดล)"
 
+# AI Translated
 msgid "After a download:"
-msgstr ""
+msgstr "หลังดาวน์โหลด:"
 
+# AI Translated
 msgid "Ask me"
-msgstr ""
+msgstr "ถามฉัน"
 
+# AI Translated
 msgid "Save the model"
-msgstr ""
+msgstr "บันทึกโมเดล"
 
+# AI Translated
 #, boost-format
 msgid "Could not save the file: %1%"
-msgstr ""
+msgstr "ไม่สามารถบันทึกไฟล์ได้: %1%"
 
+# AI Translated
 #, boost-format
 msgid "Delete the printer \"%1%\" from your list?"
-msgstr ""
+msgstr "ลบเครื่องพิมพ์ \"%1%\" ออกจากรายการของคุณหรือไม่?"
 
+# AI Translated
 msgid "This is your only printer. Add the new one first, then you can delete this one."
-msgstr ""
+msgstr "นี่เป็นเครื่องพิมพ์เครื่องเดียวของคุณ เพิ่มเครื่องใหม่ก่อน แล้วจึงลบเครื่องนี้ได้"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: the quoted control changed to the + Add button
 #, boost-format
 msgid ""
 "Delete the printer \"%1%\" from your list?\n"
-"You can add it back at any time with \"Add or remove printers\"."
+"You can add it back at any time with the \"+ Add\" button."
 msgstr ""
+"ลบเครื่องพิมพ์ \"%1%\" ออกจากรายการของคุณหรือไม่?\n"
+"คุณเพิ่มกลับได้ทุกเมื่อด้วยปุ่ม \"+ เพิ่ม\""
 
+# AI Translated
 msgid "Supports:"
-msgstr ""
+msgstr "ส่วนรองรับ:"
 
+# AI Translated
 msgid "Support on build plate only"
-msgstr ""
+msgstr "ส่วนรองรับบนฐานพิมพ์เท่านั้น"
 
+# AI Translated
 msgid "Infill:"
-msgstr ""
+msgstr "ไส้ใน:"
 
+# AI Translated
 msgid "Tell APslicer what you changed on your printer. The settings adapt and are saved as a new printer, the original one is kept."
-msgstr ""
+msgstr "แจ้ง APslicer ว่าคุณเปลี่ยนอะไรบนเครื่องพิมพ์ การตั้งค่าจะปรับตามและบันทึกเป็นเครื่องพิมพ์ใหม่ โดยยังเก็บเครื่องเดิมไว้"
 
+# AI Translated
 #, boost-format
 msgid "Step %1% of %2%"
-msgstr ""
+msgstr "ขั้นตอนที่ %1% จาก %2%"
 
+# AI Translated
 msgid "Nothing changed: choose at least one modification, or press Cancel."
-msgstr ""
+msgstr "ไม่มีอะไรเปลี่ยน: เลือกการดัดแปลงอย่างน้อยหนึ่งอย่าง หรือกด ยกเลิก"
 
+# AI Translated
 msgid "Direct drive: retraction 0.8 mm at 40 mm/s."
-msgstr ""
+msgstr "ขับตรง: ดึงกลับ 0.8 mm ที่ 40 mm/s"
 
+# AI Translated
 msgid "Bowden: retraction 5 mm at 45 mm/s."
-msgstr ""
+msgstr "โบว์เดน: ดึงกลับ 5 mm ที่ 45 mm/s"
 
+# AI Translated
 msgid "Hotend noted in the printer's notes."
-msgstr ""
+msgstr "บันทึกฮอตเอนด์ไว้ในหมายเหตุของเครื่องพิมพ์แล้ว"
 
+# AI Translated
 msgid "Firmware changed."
-msgstr ""
+msgstr "เปลี่ยนเฟิร์มแวร์แล้ว"
 
+# AI Translated
 msgid "Firmware not recognised: kept as it is, noted in the printer's notes."
-msgstr ""
+msgstr "ไม่รู้จักเฟิร์มแวร์: คงไว้ตามเดิม และบันทึกไว้ในหมายเหตุของเครื่องพิมพ์"
 
+# AI Translated
 msgid "Universal Klipper start and end G-code (no macro needed)."
-msgstr ""
+msgstr "G-code เริ่มต้นและสิ้นสุดแบบสากลของ Klipper (ไม่ต้องใช้มาโคร)"
 
+# AI Translated
 #, boost-format
 msgid "Start macro renamed to %1%, end macro to %2%."
-msgstr ""
+msgstr "เปลี่ยนชื่อมาโครเริ่มต้นเป็น %1% และมาโครสิ้นสุดเป็น %2%"
 
+# AI Translated
 msgid "Frame and motion noted in the printer's notes (speeds unchanged)."
-msgstr ""
+msgstr "บันทึกโครงและระบบเคลื่อนที่ไว้ในหมายเหตุของเครื่องพิมพ์ (ความเร็วไม่เปลี่ยน)"
 
+# AI Translated
 msgid "Automatic levelling added after homing."
-msgstr ""
+msgstr "เพิ่มการปรับระดับอัตโนมัติหลังกลับจุดอ้างอิง"
 
+# AI Translated
 #, boost-format
 msgid "Nozzle %1% mm: layer heights from %2% to %3% mm."
-msgstr ""
+msgstr "หัวฉีด %1% mm: ความสูงเลเยอร์ตั้งแต่ %2% ถึง %3% mm"
 
+# AI Translated
 msgid "Universal start and end G-code (no macro needed)."
-msgstr ""
+msgstr "G-code เริ่มต้นและสิ้นสุดแบบสากล (ไม่ต้องใช้มาโคร)"
 
+# AI Translated
 msgid "Universal start and end G-code"
-msgstr ""
+msgstr "G-code เริ่มต้นและสิ้นสุดแบบสากล"
 
+# AI Translated
 msgid "Paste your own start and end G-code in Printer settings > Machine G-code."
-msgstr ""
+msgstr "วาง G-code เริ่มต้นและสิ้นสุดของคุณเองใน การตั้งค่าเครื่องพิมพ์ > G-code ของเครื่อง"
 
+# AI Translated
 msgid "Own start and end G-code (to paste in Printer settings)"
-msgstr ""
+msgstr "G-code เริ่มต้นและสิ้นสุดของตัวเอง (สำหรับวางในการตั้งค่าเครื่องพิมพ์)"
 
+# AI Translated
 msgid "Your notes are saved with the printer."
-msgstr ""
+msgstr "บันทึกหมายเหตุของคุณไว้กับเครื่องพิมพ์แล้ว"
 
+# AI Translated
 #, boost-format
 msgid "Saved as \"%1%\"."
-msgstr ""
+msgstr "บันทึกเป็น \"%1%\" แล้ว"
 
+# AI Translated
 msgid "Choose what this button does: print, send or export"
-msgstr ""
+msgstr "เลือกการทำงานของปุ่มนี้: พิมพ์ ส่ง หรือส่งออก"
 
+# AI Translated
 msgid "Choose what to slice: this plate or all plates"
-msgstr ""
+msgstr "เลือกสิ่งที่จะสไลซ์: เพลตนี้หรือทุกเพลต"
 
+# AI Translated
 msgid "Dark grey"
-msgstr ""
+msgstr "เทาเข้ม"
 
+# AI Translated
 msgid "Grey"
-msgstr ""
+msgstr "เทา"
 
+# AI Translated
 msgid ""
 "The text colour and the background colour are too close: the text will be hard or impossible to read.\n"
 "\n"
 "Apply anyway?"
 msgstr ""
+"สีข้อความและสีพื้นหลังใกล้กันเกินไป: ข้อความจะอ่านยากหรืออ่านไม่ได้\n"
+"\n"
+"ใช้ต่อหรือไม่?"
 
+# AI Translated
 msgid "Colours hard to read"
-msgstr ""
+msgstr "สีที่อ่านยาก"
 
+# AI Translated
 msgid "Other…"
-msgstr ""
+msgstr "อื่นๆ…"
 
+# AI Translated
 msgid "Search a printer"
-msgstr ""
+msgstr "ค้นหาเครื่องพิมพ์"
 
+# AI Translated
 msgid "Edit printer settings"
-msgstr ""
+msgstr "แก้ไขการตั้งค่าเครื่องพิมพ์"
 
+# AI Translated
 msgid "Drag to resize the window"
-msgstr ""
+msgstr "ลากเพื่อปรับขนาดหน้าต่าง"
 
+# AI Translated
 msgid "Drag to change the height of this field"
-msgstr ""
+msgstr "ลากเพื่อเปลี่ยนความสูงของช่องนี้"
 
+# AI Translated
 msgid "Drag to change the width of this field"
-msgstr ""
+msgstr "ลากเพื่อเปลี่ยนความกว้างของช่องนี้"
 
 # AI Translated
 #: resources/data/hints.ini: [hint:Precise wall]

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 09:49+0100\n"
+"POT-Creation-Date: 2026-12-25 14:42+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -2546,7 +2546,7 @@ msgid ""
 "Orca Slicer requires the Microsoft WebView2 Runtime to operate certain features.\n"
 "Click Yes to install it now."
 msgstr ""
-"APslicer SlicerはMicrosoft WebView2 Runtimeが必要です。\n"
+"APslicerはMicrosoft WebView2 Runtimeが必要です。\n"
 "「はい」をクリックしてインストールしてください。"
 
 msgid "WebView2 Runtime"
@@ -2561,7 +2561,7 @@ msgid ""
 msgstr ""
 "Microsoft WebView2 Runtimeをインストールできませんでした。\n"
 "インストールされるまで、セットアップウィザードを含む一部の機能が空白で表示される場合があります。\n"
-"%1% から手動でインストールし、APslicer Slicerを再起動してください。"
+"%1% から手動でインストールし、APslicerを再起動してください。"
 
 #, c-format, boost-format
 msgid "Resources path does not exist or is not a directory: %s"
@@ -2950,7 +2950,7 @@ msgstr "%sを削除しました。"
 # AI Translated
 #, c-format, boost-format
 msgid "Switching Orca Slicer to language %s failed."
-msgstr "APslicer Slicerの言語を%sに切り替えられませんでした。"
+msgstr "APslicerの言語を%sに切り替えられませんでした。"
 
 # AI Translated
 msgid ""
@@ -3676,7 +3676,6 @@ msgid "Slice plate"
 msgstr "スライス"
 
 # AI Translated
-# Needs human review: Rewrote a person's translation: different string: Slice, not Duplicate
 msgid "Slice the current plate"
 msgstr "現在のプレートをスライスする"
 
@@ -5025,14 +5024,15 @@ msgstr "著作権情報"
 msgid "License"
 msgstr "ライセンス"
 
+# Needs human review: Rewrote a person's translation: brand rename left 'APslicer Slicer'; only the duplicated word removed
 msgid "Orca Slicer is licensed under "
-msgstr "APslicer Slicerのライセンス "
+msgstr "APslicerのライセンス "
 
 msgid "GNU Affero General Public License, version 3"
 msgstr "GNU Affero General Public License バージョン3"
 
 msgid "Orca Slicer is based on PrusaSlicer and BambuStudio"
-msgstr "APslicer SlicerはPrusaSlicerとBambuStudioに基づいています"
+msgstr "APslicerはPrusaSlicerとBambuStudioに基づいています"
 
 msgid "Libraries"
 msgstr "ライブラリー"
@@ -5286,8 +5286,9 @@ msgstr "スクリプトを停止しました。"
 msgid "The script ran out of time."
 msgstr "スクリプトが時間切れになりました。"
 
+# AI Translated
 msgid "Python is not available in this OrcaSlicer."
-msgstr "Python is not available in this APslicer."
+msgstr "この APslicer では Python を使用できません。"
 
 # AI Translated
 msgid "The script could not run."
@@ -5347,9 +5348,10 @@ msgstr "リプレイファイル"
 msgid "Write a replay here, or open one."
 msgstr "ここにリプレイを書くか、リプレイを開いてください。"
 
+# AI Translated
 #. TRN The first comment line a new replay starts with. MCP is the protocol AI agents use to drive OrcaSlicer.
 msgid "A replay file runs OrcaSlicer's tools in order, the way an AI agent does through MCP."
-msgstr "A replay file runs APslicer's tools in order, the way an AI agent does through MCP."
+msgstr "リプレイファイルは、AI エージェントが MCP で行うように、APslicer のツールを順に実行します。"
 
 # AI Translated
 #. TRN A comment line a new replay starts with. "tool", "args" and "expect" are the file's keys and stay in English.
@@ -5430,11 +5432,13 @@ msgstr "ステップ %s を実行中"
 msgid "Running step %s of %s"
 msgstr "ステップ %s / %s を実行中"
 
+# AI Translated
 msgid "Don't use OrcaSlicer until the replay finishes."
-msgstr "Don't use APslicer until the replay finishes."
+msgstr "リプレイが終わるまで APslicer を操作しないでください。"
 
+# AI Translated
 msgid "OrcaSlicer is still starting…"
-msgstr "APslicer is still starting…"
+msgstr "APslicer はまだ起動中です…"
 
 # AI Translated
 msgid "Open a replay file"
@@ -5497,13 +5501,15 @@ msgstr ""
 msgid "Don't save"
 msgstr "保存しない"
 
+# AI Translated
 msgid "Replays can't run while OrcaSlicer is starting or closing."
-msgstr "Replays can't run while APslicer is starting or closing."
+msgstr "APslicer の起動中または終了中はリプレイを実行できません。"
 
+# AI Translated
 #. TRN %1% is a step number, %2% the name of the tool the replay asks for.
 #, boost-format
 msgid "Step %1% uses a tool this version of OrcaSlicer doesn't have: %2%"
-msgstr "Step %1% uses a tool this version of APslicer doesn't have: %2%"
+msgstr "ステップ %1% は、このバージョンの APslicer にないツールを使用しています：%2%"
 
 # AI Translated
 #, boost-format
@@ -6496,11 +6502,15 @@ msgstr "ベッドテクスチャをインポート(PNG/SVG)"
 msgid "Choose an STL file to import bed model from:"
 msgstr "STLファイル（ベッドモデル）をインポート:"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "No installed printer asset pack has a bed model (.stl). Subscribe to a Resource printer assets plugin on Orca Cloud first."
-msgstr "No installed printer asset pack has a bed model (.stl). Subscribe to a Resource printer assets plugin on Cloud first."
+msgstr "インストール済みのプリンターアセットパックに、ベッドモデル (.stl) を含むものがありません。先に Cloud で「リソースプリンターアセット」プラグインを購読してください。"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "No installed printer asset pack has a bed texture (.png or .svg). Subscribe to a Resource printer assets plugin on Orca Cloud first."
-msgstr "No installed printer asset pack has a bed texture (.png or .svg). Subscribe to a Resource printer assets plugin on Cloud first."
+msgstr "インストール済みのプリンターアセットパックに、ベッドテクスチャ (.png または .svg) を含むものがありません。先に Cloud で「リソースプリンターアセット」プラグインを購読してください。"
 
 # AI Translated
 msgid "From asset pack"
@@ -10125,7 +10135,6 @@ msgid "List presets"
 msgstr "プリセットを一覧表示"
 
 # AI Translated
-# Needs human review: Rewrote a person's translation: different string: a preset, not a part
 msgid "Select a preset"
 msgstr "プリセットを選択"
 
@@ -10210,7 +10219,6 @@ msgid "Stop the print"
 msgstr "造形を停止"
 
 # AI Translated
-# Needs human review: Rewrote a person's translation: different string: Open a project, not Open as project
 msgid "Open a project"
 msgstr "プロジェクトを開く"
 
@@ -10399,9 +10407,10 @@ msgstr "Python スクリプトには、プラグインと同じ権限チェッ�
 msgid "Run Python scripts unrestricted"
 msgstr "Python スクリプトを制限なしで実行"
 
+# AI Translated
 #. TRN Python scripts window. --unrestricted-scripts is a command line option: keep it as it is.
 msgid "OrcaSlicer was started with --unrestricted-scripts, so scripts run unrestricted until it closes, whatever this setting says."
-msgstr "APslicer was started with --unrestricted-scripts, so scripts run unrestricted until it closes, whatever this setting says."
+msgstr "APslicer は --unrestricted-scripts で起動されたため、この設定に関係なく、終了するまでスクリプトは制限なしで実行されます。"
 
 # AI Translated
 msgid "Small file"
@@ -10542,9 +10551,10 @@ msgstr "録画中です。クリックで停止します。"
 msgid "List the objects"
 msgstr "オブジェクトを一覧表示"
 
+# AI Translated
 #. TRN A comment line of a new script in the Run Script panel. orca.host is the name of OrcaSlicer's Python API.
 msgid "Run Script runs Python with OrcaSlicer's tools and the orca.host API."
-msgstr "Run Script runs Python with APslicer's tools and the orca.host API."
+msgstr "「スクリプトを実行」は、APslicer のツールと orca.host API を使って Python を実行します。"
 
 # AI Translated
 #. TRN A comment line of a new script. %1% is the cell marker "# %%", written as is; %2% and %3% are keys, such as
@@ -10652,8 +10662,9 @@ msgstr "セル %s / %s を実行中"
 msgid "Running the file"
 msgstr "ファイルを実行中"
 
+# AI Translated
 msgid "Don't use OrcaSlicer until the script finishes."
-msgstr "Don't use APslicer until the script finishes."
+msgstr "スクリプトが終わるまで APslicer を操作しないでください。"
 
 # AI Translated
 #. TRN The heading of the console's block for a cell; %s is its number.
@@ -10795,10 +10806,11 @@ msgstr "スクリプトを開くか、新しく作成してください。"
 msgid "Start a script"
 msgstr "スクリプトを始める"
 
+# AI Translated
 #. TRN %s is the cell marker "# %%", written as is. orca.host is the name of OrcaSlicer's Python API.
 #, c-format, boost-format
 msgid "A Python script runs inside OrcaSlicer and can call every tool an AI agent can, plus the whole orca.host API. Split it into cells with %s and try one cell at a time."
-msgstr "A Python script runs inside APslicer and can call every tool an AI agent can, plus the whole orca.host API. Split it into cells with %s and try one cell at a time."
+msgstr "Python スクリプトは APslicer の内部で実行され、AI エージェントが呼び出せるすべてのツールと orca.host API 全体を呼び出せます。%s でセルに分け、1セルずつ試してください。"
 
 # AI Translated
 #. TRN A line in the console of the Run Script panel, where Run all started a new session.
@@ -10842,8 +10854,9 @@ msgstr "%1% を元のエンコード %2% で保存できません：%3%"
 msgid "%1% can't be read as Python source: %2%"
 msgstr "%1% を Python ソースとして読み込めません：%2%"
 
+# AI Translated
 msgid "Scripts can't run while OrcaSlicer is starting or closing."
-msgstr "Scripts can't run while APslicer is starting or closing."
+msgstr "APslicer の起動中または終了中はスクリプトを実行できません。"
 
 msgid "The device cannot handle more conversations. Please retry later."
 msgstr "デバイスはこれ以上の通信を処理できません。後で再試行してください。"
@@ -10919,7 +10932,7 @@ msgid ""
 "Do you want to stop this virtual camera?"
 msgstr ""
 "別のバーチャルカメラが動作中です。\n"
-"APslicer Slicerで使用できるバーチャルカメラは1つだけです。\n"
+"APslicerで使用できるバーチャルカメラは1つだけです。\n"
 "このバーチャルカメラを停止しますか？"
 
 #, c-format, boost-format
@@ -11034,7 +11047,7 @@ msgid "Failed to parse model information."
 msgstr "モデル情報の解析に失敗しました。"
 
 msgid "The .gcode.3mf file contains no G-code data. Please slice it with Orca Slicer and export a new .gcode.3mf file."
-msgstr ".gcode.3mfファイルにG-codeデータが含まれていません。APslicer Slicerでスライスして新しい.gcode.3mfファイルをエクスポートしてください。"
+msgstr ".gcode.3mfファイルにG-codeデータが含まれていません。APslicerでスライスして新しい.gcode.3mfファイルをエクスポートしてください。"
 
 #, c-format, boost-format
 msgid "File '%s' was lost! Please download it again."
@@ -11597,7 +11610,7 @@ msgid "The 3MF file version is in Beta and it is newer than the current OrcaSlic
 msgstr "3MFファイルのバージョンはベータ版で、現在のAPslicerバージョンよりも新しいです。"
 
 msgid "If you would like to try Orca Slicer Beta, you may click to"
-msgstr "APslicer Slicerベータ版を試したい場合は、クリックして"
+msgstr "APslicerベータ版を試したい場合は、クリックして"
 
 msgid "Download Beta Version"
 msgstr "ベータ版をダウンロード"
@@ -12550,10 +12563,11 @@ msgstr "プラグインを再読み込みしましたが、非アクティブ状
 msgid "Language"
 msgstr "言語"
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: changing the language restarts OrcaSlicer."
-msgstr "%1%: changing the language restarts APslicer."
+msgstr "%1%：言語を変更すると APslicer が再起動します。"
 
 msgid "Units"
 msgstr "単位"
@@ -14714,7 +14728,7 @@ msgid ""
 "Please update Orca Slicer or restart Orca Slicer to check if there is an update to system presets."
 msgstr ""
 "一部の不明または互換性のないフィラメントがジェネリックプリセットにマッピングされています。\n"
-"APslicer Slicerを更新するか再起動して、システムプリセットの更新を確認してください。"
+"APslicerを更新するか再起動して、システムプリセットの更新を確認してください。"
 
 msgid "Sync filaments with AMS"
 msgstr "AMSと同期"
@@ -15203,7 +15217,7 @@ msgid "Download failed; unknown file format."
 msgstr "ダウンロード失敗、不明なファイル形式。"
 
 msgid "Importing to Orca Slicer failed. Please download the file and manually import it."
-msgstr "APslicer Slicerへのインポートに失敗しました。ファイルをダウンロードして手動でインポートしてください。"
+msgstr "APslicerへのインポートに失敗しました。ファイルをダウンロードして手動でインポートしてください。"
 
 msgid "Downloading project..."
 msgstr "プロジェクトをダウンロード中"
@@ -15683,8 +15697,9 @@ msgstr "ダウンロードアイテムのフォルダを選択"
 msgid "Choose Download Directory"
 msgstr "ダウンロードフォルダを選択"
 
+# AI Translated
 msgid "Another OrcaSlicer window is serving agents. This window takes over when it closes."
-msgstr "Another APslicer window is serving agents. This window takes over when it closes."
+msgstr "別の APslicer ウィンドウがエージェントに対応しています。そのウィンドウが閉じると、このウィンドウが引き継ぎます。"
 
 # AI Translated
 msgid "Not running"
@@ -15694,11 +15709,13 @@ msgstr "停止中"
 msgid "The port must be between 1024 and 65535"
 msgstr "ポートは 1024～65535 にしてください"
 
+# AI Translated
 msgid "The agent connects to the open OrcaSlicer while the MCP server is on. The setup holds the access token, so don't share it."
-msgstr "The agent connects to the open APslicer while the MCP server is on. The setup holds the access token, so don't share it."
+msgstr "MCP サーバーがオンの間、エージェントは開いている APslicer に接続します。設定にはアクセストークンが含まれるため、共有しないでください。"
 
+# AI Translated
 msgid "The agent starts this copy of OrcaSlicer when it isn't open, so set the agent up again after OrcaSlicer moves."
-msgstr "The agent starts this copy of APslicer when it isn't open, so set the agent up again after APslicer moves."
+msgstr "APslicer が開いていないときは、エージェントがこの APslicer を起動します。そのため APslicer を移動した後は、エージェントを設定し直してください。"
 
 # AI Translated
 msgid "Run the copied command in a terminal, then start a new Claude Code session."
@@ -15854,8 +15871,9 @@ msgstr "メートル"
 msgid "Imperial"
 msgstr "インチ"
 
+# AI Translated
 msgid "Let AI agents such as Claude Code and Codex open and slice models, change settings and take screenshots while OrcaSlicer is open. Only programs on this computer can connect."
-msgstr "Let AI agents such as Claude Code and Codex open and slice models, change settings and take screenshots while APslicer is open. Only programs on this computer can connect."
+msgstr "APslicer が開いている間、Claude Code や Codex などの AI エージェントがモデルを開いてスライスし、設定を変更し、スクリーンショットを撮れるようにします。接続できるのはこのコンピューター上のプログラムだけです。"
 
 # AI Translated
 msgid "Toolbar"
@@ -15876,15 +15894,17 @@ msgstr "エージェントが HTTP で接続するアドレス（アクセスト
 msgid "Connection type"
 msgstr "接続タイプ"
 
+# AI Translated
 msgid "How the agent you set up below connects to OrcaSlicer."
-msgstr "How the agent you set up below connects to APslicer."
+msgstr "下で設定するエージェントが APslicer に接続する方法です。"
 
 # AI Translated
 msgid "Add to an agent"
 msgstr "エージェントに追加"
 
+# AI Translated
 msgid "Copy the setup that connects the chosen agent to OrcaSlicer."
-msgstr "Copy the setup that connects the chosen agent to APslicer."
+msgstr "選択したエージェントを APslicer に接続する設定をコピーします。"
 
 # AI Translated
 msgid "Whether Python scripts are subject to the same permission checks as plugins, or bypass them."
@@ -17086,7 +17106,7 @@ msgid "The selected printer is incompatible with the chosen printer presets."
 msgstr "選択したプリンターが選択されたプリンタープリセットと互換性がありません。"
 
 msgid "The printer is required to be on the same LAN as Orca Slicer."
-msgstr "このプリンターを使用するには、APslicer Slicerを同一のLANで使用してください。"
+msgstr "このプリンターを使用するには、APslicerを同一のLANで使用してください。"
 
 msgid "The printer does not support sending to printer storage."
 msgstr "プリンターはプリンターストレージへの送信をサポートしていません。"
@@ -19050,7 +19070,7 @@ msgstr "汎用の開始と終了（マクロ不要）"
 
 # AI Translated
 msgid "My own: I will paste them in Printer settings > Machine G-code"
-msgstr "独自のもの：「プリンター設定 > マシン G-code」に自分で貼り付けます"
+msgstr "独自のもの：「プリンター設定 > プリンターG-code」に自分で貼り付けます"
 
 # AI Translated
 msgid "Anything else?"
@@ -19062,11 +19082,11 @@ msgstr "任意：その他の改造や部品の正確な型番。プリンター
 
 # AI Translated
 msgid "Welcome to Orca Slicer"
-msgstr "APslicer Slicerへようこそ"
+msgstr "APslicerへようこそ"
 
 # AI Translated
 msgid "Orca Slicer will be set up in several steps. Let's start!"
-msgstr "APslicer Slicerをいくつかのステップで設定します。始めましょう！"
+msgstr "APslicerをいくつかのステップで設定します。始めましょう！"
 
 # AI Translated
 msgid "Get Started"
@@ -19413,7 +19433,7 @@ msgstr "新しいネットワークプラグイン (%s) が利用可能です。
 # AI Translated
 # Needs human review: Rewrote a person's translation: The title lost "of Orca Slicer".
 msgid "New version of Orca Slicer"
-msgstr "APslicer Slicerの新バージョン"
+msgstr "APslicerの新バージョン"
 
 # AI Translated
 msgid "Check on Microsoft Store"
@@ -19445,7 +19465,7 @@ msgid "Try the following methods to update the connection parameters and reconne
 msgstr "以下の方法で接続パラメータを更新し、プリンターに再接続してください。"
 
 msgid "1. Please confirm Orca Slicer and your printer are in the same LAN."
-msgstr "1. APslicer Slicerとプリンターが同じLANにあることを確認してください。"
+msgstr "1. APslicerとプリンターが同じLANにあることを確認してください。"
 
 msgid "2. If the IP and Access Code below are different from the actual values on your printer, please correct them."
 msgstr "2. 以下のIPとアクセスコードがプリンターの実際の値と異なる場合は修正してください。"
@@ -20664,7 +20684,7 @@ msgstr "G-codeの代わりに3MFを使用"
 
 # AI Translated
 msgid "Enable this if the printer accepts a 3MF file as the print job. When enabled, Orca Slicer sends the sliced file as a .gcode.3mf, instead of a plain .gcode file."
-msgstr "プリンターが印刷ジョブとして3MFファイルを受け付ける場合に有効にします。有効にすると、APslicer Slicerはスライス済みファイルを通常の.gcodeファイルではなく.gcode.3mfとして送信します。"
+msgstr "プリンターが印刷ジョブとして3MFファイルを受け付ける場合に有効にします。有効にすると、APslicerはスライス済みファイルを通常の.gcodeファイルではなく.gcode.3mfとして送信します。"
 
 msgid "Printer Agent"
 msgstr "プリンターエージェント"
@@ -20679,7 +20699,7 @@ msgstr "ホスト名、IPまたはURL"
 
 # AI Translated
 msgid "Orca Slicer can upload G-code files to a printer host. This field should contain the hostname, IP address or URL of the printer host instance. Print host behind HAProxy with basic auth enabled can be accessed by putting the user name and password into the URL in the following format: https://username:password@your-octopi-address/"
-msgstr "APslicer SlicerはG-codeファイルをプリンターホストにアップロードできます。このフィールドには、プリンターホストのインスタンスのホスト名、IPアドレス、またはURLを入力してください。Basic認証が有効なHAProxyの背後にあるプリンターホストには、次の形式でユーザー名とパスワードをURLに含めることでアクセスできます: https://username:password@your-octopi-address/"
+msgstr "APslicerはG-codeファイルをプリンターホストにアップロードできます。このフィールドには、プリンターホストのインスタンスのホスト名、IPアドレス、またはURLを入力してください。Basic認証が有効なHAProxyの背後にあるプリンターホストには、次の形式でユーザー名とパスワードをURLに含めることでアクセスできます: https://username:password@your-octopi-address/"
 
 msgid "Device UI"
 msgstr "デバイスUI"
@@ -20692,7 +20712,7 @@ msgstr "APIキー/パスワード"
 
 # AI Translated
 msgid "Orca Slicer can upload G-code files to a printer host. This field should contain the API Key or the password required for authentication."
-msgstr "APslicer SlicerはG-codeファイルをプリンターホストにアップロードできます。このフィールドには、認証に必要なAPIキーまたはパスワードを入力してください。"
+msgstr "APslicerはG-codeファイルをプリンターホストにアップロードできます。このフィールドには、認証に必要なAPIキーまたはパスワードを入力してください。"
 
 # AI Translated
 msgid "Serial Number"
@@ -22219,32 +22239,41 @@ msgstr "1層目インフィルの体積速度"
 msgid "Outer wall volumetric speed"
 msgstr "外壁の体積速度"
 
+# AI Translated
 msgid "Inner wall volumetric speed"
-msgstr ""
+msgstr "内壁の体積速度"
 
+# AI Translated
 msgid "Sparse infill volumetric speed"
-msgstr ""
+msgstr "スパース インフィルの体積速度"
 
+# AI Translated
 msgid "Internal solid infill volumetric speed"
-msgstr ""
+msgstr "内部ソリッド インフィルの体積速度"
 
+# AI Translated
 msgid "Top surface volumetric speed"
-msgstr ""
+msgstr "上面の体積速度"
 
+# AI Translated
 msgid "Gap infill volumetric speed"
-msgstr ""
+msgstr "隙間充填の体積速度"
 
+# AI Translated
 msgid "Support volumetric speed"
-msgstr ""
+msgstr "サポートの体積速度"
 
+# AI Translated
 msgid "Support interface volumetric speed"
-msgstr ""
+msgstr "サポート接触面の体積速度"
 
+# AI Translated
 msgid "External bridge volumetric speed"
-msgstr ""
+msgstr "外部ブリッジの体積速度"
 
+# AI Translated
 msgid "Internal bridge volumetric speed"
-msgstr ""
+msgstr "内部ブリッジの体積速度"
 
 msgid "Walls printing order"
 msgstr "壁の印刷順序"
@@ -22598,14 +22627,19 @@ msgstr "フィラメントフラッシュ時の体積速度。0は最大体積�
 msgid "This setting is the volume of filament that can be melted and extruded per second. Printing speed is limited by max volumetric speed, in case of too high and unreasonable speed setting. This value cannot be zero."
 msgstr "この設定は、単位時間で押出できるフィラメントの体積を示します。造形速度はこのパラメータにも制限されています。0に設定できません。"
 
+# AI Translated
 msgid "Max external volumetric speed"
-msgstr ""
+msgstr "最大外部体積速度"
 
+# AI Translated
 msgid ""
 "Lower volumetric speed limit for the visible external features: outer walls, external bridges and overhang walls, and top surfaces that are not ironed. It applies on top of the max volumetric speed. 0 means no extra limit.\n"
 "\n"
 "Set it to the highest flow at which this material still prints glossy, to keep the surface finish while the rest of the print runs at the max volumetric speed."
 msgstr ""
+"見える外側の線種（外壁、外部ブリッジとオーバーハング壁、アイロンしない上面）に適用する、より低い体積速度の上限です。最大体積速度に加えて適用されます。0 は追加の制限なしです。\n"
+"\n"
+"この材料が光沢を保って造形できる最大の流量に設定すると、残りを最大体積速度で造形しながら表面の仕上がりを保てます。"
 
 msgid "Filament load time"
 msgstr "フィラメントロード時間"
@@ -22772,7 +22806,7 @@ msgstr "プライムタワー上最小フラッシュ量"
 # AI Translated
 # Needs human review: Unsettled glossary term (⚠) "Prime tower / Wipe tower": this entry uses "ワイプタワー"; align it once the term is settled.
 msgid "After a tool change, the exact position of the newly loaded filament inside the nozzle may not be known, and the filament pressure is likely not yet stable. Before purging the print head into an infill or a sacrificial object, Orca Slicer will always prime this amount of material into the wipe tower to produce successive infill or sacrificial object extrusions reliably."
-msgstr "ツール交換後は、新しくロードされたフィラメントのノズル内での正確な位置が分からず、フィラメント圧力もまだ安定していない可能性があります。プリントヘッドをインフィルや犠牲オブジェクトへパージする前に、APslicer Slicerは常にこの量の材料をワイプタワーに押し出し、その後のインフィルや犠牲オブジェクトの押出を確実に行えるようにします。"
+msgstr "ツール交換後は、新しくロードされたフィラメントのノズル内での正確な位置が分からず、フィラメント圧力もまだ安定していない可能性があります。プリントヘッドをインフィルや犠牲オブジェクトへパージする前に、APslicerは常にこの量の材料をワイプタワーに押し出し、その後のインフィルや犠牲オブジェクトの押出を確実に行えるようにします。"
 
 msgid "Wipe tower cooling"
 msgstr "ワイプタワー冷却"
@@ -22969,11 +23003,13 @@ msgstr "フィラメントの価格です。統計目的にのみ使用されま
 msgid "money/kg"
 msgstr "通貨/kg"
 
+# AI Translated
 msgid "Filament left on spool"
-msgstr ""
+msgstr "スプールの残りフィラメント"
 
+# AI Translated
 msgid "Weight of filament still on the spool. After slicing, APslicer warns you if the print needs more. 0 = unknown."
-msgstr ""
+msgstr "スプールに残っているフィラメントの重さです。スライス後、造形にそれ以上必要な場合は APslicer が警告します。0 = 不明。"
 
 # AI Translated
 msgid "Vendor of filament. For show only."
@@ -23058,21 +23094,29 @@ msgstr "マルチラインフィル"
 msgid "Using multiple lines for the infill pattern, if supported by infill pattern."
 msgstr "充填パターンが対応している場合は、複数のラインを使って充填します。"
 
+# AI Translated
 msgid "Sparse infill strategy"
-msgstr ""
+msgstr "スパース インフィルのストラテジー"
 
+# AI Translated
 msgid ""
 "How the lines of the Grid, Triangles, Tri-hexagon, Cubic, Quarter Cubic, Adaptive Cubic and Support Cubic patterns meet.\n"
 " - Default: crossing with a single line, non-crossing with multiline infill.\n"
 " - Crossing: the lines run straight across each other. With multiline infill, the lines of two walls overlap where they cross.\n"
 " - Non-crossing: the lines turn back where they meet instead of crossing, so the walls touch without overlapping."
 msgstr ""
+"グリッド、三角形、三角六角形、キュービック、クォーターキュービック、アダプティブ キュービック、キュービックサポートの各パターンで、線がどのように出会うかを指定します。\n"
+" - デフォルト：単線では交差、マルチラインフィルでは非交差。\n"
+" - 交差：線がまっすぐ交差します。マルチラインフィルでは、交差部分で2つの壁の線が重なります。\n"
+" - 非交差：線は出会う所で交差せずに折り返すため、壁は重ならずに接します。"
 
+# AI Translated
 msgid "Crossing"
-msgstr ""
+msgstr "交差"
 
+# AI Translated
 msgid "Non-crossing"
-msgstr ""
+msgstr "非交差"
 
 # AI Translated
 msgid "Adaptive density (experimental)"
@@ -23333,17 +23377,25 @@ msgstr "1層目の高さ"
 msgid "Height of the first layer. Making the first layer height thicker can improve build plate adhesion."
 msgstr "1層目の高さです。高さを大きくすればプレートとの接着性が良くなります。"
 
+# AI Translated
 msgid ""
 "This is the speed for the walls and brim of the first layer.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and, on outer walls, \"Max external volumetric speed\"."
 msgstr ""
+"1層目の壁とブリムの速度です。\n"
+"\n"
+"最終的な速度は、フィラメントの「最大体積速度」で、外壁ではさらに「最大外部体積速度」で制限されます。"
 
+# AI Translated
 msgid ""
 "This is the speed for the first layer except for walls and brim, such as infill, gap fill and support.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"1層目の壁とブリム以外（インフィル、隙間充填、サポートなど）の速度です。\n"
+"\n"
+"最終的な速度は、フィラメントの「最大体積速度」で制限されます。"
 
 # AI Translated
 msgid "First layer travel speed"
@@ -23659,11 +23711,15 @@ msgstr "積層と外周"
 msgid "Don't print gap fill with a length is smaller than the threshold specified (in mm). This setting applies to top, bottom and solid infill and, if using the classic perimeter generator, to wall gap fill."
 msgstr "指定したしきい値 (mm) より短い隙間充填を印刷しません。この設定は上面、底面、ソリッドインフィルに適用され、クラシック壁面生成器を使用している場合は壁面の隙間充填にも適用されます。"
 
+# AI Translated
 msgid ""
 "This is the speed for gap infill. Gaps usually have irregular line width and should be printed more slowly.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"隙間充填の速度です。隙間は線幅が不規則なことが多いため、遅めに造形してください。\n"
+"\n"
+"最終的な速度は、フィラメントの「最大体積速度」で制限されます。"
 
 msgid "Precise Z height"
 msgstr "正確なZの高さ"
@@ -24182,7 +24238,7 @@ msgid ""
 "Connect an infill line to an internal perimeter with a short segment of an additional perimeter. If expressed as percentage (example: 15%) it is calculated over infill extrusion width. Orca Slicer tries to connect two close infill lines to a short perimeter segment. If no such perimeter segment shorter than infill_anchor_max is found, the infill line is connected to a perimeter segment at just one side and the length of the perimeter segment taken is limited to this parameter, but no longer than anchor_length_max.\n"
 "Set this parameter to zero to disable anchoring perimeters connected to a single infill line."
 msgstr ""
-"インフィルラインを、追加の外周の短いセグメントで内周に接続します。パーセント (例: 15%) で指定した場合、インフィルの押出幅に対して計算されます。APslicer Slicerは近接する2本のインフィルラインを短い外周セグメントで接続しようとします。infill_anchor_maxより短いそのような外周セグメントが見つからない場合、インフィルラインは片側だけで外周セグメントに接続され、使用される外周セグメントの長さはこのパラメータに制限されますが、anchor_length_maxを超えることはありません。\n"
+"インフィルラインを、追加の外周の短いセグメントで内周に接続します。パーセント (例: 15%) で指定した場合、インフィルの押出幅に対して計算されます。APslicerは近接する2本のインフィルラインを短い外周セグメントで接続しようとします。infill_anchor_maxより短いそのような外周セグメントが見つからない場合、インフィルラインは片側だけで外周セグメントに接続され、使用される外周セグメントの長さはこのパラメータに制限されますが、anchor_length_maxを超えることはありません。\n"
 "このパラメータを0にすると、1本のインフィルラインに接続される外周のアンカーが無効になります。"
 
 # AI Translated
@@ -24201,7 +24257,7 @@ msgid ""
 "Connect an infill line to an internal perimeter with a short segment of an additional perimeter. If expressed as percentage (example: 15%) it is calculated over infill extrusion width. Orca Slicer tries to connect two close infill lines to a short perimeter segment. If no such perimeter segment shorter than this parameter is found, the infill line is connected to a perimeter segment at just one side and the length of the perimeter segment taken is limited to infill_anchor, but no longer than this parameter.\n"
 "If set to 0, the old algorithm for infill connection will be used, it should create the same result as with 1000 & 0."
 msgstr ""
-"インフィルラインを、追加の外周の短いセグメントで内周に接続します。パーセント (例: 15%) で指定した場合、インフィルの押出幅に対して計算されます。APslicer Slicerは近接する2本のインフィルラインを短い外周セグメントで接続しようとします。このパラメータより短いそのような外周セグメントが見つからない場合、インフィルラインは片側だけで外周セグメントに接続され、使用される外周セグメントの長さはinfill_anchorに制限されますが、このパラメータを超えることはありません。\n"
+"インフィルラインを、追加の外周の短いセグメントで内周に接続します。パーセント (例: 15%) で指定した場合、インフィルの押出幅に対して計算されます。APslicerは近接する2本のインフィルラインを短い外周セグメントで接続しようとします。このパラメータより短いそのような外周セグメントが見つからない場合、インフィルラインは片側だけで外周セグメントに接続され、使用される外周セグメントの長さはinfill_anchorに制限されますが、このパラメータを超えることはありません。\n"
 "0に設定すると、インフィル接続に旧アルゴリズムが使用されます。1000と0を指定した場合と同じ結果になるはずです。"
 
 # AI Translated
@@ -24237,11 +24293,15 @@ msgstr "上面/底面ソリッドインフィルと壁面の重なり"
 msgid "Top solid infill area is enlarged slightly to overlap with wall for better bonding and to minimize the appearance of pinholes where the top infill meets the walls. A value of 25-30% is a good starting point, minimizing the appearance of pinholes. The percentage value is relative to the inner wall line width."
 msgstr "上面ソリッドインフィルの領域をわずかに広げて壁面と重ねることで、接着を改善し、上面インフィルと壁面の境目にできるピンホールを目立たなくします。25〜30%が良い出発点で、ピンホールを目立たなくできます。パーセント値は内壁の線幅に対する相対値です。"
 
+# AI Translated
 msgid ""
 "This is the speed for internal sparse infill.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"内部のスパース インフィルの速度です。\n"
+"\n"
+"最終的な速度は、フィラメントの「最大体積速度」で制限されます。"
 
 msgid "Inherits profile"
 msgstr "プロファイルを継承"
@@ -24348,11 +24408,15 @@ msgstr "アイロン時の線間隔です。"
 msgid "The distance to keep from the edges. A value of 0 sets this to half of the nozzle diameter."
 msgstr "縁から空ける距離です。0にすると、ノズル径の半分に設定されます。"
 
+# AI Translated
 msgid ""
 "This is the print speed for ironing lines.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"アイロン線の造形速度です。\n"
+"\n"
+"最終的な速度は、フィラメントの「最大体積速度」で制限されます。"
 
 msgid "Ironing angle offset"
 msgstr "アイロン角度オフセット"
@@ -24864,7 +24928,7 @@ msgstr "ホストタイプ"
 
 # AI Translated
 msgid "Orca Slicer can upload G-code files to a printer host. This field must contain the kind of the host."
-msgstr "APslicer SlicerはG-codeファイルをプリンターホストにアップロードできます。このフィールドにはホストの種類を指定してください。"
+msgstr "APslicerはG-codeファイルをプリンターホストにアップロードできます。このフィールドにはホストの種類を指定してください。"
 
 msgid "Nozzle volume"
 msgstr "内腔容積"
@@ -25011,11 +25075,15 @@ msgstr ""
 msgid "Line width of inner wall. If expressed as a %, it will be computed over the nozzle diameter."
 msgstr "内壁の線幅です。%で指定した場合、ノズル径に対して計算されます。"
 
+# AI Translated
 msgid ""
 "This is the speed for inner walls.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"内壁の速度です。\n"
+"\n"
+"最終的な速度は、フィラメントの「最大体積速度」で制限されます。"
 
 msgid "This is the number of walls per layer."
 msgstr "壁面の層数です。"
@@ -25568,14 +25636,19 @@ msgstr ""
 "\n"
 "「外側/内側」や「内側/外側/内側」の印刷順序では、リトラクション回復の直後に外周が印刷される可能性が高いため、この設定が有効です。"
 
+# AI Translated
 msgid "Retract after outer wall"
-msgstr ""
+msgstr "外壁の後にリトラクト"
 
+# AI Translated
 msgid ""
 "Always retract when the nozzle leaves an outer wall, even if the travel is shorter than the travel distance threshold.\n"
 "\n"
 "Without a retraction, a very short travel, for example to gap infill inside a thin wall, can drag the end of the outer wall inward and leave a visible dent at the seam."
 msgstr ""
+"移動距離が移動距離閾値より短くても、ノズルが外壁を離れるときは必ずリトラクトします。\n"
+"\n"
+"リトラクトしないと、薄い壁の内側の隙間充填への移動など、ごく短い移動で外壁の終端が内側に引っ張られ、継ぎ目に目立つへこみが残ることがあります。"
 
 msgid "Wipe speed"
 msgstr "拭き上げ速度"
@@ -25706,14 +25779,19 @@ msgstr ""
 msgid "Line width of internal solid infill. If expressed as a %, it will be computed over the nozzle diameter."
 msgstr "内部ソリッドインフィルの線幅です。%で指定した場合、ノズル径に対して計算されます。"
 
+# AI Translated
 msgid ""
 "This is the speed for internal solid infill, not including the top or bottom surface.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"内部ソリッド インフィルの速度です（上面と底面を除く）。\n"
+"\n"
+"最終的な速度は、フィラメントの「最大体積速度」で制限されます。"
 
+# AI Translated
 msgid "This enables spiraling, which smooths out the Z moves of the outer contour and turns a solid model into a single walled print with solid bottom layers. The final generated model has no seam. Global Spiral vase overrides height-range spiral modifiers."
-msgstr ""
+msgstr "スパイラル造形を有効にし、外側輪郭の Z 移動を滑らかにして、ソリッドモデルをソリッドの底面層付きの単一壁の造形にします。生成されるモデルには継ぎ目がありません。全体の「スパイラル」は、高さ範囲のスパイラルモディファイアより優先されます。"
 
 msgid ""
 "If smooth or traditional mode is selected, a timelapse video will be generated for each print. After each layer is printed, a snapshot is taken with the chamber camera. All of these snapshots are composed into a timelapse video when printing completes.\n"
@@ -25824,11 +25902,13 @@ msgstr "ガントリーあたりのツール数"
 msgid "Number of independent toolheads per gantry along X. 2 for IDEX-style."
 msgstr "X方向に並ぶ、ガントリーあたりの独立したツールヘッドの数です。IDEX方式では2です。"
 
+# AI Translated
 msgid "Tool 1 Position"
-msgstr ""
+msgstr "ツール 1 の位置"
 
+# AI Translated
 msgid "Physical position on the bed where tool T1 is located. Determines how tool indices map to bed zones. For single-gantry setups (IDEX) only left/right matters; for dual-gantry setups (IQEX) all four corners are selectable (front = lower Y / near the operator, rear = higher Y / back of machine)."
-msgstr ""
+msgstr "ツール T1 があるベッド上の物理的な位置です。ツール番号とベッドのゾーンの対応を決めます。シングルガントリー (IDEX) では左右のみが関係し、デュアルガントリー (IQEX) では四隅のいずれかを選べます（前 = Y が小さい / 操作者側、後 = Y が大きい / 機械の奥）。"
 
 # AI Translated
 msgid "Nozzle Clearance X"
@@ -26246,11 +26326,15 @@ msgstr "底部接触面間隔"
 msgid "This is the spacing of bottom interface lines. 0 means solid interface."
 msgstr "底部接触面を造形する時の線の距離です。0はソリッド接触面です。"
 
+# AI Translated
 msgid ""
 "This is the speed for support interfaces.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"サポート接触面の速度です。\n"
+"\n"
+"最終的な速度は、フィラメントの「最大体積速度」で制限されます。"
 
 msgid "Base pattern"
 msgstr "基本パターン"
@@ -26296,11 +26380,15 @@ msgstr "通常サポート拡大"
 msgid "Expand (+) or shrink (-) the horizontal span of normal support."
 msgstr "+/-でサポートの水平サイズを調整します。"
 
+# AI Translated
 msgid ""
 "This is the speed for support.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"サポートの速度です。\n"
+"\n"
+"最終的な速度は、フィラメントの「最大体積速度」で制限されます。"
 
 # AI Translated
 msgid ""
@@ -26699,11 +26787,15 @@ msgstr "アクティブなフィラメントの押出ロールが変更された
 msgid "Line width for top surfaces. If expressed as a %, it will be computed over the nozzle diameter."
 msgstr "上面の線幅です。%で指定した場合、ノズル径に対して計算されます。"
 
+# AI Translated
 msgid ""
 "This is the speed for solid top surface infill.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and, unless the surface is ironed, \"Max external volumetric speed\"."
 msgstr ""
+"上面のソリッド インフィルの速度です。\n"
+"\n"
+"最終的な速度は、フィラメントの「最大体積速度」で、表面をアイロンしない場合はさらに「最大外部体積速度」で制限されます。"
 
 # AI Translated
 # Needs human review: Rewrote a person's translation: トップ面 for Top; glossary Top = 上面, and the pair Bottom shell layers is 底面層数.
@@ -27622,44 +27714,56 @@ msgstr "データディレクトリー"
 msgid "Load and store settings at the given directory. This is useful for maintaining different profiles or including configurations from a network storage."
 msgstr "指定されたディレクトリで設定を読込み/保存します。 これは、異なるプロファイルを維持したり、ネットワークストレージからの構成を含めたりするのに役立ちます。"
 
+# AI Translated
 msgid "Start the MCP server for AI agents on 127.0.0.1 for this run, whatever the preference says."
-msgstr ""
+msgstr "設定に関係なく、今回の実行では AI エージェント用の MCP サーバーを 127.0.0.1 で起動します。"
 
+# AI Translated
 msgid "MCP server port"
-msgstr ""
+msgstr "MCP サーバーポート"
 
+# AI Translated
 msgid "Start the MCP server for this run on this port, as --mcp does. 0 takes the port from the preference, or 13619."
-msgstr ""
+msgstr "--mcp と同様に、今回の実行ではこのポートで MCP サーバーを起動します。0 にすると設定のポート、または 13619 を使います。"
 
+# AI Translated
 msgid "MCP stdio bridge"
-msgstr ""
+msgstr "MCP stdio ブリッジ"
 
+# AI Translated
 msgid "Act as an MCP server on standard input and output for clients that cannot use HTTP, forwarding to the running OrcaSlicer (started with --mcp when none answers)."
-msgstr "Act as an MCP server on standard input and output for clients that cannot use HTTP, forwarding to the running APslicer (started with --mcp when none answers)."
+msgstr "HTTP を使えないクライアント向けに標準入出力で MCP サーバーとして動作し、実行中の APslicer に転送します（応答がない場合は --mcp で起動）。"
 
+# AI Translated
 msgid "Run a replay or script"
-msgstr ""
+msgstr "リプレイまたはスクリプトを実行"
 
+# AI Translated
 msgid "Run a replay (.json) or a Python script (.py) once the GUI is ready, then exit: 0 when it passed or finished, 1 when a step failed or the script did not finish, 2 when the file is invalid or cannot be read."
-msgstr ""
+msgstr "GUI の準備ができたらリプレイ (.json) または Python スクリプト (.py) を実行して終了します。成功または完了で 0、ステップの失敗またはスクリプトが完了しない場合は 1、ファイルが無効または読み込めない場合は 2 を返します。"
 
+# AI Translated
 msgid "Unrestricted Python scripts"
-msgstr ""
+msgstr "制限なしの Python スクリプト"
 
+# AI Translated
 msgid "Let Python scripts bypass the permission checks for this run, whatever the preference says."
-msgstr ""
+msgstr "設定に関係なく、今回の実行では Python スクリプトの権限チェックを省略します。"
 
+# AI Translated
 msgid "Design tab"
-msgstr ""
+msgstr "「デザイン」タブ"
 
+# AI Translated
 msgid "Show the Design tab and offer its commands for this run, whatever the CAD feature preference says."
-msgstr ""
+msgstr "CAD 機能の設定に関係なく、今回の実行では「デザイン」タブを表示し、そのコマンドを使えるようにします。"
 
 msgid "Output directory"
 msgstr "出力先フォルダ"
 
+# AI Translated
 msgid "This is the output directory for exported files. With --run, it is where the run's files go: a replay's result.json and screenshots, and the files saved without a path."
-msgstr ""
+msgstr "エクスポートしたファイルの出力先フォルダーです。--run の場合は、その実行のファイル（リプレイの result.json とスクリーンショット、パスを指定せずに保存したファイル）がここに保存されます。"
 
 # AI Translated
 msgid "Export statistics"
@@ -28882,10 +28986,11 @@ msgstr ""
 "指定可能な値:\n"
 "[\"Perimeter\", \"ExternalPerimeter\", \"OverhangPerimeter\", \"InternalInfill\", \"SolidInfill\", \"TopSolidInfill\", \"BottomSurface\", \"BridgeInfill\", \"GapFill\", \"Ironing\", \"Skirt\", \"Brim\", \"SupportMaterial\", \"SupportMaterialInterface\", \"SupportTransition\", \"WipeTower\", \"Mixed\"]"
 
+# AI Translated
 #. TRN %1% is the filament slot number, %2% the variant the printer requires, %3% the variant whose values are published.
 #, boost-format
 msgid "Slot %1%: the printer needs the \"%2%\" variant, which the filament does not define. Publishing the values printed with \"%3%\"."
-msgstr ""
+msgstr "スロット %1%：プリンターには「%2%」バリアントが必要ですが、このフィラメントには定義されていません。「%3%」で造形する値を公開します。"
 
 msgid "Error in zip archive"
 msgstr "ファイル圧縮にエラー発生"
@@ -29947,13 +30052,15 @@ msgstr ""
 "スケールオプションを有効にすると（推奨）、現在のノズル径と適切な積層ピッチに合わせてサイズが動的に調整され、テストの精度と読み取りやすさが向上します。\n"
 "参照モデルをそのままの状態で造形したい場合のみ、スケールを無効にしてください。"
 
+# AI Translated
 msgid "Filament: "
-msgstr ""
+msgstr "フィラメント： "
 
+# AI Translated
 #. TRN %1% is a filament preset name, %2% the number of the extruder that prints it.
 #, boost-format
 msgid "%1% (Extruder %2%)"
-msgstr ""
+msgstr "%1%（押出機 %2%）"
 
 msgid "PA Calibration"
 msgstr "PAキャリブレーション"
@@ -30396,8 +30503,9 @@ msgstr "タイムラプス"
 msgid "Enable IFS"
 msgstr "IFSを有効化"
 
+# AI Translated
 msgid "Flow calibration"
-msgstr ""
+msgstr "流量キャリブレーション"
 
 # AI Translated
 #, c-format, boost-format
@@ -31187,8 +31295,9 @@ msgstr "有効なセッションが検出されませんでした。3DPrinterOS�
 msgid "Success!"
 msgstr "成功!"
 
+# AI Translated
 msgid "Tip: a printer that has just been switched on can take up to a minute to answer. Wait a little and test again. The computer and the printer must be on the same network (box or router); one can be on a cable and the other on Wi-Fi."
-msgstr ""
+msgstr "ヒント：電源を入れたばかりのプリンターは、応答までに最大1分かかることがあります。少し待ってから再テストしてください。コンピューターとプリンターは同じネットワーク（ルーター）にある必要があります。片方が有線、もう片方が Wi-Fi でも構いません。"
 
 # AI Translated
 msgid "Generate API Key"
@@ -31205,17 +31314,21 @@ msgstr "APIキーを作成しました。"
 msgid "Are you sure to log out?"
 msgstr "本当にログアウトしますか？"
 
+# AI Translated
 msgid "Wi-Fi IP address"
-msgstr ""
+msgstr "Wi-Fi の IP アドレス"
 
+# AI Translated
 msgid "Cable (RJ45) IP address"
-msgstr ""
+msgstr "有線 (RJ45) の IP アドレス"
 
+# AI Translated
 msgid "Optional. The address of the printer on its network cable (RJ45). APslicer uses the Wi-Fi address or the cable address, whichever answers, and switches by itself if one stops answering."
-msgstr ""
+msgstr "任意。有線 (RJ45) でのプリンターのアドレスです。APslicer は Wi-Fi と有線のうち応答する方のアドレスを使い、片方が応答しなくなると自動で切り替えます。"
 
+# AI Translated
 msgid "Enter the cable (RJ45) IP address first."
-msgstr ""
+msgstr "先に有線 (RJ45) の IP アドレスを入力してください。"
 
 msgid "View print host webui in Device tab"
 msgstr "デバイスタブで印刷ホストWebUIを表示"
@@ -34513,11 +34626,12 @@ msgstr "スケッチが空です — 何も確定されませんでした"
 msgid "Sketch updated"
 msgstr "スケッチを更新しました"
 
+# AI Translated
 #. TRN Design tab status after Confirm on a sketch re-opened for editing. %1% is why the model could
 #. not be rebuilt with the edited sketch, such as a fillet that no longer fits.
 #, boost-format
 msgid "The sketch could not be replaced: %1%"
-msgstr ""
+msgstr "スケッチを置き換えられませんでした：%1%"
 
 # AI Translated
 #, c-format
@@ -34650,10 +34764,11 @@ msgstr[0] "自由度 %d"
 msgid "Sketch %d"
 msgstr "スケッチ%d"
 
+# AI Translated
 #. TRN %1% is the name of the sketch being edited, as its Feature tree row shows it.
 #, boost-format
 msgid "Editing: %1%   ·   N = look normal to the plane   ·   Confirm or Cancel in the toolbar"
-msgstr ""
+msgstr "編集中: %1%   ·   N = 平面に垂直に表示   ·   ツールバーで確定または取消し"
 
 # AI Translated
 #, c-format, boost-format
@@ -35336,8 +35451,9 @@ msgstr "角をドラッグしてスケール、中心をドラッグして移動
 msgid "  ·  Esc goes back to Select"
 msgstr "  ·  Escで選択ツールに戻る"
 
+# AI Translated
 msgid "  ·  click a constraint badge to select it"
-msgstr ""
+msgstr "  ·  拘束バッジをクリックで選択"
 
 # AI Translated
 #, c-format, boost-format
@@ -35779,10 +35895,11 @@ msgstr "拘束"
 msgid "Constraints (%d)"
 msgstr "拘束 (%d)"
 
+# AI Translated
 #. TRN Design tab status line. %1% names the selected sketch constraint, e.g. "Horizontal E0·P0 — E0·P1".
 #, boost-format
 msgid "%1% selected — Delete removes it"
-msgstr ""
+msgstr "%1% を選択中 — Delete で削除"
 
 # AI Translated
 msgid "Constraint deleted"
@@ -36591,8 +36708,9 @@ msgstr "名前を変更…"
 msgid "Select a feature, or a body, to rename it"
 msgstr "名前を変更するフィーチャーまたはボディを選択してください"
 
+# AI Translated
 msgid "Give the selected feature, or the selected body, a name you will recognise in its list"
-msgstr ""
+msgstr "選択したフィーチャーまたはボディに、一覧で見分けやすい名前を付けます"
 
 # AI Translated
 msgctxt "Design"
@@ -36939,145 +37057,180 @@ msgstr "角度 / 距離…"
 msgid "Type the angle between two lines, or the distance between the two picks"
 msgstr "2本の線分間の角度、または選択した2つの間の距離を入力"
 
+# AI Translated
 msgctxt "Design"
 msgid "Describe design"
-msgstr ""
+msgstr "デザインの説明"
 
+# AI Translated
 msgctxt "Design"
 msgid "Feature describe"
-msgstr ""
+msgstr "フィーチャーの説明"
 
+# AI Translated
 msgctxt "Design"
 msgid "Body describe"
-msgstr ""
+msgstr "ボディの説明"
 
+# AI Translated
 msgctxt "Design"
 msgid "Body section"
-msgstr ""
+msgstr "ボディの断面"
 
+# AI Translated
 msgctxt "Design"
 msgid "Body compare"
-msgstr ""
+msgstr "ボディの比較"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch describe"
-msgstr ""
+msgstr "スケッチの説明"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch validate"
-msgstr ""
+msgstr "スケッチの検証"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch list constraints"
-msgstr ""
+msgstr "スケッチの拘束を一覧表示"
 
+# AI Translated
 msgctxt "Design"
 msgid "Import step"
-msgstr ""
+msgstr "STEP をインポート"
 
+# AI Translated
 msgctxt "Design"
 msgid "Import mesh"
-msgstr ""
+msgstr "メッシュをインポート"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch blend curve"
-msgstr ""
+msgstr "スケッチのブレンド曲線"
 
+# AI Translated
 msgctxt "Design"
 msgid "Set variable"
-msgstr ""
+msgstr "変数を設定"
 
+# AI Translated
 msgctxt "Design"
 msgid "Feature set expression"
-msgstr ""
+msgstr "フィーチャーの式を設定"
 
+# AI Translated
 msgctxt "Design"
 msgid "Feature move"
-msgstr ""
+msgstr "フィーチャーを移動"
 
+# AI Translated
 msgctxt "Design"
 msgid "Feature suppress"
-msgstr ""
+msgstr "フィーチャーを抑制"
 
+# AI Translated
 msgctxt "Design"
 msgid "Feature rename"
-msgstr ""
+msgstr "フィーチャーの名前を変更"
 
+# AI Translated
 msgctxt "Design"
 msgid "Body set"
-msgstr ""
+msgstr "ボディを設定"
 
+# AI Translated
 msgctxt "Design"
 msgid "Commit to plate"
-msgstr ""
+msgstr "プレートに確定"
 
+# AI Translated
 msgctxt "Design"
 msgid "New design"
-msgstr ""
+msgstr "新規デザイン"
 
+# AI Translated
 msgctxt "Design"
 msgid "Export step"
-msgstr ""
+msgstr "STEP をエクスポート"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch finish"
-msgstr ""
+msgstr "スケッチを完了"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch cancel"
-msgstr ""
+msgstr "スケッチをキャンセル"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch edit"
-msgstr ""
+msgstr "スケッチを編集"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch draw"
-msgstr ""
+msgstr "スケッチに描画"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch select"
-msgstr ""
+msgstr "スケッチで選択"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch repair"
-msgstr ""
+msgstr "スケッチを修復"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch set value"
-msgstr ""
+msgstr "スケッチの値を設定"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch transform"
-msgstr ""
+msgstr "スケッチを変換"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch pattern"
-msgstr ""
+msgstr "スケッチのパターン"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch delete constraint"
-msgstr ""
+msgstr "スケッチの拘束を削除"
 
+# AI Translated
 msgctxt "Design"
 msgid "Align types"
-msgstr ""
+msgstr "合致のタイプ"
 
+# AI Translated
 msgctxt "Design"
 msgid "Select geometry"
-msgstr ""
+msgstr "ジオメトリを選択"
 
+# AI Translated
 msgctxt "Design"
 msgid "Confirm tool"
-msgstr ""
+msgstr "ツールを確定"
 
+# AI Translated
 msgctxt "Design"
 msgid "Cancel tool"
-msgstr ""
+msgstr "ツールをキャンセル"
 
+# AI Translated
 msgctxt "Design"
 msgid "Place body"
-msgstr ""
+msgstr "ボディを配置"
 
 # AI Translated
 msgid "Type the text to insert"
@@ -37529,8 +37682,9 @@ msgstr "両端に円筒面が必要です — コネクター%1%が平面上に�
 msgid "needs a cylindrical face at both ends — connector %1% is on a curved face"
 msgstr "両端に円筒面が必要です — コネクター%1%が曲面上にあります"
 
+# AI Translated
 msgid "A picked face or edge is no longer on the model — pick it again"
-msgstr ""
+msgstr "選択した面またはエッジはモデル上にありません。もう一度選択してください"
 
 # AI Translated
 msgid "An angled plane needs an edge to tilt about — pick Edge A"
@@ -38223,8 +38377,9 @@ msgstr "標準モードの推奨"
 msgid "Target Color"
 msgstr "目標の色"
 
+# AI Translated
 msgid "Matching Color"
-msgstr ""
+msgstr "一致する色"
 
 # AI Translated
 msgid "Select Color Decomposition"
@@ -38347,12 +38502,14 @@ msgstr "グラデーション終了"
 msgid "Gradient color"
 msgstr "グラデーションの色"
 
+# AI Translated
 #. TRN: Co-extruded filament has two or more solid colors side by side along its length (e.g. dual color silk).
 msgid "Add co-extruded color"
-msgstr ""
+msgstr "共押出の色を追加"
 
+# AI Translated
 msgid "Co-extruded color"
-msgstr ""
+msgstr "共押出の色"
 
 # AI Translated
 msgid "Add color"
@@ -41620,15 +41777,17 @@ msgstr "クリックして比率を編集"
 msgid "Effect Preview"
 msgstr "効果のプレビュー"
 
+# AI Translated
 msgid "Mixed Materials"
-msgstr ""
+msgstr "混合材料"
 
 # AI Translated
 msgid "Remove the third material"
 msgstr "3つ目の材料を削除"
 
+# AI Translated
 msgid "Add material"
-msgstr ""
+msgstr "材料を追加"
 
 # AI Translated
 msgid "Gradient Effect"
@@ -41638,8 +41797,9 @@ msgstr "グラデーション効果"
 msgid "Enable per-part gradient effect"
 msgstr "パーツ別グラデーション効果を有効化"
 
+# AI Translated
 msgid "Recommendations"
-msgstr ""
+msgstr "おすすめ"
 
 # AI Translated
 msgid "-- Select --"
@@ -42137,44 +42297,56 @@ msgctxt "Permission category"
 msgid "Events"
 msgstr "イベント"
 
+# AI Translated
 msgid "Enter an absolute path on this computer. Add /* at the end to include the folder and everything below it; no other wildcard is accepted. A read/write grant can create files through open(), but does not cover create or delete events such as os.mkdir and os.remove."
-msgstr ""
+msgstr "このコンピューター上の絶対パスを入力してください。末尾に /* を付けると、フォルダーとその中のすべてが対象になります。ほかのワイルドカードは使えません。読み取り/書き込みの許可では open() でファイルを作成できますが、os.mkdir や os.remove などの作成・削除イベントは対象外です。"
 
+# AI Translated
 msgctxt "Permission access"
 msgid "Create"
-msgstr ""
+msgstr "作成"
 
+# AI Translated
 msgctxt "Permission access"
 msgid "Delete"
-msgstr ""
+msgstr "削除"
 
+# AI Translated
 msgid "File system: Create"
-msgstr ""
+msgstr "ファイルシステム: 作成"
 
+# AI Translated
 msgid "File system: Delete"
-msgstr ""
+msgstr "ファイルシステム: 削除"
 
+# AI Translated
 msgid "Choose none, selected folders, or all folders. Enter an absolute folder path to allow operations directly inside it, or add /* to include all nested folders. No other wildcard is accepted. Delete access allows deleting files and folders inside the granted scope; deleting the granted folder itself requires access to its parent. Some folders are allowed automatically, while protected paths remain blocked. Other operations may require approval. A background operation needing approval is denied first; after approval, a retry may succeed."
-msgstr ""
+msgstr "なし、選択したフォルダー、すべてのフォルダーから選びます。フォルダーの絶対パスを入力するとその直下での操作を許可し、/* を付けると入れ子のフォルダーもすべて含みます。ほかのワイルドカードは使えません。削除の許可では、許可した範囲内のファイルとフォルダーを削除できます。許可したフォルダー自体を削除するには、その親フォルダーの許可が必要です。一部のフォルダーは自動で許可され、保護されたパスはブロックされたままです。その他の操作には承認が必要な場合があります。承認が必要なバックグラウンド操作は最初は拒否され、承認後の再試行で成功することがあります。"
 
+# AI Translated
 msgctxt "Permission access"
 msgid "None"
-msgstr ""
+msgstr "なし"
 
+# AI Translated
 msgid "Selected folders"
-msgstr ""
+msgstr "選択したフォルダー"
 
+# AI Translated
 msgid "All folders"
-msgstr ""
+msgstr "すべてのフォルダー"
 
+# AI Translated
 msgid "Absolute folder path"
-msgstr ""
+msgstr "フォルダーの絶対パス"
 
+# AI Translated
 msgid "Add a folder to save selected-folder access. No selected folders are saved until you add one."
-msgstr ""
+msgstr "選択したフォルダーへのアクセスを保存するには、フォルダーを追加してください。追加するまで、選択したフォルダーは保存されません。"
 
+# AI Translated
 msgid "The wildcard is ignored when combined with folder paths. Remove it or choose all folders."
-msgstr ""
+msgstr "フォルダーパスと組み合わせたワイルドカードは無視されます。ワイルドカードを削除するか、すべてのフォルダーを選択してください。"
 
 # AI Translated
 msgid "C:\\path\\to\\directory\\*"
@@ -42188,22 +42360,26 @@ msgstr "/path/to/directory/*"
 msgid "Enter a full http:// or https:// URL; only its scheme and host are saved, so the grant covers every port, path, and query on that host. A network socket grant also accepts a bare host name or IP address, with or without a port, and covers every port on that host. Other schemes are not accepted. Grants in either list are checked for HTTP and socket access."
 msgstr "完全なhttp://またはhttps:// URLを入力してください。保存されるのはスキームとホストのみのため、この権限はそのホストのすべてのポート、パス、クエリに適用されます。ネットワークソケット権限では、ホスト名またはIPアドレスのみの入力も受け付けられ (ポートの有無は問いません)、そのホストのすべてのポートに適用されます。その他のスキームは受け付けられません。どちらのリストの権限も、HTTPアクセスとソケットアクセスの確認に使用されます。"
 
+# AI Translated
 msgid "Executable grants cover all arguments. CommandLine: entries cover only the exact command line."
-msgstr ""
+msgstr "実行ファイルの許可はすべての引数に適用されます。CommandLine: のエントリは完全に同じコマンドラインにのみ適用されます。"
 
+# AI Translated
 msgid "Executable or command name"
-msgstr ""
+msgstr "実行ファイル名またはコマンド名"
 
 # AI Translated
 msgid "Allow this plugin to create threads."
 msgstr "このプラグインにスレッドの作成を許可します。"
 
+# AI Translated
 #. TRN The name of a plugin permission: calling OrcaSlicer's tools, the commands AI agents call (MCP tools).
 msgid "OrcaSlicer tools"
-msgstr "APslicer tools"
+msgstr "APslicer のツール"
 
+# AI Translated
 msgid "Allow this plugin to call OrcaSlicer's tools, as AI agents do: change your project, presets and files, run post-processing scripts, and answer dialogs, permission requests included."
-msgstr "Allow this plugin to call APslicer's tools, as AI agents do: change your project, presets and files, run post-processing scripts, and answer dialogs, permission requests included."
+msgstr "このプラグインが AI エージェントと同じように APslicer のツールを呼び出すことを許可します。プロジェクト、プリセット、ファイルの変更、後処理スクリプトの実行、ダイアログ（権限の確認を含む）への応答ができるようになります。"
 
 # AI Translated
 msgid "Enter a category and event separated by a colon, such as Socket:socket.__new__."
@@ -42313,20 +42489,23 @@ msgstr "追加"
 msgid "Add value to %s"
 msgstr "%sに値を追加"
 
+# AI Translated
 #. TRN %s is the original permission value that was removed outside this dialog.
 #, c-format, boost-format
 msgid "The original value is no longer granted: %s. Add the edited value or discard it."
-msgstr ""
+msgstr "元の値は許可されなくなりました：%s。編集した値を追加するか、破棄してください。"
 
+# AI Translated
 #. TRN %s is the original permission value before the user's unsaved edit.
 #, c-format, boost-format
 msgid "Unsaved edit of: %s"
-msgstr ""
+msgstr "未保存の編集：%s"
 
+# AI Translated
 #. TRN %s is the original permission value whose unsaved edit will be discarded.
 #, c-format, boost-format
 msgid "Discard edit of %s"
-msgstr ""
+msgstr "%s の編集を破棄"
 
 # AI Translated
 msgctxt "Permission value"
@@ -42447,6 +42626,7 @@ msgstr "見つからないプラグイン"
 msgid "Refreshing plugins data"
 msgstr "プラグインデータを更新中"
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Enable full access for \"%s\"?\n"
@@ -42455,29 +42635,37 @@ msgid ""
 "\n"
 "Only enable this for a plugin you trust."
 msgstr ""
-"Enable full access for \"%s\"?\n"
+"「%s」にフルアクセスを有効にしますか？\n"
 "\n"
-"Full access turns off permission auditing for this plugin: its file system, network, process, thread, event and APslicer tools permissions are no longer checked. The plugin can read and write most files your user account can access, including startup scripts, SSH keys and a writable APslicer installation. Modifying startup or application files can let code run outside these checks. Direct Python access to APslicer's configuration, secret, certificate and install-state paths stays blocked, but subprocesses are not restricted. Full access is not a sandbox.\n"
+"フルアクセスにすると、このプラグインの権限の監査がオフになり、ファイルシステム、ネットワーク、プロセス、スレッド、イベント、APslicer のツールの権限がチェックされなくなります。プラグインは、スタートアップスクリプト、SSH キー、書き込み可能な APslicer のインストールを含め、ユーザーアカウントがアクセスできるほとんどのファイルを読み書きできます。スタートアップファイルやアプリケーションファイルを変更されると、これらのチェックの外でコードが実行される可能性があります。Python から APslicer の構成、機密情報、証明書、インストール状態のパスへの直接アクセスは引き続きブロックされますが、サブプロセスは制限されません。フルアクセスはサンドボックスではありません。\n"
 "\n"
-"Only enable this for a plugin you trust."
+"信頼できるプラグインにのみ有効にしてください。"
 
 # AI Translated
 msgid "Invalid permission save request."
 msgstr "権限の保存リクエストが無効です。"
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Allow \"%s\" to delete entries in all folders?\n"
 "\n"
 "This includes deleting existing files and folders accessible to your account. Protected paths remain blocked. Only allow this for a plugin you trust."
 msgstr ""
+"「%s」にすべてのフォルダーでの項目の削除を許可しますか？\n"
+"\n"
+"アカウントでアクセスできる既存のファイルやフォルダーの削除も含まれます。保護されたパスはブロックされたままです。信頼できるプラグインにのみ許可してください。"
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Allow \"%s\" to create entries in all folders?\n"
 "\n"
 "This includes creating files and folders accessible to your account. Protected paths remain blocked. Only allow this for a plugin you trust."
 msgstr ""
+"「%s」にすべてのフォルダーでの項目の作成を許可しますか？\n"
+"\n"
+"アカウントでアクセスできるファイルやフォルダーの作成も含まれます。保護されたパスはブロックされたままです。信頼できるプラグインにのみ許可してください。"
 
 # AI Translated
 msgid "Failed to save permissions."
@@ -42488,19 +42676,27 @@ msgstr "権限を保存できませんでした。"
 msgid "Cannot save \"%1%\": %2%"
 msgstr "「%1%」を保存できません: %2%"
 
+# AI Translated
 #, boost-format
 msgid ""
 "Allow \"%1%\" to delete entries throughout \"%2%\"?\n"
 "\n"
 "This covers the entire filesystem, drive, or network share named by this path, including existing files and folders in nested folders. Protected paths remain blocked. Only allow this for a plugin you trust."
 msgstr ""
+"「%1%」に「%2%」全体での項目の削除を許可しますか？\n"
+"\n"
+"このパスが示すファイルシステム、ドライブ、ネットワーク共有の全体が対象で、入れ子のフォルダー内の既存のファイルやフォルダーも含まれます。保護されたパスはブロックされたままです。信頼できるプラグインにのみ許可してください。"
 
+# AI Translated
 #, boost-format
 msgid ""
 "Allow \"%1%\" to create entries throughout \"%2%\"?\n"
 "\n"
 "This covers the entire filesystem, drive, or network share named by this path, including nested folders. Protected paths remain blocked. Only allow this for a plugin you trust."
 msgstr ""
+"「%1%」に「%2%」全体での項目の作成を許可しますか？\n"
+"\n"
+"このパスが示すファイルシステム、ドライブ、ネットワーク共有の全体が対象で、入れ子のフォルダーも含まれます。保護されたパスはブロックされたままです。信頼できるプラグインにのみ許可してください。"
 
 # AI Translated
 #, c-format, boost-format
@@ -42655,20 +42851,25 @@ msgstr "プリンター接続"
 msgid "Please set up your printer connection to view the device."
 msgstr "デバイスを表示するには、プリンター接続を設定してください。"
 
+# AI Translated
 msgid "In the Prepare tab, click the Wi-Fi icon next to your printer."
-msgstr ""
+msgstr "「準備」タブで、プリンターの横にある Wi-Fi アイコンをクリックします。"
 
+# AI Translated
 msgid "Enter the printer's IP address: Wi-Fi, cable (RJ45), or both. APslicer uses whichever answers."
-msgstr ""
+msgstr "プリンターの IP アドレス（Wi-Fi、有線 (RJ45)、または両方）を入力します。APslicer は応答する方を使います。"
 
+# AI Translated
 msgid "The IP address is shown on the printer's screen, in its network or Wi-Fi settings."
-msgstr ""
+msgstr "IP アドレスは、プリンターの画面のネットワークまたは Wi-Fi 設定に表示されます。"
 
+# AI Translated
 msgid "Click OK: this Device tab then shows your printer."
-msgstr ""
+msgstr "「OK」をクリックすると、この「デバイス」タブにプリンターが表示されます。"
 
+# AI Translated
 msgid "A printer that has just been switched on can take up to a minute to answer: wait a little, then click Refresh."
-msgstr ""
+msgstr "電源を入れたばかりのプリンターは、応答までに最大1分かかることがあります。少し待ってから「更新」をクリックしてください。"
 
 # AI Translated
 msgid "No model information"
@@ -42954,67 +43155,83 @@ msgstr "テクスチャファイルを読み込めませんでした。"
 msgid "Projection frame - drag over the model, then Apply"
 msgstr "投影フレーム - モデル上にドラッグしてから「適用」"
 
+# AI Translated
 msgid "Separator"
-msgstr ""
+msgstr "区切り"
 
+# AI Translated
 msgid "Auto orient"
-msgstr ""
+msgstr "自動向き調整"
 
+# AI Translated
 msgid "Group name"
-msgstr ""
+msgstr "グループ名"
 
+# AI Translated
 msgid "Customize Toolbar"
-msgstr ""
+msgstr "ツールバーをカスタマイズ"
 
+# AI Translated
 msgid "Uncheck an icon to hide it. Select a row and move it to change the order."
-msgstr ""
+msgstr "チェックを外すとアイコンが非表示になります。行を選択して移動すると順序を変えられます。"
 
+# AI Translated
 msgid "Object tools"
-msgstr ""
+msgstr "オブジェクトツール"
 
+# AI Translated
 msgid "Reset to default"
-msgstr ""
+msgstr "デフォルトに戻す"
 
+# AI Translated
 msgctxt "Move a row"
 msgid "Up"
-msgstr ""
+msgstr "上へ"
 
+# AI Translated
 msgctxt "Move a row"
 msgid "Down"
-msgstr ""
+msgstr "下へ"
 
+# AI Translated
 msgctxt "Verb"
 msgid "Group"
-msgstr ""
+msgstr "グループ化"
 
+# AI Translated
 msgid "Ungroup"
-msgstr ""
+msgstr "グループ解除"
 
+# AI Translated
 #. TRN Tooltip of the Move up button in the Customize Toolbar dialog. %1% is a key chord such as "Alt+Arrow Up".
 #. TRN Tooltip of a row's arrow in the Customize Toolbar dialog. %1% is a key chord such as "Alt+Arrow Up".
 #, boost-format
 msgid "Move up (%1%)"
-msgstr ""
+msgstr "上へ移動 (%1%)"
 
+# AI Translated
 #. TRN Tooltip of the Move down button in the Customize Toolbar dialog. %1% is a key chord such as "Alt+Arrow Down".
 #. TRN Tooltip of a row's arrow in the Customize Toolbar dialog. %1% is a key chord such as "Alt+Arrow Down".
 #, boost-format
 msgid "Move down (%1%)"
-msgstr ""
+msgstr "下へ移動 (%1%)"
 
+# AI Translated
 #. TRN Tooltip of the "Group" button. %1% and %2% are key names such as "Ctrl" and "Shift".
 #, boost-format
 msgid "%1%+click or %2%+click icons of one list to select several, then group them under one toolbar button."
-msgstr ""
+msgstr "1つのリストで %1%+クリックまたは %2%+クリックで複数のアイコンを選択し、1つのツールバーボタンにまとめます。"
 
+# AI Translated
 #. TRN Default name of a new toolbar group in the Customize Toolbar dialog. %1% is a number.
 #, boost-format
 msgid "Group %1%"
-msgstr ""
+msgstr "グループ %1%"
 
+# AI Translated
 #. TRN Shown next to a toolbar icon the current printer or selection leaves off the toolbar.
 msgid "(not on the toolbar right now)"
-msgstr ""
+msgstr "（現在ツールバーにありません）"
 
 # AI Translated
 msgid "Moving island  |  release to drop, Esc to cancel"
@@ -43406,19 +43623,27 @@ msgstr "このヒントを再度表示しない"
 msgid "Tip: You can review and change this plugin's saved permissions in the Plugins dialog, on the Permissions tab."
 msgstr "ヒント: このプラグインの保存済みの権限は、プラグインダイアログの「権限」タブで確認および変更できます。"
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to create files anywhere on this computer.\n"
 "\n"
 "Paths the host denies stay blocked."
 msgstr ""
+"プラグイン「%s」が、このコンピューター上のどこにでもファイルを作成することを要求しています。\n"
+"\n"
+"ホストが拒否するパスはブロックされたままです。"
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to delete files anywhere on this computer.\n"
 "\n"
 "Paths the host denies stay blocked."
 msgstr ""
+"プラグイン「%s」が、このコンピューター上のどこにあるファイルでも削除することを要求しています。\n"
+"\n"
+"ホストが拒否するパスはブロックされたままです。"
 
 # AI Translated
 #, c-format, boost-format
@@ -43431,6 +43656,7 @@ msgstr ""
 "\n"
 "この操作には、監査フックで表示できる対象がありません。"
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to create files in the following folder:\n"
@@ -43443,7 +43669,12 @@ msgid_plural ""
 "\n"
 "Approval covers creating entries directly inside each listed folder. Only targets ending in /* or \\* also include their folder's subfolders, at any depth. Exact folder targets cover the entries directly inside that folder only. A target that is a filesystem, drive, or network share root, such as /*, C:\\*, or \\\\server\\share\\*, covers that entire filesystem, drive, or network share."
 msgstr[0] ""
+"プラグイン「%s」が以下のフォルダーでのファイルの作成を要求しています:\n"
+"%s\n"
+"\n"
+"承認の対象は、一覧のフォルダーの直下での項目の作成です。/* または \\* で終わる対象だけが、そのフォルダーの任意の深さのサブフォルダーも含みます。フォルダーを正確に指定した対象は、そのフォルダーの直下の項目のみが対象です。/*、C:\\*、\\\\server\\share\\* のようにファイルシステム、ドライブ、ネットワーク共有のルートを指定した対象は、その全体が対象になります。"
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to delete files in the following folder:\n"
@@ -43456,7 +43687,12 @@ msgid_plural ""
 "\n"
 "Approval covers deleting entries directly inside each listed folder. Only targets ending in /* or \\* also include their folder's subfolders, at any depth. Exact folder targets cover the entries directly inside that folder only. A target that is a filesystem, drive, or network share root, such as /*, C:\\*, or \\\\server\\share\\*, covers that entire filesystem, drive, or network share."
 msgstr[0] ""
+"プラグイン「%s」が以下のフォルダーでのファイルの削除を要求しています:\n"
+"%s\n"
+"\n"
+"承認の対象は、一覧のフォルダーの直下にある項目の削除です。/* または \\* で終わる対象だけが、そのフォルダーの任意の深さのサブフォルダーも含みます。フォルダーを正確に指定した対象は、そのフォルダーの直下の項目のみが対象です。/*、C:\\*、\\\\server\\share\\* のようにファイルシステム、ドライブ、ネットワーク共有のルートを指定した対象は、その全体が対象になります。"
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to create files in the following folder:\n"
@@ -43469,7 +43705,12 @@ msgid_plural ""
 "\n"
 "Approval covers creating entries directly inside each listed folder. Only targets ending in /* or \\* also include their folder's subfolders, at any depth. Exact folder targets cover the entries directly inside that folder only."
 msgstr[0] ""
+"プラグイン「%s」が以下のフォルダーでのファイルの作成を要求しています:\n"
+"%s\n"
+"\n"
+"承認の対象は、一覧のフォルダーの直下での項目の作成です。/* または \\* で終わる対象だけが、そのフォルダーの任意の深さのサブフォルダーも含みます。フォルダーを正確に指定した対象は、そのフォルダーの直下の項目のみが対象です。"
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to delete files in the following folder:\n"
@@ -43482,6 +43723,10 @@ msgid_plural ""
 "\n"
 "Approval covers deleting entries directly inside each listed folder. Only targets ending in /* or \\* also include their folder's subfolders, at any depth. Exact folder targets cover the entries directly inside that folder only."
 msgstr[0] ""
+"プラグイン「%s」が以下のフォルダーでのファイルの削除を要求しています:\n"
+"%s\n"
+"\n"
+"承認の対象は、一覧のフォルダーの直下にある項目の削除です。/* または \\* で終わる対象だけが、そのフォルダーの任意の深さのサブフォルダーも含みます。フォルダーを正確に指定した対象は、そのフォルダーの直下の項目のみが対象です。"
 
 # AI Translated
 #, c-format, boost-format
@@ -43507,6 +43752,7 @@ msgstr[0] ""
 "プラグイン「%s」が以下のファイルの読み取り/書き込みを要求しています:\n"
 "%s"
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to create files in the following folder:\n"
@@ -43519,7 +43765,12 @@ msgid_plural ""
 "\n"
 "Approval covers creating entries directly inside each listed folder. It does not cover their subfolders."
 msgstr[0] ""
+"プラグイン「%s」が以下のフォルダーでのファイルの作成を要求しています:\n"
+"%s\n"
+"\n"
+"承認の対象は、一覧のフォルダーの直下での項目の作成です。サブフォルダーは含みません。"
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to delete files in the following folder:\n"
@@ -43532,6 +43783,10 @@ msgid_plural ""
 "\n"
 "Approval covers deleting entries directly inside each listed folder. It does not cover their subfolders."
 msgstr[0] ""
+"プラグイン「%s」が以下のフォルダーでのファイルの削除を要求しています:\n"
+"%s\n"
+"\n"
+"承認の対象は、一覧のフォルダーの直下にある項目の削除です。サブフォルダーは含みません。"
 
 # AI Translated
 #, c-format, boost-format
@@ -43559,6 +43814,7 @@ msgstr ""
 "\n"
 "承認すると、一覧のホストへの直接のネットワーク接続が許可されます。ポートは制限されません。"
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to run the following exact command line:\n"
@@ -43571,7 +43827,12 @@ msgid_plural ""
 "\n"
 "Approval is saved for each exact command line, including its arguments, and covers only that line. A different command line, including different arguments, asks again. The full command lines are shown and saved, so they may contain sensitive values."
 msgstr[0] ""
+"プラグイン「%s」が以下の正確なコマンドラインの実行を要求しています:\n"
+"%s\n"
+"\n"
+"承認は、引数を含めて完全に同じ各コマンドラインについて保存され、そのコマンドラインのみが対象です。引数が違うものも含め、別のコマンドラインでは再度確認します。完全なコマンドラインが表示・保存されるため、機密性のある値が含まれる場合があります。"
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to run the following commands:\n"
@@ -43584,7 +43845,12 @@ msgid_plural ""
 "\n"
 "Approval covers the listed executables with any arguments. Each listed exact command line is saved with its arguments and covers only that command line. Exact command lines are shown and saved in full, so they may contain sensitive values. Approving a shell allows it to run any command."
 msgstr[0] ""
+"プラグイン「%s」が以下のコマンドの実行を要求しています:\n"
+"%s\n"
+"\n"
+"承認の対象は、一覧の実行ファイルと任意の引数です。一覧の正確なコマンドラインは、それぞれ引数とともに保存され、そのコマンドラインのみが対象です。正確なコマンドラインは完全に表示・保存されるため、機密性のある値が含まれる場合があります。シェルを承認すると、任意のコマンドを実行できるようになります。"
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to run the following command:\n"
@@ -43597,12 +43863,17 @@ msgid_plural ""
 "\n"
 "Approval covers any arguments. Approving a shell allows it to run any command."
 msgstr[0] ""
+"プラグイン「%s」が以下のコマンドの実行を要求しています:\n"
+"%s\n"
+"\n"
+"承認は任意の引数に適用されます。シェルを承認すると、任意のコマンドを実行できるようになります。"
 
 # AI Translated
 #, c-format, boost-format
 msgid "Plugin \"%s\" is requesting permission to create a thread."
 msgstr "プラグイン「%s」がスレッドの作成の許可を要求しています。"
 
+# AI Translated
 #. TRN %s is the plugin's name. "OrcaSlicer's tools" are the commands AI agents call (MCP tools).
 #, c-format, boost-format
 msgid ""
@@ -43610,10 +43881,11 @@ msgid ""
 "\n"
 "Allow it only for a plugin you trust."
 msgstr ""
-"Plugin \"%s\" asks to call APslicer's tools, as AI agents do. With them it can change your project, presets and files, run post-processing scripts and other programs, work in APslicer's window while you use it, and answer dialogs, permission requests included, so it can also give itself any other permission.\n"
+"プラグイン「%s」が、AI エージェントと同じように APslicer のツールを呼び出すことを求めています。これにより、プロジェクト、プリセット、ファイルの変更、後処理スクリプトや他のプログラムの実行、使用中の APslicer のウィンドウの操作、ダイアログ（権限の確認を含む）への応答ができるため、自分自身に他のあらゆる権限を与えることもできます。\n"
 "\n"
-"Allow it only for a plugin you trust."
+"信頼できるプラグインにのみ許可してください。"
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to replace the running application with:\n"
@@ -43621,12 +43893,17 @@ msgid ""
 "\n"
 "Approval covers any arguments. Approving a shell allows it to run any command."
 msgstr ""
+"プラグイン「%s」が、実行中のアプリケーションを次のものに置き換えることを要求しています:\n"
+"%s\n"
+"\n"
+"承認は任意の引数に適用されます。シェルを承認すると、任意のコマンドを実行できるようになります。"
 
 # AI Translated
 #, c-format, boost-format
 msgid "Plugin \"%s\" is requesting permission for the Python audit event \"%s\"."
 msgstr "プラグイン「%s」がPython監査イベント「%s」の許可を要求しています。"
 
+# AI Translated
 #. TRN %1% is the path the plugin tried to create or delete; %2% is the folder saved as a
 #. grant if the user approves.
 #, boost-format
@@ -43634,7 +43911,10 @@ msgid ""
 "Target: %1%\n"
 "Saved folder: %2%"
 msgstr ""
+"対象：%1%\n"
+"保存されるフォルダー：%2%"
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to create the following entry:\n"
@@ -43647,7 +43927,12 @@ msgid_plural ""
 "\n"
 "If you approve, the folder shown with each target is saved as a grant for future operations. Each grant covers creating entries directly inside its folder. It does not cover the subfolders inside that folder."
 msgstr[0] ""
+"プラグイン「%1%」が以下の項目の作成を要求しています:\n"
+"%2%\n"
+"\n"
+"承認すると、各対象とともに表示されたフォルダーが、今後の操作のための許可として保存されます。各許可の対象はそのフォルダーの直下での項目の作成で、その中のサブフォルダーは含みません。"
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to delete the following entry:\n"
@@ -43660,6 +43945,10 @@ msgid_plural ""
 "\n"
 "If you approve, the folder shown with each target is saved as a grant for future operations. Each grant covers deleting entries directly inside its folder. It does not cover the subfolders inside that folder."
 msgstr[0] ""
+"プラグイン「%1%」が以下の項目の削除を要求しています:\n"
+"%2%\n"
+"\n"
+"承認すると、各対象とともに表示されたフォルダーが、今後の操作のための許可として保存されます。各許可の対象はそのフォルダーの直下にある項目の削除で、その中のサブフォルダーは含みません。"
 
 # AI Translated
 msgid "Plugin permission request"
@@ -43669,6 +43958,7 @@ msgstr "プラグインの権限リクエスト"
 msgid "Plugin permissions"
 msgstr "プラグインの権限"
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to recursively delete the following folder:\n"
@@ -43676,7 +43966,12 @@ msgid ""
 "\n"
 "This target is a filesystem, drive, or network share root. Approval covers that entire filesystem, drive, or network share, and applies to the next matching attempt within one minute after you approve. The current attempt has already been denied. It is not saved as a permission and cannot be reused for another operation. Protected paths stay blocked."
 msgstr ""
+"プラグイン「%1%」が以下のフォルダーの再帰的な削除を要求しています:\n"
+"%2%\n"
+"\n"
+"この対象はファイルシステム、ドライブ、ネットワーク共有のルートです。承認はその全体に適用され、承認後1分以内の次の一致する試行に適用されます。今回の試行はすでに拒否されています。権限として保存されることはなく、別の操作には再利用できません。保護されたパスはブロックされたままです。"
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to recursively delete the following folder:\n"
@@ -43684,7 +43979,12 @@ msgid ""
 "\n"
 "This target is a filesystem, drive, or network share root. Approval covers that entire filesystem, drive, or network share while this operation runs. It is not saved as a permission and cannot be reused for another operation. Protected paths stay blocked."
 msgstr ""
+"プラグイン「%1%」が以下のフォルダーの再帰的な削除を要求しています:\n"
+"%2%\n"
+"\n"
+"この対象はファイルシステム、ドライブ、ネットワーク共有のルートです。承認はこの操作の実行中、その全体に適用されます。権限として保存されることはなく、別の操作には再利用できません。保護されたパスはブロックされたままです。"
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to recursively delete the following folder:\n"
@@ -43692,7 +43992,12 @@ msgid ""
 "\n"
 "Approval covers deleting the entries in this folder and everything inside it, and applies to the next matching attempt within one minute after you approve. The current attempt has already been denied. It is not saved as a permission and cannot be reused for another operation. Protected paths stay blocked."
 msgstr ""
+"プラグイン「%1%」が以下のフォルダーの再帰的な削除を要求しています:\n"
+"%2%\n"
+"\n"
+"承認の対象はこのフォルダー内の項目とその中のすべての削除で、承認後1分以内の次の一致する試行に適用されます。今回の試行はすでに拒否されています。権限として保存されることはなく、別の操作には再利用できません。保護されたパスはブロックされたままです。"
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to recursively delete the following folder:\n"
@@ -43700,6 +44005,10 @@ msgid ""
 "\n"
 "Approval covers deleting the entries in this folder and everything inside it while this operation runs. It is not saved as a permission and cannot be reused for another operation. Protected paths stay blocked."
 msgstr ""
+"プラグイン「%1%」が以下のフォルダーの再帰的な削除を要求しています:\n"
+"%2%\n"
+"\n"
+"承認の対象は、この操作の実行中のこのフォルダー内の項目とその中のすべての削除です。権限として保存されることはなく、別の操作には再利用できません。保護されたパスはブロックされたままです。"
 
 # AI Translated
 msgid "The preset stores invalid plugin capability configuration JSON."
@@ -43745,8 +44054,9 @@ msgstr "スライスパイプライン"
 msgid "Resource Texture"
 msgstr "リソーステクスチャ"
 
+# AI Translated
 msgid "Resource Printer Asset"
-msgstr ""
+msgstr "リソースプリンターアセット"
 
 # AI Translated
 msgid "The plugin's configuration UI was empty. Showing the default editor."
@@ -43914,20 +44224,25 @@ msgstr "リソーステクスチャのディレクトリがプラグインフォ
 msgid "Resource texture directory could not be read"
 msgstr "リソーステクスチャのディレクトリを読み取れませんでした"
 
+# AI Translated
 msgid "Printer asset directory is not set"
-msgstr ""
+msgstr "プリンターアセットのディレクトリが設定されていません"
 
+# AI Translated
 msgid "Printer asset directory could not be resolved"
-msgstr ""
+msgstr "プリンターアセットのディレクトリを解決できませんでした"
 
+# AI Translated
 msgid "Printer asset path is not a directory"
-msgstr ""
+msgstr "プリンターアセットのパスがディレクトリではありません"
 
+# AI Translated
 msgid "Printer asset directory is outside the plugin folder"
-msgstr ""
+msgstr "プリンターアセットのディレクトリがプラグインフォルダーの外にあります"
 
+# AI Translated
 msgid "Printer asset directory could not be read"
-msgstr ""
+msgstr "プリンターアセットのディレクトリを読み込めませんでした"
 
 # AI Translated
 #. TRN %1% is the system error message.
@@ -43966,10 +44281,11 @@ msgstr "Pythonインタープリターが初期化されていません: %1%"
 msgid "Plugin manifest is invalid: %1%"
 msgstr "プラグインのマニフェストが無効です: %1%"
 
+# AI Translated
 #. TRN %1% is the uv/installation error detail.
 #, boost-format
 msgid "Failed to install plugin wheel: %1%"
-msgstr ""
+msgstr "プラグインの wheel のインストールに失敗しました: %1%"
 
 # AI Translated
 #, boost-format
@@ -44031,12 +44347,15 @@ msgstr "クラウドプラグインのUUIDが有効な識別子ではありま�
 msgid "Failed to create plugin directory %1%: %2%"
 msgstr "プラグインディレクトリ%1%を作成できませんでした: %2%"
 
+# AI Translated
 #. TRN %1% is the name of a TOML table, %2% an example of the comment block that holds it.
 #, boost-format
 msgid ""
 "The plugin has no name. Its PEP 723 block needs a %1% table with a name, as in:\n"
 "%2%"
 msgstr ""
+"プラグインに名前がありません。PEP 723 ブロックに name を含む %1% テーブルが必要です。例：\n"
+"%2%"
 
 # AI Translated
 #. TRN %1% is a folder path, %2% the system error message.
@@ -44075,8 +44394,9 @@ msgstr "重複するプラグインキーが見つかりました: %1%"
 msgid "Plugin load is still in progress"
 msgstr "プラグインの読み込みはまだ進行中です"
 
+# AI Translated
 msgid "Plugin update is in progress."
-msgstr ""
+msgstr "プラグインを更新中です。"
 
 # AI Translated
 #, boost-format
@@ -44102,8 +44422,9 @@ msgstr "予期しないプラグイン読み込みエラー"
 msgid "Plugin manifest not found: %1%"
 msgstr "プラグインのマニフェストが見つかりません: %1%"
 
+# AI Translated
 msgid "Plugin discovery is still running"
-msgstr ""
+msgstr "プラグインの検出がまだ実行中です"
 
 # AI Translated
 msgid "Failed to fetch plugins from the cloud. See logs for details."
@@ -44129,38 +44450,45 @@ msgstr "クラウドプラグインのダウンロードに失敗しました。
 msgid "Only cloud plugins can be updated."
 msgstr "更新できるのはクラウドプラグインのみです。"
 
+# AI Translated
 msgid "A plugin update is already in progress."
-msgstr ""
+msgstr "プラグインの更新はすでに実行中です。"
 
 # AI Translated
 msgid "No update is available for this plugin."
 msgstr "このプラグインに利用可能な更新はありません。"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Sign in to OrcaCloud to update this plugin."
-msgstr "Sign in to Cloud to update this plugin."
+msgstr "このプラグインを更新するには Cloud にサインインしてください。"
 
 # AI Translated
 #, boost-format
 msgid "Failed to read plugin install state: %1%"
 msgstr "プラグインのインストール状態を読み取れませんでした: %1%"
 
+# AI Translated
 msgid "The cloud account changed while the plugin was updating. Please try again."
-msgstr ""
+msgstr "プラグインの更新中にクラウドアカウントが変わりました。もう一度お試しください。"
 
 # AI Translated
 msgid "Refusing to delete a plugin outside the known plugin directories."
 msgstr "既知のプラグインディレクトリ外にあるプラグインは削除できません。"
 
+# AI Translated
 #, boost-format
 msgid "The previous version also failed to reload: %1%"
-msgstr ""
+msgstr "以前のバージョンも再読み込みに失敗しました: %1%"
 
+# AI Translated
 msgid "The previous plugin files could not be restored."
-msgstr ""
+msgstr "以前のプラグインファイルを復元できませんでした。"
 
+# AI Translated
 #, boost-format
 msgid "Updated the plugin, but failed to reload it: %1%"
-msgstr ""
+msgstr "プラグインを更新しましたが、再読み込みに失敗しました: %1%"
 
 # AI Translated
 msgid "Refusing to update a plugin outside the known plugin directories."
@@ -44632,242 +44960,316 @@ msgstr "予測時間:"
 msgid "Remaining time:"
 msgstr "残り時間:"
 
+# AI Translated
 msgid "Suggestions"
-msgstr ""
+msgstr "提案"
 
+# AI Translated
 #. TRN Read by a screen reader for the line numbers beside the code editor.
 msgid "Line numbers. Press Enter to use the fold buttons with the arrow keys, and Escape to leave them."
-msgstr ""
+msgstr "行番号。Enter で矢印キーを使って折りたたみボタンを操作し、Esc で離れます。"
 
+# AI Translated
 msgid "Line numbers"
-msgstr ""
+msgstr "行番号"
 
+# AI Translated
 #. TRN Read by a screen reader for the code editor's text.
 msgid "Code. Press Enter to start editing, and Escape to leave the editor."
-msgstr ""
+msgstr "コード。Enter で編集を開始し、Esc でエディターを離れます。"
 
+# AI Translated
 msgid "Code editor"
-msgstr ""
+msgstr "コードエディター"
 
+# AI Translated
 #. TRN Shown when a person types in the code editor while a script runs.
 msgid "You can edit once the run ends."
-msgstr ""
+msgstr "実行が終わると編集できます。"
 
+# AI Translated
 #. TRN The two %s are line numbers.
 #, c-format, boost-format
 msgid "Unfold lines %s to %s"
-msgstr ""
+msgstr "%s～%s 行目を展開"
 
+# AI Translated
 #. TRN A button beside the code editor's line numbers that shows lines it hid.
 msgctxt "Code editor"
 msgid "Unfold"
-msgstr ""
+msgstr "展開"
 
+# AI Translated
 #. TRN %s is a line number.
 #, c-format, boost-format
 msgid "Fold the lines from line %s"
-msgstr ""
+msgstr "%s 行目から折りたたむ"
 
+# AI Translated
 #. TRN A button beside the code editor's line numbers that hides the lines of a block.
 msgctxt "Code editor"
 msgid "Fold"
-msgstr ""
+msgstr "折りたたむ"
 
+# AI Translated
 #. TRN The two %s are line numbers.
 #, c-format, boost-format
 msgid "Fold or unfold lines %s to %s"
-msgstr ""
+msgstr "%s～%s 行目を折りたたむ/展開"
 
+# AI Translated
 msgid "Find all"
-msgstr ""
+msgstr "すべて検索"
 
+# AI Translated
 msgid "Search for"
-msgstr ""
+msgstr "検索する文字列"
 
+# AI Translated
 msgid "Replace all"
-msgstr ""
+msgstr "すべて置換"
 
+# AI Translated
 #. TRN A button of the code editor's search box that replaces the next match.
 msgctxt "Code editor"
 msgid "Replace"
-msgstr ""
+msgstr "置換"
 
+# AI Translated
 msgid "Replace with"
-msgstr ""
+msgstr "置換後の文字列"
 
+# AI Translated
 #. TRN The code editor's search box: the first %s is the match the cursor is on, the second how many there are.
 #, c-format, boost-format
 msgid "%s of %s"
-msgstr ""
+msgstr "%s / %s"
 
+# AI Translated
 msgid "Search in the selection"
-msgstr ""
+msgstr "選択範囲内を検索"
 
+# AI Translated
 msgid "Use a regular expression"
-msgstr ""
+msgstr "正規表現を使用"
 
+# AI Translated
 #. TRN Shows or hides the replace field of the code editor's search box.
 msgid "Show or hide Replace"
-msgstr ""
+msgstr "「置換」の表示/非表示"
 
+# AI Translated
 msgid "Match whole words"
-msgstr ""
+msgstr "単語単位で一致"
 
+# AI Translated
 #. TRN Read by a screen reader as the cursor moves in the code editor; %s is a line number.
 #, c-format, boost-format
 msgid "Cursor on line %s"
-msgstr ""
+msgstr "カーソルは %s 行目"
 
+# AI Translated
 msgid "Model downloaded"
-msgstr ""
+msgstr "モデルをダウンロードしました"
 
+# AI Translated
 #, boost-format
 msgid "\"%1%\" is ready. What do you want to do?"
-msgstr ""
+msgstr "「%1%」の準備ができました。どうしますか？"
 
+# AI Translated
 msgid "Open in APslicer"
-msgstr ""
+msgstr "APslicer で開く"
 
+# AI Translated
 msgid "Save on my PC"
-msgstr ""
+msgstr "PC に保存"
 
+# AI Translated
 msgid "Remember my choice (can be changed at the top of the Models tab)"
-msgstr ""
+msgstr "選択を記憶する（「モデル」タブの上部で変更可能）"
 
+# AI Translated
 msgid "After a download:"
-msgstr ""
+msgstr "ダウンロード後："
 
+# AI Translated
 msgid "Ask me"
-msgstr ""
+msgstr "毎回確認"
 
+# AI Translated
 msgid "Save the model"
-msgstr ""
+msgstr "モデルを保存"
 
+# AI Translated
 #, boost-format
 msgid "Could not save the file: %1%"
-msgstr ""
+msgstr "ファイルを保存できませんでした：%1%"
 
+# AI Translated
 #, boost-format
 msgid "Delete the printer \"%1%\" from your list?"
-msgstr ""
+msgstr "プリンター「%1%」を一覧から削除しますか？"
 
+# AI Translated
 msgid "This is your only printer. Add the new one first, then you can delete this one."
-msgstr ""
+msgstr "これは唯一のプリンターです。先に新しいプリンターを追加してから、このプリンターを削除してください。"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: the quoted control changed to the + Add button
 #, boost-format
 msgid ""
 "Delete the printer \"%1%\" from your list?\n"
-"You can add it back at any time with \"Add or remove printers\"."
+"You can add it back at any time with the \"+ Add\" button."
 msgstr ""
+"プリンター「%1%」を一覧から削除しますか？\n"
+"「+ 追加」ボタンからいつでも追加し直せます。"
 
+# AI Translated
 msgid "Supports:"
-msgstr ""
+msgstr "サポート："
 
+# AI Translated
 msgid "Support on build plate only"
-msgstr ""
+msgstr "ベッド上のみサポート"
 
+# AI Translated
 msgid "Infill:"
-msgstr ""
+msgstr "インフィル："
 
+# AI Translated
 msgid "Tell APslicer what you changed on your printer. The settings adapt and are saved as a new printer, the original one is kept."
-msgstr ""
+msgstr "プリンターに加えた変更を APslicer に伝えてください。設定が調整されて新しいプリンターとして保存され、元のプリンターはそのまま残ります。"
 
+# AI Translated
 #, boost-format
 msgid "Step %1% of %2%"
-msgstr ""
+msgstr "ステップ %1% / %2%"
 
+# AI Translated
 msgid "Nothing changed: choose at least one modification, or press Cancel."
-msgstr ""
+msgstr "何も変更されていません。少なくとも1つの改造を選ぶか、「キャンセル」を押してください。"
 
+# AI Translated
 msgid "Direct drive: retraction 0.8 mm at 40 mm/s."
-msgstr ""
+msgstr "ダイレクトドライブ：リトラクション 0.8 mm、40 mm/s。"
 
+# AI Translated
 msgid "Bowden: retraction 5 mm at 45 mm/s."
-msgstr ""
+msgstr "ボーデン：リトラクション 5 mm、45 mm/s。"
 
+# AI Translated
 msgid "Hotend noted in the printer's notes."
-msgstr ""
+msgstr "ホットエンドをプリンターのメモに記録しました。"
 
+# AI Translated
 msgid "Firmware changed."
-msgstr ""
+msgstr "ファームウェアを変更しました。"
 
+# AI Translated
 msgid "Firmware not recognised: kept as it is, noted in the printer's notes."
-msgstr ""
+msgstr "ファームウェアを認識できません。そのままにして、プリンターのメモに記録しました。"
 
+# AI Translated
 msgid "Universal Klipper start and end G-code (no macro needed)."
-msgstr ""
+msgstr "汎用の Klipper 開始・終了 G-code（マクロ不要）。"
 
+# AI Translated
 #, boost-format
 msgid "Start macro renamed to %1%, end macro to %2%."
-msgstr ""
+msgstr "開始マクロを %1% に、終了マクロを %2% に名前変更しました。"
 
+# AI Translated
 msgid "Frame and motion noted in the printer's notes (speeds unchanged)."
-msgstr ""
+msgstr "フレームと駆動系をプリンターのメモに記録しました（速度は変更なし）。"
 
+# AI Translated
 msgid "Automatic levelling added after homing."
-msgstr ""
+msgstr "原点帰還の後に自動レベリングを追加しました。"
 
+# AI Translated
 #, boost-format
 msgid "Nozzle %1% mm: layer heights from %2% to %3% mm."
-msgstr ""
+msgstr "ノズル %1% mm：積層ピッチ %2%～%3% mm。"
 
+# AI Translated
 msgid "Universal start and end G-code (no macro needed)."
-msgstr ""
+msgstr "汎用の開始・終了 G-code（マクロ不要）。"
 
+# AI Translated
 msgid "Universal start and end G-code"
-msgstr ""
+msgstr "汎用の開始・終了 G-code"
 
+# AI Translated
 msgid "Paste your own start and end G-code in Printer settings > Machine G-code."
-msgstr ""
+msgstr "独自の開始・終了 G-code を「プリンター設定 > プリンターG-code」に貼り付けてください。"
 
+# AI Translated
 msgid "Own start and end G-code (to paste in Printer settings)"
-msgstr ""
+msgstr "独自の開始・終了 G-code（プリンター設定に貼り付け）"
 
+# AI Translated
 msgid "Your notes are saved with the printer."
-msgstr ""
+msgstr "メモはプリンターとともに保存されます。"
 
+# AI Translated
 #, boost-format
 msgid "Saved as \"%1%\"."
-msgstr ""
+msgstr "「%1%」として保存しました。"
 
+# AI Translated
 msgid "Choose what this button does: print, send or export"
-msgstr ""
+msgstr "このボタンの動作を選択：造形、送信、エクスポート"
 
+# AI Translated
 msgid "Choose what to slice: this plate or all plates"
-msgstr ""
+msgstr "スライス対象を選択：このプレートまたは全プレート"
 
+# AI Translated
 msgid "Dark grey"
-msgstr ""
+msgstr "ダークグレー"
 
+# AI Translated
 msgid "Grey"
-msgstr ""
+msgstr "グレー"
 
+# AI Translated
 msgid ""
 "The text colour and the background colour are too close: the text will be hard or impossible to read.\n"
 "\n"
 "Apply anyway?"
 msgstr ""
+"文字の色と背景色が近すぎるため、文字が読みにくいか、読めなくなります。\n"
+"\n"
+"それでも適用しますか？"
 
+# AI Translated
 msgid "Colours hard to read"
-msgstr ""
+msgstr "読みにくい色"
 
+# AI Translated
 msgid "Other…"
-msgstr ""
+msgstr "その他…"
 
+# AI Translated
 msgid "Search a printer"
-msgstr ""
+msgstr "プリンターを検索"
 
+# AI Translated
 msgid "Edit printer settings"
-msgstr ""
+msgstr "プリンター設定を編集"
 
+# AI Translated
 msgid "Drag to resize the window"
-msgstr ""
+msgstr "ドラッグしてウィンドウのサイズを変更"
 
+# AI Translated
 msgid "Drag to change the height of this field"
-msgstr ""
+msgstr "ドラッグしてこの欄の高さを変更"
 
+# AI Translated
 msgid "Drag to change the width of this field"
-msgstr ""
+msgstr "ドラッグしてこの欄の幅を変更"
 
 # AI Translated
 #: resources/data/hints.ini: [hint:Precise wall]
@@ -44947,7 +45349,7 @@ msgid ""
 "Did you know that Orca Slicer offers a wide range of keyboard shortcuts and 3D scene operations?"
 msgstr ""
 "キーボードショートカットの使い方\n"
-"APslicer Slicerが豊富なキーボードショートカットと3Dシーン操作を備えていることをご存知ですか？"
+"APslicerが豊富なキーボードショートカットと3Dシーン操作を備えていることをご存知ですか？"
 
 # AI Translated
 #: resources/data/hints.ini: [hint:Reverse on even]
@@ -45025,7 +45427,7 @@ msgid ""
 "Did you know that you use the Search tool to quickly find a specific Orca Slicer setting?"
 msgstr ""
 "検索機能\n"
-"検索ツールを使うと、APslicer Slicerの特定の設定をすばやく見つけられることをご存知ですか？"
+"検索ツールを使うと、APslicerの特定の設定をすばやく見つけられることをご存知ですか？"
 
 # AI Translated
 #: resources/data/hints.ini: [hint:Simplify Model]
@@ -45070,7 +45472,7 @@ msgid ""
 msgstr ""
 "STEP\n"
 "STLの代わりにSTEPファイルをスライスすると印刷品質を高められることをご存知ですか？\n"
-"APslicer SlicerはSTEPファイルのスライスに対応しており、低解像度のSTLよりも滑らかな結果が得られます。ぜひお試しください！"
+"APslicerはSTEPファイルのスライスに対応しており、低解像度のSTLよりも滑らかな結果が得られます。ぜひお試しください！"
 
 #: resources/data/hints.ini: [hint:Z seam location]
 msgid ""

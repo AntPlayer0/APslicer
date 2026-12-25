@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 09:49+0100\n"
+"POT-Creation-Date: 2026-12-25 14:42+0100\n"
 "PO-Revision-Date: 2025-03-15 10:55+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -5189,8 +5189,10 @@ msgstr "S'ha aturat l'script."
 msgid "The script ran out of time."
 msgstr "L'script ha esgotat el temps."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Python is not available in this OrcaSlicer."
-msgstr "Python is not available in this APslicer."
+msgstr "Python no està disponible en aquest APslicer."
 
 # AI Translated
 msgid "The script could not run."
@@ -5250,9 +5252,11 @@ msgstr "Fitxer de reproducció"
 msgid "Write a replay here, or open one."
 msgstr "Escriviu una reproducció aquí o obriu-ne una."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #. TRN The first comment line a new replay starts with. MCP is the protocol AI agents use to drive OrcaSlicer.
 msgid "A replay file runs OrcaSlicer's tools in order, the way an AI agent does through MCP."
-msgstr "A replay file runs APslicer's tools in order, the way an AI agent does through MCP."
+msgstr "Un fitxer de reproducció executa les eines d'APslicer en ordre, com ho fa un agent d'IA mitjançant MCP."
 
 # AI Translated
 #. TRN A comment line a new replay starts with. "tool", "args" and "expect" are the file's keys and stay in English.
@@ -5333,11 +5337,15 @@ msgstr "S'està executant el pas %s"
 msgid "Running step %s of %s"
 msgstr "S'està executant el pas %s de %s"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Don't use OrcaSlicer until the replay finishes."
-msgstr "Don't use APslicer until the replay finishes."
+msgstr "No utilitzeu APslicer fins que acabi la reproducció."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "OrcaSlicer is still starting…"
-msgstr "APslicer is still starting…"
+msgstr "APslicer encara s'està iniciant…"
 
 # AI Translated
 msgid "Open a replay file"
@@ -5400,13 +5408,17 @@ msgstr ""
 msgid "Don't save"
 msgstr "No desar"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Replays can't run while OrcaSlicer is starting or closing."
-msgstr "Replays can't run while APslicer is starting or closing."
+msgstr "Les reproduccions no es poden executar mentre APslicer s'inicia o es tanca."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #. TRN %1% is a step number, %2% the name of the tool the replay asks for.
 #, boost-format
 msgid "Step %1% uses a tool this version of OrcaSlicer doesn't have: %2%"
-msgstr "Step %1% uses a tool this version of APslicer doesn't have: %2%"
+msgstr "El pas %1% utilitza una eina que aquesta versió d'APslicer no té: %2%"
 
 # AI Translated
 #, boost-format
@@ -6390,11 +6402,15 @@ msgstr "Escolliu un fitxer per importar la textura de la placa d'impressió ( PN
 msgid "Choose an STL file to import bed model from:"
 msgstr "Escolliu un fitxer STL per importar el model de la placa d'impressió:"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "No installed printer asset pack has a bed model (.stl). Subscribe to a Resource printer assets plugin on Orca Cloud first."
-msgstr "No installed printer asset pack has a bed model (.stl). Subscribe to a Resource printer assets plugin on Cloud first."
+msgstr "Cap paquet de recursos d'impressora instal·lat no té un model de llit (.stl). Subscriviu-vos primer a un connector de recursos d'impressora a Cloud."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "No installed printer asset pack has a bed texture (.png or .svg). Subscribe to a Resource printer assets plugin on Orca Cloud first."
-msgstr "No installed printer asset pack has a bed texture (.png or .svg). Subscribe to a Resource printer assets plugin on Cloud first."
+msgstr "Cap paquet de recursos d'impressora instal·lat no té una textura de llit (.png o .svg). Subscriviu-vos primer a un connector de recursos d'impressora a Cloud."
 
 # AI Translated
 msgid "From asset pack"
@@ -8699,8 +8715,10 @@ msgstr "%s es tancarà abans de crear un model nou. Voleu continuar?"
 msgid "Print all"
 msgstr "Imprimeix-ho tot"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: button label too long for the toolbar
 msgid "Print plate"
-msgstr "Imprimir placa d'impressió"
+msgstr "Imprimir la placa"
 
 msgid "Export plate sliced file"
 msgstr "Exportar fitxer de la placa laminada"
@@ -8708,8 +8726,10 @@ msgstr "Exportar fitxer de la placa laminada"
 msgid "Export all sliced file"
 msgstr "Exportar el fitxer amb tot laminat"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: button label too long for the toolbar
 msgid "Export G-code file"
-msgstr "Exportar el fitxer del G-code"
+msgstr "Exportar fitxer G-code"
 
 msgctxt "Verb"
 msgid "Print"
@@ -10211,9 +10231,11 @@ msgstr "Els scripts de Python estan subjectes a les mateixes comprovacions de pe
 msgid "Run Python scripts unrestricted"
 msgstr "Executar scripts de Python sense restriccions"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #. TRN Python scripts window. --unrestricted-scripts is a command line option: keep it as it is.
 msgid "OrcaSlicer was started with --unrestricted-scripts, so scripts run unrestricted until it closes, whatever this setting says."
-msgstr "APslicer was started with --unrestricted-scripts, so scripts run unrestricted until it closes, whatever this setting says."
+msgstr "APslicer s'ha iniciat amb --unrestricted-scripts, de manera que els scripts s'executen sense restriccions fins que es tanqui, digui el que digui aquest paràmetre."
 
 # AI Translated
 msgid "Small file"
@@ -10355,9 +10377,11 @@ msgstr "S'està enregistrant. Feu clic per aturar."
 msgid "List the objects"
 msgstr "Llistar els objectes"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #. TRN A comment line of a new script in the Run Script panel. orca.host is the name of OrcaSlicer's Python API.
 msgid "Run Script runs Python with OrcaSlicer's tools and the orca.host API."
-msgstr "Run Script runs Python with APslicer's tools and the orca.host API."
+msgstr "Executar un script executa Python amb les eines d'APslicer i l'API orca.host."
 
 # AI Translated
 #. TRN A comment line of a new script. %1% is the cell marker "# %%", written as is; %2% and %3% are keys, such as
@@ -10465,8 +10489,10 @@ msgstr "S'està executant la cel·la %s de %s"
 msgid "Running the file"
 msgstr "S'està executant el fitxer"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Don't use OrcaSlicer until the script finishes."
-msgstr "Don't use APslicer until the script finishes."
+msgstr "No utilitzeu APslicer fins que acabi l'script."
 
 # AI Translated
 #. TRN The heading of the console's block for a cell; %s is its number.
@@ -10608,10 +10634,12 @@ msgstr "Obriu un script o comenceu-ne un de nou."
 msgid "Start a script"
 msgstr "Començar un script"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #. TRN %s is the cell marker "# %%", written as is. orca.host is the name of OrcaSlicer's Python API.
 #, c-format, boost-format
 msgid "A Python script runs inside OrcaSlicer and can call every tool an AI agent can, plus the whole orca.host API. Split it into cells with %s and try one cell at a time."
-msgstr "A Python script runs inside APslicer and can call every tool an AI agent can, plus the whole orca.host API. Split it into cells with %s and try one cell at a time."
+msgstr "Un script de Python s'executa dins d'APslicer i pot cridar totes les eines que pot fer servir un agent d'IA, a més de tota l'API orca.host. Dividiu-lo en cel·les amb %s i proveu una cel·la cada vegada."
 
 # AI Translated
 #. TRN A line in the console of the Run Script panel, where Run all started a new session.
@@ -10657,8 +10685,10 @@ msgstr "No es pot desar %1% en la seva codificació, %2%: %3%"
 msgid "%1% can't be read as Python source: %2%"
 msgstr "%1% no es pot llegir com a codi font de Python: %2%"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Scripts can't run while OrcaSlicer is starting or closing."
-msgstr "Scripts can't run while APslicer is starting or closing."
+msgstr "Els scripts no es poden executar mentre APslicer s'inicia o es tanca."
 
 msgid "The device cannot handle more conversations. Please retry later."
 msgstr "El dispositiu no pot gestionar més dades. Torneu-ho a provar més tard."
@@ -12354,10 +12384,12 @@ msgstr "El connector s'ha tornat a carregar, però no s'ha pogut restaurar l'est
 msgid "Language"
 msgstr "Idioma"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: changing the language restarts OrcaSlicer."
-msgstr "%1%: changing the language restarts APslicer."
+msgstr "%1%: canviar l'idioma reinicia APslicer."
 
 msgid "Units"
 msgstr "Unitats"
@@ -12830,12 +12862,14 @@ msgstr ""
 "Només carcassa: cada capa sense el farciment poc dens, el farciment sòlid intern, els ponts interns i el farciment de buits, que queden sota els perímetres i les superfícies. Els perímetres, les superfícies superiors i inferiors, els ponts, els suports i la torre de purga es dibuixen sencers, de manera que la impressió es veu igual des de fora.\n"
 "Les capes inferior i superior del rang visible sempre es dibuixen senceres; una capa sense farciment propi, com amb la combinació de farciment, arrossega les capes fins a la més propera amb farciment."
 
+# AI Translated
 msgid "Warn when the preview renders slowly"
-msgstr ""
+msgstr "Avisar quan la previsualització es dibuixa lentament"
 
+# AI Translated
 #. TRN "Shell only" and "Solid model" are values of "Simplify preview while dragging" above; keep them as translated there.
 msgid "Show a notification when the sliced preview draws slower than 15 frames per second for 5 seconds while you drag it. It suggests Shell only, or Solid model when Shell only is already on or would not help."
-msgstr ""
+msgstr "Mostra una notificació quan la previsualització laminada es dibuixa a menys de 15 fotogrames per segon durant 5 segons mentre l'arrossegueu. Suggereix Només carcassa, o Model sòlid quan Només carcassa ja està activat o no ajudaria."
 
 # AI Translated
 msgid "Dim lower layers"
@@ -13016,11 +13050,13 @@ msgstr "Arrossegament amb el botó dret del ratolí"
 msgid "Set the action that dragging the right mouse button should perform."
 msgstr "Estableix l'acció que ha de fer l'arrossegament amb el botó dret del ratolí."
 
+# AI Translated
 msgid "Colours"
-msgstr ""
+msgstr "Colors"
 
+# AI Translated
 msgid "Main colour"
-msgstr ""
+msgstr "Color principal"
 
 # AI Translated
 msgid "Colour of the buttons, highlights and icons, for example #E8590C (orange), #7C3AED (purple) or #16A34A (green). Leave empty for the default colour."
@@ -15449,8 +15485,10 @@ msgstr "Trieu la carpeta per als elements descarregats"
 msgid "Choose Download Directory"
 msgstr "Triar el Directori de Descàrrega"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Another OrcaSlicer window is serving agents. This window takes over when it closes."
-msgstr "Another APslicer window is serving agents. This window takes over when it closes."
+msgstr "Una altra finestra d'APslicer està atenent els agents. Aquesta finestra pren el relleu quan es tanqui."
 
 # AI Translated
 msgid "Not running"
@@ -15460,11 +15498,15 @@ msgstr "Aturat"
 msgid "The port must be between 1024 and 65535"
 msgstr "El port ha d'estar entre 1024 i 65535"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "The agent connects to the open OrcaSlicer while the MCP server is on. The setup holds the access token, so don't share it."
-msgstr "The agent connects to the open APslicer while the MCP server is on. The setup holds the access token, so don't share it."
+msgstr "L'agent es connecta a l'APslicer obert mentre el servidor MCP està activat. La configuració conté el testimoni d'accés, així que no la compartiu."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "The agent starts this copy of OrcaSlicer when it isn't open, so set the agent up again after OrcaSlicer moves."
-msgstr "The agent starts this copy of APslicer when it isn't open, so set the agent up again after APslicer moves."
+msgstr "L'agent inicia aquesta còpia d'APslicer quan no està oberta, així que torneu a configurar l'agent si APslicer canvia d'ubicació."
 
 # AI Translated
 msgid "Run the copied command in a terminal, then start a new Claude Code session."
@@ -15620,8 +15662,10 @@ msgstr "Mètric"
 msgid "Imperial"
 msgstr "Imperial"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Let AI agents such as Claude Code and Codex open and slice models, change settings and take screenshots while OrcaSlicer is open. Only programs on this computer can connect."
-msgstr "Let AI agents such as Claude Code and Codex open and slice models, change settings and take screenshots while APslicer is open. Only programs on this computer can connect."
+msgstr "Permet que agents d'IA com Claude Code i Codex obrin i laminin models, canviïn paràmetres i facin captures de pantalla mentre APslicer està obert. Només s'hi poden connectar programes d'aquest ordinador."
 
 # AI Translated
 msgid "Toolbar"
@@ -15642,15 +15686,19 @@ msgstr "L'adreça a la qual es connecten els agents per HTTP, amb el testimoni d
 msgid "Connection type"
 msgstr "Tipus de connexió"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "How the agent you set up below connects to OrcaSlicer."
-msgstr "How the agent you set up below connects to APslicer."
+msgstr "Com es connecta a APslicer l'agent que configureu a sota."
 
 # AI Translated
 msgid "Add to an agent"
 msgstr "Afegir a un agent"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Copy the setup that connects the chosen agent to OrcaSlicer."
-msgstr "Copy the setup that connects the chosen agent to APslicer."
+msgstr "Copiar la configuració que connecta l'agent triat a APslicer."
 
 # AI Translated
 msgid "Whether Python scripts are subject to the same permission checks as plugins, or bypass them."
@@ -18632,7 +18680,7 @@ msgstr "Afegida"
 
 # AI Translated
 msgid "Layer heights follow the nozzle: from 25 to 75 percent of its diameter."
-msgstr "Les alçades de capa segueixen el broquet: del 25 al 75 % del seu diàmetre."
+msgstr "Les alçades de capa segueixen el broquet: del 25 al 75 per cent del seu diàmetre."
 
 # AI Translated
 #. TRN %s are the step number and the number of steps
@@ -18652,68 +18700,89 @@ msgstr "Hotend (capçal)"
 msgid "The part that melts the filament. A high-flow hotend can print faster; its limit is set in the filament settings."
 msgstr "La peça que fon el filament. Un hotend d'alt cabal pot imprimir més de pressa; el seu límit es defineix a la configuració del filament."
 
+# AI Translated
 msgid "Standard (V6, MK8…)"
-msgstr ""
+msgstr "Estàndard (V6, MK8…)"
 
+# AI Translated
 msgid "High flow (Volcano, CHT, Rapido…)"
-msgstr ""
+msgstr "Alt cabal (Volcano, CHT, Rapido…)"
 
+# AI Translated
 msgid "Klipper start and end macros"
-msgstr ""
+msgstr "Macros d'inici i final de Klipper"
 
+# AI Translated
 msgid "Only for Klipper. Many profiles start with PRINT_START and end with PRINT_END. If your printer.cfg does not have these macros, the print cannot start: choose the universal start."
-msgstr ""
+msgstr "Només per a Klipper. Molts perfils comencen amb PRINT_START i acaben amb PRINT_END. Si el vostre printer.cfg no té aquestes macros, la impressió no pot començar: trieu l'inici universal."
 
+# AI Translated
 msgid "Do not change"
-msgstr ""
+msgstr "No canviar"
 
+# AI Translated
 msgid "My printer.cfg has PRINT_START and PRINT_END"
-msgstr ""
+msgstr "El meu printer.cfg té PRINT_START i PRINT_END"
 
+# AI Translated
 msgid "I don't know / no macros: universal start"
-msgstr ""
+msgstr "No ho sé / sense macros: inici universal"
 
+# AI Translated
 msgid "My macro has another name"
-msgstr ""
+msgstr "La meva macro té un altre nom"
 
+# AI Translated
 msgid "Frame and motion"
-msgstr ""
+msgstr "Bastidor i moviment"
 
+# AI Translated
 msgid "For example linear rails, or a reinforced frame (Anet A8 to AM8, aluminium extrusions). Noted in the printer's notes; speeds are not raised automatically."
-msgstr ""
+msgstr "Per exemple, guies lineals o un bastidor reforçat (Anet A8 a AM8, perfils d'alumini). S'anota a les notes de la impressora; les velocitats no s'augmenten automàticament."
 
+# AI Translated
 msgid "Linear rails"
-msgstr ""
+msgstr "Guies lineals"
 
+# AI Translated
 msgid "Reinforced frame"
-msgstr ""
+msgstr "Bastidor reforçat"
 
+# AI Translated
 msgid "Linear rails and reinforced frame"
-msgstr ""
+msgstr "Guies lineals i bastidor reforçat"
 
+# AI Translated
 msgid "Added (BLTouch, CR Touch…)"
-msgstr ""
+msgstr "Afegida (BLTouch, CR Touch…)"
 
+# AI Translated
 msgid "Layer heights follow the nozzle: from 20 to 75 percent of its diameter."
-msgstr ""
+msgstr "Les alçades de capa segueixen el broquet: del 20 al 75 per cent del seu diàmetre."
 
+# AI Translated
 msgid "Start and end G-code"
-msgstr ""
+msgstr "G-code inicial i final"
 
+# AI Translated
 msgid "The commands sent before and after each print. If you changed them on your printer, or if the print does not start, choose the universal start: it works on every firmware, without macros."
-msgstr ""
+msgstr "Les ordres enviades abans i després de cada impressió. Si les heu canviat a la vostra impressora, o si la impressió no comença, trieu l'inici universal: funciona amb qualsevol firmware, sense macros."
 
+# AI Translated
 msgid "Universal start and end (no macro needed)"
-msgstr ""
+msgstr "Inici i final universals (sense macros)"
 
+# AI Translated
 msgid "My own: I will paste them in Printer settings > Machine G-code"
-msgstr ""
+msgstr "Els meus: els enganxaré a Configuració de la impressora > G-code de la màquina"
 
+# AI Translated
 msgid "Anything else?"
-msgstr ""
+msgstr "Alguna cosa més?"
 
+# AI Translated
 msgid "Optional: other modifications or exact part references. They are saved in the printer's notes."
-msgstr ""
+msgstr "Opcional: altres modificacions o referències exactes de peces. Es desen a les notes de la impressora."
 
 msgid "Welcome to Orca Slicer"
 msgstr "Benvingut a APslicer"
@@ -19696,8 +19765,9 @@ msgstr "La Torre de Purga està massa a prop d'una zona d'exclusió. Pot haver-h
 msgid "Prime tower is too close to the clumping detection area. There may be collisions when printing."
 msgstr "La Torre de Purga està massa a prop de l'àrea de detecció d'acumulació. Pot haver-hi col·lisions durant la impressió."
 
+# AI Translated
 msgid "The extruder printable areas share no common area, so the prime tower cannot be printed.\n"
-msgstr ""
+msgstr "Les àrees imprimibles dels extrusors no tenen cap zona en comú, de manera que la torre de purga no es pot imprimir.\n"
 
 # AI Translated
 msgid "Prime tower is partially outside the printable area, and it cannot be printed.\n"
@@ -19737,10 +19807,11 @@ msgstr "La Torre de Purga només està suportat si tots els objectes tenen la ma
 msgid "No extrusions under current settings."
 msgstr "No hi ha extrusions a la configuració actual."
 
+# AI Translated
 #. TRN %1% is a comma-separated list of 1-based filament slots, %2% the configured tool count.
 #, boost-format
 msgid "The print uses filament slots past the configured tool count (used: %1%; configured: %2%). The generated G-code may use a tool the printer does not have."
-msgstr ""
+msgstr "La impressió utilitza ranures de filament per sobre del nombre d'eines configurat (utilitzades: %1%; configurades: %2%). El G-code generat pot utilitzar una eina que la impressora no té."
 
 # AI Translated
 #. TRN %1% is the filament number as shown in the filament list, starting from 1.
@@ -19822,9 +19893,10 @@ msgstr "La torre de purga de la cinta està activada, però el projecte no té c
 msgid "The project contains multiple managed belt purge towers. Reload the plate or toggle the belt purge tower off and on to regenerate it."
 msgstr "El projecte conté diverses torres de purga de la cinta gestionades. Torneu a carregar la placa, o desactiveu i torneu a activar la torre de purga de la cinta per regenerar-la."
 
+# AI Translated
 #. TRN "Precise Z height" is a print setting, "prime tower" the tower that purges the nozzle between filaments.
 msgid "Precise Z height is not applied: with the prime tower, objects of different heights that use variable layer height have to share their layers."
-msgstr ""
+msgstr "No s'aplica l'alçada Z precisa: amb la torre de purga, els objectes d'alçades diferents que utilitzen alçada de capa variable han de compartir les capes."
 
 msgid "Enabling both precise Z height and the prime tower may cause slicing errors."
 msgstr "Activar tant l'alçada Z precisa com la torre de purga pot causar errors de tall."
@@ -19841,10 +19913,11 @@ msgstr "Seleccioneu la seqüència d'impressió \"Per objecte\" per imprimir div
 msgid "Spiral vase mode needs no sparse infill, one wall loop and no top shell layers, but the object %1% uses other values, so it will not print as a continuous spiral."
 msgstr "El mode \"Gerro en Espiral\" necessita un sol bucle de perímetre, sense farciment poc dens ni capes de carcassa superior, però l'objecte %1% utilitza altres valors, de manera que no s'imprimirà com una espiral contínua."
 
+# AI Translated
 #. TRN %1% is the object name.
 #, boost-format
 msgid "The sparse infill of the object %1% uses the Crossing strategy with more than 3 lines. Its walls overlap over a large area at every crossing, which can over-extrude there and make the nozzle scrape the infill. Use the Non-crossing strategy or fewer lines."
-msgstr ""
+msgstr "El farciment poc dens de l'objecte %1% utilitza l'estratègia Amb encreuaments amb més de 3 línies. Els seus perímetres se superposen en una zona àmplia a cada encreuament, cosa que hi pot sobreextrudir i fer que el broquet fregui el farciment. Utilitzeu l'estratègia Sense encreuaments o menys línies."
 
 #, boost-format
 msgid "While the object %1% itself fits the build volume, it exceeds the maximum build volume height because of material shrinkage compensation."
@@ -19864,8 +19937,9 @@ msgstr "L'objecte %1% supera l'alçada màxima del volum de construcció."
 msgid "Variable layer height is not supported with Organic supports."
 msgstr "Alçada de Capa Variable no és compatible amb suports Orgànics."
 
+# AI Translated
 msgid "The brim filament cannot be a mixed filament."
-msgstr ""
+msgstr "El filament de la vora d'adherència no pot ser un filament mixt."
 
 # AI Translated
 msgid "The wipe tower filament cannot be a mixed filament."
@@ -20041,10 +20115,11 @@ msgstr "Exportant el G-code"
 msgid "Generating G-code"
 msgstr "Generant el G-code"
 
+# AI Translated
 #. TRN %1% is the object name.
 #, boost-format
 msgid "The prime tower is printed at the height of a spiral vase height range of the object %1%. These layers will not print as a continuous spiral."
-msgstr ""
+msgstr "La torre de purga s'imprimeix a l'alçada d'un rang de gerro en espiral de l'objecte %1%. Aquestes capes no s'imprimiran com una espiral contínua."
 
 # AI Translated
 #. TRN %1% is a file path.
@@ -20144,17 +20219,21 @@ msgstr "Textura personalitzada de la placa"
 msgid "Bed custom model"
 msgstr "Model personalitzat de la placa"
 
+# AI Translated
 msgid "Printer asset plugins"
-msgstr ""
+msgstr "Connectors de recursos d'impressora"
 
+# AI Translated
 msgid "Resource printer asset plugins whose bed model or texture this printer uses."
-msgstr ""
+msgstr "Connectors de recursos d'impressora el model o la textura de llit dels quals utilitza aquesta impressora."
 
+# AI Translated
 msgid "Printer plugins used"
-msgstr ""
+msgstr "Connectors d'impressora utilitzats"
 
+# AI Translated
 msgid "Plugin capabilities referenced by this printer preset, stored as name;uuid;capability."
-msgstr ""
+msgstr "Capacitats de connector referenciades per aquest perfil d'impressora, emmagatzemades com a name;uuid;capability."
 
 msgid "Elephant foot compensation"
 msgstr "Compensació de Peu d'Elefant"
@@ -20392,8 +20471,9 @@ msgstr "Capes de penetració de la pintura inferior"
 msgid "The number of layers, including the bottom surface layer, that take the color painted on a bottom surface. Set to 0 to use the bottom shell layers. A value larger than the bottom shell also colors the sparse infill above the painted area."
 msgstr "El nombre de capes, inclosa la capa superficial inferior, que adopten el color pintat en una superfície inferior. Establiu-lo a 0 per fer servir les capes de la carcassa inferior. Un valor més gran que la carcassa inferior també acoloreix el farciment poc dens situat per sobre de l'àrea pintada."
 
+# AI Translated
 msgid "When enabled on a height range modifier, this Z band is printed in spiral vase mode (single continuous wall, no infill or top solid layers). Use with wall loops = 1 and zero infill. Global Spiral vase in print settings overrides this. Unlike global Spiral vase, there are no solid bottom layers inside the band: spiral slicing starts on the first layer of the modifier. Place solid floors and walls in the print settings below the band; the slicer adds top solid layers on the last normal layer before the band."
-msgstr ""
+msgstr "Quan s'activa en un modificador de rang d'alçada, aquesta franja en Z s'imprimeix en mode gerro en espiral (un sol perímetre continu, sense farciment ni capes sòlides superiors). Utilitzeu-lo amb bucles de perímetre = 1 i farciment zero. El Gerro en Espiral global de la configuració d'impressió té prioritat sobre això. A diferència del Gerro en Espiral global, no hi ha capes sòlides inferiors dins de la franja: el laminat en espiral comença a la primera capa del modificador. Col·loqueu els terres i els perímetres sòlids a la configuració d'impressió per sota de la franja; el laminador afegeix capes sòlides superiors a l'última capa normal abans de la franja."
 
 msgid "Smooth Spiral"
 msgstr "Suavitzar l'Espiral"
@@ -20929,6 +21009,7 @@ msgstr "Activeu aquesta opció per alentir la impressió als voladissos. Les vel
 msgid "Slow down for curled perimeters"
 msgstr "Alentir la velocitat per a perímetres corbats"
 
+# AI Translated
 #, no-c-format, no-boost-format
 msgid ""
 "Enable this option to slow down printing in areas where perimeters may have curled upwards.\n"
@@ -20946,17 +21027,36 @@ msgid ""
 "Note: When this option is enabled, overhang perimeters are treated like overhangs, meaning the overhang speed is applied even if the overhanging perimeter is part of a bridge.\n"
 "For example, when the perimeters are 100% overhanging, with no wall supporting them from underneath, the 75-87% overhang speed will be applied, limited by the bridge speed."
 msgstr ""
+"Activeu aquesta opció per reduir la velocitat d'impressió a les zones on els perímetres es poden haver corbat cap amunt.\n"
+"Per exemple, s'aplicarà una reducció addicional en imprimir voladissos en cantonades agudes com la proa del buc del Benchy, cosa que redueix el corbament que s'acumula al llarg de diverses capes.\n"
+"\n"
+"En general es recomana tenir aquesta opció activada, tret que la refrigeració de la impressora sigui prou potent o la velocitat d'impressió prou lenta perquè no es produeixi corbament dels perímetres.\n"
+"Si imprimiu amb una velocitat alta de perímetre exterior, aquest paràmetre pot introduir defectes als perímetres en reduir la velocitat, a causa de la possible gran variació de velocitats d'impressió, que impedeix que l'extrusor segueixi el canvi de cabal sol·licitat.\n"
+"La causa principal d'aquests defectes sol ser un ajustament de PA lleugerament desviat, sobretot combinat amb un temps de suavitzat de PA alt.\n"
+"\n"
+"Recomanacions en activar aquesta opció:\n"
+"1. Reduïu el temps de suavitzat del Pressure Advance a 0,015 - 0,02 perquè l'extrusor reaccioni ràpidament als canvis de velocitat.\n"
+"2. Augmenteu les velocitats d'impressió mínimes per limitar la magnitud de la reducció i disminuir la variació entre segments ràpids i lents.\n"
+"3. Si els defectes persisteixen, activeu el suavitzat de la velocitat d'extrusió (ERS) per suavitzar encara més les transicions de cabal.\n"
+"\n"
+"Nota: amb aquesta opció activada, els perímetres en voladís es tracten com a voladissos, és a dir, s'aplica la velocitat de voladís encara que el perímetre en voladís formi part d'un pont.\n"
+"Per exemple, quan els perímetres estan en voladís al 100 %, sense cap perímetre que els sostingui per sota, s'aplicarà la velocitat de voladís del 75-87 %, limitada per la velocitat de pont."
 
+# AI Translated
 #, no-c-format, no-boost-format
 msgid ""
 "Speeds for walls that overhang the layer below, by how much of their line width overhangs. The speed blends from the wall speed at 10% to each speed in turn, and reaches each one at the top of its range.\n"
 "Above 87%, the last speed holds while \"Slow down for curled perimeters\" is on. Otherwise the speed blends into the external bridge speed at 100%.\n"
 "A percentage is taken of the outer wall speed for outer walls, and of the inner wall speed for inner walls. 0 keeps the wall speed at that point."
 msgstr ""
+"Velocitats dels perímetres que sobresurten de la capa inferior, segons quina part de la seva amplada de línia sobresurt. La velocitat passa gradualment de la velocitat de perímetre al 10 % a cada velocitat successiva, i arriba a cadascuna al límit superior del seu rang.\n"
+"Per sobre del 87 %, es manté l'última velocitat mentre «Alentir la velocitat per a perímetres corbats» està activat. Si no, la velocitat passa gradualment a la velocitat de pont extern al 100 %.\n"
+"Un percentatge es calcula sobre la velocitat del perímetre exterior per als perímetres exteriors, i sobre la del perímetre interior per als interiors. 0 manté la velocitat de perímetre en aquest punt."
 
 msgid "mm/s or %"
 msgstr "mm/s o %"
 
+# AI Translated
 msgid ""
 "Speed of the externally visible bridge extrusions.\n"
 "\n"
@@ -20964,12 +21064,21 @@ msgid ""
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and \"Max external volumetric speed\"."
 msgstr ""
+"Velocitat de les extrusions de pont visibles des de fora.\n"
+"\n"
+"A més, si «Alentir la velocitat per a perímetres corbats» està desactivat, serà la velocitat d'impressió dels perímetres en voladís recolzats en menys del 13 %, tant si formen part d'un pont com d'un voladís.\n"
+"\n"
+"La velocitat resultant està limitada per la «Velocitat volumètrica màxima» del filament i la «Velocitat volumètrica externa màxima»."
 
+# AI Translated
 msgid ""
 "Speed of internal bridges. If the value is expressed as a percentage, it will be calculated based on the bridge_speed. Default value is 150%.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Velocitat dels ponts interns. Si el valor s'expressa en percentatge, es calcula a partir de bridge_speed. El valor predeterminat és 150%.\n"
+"\n"
+"La velocitat resultant està limitada per la «Velocitat volumètrica màxima» del filament."
 
 msgid "This is the distance from the model to the outermost brim line."
 msgstr "Distància del model a la línia de la Vora d'Adherència més exterior"
@@ -21070,10 +21179,13 @@ msgstr "Combinar les vores d'adherència"
 msgid "Combine multiple brims into one when they are close to each other. This can improve brim adhesion."
 msgstr "Combina diverses vores d'adherència en una de sola quan són a prop les unes de les altres. Això pot millorar l'adherència de la vora."
 
+# AI Translated
 msgid ""
 "Filament to print the brim.\n"
 "\"Default\" prints it with the first filament that prints the object on the first layer."
 msgstr ""
+"Filament amb què s'imprimeix la vora d'adherència.\n"
+"«Predeterminat» la imprimeix amb el primer filament que imprimeix l'objecte a la primera capa."
 
 msgid "Only draw brim over the sharp edges of the model."
 msgstr "Només dibuixar la Vora d'Adherència sobre les vores afilades del model."
@@ -21093,11 +21205,15 @@ msgstr ""
 msgid "Brim ear detection radius"
 msgstr "Radi de detecció de l'orella"
 
+# AI Translated
 msgid ""
 "The direction change at a corner is measured over a window of this length along the outline.\n"
 "The window grows while the outline keeps curving, so a rounded corner counts as one corner once its whole turn is seen.\n"
 "0 to measure the angle at every vertex without smoothing."
 msgstr ""
+"El canvi de direcció en una cantonada es mesura sobre una finestra d'aquesta longitud al llarg del contorn.\n"
+"La finestra creix mentre el contorn continua corbant-se, de manera que una cantonada arrodonida compta com una sola cantonada quan se'n veu tot el gir.\n"
+"0 per mesurar l'angle a cada vèrtex sense suavitzat."
 
 # AI Translated
 msgid "Brim ears outer only"
@@ -21536,20 +21652,28 @@ msgstr "Patró lineal de farciment sòlid intern. Si s'habilita la detecció de 
 msgid "Line width of outer wall. If expressed as a %, it will be computed over the nozzle diameter."
 msgstr "Amplada de línia del perímetre exterior. Si s'expressa en %, es calcularà sobre el diàmetre del broquet."
 
+# AI Translated
 msgid ""
 "This is the printing speed for the outer walls of parts. These are generally printed slower than inner walls for higher quality.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and \"Max external volumetric speed\"."
 msgstr ""
+"És la velocitat d'impressió dels perímetres exteriors de les peces. Normalment s'imprimeixen més lentament que els perímetres interiors per obtenir més qualitat.\n"
+"\n"
+"La velocitat resultant està limitada per la «Velocitat volumètrica màxima» del filament i la «Velocitat volumètrica externa màxima»."
 
 msgid "Small perimeters"
 msgstr "Petits perímetres"
 
+# AI Translated
 msgid ""
 "This separate setting will affect the speed of perimeters having radius <= small_perimeter_threshold (usually holes). If expressed as percentage (for example: 80%) it will be calculated on the outer wall speed setting above.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and, on outer walls, \"Max external volumetric speed\"."
 msgstr ""
+"Aquest paràmetre independent afecta la velocitat dels perímetres amb radi <= small_perimeter_threshold (normalment forats). Si s'expressa en percentatge (per exemple: 80%), es calcula sobre el paràmetre de velocitat del perímetre exterior anterior.\n"
+"\n"
+"La velocitat resultant està limitada per la «Velocitat volumètrica màxima» del filament i, als perímetres exteriors, per la «Velocitat volumètrica externa màxima»."
 
 msgid "Small perimeters threshold"
 msgstr "Llindar de perímetres petits"
@@ -21561,11 +21685,15 @@ msgstr "Això estableix el llindar per a la longitud perimetral petita. El llind
 msgid "Small support perimeters"
 msgstr "Petits perímetres de suport"
 
+# AI Translated
 msgid ""
 "Same as \"Small perimeters\", but for supports. This separate setting will affect the speed of support for areas <= `small_support_perimeter_threshold`. If expressed as a percentage (for example: 80%), it will be calculated on the support or support interface speed setting above.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Igual que «Petits perímetres», però per als suports. Aquest paràmetre independent afecta la velocitat dels suports en zones <= `small_support_perimeter_threshold`. Si s'expressa en percentatge (per exemple: 80%), es calcula sobre el paràmetre de velocitat de suport o d'interfície de suport anterior.\n"
+"\n"
+"La velocitat resultant està limitada per la «Velocitat volumètrica màxima» del filament."
 
 # AI Translated
 msgid "Small support perimeters threshold"
@@ -21575,81 +21703,115 @@ msgstr "Llindar de petits perímetres de suport"
 msgid "This sets the threshold for small support perimeter length. The default threshold is 0mm."
 msgstr "Estableix el llindar per a la longitud dels petits perímetres de suport. El llindar per defecte és 0 mm."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: English moved to the plural; only the plural inflection changed
 msgid "Volumetric speeds"
-msgstr ""
+msgstr "Velocitats volumètriques"
 
+# AI Translated
 msgid ""
 "Set the speed of each feature as a volumetric flow (mm³/s) instead of a linear speed (mm/s). Each line is then printed at its feature's flow divided by the line's cross section, so lines of different width or height extrude the same flow. A volumetric speed expressed as a percentage is calculated on the filament's \"Max volumetric speed\", which still limits every speed, as \"Max external volumetric speed\" does for the visible features.\n"
 "\n"
 "Small perimeter, overhang, ironing and travel speeds keep their own settings, applied over the resulting speeds. Calibration prints ignore this option."
 msgstr ""
+"Defineix la velocitat de cada tipus de línia com un cabal volumètric (mm³/s) en lloc d'una velocitat lineal (mm/s). Cada línia s'imprimeix llavors al cabal del seu tipus dividit per la secció de la línia, de manera que línies d'amplada o alçada diferents extrudeixen el mateix cabal. Una velocitat volumètrica expressada en percentatge es calcula sobre la «Velocitat volumètrica màxima» del filament, que continua limitant totes les velocitats, igual que la «Velocitat volumètrica externa màxima» per als tipus de línia visibles.\n"
+"\n"
+"Les velocitats de petits perímetres, voladissos, planxat i recorreguts conserven els seus propis paràmetres, aplicats sobre les velocitats resultants. Les impressions de calibratge ignoren aquesta opció."
 
+# AI Translated
 msgid ""
 "Volumetric flow of this feature when volumetric speeds are enabled. If expressed as a percentage, it is calculated on the filament's \"Max volumetric speed\".\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Cabal volumètric d'aquest tipus de línia quan les velocitats volumètriques estan activades. Si s'expressa en percentatge, es calcula sobre la «Velocitat volumètrica màxima» del filament.\n"
+"\n"
+"La velocitat resultant està limitada per la «Velocitat volumètrica màxima» del filament."
 
+# AI Translated
 msgid ""
 "Volumetric flow of this feature when volumetric speeds are enabled. If expressed as a percentage, it is calculated on the filament's \"Max volumetric speed\".\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and, on outer walls, \"Max external volumetric speed\"."
 msgstr ""
+"Cabal volumètric d'aquest tipus de línia quan les velocitats volumètriques estan activades. Si s'expressa en percentatge, es calcula sobre la «Velocitat volumètrica màxima» del filament.\n"
+"\n"
+"La velocitat resultant està limitada per la «Velocitat volumètrica màxima» del filament i, als perímetres exteriors, per la «Velocitat volumètrica externa màxima»."
 
+# AI Translated
 msgid ""
 "Volumetric flow of this feature when volumetric speeds are enabled. If expressed as a percentage, it is calculated on the filament's \"Max volumetric speed\".\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and \"Max external volumetric speed\"."
 msgstr ""
+"Cabal volumètric d'aquest tipus de línia quan les velocitats volumètriques estan activades. Si s'expressa en percentatge, es calcula sobre la «Velocitat volumètrica màxima» del filament.\n"
+"\n"
+"La velocitat resultant està limitada per la «Velocitat volumètrica màxima» del filament i la «Velocitat volumètrica externa màxima»."
 
+# AI Translated
 msgid ""
 "Volumetric flow of this feature when volumetric speeds are enabled. If expressed as a percentage, it is calculated on the filament's \"Max volumetric speed\".\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and, unless the surface is ironed, \"Max external volumetric speed\"."
 msgstr ""
+"Cabal volumètric d'aquest tipus de línia quan les velocitats volumètriques estan activades. Si s'expressa en percentatge, es calcula sobre la «Velocitat volumètrica màxima» del filament.\n"
+"\n"
+"La velocitat resultant està limitada per la «Velocitat volumètrica màxima» del filament i, tret que la superfície es planxi, per la «Velocitat volumètrica externa màxima»."
 
+# AI Translated
 msgid "First layer volumetric speed"
-msgstr ""
+msgstr "Velocitat volumètrica de la capa inicial"
 
+# AI Translated
 msgid "mm³/s or %"
-msgstr ""
+msgstr "mm³/s o %"
 
 msgid "First layer infill"
 msgstr "Farciment de la capa inicial"
 
+# AI Translated
 msgid "First layer infill volumetric speed"
-msgstr ""
+msgstr "Velocitat volumètrica del farciment de la capa inicial"
 
 # AI Translated
 msgid "Outer wall volumetric speed"
 msgstr "Velocitat volumètrica del perímetre exterior"
 
+# AI Translated
 msgid "Inner wall volumetric speed"
-msgstr ""
+msgstr "Velocitat volumètrica del perímetre interior"
 
+# AI Translated
 msgid "Sparse infill volumetric speed"
-msgstr ""
+msgstr "Velocitat volumètrica del farciment poc dens"
 
+# AI Translated
 msgid "Internal solid infill volumetric speed"
-msgstr ""
+msgstr "Velocitat volumètrica del farciment sòlid intern"
 
+# AI Translated
 msgid "Top surface volumetric speed"
-msgstr ""
+msgstr "Velocitat volumètrica de la superfície superior"
 
+# AI Translated
 msgid "Gap infill volumetric speed"
-msgstr ""
+msgstr "Velocitat volumètrica de l'ompliment de buits"
 
+# AI Translated
 msgid "Support volumetric speed"
-msgstr ""
+msgstr "Velocitat volumètrica del suport"
 
+# AI Translated
 msgid "Support interface volumetric speed"
-msgstr ""
+msgstr "Velocitat volumètrica de la interfície de suport"
 
+# AI Translated
 msgid "External bridge volumetric speed"
-msgstr ""
+msgstr "Velocitat volumètrica dels ponts externs"
 
+# AI Translated
 msgid "Internal bridge volumetric speed"
-msgstr ""
+msgstr "Velocitat volumètrica dels ponts interns"
 
 msgid "Walls printing order"
 msgstr "Ordre d'impressió de perímetres"
@@ -21988,14 +22150,19 @@ msgstr "Velocitat volumètrica durant la purga del filament. 0 indica la velocit
 msgid "This setting is the volume of filament that can be melted and extruded per second. Printing speed is limited by max volumetric speed, in case of too high and unreasonable speed setting. This value cannot be zero."
 msgstr "Aquest ajustament representa la quantitat de volum de filament que es pot fondre i extruir per segon. La velocitat d'impressió està limitada per la velocitat volumètrica màxima, en cas de configuració de velocitat massa alta i poc raonable. No pot ser zero"
 
+# AI Translated
 msgid "Max external volumetric speed"
-msgstr ""
+msgstr "Velocitat volumètrica externa màxima"
 
+# AI Translated
 msgid ""
 "Lower volumetric speed limit for the visible external features: outer walls, external bridges and overhang walls, and top surfaces that are not ironed. It applies on top of the max volumetric speed. 0 means no extra limit.\n"
 "\n"
 "Set it to the highest flow at which this material still prints glossy, to keep the surface finish while the rest of the print runs at the max volumetric speed."
 msgstr ""
+"Límit de velocitat volumètrica més baix per als tipus de línia exteriors visibles: perímetres exteriors, ponts externs i perímetres en voladís, i superfícies superiors que no es planxen. S'aplica a més de la velocitat volumètrica màxima. 0 vol dir sense límit addicional.\n"
+"\n"
+"Definiu-lo al cabal més alt al qual aquest material encara s'imprimeix brillant, per conservar l'acabat de la superfície mentre la resta de la impressió va a la velocitat volumètrica màxima."
 
 msgid "Filament load time"
 msgstr "Temps de càrrega del filament"
@@ -22331,11 +22498,13 @@ msgstr "Preu del filament. Només per a estadístiques"
 msgid "money/kg"
 msgstr "diners/kg"
 
+# AI Translated
 msgid "Filament left on spool"
-msgstr ""
+msgstr "Filament restant a la bobina"
 
+# AI Translated
 msgid "Weight of filament still on the spool. After slicing, APslicer warns you if the print needs more. 0 = unknown."
-msgstr ""
+msgstr "Pes del filament que queda a la bobina. Després del laminat, APslicer us avisa si la impressió en necessita més. 0 = desconegut."
 
 msgid "Vendor of filament. For show only."
 msgstr "Fabricant del filament. Només per a mostrar"
@@ -22410,21 +22579,29 @@ msgstr "Farciment multilínia"
 msgid "Using multiple lines for the infill pattern, if supported by infill pattern."
 msgstr "Ús de múltiples línies per al patró de farciment, si el patró de farciment ho admet."
 
+# AI Translated
 msgid "Sparse infill strategy"
-msgstr ""
+msgstr "Estratègia de farciment poc dens"
 
+# AI Translated
 msgid ""
 "How the lines of the Grid, Triangles, Tri-hexagon, Cubic, Quarter Cubic, Adaptive Cubic and Support Cubic patterns meet.\n"
 " - Default: crossing with a single line, non-crossing with multiline infill.\n"
 " - Crossing: the lines run straight across each other. With multiline infill, the lines of two walls overlap where they cross.\n"
 " - Non-crossing: the lines turn back where they meet instead of crossing, so the walls touch without overlapping."
 msgstr ""
+"Com es troben les línies dels patrons Graella, Triangles, Tri-hexàgon, Cúbic, Quart cúbic, Cúbic adaptatiu i Suport Cúbic.\n"
+" - Per defecte: amb encreuaments amb una sola línia, sense encreuaments amb farciment multilínia.\n"
+" - Amb encreuaments: les línies es creuen en línia recta. Amb farciment multilínia, les línies de dos perímetres se superposen on es creuen.\n"
+" - Sense encreuaments: les línies giren on es troben en lloc de creuar-se, de manera que els perímetres es toquen sense superposar-se."
 
+# AI Translated
 msgid "Crossing"
-msgstr ""
+msgstr "Amb encreuaments"
 
+# AI Translated
 msgid "Non-crossing"
-msgstr ""
+msgstr "Sense encreuaments"
 
 # AI Translated
 msgid "Adaptive density (experimental)"
@@ -22668,17 +22845,25 @@ msgstr "Alçada de la capa inicial"
 msgid "Height of the first layer. Making the first layer height thicker can improve build plate adhesion."
 msgstr "Alçada de la capa inicial. Fer que l'alçada inicial de la capa sigui lleugerament més gruixuda pot millorar l'adherència de la placa d'impressió"
 
+# AI Translated
 msgid ""
 "This is the speed for the walls and brim of the first layer.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and, on outer walls, \"Max external volumetric speed\"."
 msgstr ""
+"És la velocitat dels perímetres i de la vora d'adherència de la capa inicial.\n"
+"\n"
+"La velocitat resultant està limitada per la «Velocitat volumètrica màxima» del filament i, als perímetres exteriors, per la «Velocitat volumètrica externa màxima»."
 
+# AI Translated
 msgid ""
 "This is the speed for the first layer except for walls and brim, such as infill, gap fill and support.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"És la velocitat de la capa inicial excepte els perímetres i la vora d'adherència, com el farciment, l'ompliment de buits i els suports.\n"
+"\n"
+"La velocitat resultant està limitada per la «Velocitat volumètrica màxima» del filament."
 
 msgid "First layer travel speed"
 msgstr "Velocitat de desplaçament de la capa inicial"
@@ -22958,11 +23143,15 @@ msgstr "Capes i Perímetres"
 msgid "Don't print gap fill with a length is smaller than the threshold specified (in mm). This setting applies to top, bottom and solid infill and, if using the classic perimeter generator, to wall gap fill."
 msgstr "No imprimir l'ompliment de buits amb una longitud inferior al llindar especificat (en mm). Aquesta configuració s'aplica a l'ompliment superior, inferior i sòlid i, si s'utilitza el generador perimetral clàssic, a l'ompliment de buits de paret."
 
+# AI Translated
 msgid ""
 "This is the speed for gap infill. Gaps usually have irregular line width and should be printed more slowly.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"És la velocitat de l'ompliment de buits. Els buits solen tenir una amplada de línia irregular i s'han d'imprimir més lentament.\n"
+"\n"
+"La velocitat resultant està limitada per la «Velocitat volumètrica màxima» del filament."
 
 msgid "Precise Z height"
 msgstr "Alçada Z precisa"
@@ -23486,11 +23675,15 @@ msgstr "Farciment superposat a paret superior/inferior\""
 msgid "Top solid infill area is enlarged slightly to overlap with wall for better bonding and to minimize the appearance of pinholes where the top infill meets the walls. A value of 25-30% is a good starting point, minimizing the appearance of pinholes. The percentage value is relative to the inner wall line width."
 msgstr "L'àrea de farciment sòlid superior s'amplia lleugerament per superposar-se a la paret per a una millor unió i per minimitzar l'aparició de forats on el farciment superior es troba amb les parets. Un valor de 25-30% és un bon punt de partida, minimitzant l'aparició de forats. El valor percentual és relatiu a l'amplada de línia del perímetre interior."
 
+# AI Translated
 msgid ""
 "This is the speed for internal sparse infill.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"És la velocitat del farciment poc dens intern.\n"
+"\n"
+"La velocitat resultant està limitada per la «Velocitat volumètrica màxima» del filament."
 
 msgid "Inherits profile"
 msgstr "Hereta el perfil"
@@ -23586,11 +23779,15 @@ msgstr "La distància entre les línies de planxa"
 msgid "The distance to keep from the edges. A value of 0 sets this to half of the nozzle diameter."
 msgstr "La distància a mantenir des de les vores. Un valor de 0 l'estableix a la meitat del diàmetre del broquet"
 
+# AI Translated
 msgid ""
 "This is the print speed for ironing lines.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"És la velocitat d'impressió de les línies de planxat.\n"
+"\n"
+"La velocitat resultant està limitada per la «Velocitat volumètrica màxima» del filament."
 
 msgid "Ironing angle offset"
 msgstr "Desplaçament d'angle del planxat"
@@ -24218,11 +24415,15 @@ msgstr ""
 msgid "Line width of inner wall. If expressed as a %, it will be computed over the nozzle diameter."
 msgstr "Amplada de línia del perímetre interior. Si s'expressa en %, es calcularà sobre el diàmetre del broquet."
 
+# AI Translated
 msgid ""
 "This is the speed for inner walls.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"És la velocitat dels perímetres interiors.\n"
+"\n"
+"La velocitat resultant està limitada per la «Velocitat volumètrica màxima» del filament."
 
 msgid "This is the number of walls per layer."
 msgstr "Nombre de perímetres de cada capa"
@@ -24714,14 +24915,19 @@ msgstr ""
 "\n"
 "Això és útil quan s'imprimeix amb l'ordre d'impressió de paret exterior/interior o interior/exterior/interior, ja que en aquests modes és més probable que s'imprimeixi un perímetre extern immediatament després d'un moviment de retirada."
 
+# AI Translated
 msgid "Retract after outer wall"
-msgstr ""
+msgstr "Retreure després del perímetre exterior"
 
+# AI Translated
 msgid ""
 "Always retract when the nozzle leaves an outer wall, even if the travel is shorter than the travel distance threshold.\n"
 "\n"
 "Without a retraction, a very short travel, for example to gap infill inside a thin wall, can drag the end of the outer wall inward and leave a visible dent at the seam."
 msgstr ""
+"Retreure sempre que el broquet surt d'un perímetre exterior, encara que el desplaçament sigui més curt que el llindar de distància de desplaçament.\n"
+"\n"
+"Sense retracció, un desplaçament molt curt, per exemple cap a un ompliment de buits dins d'un perímetre prim, pot arrossegar el final del perímetre exterior cap a dins i deixar una marca visible a la costura."
 
 msgid "Wipe speed"
 msgstr "Velocitat de neteja"
@@ -24837,14 +25043,19 @@ msgstr ""
 msgid "Line width of internal solid infill. If expressed as a %, it will be computed over the nozzle diameter."
 msgstr "Amplada de línia de farciment sòlid intern. Si s'expressa en %, es calcularà sobre el diàmetre del broquet."
 
+# AI Translated
 msgid ""
 "This is the speed for internal solid infill, not including the top or bottom surface.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"És la velocitat del farciment sòlid intern, sense incloure les superfícies superior i inferior.\n"
+"\n"
+"La velocitat resultant està limitada per la «Velocitat volumètrica màxima» del filament."
 
+# AI Translated
 msgid "This enables spiraling, which smooths out the Z moves of the outer contour and turns a solid model into a single walled print with solid bottom layers. The final generated model has no seam. Global Spiral vase overrides height-range spiral modifiers."
-msgstr ""
+msgstr "Activa l'espiral, que suavitza els moviments en Z del contorn exterior i converteix un model sòlid en una impressió d'un sol perímetre amb capes inferiors sòlides. El model final generat no té costura. El Gerro en Espiral global té prioritat sobre els modificadors d'espiral per rang d'alçada."
 
 msgid ""
 "If smooth or traditional mode is selected, a timelapse video will be generated for each print. After each layer is printed, a snapshot is taken with the chamber camera. All of these snapshots are composed into a timelapse video when printing completes.\n"
@@ -24942,11 +25153,13 @@ msgstr "Eines per pòrtic"
 msgid "Number of independent toolheads per gantry along X. 2 for IDEX-style."
 msgstr "Nombre de capçals independents per pòrtic al llarg de X. 2 per a l'estil IDEX."
 
+# AI Translated
 msgid "Tool 1 Position"
-msgstr ""
+msgstr "Posició de l'eina 1"
 
+# AI Translated
 msgid "Physical position on the bed where tool T1 is located. Determines how tool indices map to bed zones. For single-gantry setups (IDEX) only left/right matters; for dual-gantry setups (IQEX) all four corners are selectable (front = lower Y / near the operator, rear = higher Y / back of machine)."
-msgstr ""
+msgstr "Posició física al llit on es troba l'eina T1. Determina com s'assignen els índexs d'eina a les zones del llit. En configuracions d'un sol pòrtic (IDEX) només importa esquerra/dreta; en les de doble pòrtic (IQEX) es poden triar les quatre cantonades (davant = Y menor / a prop de l'operador, darrere = Y major / part posterior de la màquina)."
 
 # AI Translated
 msgid "Nozzle Clearance X"
@@ -25332,11 +25545,15 @@ msgstr "Espai entre línies de la interfície inferior"
 msgid "This is the spacing of bottom interface lines. 0 means solid interface."
 msgstr "Espaiat de les línies inferiors de la interfície. Zero significa interfície sòlida"
 
+# AI Translated
 msgid ""
 "This is the speed for support interfaces.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"És la velocitat de les interfícies de suport.\n"
+"\n"
+"La velocitat resultant està limitada per la «Velocitat volumètrica màxima» del filament."
 
 msgid "Base pattern"
 msgstr "Patró de la base"
@@ -25381,11 +25598,15 @@ msgstr "Expansió de Suport Normal"
 msgid "Expand (+) or shrink (-) the horizontal span of normal support."
 msgstr "Augmentar ( + ) o disminuir ( - ) l'expansió horitzontal dels suports normals"
 
+# AI Translated
 msgid ""
 "This is the speed for support.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"És la velocitat del suport.\n"
+"\n"
+"La velocitat resultant està limitada per la «Velocitat volumètrica màxima» del filament."
 
 msgid ""
 "Style and shape of the support.\n"
@@ -25757,11 +25978,15 @@ msgstr "Aquest G-code s'insereix quan canvia el rol d'extrusió del filament act
 msgid "Line width for top surfaces. If expressed as a %, it will be computed over the nozzle diameter."
 msgstr "Amplada de línia per a les superfícies superiors. Si s'expressa en %, es calcularà sobre el diàmetre del broquet."
 
+# AI Translated
 msgid ""
 "This is the speed for solid top surface infill.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and, unless the surface is ironed, \"Max external volumetric speed\"."
 msgstr ""
+"És la velocitat del farciment sòlid de la superfície superior.\n"
+"\n"
+"La velocitat resultant està limitada per la «Velocitat volumètrica màxima» del filament i, tret que la superfície es planxi, per la «Velocitat volumètrica externa màxima»."
 
 msgid "Top shell layers"
 msgstr "Capes sòlides de la carcassa superior"
@@ -26597,44 +26822,58 @@ msgstr "Directori de dades"
 msgid "Load and store settings at the given directory. This is useful for maintaining different profiles or including configurations from a network storage."
 msgstr "Carrega i emmagatzema configuracions al directori donat. Això és útil per mantenir diferents perfils o incloure configuracions des d'un emmagatzematge de xarxa."
 
+# AI Translated
 msgid "Start the MCP server for AI agents on 127.0.0.1 for this run, whatever the preference says."
-msgstr ""
+msgstr "Iniciar el servidor MCP per a agents d'IA a 127.0.0.1 en aquesta execució, digui el que digui la preferència."
 
+# AI Translated
 msgid "MCP server port"
-msgstr ""
+msgstr "Port del servidor MCP"
 
+# AI Translated
 msgid "Start the MCP server for this run on this port, as --mcp does. 0 takes the port from the preference, or 13619."
-msgstr ""
+msgstr "Iniciar el servidor MCP en aquesta execució en aquest port, com fa --mcp. 0 agafa el port de la preferència, o 13619."
 
+# AI Translated
+# Needs human review: Bridge here is a software relay (stdio bridge), not a print Bridge
 msgid "MCP stdio bridge"
-msgstr ""
+msgstr "Pont stdio de MCP"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Act as an MCP server on standard input and output for clients that cannot use HTTP, forwarding to the running OrcaSlicer (started with --mcp when none answers)."
-msgstr "Act as an MCP server on standard input and output for clients that cannot use HTTP, forwarding to the running APslicer (started with --mcp when none answers)."
+msgstr "Actuar com a servidor MCP a l'entrada i sortida estàndard per a clients que no poden utilitzar HTTP, reenviant a l'APslicer en execució (iniciat amb --mcp si no en respon cap)."
 
+# AI Translated
 msgid "Run a replay or script"
-msgstr ""
+msgstr "Executar una reproducció o un script"
 
+# AI Translated
 msgid "Run a replay (.json) or a Python script (.py) once the GUI is ready, then exit: 0 when it passed or finished, 1 when a step failed or the script did not finish, 2 when the file is invalid or cannot be read."
-msgstr ""
+msgstr "Executar una reproducció (.json) o un script de Python (.py) quan la interfície estigui a punt i després sortir: 0 si s'ha superat o ha acabat, 1 si un pas ha fallat o l'script no ha acabat, 2 si el fitxer no és vàlid o no es pot llegir."
 
+# AI Translated
 msgid "Unrestricted Python scripts"
-msgstr ""
+msgstr "Scripts de Python sense restriccions"
 
+# AI Translated
 msgid "Let Python scripts bypass the permission checks for this run, whatever the preference says."
-msgstr ""
+msgstr "Permetre que els scripts de Python se saltin les comprovacions de permisos en aquesta execució, digui el que digui la preferència."
 
+# AI Translated
 msgid "Design tab"
-msgstr ""
+msgstr "Pestanya Disseny"
 
+# AI Translated
 msgid "Show the Design tab and offer its commands for this run, whatever the CAD feature preference says."
-msgstr ""
+msgstr "Mostrar la pestanya Disseny i oferir les seves ordres en aquesta execució, digui el que digui la preferència de la funció CAD."
 
 msgid "Output directory"
 msgstr "Directori de sortida"
 
+# AI Translated
 msgid "This is the output directory for exported files. With --run, it is where the run's files go: a replay's result.json and screenshots, and the files saved without a path."
-msgstr ""
+msgstr "És el directori de sortida dels fitxers exportats. Amb --run, és on van els fitxers de l'execució: el result.json i les captures de pantalla d'una reproducció, i els fitxers desats sense camí."
 
 # AI Translated
 msgid "Export statistics"
@@ -27747,10 +27986,11 @@ msgstr ""
 "Valors possibles:\n"
 "[\"Perimeter\", \"ExternalPerimeter\", \"OverhangPerimeter\", \"InternalInfill\", \"SolidInfill\", \"TopSolidInfill\", \"BottomSurface\", \"BridgeInfill\", \"GapFill\", \"Ironing\", \"Skirt\", \"Brim\", \"SupportMaterial\", \"SupportMaterialInterface\", \"SupportTransition\", \"WipeTower\", \"Mixed\"]"
 
+# AI Translated
 #. TRN %1% is the filament slot number, %2% the variant the printer requires, %3% the variant whose values are published.
 #, boost-format
 msgid "Slot %1%: the printer needs the \"%2%\" variant, which the filament does not define. Publishing the values printed with \"%3%\"."
-msgstr ""
+msgstr "Ranura %1%: la impressora necessita la variant «%2%», que el filament no defineix. Es publiquen els valors impresos amb «%3%»."
 
 msgid "Error in zip archive"
 msgstr "Error amb el fitxer ZIP"
@@ -28784,13 +29024,15 @@ msgstr ""
 "Quan l'opció d'escalat està activada (recomanat), es redimensiona dinàmicament per adaptar-se al diàmetre del broquet actual i a una alçada de capa adequada, cosa que fa que la prova sigui precisa i fàcil de llegir.\n"
 "Desactiveu l'escalat només si voleu imprimir el model de referència exactament tal com és."
 
+# AI Translated
 msgid "Filament: "
-msgstr ""
+msgstr "Filament: "
 
+# AI Translated
 #. TRN %1% is a filament preset name, %2% the number of the extruder that prints it.
 #, boost-format
 msgid "%1% (Extruder %2%)"
-msgstr ""
+msgstr "%1% (extrusor %2%)"
 
 # AI Translated
 msgid "PA Calibration"
@@ -29214,8 +29456,9 @@ msgstr "Time-lapse"
 msgid "Enable IFS"
 msgstr "Activar l'IFS"
 
+# AI Translated
 msgid "Flow calibration"
-msgstr ""
+msgstr "Calibratge de flux"
 
 # AI Translated
 #, c-format, boost-format
@@ -29991,8 +30234,9 @@ msgstr "No s'ha detectat cap sessió vàlida. Voleu continuar amb l'inici de ses
 msgid "Success!"
 msgstr "Èxit!"
 
+# AI Translated
 msgid "Tip: a printer that has just been switched on can take up to a minute to answer. Wait a little and test again. The computer and the printer must be on the same network (box or router); one can be on a cable and the other on Wi-Fi."
-msgstr ""
+msgstr "Consell: una impressora que s'acaba d'engegar pot trigar fins a un minut a respondre. Espereu una mica i torneu a provar. L'ordinador i la impressora han d'estar a la mateixa xarxa (encaminador); un pot estar per cable i l'altre per Wi-Fi."
 
 # AI Translated
 msgid "Generate API Key"
@@ -30009,17 +30253,21 @@ msgstr "S'ha creat la clau API."
 msgid "Are you sure to log out?"
 msgstr "Estàs segur de tancar sessió?"
 
+# AI Translated
 msgid "Wi-Fi IP address"
-msgstr ""
+msgstr "Adreça IP Wi-Fi"
 
+# AI Translated
 msgid "Cable (RJ45) IP address"
-msgstr ""
+msgstr "Adreça IP per cable (RJ45)"
 
+# AI Translated
 msgid "Optional. The address of the printer on its network cable (RJ45). APslicer uses the Wi-Fi address or the cable address, whichever answers, and switches by itself if one stops answering."
-msgstr ""
+msgstr "Opcional. L'adreça de la impressora al cable de xarxa (RJ45). APslicer utilitza l'adreça Wi-Fi o la del cable, la que respongui, i canvia tot sol si una deixa de respondre."
 
+# AI Translated
 msgid "Enter the cable (RJ45) IP address first."
-msgstr ""
+msgstr "Introduïu primer l'adreça IP per cable (RJ45)."
 
 msgid "View print host webui in Device tab"
 msgstr "Veure el host d'impressió webui a la pestanya Dispositiu"
@@ -33311,11 +33559,12 @@ msgstr "Esbós buit — no s'ha confirmat res"
 msgid "Sketch updated"
 msgstr "Esbós actualitzat"
 
+# AI Translated
 #. TRN Design tab status after Confirm on a sketch re-opened for editing. %1% is why the model could
 #. not be rebuilt with the edited sketch, such as a fillet that no longer fits.
 #, boost-format
 msgid "The sketch could not be replaced: %1%"
-msgstr ""
+msgstr "No s'ha pogut substituir l'esbós: %1%"
 
 # AI Translated
 #, c-format
@@ -33452,10 +33701,11 @@ msgstr[1] "%d graus de llibertat"
 msgid "Sketch %d"
 msgstr "Esbós %d"
 
+# AI Translated
 #. TRN %1% is the name of the sketch being edited, as its Feature tree row shows it.
 #, boost-format
 msgid "Editing: %1%   ·   N = look normal to the plane   ·   Confirm or Cancel in the toolbar"
-msgstr ""
+msgstr "Editant: %1%   ·   N = mirar perpendicular al pla   ·   Confirmar o Cancel·lar a la barra d'eines"
 
 # AI Translated
 #, c-format, boost-format
@@ -34149,8 +34399,9 @@ msgstr "Arrossegueu una cantonada per escalar i el centre per moure  ·  Retorn 
 msgid "  ·  Esc goes back to Select"
 msgstr "  ·  Esc torna a Seleccionar"
 
+# AI Translated
 msgid "  ·  click a constraint badge to select it"
-msgstr ""
+msgstr "  ·  feu clic en una insígnia de restricció per seleccionar-la"
 
 # AI Translated
 #, c-format, boost-format
@@ -34595,10 +34846,11 @@ msgstr "Restricció"
 msgid "Constraints (%d)"
 msgstr "Restriccions (%d)"
 
+# AI Translated
 #. TRN Design tab status line. %1% names the selected sketch constraint, e.g. "Horizontal E0·P0 — E0·P1".
 #, boost-format
 msgid "%1% selected — Delete removes it"
-msgstr ""
+msgstr "%1% seleccionat — Supr l'elimina"
 
 # AI Translated
 msgid "Constraint deleted"
@@ -35414,8 +35666,9 @@ msgstr "Canviar el nom…"
 msgid "Select a feature, or a body, to rename it"
 msgstr "Seleccioneu una operació o un cos per canviar-ne el nom"
 
+# AI Translated
 msgid "Give the selected feature, or the selected body, a name you will recognise in its list"
-msgstr ""
+msgstr "Doneu a l'operació o al cos seleccionat un nom que reconegueu a la seva llista"
 
 # AI Translated
 msgctxt "Design"
@@ -35763,145 +36016,180 @@ msgstr "Angle / distància…"
 msgid "Type the angle between two lines, or the distance between the two picks"
 msgstr "Escriviu l'angle entre dues línies o la distància entre els dos elements triats"
 
+# AI Translated
 msgctxt "Design"
 msgid "Describe design"
-msgstr ""
+msgstr "Descriure el disseny"
 
+# AI Translated
 msgctxt "Design"
 msgid "Feature describe"
-msgstr ""
+msgstr "Descriure l'operació"
 
+# AI Translated
 msgctxt "Design"
 msgid "Body describe"
-msgstr ""
+msgstr "Descriure el cos"
 
+# AI Translated
 msgctxt "Design"
 msgid "Body section"
-msgstr ""
+msgstr "Secció del cos"
 
+# AI Translated
 msgctxt "Design"
 msgid "Body compare"
-msgstr ""
+msgstr "Comparar cossos"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch describe"
-msgstr ""
+msgstr "Descriure l'esbós"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch validate"
-msgstr ""
+msgstr "Validar l'esbós"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch list constraints"
-msgstr ""
+msgstr "Llistar les restriccions de l'esbós"
 
+# AI Translated
 msgctxt "Design"
 msgid "Import step"
-msgstr ""
+msgstr "Importar STEP"
 
+# AI Translated
 msgctxt "Design"
 msgid "Import mesh"
-msgstr ""
+msgstr "Importar malla"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch blend curve"
-msgstr ""
+msgstr "Corba d'enllaç de l'esbós"
 
+# AI Translated
 msgctxt "Design"
 msgid "Set variable"
-msgstr ""
+msgstr "Establir la variable"
 
+# AI Translated
 msgctxt "Design"
 msgid "Feature set expression"
-msgstr ""
+msgstr "Establir l'expressió de l'operació"
 
+# AI Translated
 msgctxt "Design"
 msgid "Feature move"
-msgstr ""
+msgstr "Moure l'operació"
 
+# AI Translated
 msgctxt "Design"
 msgid "Feature suppress"
-msgstr ""
+msgstr "Suprimir l'operació"
 
+# AI Translated
 msgctxt "Design"
 msgid "Feature rename"
-msgstr ""
+msgstr "Canviar el nom de l'operació"
 
+# AI Translated
 msgctxt "Design"
 msgid "Body set"
-msgstr ""
+msgstr "Configurar el cos"
 
+# AI Translated
 msgctxt "Design"
 msgid "Commit to plate"
-msgstr ""
+msgstr "Enviar a la placa"
 
+# AI Translated
 msgctxt "Design"
 msgid "New design"
-msgstr ""
+msgstr "Disseny nou"
 
+# AI Translated
 msgctxt "Design"
 msgid "Export step"
-msgstr ""
+msgstr "Exportar STEP"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch finish"
-msgstr ""
+msgstr "Acabar l'esbós"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch cancel"
-msgstr ""
+msgstr "Cancel·lar l'esbós"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch edit"
-msgstr ""
+msgstr "Editar l'esbós"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch draw"
-msgstr ""
+msgstr "Dibuixar a l'esbós"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch select"
-msgstr ""
+msgstr "Seleccionar a l'esbós"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch repair"
-msgstr ""
+msgstr "Reparar l'esbós"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch set value"
-msgstr ""
+msgstr "Establir un valor de l'esbós"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch transform"
-msgstr ""
+msgstr "Transformar l'esbós"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch pattern"
-msgstr ""
+msgstr "Matriu de l'esbós"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch delete constraint"
-msgstr ""
+msgstr "Suprimir una restricció de l'esbós"
 
+# AI Translated
 msgctxt "Design"
 msgid "Align types"
-msgstr ""
+msgstr "Tipus d'alineació"
 
+# AI Translated
 msgctxt "Design"
 msgid "Select geometry"
-msgstr ""
+msgstr "Seleccionar geometria"
 
+# AI Translated
 msgctxt "Design"
 msgid "Confirm tool"
-msgstr ""
+msgstr "Confirmar l'eina"
 
+# AI Translated
 msgctxt "Design"
 msgid "Cancel tool"
-msgstr ""
+msgstr "Cancel·lar l'eina"
 
+# AI Translated
 msgctxt "Design"
 msgid "Place body"
-msgstr ""
+msgstr "Col·locar el cos"
 
 # AI Translated
 msgid "Type the text to insert"
@@ -36339,8 +36627,9 @@ msgstr "necessita una cara cilíndrica a tots dos extrems — el connector %1% �
 msgid "needs a cylindrical face at both ends — connector %1% is on a curved face"
 msgstr "necessita una cara cilíndrica a tots dos extrems — el connector %1% és en una cara corba"
 
+# AI Translated
 msgid "A picked face or edge is no longer on the model — pick it again"
-msgstr ""
+msgstr "Una cara o aresta triada ja no és al model: torneu-la a triar"
 
 # AI Translated
 msgid "An angled plane needs an edge to tilt about — pick Edge A"
@@ -37034,8 +37323,9 @@ msgstr "Recomanacions del mode estàndard"
 msgid "Target Color"
 msgstr "Color objectiu"
 
+# AI Translated
 msgid "Matching Color"
-msgstr ""
+msgstr "Color coincident"
 
 # AI Translated
 msgid "Select Color Decomposition"
@@ -37162,12 +37452,14 @@ msgstr "Final del gradient"
 msgid "Gradient color"
 msgstr "Color del gradient"
 
+# AI Translated
 #. TRN: Co-extruded filament has two or more solid colors side by side along its length (e.g. dual color silk).
 msgid "Add co-extruded color"
-msgstr ""
+msgstr "Afegir un color coextrudit"
 
+# AI Translated
 msgid "Co-extruded color"
-msgstr ""
+msgstr "Color coextrudit"
 
 # AI Translated
 msgid "Add color"
@@ -40449,15 +40741,17 @@ msgstr "Feu clic per editar la proporció"
 msgid "Effect Preview"
 msgstr "Previsualització de l'efecte"
 
+# AI Translated
 msgid "Mixed Materials"
-msgstr ""
+msgstr "Materials mixtos"
 
 # AI Translated
 msgid "Remove the third material"
 msgstr "Eliminar el tercer material"
 
+# AI Translated
 msgid "Add material"
-msgstr ""
+msgstr "Afegir material"
 
 # AI Translated
 msgid "Gradient Effect"
@@ -40467,8 +40761,9 @@ msgstr "Efecte de degradat"
 msgid "Enable per-part gradient effect"
 msgstr "Activar l'efecte de degradat per peça"
 
+# AI Translated
 msgid "Recommendations"
-msgstr ""
+msgstr "Recomanacions"
 
 # AI Translated
 msgid "-- Select --"
@@ -40965,44 +41260,56 @@ msgctxt "Permission category"
 msgid "Events"
 msgstr "Esdeveniments"
 
+# AI Translated
 msgid "Enter an absolute path on this computer. Add /* at the end to include the folder and everything below it; no other wildcard is accepted. A read/write grant can create files through open(), but does not cover create or delete events such as os.mkdir and os.remove."
-msgstr ""
+msgstr "Introduïu un camí absolut en aquest ordinador. Afegiu /* al final per incloure la carpeta i tot el que conté; no s'accepta cap altre comodí. Un permís de lectura/escriptura pot crear fitxers mitjançant open(), però no cobreix esdeveniments de creació o supressió com os.mkdir i os.remove."
 
+# AI Translated
 msgctxt "Permission access"
 msgid "Create"
-msgstr ""
+msgstr "Creació"
 
+# AI Translated
 msgctxt "Permission access"
 msgid "Delete"
-msgstr ""
+msgstr "Supressió"
 
+# AI Translated
 msgid "File system: Create"
-msgstr ""
+msgstr "Sistema de fitxers: Creació"
 
+# AI Translated
 msgid "File system: Delete"
-msgstr ""
+msgstr "Sistema de fitxers: Supressió"
 
+# AI Translated
 msgid "Choose none, selected folders, or all folders. Enter an absolute folder path to allow operations directly inside it, or add /* to include all nested folders. No other wildcard is accepted. Delete access allows deleting files and folders inside the granted scope; deleting the granted folder itself requires access to its parent. Some folders are allowed automatically, while protected paths remain blocked. Other operations may require approval. A background operation needing approval is denied first; after approval, a retry may succeed."
-msgstr ""
+msgstr "Trieu cap, les carpetes seleccionades o totes les carpetes. Introduïu un camí de carpeta absolut per permetre operacions directament dins seu, o afegiu /* per incloure totes les subcarpetes. No s'accepta cap altre comodí. El permís de supressió permet suprimir fitxers i carpetes dins de l'àmbit concedit; suprimir la mateixa carpeta concedida requereix accés a la carpeta superior. Algunes carpetes es permeten automàticament, mentre que els camins protegits continuen bloquejats. Altres operacions poden requerir aprovació. Una operació en segon pla que necessita aprovació es denega primer; després de l'aprovació, un nou intent pot funcionar."
 
+# AI Translated
 msgctxt "Permission access"
 msgid "None"
-msgstr ""
+msgstr "Cap"
 
+# AI Translated
 msgid "Selected folders"
-msgstr ""
+msgstr "Carpetes seleccionades"
 
+# AI Translated
 msgid "All folders"
-msgstr ""
+msgstr "Totes les carpetes"
 
+# AI Translated
 msgid "Absolute folder path"
-msgstr ""
+msgstr "Camí de carpeta absolut"
 
+# AI Translated
 msgid "Add a folder to save selected-folder access. No selected folders are saved until you add one."
-msgstr ""
+msgstr "Afegiu una carpeta per desar l'accés a carpetes seleccionades. No es desa cap carpeta seleccionada fins que n'afegiu una."
 
+# AI Translated
 msgid "The wildcard is ignored when combined with folder paths. Remove it or choose all folders."
-msgstr ""
+msgstr "El comodí s'ignora quan es combina amb camins de carpeta. Traieu-lo o trieu totes les carpetes."
 
 # AI Translated
 msgid "C:\\path\\to\\directory\\*"
@@ -41016,11 +41323,13 @@ msgstr "/path/to/directory/*"
 msgid "Enter a full http:// or https:// URL; only its scheme and host are saved, so the grant covers every port, path, and query on that host. A network socket grant also accepts a bare host name or IP address, with or without a port, and covers every port on that host. Other schemes are not accepted. Grants in either list are checked for HTTP and socket access."
 msgstr "Introduïu un URL complet http:// o https://; només se'n desen l'esquema i l'amfitrió, de manera que el permís cobreix tots els ports, camins i consultes d'aquest amfitrió. Un permís de socket de xarxa també accepta un nom d'amfitrió o una adreça IP sols, amb port o sense, i cobreix tots els ports d'aquest amfitrió. No s'accepten altres esquemes. Els permisos de qualsevol de les dues llistes es comproven per a l'accés HTTP i de sockets."
 
+# AI Translated
 msgid "Executable grants cover all arguments. CommandLine: entries cover only the exact command line."
-msgstr ""
+msgstr "Els permisos d'executable cobreixen tots els arguments. Les entrades CommandLine: només cobreixen la línia d'ordres exacta."
 
+# AI Translated
 msgid "Executable or command name"
-msgstr ""
+msgstr "Nom de l'executable o de l'ordre"
 
 # AI Translated
 msgid "Allow this plugin to create threads."
@@ -41030,8 +41339,10 @@ msgstr "Permet a aquest connector crear fils d'execució."
 msgid "OrcaSlicer tools"
 msgstr "APslicer tools"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Allow this plugin to call OrcaSlicer's tools, as AI agents do: change your project, presets and files, run post-processing scripts, and answer dialogs, permission requests included."
-msgstr "Allow this plugin to call APslicer's tools, as AI agents do: change your project, presets and files, run post-processing scripts, and answer dialogs, permission requests included."
+msgstr "Permetre que aquest connector cridi les eines d'APslicer, com fan els agents d'IA: canviar el vostre projecte, perfils i fitxers, executar scripts de postprocessament i respondre quadres de diàleg, incloses les sol·licituds de permís."
 
 # AI Translated
 msgid "Enter a category and event separated by a colon, such as Socket:socket.__new__."
@@ -41141,20 +41452,23 @@ msgstr "Afegir"
 msgid "Add value to %s"
 msgstr "Afegir un valor a %s"
 
+# AI Translated
 #. TRN %s is the original permission value that was removed outside this dialog.
 #, c-format, boost-format
 msgid "The original value is no longer granted: %s. Add the edited value or discard it."
-msgstr ""
+msgstr "El valor original ja no està permès: %s. Afegiu el valor editat o descarteu-lo."
 
+# AI Translated
 #. TRN %s is the original permission value before the user's unsaved edit.
 #, c-format, boost-format
 msgid "Unsaved edit of: %s"
-msgstr ""
+msgstr "Edició sense desar de: %s"
 
+# AI Translated
 #. TRN %s is the original permission value whose unsaved edit will be discarded.
 #, c-format, boost-format
 msgid "Discard edit of %s"
-msgstr ""
+msgstr "Descartar l'edició de %s"
 
 # AI Translated
 msgctxt "Permission value"
@@ -41275,6 +41589,8 @@ msgstr "Connectors que falten"
 msgid "Refreshing plugins data"
 msgstr "Actualitzant les dades dels connectors"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #, c-format, boost-format
 msgid ""
 "Enable full access for \"%s\"?\n"
@@ -41283,29 +41599,37 @@ msgid ""
 "\n"
 "Only enable this for a plugin you trust."
 msgstr ""
-"Enable full access for \"%s\"?\n"
+"Voleu activar l'accés complet per a \"%s\"?\n"
 "\n"
-"Full access turns off permission auditing for this plugin: its file system, network, process, thread, event and APslicer tools permissions are no longer checked. The plugin can read and write most files your user account can access, including startup scripts, SSH keys and a writable APslicer installation. Modifying startup or application files can let code run outside these checks. Direct Python access to APslicer's configuration, secret, certificate and install-state paths stays blocked, but subprocesses are not restricted. Full access is not a sandbox.\n"
+"L'accés complet desactiva l'auditoria de permisos d'aquest connector: ja no es comproven els seus permisos de sistema de fitxers, xarxa, processos, fils d'execució, esdeveniments i eines d'APslicer. El connector pot llegir i escriure la majoria dels fitxers als quals accedeix el vostre compte d'usuari, inclosos scripts d'inici, claus SSH i una instal·lació d'APslicer amb permís d'escriptura. Modificar fitxers d'inici o de l'aplicació pot permetre que s'executi codi fora d'aquestes comprovacions. L'accés directe des de Python als camins de configuració, secrets, certificats i estat d'instal·lació d'APslicer continua bloquejat, però els subprocessos no estan restringits. L'accés complet no és un entorn aïllat.\n"
 "\n"
-"Only enable this for a plugin you trust."
+"Activeu-lo només per a un connector de confiança."
 
 # AI Translated
 msgid "Invalid permission save request."
 msgstr "La sol·licitud per desar els permisos no és vàlida."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Allow \"%s\" to delete entries in all folders?\n"
 "\n"
 "This includes deleting existing files and folders accessible to your account. Protected paths remain blocked. Only allow this for a plugin you trust."
 msgstr ""
+"Voleu permetre que \"%s\" suprimeixi elements a totes les carpetes?\n"
+"\n"
+"Això inclou suprimir fitxers i carpetes existents accessibles al vostre compte. Els camins protegits continuen bloquejats. Permeteu-ho només per a un connector de confiança."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Allow \"%s\" to create entries in all folders?\n"
 "\n"
 "This includes creating files and folders accessible to your account. Protected paths remain blocked. Only allow this for a plugin you trust."
 msgstr ""
+"Voleu permetre que \"%s\" creï elements a totes les carpetes?\n"
+"\n"
+"Això inclou crear fitxers i carpetes accessibles al vostre compte. Els camins protegits continuen bloquejats. Permeteu-ho només per a un connector de confiança."
 
 # AI Translated
 msgid "Failed to save permissions."
@@ -41316,19 +41640,27 @@ msgstr "No s'han pogut desar els permisos."
 msgid "Cannot save \"%1%\": %2%"
 msgstr "No es pot desar \"%1%\": %2%"
 
+# AI Translated
 #, boost-format
 msgid ""
 "Allow \"%1%\" to delete entries throughout \"%2%\"?\n"
 "\n"
 "This covers the entire filesystem, drive, or network share named by this path, including existing files and folders in nested folders. Protected paths remain blocked. Only allow this for a plugin you trust."
 msgstr ""
+"Voleu permetre que \"%1%\" suprimeixi elements a tot \"%2%\"?\n"
+"\n"
+"Això cobreix tot el sistema de fitxers, unitat o recurs compartit de xarxa que indica aquest camí, inclosos els fitxers i carpetes existents a les subcarpetes. Els camins protegits continuen bloquejats. Permeteu-ho només per a un connector de confiança."
 
+# AI Translated
 #, boost-format
 msgid ""
 "Allow \"%1%\" to create entries throughout \"%2%\"?\n"
 "\n"
 "This covers the entire filesystem, drive, or network share named by this path, including nested folders. Protected paths remain blocked. Only allow this for a plugin you trust."
 msgstr ""
+"Voleu permetre que \"%1%\" creï elements a tot \"%2%\"?\n"
+"\n"
+"Això cobreix tot el sistema de fitxers, unitat o recurs compartit de xarxa que indica aquest camí, incloses les subcarpetes. Els camins protegits continuen bloquejats. Permeteu-ho només per a un connector de confiança."
 
 # AI Translated
 #, c-format, boost-format
@@ -41483,20 +41815,25 @@ msgstr "Connexió de la impressora"
 msgid "Please set up your printer connection to view the device."
 msgstr "Configureu la connexió de la impressora per veure el dispositiu."
 
+# AI Translated
 msgid "In the Prepare tab, click the Wi-Fi icon next to your printer."
-msgstr ""
+msgstr "A la pestanya Preparació, feu clic a la icona de Wi-Fi al costat de la vostra impressora."
 
+# AI Translated
 msgid "Enter the printer's IP address: Wi-Fi, cable (RJ45), or both. APslicer uses whichever answers."
-msgstr ""
+msgstr "Introduïu l'adreça IP de la impressora: Wi-Fi, cable (RJ45) o totes dues. APslicer utilitza la que respongui."
 
+# AI Translated
 msgid "The IP address is shown on the printer's screen, in its network or Wi-Fi settings."
-msgstr ""
+msgstr "L'adreça IP apareix a la pantalla de la impressora, a la configuració de xarxa o de Wi-Fi."
 
+# AI Translated
 msgid "Click OK: this Device tab then shows your printer."
-msgstr ""
+msgstr "Feu clic a D'acord: aquesta pestanya Dispositiu mostrarà llavors la vostra impressora."
 
+# AI Translated
 msgid "A printer that has just been switched on can take up to a minute to answer: wait a little, then click Refresh."
-msgstr ""
+msgstr "Una impressora que s'acaba d'engegar pot trigar fins a un minut a respondre: espereu una mica i feu clic a Actualitzar."
 
 msgid "No model information"
 msgstr "No hi ha informació del model"
@@ -41769,67 +42106,83 @@ msgstr "No s'ha pogut llegir el fitxer de textura."
 msgid "Projection frame - drag over the model, then Apply"
 msgstr "Marc de projecció - arrossegueu-lo sobre el model i després Aplicar"
 
+# AI Translated
 msgid "Separator"
-msgstr ""
+msgstr "Separador"
 
+# AI Translated
 msgid "Auto orient"
-msgstr ""
+msgstr "Orientació automàtica"
 
+# AI Translated
 msgid "Group name"
-msgstr ""
+msgstr "Nom del grup"
 
+# AI Translated
 msgid "Customize Toolbar"
-msgstr ""
+msgstr "Personalitzar la barra d'eines"
 
+# AI Translated
 msgid "Uncheck an icon to hide it. Select a row and move it to change the order."
-msgstr ""
+msgstr "Desmarqueu una icona per amagar-la. Seleccioneu una fila i moveu-la per canviar l'ordre."
 
+# AI Translated
 msgid "Object tools"
-msgstr ""
+msgstr "Eines d'objecte"
 
+# AI Translated
 msgid "Reset to default"
-msgstr ""
+msgstr "Restablir els valors predeterminats"
 
+# AI Translated
 msgctxt "Move a row"
 msgid "Up"
-msgstr ""
+msgstr "Amunt"
 
+# AI Translated
 msgctxt "Move a row"
 msgid "Down"
-msgstr ""
+msgstr "Avall"
 
+# AI Translated
 msgctxt "Verb"
 msgid "Group"
-msgstr ""
+msgstr "Agrupar"
 
+# AI Translated
 msgid "Ungroup"
-msgstr ""
+msgstr "Desagrupar"
 
+# AI Translated
 #. TRN Tooltip of the Move up button in the Customize Toolbar dialog. %1% is a key chord such as "Alt+Arrow Up".
 #. TRN Tooltip of a row's arrow in the Customize Toolbar dialog. %1% is a key chord such as "Alt+Arrow Up".
 #, boost-format
 msgid "Move up (%1%)"
-msgstr ""
+msgstr "Moure amunt (%1%)"
 
+# AI Translated
 #. TRN Tooltip of the Move down button in the Customize Toolbar dialog. %1% is a key chord such as "Alt+Arrow Down".
 #. TRN Tooltip of a row's arrow in the Customize Toolbar dialog. %1% is a key chord such as "Alt+Arrow Down".
 #, boost-format
 msgid "Move down (%1%)"
-msgstr ""
+msgstr "Moure avall (%1%)"
 
+# AI Translated
 #. TRN Tooltip of the "Group" button. %1% and %2% are key names such as "Ctrl" and "Shift".
 #, boost-format
 msgid "%1%+click or %2%+click icons of one list to select several, then group them under one toolbar button."
-msgstr ""
+msgstr "%1%+clic o %2%+clic en icones d'una mateixa llista per seleccionar-ne diverses i agrupar-les sota un sol botó de la barra d'eines."
 
+# AI Translated
 #. TRN Default name of a new toolbar group in the Customize Toolbar dialog. %1% is a number.
 #, boost-format
 msgid "Group %1%"
-msgstr ""
+msgstr "Grup %1%"
 
+# AI Translated
 #. TRN Shown next to a toolbar icon the current printer or selection leaves off the toolbar.
 msgid "(not on the toolbar right now)"
-msgstr ""
+msgstr "(ara no és a la barra d'eines)"
 
 # AI Translated
 msgid "Moving island  |  release to drop, Esc to cancel"
@@ -42222,19 +42575,27 @@ msgstr "No tornis a mostrar aquest consell"
 msgid "Tip: You can review and change this plugin's saved permissions in the Plugins dialog, on the Permissions tab."
 msgstr "Consell: podeu revisar i canviar els permisos desats d'aquest connector al quadre de diàleg de Connectors, a la pestanya Permisos."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to create files anywhere on this computer.\n"
 "\n"
 "Paths the host denies stay blocked."
 msgstr ""
+"El connector \"%s\" sol·licita crear fitxers a qualsevol lloc d'aquest ordinador.\n"
+"\n"
+"Els camins que l'amfitrió denega continuen bloquejats."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to delete files anywhere on this computer.\n"
 "\n"
 "Paths the host denies stay blocked."
 msgstr ""
+"El connector \"%s\" sol·licita suprimir fitxers a qualsevol lloc d'aquest ordinador.\n"
+"\n"
+"Els camins que l'amfitrió denega continuen bloquejats."
 
 # AI Translated
 #, c-format, boost-format
@@ -42247,6 +42608,7 @@ msgstr ""
 "\n"
 "Aquesta operació no exposa cap objectiu que el ganxo d'auditoria pugui mostrar."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to create files in the following folder:\n"
@@ -42259,8 +42621,17 @@ msgid_plural ""
 "\n"
 "Approval covers creating entries directly inside each listed folder. Only targets ending in /* or \\* also include their folder's subfolders, at any depth. Exact folder targets cover the entries directly inside that folder only. A target that is a filesystem, drive, or network share root, such as /*, C:\\*, or \\\\server\\share\\*, covers that entire filesystem, drive, or network share."
 msgstr[0] ""
+"El connector \"%s\" sol·licita crear fitxers a la carpeta següent:\n"
+"%s\n"
+"\n"
+"L'aprovació cobreix la creació d'elements directament dins de la carpeta indicada. Només un objectiu que acabi en /* o \\* inclou també les subcarpetes d'aquella carpeta, a qualsevol profunditat. Un objectiu de carpeta exacte cobreix només els elements situats directament dins d'aquella carpeta. Un objectiu que sigui l'arrel d'un sistema de fitxers, unitat o recurs compartit de xarxa, com ara /*, C:\\*, o \\\\server\\share\\*, cobreix tot aquest sistema de fitxers, unitat o recurs compartit de xarxa."
 msgstr[1] ""
+"El connector \"%s\" sol·licita crear fitxers a les carpetes següents:\n"
+"%s\n"
+"\n"
+"L'aprovació cobreix la creació d'elements directament dins de cada carpeta indicada. Només els objectius que acabin en /* o \\* inclouen també les subcarpetes de la seva carpeta, a qualsevol profunditat. Els objectius de carpeta exactes cobreixen només els elements situats directament dins d'aquella carpeta. Un objectiu que sigui l'arrel d'un sistema de fitxers, unitat o recurs compartit de xarxa, com ara /*, C:\\*, o \\\\server\\share\\*, cobreix tot aquest sistema de fitxers, unitat o recurs compartit de xarxa."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to delete files in the following folder:\n"
@@ -42273,8 +42644,17 @@ msgid_plural ""
 "\n"
 "Approval covers deleting entries directly inside each listed folder. Only targets ending in /* or \\* also include their folder's subfolders, at any depth. Exact folder targets cover the entries directly inside that folder only. A target that is a filesystem, drive, or network share root, such as /*, C:\\*, or \\\\server\\share\\*, covers that entire filesystem, drive, or network share."
 msgstr[0] ""
+"El connector \"%s\" sol·licita suprimir fitxers a la carpeta següent:\n"
+"%s\n"
+"\n"
+"L'aprovació cobreix la supressió d'elements directament dins de la carpeta indicada. Només un objectiu que acabi en /* o \\* inclou també les subcarpetes d'aquella carpeta, a qualsevol profunditat. Un objectiu de carpeta exacte cobreix només els elements situats directament dins d'aquella carpeta. Un objectiu que sigui l'arrel d'un sistema de fitxers, unitat o recurs compartit de xarxa, com ara /*, C:\\*, o \\\\server\\share\\*, cobreix tot aquest sistema de fitxers, unitat o recurs compartit de xarxa."
 msgstr[1] ""
+"El connector \"%s\" sol·licita suprimir fitxers a les carpetes següents:\n"
+"%s\n"
+"\n"
+"L'aprovació cobreix la supressió d'elements directament dins de cada carpeta indicada. Només els objectius que acabin en /* o \\* inclouen també les subcarpetes de la seva carpeta, a qualsevol profunditat. Els objectius de carpeta exactes cobreixen només els elements situats directament dins d'aquella carpeta. Un objectiu que sigui l'arrel d'un sistema de fitxers, unitat o recurs compartit de xarxa, com ara /*, C:\\*, o \\\\server\\share\\*, cobreix tot aquest sistema de fitxers, unitat o recurs compartit de xarxa."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to create files in the following folder:\n"
@@ -42287,8 +42667,17 @@ msgid_plural ""
 "\n"
 "Approval covers creating entries directly inside each listed folder. Only targets ending in /* or \\* also include their folder's subfolders, at any depth. Exact folder targets cover the entries directly inside that folder only."
 msgstr[0] ""
+"El connector \"%s\" sol·licita crear fitxers a la carpeta següent:\n"
+"%s\n"
+"\n"
+"L'aprovació cobreix la creació d'elements directament dins de la carpeta indicada. Només un objectiu que acabi en /* o \\* inclou també les subcarpetes d'aquella carpeta, a qualsevol profunditat. Un objectiu de carpeta exacte cobreix només els elements situats directament dins d'aquella carpeta."
 msgstr[1] ""
+"El connector \"%s\" sol·licita crear fitxers a les carpetes següents:\n"
+"%s\n"
+"\n"
+"L'aprovació cobreix la creació d'elements directament dins de cada carpeta indicada. Només els objectius que acabin en /* o \\* inclouen també les subcarpetes de la seva carpeta, a qualsevol profunditat. Els objectius de carpeta exactes cobreixen només els elements situats directament dins d'aquella carpeta."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to delete files in the following folder:\n"
@@ -42301,7 +42690,15 @@ msgid_plural ""
 "\n"
 "Approval covers deleting entries directly inside each listed folder. Only targets ending in /* or \\* also include their folder's subfolders, at any depth. Exact folder targets cover the entries directly inside that folder only."
 msgstr[0] ""
+"El connector \"%s\" sol·licita suprimir fitxers a la carpeta següent:\n"
+"%s\n"
+"\n"
+"L'aprovació cobreix la supressió d'elements directament dins de la carpeta indicada. Només un objectiu que acabi en /* o \\* inclou també les subcarpetes d'aquella carpeta, a qualsevol profunditat. Un objectiu de carpeta exacte cobreix només els elements situats directament dins d'aquella carpeta."
 msgstr[1] ""
+"El connector \"%s\" sol·licita suprimir fitxers a les carpetes següents:\n"
+"%s\n"
+"\n"
+"L'aprovació cobreix la supressió d'elements directament dins de cada carpeta indicada. Només els objectius que acabin en /* o \\* inclouen també les subcarpetes de la seva carpeta, a qualsevol profunditat. Els objectius de carpeta exactes cobreixen només els elements situats directament dins d'aquella carpeta."
 
 # AI Translated
 #, c-format, boost-format
@@ -42333,6 +42730,7 @@ msgstr[1] ""
 "El connector \"%s\" sol·licita llegir/escriure els fitxers següents:\n"
 "%s"
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to create files in the following folder:\n"
@@ -42345,8 +42743,17 @@ msgid_plural ""
 "\n"
 "Approval covers creating entries directly inside each listed folder. It does not cover their subfolders."
 msgstr[0] ""
+"El connector \"%s\" sol·licita crear fitxers a la carpeta següent:\n"
+"%s\n"
+"\n"
+"L'aprovació cobreix la creació d'elements directament dins de la carpeta indicada. No en cobreix les subcarpetes."
 msgstr[1] ""
+"El connector \"%s\" sol·licita crear fitxers a les carpetes següents:\n"
+"%s\n"
+"\n"
+"L'aprovació cobreix la creació d'elements directament dins de cada carpeta indicada. No en cobreix les subcarpetes."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to delete files in the following folder:\n"
@@ -42359,7 +42766,15 @@ msgid_plural ""
 "\n"
 "Approval covers deleting entries directly inside each listed folder. It does not cover their subfolders."
 msgstr[0] ""
+"El connector \"%s\" sol·licita suprimir fitxers a la carpeta següent:\n"
+"%s\n"
+"\n"
+"L'aprovació cobreix la supressió d'elements directament dins de la carpeta indicada. No en cobreix les subcarpetes."
 msgstr[1] ""
+"El connector \"%s\" sol·licita suprimir fitxers a les carpetes següents:\n"
+"%s\n"
+"\n"
+"L'aprovació cobreix la supressió d'elements directament dins de cada carpeta indicada. No en cobreix les subcarpetes."
 
 # AI Translated
 #, c-format, boost-format
@@ -42387,6 +42802,7 @@ msgstr ""
 "\n"
 "L'aprovació cobreix les connexions de xarxa directes als amfitrions indicats. No restringeix els ports."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to run the following exact command line:\n"
@@ -42399,8 +42815,17 @@ msgid_plural ""
 "\n"
 "Approval is saved for each exact command line, including its arguments, and covers only that line. A different command line, including different arguments, asks again. The full command lines are shown and saved, so they may contain sensitive values."
 msgstr[0] ""
+"El connector \"%s\" sol·licita executar la línia d'ordres exacta següent:\n"
+"%s\n"
+"\n"
+"L'aprovació es desa per a aquesta línia d'ordres exacta, arguments inclosos, i només la cobreix a ella. Una línia d'ordres diferent, fins i tot amb altres arguments, torna a preguntar. La línia d'ordres completa es mostra i es desa, de manera que pot contenir valors sensibles."
 msgstr[1] ""
+"El connector \"%s\" sol·licita executar les línies d'ordres exactes següents:\n"
+"%s\n"
+"\n"
+"L'aprovació es desa per a cada línia d'ordres exacta, arguments inclosos, i només cobreix aquella línia. Una línia d'ordres diferent, fins i tot amb altres arguments, torna a preguntar. Les línies d'ordres completes es mostren i es desen, de manera que poden contenir valors sensibles."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to run the following commands:\n"
@@ -42413,8 +42838,17 @@ msgid_plural ""
 "\n"
 "Approval covers the listed executables with any arguments. Each listed exact command line is saved with its arguments and covers only that command line. Exact command lines are shown and saved in full, so they may contain sensitive values. Approving a shell allows it to run any command."
 msgstr[0] ""
+"El connector \"%s\" sol·licita executar les ordres següents:\n"
+"%s\n"
+"\n"
+"L'aprovació cobreix els executables indicats amb qualsevol argument. Una línia d'ordres exacta indicada es desa amb els seus arguments i només cobreix aquella línia d'ordres. Les línies d'ordres exactes es mostren i es desen completes, de manera que poden contenir valors sensibles. Aprovar un intèrpret d'ordres li permet executar qualsevol ordre."
 msgstr[1] ""
+"El connector \"%s\" sol·licita executar les ordres següents:\n"
+"%s\n"
+"\n"
+"L'aprovació cobreix els executables indicats amb qualsevol argument. Cada línia d'ordres exacta indicada es desa amb els seus arguments i només cobreix aquella línia d'ordres. Les línies d'ordres exactes es mostren i es desen completes, de manera que poden contenir valors sensibles. Aprovar un intèrpret d'ordres li permet executar qualsevol ordre."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to run the following command:\n"
@@ -42427,13 +42861,23 @@ msgid_plural ""
 "\n"
 "Approval covers any arguments. Approving a shell allows it to run any command."
 msgstr[0] ""
+"El connector \"%s\" sol·licita executar l'ordre següent:\n"
+"%s\n"
+"\n"
+"L'aprovació cobreix qualsevol argument. Aprovar un intèrpret d'ordres li permet executar qualsevol ordre."
 msgstr[1] ""
+"El connector \"%s\" sol·licita executar les ordres següents:\n"
+"%s\n"
+"\n"
+"L'aprovació cobreix qualsevol argument. Aprovar un intèrpret d'ordres li permet executar qualsevol ordre."
 
 # AI Translated
 #, c-format, boost-format
 msgid "Plugin \"%s\" is requesting permission to create a thread."
 msgstr "El connector \"%s\" demana permís per crear un fil d'execució."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #. TRN %s is the plugin's name. "OrcaSlicer's tools" are the commands AI agents call (MCP tools).
 #, c-format, boost-format
 msgid ""
@@ -42441,10 +42885,11 @@ msgid ""
 "\n"
 "Allow it only for a plugin you trust."
 msgstr ""
-"Plugin \"%s\" asks to call APslicer's tools, as AI agents do. With them it can change your project, presets and files, run post-processing scripts and other programs, work in APslicer's window while you use it, and answer dialogs, permission requests included, so it can also give itself any other permission.\n"
+"El connector \"%s\" demana cridar les eines d'APslicer, com fan els agents d'IA. Amb elles pot canviar el vostre projecte, perfils i fitxers, executar scripts de postprocessament i altres programes, treballar a la finestra d'APslicer mentre la feu servir i respondre quadres de diàleg, incloses les sol·licituds de permís, de manera que també es pot concedir qualsevol altre permís.\n"
 "\n"
-"Allow it only for a plugin you trust."
+"Permeteu-ho només per a un connector de confiança."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to replace the running application with:\n"
@@ -42452,12 +42897,17 @@ msgid ""
 "\n"
 "Approval covers any arguments. Approving a shell allows it to run any command."
 msgstr ""
+"El connector \"%s\" sol·licita substituir l'aplicació en execució per:\n"
+"%s\n"
+"\n"
+"L'aprovació cobreix qualsevol argument. Aprovar un intèrpret d'ordres li permet executar qualsevol ordre."
 
 # AI Translated
 #, c-format, boost-format
 msgid "Plugin \"%s\" is requesting permission for the Python audit event \"%s\"."
 msgstr "El connector \"%s\" sol·licita permís per a l'esdeveniment d'auditoria de Python \"%s\"."
 
+# AI Translated
 #. TRN %1% is the path the plugin tried to create or delete; %2% is the folder saved as a
 #. grant if the user approves.
 #, boost-format
@@ -42465,7 +42915,10 @@ msgid ""
 "Target: %1%\n"
 "Saved folder: %2%"
 msgstr ""
+"Objectiu: %1%\n"
+"Carpeta desada: %2%"
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to create the following entry:\n"
@@ -42478,8 +42931,17 @@ msgid_plural ""
 "\n"
 "If you approve, the folder shown with each target is saved as a grant for future operations. Each grant covers creating entries directly inside its folder. It does not cover the subfolders inside that folder."
 msgstr[0] ""
+"El connector \"%1%\" sol·licita crear l'element següent:\n"
+"%2%\n"
+"\n"
+"Si ho aproveu, la carpeta mostrada amb aquest objectiu es desa com a permís per a operacions futures. El permís cobreix la creació d'elements directament dins d'aquella carpeta. No cobreix les subcarpetes d'aquella carpeta."
 msgstr[1] ""
+"El connector \"%1%\" sol·licita crear els elements següents:\n"
+"%2%\n"
+"\n"
+"Si ho aproveu, la carpeta mostrada amb cada objectiu es desa com a permís per a operacions futures. Cada permís cobreix la creació d'elements directament dins de la seva carpeta. No cobreix les subcarpetes d'aquella carpeta."
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to delete the following entry:\n"
@@ -42492,7 +42954,15 @@ msgid_plural ""
 "\n"
 "If you approve, the folder shown with each target is saved as a grant for future operations. Each grant covers deleting entries directly inside its folder. It does not cover the subfolders inside that folder."
 msgstr[0] ""
+"El connector \"%1%\" sol·licita suprimir l'element següent:\n"
+"%2%\n"
+"\n"
+"Si ho aproveu, la carpeta mostrada amb aquest objectiu es desa com a permís per a operacions futures. El permís cobreix la supressió d'elements directament dins d'aquella carpeta. No cobreix les subcarpetes d'aquella carpeta."
 msgstr[1] ""
+"El connector \"%1%\" sol·licita suprimir els elements següents:\n"
+"%2%\n"
+"\n"
+"Si ho aproveu, la carpeta mostrada amb cada objectiu es desa com a permís per a operacions futures. Cada permís cobreix la supressió d'elements directament dins de la seva carpeta. No cobreix les subcarpetes d'aquella carpeta."
 
 # AI Translated
 msgid "Plugin permission request"
@@ -42502,6 +42972,7 @@ msgstr "Sol·licitud de permís del connector"
 msgid "Plugin permissions"
 msgstr "Permisos del connector"
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to recursively delete the following folder:\n"
@@ -42509,7 +42980,12 @@ msgid ""
 "\n"
 "This target is a filesystem, drive, or network share root. Approval covers that entire filesystem, drive, or network share, and applies to the next matching attempt within one minute after you approve. The current attempt has already been denied. It is not saved as a permission and cannot be reused for another operation. Protected paths stay blocked."
 msgstr ""
+"El connector \"%1%\" sol·licita suprimir recursivament la carpeta següent:\n"
+"%2%\n"
+"\n"
+"Aquest objectiu és l'arrel d'un sistema de fitxers, unitat o recurs compartit de xarxa. L'aprovació cobreix tot aquest sistema de fitxers, unitat o recurs compartit de xarxa i s'aplica al següent intent coincident durant el minut posterior a l'aprovació. L'intent actual ja s'ha denegat. No es desa com a permís i no es pot reutilitzar per a una altra operació. Els camins protegits continuen bloquejats."
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to recursively delete the following folder:\n"
@@ -42517,7 +42993,12 @@ msgid ""
 "\n"
 "This target is a filesystem, drive, or network share root. Approval covers that entire filesystem, drive, or network share while this operation runs. It is not saved as a permission and cannot be reused for another operation. Protected paths stay blocked."
 msgstr ""
+"El connector \"%1%\" sol·licita suprimir recursivament la carpeta següent:\n"
+"%2%\n"
+"\n"
+"Aquest objectiu és l'arrel d'un sistema de fitxers, unitat o recurs compartit de xarxa. L'aprovació cobreix tot aquest sistema de fitxers, unitat o recurs compartit de xarxa mentre dura aquesta operació. No es desa com a permís i no es pot reutilitzar per a una altra operació. Els camins protegits continuen bloquejats."
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to recursively delete the following folder:\n"
@@ -42525,7 +43006,12 @@ msgid ""
 "\n"
 "Approval covers deleting the entries in this folder and everything inside it, and applies to the next matching attempt within one minute after you approve. The current attempt has already been denied. It is not saved as a permission and cannot be reused for another operation. Protected paths stay blocked."
 msgstr ""
+"El connector \"%1%\" sol·licita suprimir recursivament la carpeta següent:\n"
+"%2%\n"
+"\n"
+"L'aprovació cobreix la supressió dels elements d'aquesta carpeta i de tot el seu contingut i s'aplica al següent intent coincident durant el minut posterior a l'aprovació. L'intent actual ja s'ha denegat. No es desa com a permís i no es pot reutilitzar per a una altra operació. Els camins protegits continuen bloquejats."
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to recursively delete the following folder:\n"
@@ -42533,6 +43019,10 @@ msgid ""
 "\n"
 "Approval covers deleting the entries in this folder and everything inside it while this operation runs. It is not saved as a permission and cannot be reused for another operation. Protected paths stay blocked."
 msgstr ""
+"El connector \"%1%\" sol·licita suprimir recursivament la carpeta següent:\n"
+"%2%\n"
+"\n"
+"L'aprovació cobreix la supressió dels elements d'aquesta carpeta i de tot el seu contingut mentre dura aquesta operació. No es desa com a permís i no es pot reutilitzar per a una altra operació. Els camins protegits continuen bloquejats."
 
 # AI Translated
 msgid "The preset stores invalid plugin capability configuration JSON."
@@ -42578,8 +43068,9 @@ msgstr "Flux de laminat"
 msgid "Resource Texture"
 msgstr "Textura de recurs"
 
+# AI Translated
 msgid "Resource Printer Asset"
-msgstr ""
+msgstr "Recursos d'impressora"
 
 # AI Translated
 msgid "The plugin's configuration UI was empty. Showing the default editor."
@@ -42747,20 +43238,25 @@ msgstr "El directori de textures de recurs és fora de la carpeta del connector"
 msgid "Resource texture directory could not be read"
 msgstr "No s'ha pogut llegir el directori de textures de recurs"
 
+# AI Translated
 msgid "Printer asset directory is not set"
-msgstr ""
+msgstr "El directori de recursos d'impressora no està definit"
 
+# AI Translated
 msgid "Printer asset directory could not be resolved"
-msgstr ""
+msgstr "No s'ha pogut resoldre el directori de recursos d'impressora"
 
+# AI Translated
 msgid "Printer asset path is not a directory"
-msgstr ""
+msgstr "El camí de recursos d'impressora no és un directori"
 
+# AI Translated
 msgid "Printer asset directory is outside the plugin folder"
-msgstr ""
+msgstr "El directori de recursos d'impressora és fora de la carpeta del connector"
 
+# AI Translated
 msgid "Printer asset directory could not be read"
-msgstr ""
+msgstr "No s'ha pogut llegir el directori de recursos d'impressora"
 
 # AI Translated
 #. TRN %1% is the system error message.
@@ -42799,10 +43295,11 @@ msgstr "L'intèrpret de Python no està inicialitzat: %1%"
 msgid "Plugin manifest is invalid: %1%"
 msgstr "El manifest del connector no és vàlid: %1%"
 
+# AI Translated
 #. TRN %1% is the uv/installation error detail.
 #, boost-format
 msgid "Failed to install plugin wheel: %1%"
-msgstr ""
+msgstr "No s'ha pogut instal·lar el paquet wheel del connector: %1%"
 
 # AI Translated
 #, boost-format
@@ -42864,12 +43361,15 @@ msgstr "L'UUID del connector al núvol no és un identificador vàlid: %1%"
 msgid "Failed to create plugin directory %1%: %2%"
 msgstr "No s'ha pogut crear el directori del connector %1%: %2%"
 
+# AI Translated
 #. TRN %1% is the name of a TOML table, %2% an example of the comment block that holds it.
 #, boost-format
 msgid ""
 "The plugin has no name. Its PEP 723 block needs a %1% table with a name, as in:\n"
 "%2%"
 msgstr ""
+"El connector no té nom. El seu bloc PEP 723 necessita una taula %1% amb un nom, com ara:\n"
+"%2%"
 
 # AI Translated
 #. TRN %1% is a folder path, %2% the system error message.
@@ -42908,8 +43408,9 @@ msgstr "S'ha detectat una clau de connector duplicada: %1%"
 msgid "Plugin load is still in progress"
 msgstr "La càrrega del connector encara està en curs"
 
+# AI Translated
 msgid "Plugin update is in progress."
-msgstr ""
+msgstr "Actualització del connector en curs."
 
 # AI Translated
 #, boost-format
@@ -42935,8 +43436,9 @@ msgstr "Error inesperat en carregar el connector"
 msgid "Plugin manifest not found: %1%"
 msgstr "No s'ha trobat el manifest del connector: %1%"
 
+# AI Translated
 msgid "Plugin discovery is still running"
-msgstr ""
+msgstr "La detecció de connectors encara està en curs"
 
 # AI Translated
 msgid "Failed to fetch plugins from the cloud. See logs for details."
@@ -42962,38 +43464,45 @@ msgstr "No s'ha pogut descarregar el connector del núvol."
 msgid "Only cloud plugins can be updated."
 msgstr "Només es poden actualitzar els connectors del núvol."
 
+# AI Translated
 msgid "A plugin update is already in progress."
-msgstr ""
+msgstr "Ja hi ha una actualització de connector en curs."
 
 # AI Translated
 msgid "No update is available for this plugin."
 msgstr "No hi ha cap actualització disponible per a aquest connector."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Sign in to OrcaCloud to update this plugin."
-msgstr "Sign in to Cloud to update this plugin."
+msgstr "Inicieu la sessió a Cloud per actualitzar aquest connector."
 
 # AI Translated
 #, boost-format
 msgid "Failed to read plugin install state: %1%"
 msgstr "No s'ha pogut llegir l'estat d'instal·lació del connector: %1%"
 
+# AI Translated
 msgid "The cloud account changed while the plugin was updating. Please try again."
-msgstr ""
+msgstr "El compte del núvol ha canviat mentre s'actualitzava el connector. Torneu-ho a provar."
 
 # AI Translated
 msgid "Refusing to delete a plugin outside the known plugin directories."
 msgstr "Es rebutja esborrar un connector fora dels directoris de connectors coneguts."
 
+# AI Translated
 #, boost-format
 msgid "The previous version also failed to reload: %1%"
-msgstr ""
+msgstr "La versió anterior tampoc no s'ha pogut tornar a carregar: %1%"
 
+# AI Translated
 msgid "The previous plugin files could not be restored."
-msgstr ""
+msgstr "No s'han pogut restaurar els fitxers anteriors del connector."
 
+# AI Translated
 #, boost-format
 msgid "Updated the plugin, but failed to reload it: %1%"
-msgstr ""
+msgstr "El connector s'ha actualitzat, però no s'ha pogut tornar a carregar: %1%"
 
 # AI Translated
 msgid "Refusing to update a plugin outside the known plugin directories."
@@ -43465,242 +43974,316 @@ msgstr "Temps estimat:"
 msgid "Remaining time:"
 msgstr "Temps restant:"
 
+# AI Translated
 msgid "Suggestions"
-msgstr ""
+msgstr "Suggeriments"
 
+# AI Translated
 #. TRN Read by a screen reader for the line numbers beside the code editor.
 msgid "Line numbers. Press Enter to use the fold buttons with the arrow keys, and Escape to leave them."
-msgstr ""
+msgstr "Números de línia. Premeu Retorn per utilitzar els botons de plegat amb les tecles de fletxa, i Esc per sortir-ne."
 
+# AI Translated
 msgid "Line numbers"
-msgstr ""
+msgstr "Números de línia"
 
+# AI Translated
 #. TRN Read by a screen reader for the code editor's text.
 msgid "Code. Press Enter to start editing, and Escape to leave the editor."
-msgstr ""
+msgstr "Codi. Premeu Retorn per començar a editar, i Esc per sortir de l'editor."
 
+# AI Translated
 msgid "Code editor"
-msgstr ""
+msgstr "Editor de codi"
 
+# AI Translated
 #. TRN Shown when a person types in the code editor while a script runs.
 msgid "You can edit once the run ends."
-msgstr ""
+msgstr "Podreu editar quan acabi l'execució."
 
+# AI Translated
 #. TRN The two %s are line numbers.
 #, c-format, boost-format
 msgid "Unfold lines %s to %s"
-msgstr ""
+msgstr "Desplegar les línies %s a %s"
 
+# AI Translated
 #. TRN A button beside the code editor's line numbers that shows lines it hid.
 msgctxt "Code editor"
 msgid "Unfold"
-msgstr ""
+msgstr "Desplegar"
 
+# AI Translated
 #. TRN %s is a line number.
 #, c-format, boost-format
 msgid "Fold the lines from line %s"
-msgstr ""
+msgstr "Plegar les línies a partir de la línia %s"
 
+# AI Translated
 #. TRN A button beside the code editor's line numbers that hides the lines of a block.
 msgctxt "Code editor"
 msgid "Fold"
-msgstr ""
+msgstr "Plegar"
 
+# AI Translated
 #. TRN The two %s are line numbers.
 #, c-format, boost-format
 msgid "Fold or unfold lines %s to %s"
-msgstr ""
+msgstr "Plegar o desplegar les línies %s a %s"
 
+# AI Translated
 msgid "Find all"
-msgstr ""
+msgstr "Cercar-ho tot"
 
+# AI Translated
 msgid "Search for"
-msgstr ""
+msgstr "Cercar"
 
+# AI Translated
 msgid "Replace all"
-msgstr ""
+msgstr "Substituir-ho tot"
 
+# AI Translated
 #. TRN A button of the code editor's search box that replaces the next match.
 msgctxt "Code editor"
 msgid "Replace"
-msgstr ""
+msgstr "Substituir"
 
+# AI Translated
 msgid "Replace with"
-msgstr ""
+msgstr "Substitueix per"
 
+# AI Translated
 #. TRN The code editor's search box: the first %s is the match the cursor is on, the second how many there are.
 #, c-format, boost-format
 msgid "%s of %s"
-msgstr ""
+msgstr "%s de %s"
 
+# AI Translated
 msgid "Search in the selection"
-msgstr ""
+msgstr "Cercar a la selecció"
 
+# AI Translated
 msgid "Use a regular expression"
-msgstr ""
+msgstr "Utilitzar una expressió regular"
 
+# AI Translated
 #. TRN Shows or hides the replace field of the code editor's search box.
 msgid "Show or hide Replace"
-msgstr ""
+msgstr "Mostrar o amagar Substituir"
 
+# AI Translated
 msgid "Match whole words"
-msgstr ""
+msgstr "Només paraules senceres"
 
+# AI Translated
 #. TRN Read by a screen reader as the cursor moves in the code editor; %s is a line number.
 #, c-format, boost-format
 msgid "Cursor on line %s"
-msgstr ""
+msgstr "Cursor a la línia %s"
 
+# AI Translated
 msgid "Model downloaded"
-msgstr ""
+msgstr "Model descarregat"
 
+# AI Translated
 #, boost-format
 msgid "\"%1%\" is ready. What do you want to do?"
-msgstr ""
+msgstr "«%1%» està a punt. Què voleu fer?"
 
+# AI Translated
 msgid "Open in APslicer"
-msgstr ""
+msgstr "Obrir a APslicer"
 
+# AI Translated
 msgid "Save on my PC"
-msgstr ""
+msgstr "Desar al meu PC"
 
+# AI Translated
 msgid "Remember my choice (can be changed at the top of the Models tab)"
-msgstr ""
+msgstr "Recordar la meva elecció (es pot canviar a la part superior de la pestanya Models)"
 
+# AI Translated
 msgid "After a download:"
-msgstr ""
+msgstr "Després d'una baixada:"
 
+# AI Translated
 msgid "Ask me"
-msgstr ""
+msgstr "Preguntar-me"
 
+# AI Translated
 msgid "Save the model"
-msgstr ""
+msgstr "Desar el model"
 
+# AI Translated
 #, boost-format
 msgid "Could not save the file: %1%"
-msgstr ""
+msgstr "No s'ha pogut desar el fitxer: %1%"
 
+# AI Translated
 #, boost-format
 msgid "Delete the printer \"%1%\" from your list?"
-msgstr ""
+msgstr "Voleu treure la impressora «%1%» de la vostra llista?"
 
+# AI Translated
 msgid "This is your only printer. Add the new one first, then you can delete this one."
-msgstr ""
+msgstr "És la vostra única impressora. Afegiu primer la nova i després podreu esborrar aquesta."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: the quoted control changed to the + Add button
 #, boost-format
 msgid ""
 "Delete the printer \"%1%\" from your list?\n"
-"You can add it back at any time with \"Add or remove printers\"."
+"You can add it back at any time with the \"+ Add\" button."
 msgstr ""
+"Voleu treure la impressora «%1%» de la vostra llista?\n"
+"La podeu tornar a afegir en qualsevol moment amb el botó «+ Afegir»."
 
+# AI Translated
 msgid "Supports:"
-msgstr ""
+msgstr "Suports:"
 
+# AI Translated
 msgid "Support on build plate only"
-msgstr ""
+msgstr "Només al llit"
 
+# AI Translated
 msgid "Infill:"
-msgstr ""
+msgstr "Farciment:"
 
+# AI Translated
 msgid "Tell APslicer what you changed on your printer. The settings adapt and are saved as a new printer, the original one is kept."
-msgstr ""
+msgstr "Indiqueu a APslicer què heu canviat a la vostra impressora. La configuració s'adapta i es desa com una impressora nova; l'original es conserva."
 
+# AI Translated
 #, boost-format
 msgid "Step %1% of %2%"
-msgstr ""
+msgstr "Pas %1% de %2%"
 
+# AI Translated
 msgid "Nothing changed: choose at least one modification, or press Cancel."
-msgstr ""
+msgstr "No ha canviat res: trieu almenys una modificació o premeu Cancel·lar."
 
+# AI Translated
 msgid "Direct drive: retraction 0.8 mm at 40 mm/s."
-msgstr ""
+msgstr "Direct Drive: retracció de 0,8 mm a 40 mm/s."
 
+# AI Translated
 msgid "Bowden: retraction 5 mm at 45 mm/s."
-msgstr ""
+msgstr "Bowden: retracció de 5 mm a 45 mm/s."
 
+# AI Translated
 msgid "Hotend noted in the printer's notes."
-msgstr ""
+msgstr "Hotend anotat a les notes de la impressora."
 
+# AI Translated
 msgid "Firmware changed."
-msgstr ""
+msgstr "Firmware canviat."
 
+# AI Translated
 msgid "Firmware not recognised: kept as it is, noted in the printer's notes."
-msgstr ""
+msgstr "Firmware no reconegut: es manté tal com està i s'anota a les notes de la impressora."
 
+# AI Translated
 msgid "Universal Klipper start and end G-code (no macro needed)."
-msgstr ""
+msgstr "G-code inicial i final universal per a Klipper (sense necessitat de macros)."
 
+# AI Translated
 #, boost-format
 msgid "Start macro renamed to %1%, end macro to %2%."
-msgstr ""
+msgstr "Macro d'inici reanomenada a %1%, macro final a %2%."
 
+# AI Translated
 msgid "Frame and motion noted in the printer's notes (speeds unchanged)."
-msgstr ""
+msgstr "Bastidor i moviment anotats a les notes de la impressora (velocitats sense canvis)."
 
+# AI Translated
 msgid "Automatic levelling added after homing."
-msgstr ""
+msgstr "Anivellament automàtic afegit després de la col·locació al punt d'origen."
 
+# AI Translated
 #, boost-format
 msgid "Nozzle %1% mm: layer heights from %2% to %3% mm."
-msgstr ""
+msgstr "Broquet de %1% mm: alçades de capa de %2% a %3% mm."
 
+# AI Translated
 msgid "Universal start and end G-code (no macro needed)."
-msgstr ""
+msgstr "G-code inicial i final universal (sense necessitat de macros)."
 
+# AI Translated
 msgid "Universal start and end G-code"
-msgstr ""
+msgstr "G-code inicial i final universal"
 
+# AI Translated
 msgid "Paste your own start and end G-code in Printer settings > Machine G-code."
-msgstr ""
+msgstr "Enganxeu el vostre propi G-code inicial i final a Configuració de la Impressora > G-code de màquina."
 
+# AI Translated
 msgid "Own start and end G-code (to paste in Printer settings)"
-msgstr ""
+msgstr "G-code inicial i final propi (per enganxar a la configuració de la impressora)"
 
+# AI Translated
 msgid "Your notes are saved with the printer."
-msgstr ""
+msgstr "Les vostres notes es desen amb la impressora."
 
+# AI Translated
 #, boost-format
 msgid "Saved as \"%1%\"."
-msgstr ""
+msgstr "Desada com a «%1%»."
 
+# AI Translated
 msgid "Choose what this button does: print, send or export"
-msgstr ""
+msgstr "Triar què fa aquest botó: imprimir, enviar o exportar"
 
+# AI Translated
 msgid "Choose what to slice: this plate or all plates"
-msgstr ""
+msgstr "Triar què laminar: aquesta placa o totes les plaques"
 
+# AI Translated
 msgid "Dark grey"
-msgstr ""
+msgstr "Gris fosc"
 
+# AI Translated
 msgid "Grey"
-msgstr ""
+msgstr "Gris"
 
+# AI Translated
 msgid ""
 "The text colour and the background colour are too close: the text will be hard or impossible to read.\n"
 "\n"
 "Apply anyway?"
 msgstr ""
+"El color del text i el del fons són massa semblants: el text serà difícil o impossible de llegir.\n"
+"\n"
+"Voleu aplicar-ho igualment?"
 
+# AI Translated
 msgid "Colours hard to read"
-msgstr ""
+msgstr "Colors difícils de llegir"
 
+# AI Translated
 msgid "Other…"
-msgstr ""
+msgstr "Altre…"
 
+# AI Translated
 msgid "Search a printer"
-msgstr ""
+msgstr "Cercar una impressora"
 
+# AI Translated
 msgid "Edit printer settings"
-msgstr ""
+msgstr "Editar la configuració de la impressora"
 
+# AI Translated
 msgid "Drag to resize the window"
-msgstr ""
+msgstr "Arrossegueu per redimensionar la finestra"
 
+# AI Translated
 msgid "Drag to change the height of this field"
-msgstr ""
+msgstr "Arrossegueu per canviar l'alçada d'aquest camp"
 
+# AI Translated
 msgid "Drag to change the width of this field"
-msgstr ""
+msgstr "Arrossegueu per canviar l'amplada d'aquest camp"
 
 #: resources/data/hints.ini: [hint:Precise wall]
 msgid ""

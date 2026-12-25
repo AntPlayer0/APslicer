@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 09:49+0100\n"
+"POT-Creation-Date: 2026-12-25 14:42+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Jakub Hencl\n"
 "Language-Team: \n"
@@ -5154,8 +5154,10 @@ msgstr "Skript byl zastaven."
 msgid "The script ran out of time."
 msgstr "Skriptu vypršel čas."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Python is not available in this OrcaSlicer."
-msgstr "Python is not available in this APslicer."
+msgstr "Python není v tomto APslicer k dispozici."
 
 # AI Translated
 msgid "The script could not run."
@@ -5215,9 +5217,11 @@ msgstr "Soubor přehrávání"
 msgid "Write a replay here, or open one."
 msgstr "Napište přehrávání sem, nebo nějaké otevřete."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #. TRN The first comment line a new replay starts with. MCP is the protocol AI agents use to drive OrcaSlicer.
 msgid "A replay file runs OrcaSlicer's tools in order, the way an AI agent does through MCP."
-msgstr "A replay file runs APslicer's tools in order, the way an AI agent does through MCP."
+msgstr "Soubor přehrávání spouští nástroje APslicer v pořadí, stejně jako to dělá agent AI přes MCP."
 
 # AI Translated
 #. TRN A comment line a new replay starts with. "tool", "args" and "expect" are the file's keys and stay in English.
@@ -5298,11 +5302,15 @@ msgstr "Probíhá krok %s"
 msgid "Running step %s of %s"
 msgstr "Probíhá krok %s z %s"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Don't use OrcaSlicer until the replay finishes."
-msgstr "Don't use APslicer until the replay finishes."
+msgstr "Nepoužívejte APslicer, dokud přehrávání neskončí."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "OrcaSlicer is still starting…"
-msgstr "APslicer is still starting…"
+msgstr "APslicer se stále spouští…"
 
 # AI Translated
 msgid "Open a replay file"
@@ -5365,13 +5373,17 @@ msgstr ""
 msgid "Don't save"
 msgstr "Neukládat"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Replays can't run while OrcaSlicer is starting or closing."
-msgstr "Replays can't run while APslicer is starting or closing."
+msgstr "Přehrávání nelze spustit, když se APslicer spouští nebo zavírá."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #. TRN %1% is a step number, %2% the name of the tool the replay asks for.
 #, boost-format
 msgid "Step %1% uses a tool this version of OrcaSlicer doesn't have: %2%"
-msgstr "Step %1% uses a tool this version of APslicer doesn't have: %2%"
+msgstr "Krok %1% používá nástroj, který tato verze APslicer nemá: %2%"
 
 # AI Translated
 #, boost-format
@@ -6371,11 +6383,15 @@ msgstr "Vyberte soubor pro import textury podložky (PNG/SVG):"
 msgid "Choose an STL file to import bed model from:"
 msgstr "Vyberte STL soubor pro import modelu podložky:"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "No installed printer asset pack has a bed model (.stl). Subscribe to a Resource printer assets plugin on Orca Cloud first."
-msgstr "No installed printer asset pack has a bed model (.stl). Subscribe to a Resource printer assets plugin on Cloud first."
+msgstr "Žádný nainstalovaný balíček zdrojů tiskárny nemá model podložky (.stl). Nejprve se v Cloud přihlaste k odběru pluginu Resource printer assets."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "No installed printer asset pack has a bed texture (.png or .svg). Subscribe to a Resource printer assets plugin on Orca Cloud first."
-msgstr "No installed printer asset pack has a bed texture (.png or .svg). Subscribe to a Resource printer assets plugin on Cloud first."
+msgstr "Žádný nainstalovaný balíček zdrojů tiskárny nemá texturu podložky (.png nebo .svg). Nejprve se v Cloud přihlaste k odběru pluginu Resource printer assets."
 
 # AI Translated
 msgid "From asset pack"
@@ -10229,9 +10245,11 @@ msgstr "Skripty Python podléhají stejným kontrolám oprávnění jako pluginy
 msgid "Run Python scripts unrestricted"
 msgstr "Spouštět skripty Python bez omezení"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #. TRN Python scripts window. --unrestricted-scripts is a command line option: keep it as it is.
 msgid "OrcaSlicer was started with --unrestricted-scripts, so scripts run unrestricted until it closes, whatever this setting says."
-msgstr "APslicer was started with --unrestricted-scripts, so scripts run unrestricted until it closes, whatever this setting says."
+msgstr "APslicer byl spuštěn s --unrestricted-scripts, takže skripty běží bez omezení, dokud se nezavře, bez ohledu na toto nastavení."
 
 # AI Translated
 msgid "Small file"
@@ -10373,9 +10391,11 @@ msgstr "Nahrávání. Kliknutím zastavíte."
 msgid "List the objects"
 msgstr "Vypsat objekty"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #. TRN A comment line of a new script in the Run Script panel. orca.host is the name of OrcaSlicer's Python API.
 msgid "Run Script runs Python with OrcaSlicer's tools and the orca.host API."
-msgstr "Run Script runs Python with APslicer's tools and the orca.host API."
+msgstr "Spustit skript spouští Python s nástroji APslicer a API orca.host."
 
 # AI Translated
 #. TRN A comment line of a new script. %1% is the cell marker "# %%", written as is; %2% and %3% are keys, such as
@@ -10483,8 +10503,10 @@ msgstr "Probíhá buňka %s z %s"
 msgid "Running the file"
 msgstr "Spouštění souboru"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Don't use OrcaSlicer until the script finishes."
-msgstr "Don't use APslicer until the script finishes."
+msgstr "Nepoužívejte APslicer, dokud skript neskončí."
 
 # AI Translated
 #. TRN The heading of the console's block for a cell; %s is its number.
@@ -10626,10 +10648,12 @@ msgstr "Otevřete skript, nebo začněte nový."
 msgid "Start a script"
 msgstr "Začít skript"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #. TRN %s is the cell marker "# %%", written as is. orca.host is the name of OrcaSlicer's Python API.
 #, c-format, boost-format
 msgid "A Python script runs inside OrcaSlicer and can call every tool an AI agent can, plus the whole orca.host API. Split it into cells with %s and try one cell at a time."
-msgstr "A Python script runs inside APslicer and can call every tool an AI agent can, plus the whole orca.host API. Split it into cells with %s and try one cell at a time."
+msgstr "Skript Python běží uvnitř APslicer a může volat každý nástroj, který může volat agent AI, a navíc celé API orca.host. Rozdělte jej na buňky pomocí %s a zkoušejte vždy jednu buňku."
 
 # AI Translated
 #. TRN A line in the console of the Run Script panel, where Run all started a new session.
@@ -10677,8 +10701,10 @@ msgstr "%1% nelze uložit v jeho kódování %2%: %3%"
 msgid "%1% can't be read as Python source: %2%"
 msgstr "%1% nelze načíst jako zdrojový kód Python: %2%"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Scripts can't run while OrcaSlicer is starting or closing."
-msgstr "Scripts can't run while APslicer is starting or closing."
+msgstr "Skripty nelze spustit, když se APslicer spouští nebo zavírá."
 
 msgid "The device cannot handle more conversations. Please retry later."
 msgstr "Zařízení nemůže zpracovat více konverzací. Zkuste to prosím později."
@@ -10869,7 +10895,7 @@ msgid "Failed to parse model information."
 msgstr "Nepodařilo se analyzovat informace o modelu."
 
 msgid "The .gcode.3mf file contains no G-code data. Please slice it with Orca Slicer and export a new .gcode.3mf file."
-msgstr "Soubor .gcode.3mf neobsahuje žádná G-code data. Prosím, rozřežte model v APslicer Sliceru a exportujte nový soubor .gcode.3mf."
+msgstr "Soubor .gcode.3mf neobsahuje žádná G-code data. Prosím, rozřežte model v APsliceru a exportujte nový soubor .gcode.3mf."
 
 #, c-format, boost-format
 msgid "File '%s' was lost! Please download it again."
@@ -12379,10 +12405,12 @@ msgstr "Plugin byl znovu načten, ale nepodařilo se obnovit jeho neaktivní sta
 msgid "Language"
 msgstr "Jazyk"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: changing the language restarts OrcaSlicer."
-msgstr "%1%: changing the language restarts APslicer."
+msgstr "%1%: změna jazyka restartuje APslicer."
 
 msgid "Units"
 msgstr "Jednotky"
@@ -12462,8 +12490,9 @@ msgstr "Nahoře"
 msgid "At the bottom"
 msgstr "Dole"
 
+# AI Translated
 msgid "Where the bar with Prepare, Preview, Device… is shown."
-msgstr ""
+msgstr "Kde se zobrazuje pruh s kartami Připravit, Náhled, Zařízení atd."
 
 msgid "Use window buttons on left side"
 msgstr "Používat tlačítka okna na levé straně"
@@ -12484,26 +12513,33 @@ msgstr "Na počítači se dvěma grafickými kartami spouští APslicer na dedik
 msgid "Features"
 msgstr "Funkce"
 
+# AI Translated
 msgid "Split an object with floating parts"
-msgstr ""
+msgstr "Rozdělení objektu s plovoucími díly"
 
+# AI Translated
 msgid "Ask each time"
-msgstr ""
+msgstr "Pokaždé se zeptat"
 
+# AI Translated
 msgid "Keep the parts at their height"
-msgstr ""
+msgstr "Ponechat díly v jejich výšce"
 
+# AI Translated
 msgid "Drop the parts on the plate"
-msgstr ""
+msgstr "Položit díly na desku"
 
+# AI Translated
 msgid "What to do when an object split to objects has parts above the plate."
-msgstr ""
+msgstr "Co dělat, když objekt rozdělený na objekty má díly nad deskou."
 
+# AI Translated
 msgid "Show the plate name"
-msgstr ""
+msgstr "Zobrazit název desky"
 
+# AI Translated
 msgid "Show the name of each plate above it, with the button to rename it."
-msgstr ""
+msgstr "Zobrazí nad každou deskou její název s tlačítkem pro přejmenování."
 
 msgid "Multi device management"
 msgstr "Správa více zařízení"
@@ -12519,30 +12555,37 @@ msgstr "Funkce CAD (experimentální)"
 msgid "With this option enabled, the Design tab is shown, where models can be built and edited parametrically. This feature is experimental and still under development."
 msgstr "Je-li tato volba zapnuta, zobrazí se karta Návrh, kde lze modely parametricky vytvářet a upravovat. Tato funkce je experimentální a stále ve vývoji."
 
+# AI Translated
 msgid "AI features"
-msgstr ""
+msgstr "Funkce AI"
 
+# AI Translated
 msgid "MCP server"
-msgstr ""
+msgstr "Server MCP"
 
+# AI Translated
 msgid "Run a local server that AI agents connect to through the Model Context Protocol (MCP)."
-msgstr ""
+msgstr "Spustí místní server, ke kterému se agenti AI připojují pomocí protokolu Model Context Protocol (MCP)."
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: turning the MCP server off ends the connection of the agents that use it."
-msgstr ""
+msgstr "%1%: vypnutí serveru MCP ukončí spojení agentů, kteří jej používají."
 
+# AI Translated
 msgid "Server port"
-msgstr ""
+msgstr "Port serveru"
 
+# AI Translated
 msgid "Local port of the MCP server."
-msgstr ""
+msgstr "Místní port serveru MCP."
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: changing the port moves the MCP server the agents connect to."
-msgstr ""
+msgstr "%1%: změna portu přesune server MCP, ke kterému se agenti připojují."
 
 msgid "Load behavior"
 msgstr "Chování při načítání"
@@ -12720,10 +12763,11 @@ msgstr "bitů"
 msgid "Associate files to OrcaSlicer"
 msgstr "Přiřadit soubory k APsliceru"
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: a file association is a setting of Windows."
-msgstr ""
+msgstr "%1%: přiřazení souborů je nastavení systému Windows."
 
 msgid "Associate 3MF files to OrcaSlicer"
 msgstr "Přiřadit soubory 3MF k APsliceru"
@@ -12781,10 +12825,11 @@ msgstr "Odstranit omezení smíšených teplot"
 msgid "With this option enabled, you can print materials with a large temperature difference together."
 msgstr "Pokud je tato volba povolena, můžete společně tisknout materiály s velkým rozdílem teplot."
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: turning it on asks to confirm a warning first."
-msgstr ""
+msgstr "%1%: zapnutí nejprve vyžaduje potvrzení varování."
 
 # AI Translated
 msgid "Remember last print action"
@@ -12812,15 +12857,19 @@ msgstr ""
 "Jakákoli jiná hodnota vždy otevře daný typ zobrazení.\n"
 "Typ zobrazení můžete v náhledu následně stále přepnout."
 
+# AI Translated
 msgid "Simplify preview while dragging"
-msgstr ""
+msgstr "Zjednodušit náhled při tažení"
 
+# AI Translated
 msgid "Solid model"
-msgstr ""
+msgstr "Plný model"
 
+# AI Translated
 msgid "Shell only"
-msgstr ""
+msgstr "Pouze plášť"
 
+# AI Translated
 msgid ""
 "What the sliced preview draws while you drag the camera or a preview slider, or zoom with the mouse wheel, so that large prints stay responsive. The full toolpaths are restored as soon as you let go.\n"
 "Off: the full toolpaths.\n"
@@ -12828,13 +12877,20 @@ msgid ""
 "Shell only: every layer without its sparse infill, internal solid infill, internal bridges and gap fill, which lie under the walls and skins. Walls, top and bottom surfaces, bridges, supports and the prime tower are drawn whole, so the print looks the same from outside.\n"
 "The bottom and top layers of the visible range are always drawn whole; a layer with no infill of its own, as with infill combination, takes the layers down to the nearest one with infill along."
 msgstr ""
+"Co slicovaný náhled vykresluje, když táhnete kamerou nebo posuvníkem náhledu nebo přibližujete kolečkem myši, aby velké tisky zůstaly plynulé. Úplné dráhy nástroje se obnoví, jakmile pustíte.\n"
+"Vypnuto: úplné dráhy nástroje.\n"
+"Plný model: slicované objekty a základní věž jako plné tvary v barvách aktuálního zobrazení, oříznuté na viditelný rozsah vrstev, přičemž jejich spodní a horní vrstvy a podpory se vykreslují jako dráhy nástroje. Negativní objemy se nevyřezávají. Tisk objekt po objektu nebo tisk na pásové tiskárně si ponechává úplné dráhy nástroje.\n"
+"Pouze plášť: každá vrstva bez řídké výplně, vnitřní plné výplně, vnitřních můstků a vyplnění mezer, které leží pod stěnami a povrchy. Stěny, horní a spodní povrchy, můstky, podpory a základní věž se vykreslují celé, takže tisk vypadá zvenku stejně.\n"
+"Spodní a horní vrstvy viditelného rozsahu se vždy vykreslují celé; vrstva bez vlastní výplně, jako při kombinaci výplně, se vykreslí i s vrstvami až po nejbližší vrstvu s výplní."
 
+# AI Translated
 msgid "Warn when the preview renders slowly"
-msgstr ""
+msgstr "Upozornit na pomalé vykreslování náhledu"
 
+# AI Translated
 #. TRN "Shell only" and "Solid model" are values of "Simplify preview while dragging" above; keep them as translated there.
 msgid "Show a notification when the sliced preview draws slower than 15 frames per second for 5 seconds while you drag it. It suggests Shell only, or Solid model when Shell only is already on or would not help."
-msgstr ""
+msgstr "Zobrazí oznámení, když se slicovaný náhled při tažení vykresluje pomaleji než 15 snímků za sekundu po dobu 5 sekund. Navrhne Pouze plášť, nebo Plný model, když je Pouze plášť už zapnutý nebo by nepomohl."
 
 # AI Translated
 msgid "Dim lower layers"
@@ -13013,44 +13069,57 @@ msgstr "Tažení pravým tlačítkem myši"
 msgid "Set the action that dragging the right mouse button should perform."
 msgstr "Nastavte akci, kterou má provádět tažení pravým tlačítkem myši."
 
+# AI Translated
 msgid "Colours"
-msgstr ""
+msgstr "Barvy"
 
+# AI Translated
 msgid "Main colour"
-msgstr ""
+msgstr "Hlavní barva"
 
+# AI Translated
 msgid "Colour of the buttons, highlights and icons, for example #E8590C (orange), #7C3AED (purple) or #16A34A (green). Leave empty for the default colour."
-msgstr ""
+msgstr "Barva tlačítek, zvýraznění a ikon, například #E8590C (oranžová), #7C3AED (fialová) nebo #16A34A (zelená). Ponechte prázdné pro výchozí barvu."
 
+# AI Translated
 msgid "Plate colour"
-msgstr ""
+msgstr "Barva desky"
 
+# AI Translated
 msgid "Colour of the print plate in the 3D view, for example #3A3A3A. Leave empty for the default colour."
-msgstr ""
+msgstr "Barva tiskové desky ve 3D zobrazení, například #3A3A3A. Ponechte prázdné pro výchozí barvu."
 
+# AI Translated
 msgid "Text colour"
-msgstr ""
+msgstr "Barva textu"
 
+# AI Translated
 msgid "Colour of the text in the windows and panels, for example #1E1E1E. Leave empty for the default colour."
-msgstr ""
+msgstr "Barva textu v oknech a panelech, například #1E1E1E. Ponechte prázdné pro výchozí barvu."
 
+# AI Translated
 msgid "Background colour"
-msgstr ""
+msgstr "Barva pozadí"
 
+# AI Translated
 msgid "Colour of the background of the windows and panels, for example #FAF7F2. Leave empty for the default colour."
-msgstr ""
+msgstr "Barva pozadí oken a panelů, například #FAF7F2. Ponechte prázdné pro výchozí barvu."
 
+# AI Translated
 msgid "Background around the plate"
-msgstr ""
+msgstr "Pozadí kolem desky"
 
+# AI Translated
 msgid "Colour of the 3D view around the plate. Leave empty to follow the background colour."
-msgstr ""
+msgstr "Barva 3D zobrazení kolem desky. Ponechte prázdné, aby se použila barva pozadí."
 
+# AI Translated
 msgid "Plate takes the colour of the first filament"
-msgstr ""
+msgstr "Deska přebírá barvu prvního filamentu"
 
+# AI Translated
 msgid "The plate in the 3D view takes the colour of the first filament. Useful with multicolour printers."
-msgstr ""
+msgstr "Deska ve 3D zobrazení převezme barvu prvního filamentu. Užitečné u vícebarevných tiskáren."
 
 msgid "General"
 msgstr "Obecné"
@@ -13142,11 +13211,13 @@ msgstr ""
 "Zobrazí dráhy nástroje v Náhledu s odleskem lesklého plastu v realistickém zobrazení.\n"
 "Při vypnutí je průsvitný filament matný a neprůhledný si zachová odlesk běžného zobrazení."
 
+# AI Translated
 msgid "Persistent"
-msgstr ""
+msgstr "Trvalý"
 
+# AI Translated
 msgid "When Outline is enabled in the 3D canvas menu, outlines visible objects even when they are not selected."
-msgstr ""
+msgstr "Když je v nabídce 3D plátna zapnutý Obrys, obrysuje viditelné objekty, i když nejsou vybrané."
 
 msgid "Anti-aliasing"
 msgstr "Anti-aliasing"
@@ -13285,10 +13356,11 @@ msgstr "Připojení"
 msgid "Login region"
 msgstr "Oblast přihlášení"
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: changing the login region signs out of the cloud account."
-msgstr ""
+msgstr "%1%: změna oblasti přihlášení odhlásí cloudový účet."
 
 msgid "Stealth mode"
 msgstr "Stealth režim"
@@ -13348,10 +13420,11 @@ msgstr "Síťový plug-in Bambu"
 msgid "Enable Bambu network plug-in"
 msgstr "Povolit síťový plug-in Bambu"
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: enabling the Bambu network plug-in downloads and installs it."
-msgstr ""
+msgstr "%1%: povolení síťového pluginu Bambu jej stáhne a nainstaluje."
 
 msgid "Network plug-in version"
 msgstr "Verze síťového pluginu"
@@ -13359,10 +13432,11 @@ msgstr "Verze síťového pluginu"
 msgid "Select the network plug-in version to use"
 msgstr "Vyberte verzi síťového pluginu"
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: switching the version downloads or reloads the network plug-in."
-msgstr ""
+msgstr "%1%: přepnutí verze stáhne nebo znovu načte síťový plugin."
 
 msgid "Skip AMS blacklist check"
 msgstr "Přeskočit kontrolu blacklistu AMS"
@@ -13440,208 +13514,256 @@ msgstr "ladění"
 msgid "trace"
 msgstr "trasování"
 
+# AI Translated
 #. TRN %1% is a preference's key.
 #, boost-format
 msgid "%1% is a checkbox: give true or false."
-msgstr ""
+msgstr "%1% je zaškrtávací pole: zadejte true nebo false."
 
+# AI Translated
 #. TRN %1% is a preference's key, %2% the value a call gave it.
 #, boost-format
 msgid "%1% has no choice \"%2%\"."
-msgstr ""
+msgstr "%1% nemá volbu \"%2%\"."
 
+# AI Translated
 #. TRN %1% is a preference's key.
 #, boost-format
 msgid "%1% takes a number."
-msgstr ""
+msgstr "%1% přijímá číslo."
 
+# AI Translated
 #. TRN %1% is a preference's key.
 #, boost-format
 msgid "%1% takes a whole number."
-msgstr ""
+msgstr "%1% přijímá celé číslo."
 
+# AI Translated
 #. TRN %1% is a preference's key, %2% and %3% the lowest and highest numbers it takes.
 #, boost-format
 msgid "%1% takes a number from %2% to %3%."
-msgstr ""
+msgstr "%1% přijímá číslo od %2% do %3%."
 
+# AI Translated
 #. TRN %1% is a preference's key, %2% the lowest number it takes.
 #, boost-format
 msgid "%1% takes a number of at least %2%."
-msgstr ""
+msgstr "%1% přijímá číslo alespoň %2%."
 
+# AI Translated
 #. TRN %1% is a preference's key, %2% the highest number it takes.
 #, boost-format
 msgid "%1% takes a number of at most %2%."
-msgstr ""
+msgstr "%1% přijímá číslo nejvýše %2%."
 
+# AI Translated
 #. TRN %1% is a preference's key.
 #, boost-format
 msgid "%1% takes a text."
-msgstr ""
+msgstr "%1% přijímá text."
 
+# AI Translated
 #. TRN %1% is a preference's key, %2% the text a call gave it.
 #, boost-format
 msgid "%1% takes the absolute path of an existing folder, which \"%2%\" is not."
-msgstr ""
+msgstr "%1% přijímá absolutní cestu k existující složce, což \"%2%\" není."
 
+# AI Translated
 #. TRN %1% is the name of a setting a call asked for.
 #, boost-format
 msgid "%1% is not a setting of the Preferences dialog."
-msgstr ""
+msgstr "%1% není nastavení dialogu Předvolby."
 
+# AI Translated
 #. TRN %1% is the name of a setting that the Preferences dialog shows only in some cases.
 #, boost-format
 msgid "The Preferences dialog does not show %1% now."
-msgstr ""
+msgstr "Dialog Předvolby nyní nezobrazuje %1%."
 
+# AI Translated
 #, boost-format
 msgid "\"%1%\" names several hidden presets. Use the preset's internal name."
-msgstr ""
+msgstr "\"%1%\" označuje několik skrytých předvoleb. Použijte interní název předvolby."
 
+# AI Translated
 #, boost-format
 msgid "\"%1%\" is not compatible with the selected printer."
-msgstr ""
+msgstr "\"%1%\" není kompatibilní s vybranou tiskárnou."
 
+# AI Translated
 #. TRN %1% is a preset name, %2% a filament slot number.
 #, boost-format
 msgid "The selector of filament slot %2% does not offer \"%1%\"."
-msgstr ""
+msgstr "Výběr slotu filamentu %2% nenabízí \"%1%\"."
 
+# AI Translated
 #, boost-format
 msgid "The preset selector does not offer \"%1%\"."
-msgstr ""
+msgstr "Výběr předvolby nenabízí \"%1%\"."
 
+# AI Translated
 #, boost-format
 msgid "The name \"%1%\" is ambiguous in the selector of filament slot %2%. Use the preset's internal name."
-msgstr ""
+msgstr "Název \"%1%\" je ve výběru slotu filamentu %2% nejednoznačný. Použijte interní název předvolby."
 
+# AI Translated
 #, boost-format
 msgid "The name \"%1%\" is ambiguous in the preset selector. Use the preset's internal name."
-msgstr ""
+msgstr "Název \"%1%\" je ve výběru předvolby nejednoznačný. Použijte interní název předvolby."
 
+# AI Translated
 msgid "The settings tab is not available."
-msgstr ""
+msgstr "Karta nastavení není k dispozici."
 
+# AI Translated
 #. TRN %1% is the filament slot number asked for, %2% the last slot's number.
 #, boost-format
 msgid "Filament slot %1% does not exist (the slots are 1..%2%)"
-msgstr ""
+msgstr "Slot filamentu %1% neexistuje (sloty jsou 1..%2%)"
 
+# AI Translated
 msgid "The unsaved changes cannot be transferred: a printer's changes stay with it."
-msgstr ""
+msgstr "Neuložené změny nelze přenést: změny tiskárny zůstávají u ní."
 
+# AI Translated
 #, boost-format
 msgid "The unsaved changes cannot be transferred: \"%1%\" is a filament of another type."
-msgstr ""
+msgstr "Neuložené změny nelze přenést: \"%1%\" je filament jiného typu."
 
+# AI Translated
 #, boost-format
 msgid "Filament slot %1% is a mixed-color virtual slot, which has no filament preset of its own."
-msgstr ""
+msgstr "Slot filamentu %1% je virtuální slot míchaných barev, který nemá vlastní předvolbu filamentu."
 
+# AI Translated
 #, boost-format
 msgid "Selecting \"%1%\" was cancelled."
-msgstr ""
+msgstr "Výběr \"%1%\" byl zrušen."
 
+# AI Translated
 #. TRN %1% is the preset asked for, %2% the one that is selected.
 #, boost-format
 msgid "\"%2%\" was selected instead of \"%1%\"."
-msgstr ""
+msgstr "Místo \"%1%\" bylo vybráno \"%2%\"."
 
+# AI Translated
 msgid ""
 "No presets were imported.\n"
 "Hint: Make sure you have added the corresponding printer before importing the configs."
 msgstr ""
+"Nebyly importovány žádné předvolby.\n"
+"Tip: Před importem konfigurací se ujistěte, že jste přidali odpovídající tiskárnu."
 
 # AI Translated
 msgid "Sign in to sync presets."
 msgstr "Pro synchronizaci předvoleb se přihlaste."
 
+# AI Translated
 msgid "Filament slots belong to a filament (FFF) project, not to a G-code file."
-msgstr ""
+msgstr "Sloty filamentu patří k projektu tisku z filamentu (FFF), ne k souboru G-code."
 
+# AI Translated
 msgid "No more filament slots can be added."
-msgstr ""
+msgstr "Nelze přidat další sloty filamentu."
 
+# AI Translated
 msgid "The only filament slot cannot be deleted."
-msgstr ""
+msgstr "Jediný slot filamentu nelze smazat."
 
+# AI Translated
 msgid "Give the filaments and their ratios together, or neither for the dialog."
-msgstr ""
+msgstr "Zadejte filamenty a jejich poměry společně, nebo nic z toho pro dialog."
 
+# AI Translated
 msgid "No filament slot was added."
-msgstr ""
+msgstr "Nebyl přidán žádný slot filamentu."
 
+# AI Translated
 #. TRN %1% is the number of the last filament slot.
 #, boost-format
 msgid "Filament slot must be 1 to %1%."
-msgstr ""
+msgstr "Slot filamentu musí být 1 až %1%."
 
+# AI Translated
 #. TRN %1% is the number of the last filament slot.
 #, boost-format
 msgid "The slot to merge into must be 1 to %1%."
-msgstr ""
+msgstr "Slot, do kterého se slučuje, musí být 1 až %1%."
 
+# AI Translated
 msgid "A filament slot cannot be merged into itself."
-msgstr ""
+msgstr "Slot filamentu nelze sloučit sám se sebou."
 
+# AI Translated
 #. TRN %1% is a filament slot number.
 #, boost-format
 msgid "Filament slot %1% is a mixed filament, which can be deleted but not merged."
-msgstr ""
+msgstr "Slot filamentu %1% je míchaný filament, který lze smazat, ale ne sloučit."
 
+# AI Translated
 msgid "With one physical filament the mixed filaments are hidden and cannot be deleted; add a filament slot first."
-msgstr ""
+msgstr "S jedním fyzickým filamentem jsou míchané filamenty skryté a nelze je smazat; nejprve přidejte slot filamentu."
 
+# AI Translated
 #, boost-format
 msgid "Deleting filament slot %1% shifts the tool numbers of the slots after it."
-msgstr ""
+msgstr "Smazání slotu filamentu %1% posune čísla nástrojů slotů za ním."
 
+# AI Translated
 #. TRN %1% is a filament slot number, %2% the slot of the mixed filament that mixes it.
 #, boost-format
 msgid "Merging filament slot %1% into the mixed filament of slot %2% removes a filament that mixed filament mixes."
-msgstr ""
+msgstr "Sloučení slotu filamentu %1% do míchaného filamentu slotu %2% odstraní filament, který tento míchaný filament míchá."
 
+# AI Translated
 #. TRN %1% is a filament slot number.
 #, boost-format
 msgid "Merging filament slot %1% was cancelled."
-msgstr ""
+msgstr "Sloučení slotu filamentu %1% bylo zrušeno."
 
+# AI Translated
 #. TRN %1% is a filament slot number.
 #, boost-format
 msgid "Deleting filament slot %1% was cancelled."
-msgstr ""
+msgstr "Smazání slotu filamentu %1% bylo zrušeno."
 
+# AI Translated
 msgid "The filament slot was not deleted."
-msgstr ""
+msgstr "Slot filamentu nebyl smazán."
 
+# AI Translated
 #. TRN %1% is a filament slot number.
 #, boost-format
 msgid "Filament %1% is named twice: a mixed filament mixes each filament once."
-msgstr ""
+msgstr "Filament %1% je uveden dvakrát: míchaný filament míchá každý filament jen jednou."
 
+# AI Translated
 msgid "A mixed filament mixes two filaments or more."
-msgstr ""
+msgstr "Míchaný filament míchá dva nebo více filamentů."
 
+# AI Translated
 #. TRN %1% is the filament slot asked for, %2% the number of the last filament that can be mixed.
 #, boost-format
 msgid "Filament %1% does not exist: the filaments that mix are 1 to %2%."
-msgstr ""
+msgstr "Filament %1% neexistuje: míchat lze filamenty 1 až %2%."
 
 # AI Translated
 msgid "Cannot mix different filament types"
 msgstr "Nelze míchat různé typy filamentů"
 
+# AI Translated
 msgid "Give one ratio per filament, as percentages that add up to 100."
-msgstr ""
+msgstr "Zadejte jeden poměr pro každý filament, jako procenta, jejichž součet je 100."
 
+# AI Translated
 msgid "No mixed filament was added."
-msgstr ""
+msgstr "Nebyl přidán žádný míchaný filament."
 
+# AI Translated
 #. TRN %1% is a filament slot number.
 #, boost-format
 msgid "Filament slot %1% is not a mixed filament."
-msgstr ""
+msgstr "Slot filamentu %1% není míchaný filament."
 
 # AI Translated
 msgid "Connect a printer to synchronize the AMS filament list."
@@ -13669,87 +13791,110 @@ msgstr "Všechny filamenty v tiskárně mají neznámý typ. Nastavte typ filame
 msgid "The currently connected printer on the device page is not %s. Please switch to %s before syncing."
 msgstr "Aktuálně připojená tiskárna na stránce zařízení není %s. Před synchronizací přepněte na %s."
 
+# AI Translated
 msgid "Map takes a project with objects on a plate; with none, the filament list is overwritten."
-msgstr ""
+msgstr "Mapování vyžaduje projekt s objekty na desce; bez nich se seznam filamentů přepíše."
 
 msgid "There are no compatible filaments, and sync is not performed."
 msgstr "Nejsou k dispozici žádné kompatibilní filamenty, synchronizace nebyla provedena."
 
+# AI Translated
 msgid "This printer has no print host. Set one in the printer's connection settings."
-msgstr ""
+msgstr "Tato tiskárna nemá tiskového hostitele. Nastavte jej v nastavení připojení tiskárny."
 
+# AI Translated
 msgid "Not every plate is sliced and ready to print. Slice all plates first."
-msgstr ""
+msgstr "Ne všechny desky jsou slicované a připravené k tisku. Nejprve slicujte všechny desky."
 
+# AI Translated
 msgid "The plate is not sliced and ready to print. Slice it first."
-msgstr ""
+msgstr "Deska není slicovaná a připravená k tisku. Nejprve ji slicujte."
 
+# AI Translated
 msgid "For this printer the Print button offers no action on all plates. Name one plate."
-msgstr ""
+msgstr "U této tiskárny tlačítko Tisk nenabízí žádnou akci pro všechny desky. Uveďte jednu desku."
 
+# AI Translated
 msgid "This printer's kind of print host has no connection test."
-msgstr ""
+msgstr "Tento druh tiskového hostitele tiskárny nemá test připojení."
 
+# AI Translated
 msgid "No printer is connected. Connect one on the Device tab."
-msgstr ""
+msgstr "Není připojena žádná tiskárna. Připojte ji na kartě Zařízení."
 
+# AI Translated
 #, boost-format
 msgid "The printer's state is %1%, in which its print cannot be paused."
-msgstr ""
+msgstr "Stav tiskárny je %1%, ve kterém nelze tisk pozastavit."
 
+# AI Translated
 #, boost-format
 msgid "The printer's state is %1%, in which no print is paused to resume."
-msgstr ""
+msgstr "Stav tiskárny je %1%, ve kterém není pozastavený žádný tisk k obnovení."
 
+# AI Translated
 #, boost-format
 msgid "The printer's state is %1%, in which no print runs to stop."
-msgstr ""
+msgstr "Stav tiskárny je %1%, ve kterém neběží žádný tisk k zastavení."
 
+# AI Translated
 msgid "The printer does not support this command."
-msgstr ""
+msgstr "Tiskárna tento příkaz nepodporuje."
 
+# AI Translated
 #, boost-format
 msgid "The command was not sent to the printer (error %1%)."
-msgstr ""
+msgstr "Příkaz nebyl odeslán do tiskárny (chyba %1%)."
 
+# AI Translated
 msgid "A cut object keeps its number of instances."
-msgstr ""
+msgstr "Řezaný objekt si ponechává svůj počet instancí."
 
+# AI Translated
 msgid "The project has unsaved changes."
-msgstr ""
+msgstr "Projekt má neuložené změny."
 
+# AI Translated
 #. TRN %1% is a file's path inside a ZIP archive.
 #, boost-format
 msgid "The archive holds no model file %1%."
-msgstr ""
+msgstr "Archiv neobsahuje soubor modelu %1%."
 
+# AI Translated
 #. TRN %1% is a file's path.
 #, boost-format
 msgid "%1% could not be read as a ZIP archive."
-msgstr ""
+msgstr "%1% nelze načíst jako archiv ZIP."
 
+# AI Translated
 msgid "Nothing was imported."
-msgstr ""
+msgstr "Nic nebylo importováno."
 
+# AI Translated
 msgid "A project is saved without G-code, so its file name cannot end in .gcode.3mf. Export the sliced file instead."
-msgstr ""
+msgstr "Projekt se ukládá bez G-code, takže název jeho souboru nemůže končit na .gcode.3mf. Místo toho exportujte slicovaný soubor."
 
+# AI Translated
 msgid "The project was not saved."
-msgstr ""
+msgstr "Projekt nebyl uložen."
 
+# AI Translated
 msgid "Make every instance of the object printable first."
-msgstr ""
+msgstr "Nejprve nastavte všechny instance objektu jako tisknutelné."
 
+# AI Translated
 #. TRN %1% is an object's name.
 #, boost-format
 msgid "\"%1%\" has one instance, and an object keeps at least one."
-msgstr ""
+msgstr "\"%1%\" má jednu instanci a objekt si vždy ponechává alespoň jednu."
 
+# AI Translated
 msgid "The number of instances is a whole number from 1 to 1000."
-msgstr ""
+msgstr "Počet instancí je celé číslo od 1 do 1000."
 
+# AI Translated
 msgid "Close the gizmo that is editing the object first."
-msgstr ""
+msgstr "Nejprve zavřete gizmo, které objekt upravuje."
 
 msgctxt "Layers"
 msgid "Top"
@@ -14080,8 +14225,9 @@ msgctxt "IDEX/IQEX role"
 msgid "Span"
 msgstr "Span"
 
+# AI Translated
 msgid "Drives every sliced path. Always tool 1 — use Tool 1 Position above to choose which corner of the bed it occupies. It cannot be moved from the grid."
-msgstr ""
+msgstr "Řídí všechny slicované dráhy. Vždy nástroj 1 – pomocí volby Poloha nástroje 1 výše zvolte, který roh podložky zabírá. Z mřížky jej nelze přesunout."
 
 # AI Translated
 msgid "Follows the Primary at the firmware level, printing the same paths offset into its own zone."
@@ -14282,24 +14428,29 @@ msgstr "Některé typy trysek nejsou nastavené. Před synchronizací nastavte t
 msgid "Sync extruder infomation"
 msgstr "Synchronizovat informace o extruderu"
 
+# AI Translated
 msgid "Delete this printer"
-msgstr ""
+msgstr "Smazat tuto tiskárnu"
 
 # AI Translated
 msgid "Synchronize nozzle information and the number of AMS"
 msgstr "Synchronizovat informace o trysce a počet AMS"
 
+# AI Translated
 msgid "+ Add"
-msgstr ""
+msgstr "+ Přidat"
 
+# AI Translated
 msgid "Add another printer (brand and model)"
-msgstr ""
+msgstr "Přidat další tiskárnu (značka a model)"
 
+# AI Translated
 msgid "+ Create"
-msgstr ""
+msgstr "+ Vytvořit"
 
+# AI Translated
 msgid "Create a custom printer (your own settings)"
-msgstr ""
+msgstr "Vytvořit vlastní tiskárnu (vlastní nastavení)"
 
 msgid "Click to edit preset"
 msgstr "Klikněte pro úpravu předvolby"
@@ -14332,11 +14483,13 @@ msgstr "Odstranit poslední filament"
 msgid "Synchronize filament list from AMS"
 msgstr "Synchronizovat seznam filamentů z AMS"
 
+# AI Translated
 msgid "+ More filaments"
-msgstr ""
+msgstr "+ Další filamenty"
 
+# AI Translated
 msgid "Add other filaments (brands and types)"
-msgstr ""
+msgstr "Přidat další filamenty (značky a typy)"
 
 msgid "Set filaments to use"
 msgstr "Nastavit používané filamenty"
@@ -14367,8 +14520,9 @@ msgstr "Hledat desku, objekt a díl."
 msgid "Pellets"
 msgstr "Pelety"
 
+# AI Translated
 msgid "The settings of this printer come from a single source (firmware or web search). Check the bed size, the first layer and the retraction before a long print."
-msgstr ""
+msgstr "Nastavení této tiskárny pochází z jediného zdroje (firmware nebo vyhledávání na webu). Před dlouhým tiskem zkontrolujte velikost podložky, první vrstvu a retrakci."
 
 # AI Translated
 msgid "Mixed filament has broken component references"
@@ -14386,8 +14540,9 @@ msgstr[0] "Odebrat %1% míchaný filament?"
 msgstr[1] "Odebrat všechny %1% míchané filamenty?"
 msgstr[2] "Odebrat všech %1% míchaných filamentů?"
 
+# AI Translated
 msgid "Removing this filament will shift the tool numbers of later filament slots. Check that the filament assignments still match your printer's physical tools. Continue?"
-msgstr ""
+msgstr "Odebrání tohoto filamentu posune čísla nástrojů následujících slotů filamentu. Zkontrolujte, že přiřazení filamentů stále odpovídá fyzickým nástrojům vaší tiskárny. Pokračovat?"
 
 # AI Translated
 msgid "The target mixed filament uses this physical filament as a component. Merging will remove this physical filament and may invalidate the mixed filament. Continue?"
@@ -14602,8 +14757,9 @@ msgstr "Chcete synchronizovat informace o tiskárně a automaticky přepnout př
 msgid "This project contains a model made in the Design tab and no other geometry. Enable \"CAD feature (experimental)\" in Preferences and restart to see and edit it; it is kept when the project is saved."
 msgstr "Tento projekt obsahuje model vytvořený na kartě Návrh a žádnou jinou geometrii. Chcete-li jej zobrazit a upravit, zapněte v Předvolbách \"Funkce CAD (experimentální)\" a restartujte aplikaci; při uložení projektu zůstane zachován."
 
+# AI Translated
 msgid "The invalid area has been removed, so please define it again using a valid polygon."
-msgstr ""
+msgstr "Neplatná oblast byla odstraněna, definujte ji prosím znovu pomocí platného mnohoúhelníku."
 
 msgid "Your object appears to be too large, do you want to scale it down to fit the print bed automatically?"
 msgstr "Váš objekt je příliš velký. Chcete jej automaticky zmenšit, aby se vešel na tiskovou podložku?"
@@ -14728,9 +14884,10 @@ msgstr "Neplatná data"
 msgid "Slicing Canceled"
 msgstr "Slicing zrušen"
 
+# AI Translated
 #, boost-format
 msgid "Filament %1%: this print needs %2% g, but only %3% g are left on the spool."
-msgstr ""
+msgstr "Filament %1%: tento tisk potřebuje %2% g, ale na cívce zbývá jen %3% g."
 
 # AI Translated
 #, c-format, boost-format
@@ -14872,7 +15029,7 @@ msgid "Download failed; unknown file format."
 msgstr "Stažení selhalo, neznámý formát souboru."
 
 msgid "Importing to Orca Slicer failed. Please download the file and manually import it."
-msgstr "Import do APslicer Sliceru se nezdařil. Stáhněte si prosím soubor a importujte jej ručně."
+msgstr "Import do APsliceru se nezdařil. Stáhněte si prosím soubor a importujte jej ručně."
 
 msgid "Downloading project..."
 msgstr "Stahování projektu..."
@@ -14996,9 +15153,10 @@ msgstr "Otevřít jako projekt"
 msgid "Import geometry only"
 msgstr "Importovat pouze geometrii"
 
+# AI Translated
 #, boost-format
 msgid "This project was made for another printer (%1%): only the parts were loaded, your printer and settings are kept."
-msgstr ""
+msgstr "Tento projekt byl vytvořen pro jinou tiskárnu (%1%): načteny byly jen díly, vaše tiskárna a nastavení zůstávají."
 
 msgid "Only one G-code file can be opened at a time."
 msgstr "Najednou lze otevřít pouze jeden G-code soubor."
@@ -15110,10 +15268,13 @@ msgstr ""
 "Tisk podle objektu:\n"
 "Doporučujeme použít automatické rozmístění pro zabránění kolizím při tisku."
 
+# AI Translated
 msgid ""
 "Arrange is not available when printing by object with a per-object skirt and Skirt minimum extrusion length is not zero.\n"
 "Please set Skirt minimum extrusion length to zero or change the print sequence or skirt type to use Arrange."
 msgstr ""
+"Rozložit není k dispozici při tisku po objektech s okrajem pro každý objekt, pokud Minimální délka extruze okraje není nulová.\n"
+"Nastavte Minimální délku extruze okraje na nulu nebo změňte sekvenci tisku či typ okraje, abyste mohli použít Rozložit."
 
 msgid "Send G-code"
 msgstr "Odeslat G-code"
@@ -15224,10 +15385,11 @@ msgstr "Trojúhelníky: %1%\n"
 msgid "Use \"Fix Model\" to repair the mesh."
 msgstr "Pro opravu mesh použijte „Opravit model“."
 
+# AI Translated
 #. TRN %1%: plate number, %2%: filament number, %3%: filament preset name, %4%: build plate type, such as "Textured PEI Plate"
 #, boost-format
 msgid "Plate %1%: filament %2% (%3%) has a bed temperature of 0 on the %4%. Filament presets use 0 for plates that do not suit the filament; if you did not set it on purpose, choose another plate."
-msgstr ""
+msgstr "Deska %1%: filament %2% (%3%) má na %4% teplotu podložky 0. Předvolby filamentů používají 0 pro desky, které se pro filament nehodí; pokud jste ji nenastavili záměrně, zvolte jinou desku."
 
 #, c-format, boost-format
 msgid "Plate %d: %s is not suggested for use printing filament %s (%s). If you still want to do this print job, please set this filament's bed temperature to a number that is not zero."
@@ -15337,52 +15499,70 @@ msgstr "Vyberte složku pro stažené položky"
 msgid "Choose Download Directory"
 msgstr "Vyberte adresář pro stažení"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Another OrcaSlicer window is serving agents. This window takes over when it closes."
-msgstr "Another APslicer window is serving agents. This window takes over when it closes."
+msgstr "Agenty obsluhuje jiné okno APslicer. Toto okno převezme jeho roli, až se zavře."
 
+# AI Translated
 msgid "Not running"
-msgstr ""
+msgstr "Neběží"
 
+# AI Translated
 msgid "The port must be between 1024 and 65535"
-msgstr ""
+msgstr "Port musí být mezi 1024 a 65535"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "The agent connects to the open OrcaSlicer while the MCP server is on. The setup holds the access token, so don't share it."
-msgstr "The agent connects to the open APslicer while the MCP server is on. The setup holds the access token, so don't share it."
+msgstr "Agent se připojuje k otevřenému APslicer, dokud je server MCP zapnutý. Nastavení obsahuje přístupový token, proto jej nesdílejte."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "The agent starts this copy of OrcaSlicer when it isn't open, so set the agent up again after OrcaSlicer moves."
-msgstr "The agent starts this copy of APslicer when it isn't open, so set the agent up again after APslicer moves."
+msgstr "Agent spustí tuto kopii APslicer, když není otevřená, proto po přesunutí APslicer agenta nastavte znovu."
 
+# AI Translated
 msgid "Run the copied command in a terminal, then start a new Claude Code session."
-msgstr ""
+msgstr "Spusťte zkopírovaný příkaz v terminálu a pak zahajte novou relaci Claude Code."
 
+# AI Translated
 msgid "Add the copied lines to config.toml in the .codex folder of your home folder, then start a new Codex session."
-msgstr ""
+msgstr "Přidejte zkopírované řádky do config.toml ve složce .codex ve své domovské složce a pak zahajte novou relaci Codex."
 
+# AI Translated
 msgid "Add the copied setting to opencode.json in the .config/opencode folder of your home folder, then restart opencode."
-msgstr ""
+msgstr "Přidejte zkopírované nastavení do opencode.json ve složce .config/opencode ve své domovské složce a pak restartujte opencode."
 
+# AI Translated
 msgid "Add the copied entry to cordis.patch.yml in the .dsh folder of your home folder, then restart DeepSeek Harness."
-msgstr ""
+msgstr "Přidejte zkopírovaný záznam do cordis.patch.yml ve složce .dsh ve své domovské složce a pak restartujte DeepSeek Harness."
 
+# AI Translated
 msgid "Other apps"
-msgstr ""
+msgstr "Jiné aplikace"
 
+# AI Translated
 msgid "Add the copied settings to the app's MCP configuration file. For an app that can't connect over HTTP, choose stdio."
-msgstr ""
+msgstr "Přidejte zkopírovaná nastavení do konfiguračního souboru MCP aplikace. U aplikace, která se nemůže připojit přes HTTP, zvolte stdio."
 
+# AI Translated
 #. TRN Preferences, after a setting that a command line option turned on until OrcaSlicer closes. The row
 #. shows the saved setting, which the option does not change.
 msgid "(on for this run by the command line)"
-msgstr ""
+msgstr "(pro tento běh zapnuto příkazovým řádkem)"
 
+# AI Translated
 msgid "Unrestricted"
-msgstr ""
+msgstr "Bez omezení"
 
+# AI Translated
 msgid "Restricted"
-msgstr ""
+msgstr "Omezeno"
 
+# AI Translated
 msgid "Change"
-msgstr ""
+msgstr "Změnit"
 
 #, c-format, boost-format
 msgid ""
@@ -15496,35 +15676,47 @@ msgstr "Metrika"
 msgid "Imperial"
 msgstr "Imperiální"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Let AI agents such as Claude Code and Codex open and slice models, change settings and take screenshots while OrcaSlicer is open. Only programs on this computer can connect."
-msgstr "Let AI agents such as Claude Code and Codex open and slice models, change settings and take screenshots while APslicer is open. Only programs on this computer can connect."
+msgstr "Umožní agentům AI, jako jsou Claude Code a Codex, otevírat a slicovat modely, měnit nastavení a pořizovat snímky obrazovky, když je APslicer otevřený. Připojit se mohou pouze programy v tomto počítači."
 
+# AI Translated
 msgid "Toolbar"
-msgstr ""
+msgstr "Panel nástrojů"
 
 msgid "Customize"
 msgstr "Přizpůsobit"
 
+# AI Translated
 msgid "Server address"
-msgstr ""
+msgstr "Adresa serveru"
 
+# AI Translated
 msgid "The address agents connect to over HTTP, with the access token."
-msgstr ""
+msgstr "Adresa, ke které se agenti připojují přes HTTP s přístupovým tokenem."
 
+# AI Translated
 msgid "Connection type"
-msgstr ""
+msgstr "Typ připojení"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "How the agent you set up below connects to OrcaSlicer."
-msgstr "How the agent you set up below connects to APslicer."
+msgstr "Jak se agent, kterého nastavíte níže, připojuje k APslicer."
 
+# AI Translated
 msgid "Add to an agent"
-msgstr ""
+msgstr "Přidat do agenta"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Copy the setup that connects the chosen agent to OrcaSlicer."
-msgstr "Copy the setup that connects the chosen agent to APslicer."
+msgstr "Zkopírujte nastavení, které připojí zvoleného agenta k APslicer."
 
+# AI Translated
 msgid "Whether Python scripts are subject to the same permission checks as plugins, or bypass them."
-msgstr ""
+msgstr "Zda skripty Python podléhají stejným kontrolám oprávnění jako pluginy, nebo je obcházejí."
 
 # AI Translated
 msgid "File associations for the Microsoft Store version are managed by Windows Settings."
@@ -15537,20 +15729,25 @@ msgstr "Otevřít nastavení výchozích aplikací Windows"
 msgid "Associate web links to OrcaSlicer"
 msgstr "Přiřadit webové odkazy k APsliceru"
 
+# AI Translated
 msgid "The configured outline color is invalid."
-msgstr ""
+msgstr "Nastavená barva obrysu je neplatná."
 
+# AI Translated
 msgid "Persistent color"
-msgstr ""
+msgstr "Trvalá barva"
 
+# AI Translated
 msgid "Choose the color of the persistent outlines of unselected objects."
-msgstr ""
+msgstr "Zvolte barvu trvalých obrysů nevybraných objektů."
 
+# AI Translated
 msgid "Selection color"
-msgstr ""
+msgstr "Barva výběru"
 
+# AI Translated
 msgid "Choose the color of the outlines of selected objects."
-msgstr ""
+msgstr "Zvolte barvu obrysů vybraných objektů."
 
 # AI Translated
 msgid "3D scene benchmark"
@@ -15797,8 +15994,9 @@ msgstr "Filament %d (míchaný)"
 msgid "%1% needs %2%, whose material will not be published."
 msgstr "%1% vyžaduje %2%, jehož materiál nebude publikován."
 
+# AI Translated
 msgid "To publish a mixed filament, publish every filament it uses."
-msgstr ""
+msgstr "Chcete-li publikovat míchaný filament, publikujte všechny filamenty, které používá."
 
 # AI Translated
 msgid "Publish anyway"
@@ -15828,23 +16026,28 @@ msgstr "Úplné publikování"
 msgid "Embed the entire filament of this slot in the 3MF file"
 msgstr "Vložit celý filament tohoto slotu do souboru 3MF"
 
+# AI Translated
 msgctxt "Publish"
 msgid "Color"
-msgstr ""
+msgstr "Barva"
 
+# AI Translated
 msgid "Publish this filament slot's color in the 3MF file"
-msgstr ""
+msgstr "Publikovat barvu tohoto slotu filamentu v souboru 3MF"
 
+# AI Translated
 msgctxt "Publish"
 msgid "Type"
-msgstr ""
+msgstr "Typ"
 
+# AI Translated
 msgid "Publish this filament slot's material type in the 3MF file"
-msgstr ""
+msgstr "Publikovat typ materiálu tohoto slotu filamentu v souboru 3MF"
 
+# AI Translated
 #, c-format, boost-format
 msgid "Slot %d uses \"%s\". Select that filament in the sidebar first to edit its settings."
-msgstr ""
+msgstr "Slot %d používá \"%s\". Chcete-li upravit jeho nastavení, nejprve tento filament vyberte v postranním panelu."
 
 # AI Translated
 msgid "Filter non-selected"
@@ -15901,10 +16104,13 @@ msgstr "Předvolba „%1%“ již existuje a není kompatibilní s aktuální ti
 msgid "Please note that saving will overwrite the current preset."
 msgstr "Upozorňujeme, že uložením přepíšete tuto předvolbu."
 
+# AI Translated
 msgid ""
 "Name is invalid;\n"
 "control characters are not allowed."
 msgstr ""
+"Název je neplatný;\n"
+"řídicí znaky nejsou povoleny."
 
 # AI Translated
 msgid "The name is a reserved system name."
@@ -16995,8 +17201,9 @@ msgstr "Plný název profilu"
 msgid "symbolic profile name"
 msgstr "symbolický název profilu"
 
+# AI Translated
 msgid "Layers and perimeters"
-msgstr ""
+msgstr "Vrstvy a obvody"
 
 msgid "Walls"
 msgstr "Stěny"
@@ -17013,8 +17220,9 @@ msgstr "Stěny a povrchy"
 msgid "Bridging"
 msgstr "Mostování"
 
+# AI Translated
 msgid "Skirt and brim"
-msgstr ""
+msgstr "Okraj a límec"
 
 # AI Translated
 msgid "Raft"
@@ -17029,8 +17237,9 @@ msgstr "Žehlení podpory"
 msgid "Tree supports"
 msgstr "Stromové podpěry"
 
+# AI Translated
 msgid "Speed definition"
-msgstr ""
+msgstr "Definice rychlosti"
 
 msgid "First layer speed"
 msgstr "Rychlost první vrstvy"
@@ -17044,8 +17253,9 @@ msgstr "Rychlost převisů"
 msgid "Set speed for external and internal bridges"
 msgstr "Nastavit rychlost pro vnější a vnitřní mosty"
 
+# AI Translated
 msgid "Set volumetric speed for external and internal bridges"
-msgstr ""
+msgstr "Nastavit objemovou rychlost pro vnější a vnitřní můstky"
 
 msgid "Travel speed"
 msgstr "Rychlost přejezdu"
@@ -17077,8 +17287,9 @@ msgstr "Konturování v ose Z"
 msgid "Special mode"
 msgstr "Speciální režim"
 
+# AI Translated
 msgid "Output options"
-msgstr ""
+msgstr "Možnosti výstupu"
 
 msgid "G-code output"
 msgstr "Výstup G-code"
@@ -17111,8 +17322,9 @@ msgstr "Časté"
 msgid "Custom filament print order is unavailable while the plate contains mixed-color filaments."
 msgstr "Vlastní pořadí tisku filamentů není k dispozici, pokud deska obsahuje míchané filamenty."
 
+# AI Translated
 msgid "Fuzzy Skin"
-msgstr ""
+msgstr "Fuzzy skin"
 
 #, c-format, boost-format
 msgid ""
@@ -17348,11 +17560,13 @@ msgstr "Vybraná tiskárna nepodporuje řízení teploty komory."
 msgid "Set nonzero volumetric speed coefficients before enabling adaptive volumetric speed."
 msgstr "Před povolením adaptivní objemové rychlosti nastavte nenulové koeficienty objemové rychlosti."
 
+# AI Translated
 msgid "Select wipe tower Type 1 in the printer settings to use this setting."
-msgstr ""
+msgstr "Pro použití tohoto nastavení nastavte v nastavení tiskárny typ věže na očištění trysky na Typ 1."
 
+# AI Translated
 msgid "Select wipe tower Type 1 on a printer whose extruder holds more than one nozzle to use this setting."
-msgstr ""
+msgstr "Pro použití tohoto nastavení nastavte typ věže na očištění trysky na Typ 1 u tiskárny, jejíž extruder má více trysek."
 
 # AI Translated
 msgid "Enable multitool ramming to edit this setting."
@@ -17524,8 +17738,9 @@ msgstr "Omezení výšky vrstvy"
 msgid "Z-Hop"
 msgstr "Z-Hop"
 
+# AI Translated
 msgid "Rarely used setting: switch to Expert mode to see it."
-msgstr ""
+msgstr "Zřídka používané nastavení: pro jeho zobrazení přepněte do režimu Expert."
 
 # AI Translated
 # Needs human review: The English 'Marlin firmware G-code flavor' is the option shown as 'Marlin 2' in the G-code flavor list; check the hint reads right next to it.
@@ -17889,10 +18104,11 @@ msgctxt "Nozzle flow type"
 msgid "XHF"
 msgstr "XHF"
 
+# AI Translated
 #. TRN Printer settings extruder tab: the extruder's name, e.g. "Extruder 2", and its nozzle flow tag, e.g. "HF".
 #, c-format, boost-format
 msgid "%s: %s"
-msgstr ""
+msgstr "%s: %s"
 
 # AI Translated
 msgid "No modifications need to be copied."
@@ -17912,10 +18128,11 @@ msgstr "Upravit parametry %s"
 msgid "Do you want to modify the following parameters of the %s to that of the %s?"
 msgstr "Chcete upravit následující parametry %s podle %s?"
 
+# AI Translated
 #. TRN %1% is the extruder (or nozzle variant) the values are copied from, %2% the list of those they are copied to, as the switch names them, e.g. "T2 HF, T3 HF".
 #, boost-format
 msgid "Do you want to copy the following parameters of %1% to %2%?"
-msgstr ""
+msgstr "Chcete zkopírovat následující parametry z %1% do %2%?"
 
 msgid "Click to reset current value and attach to the global value."
 msgstr "Klikněte pro obnovení aktuální hodnoty a navázání na globální hodnotu."
@@ -18064,14 +18281,17 @@ msgstr ""
 "\n"
 "Můžete zrušit upravené hodnoty předvoleb nebo je přenést do nového projektu."
 
+# AI Translated
 msgid "Click the compare button to see the full value."
-msgstr ""
+msgstr "Úplnou hodnotu zobrazíte kliknutím na tlačítko porovnání."
 
+# AI Translated
 msgid "Process settings"
-msgstr ""
+msgstr "Nastavení procesu"
 
+# AI Translated
 msgid "Compare the full values"
-msgstr ""
+msgstr "Porovnat úplné hodnoty"
 
 msgid "Others"
 msgstr "Ostatní"
@@ -18465,122 +18685,159 @@ msgctxt "Printer vendor"
 msgid "Custom"
 msgstr "Vlastní"
 
+# AI Translated
 msgid "All brands"
-msgstr ""
+msgstr "Všechny značky"
 
+# AI Translated
 msgid "Is your printer modified?"
-msgstr ""
+msgstr "Je vaše tiskárna upravená?"
 
+# AI Translated
 msgid "For example another extruder, Klipper firmware, a levelling probe or another nozzle. APslicer then adapts the settings."
-msgstr ""
+msgstr "Například jiný extruder, firmware Klipper, sonda pro vyrovnání nebo jiná tryska. APslicer pak nastavení přizpůsobí."
 
+# AI Translated
 msgid "No, it is original"
-msgstr ""
+msgstr "Ne, je originální"
 
+# AI Translated
 msgid "Yes, it is modified"
-msgstr ""
+msgstr "Ano, je upravená"
 
+# AI Translated
 msgid "Direct drive: the motor sits on the print head. Bowden: the motor is on the frame and pushes the filament through a tube."
-msgstr ""
+msgstr "Direct drive: motor je na tiskové hlavě. Bowden: motor je na rámu a tlačí filament trubičkou."
 
+# AI Translated
 msgid "Original (unchanged)"
-msgstr ""
+msgstr "Originální (nezměněno)"
 
 # AI Translated
 msgid "Firmware"
 msgstr "Firmware"
 
+# AI Translated
 msgid "The program inside the printer's board. Klipper also needs a small computer (Raspberry Pi, Sonic Pad…)."
-msgstr ""
+msgstr "Program v desce tiskárny. Klipper navíc potřebuje malý počítač (Raspberry Pi, Sonic Pad…)."
 
+# AI Translated
 msgid "Levelling probe"
-msgstr ""
+msgstr "Sonda pro vyrovnání"
 
+# AI Translated
 msgid "A probe (BLTouch, CR Touch…) measures the bed before each print."
-msgstr ""
+msgstr "Sonda (BLTouch, CR Touch…) změří podložku před každým tiskem."
 
+# AI Translated
 msgid "Added"
-msgstr ""
+msgstr "Přidána"
 
+# AI Translated
 msgid "Layer heights follow the nozzle: from 25 to 75 percent of its diameter."
-msgstr ""
+msgstr "Výšky vrstev se řídí tryskou: od 25 do 75 procent jejího průměru."
 
+# AI Translated
 #. TRN %s are the step number and the number of steps
 #, c-format, boost-format
 msgid "Step %s of %s"
-msgstr ""
+msgstr "Krok %s z %s"
 
+# AI Translated
 msgid "Details or exact reference (optional, for \"Other\"):"
-msgstr ""
+msgstr "Podrobnosti nebo přesné označení (volitelné, pro \"Ostatní\"):"
 
+# AI Translated
 msgid "Hotend (print head)"
-msgstr ""
+msgstr "Hotend (tisková hlava)"
 
+# AI Translated
 msgid "The part that melts the filament. A high-flow hotend can print faster; its limit is set in the filament settings."
-msgstr ""
+msgstr "Část, která taví filament. Hotend s vysokým průtokem tiskne rychleji; jeho limit se nastavuje v nastavení filamentu."
 
+# AI Translated
 msgid "Standard (V6, MK8…)"
-msgstr ""
+msgstr "Standardní (V6, MK8…)"
 
+# AI Translated
 msgid "High flow (Volcano, CHT, Rapido…)"
-msgstr ""
+msgstr "Vysoký průtok (Volcano, CHT, Rapido…)"
 
+# AI Translated
 msgid "Klipper start and end macros"
-msgstr ""
+msgstr "Startovací a koncová makra Klipper"
 
+# AI Translated
 msgid "Only for Klipper. Many profiles start with PRINT_START and end with PRINT_END. If your printer.cfg does not have these macros, the print cannot start: choose the universal start."
-msgstr ""
+msgstr "Pouze pro Klipper. Mnoho profilů začíná PRINT_START a končí PRINT_END. Pokud váš printer.cfg tato makra nemá, tisk nemůže začít: zvolte univerzální start."
 
+# AI Translated
 msgid "Do not change"
-msgstr ""
+msgstr "Neměnit"
 
+# AI Translated
 msgid "My printer.cfg has PRINT_START and PRINT_END"
-msgstr ""
+msgstr "Můj printer.cfg má PRINT_START a PRINT_END"
 
+# AI Translated
 msgid "I don't know / no macros: universal start"
-msgstr ""
+msgstr "Nevím / žádná makra: univerzální start"
 
+# AI Translated
 msgid "My macro has another name"
-msgstr ""
+msgstr "Moje makro má jiný název"
 
+# AI Translated
 msgid "Frame and motion"
-msgstr ""
+msgstr "Rám a pohyb"
 
+# AI Translated
 msgid "For example linear rails, or a reinforced frame (Anet A8 to AM8, aluminium extrusions). Noted in the printer's notes; speeds are not raised automatically."
-msgstr ""
+msgstr "Například lineární vedení nebo zesílený rám (Anet A8 na AM8, hliníkové profily). Zaznamená se v poznámkách tiskárny; rychlosti se automaticky nezvyšují."
 
+# AI Translated
 msgid "Linear rails"
-msgstr ""
+msgstr "Lineární vedení"
 
+# AI Translated
 msgid "Reinforced frame"
-msgstr ""
+msgstr "Zesílený rám"
 
+# AI Translated
 msgid "Linear rails and reinforced frame"
-msgstr ""
+msgstr "Lineární vedení a zesílený rám"
 
+# AI Translated
 msgid "Added (BLTouch, CR Touch…)"
-msgstr ""
+msgstr "Přidána (BLTouch, CR Touch…)"
 
+# AI Translated
 msgid "Layer heights follow the nozzle: from 20 to 75 percent of its diameter."
-msgstr ""
+msgstr "Výšky vrstev se řídí tryskou: od 20 do 75 procent jejího průměru."
 
+# AI Translated
 msgid "Start and end G-code"
-msgstr ""
+msgstr "Počáteční a koncový G-code"
 
+# AI Translated
 msgid "The commands sent before and after each print. If you changed them on your printer, or if the print does not start, choose the universal start: it works on every firmware, without macros."
-msgstr ""
+msgstr "Příkazy odesílané před každým tiskem a po něm. Pokud jste je na tiskárně změnili nebo pokud tisk nezačne, zvolte univerzální start: funguje s každým firmwarem, bez maker."
 
+# AI Translated
 msgid "Universal start and end (no macro needed)"
-msgstr ""
+msgstr "Univerzální start a konec (bez maker)"
 
+# AI Translated
 msgid "My own: I will paste them in Printer settings > Machine G-code"
-msgstr ""
+msgstr "Vlastní: vložím je do Nastavení tiskárny > G-code zařízení"
 
+# AI Translated
 msgid "Anything else?"
-msgstr ""
+msgstr "Ještě něco?"
 
+# AI Translated
 msgid "Optional: other modifications or exact part references. They are saved in the printer's notes."
-msgstr ""
+msgstr "Volitelné: další úpravy nebo přesná označení dílů. Uloží se do poznámek tiskárny."
 
 msgid "Welcome to Orca Slicer"
 msgstr "Vítejte v APslicer"
@@ -19575,8 +19832,9 @@ msgstr "Základní věž je příliš blízko vyhrazené oblasti, při tisku mů
 msgid "Prime tower is too close to the clumping detection area. There may be collisions when printing."
 msgstr "Základní věž je příliš blízko oblasti detekce shlukování, při tisku může dojít ke kolizím."
 
+# AI Translated
 msgid "The extruder printable areas share no common area, so the prime tower cannot be printed.\n"
-msgstr ""
+msgstr "Tisknutelné oblasti extruderů nemají žádnou společnou oblast, takže základní věž nelze vytisknout.\n"
 
 # AI Translated
 # Needs human review: Unsettled glossary term (⚠) "Prime tower / Wipe tower": this entry uses "základní věž"; align it once the term is settled.
@@ -19613,10 +19871,11 @@ msgstr "Základní věž je podporována pouze v případě, že všechny objekt
 msgid "No extrusions under current settings."
 msgstr "Při aktuálním nastavení nejsou žádné extruze."
 
+# AI Translated
 #. TRN %1% is a comma-separated list of 1-based filament slots, %2% the configured tool count.
 #, boost-format
 msgid "The print uses filament slots past the configured tool count (used: %1%; configured: %2%). The generated G-code may use a tool the printer does not have."
-msgstr ""
+msgstr "Tisk používá sloty filamentu nad nastaveným počtem nástrojů (použito: %1%; nastaveno: %2%). Vygenerovaný G-code může použít nástroj, který tiskárna nemá."
 
 # AI Translated
 #. TRN %1% is the filament number as shown in the filament list, starting from 1.
@@ -19698,9 +19957,10 @@ msgstr "Čisticí věž pásu je zapnutá, ale projekt neobsahuje objekt čistic
 msgid "The project contains multiple managed belt purge towers. Reload the plate or toggle the belt purge tower off and on to regenerate it."
 msgstr "Projekt obsahuje více spravovaných čisticích věží pásu. Znovu načtěte desku, nebo čisticí věž pásu vypněte a znovu zapněte, aby se vytvořila znovu."
 
+# AI Translated
 #. TRN "Precise Z height" is a print setting, "prime tower" the tower that purges the nozzle between filaments.
 msgid "Precise Z height is not applied: with the prime tower, objects of different heights that use variable layer height have to share their layers."
-msgstr ""
+msgstr "Přesná výška Z se nepoužije: se základní věží musí objekty různých výšek, které používají proměnnou výšku vrstvy, sdílet své vrstvy."
 
 msgid "Enabling both precise Z height and the prime tower may cause slicing errors."
 msgstr "Povolení přesné výšky Z a zároveň čistící věže může způsobit chyby při slicování."
@@ -19717,10 +19977,11 @@ msgstr "Pro tisk více objektů ve spirálovém režimu vázy zvolte sekvenci ti
 msgid "Spiral vase mode needs no sparse infill, one wall loop and no top shell layers, but the object %1% uses other values, so it will not print as a continuous spiral."
 msgstr "Režim spirálové vázy vyžaduje nulovou hustotu řídké výplně, jednu smyčku stěny a nulový počet vrstev horního pláště, ale objekt %1% používá jiné hodnoty, takže se nevytiskne jako souvislá spirála."
 
+# AI Translated
 #. TRN %1% is the object name.
 #, boost-format
 msgid "The sparse infill of the object %1% uses the Crossing strategy with more than 3 lines. Its walls overlap over a large area at every crossing, which can over-extrude there and make the nozzle scrape the infill. Use the Non-crossing strategy or fewer lines."
-msgstr ""
+msgstr "Řídká výplň objektu %1% používá strategii Křížení s více než 3 čarami. Jeho stěny se v každém křížení překrývají na velké ploše, což tam může způsobit přeextrudování a tryska může drhnout o výplň. Použijte strategii Bez křížení nebo méně čar."
 
 #, boost-format
 msgid "While the object %1% itself fits the build volume, it exceeds the maximum build volume height because of material shrinkage compensation."
@@ -19740,8 +20001,9 @@ msgstr "Objekt %1% přesahuje maximální výšku tiskového objemu."
 msgid "Variable layer height is not supported with Organic supports."
 msgstr "Proměnná výška vrstvy není podporována s organickými podporami."
 
+# AI Translated
 msgid "The brim filament cannot be a mixed filament."
-msgstr ""
+msgstr "Filament límce nemůže být míchaný filament."
 
 # AI Translated
 # Needs human review: Unsettled glossary term (⚠) "Prime tower / Wipe tower": this entry uses "věž na očištění"; align it once the term is settled.
@@ -19920,10 +20182,11 @@ msgstr "Exportuji G-code"
 msgid "Generating G-code"
 msgstr "Generování G-code"
 
+# AI Translated
 #. TRN %1% is the object name.
 #, boost-format
 msgid "The prime tower is printed at the height of a spiral vase height range of the object %1%. These layers will not print as a continuous spiral."
-msgstr ""
+msgstr "Základní věž se tiskne ve výšce rozsahu výšky spirálové vázy objektu %1%. Tyto vrstvy se nevytisknou jako souvislá spirála."
 
 # AI Translated
 #. TRN %1% is a file path.
@@ -20023,17 +20286,21 @@ msgstr "Vlastní textura podložky"
 msgid "Bed custom model"
 msgstr "Vlastní model podložky"
 
+# AI Translated
 msgid "Printer asset plugins"
-msgstr ""
+msgstr "Pluginy zdrojů tiskárny"
 
+# AI Translated
 msgid "Resource printer asset plugins whose bed model or texture this printer uses."
-msgstr ""
+msgstr "Pluginy zdrojů tiskárny (Resource printer asset), jejichž model nebo texturu podložky tato tiskárna používá."
 
+# AI Translated
 msgid "Printer plugins used"
-msgstr ""
+msgstr "Použité pluginy tiskárny"
 
+# AI Translated
 msgid "Plugin capabilities referenced by this printer preset, stored as name;uuid;capability."
-msgstr ""
+msgstr "Schopnosti pluginů, na které tato předvolba tiskárny odkazuje, uložené jako name;uuid;capability."
 
 msgid "Elephant foot compensation"
 msgstr "Kompenzace sloní nohy"
@@ -20275,8 +20542,9 @@ msgstr "Spodní vrstvy průniku barvy"
 msgid "The number of layers, including the bottom surface layer, that take the color painted on a bottom surface. Set to 0 to use the bottom shell layers. A value larger than the bottom shell also colors the sparse infill above the painted area."
 msgstr "Počet vrstev, včetně vrstvy spodního povrchu, které převezmou barvu nanesenou na spodní povrch. Nastavením na 0 se použijí vrstvy spodního pláště. Hodnota větší než počet vrstev spodního pláště obarví také řídkou výplň nad malovanou oblastí."
 
+# AI Translated
 msgid "When enabled on a height range modifier, this Z band is printed in spiral vase mode (single continuous wall, no infill or top solid layers). Use with wall loops = 1 and zero infill. Global Spiral vase in print settings overrides this. Unlike global Spiral vase, there are no solid bottom layers inside the band: spiral slicing starts on the first layer of the modifier. Place solid floors and walls in the print settings below the band; the slicer adds top solid layers on the last normal layer before the band."
-msgstr ""
+msgstr "Když je tato volba zapnutá na modifikátoru rozsahu výšky, tento pás Z se tiskne v režimu spirálové vázy (jedna souvislá stěna, bez výplně a horních plných vrstev). Používejte se smyčkami stěn = 1 a nulovou výplní. Globální Spirálová váza v nastavení tisku tuto volbu přepíše. Na rozdíl od globální Spirálové vázy nejsou uvnitř pásu žádné plné spodní vrstvy: spirálové slicování začíná na první vrstvě modifikátoru. Plné podlahy a stěny umístěte v nastavení tisku pod pás; slicer přidá horní plné vrstvy na poslední normální vrstvu před pásem."
 
 msgid "Smooth Spiral"
 msgstr "Hladká spirála"
@@ -20788,6 +21056,7 @@ msgstr "Povolte tuto možnost pro zpomalení při tisku převisů. Rychlosti pro
 msgid "Slow down for curled perimeters"
 msgstr "Zpomalit pro zkroucené obvody"
 
+# AI Translated
 #, no-c-format, no-boost-format
 msgid ""
 "Enable this option to slow down printing in areas where perimeters may have curled upwards.\n"
@@ -20805,17 +21074,36 @@ msgid ""
 "Note: When this option is enabled, overhang perimeters are treated like overhangs, meaning the overhang speed is applied even if the overhanging perimeter is part of a bridge.\n"
 "For example, when the perimeters are 100% overhanging, with no wall supporting them from underneath, the 75-87% overhang speed will be applied, limited by the bridge speed."
 msgstr ""
+"Zapněte tuto volbu pro zpomalení tisku v oblastech, kde se obvody mohly zkroutit nahoru.\n"
+"Například dodatečné zpomalení se použije při tisku převisů na ostrých rozích, jako je přední část trupu Benchy, což omezí kroucení, které se sčítá přes více vrstev.\n"
+"\n"
+"Obecně se doporučuje mít tuto volbu zapnutou, pokud chlazení tiskárny není dostatečně silné nebo tisková rychlost dostatečně nízká, aby ke kroucení obvodů nedocházelo.\n"
+"Při tisku s vysokou rychlostí vnějšího obvodu může tento parametr při zpomalování způsobit artefakty na stěnách, protože velké rozdíly v tiskových rychlostech mohou způsobit, že extruder nestíhá požadovanou změnu průtoku.\n"
+"Hlavní příčinou těchto artefaktů je nejspíš mírně nepřesné nastavení PA, zejména v kombinaci s dlouhým časem vyhlazení PA.\n"
+"\n"
+"Doporučení při zapnutí této volby:\n"
+"1. Snižte čas vyhlazení Pressure Advance na 0,015–0,02, aby extruder rychle reagoval na změny rychlosti.\n"
+"2. Zvyšte minimální tiskové rychlosti, abyste omezili velikost zpomalení a snížili rozdíl mezi rychlými a pomalými úseky.\n"
+"3. Pokud se artefakty stále objevují, zapněte Vyhlazování rychlosti extruze (ERS), abyste přechody průtoku dále vyhladili.\n"
+"\n"
+"Poznámka: Když je tato volba zapnutá, převisové obvody se považují za převisy, takže se rychlost převisů použije, i když je převisový obvod součástí můstku.\n"
+"Například když obvody převisají ze 100 % a zespodu je nepodpírá žádná stěna, použije se rychlost převisu 75–87 %, omezená rychlostí můstku."
 
+# AI Translated
 #, no-c-format, no-boost-format
 msgid ""
 "Speeds for walls that overhang the layer below, by how much of their line width overhangs. The speed blends from the wall speed at 10% to each speed in turn, and reaches each one at the top of its range.\n"
 "Above 87%, the last speed holds while \"Slow down for curled perimeters\" is on. Otherwise the speed blends into the external bridge speed at 100%.\n"
 "A percentage is taken of the outer wall speed for outer walls, and of the inner wall speed for inner walls. 0 keeps the wall speed at that point."
 msgstr ""
+"Rychlosti pro stěny převisající přes vrstvu pod nimi, podle toho, jak velká část šířky jejich čáry převisá. Rychlost plynule přechází od rychlosti stěny při 10 % postupně ke každé rychlosti a každé dosáhne na horní hranici jejího rozsahu.\n"
+"Nad 87 % platí poslední rychlost, dokud je zapnuto „Zpomalit pro zkroucené obvody“. Jinak rychlost plynule přechází do rychlosti vnějšího můstku při 100 %.\n"
+"Procenta se počítají z rychlosti vnější stěny pro vnější stěny a z rychlosti vnitřní stěny pro vnitřní stěny. 0 ponechá v daném bodě rychlost stěny."
 
 msgid "mm/s or %"
 msgstr "mm/s nebo %"
 
+# AI Translated
 msgid ""
 "Speed of the externally visible bridge extrusions.\n"
 "\n"
@@ -20823,12 +21111,21 @@ msgid ""
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and \"Max external volumetric speed\"."
 msgstr ""
+"Rychlost zvenčí viditelných extruzí můstků.\n"
+"\n"
+"Kromě toho, pokud je vypnuto Zpomalit pro zkroucené obvody, bude to tisková rychlost převisajících stěn podepřených méně než z 13 %, ať jsou součástí můstku, nebo převisu.\n"
+"\n"
+"Výsledná rychlost je omezena hodnotami filamentu „Maximální objemová rychlost“ a „Maximální vnější objemová rychlost“."
 
+# AI Translated
 msgid ""
 "Speed of internal bridges. If the value is expressed as a percentage, it will be calculated based on the bridge_speed. Default value is 150%.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Rychlost vnitřních můstků. Je-li hodnota vyjádřena v procentech, vypočítá se z bridge_speed. Výchozí hodnota je 150 %.\n"
+"\n"
+"Výsledná rychlost je omezena hodnotou filamentu „Maximální objemová rychlost“."
 
 msgid "This is the distance from the model to the outermost brim line."
 msgstr "Vzdálenost od modelu k nejvzdálenější brim linii."
@@ -20925,10 +21222,13 @@ msgstr "Sloučit límce"
 msgid "Combine multiple brims into one when they are close to each other. This can improve brim adhesion."
 msgstr "Sloučí více límců do jednoho, pokud jsou blízko sebe. To může zlepšit přilnavost límce."
 
+# AI Translated
 msgid ""
 "Filament to print the brim.\n"
 "\"Default\" prints it with the first filament that prints the object on the first layer."
 msgstr ""
+"Filament pro tisk límce.\n"
+"„Výchozí“ jej tiskne prvním filamentem, který tiskne objekt v první vrstvě."
 
 msgid "Only draw brim over the sharp edges of the model."
 msgstr "Lem vytvářet pouze přes ostré hrany modelu."
@@ -20949,11 +21249,15 @@ msgstr ""
 msgid "Brim ear detection radius"
 msgstr "Detekční poloměr oušek límce"
 
+# AI Translated
 msgid ""
 "The direction change at a corner is measured over a window of this length along the outline.\n"
 "The window grows while the outline keeps curving, so a rounded corner counts as one corner once its whole turn is seen.\n"
 "0 to measure the angle at every vertex without smoothing."
 msgstr ""
+"Změna směru v rohu se měří přes okno této délky podél obrysu.\n"
+"Okno se zvětšuje, dokud se obrys dál zakřivuje, takže zaoblený roh se počítá jako jeden roh, jakmile je vidět celé jeho otočení.\n"
+"0 měří úhel v každém vrcholu bez vyhlazení."
 
 # AI Translated
 msgid "Brim ears outer only"
@@ -21385,20 +21689,28 @@ msgstr "Vzor čáry pro vnitřní plnou výplň. Pokud je zapnuto rozpoznáván�
 msgid "Line width of outer wall. If expressed as a %, it will be computed over the nozzle diameter."
 msgstr "Šířka čáry vnější stěny. Pokud je zadáno v %, bude vypočteno vůči průměru trysky."
 
+# AI Translated
 msgid ""
 "This is the printing speed for the outer walls of parts. These are generally printed slower than inner walls for higher quality.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and \"Max external volumetric speed\"."
 msgstr ""
+"Toto je tisková rychlost vnějších stěn dílů. Ty se obvykle tisknou pomaleji než vnitřní stěny kvůli vyšší kvalitě.\n"
+"\n"
+"Výsledná rychlost je omezena hodnotami filamentu „Maximální objemová rychlost“ a „Maximální vnější objemová rychlost“."
 
 msgid "Small perimeters"
 msgstr "Malé obvody"
 
+# AI Translated
 msgid ""
 "This separate setting will affect the speed of perimeters having radius <= small_perimeter_threshold (usually holes). If expressed as percentage (for example: 80%) it will be calculated on the outer wall speed setting above.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and, on outer walls, \"Max external volumetric speed\"."
 msgstr ""
+"Toto samostatné nastavení ovlivní rychlost obvodů s poloměrem <= small_perimeter_threshold (obvykle otvory). Je-li vyjádřeno v procentech (například: 80 %), vypočítá se z nastavení rychlosti vnější stěny výše.\n"
+"\n"
+"Výsledná rychlost je omezena hodnotou filamentu „Maximální objemová rychlost“ a u vnějších stěn hodnotou „Maximální vnější objemová rychlost“."
 
 msgid "Small perimeters threshold"
 msgstr "Práh malých obvodů"
@@ -21410,11 +21722,15 @@ msgstr "Tímto se nastavuje práh délky malého obvodu. Výchozí práh je 0 mm
 msgid "Small support perimeters"
 msgstr "Malé obvody podpor"
 
+# AI Translated
 msgid ""
 "Same as \"Small perimeters\", but for supports. This separate setting will affect the speed of support for areas <= `small_support_perimeter_threshold`. If expressed as a percentage (for example: 80%), it will be calculated on the support or support interface speed setting above.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Stejné jako „Malé obvody“, ale pro podpory. Toto samostatné nastavení ovlivní rychlost podpory pro oblasti <= `small_support_perimeter_threshold`. Je-li vyjádřeno v procentech (například: 80 %), vypočítá se z nastavení rychlosti podpory nebo rozhraní podpory výše.\n"
+"\n"
+"Výsledná rychlost je omezena hodnotou filamentu „Maximální objemová rychlost“."
 
 # AI Translated
 msgid "Small support perimeters threshold"
@@ -21424,81 +21740,114 @@ msgstr "Práh malých obvodů podpor"
 msgid "This sets the threshold for small support perimeter length. The default threshold is 0mm."
 msgstr "Nastavuje práh pro délku malého obvodu podpor. Výchozí práh je 0 mm."
 
+# AI Translated
 msgid "Volumetric speeds"
-msgstr ""
+msgstr "Objemové rychlosti"
 
+# AI Translated
 msgid ""
 "Set the speed of each feature as a volumetric flow (mm³/s) instead of a linear speed (mm/s). Each line is then printed at its feature's flow divided by the line's cross section, so lines of different width or height extrude the same flow. A volumetric speed expressed as a percentage is calculated on the filament's \"Max volumetric speed\", which still limits every speed, as \"Max external volumetric speed\" does for the visible features.\n"
 "\n"
 "Small perimeter, overhang, ironing and travel speeds keep their own settings, applied over the resulting speeds. Calibration prints ignore this option."
 msgstr ""
+"Nastaví rychlost každého typu čáry jako objemový průtok (mm³/s) místo lineární rychlosti (mm/s). Každá čára se pak tiskne průtokem svého typu děleným průřezem čáry, takže čáry různé šířky nebo výšky extrudují stejný průtok. Objemová rychlost vyjádřená v procentech se počítá z hodnoty filamentu „Maximální objemová rychlost“, která stále omezuje každou rychlost, stejně jako „Maximální vnější objemová rychlost“ u viditelných typů čar.\n"
+"\n"
+"Rychlosti malých obvodů, převisů, vyhlazování a přejezdů si ponechávají vlastní nastavení, která se použijí na výsledné rychlosti. Kalibrační tisky tuto volbu ignorují."
 
+# AI Translated
 msgid ""
 "Volumetric flow of this feature when volumetric speeds are enabled. If expressed as a percentage, it is calculated on the filament's \"Max volumetric speed\".\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Objemový průtok tohoto typu čáry, když jsou zapnuté objemové rychlosti. Je-li vyjádřen v procentech, počítá se z hodnoty filamentu „Maximální objemová rychlost“.\n"
+"\n"
+"Výsledná rychlost je omezena hodnotou filamentu „Maximální objemová rychlost“."
 
+# AI Translated
 msgid ""
 "Volumetric flow of this feature when volumetric speeds are enabled. If expressed as a percentage, it is calculated on the filament's \"Max volumetric speed\".\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and, on outer walls, \"Max external volumetric speed\"."
 msgstr ""
+"Objemový průtok tohoto typu čáry, když jsou zapnuté objemové rychlosti. Je-li vyjádřen v procentech, počítá se z hodnoty filamentu „Maximální objemová rychlost“.\n"
+"\n"
+"Výsledná rychlost je omezena hodnotou filamentu „Maximální objemová rychlost“ a u vnějších stěn hodnotou „Maximální vnější objemová rychlost“."
 
+# AI Translated
 msgid ""
 "Volumetric flow of this feature when volumetric speeds are enabled. If expressed as a percentage, it is calculated on the filament's \"Max volumetric speed\".\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and \"Max external volumetric speed\"."
 msgstr ""
+"Objemový průtok tohoto typu čáry, když jsou zapnuté objemové rychlosti. Je-li vyjádřen v procentech, počítá se z hodnoty filamentu „Maximální objemová rychlost“.\n"
+"\n"
+"Výsledná rychlost je omezena hodnotami filamentu „Maximální objemová rychlost“ a „Maximální vnější objemová rychlost“."
 
+# AI Translated
 msgid ""
 "Volumetric flow of this feature when volumetric speeds are enabled. If expressed as a percentage, it is calculated on the filament's \"Max volumetric speed\".\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and, unless the surface is ironed, \"Max external volumetric speed\"."
 msgstr ""
+"Objemový průtok tohoto typu čáry, když jsou zapnuté objemové rychlosti. Je-li vyjádřen v procentech, počítá se z hodnoty filamentu „Maximální objemová rychlost“.\n"
+"\n"
+"Výsledná rychlost je omezena hodnotou filamentu „Maximální objemová rychlost“ a, pokud povrch není vyhlazován, hodnotou „Maximální vnější objemová rychlost“."
 
+# AI Translated
 msgid "First layer volumetric speed"
-msgstr ""
+msgstr "Objemová rychlost první vrstvy"
 
+# AI Translated
 msgid "mm³/s or %"
-msgstr ""
+msgstr "mm³/s nebo %"
 
 msgid "First layer infill"
 msgstr "Výplň první vrstvy"
 
+# AI Translated
 msgid "First layer infill volumetric speed"
-msgstr ""
+msgstr "Objemová rychlost výplně první vrstvy"
 
 # AI Translated
 msgid "Outer wall volumetric speed"
 msgstr "Objemová rychlost vnější stěny"
 
+# AI Translated
 msgid "Inner wall volumetric speed"
-msgstr ""
+msgstr "Objemová rychlost vnitřní stěny"
 
+# AI Translated
 msgid "Sparse infill volumetric speed"
-msgstr ""
+msgstr "Objemová rychlost řídké výplně"
 
+# AI Translated
 msgid "Internal solid infill volumetric speed"
-msgstr ""
+msgstr "Objemová rychlost vnitřní plné výplně"
 
+# AI Translated
 msgid "Top surface volumetric speed"
-msgstr ""
+msgstr "Objemová rychlost horního povrchu"
 
+# AI Translated
 msgid "Gap infill volumetric speed"
-msgstr ""
+msgstr "Objemová rychlost vyplňování mezer"
 
+# AI Translated
 msgid "Support volumetric speed"
-msgstr ""
+msgstr "Objemová rychlost podpory"
 
+# AI Translated
 msgid "Support interface volumetric speed"
-msgstr ""
+msgstr "Objemová rychlost rozhraní podpory"
 
+# AI Translated
 msgid "External bridge volumetric speed"
-msgstr ""
+msgstr "Objemová rychlost vnějšího můstku"
 
+# AI Translated
 msgid "Internal bridge volumetric speed"
-msgstr ""
+msgstr "Objemová rychlost vnitřního můstku"
 
 msgid "Walls printing order"
 msgstr "Pořadí tisku stěn"
@@ -21832,14 +22181,19 @@ msgstr "Objemová rychlost při čištění filamentu. Hodnota 0 označuje maxim
 msgid "This setting is the volume of filament that can be melted and extruded per second. Printing speed is limited by max volumetric speed, in case of too high and unreasonable speed setting. This value cannot be zero."
 msgstr "Toto nastavení určuje, jaký objem filamentu lze roztavit a vytlačit za sekundu. Rychlost tisku je omezena maximální objemovou rychlostí při příliš vysokém nebo neadekvátním nastavení rychlosti. Nemůže být nula."
 
+# AI Translated
 msgid "Max external volumetric speed"
-msgstr ""
+msgstr "Maximální vnější objemová rychlost"
 
+# AI Translated
 msgid ""
 "Lower volumetric speed limit for the visible external features: outer walls, external bridges and overhang walls, and top surfaces that are not ironed. It applies on top of the max volumetric speed. 0 means no extra limit.\n"
 "\n"
 "Set it to the highest flow at which this material still prints glossy, to keep the surface finish while the rest of the print runs at the max volumetric speed."
 msgstr ""
+"Nižší limit objemové rychlosti pro viditelné vnější typy čar: vnější stěny, vnější můstky a převisající stěny a horní povrchy, které nejsou vyhlazované. Uplatní se navíc k maximální objemové rychlosti. 0 znamená žádný další limit.\n"
+"\n"
+"Nastavte jej na nejvyšší průtok, při kterém tento materiál ještě tiskne lesklý povrch, abyste zachovali povrchovou úpravu, zatímco zbytek tisku běží na maximální objemové rychlosti."
 
 msgid "Filament load time"
 msgstr "Doba načítání filamentu"
@@ -22177,11 +22531,13 @@ msgstr "Cena filamentu. Pouze pro statistické účely."
 msgid "money/kg"
 msgstr "peníze/kg"
 
+# AI Translated
 msgid "Filament left on spool"
-msgstr ""
+msgstr "Zbývající filament na cívce"
 
+# AI Translated
 msgid "Weight of filament still on the spool. After slicing, APslicer warns you if the print needs more. 0 = unknown."
-msgstr ""
+msgstr "Hmotnost filamentu, který ještě zbývá na cívce. Po slicování vás APslicer upozorní, pokud tisk potřebuje více. 0 = neznámé."
 
 msgid "Vendor of filament. For show only."
 msgstr "Dodavatel filamentu. Pouze pro zobrazení."
@@ -22256,21 +22612,29 @@ msgstr "Víceřádková výplň"
 msgid "Using multiple lines for the infill pattern, if supported by infill pattern."
 msgstr "Použití více řádků pro vzor výplně, pokud to daný vzor podporuje."
 
+# AI Translated
 msgid "Sparse infill strategy"
-msgstr ""
+msgstr "Strategie řídké výplně"
 
+# AI Translated
 msgid ""
 "How the lines of the Grid, Triangles, Tri-hexagon, Cubic, Quarter Cubic, Adaptive Cubic and Support Cubic patterns meet.\n"
 " - Default: crossing with a single line, non-crossing with multiline infill.\n"
 " - Crossing: the lines run straight across each other. With multiline infill, the lines of two walls overlap where they cross.\n"
 " - Non-crossing: the lines turn back where they meet instead of crossing, so the walls touch without overlapping."
 msgstr ""
+"Jak se setkávají čáry vzorů Mřížka, Trojúhelníky, Trihexagon, Kubický, Čtvrtinový kubický, Adaptivní kubická a Podpůrná kostka.\n"
+" - Výchozí: křížení s jednou čarou, bez křížení s víceřádkovou výplní.\n"
+" - Křížení: čáry vedou rovně přes sebe. U víceřádkové výplně se čáry dvou stěn v místě křížení překrývají.\n"
+" - Bez křížení: čáry se v místě setkání místo křížení otočí zpět, takže se stěny dotýkají bez překrývání."
 
+# AI Translated
 msgid "Crossing"
-msgstr ""
+msgstr "Křížení"
 
+# AI Translated
 msgid "Non-crossing"
-msgstr ""
+msgstr "Bez křížení"
 
 # AI Translated
 msgid "Adaptive density (experimental)"
@@ -22512,17 +22876,25 @@ msgstr "Výška první vrstvy"
 msgid "Height of the first layer. Making the first layer height thicker can improve build plate adhesion."
 msgstr "Výška počáteční vrstvy. Mírně vyšší počáteční výška vrstvy může zlepšit přilnavost k tiskové podložce."
 
+# AI Translated
 msgid ""
 "This is the speed for the walls and brim of the first layer.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and, on outer walls, \"Max external volumetric speed\"."
 msgstr ""
+"Toto je rychlost pro stěny a límec první vrstvy.\n"
+"\n"
+"Výsledná rychlost je omezena hodnotou filamentu „Maximální objemová rychlost“ a u vnějších stěn hodnotou „Maximální vnější objemová rychlost“."
 
+# AI Translated
 msgid ""
 "This is the speed for the first layer except for walls and brim, such as infill, gap fill and support.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Toto je rychlost pro první vrstvu kromě stěn a límce, například výplň, vyplnění mezer a podporu.\n"
+"\n"
+"Výsledná rychlost je omezena hodnotou filamentu „Maximální objemová rychlost“."
 
 msgid "First layer travel speed"
 msgstr "Cestovní rychlost první vrstvy"
@@ -22799,11 +23171,15 @@ msgstr "Vrstvy a obvody"
 msgid "Don't print gap fill with a length is smaller than the threshold specified (in mm). This setting applies to top, bottom and solid infill and, if using the classic perimeter generator, to wall gap fill."
 msgstr "Neprovádět vyplnění mezer, pokud je délka menší než zadaný práh (v mm). Toto nastavení platí pro horní, spodní a plnou výplň a, při použití klasického generátoru obvodů, i pro vyplnění stěn."
 
+# AI Translated
 msgid ""
 "This is the speed for gap infill. Gaps usually have irregular line width and should be printed more slowly.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Toto je rychlost vyplňování mezer. Mezery mají obvykle nepravidelnou šířku čáry a měly by se tisknout pomaleji.\n"
+"\n"
+"Výsledná rychlost je omezena hodnotou filamentu „Maximální objemová rychlost“."
 
 msgid "Precise Z height"
 msgstr "Přesná výška Z"
@@ -23330,11 +23706,15 @@ msgstr "Překrytí plné výplně/stěny nahoře/dole"
 msgid "Top solid infill area is enlarged slightly to overlap with wall for better bonding and to minimize the appearance of pinholes where the top infill meets the walls. A value of 25-30% is a good starting point, minimizing the appearance of pinholes. The percentage value is relative to the inner wall line width."
 msgstr "Oblast horní výplně je mírně zvětšena tak, aby překrývala stěnu, pro lepší propojení a minimalizaci vzniku otvorů ve styku horní výplně se stěnami. Hodnota 25–30 % je vhodným výchozím bodem a minimalizuje výskyt otvorů. Procentuální hodnota je vztažena k šířce čáry vnitřní stěny."
 
+# AI Translated
 msgid ""
 "This is the speed for internal sparse infill.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Toto je rychlost vnitřní řídké výplně.\n"
+"\n"
+"Výsledná rychlost je omezena hodnotou filamentu „Maximální objemová rychlost“."
 
 msgid "Inherits profile"
 msgstr "Dědí profil"
@@ -23430,11 +23810,15 @@ msgstr "Vzdálenost mezi čarami žehlení."
 msgid "The distance to keep from the edges. A value of 0 sets this to half of the nozzle diameter."
 msgstr "Vzdálenost od okrajů. Hodnota 0 nastaví polovinu průměru trysky."
 
+# AI Translated
 msgid ""
 "This is the print speed for ironing lines.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Toto je tisková rychlost vyhlazovacích čar.\n"
+"\n"
+"Výsledná rychlost je omezena hodnotou filamentu „Maximální objemová rychlost“."
 
 msgid "Ironing angle offset"
 msgstr "Posun úhlu žehlení"
@@ -24046,11 +24430,15 @@ msgstr ""
 msgid "Line width of inner wall. If expressed as a %, it will be computed over the nozzle diameter."
 msgstr "Šířka čáry vnitřní stěny. Pokud je zadáno v %, bude vypočteno vůči průměru trysky."
 
+# AI Translated
 msgid ""
 "This is the speed for inner walls.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Toto je rychlost vnitřních stěn.\n"
+"\n"
+"Výsledná rychlost je omezena hodnotou filamentu „Maximální objemová rychlost“."
 
 msgid "This is the number of walls per layer."
 msgstr "Počet stěn každé vrstvy."
@@ -24073,7 +24461,7 @@ msgstr ""
 "Použití výplně Blesk současně s touto volbou se nedoporučuje, protože je k dispozici omezené množství výplně pro ukotvení dalších obvodů."
 
 msgid "If you want to process the output G-code through custom scripts, just list their absolute paths here. Separate multiple scripts with a semicolon. Scripts will be passed the absolute path to the G-code file as the first argument, and they can access the Orca Slicer config settings by reading environment variables."
-msgstr "Pokud chcete výstupní G-code soubor zpracovat pomocí vlastních skriptů, uveďte zde jejich absolutní cesty. Více skriptů oddělte středníkem. Skripty obdrží jako první argument absolutní cestu ke G-code souboru a ke konfiguraci APslicer Sliceru mají přístup čtením prostředí."
+msgstr "Pokud chcete výstupní G-code soubor zpracovat pomocí vlastních skriptů, uveďte zde jejich absolutní cesty. Více skriptů oddělte středníkem. Skripty obdrží jako první argument absolutní cestu ke G-code souboru a ke konfiguraci APsliceru mají přístup čtením prostředí."
 
 msgid "Change extrusion role G-code (process)"
 msgstr "G-code při změně role extruze (proces)"
@@ -24532,14 +24920,19 @@ msgstr ""
 "\n"
 "To je užitečné při tisku s pořadím stěn Vnější/Vnitřní nebo Vnitřní/Vnější/Vnitřní, protože v těchto režimech je pravděpodobnější, že se vnější obvod tiskne ihned po deretrakci."
 
+# AI Translated
 msgid "Retract after outer wall"
-msgstr ""
+msgstr "Retrakce po vnější stěně"
 
+# AI Translated
 msgid ""
 "Always retract when the nozzle leaves an outer wall, even if the travel is shorter than the travel distance threshold.\n"
 "\n"
 "Without a retraction, a very short travel, for example to gap infill inside a thin wall, can drag the end of the outer wall inward and leave a visible dent at the seam."
 msgstr ""
+"Vždy provést retrakci, když tryska opouští vnější stěnu, i když je přejezd kratší než prahová hodnota přejezdové vzdálenosti.\n"
+"\n"
+"Bez retrakce může velmi krátký přejezd, například k vyplnění mezery uvnitř tenké stěny, vtáhnout konec vnější stěny dovnitř a zanechat na švu viditelný důlek."
 
 msgid "Wipe speed"
 msgstr "Rychlost očištění"
@@ -24655,14 +25048,19 @@ msgstr ""
 msgid "Line width of internal solid infill. If expressed as a %, it will be computed over the nozzle diameter."
 msgstr "Šířka čáry vnitřní plné výplně. Pokud je zadáno v %, bude vypočteno vůči průměru trysky."
 
+# AI Translated
 msgid ""
 "This is the speed for internal solid infill, not including the top or bottom surface.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Toto je rychlost vnitřní plné výplně, bez horního a spodního povrchu.\n"
+"\n"
+"Výsledná rychlost je omezena hodnotou filamentu „Maximální objemová rychlost“."
 
+# AI Translated
 msgid "This enables spiraling, which smooths out the Z moves of the outer contour and turns a solid model into a single walled print with solid bottom layers. The final generated model has no seam. Global Spiral vase overrides height-range spiral modifiers."
-msgstr ""
+msgstr "Zapne spirálový tisk, který vyhladí pohyby v ose Z vnějšího obrysu a změní plný model na tisk s jedinou stěnou a plnými spodními vrstvami. Výsledný model nemá žádný šev. Globální Spirálová váza přepíše spirálové modifikátory rozsahu výšky."
 
 msgid ""
 "If smooth or traditional mode is selected, a timelapse video will be generated for each print. After each layer is printed, a snapshot is taken with the chamber camera. All of these snapshots are composed into a timelapse video when printing completes.\n"
@@ -24762,11 +25160,13 @@ msgstr "Nástroje na portál"
 msgid "Number of independent toolheads per gantry along X. 2 for IDEX-style."
 msgstr "Počet nezávislých tiskových hlav na portálu podél osy X. 2 pro uspořádání typu IDEX."
 
+# AI Translated
 msgid "Tool 1 Position"
-msgstr ""
+msgstr "Poloha nástroje 1"
 
+# AI Translated
 msgid "Physical position on the bed where tool T1 is located. Determines how tool indices map to bed zones. For single-gantry setups (IDEX) only left/right matters; for dual-gantry setups (IQEX) all four corners are selectable (front = lower Y / near the operator, rear = higher Y / back of machine)."
-msgstr ""
+msgstr "Fyzická poloha na podložce, kde se nachází nástroj T1. Určuje, jak se indexy nástrojů mapují na zóny podložky. U sestav s jedním portálem (IDEX) záleží jen na levé/pravé straně; u sestav se dvěma portály (IQEX) lze zvolit všechny čtyři rohy (vpředu = nižší Y / blízko obsluhy, vzadu = vyšší Y / zadní strana stroje)."
 
 # AI Translated
 msgid "Nozzle Clearance X"
@@ -25157,11 +25557,15 @@ msgstr "Odsazení spodního rozhraní"
 msgid "This is the spacing of bottom interface lines. 0 means solid interface."
 msgstr "Vzdálenost spodních linií rozhraní. Nula znamená plné rozhraní."
 
+# AI Translated
 msgid ""
 "This is the speed for support interfaces.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Toto je rychlost rozhraní podpory.\n"
+"\n"
+"Výsledná rychlost je omezena hodnotou filamentu „Maximální objemová rychlost“."
 
 msgid "Base pattern"
 msgstr "Základní vzor"
@@ -25207,11 +25611,15 @@ msgstr "Normální rozšíření podpor"
 msgid "Expand (+) or shrink (-) the horizontal span of normal support."
 msgstr "Rozšířit (+) nebo zúžit (-) vodorovný rozsah běžné podpory."
 
+# AI Translated
 msgid ""
 "This is the speed for support.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Toto je rychlost podpory.\n"
+"\n"
+"Výsledná rychlost je omezena hodnotou filamentu „Maximální objemová rychlost“."
 
 msgid ""
 "Style and shape of the support.\n"
@@ -25586,11 +25994,15 @@ msgstr "Tento G-code se vloží při změně role extruze pro aktivní filament.
 msgid "Line width for top surfaces. If expressed as a %, it will be computed over the nozzle diameter."
 msgstr "Šířka čáry pro horní povrch. Pokud je zadáno v %, bude vypočteno vůči průměru trysky."
 
+# AI Translated
 msgid ""
 "This is the speed for solid top surface infill.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and, unless the surface is ironed, \"Max external volumetric speed\"."
 msgstr ""
+"Toto je rychlost plné výplně horního povrchu.\n"
+"\n"
+"Výsledná rychlost je omezena hodnotou filamentu „Maximální objemová rychlost“ a, pokud povrch není vyhlazován, hodnotou „Maximální vnější objemová rychlost“."
 
 msgid "Top shell layers"
 msgstr "Vrstvy horního pláště"
@@ -26416,44 +26828,57 @@ msgstr "Datový adresář"
 msgid "Load and store settings at the given directory. This is useful for maintaining different profiles or including configurations from a network storage."
 msgstr "Načíst a uložit nastavení do zadané složky. To je užitečné pro správu různých profilů nebo zahrnutí konfigurací ze síťového úložiště."
 
+# AI Translated
 msgid "Start the MCP server for AI agents on 127.0.0.1 for this run, whatever the preference says."
-msgstr ""
+msgstr "Pro tento běh spustí server MCP pro agenty AI na 127.0.0.1 bez ohledu na předvolbu."
 
+# AI Translated
 msgid "MCP server port"
-msgstr ""
+msgstr "Port serveru MCP"
 
+# AI Translated
 msgid "Start the MCP server for this run on this port, as --mcp does. 0 takes the port from the preference, or 13619."
-msgstr ""
+msgstr "Pro tento běh spustí server MCP na tomto portu, stejně jako --mcp. 0 převezme port z předvolby, nebo 13619."
 
+# AI Translated
 msgid "MCP stdio bridge"
-msgstr ""
+msgstr "Most stdio pro MCP"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Act as an MCP server on standard input and output for clients that cannot use HTTP, forwarding to the running OrcaSlicer (started with --mcp when none answers)."
-msgstr "Act as an MCP server on standard input and output for clients that cannot use HTTP, forwarding to the running APslicer (started with --mcp when none answers)."
+msgstr "Funguje jako server MCP na standardním vstupu a výstupu pro klienty, kteří nemohou používat HTTP, a přeposílá požadavky do běžícího APslicer (spuštěného s --mcp, když žádný neodpovídá)."
 
+# AI Translated
 msgid "Run a replay or script"
-msgstr ""
+msgstr "Spustit přehrávání nebo skript"
 
+# AI Translated
 msgid "Run a replay (.json) or a Python script (.py) once the GUI is ready, then exit: 0 when it passed or finished, 1 when a step failed or the script did not finish, 2 when the file is invalid or cannot be read."
-msgstr ""
+msgstr "Jakmile je GUI připravené, spustí přehrávání (.json) nebo skript Python (.py) a pak skončí: 0, když prošlo nebo skončilo, 1, když krok selhal nebo skript neskončil, 2, když je soubor neplatný nebo jej nelze načíst."
 
+# AI Translated
 msgid "Unrestricted Python scripts"
-msgstr ""
+msgstr "Neomezené skripty Python"
 
+# AI Translated
 msgid "Let Python scripts bypass the permission checks for this run, whatever the preference says."
-msgstr ""
+msgstr "Pro tento běh umožní skriptům Python obejít kontroly oprávnění bez ohledu na předvolbu."
 
+# AI Translated
 msgid "Design tab"
-msgstr ""
+msgstr "Karta Návrh"
 
+# AI Translated
 msgid "Show the Design tab and offer its commands for this run, whatever the CAD feature preference says."
-msgstr ""
+msgstr "Pro tento běh zobrazí kartu Návrh a nabídne její příkazy bez ohledu na předvolbu funkce CAD."
 
 msgid "Output directory"
 msgstr "Výstupní adresář"
 
+# AI Translated
 msgid "This is the output directory for exported files. With --run, it is where the run's files go: a replay's result.json and screenshots, and the files saved without a path."
-msgstr ""
+msgstr "Toto je výstupní adresář pro exportované soubory. S --run sem jdou soubory běhu: result.json a snímky obrazovky přehrávání a soubory uložené bez cesty."
 
 # AI Translated
 msgid "Export statistics"
@@ -27574,10 +27999,11 @@ msgstr ""
 "Možné hodnoty:\n"
 "[\"Perimeter\", \"ExternalPerimeter\", \"OverhangPerimeter\", \"InternalInfill\", \"SolidInfill\", \"TopSolidInfill\", \"BottomSurface\", \"BridgeInfill\", \"GapFill\", \"Ironing\", \"Skirt\", \"Brim\", \"SupportMaterial\", \"SupportMaterialInterface\", \"SupportTransition\", \"WipeTower\", \"Mixed\"]"
 
+# AI Translated
 #. TRN %1% is the filament slot number, %2% the variant the printer requires, %3% the variant whose values are published.
 #, boost-format
 msgid "Slot %1%: the printer needs the \"%2%\" variant, which the filament does not define. Publishing the values printed with \"%3%\"."
-msgstr ""
+msgstr "Slot %1%: tiskárna potřebuje variantu \"%2%\", kterou filament nedefinuje. Publikují se hodnoty tištěné s \"%3%\"."
 
 msgid "Error in zip archive"
 msgstr "Chyba v zip archivu"
@@ -28603,13 +29029,15 @@ msgstr ""
 "Je-li volba změny měřítka zapnuta (doporučeno), model se dynamicky přizpůsobí průměru vaší současné trysky a odpovídající výšce vrstvy, takže je test přesný a dobře čitelný.\n"
 "Měřítko vypněte pouze tehdy, chcete-li vytisknout referenční model přesně tak, jak je."
 
+# AI Translated
 msgid "Filament: "
-msgstr ""
+msgstr "Filament: "
 
+# AI Translated
 #. TRN %1% is a filament preset name, %2% the number of the extruder that prints it.
 #, boost-format
 msgid "%1% (Extruder %2%)"
-msgstr ""
+msgstr "%1% (extruder %2%)"
 
 msgid "PA Calibration"
 msgstr "PA kalibrace"
@@ -29021,8 +29449,9 @@ msgstr "Časosběr"
 msgid "Enable IFS"
 msgstr "Povolit IFS"
 
+# AI Translated
 msgid "Flow calibration"
-msgstr ""
+msgstr "Kalibrace průtoku"
 
 # AI Translated
 #, c-format, boost-format
@@ -29802,8 +30231,9 @@ msgstr "Nebyla zjištěna platná relace. Pokračovat přihlášením do 3DPrint
 msgid "Success!"
 msgstr "Úspěch!"
 
+# AI Translated
 msgid "Tip: a printer that has just been switched on can take up to a minute to answer. Wait a little and test again. The computer and the printer must be on the same network (box or router); one can be on a cable and the other on Wi-Fi."
-msgstr ""
+msgstr "Tip: tiskárně, která byla právě zapnuta, může odpověď trvat až minutu. Chvíli počkejte a otestujte znovu. Počítač a tiskárna musí být ve stejné síti (box nebo router); jeden může být připojen kabelem a druhý přes Wi-Fi."
 
 # AI Translated
 msgid "Generate API Key"
@@ -29820,17 +30250,21 @@ msgstr "API klíč byl vytvořen."
 msgid "Are you sure to log out?"
 msgstr "Opravdu se chcete odhlásit?"
 
+# AI Translated
 msgid "Wi-Fi IP address"
-msgstr ""
+msgstr "IP adresa Wi-Fi"
 
+# AI Translated
 msgid "Cable (RJ45) IP address"
-msgstr ""
+msgstr "IP adresa kabelu (RJ45)"
 
+# AI Translated
 msgid "Optional. The address of the printer on its network cable (RJ45). APslicer uses the Wi-Fi address or the cable address, whichever answers, and switches by itself if one stops answering."
-msgstr ""
+msgstr "Volitelné. Adresa tiskárny na jejím síťovém kabelu (RJ45). APslicer používá adresu Wi-Fi nebo kabelu, podle toho, která odpovídá, a sám přepne, pokud jedna přestane odpovídat."
 
+# AI Translated
 msgid "Enter the cable (RJ45) IP address first."
-msgstr ""
+msgstr "Nejprve zadejte IP adresu kabelu (RJ45)."
 
 msgid "View print host webui in Device tab"
 msgstr "Zobrazit webové rozhraní hostitele tisku v záložce Zařízení"
@@ -33191,11 +33625,12 @@ msgstr "Náčrt je prázdný — nic nebylo potvrzeno"
 msgid "Sketch updated"
 msgstr "Náčrt aktualizován"
 
+# AI Translated
 #. TRN Design tab status after Confirm on a sketch re-opened for editing. %1% is why the model could
 #. not be rebuilt with the edited sketch, such as a fillet that no longer fits.
 #, boost-format
 msgid "The sketch could not be replaced: %1%"
-msgstr ""
+msgstr "Náčrt nelze nahradit: %1%"
 
 # AI Translated
 #, c-format
@@ -33336,10 +33771,11 @@ msgstr[2] "%d stupňů volnosti"
 msgid "Sketch %d"
 msgstr "Náčrt %d"
 
+# AI Translated
 #. TRN %1% is the name of the sketch being edited, as its Feature tree row shows it.
 #, boost-format
 msgid "Editing: %1%   ·   N = look normal to the plane   ·   Confirm or Cancel in the toolbar"
-msgstr ""
+msgstr "Úpravy: %1%   ·   N = pohled kolmo k rovině   ·   Potvrdit nebo Zrušit na panelu nástrojů"
 
 # AI Translated
 #, c-format, boost-format
@@ -34044,8 +34480,9 @@ msgstr "Tažením rohu změníte měřítko, tažením středu posunete  ·  po 
 msgid "  ·  Esc goes back to Select"
 msgstr "  ·  Esc se vrátí k Výběru"
 
+# AI Translated
 msgid "  ·  click a constraint badge to select it"
-msgstr ""
+msgstr "  ·  kliknutím na odznak vazby ji vyberete"
 
 # AI Translated
 #, c-format, boost-format
@@ -34493,10 +34930,11 @@ msgstr "Vazba"
 msgid "Constraints (%d)"
 msgstr "Vazby (%d)"
 
+# AI Translated
 #. TRN Design tab status line. %1% names the selected sketch constraint, e.g. "Horizontal E0·P0 — E0·P1".
 #, boost-format
 msgid "%1% selected — Delete removes it"
-msgstr ""
+msgstr "Vybráno: %1% – Delete jej odstraní"
 
 # AI Translated
 msgid "Constraint deleted"
@@ -35319,8 +35757,9 @@ msgstr "Přejmenovat…"
 msgid "Select a feature, or a body, to rename it"
 msgstr "Vyberte prvek nebo těleso, které chcete přejmenovat"
 
+# AI Translated
 msgid "Give the selected feature, or the selected body, a name you will recognise in its list"
-msgstr ""
+msgstr "Pojmenujte vybraný prvek nebo vybrané těleso tak, abyste je v jeho seznamu poznali"
 
 # AI Translated
 msgctxt "Design"
@@ -35667,145 +36106,180 @@ msgstr "Úhel / vzdálenost…"
 msgid "Type the angle between two lines, or the distance between the two picks"
 msgstr "Zadejte úhel mezi dvěma čarami nebo vzdálenost mezi dvěma vybranými prvky"
 
+# AI Translated
 msgctxt "Design"
 msgid "Describe design"
-msgstr ""
+msgstr "Popsat návrh"
 
+# AI Translated
 msgctxt "Design"
 msgid "Feature describe"
-msgstr ""
+msgstr "Popis prvku"
 
+# AI Translated
 msgctxt "Design"
 msgid "Body describe"
-msgstr ""
+msgstr "Popis tělesa"
 
+# AI Translated
 msgctxt "Design"
 msgid "Body section"
-msgstr ""
+msgstr "Řez tělesem"
 
+# AI Translated
 msgctxt "Design"
 msgid "Body compare"
-msgstr ""
+msgstr "Porovnání těles"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch describe"
-msgstr ""
+msgstr "Popis náčrtu"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch validate"
-msgstr ""
+msgstr "Ověření náčrtu"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch list constraints"
-msgstr ""
+msgstr "Seznam vazeb náčrtu"
 
+# AI Translated
 msgctxt "Design"
 msgid "Import step"
-msgstr ""
+msgstr "Import STEP"
 
+# AI Translated
 msgctxt "Design"
 msgid "Import mesh"
-msgstr ""
+msgstr "Import sítě"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch blend curve"
-msgstr ""
+msgstr "Přechodová křivka náčrtu"
 
+# AI Translated
 msgctxt "Design"
 msgid "Set variable"
-msgstr ""
+msgstr "Nastavení proměnné"
 
+# AI Translated
 msgctxt "Design"
 msgid "Feature set expression"
-msgstr ""
+msgstr "Výraz prvku"
 
+# AI Translated
 msgctxt "Design"
 msgid "Feature move"
-msgstr ""
+msgstr "Přesun prvku"
 
+# AI Translated
 msgctxt "Design"
 msgid "Feature suppress"
-msgstr ""
+msgstr "Potlačení prvku"
 
+# AI Translated
 msgctxt "Design"
 msgid "Feature rename"
-msgstr ""
+msgstr "Přejmenování prvku"
 
+# AI Translated
 msgctxt "Design"
 msgid "Body set"
-msgstr ""
+msgstr "Nastavení tělesa"
 
+# AI Translated
 msgctxt "Design"
 msgid "Commit to plate"
-msgstr ""
+msgstr "Odeslat na desku"
 
+# AI Translated
 msgctxt "Design"
 msgid "New design"
-msgstr ""
+msgstr "Nový návrh"
 
+# AI Translated
 msgctxt "Design"
 msgid "Export step"
-msgstr ""
+msgstr "Export STEP"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch finish"
-msgstr ""
+msgstr "Dokončení náčrtu"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch cancel"
-msgstr ""
+msgstr "Zrušení náčrtu"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch edit"
-msgstr ""
+msgstr "Úprava náčrtu"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch draw"
-msgstr ""
+msgstr "Kreslení v náčrtu"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch select"
-msgstr ""
+msgstr "Výběr v náčrtu"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch repair"
-msgstr ""
+msgstr "Oprava náčrtu"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch set value"
-msgstr ""
+msgstr "Nastavení hodnoty v náčrtu"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch transform"
-msgstr ""
+msgstr "Transformace náčrtu"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch pattern"
-msgstr ""
+msgstr "Pole v náčrtu"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch delete constraint"
-msgstr ""
+msgstr "Smazání vazby náčrtu"
 
+# AI Translated
 msgctxt "Design"
 msgid "Align types"
-msgstr ""
+msgstr "Typy zarovnání"
 
+# AI Translated
 msgctxt "Design"
 msgid "Select geometry"
-msgstr ""
+msgstr "Výběr geometrie"
 
+# AI Translated
 msgctxt "Design"
 msgid "Confirm tool"
-msgstr ""
+msgstr "Potvrzení nástroje"
 
+# AI Translated
 msgctxt "Design"
 msgid "Cancel tool"
-msgstr ""
+msgstr "Zrušení nástroje"
 
+# AI Translated
 msgctxt "Design"
 msgid "Place body"
-msgstr ""
+msgstr "Umístění tělesa"
 
 # AI Translated
 msgid "Type the text to insert"
@@ -36243,8 +36717,9 @@ msgstr "vyžaduje válcovou plochu na obou koncích — konektor %1% je na rovin
 msgid "needs a cylindrical face at both ends — connector %1% is on a curved face"
 msgstr "vyžaduje válcovou plochu na obou koncích — konektor %1% je na zakřivené ploše"
 
+# AI Translated
 msgid "A picked face or edge is no longer on the model — pick it again"
-msgstr ""
+msgstr "Vybraná plocha nebo hrana už na modelu není – vyberte ji znovu"
 
 # AI Translated
 msgid "An angled plane needs an edge to tilt about — pick Edge A"
@@ -36937,8 +37412,9 @@ msgstr "Doporučení pro standardní režim"
 msgid "Target Color"
 msgstr "Cílová barva"
 
+# AI Translated
 msgid "Matching Color"
-msgstr ""
+msgstr "Odpovídající barva"
 
 # AI Translated
 msgid "Select Color Decomposition"
@@ -37068,12 +37544,14 @@ msgstr "Konec gradientu"
 msgid "Gradient color"
 msgstr "Barva gradientu"
 
+# AI Translated
 #. TRN: Co-extruded filament has two or more solid colors side by side along its length (e.g. dual color silk).
 msgid "Add co-extruded color"
-msgstr ""
+msgstr "Přidat koextrudovanou barvu"
 
+# AI Translated
 msgid "Co-extruded color"
-msgstr ""
+msgstr "Koextrudovaná barva"
 
 # AI Translated
 msgid "Add color"
@@ -40369,15 +40847,17 @@ msgstr "Kliknutím upravíte poměr"
 msgid "Effect Preview"
 msgstr "Náhled efektu"
 
+# AI Translated
 msgid "Mixed Materials"
-msgstr ""
+msgstr "Míchané materiály"
 
 # AI Translated
 msgid "Remove the third material"
 msgstr "Odebrat třetí materiál"
 
+# AI Translated
 msgid "Add material"
-msgstr ""
+msgstr "Přidat materiál"
 
 # AI Translated
 msgid "Gradient Effect"
@@ -40387,8 +40867,9 @@ msgstr "Efekt gradientu"
 msgid "Enable per-part gradient effect"
 msgstr "Povolit efekt gradientu podle dílu"
 
+# AI Translated
 msgid "Recommendations"
-msgstr ""
+msgstr "Doporučení"
 
 # AI Translated
 msgid "-- Select --"
@@ -40888,44 +41369,56 @@ msgctxt "Permission category"
 msgid "Events"
 msgstr "Události"
 
+# AI Translated
 msgid "Enter an absolute path on this computer. Add /* at the end to include the folder and everything below it; no other wildcard is accepted. A read/write grant can create files through open(), but does not cover create or delete events such as os.mkdir and os.remove."
-msgstr ""
+msgstr "Zadejte absolutní cestu v tomto počítači. Přidáním /* na konec zahrnete složku a vše pod ní; jiný zástupný znak není přijat. Oprávnění ke čtení/zápisu umožňuje vytvářet soubory pomocí open(), ale nepokrývá události vytvoření nebo smazání, jako jsou os.mkdir a os.remove."
 
+# AI Translated
 msgctxt "Permission access"
 msgid "Create"
-msgstr ""
+msgstr "Vytváření"
 
+# AI Translated
 msgctxt "Permission access"
 msgid "Delete"
-msgstr ""
+msgstr "Mazání"
 
+# AI Translated
 msgid "File system: Create"
-msgstr ""
+msgstr "Souborový systém: vytváření"
 
+# AI Translated
 msgid "File system: Delete"
-msgstr ""
+msgstr "Souborový systém: mazání"
 
+# AI Translated
 msgid "Choose none, selected folders, or all folders. Enter an absolute folder path to allow operations directly inside it, or add /* to include all nested folders. No other wildcard is accepted. Delete access allows deleting files and folders inside the granted scope; deleting the granted folder itself requires access to its parent. Some folders are allowed automatically, while protected paths remain blocked. Other operations may require approval. A background operation needing approval is denied first; after approval, a retry may succeed."
-msgstr ""
+msgstr "Zvolte žádné, vybrané složky nebo všechny složky. Zadejte absolutní cestu ke složce, chcete-li povolit operace přímo v ní, nebo přidejte /* pro zahrnutí všech vnořených složek. Jiný zástupný znak není přijat. Přístup ke mazání umožňuje mazat soubory a složky v rámci uděleného rozsahu; smazání samotné udělené složky vyžaduje přístup k její nadřazené složce. Některé složky jsou povoleny automaticky, zatímco chráněné cesty zůstávají blokované. Jiné operace mohou vyžadovat schválení. Operace na pozadí, která vyžaduje schválení, je nejprve zamítnuta; po schválení může nový pokus uspět."
 
+# AI Translated
 msgctxt "Permission access"
 msgid "None"
-msgstr ""
+msgstr "Žádné"
 
+# AI Translated
 msgid "Selected folders"
-msgstr ""
+msgstr "Vybrané složky"
 
+# AI Translated
 msgid "All folders"
-msgstr ""
+msgstr "Všechny složky"
 
+# AI Translated
 msgid "Absolute folder path"
-msgstr ""
+msgstr "Absolutní cesta ke složce"
 
+# AI Translated
 msgid "Add a folder to save selected-folder access. No selected folders are saved until you add one."
-msgstr ""
+msgstr "Přidejte složku, aby se uložil přístup k vybraným složkám. Dokud nějakou nepřidáte, žádné vybrané složky se neuloží."
 
+# AI Translated
 msgid "The wildcard is ignored when combined with folder paths. Remove it or choose all folders."
-msgstr ""
+msgstr "Zástupný znak se v kombinaci s cestami ke složkám ignoruje. Odstraňte jej nebo zvolte všechny složky."
 
 # AI Translated
 msgid "C:\\path\\to\\directory\\*"
@@ -40939,22 +41432,28 @@ msgstr "/path/to/directory/*"
 msgid "Enter a full http:// or https:// URL; only its scheme and host are saved, so the grant covers every port, path, and query on that host. A network socket grant also accepts a bare host name or IP address, with or without a port, and covers every port on that host. Other schemes are not accepted. Grants in either list are checked for HTTP and socket access."
 msgstr "Zadejte úplnou adresu URL http:// nebo https://; ukládá se pouze její schéma a hostitel, takže oprávnění zahrnuje všechny porty, cesty a dotazy na tomto hostiteli. Oprávnění pro síťové sockety přijímá také samotný název hostitele nebo IP adresu, s portem i bez něj, a zahrnuje všechny porty na tomto hostiteli. Jiná schémata nejsou přijímána. Oprávnění v obou seznamech se kontrolují pro přístup přes HTTP i přes sockety."
 
+# AI Translated
 msgid "Executable grants cover all arguments. CommandLine: entries cover only the exact command line."
-msgstr ""
+msgstr "Oprávnění ke spustitelnému souboru pokrývají všechny argumenty. Položky CommandLine: pokrývají jen přesný příkazový řádek."
 
+# AI Translated
 msgid "Executable or command name"
-msgstr ""
+msgstr "Spustitelný soubor nebo název příkazu"
 
 # AI Translated
 msgid "Allow this plugin to create threads."
 msgstr "Povolit tomuto pluginu vytvářet vlákna."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #. TRN The name of a plugin permission: calling OrcaSlicer's tools, the commands AI agents call (MCP tools).
 msgid "OrcaSlicer tools"
-msgstr "APslicer tools"
+msgstr "Nástroje APslicer"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Allow this plugin to call OrcaSlicer's tools, as AI agents do: change your project, presets and files, run post-processing scripts, and answer dialogs, permission requests included."
-msgstr "Allow this plugin to call APslicer's tools, as AI agents do: change your project, presets and files, run post-processing scripts, and answer dialogs, permission requests included."
+msgstr "Povolit tomuto pluginu volat nástroje APslicer, jako to dělají agenti AI: měnit váš projekt, předvolby a soubory, spouštět skripty následného zpracování a odpovídat na dialogy, včetně žádostí o oprávnění."
 
 # AI Translated
 msgid "Enter a category and event separated by a colon, such as Socket:socket.__new__."
@@ -41064,20 +41563,23 @@ msgstr "Přidat"
 msgid "Add value to %s"
 msgstr "Přidat hodnotu do: %s"
 
+# AI Translated
 #. TRN %s is the original permission value that was removed outside this dialog.
 #, c-format, boost-format
 msgid "The original value is no longer granted: %s. Add the edited value or discard it."
-msgstr ""
+msgstr "Původní hodnota už není udělena: %s. Přidejte upravenou hodnotu, nebo ji zahoďte."
 
+# AI Translated
 #. TRN %s is the original permission value before the user's unsaved edit.
 #, c-format, boost-format
 msgid "Unsaved edit of: %s"
-msgstr ""
+msgstr "Neuložená úprava hodnoty: %s"
 
+# AI Translated
 #. TRN %s is the original permission value whose unsaved edit will be discarded.
 #, c-format, boost-format
 msgid "Discard edit of %s"
-msgstr ""
+msgstr "Zahodit úpravu hodnoty %s"
 
 # AI Translated
 msgctxt "Permission value"
@@ -41198,6 +41700,8 @@ msgstr "Chybějící pluginy"
 msgid "Refreshing plugins data"
 msgstr "Obnovování dat pluginů"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #, c-format, boost-format
 msgid ""
 "Enable full access for \"%s\"?\n"
@@ -41206,29 +41710,37 @@ msgid ""
 "\n"
 "Only enable this for a plugin you trust."
 msgstr ""
-"Enable full access for \"%s\"?\n"
+"Povolit plný přístup pro „%s“?\n"
 "\n"
-"Full access turns off permission auditing for this plugin: its file system, network, process, thread, event and APslicer tools permissions are no longer checked. The plugin can read and write most files your user account can access, including startup scripts, SSH keys and a writable APslicer installation. Modifying startup or application files can let code run outside these checks. Direct Python access to APslicer's configuration, secret, certificate and install-state paths stays blocked, but subprocesses are not restricted. Full access is not a sandbox.\n"
+"Plný přístup vypne pro tento plugin audit oprávnění: jeho oprávnění k souborovému systému, síti, procesům, vláknům, událostem a nástrojům APslicer se už nekontrolují. Plugin může číst a zapisovat většinu souborů, ke kterým má přístup váš uživatelský účet, včetně spouštěcích skriptů, klíčů SSH a zapisovatelné instalace APslicer. Úprava spouštěcích nebo aplikačních souborů může umožnit spuštění kódu mimo tyto kontroly. Přímý přístup Pythonu ke konfiguraci, tajným údajům, certifikátům a cestám stavu instalace APslicer zůstává blokován, ale podprocesy omezeny nejsou. Plný přístup není sandbox.\n"
 "\n"
-"Only enable this for a plugin you trust."
+"Povolte jej pouze u pluginu, kterému důvěřujete."
 
 # AI Translated
 msgid "Invalid permission save request."
 msgstr "Neplatný požadavek na uložení oprávnění."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Allow \"%s\" to delete entries in all folders?\n"
 "\n"
 "This includes deleting existing files and folders accessible to your account. Protected paths remain blocked. Only allow this for a plugin you trust."
 msgstr ""
+"Povolit pluginu „%s“ mazat položky ve všech složkách?\n"
+"\n"
+"To zahrnuje mazání existujících souborů a složek přístupných vašemu účtu. Chráněné cesty zůstávají blokované. Povolte to pouze u pluginu, kterému důvěřujete."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Allow \"%s\" to create entries in all folders?\n"
 "\n"
 "This includes creating files and folders accessible to your account. Protected paths remain blocked. Only allow this for a plugin you trust."
 msgstr ""
+"Povolit pluginu „%s“ vytvářet položky ve všech složkách?\n"
+"\n"
+"To zahrnuje vytváření souborů a složek přístupných vašemu účtu. Chráněné cesty zůstávají blokované. Povolte to pouze u pluginu, kterému důvěřujete."
 
 # AI Translated
 msgid "Failed to save permissions."
@@ -41239,19 +41751,27 @@ msgstr "Nepodařilo se uložit oprávnění."
 msgid "Cannot save \"%1%\": %2%"
 msgstr "Nelze uložit „%1%“: %2%"
 
+# AI Translated
 #, boost-format
 msgid ""
 "Allow \"%1%\" to delete entries throughout \"%2%\"?\n"
 "\n"
 "This covers the entire filesystem, drive, or network share named by this path, including existing files and folders in nested folders. Protected paths remain blocked. Only allow this for a plugin you trust."
 msgstr ""
+"Povolit pluginu „%1%“ mazat položky v celém umístění „%2%“?\n"
+"\n"
+"To pokrývá celý souborový systém, jednotku nebo síťovou sdílenou složku určenou touto cestou, včetně existujících souborů a složek ve vnořených složkách. Chráněné cesty zůstávají blokované. Povolte to pouze u pluginu, kterému důvěřujete."
 
+# AI Translated
 #, boost-format
 msgid ""
 "Allow \"%1%\" to create entries throughout \"%2%\"?\n"
 "\n"
 "This covers the entire filesystem, drive, or network share named by this path, including nested folders. Protected paths remain blocked. Only allow this for a plugin you trust."
 msgstr ""
+"Povolit pluginu „%1%“ vytvářet položky v celém umístění „%2%“?\n"
+"\n"
+"To pokrývá celý souborový systém, jednotku nebo síťovou sdílenou složku určenou touto cestou, včetně vnořených složek. Chráněné cesty zůstávají blokované. Povolte to pouze u pluginu, kterému důvěřujete."
 
 # AI Translated
 #, c-format, boost-format
@@ -41406,20 +41926,25 @@ msgstr "Připojení tiskárny"
 msgid "Please set up your printer connection to view the device."
 msgstr "Pro zobrazení zařízení nastavte připojení tiskárny."
 
+# AI Translated
 msgid "In the Prepare tab, click the Wi-Fi icon next to your printer."
-msgstr ""
+msgstr "Na kartě Připravit klikněte na ikonu Wi-Fi vedle své tiskárny."
 
+# AI Translated
 msgid "Enter the printer's IP address: Wi-Fi, cable (RJ45), or both. APslicer uses whichever answers."
-msgstr ""
+msgstr "Zadejte IP adresu tiskárny: Wi-Fi, kabel (RJ45) nebo obojí. APslicer použije tu, která odpovídá."
 
+# AI Translated
 msgid "The IP address is shown on the printer's screen, in its network or Wi-Fi settings."
-msgstr ""
+msgstr "IP adresa se zobrazuje na displeji tiskárny v nastavení sítě nebo Wi-Fi."
 
+# AI Translated
 msgid "Click OK: this Device tab then shows your printer."
-msgstr ""
+msgstr "Klikněte na OK: tato karta Zařízení pak zobrazí vaši tiskárnu."
 
+# AI Translated
 msgid "A printer that has just been switched on can take up to a minute to answer: wait a little, then click Refresh."
-msgstr ""
+msgstr "Tiskárně, která byla právě zapnuta, může odpověď trvat až minutu: chvíli počkejte a pak klikněte na Obnovit."
 
 # AI Translated
 msgid "No model information"
@@ -41694,67 +42219,83 @@ msgstr "Soubor textury se nepodařilo načíst."
 msgid "Projection frame - drag over the model, then Apply"
 msgstr "Projekční rámeček - přetáhněte přes model a pak klikněte na Použít"
 
+# AI Translated
 msgid "Separator"
-msgstr ""
+msgstr "Oddělovač"
 
+# AI Translated
 msgid "Auto orient"
-msgstr ""
+msgstr "Automaticky orientovat"
 
+# AI Translated
 msgid "Group name"
-msgstr ""
+msgstr "Název skupiny"
 
+# AI Translated
 msgid "Customize Toolbar"
-msgstr ""
+msgstr "Přizpůsobit panel nástrojů"
 
+# AI Translated
 msgid "Uncheck an icon to hide it. Select a row and move it to change the order."
-msgstr ""
+msgstr "Zrušením zaškrtnutí ikonu skryjete. Vyberte řádek a přesuňte jej, chcete-li změnit pořadí."
 
+# AI Translated
 msgid "Object tools"
-msgstr ""
+msgstr "Nástroje objektů"
 
+# AI Translated
 msgid "Reset to default"
-msgstr ""
+msgstr "Obnovit výchozí"
 
+# AI Translated
 msgctxt "Move a row"
 msgid "Up"
-msgstr ""
+msgstr "Nahoru"
 
+# AI Translated
 msgctxt "Move a row"
 msgid "Down"
-msgstr ""
+msgstr "Dolů"
 
+# AI Translated
 msgctxt "Verb"
 msgid "Group"
-msgstr ""
+msgstr "Seskupit"
 
+# AI Translated
 msgid "Ungroup"
-msgstr ""
+msgstr "Zrušit seskupení"
 
+# AI Translated
 #. TRN Tooltip of the Move up button in the Customize Toolbar dialog. %1% is a key chord such as "Alt+Arrow Up".
 #. TRN Tooltip of a row's arrow in the Customize Toolbar dialog. %1% is a key chord such as "Alt+Arrow Up".
 #, boost-format
 msgid "Move up (%1%)"
-msgstr ""
+msgstr "Posunout nahoru (%1%)"
 
+# AI Translated
 #. TRN Tooltip of the Move down button in the Customize Toolbar dialog. %1% is a key chord such as "Alt+Arrow Down".
 #. TRN Tooltip of a row's arrow in the Customize Toolbar dialog. %1% is a key chord such as "Alt+Arrow Down".
 #, boost-format
 msgid "Move down (%1%)"
-msgstr ""
+msgstr "Posunout dolů (%1%)"
 
+# AI Translated
 #. TRN Tooltip of the "Group" button. %1% and %2% are key names such as "Ctrl" and "Shift".
 #, boost-format
 msgid "%1%+click or %2%+click icons of one list to select several, then group them under one toolbar button."
-msgstr ""
+msgstr "Kliknutím s %1% nebo %2% na ikony jednoho seznamu vyberete několik ikon a pak je seskupíte pod jedno tlačítko panelu nástrojů."
 
+# AI Translated
 #. TRN Default name of a new toolbar group in the Customize Toolbar dialog. %1% is a number.
 #, boost-format
 msgid "Group %1%"
-msgstr ""
+msgstr "Skupina %1%"
 
+# AI Translated
 #. TRN Shown next to a toolbar icon the current printer or selection leaves off the toolbar.
 msgid "(not on the toolbar right now)"
-msgstr ""
+msgstr "(momentálně není na panelu nástrojů)"
 
 # AI Translated
 msgid "Moving island  |  release to drop, Esc to cancel"
@@ -42153,19 +42694,27 @@ msgstr "Tento tip již nezobrazovat"
 msgid "Tip: You can review and change this plugin's saved permissions in the Plugins dialog, on the Permissions tab."
 msgstr "Tip: Uložená oprávnění tohoto pluginu můžete zkontrolovat a změnit v dialogu „Pluginy“ na kartě „Oprávnění“."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to create files anywhere on this computer.\n"
 "\n"
 "Paths the host denies stay blocked."
 msgstr ""
+"Plugin „%s“ žádá o vytváření souborů kdekoli v tomto počítači.\n"
+"\n"
+"Cesty, které hostitel zakazuje, zůstávají blokované."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to delete files anywhere on this computer.\n"
 "\n"
 "Paths the host denies stay blocked."
 msgstr ""
+"Plugin „%s“ žádá o mazání souborů kdekoli v tomto počítači.\n"
+"\n"
+"Cesty, které hostitel zakazuje, zůstávají blokované."
 
 # AI Translated
 #, c-format, boost-format
@@ -42178,6 +42727,7 @@ msgstr ""
 "\n"
 "Tato operace neposkytuje cíl, který by auditní hook mohl zobrazit."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to create files in the following folder:\n"
@@ -42190,9 +42740,22 @@ msgid_plural ""
 "\n"
 "Approval covers creating entries directly inside each listed folder. Only targets ending in /* or \\* also include their folder's subfolders, at any depth. Exact folder targets cover the entries directly inside that folder only. A target that is a filesystem, drive, or network share root, such as /*, C:\\*, or \\\\server\\share\\*, covers that entire filesystem, drive, or network share."
 msgstr[0] ""
+"Plugin „%s“ žádá o vytváření souborů v následující složce:\n"
+"%s\n"
+"\n"
+"Schválení pokrývá vytváření položek přímo v uvedené složce. Podsložky této složky v libovolné hloubce zahrnuje pouze cíl končící na /* nebo \\*. Přesný cíl složky pokrývá pouze položky přímo v této složce. Cíl, který je kořenem souborového systému, jednotky nebo síťové sdílené složky, například /*, C:\\* nebo \\\\server\\share\\*, pokrývá celý tento souborový systém, jednotku nebo síťovou sdílenou složku."
 msgstr[1] ""
+"Plugin „%s“ žádá o vytváření souborů v následujících složkách:\n"
+"%s\n"
+"\n"
+"Schválení pokrývá vytváření položek přímo v každé uvedené složce. Podsložky své složky v libovolné hloubce zahrnují pouze cíle končící na /* nebo \\*. Přesné cíle složek pokrývají pouze položky přímo v dané složce. Cíl, který je kořenem souborového systému, jednotky nebo síťové sdílené složky, například /*, C:\\* nebo \\\\server\\share\\*, pokrývá celý tento souborový systém, jednotku nebo síťovou sdílenou složku."
 msgstr[2] ""
+"Plugin „%s“ žádá o vytváření souborů v následujících složkách:\n"
+"%s\n"
+"\n"
+"Schválení pokrývá vytváření položek přímo v každé uvedené složce. Podsložky své složky v libovolné hloubce zahrnují pouze cíle končící na /* nebo \\*. Přesné cíle složek pokrývají pouze položky přímo v dané složce. Cíl, který je kořenem souborového systému, jednotky nebo síťové sdílené složky, například /*, C:\\* nebo \\\\server\\share\\*, pokrývá celý tento souborový systém, jednotku nebo síťovou sdílenou složku."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to delete files in the following folder:\n"
@@ -42205,9 +42768,22 @@ msgid_plural ""
 "\n"
 "Approval covers deleting entries directly inside each listed folder. Only targets ending in /* or \\* also include their folder's subfolders, at any depth. Exact folder targets cover the entries directly inside that folder only. A target that is a filesystem, drive, or network share root, such as /*, C:\\*, or \\\\server\\share\\*, covers that entire filesystem, drive, or network share."
 msgstr[0] ""
+"Plugin „%s“ žádá o mazání souborů v následující složce:\n"
+"%s\n"
+"\n"
+"Schválení pokrývá mazání položek přímo v uvedené složce. Podsložky této složky v libovolné hloubce zahrnuje pouze cíl končící na /* nebo \\*. Přesný cíl složky pokrývá pouze položky přímo v této složce. Cíl, který je kořenem souborového systému, jednotky nebo síťové sdílené složky, například /*, C:\\* nebo \\\\server\\share\\*, pokrývá celý tento souborový systém, jednotku nebo síťovou sdílenou složku."
 msgstr[1] ""
+"Plugin „%s“ žádá o mazání souborů v následujících složkách:\n"
+"%s\n"
+"\n"
+"Schválení pokrývá mazání položek přímo v každé uvedené složce. Podsložky své složky v libovolné hloubce zahrnují pouze cíle končící na /* nebo \\*. Přesné cíle složek pokrývají pouze položky přímo v dané složce. Cíl, který je kořenem souborového systému, jednotky nebo síťové sdílené složky, například /*, C:\\* nebo \\\\server\\share\\*, pokrývá celý tento souborový systém, jednotku nebo síťovou sdílenou složku."
 msgstr[2] ""
+"Plugin „%s“ žádá o mazání souborů v následujících složkách:\n"
+"%s\n"
+"\n"
+"Schválení pokrývá mazání položek přímo v každé uvedené složce. Podsložky své složky v libovolné hloubce zahrnují pouze cíle končící na /* nebo \\*. Přesné cíle složek pokrývají pouze položky přímo v dané složce. Cíl, který je kořenem souborového systému, jednotky nebo síťové sdílené složky, například /*, C:\\* nebo \\\\server\\share\\*, pokrývá celý tento souborový systém, jednotku nebo síťovou sdílenou složku."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to create files in the following folder:\n"
@@ -42220,9 +42796,22 @@ msgid_plural ""
 "\n"
 "Approval covers creating entries directly inside each listed folder. Only targets ending in /* or \\* also include their folder's subfolders, at any depth. Exact folder targets cover the entries directly inside that folder only."
 msgstr[0] ""
+"Plugin „%s“ žádá o vytváření souborů v následující složce:\n"
+"%s\n"
+"\n"
+"Schválení pokrývá vytváření položek přímo v uvedené složce. Podsložky této složky v libovolné hloubce zahrnuje pouze cíl končící na /* nebo \\*. Přesný cíl složky pokrývá pouze položky přímo v této složce."
 msgstr[1] ""
+"Plugin „%s“ žádá o vytváření souborů v následujících složkách:\n"
+"%s\n"
+"\n"
+"Schválení pokrývá vytváření položek přímo v každé uvedené složce. Podsložky své složky v libovolné hloubce zahrnují pouze cíle končící na /* nebo \\*. Přesné cíle složek pokrývají pouze položky přímo v dané složce."
 msgstr[2] ""
+"Plugin „%s“ žádá o vytváření souborů v následujících složkách:\n"
+"%s\n"
+"\n"
+"Schválení pokrývá vytváření položek přímo v každé uvedené složce. Podsložky své složky v libovolné hloubce zahrnují pouze cíle končící na /* nebo \\*. Přesné cíle složek pokrývají pouze položky přímo v dané složce."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to delete files in the following folder:\n"
@@ -42235,8 +42824,20 @@ msgid_plural ""
 "\n"
 "Approval covers deleting entries directly inside each listed folder. Only targets ending in /* or \\* also include their folder's subfolders, at any depth. Exact folder targets cover the entries directly inside that folder only."
 msgstr[0] ""
+"Plugin „%s“ žádá o mazání souborů v následující složce:\n"
+"%s\n"
+"\n"
+"Schválení pokrývá mazání položek přímo v uvedené složce. Podsložky této složky v libovolné hloubce zahrnuje pouze cíl končící na /* nebo \\*. Přesný cíl složky pokrývá pouze položky přímo v této složce."
 msgstr[1] ""
+"Plugin „%s“ žádá o mazání souborů v následujících složkách:\n"
+"%s\n"
+"\n"
+"Schválení pokrývá mazání položek přímo v každé uvedené složce. Podsložky své složky v libovolné hloubce zahrnují pouze cíle končící na /* nebo \\*. Přesné cíle složek pokrývají pouze položky přímo v dané složce."
 msgstr[2] ""
+"Plugin „%s“ žádá o mazání souborů v následujících složkách:\n"
+"%s\n"
+"\n"
+"Schválení pokrývá mazání položek přímo v každé uvedené složce. Podsložky své složky v libovolné hloubce zahrnují pouze cíle končící na /* nebo \\*. Přesné cíle složek pokrývají pouze položky přímo v dané složce."
 
 # AI Translated
 #, c-format, boost-format
@@ -42274,6 +42875,7 @@ msgstr[2] ""
 "Plugin „%s“ žádá o čtení/zápis následujících souborů:\n"
 "%s"
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to create files in the following folder:\n"
@@ -42286,9 +42888,22 @@ msgid_plural ""
 "\n"
 "Approval covers creating entries directly inside each listed folder. It does not cover their subfolders."
 msgstr[0] ""
+"Plugin „%s“ žádá o vytváření souborů v následující složce:\n"
+"%s\n"
+"\n"
+"Schválení pokrývá vytváření položek přímo v uvedené složce. Nepokrývá její podsložky."
 msgstr[1] ""
+"Plugin „%s“ žádá o vytváření souborů v následujících složkách:\n"
+"%s\n"
+"\n"
+"Schválení pokrývá vytváření položek přímo v každé uvedené složce. Nepokrývá jejich podsložky."
 msgstr[2] ""
+"Plugin „%s“ žádá o vytváření souborů v následujících složkách:\n"
+"%s\n"
+"\n"
+"Schválení pokrývá vytváření položek přímo v každé uvedené složce. Nepokrývá jejich podsložky."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to delete files in the following folder:\n"
@@ -42301,8 +42916,20 @@ msgid_plural ""
 "\n"
 "Approval covers deleting entries directly inside each listed folder. It does not cover their subfolders."
 msgstr[0] ""
+"Plugin „%s“ žádá o mazání souborů v následující složce:\n"
+"%s\n"
+"\n"
+"Schválení pokrývá mazání položek přímo v uvedené složce. Nepokrývá její podsložky."
 msgstr[1] ""
+"Plugin „%s“ žádá o mazání souborů v následujících složkách:\n"
+"%s\n"
+"\n"
+"Schválení pokrývá mazání položek přímo v každé uvedené složce. Nepokrývá jejich podsložky."
 msgstr[2] ""
+"Plugin „%s“ žádá o mazání souborů v následujících složkách:\n"
+"%s\n"
+"\n"
+"Schválení pokrývá mazání položek přímo v každé uvedené složce. Nepokrývá jejich podsložky."
 
 # AI Translated
 #, c-format, boost-format
@@ -42330,6 +42957,7 @@ msgstr ""
 "\n"
 "Schválení zahrnuje přímá síťová připojení k uvedeným hostitelům. Neomezuje porty."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to run the following exact command line:\n"
@@ -42342,9 +42970,22 @@ msgid_plural ""
 "\n"
 "Approval is saved for each exact command line, including its arguments, and covers only that line. A different command line, including different arguments, asks again. The full command lines are shown and saved, so they may contain sensitive values."
 msgstr[0] ""
+"Plugin „%s“ žádá o spuštění následujícího přesného příkazového řádku:\n"
+"%s\n"
+"\n"
+"Schválení se uloží pro tento přesný příkazový řádek včetně jeho argumentů a pokrývá pouze jej. Jiný příkazový řádek, včetně jiných argumentů, si vyžádá nové schválení. Celý příkazový řádek se zobrazí a uloží, takže může obsahovat citlivé hodnoty."
 msgstr[1] ""
+"Plugin „%s“ žádá o spuštění následujících přesných příkazových řádků:\n"
+"%s\n"
+"\n"
+"Schválení se uloží pro každý přesný příkazový řádek včetně jeho argumentů a pokrývá pouze tento řádek. Jiný příkazový řádek, včetně jiných argumentů, si vyžádá nové schválení. Celé příkazové řádky se zobrazí a uloží, takže mohou obsahovat citlivé hodnoty."
 msgstr[2] ""
+"Plugin „%s“ žádá o spuštění následujících přesných příkazových řádků:\n"
+"%s\n"
+"\n"
+"Schválení se uloží pro každý přesný příkazový řádek včetně jeho argumentů a pokrývá pouze tento řádek. Jiný příkazový řádek, včetně jiných argumentů, si vyžádá nové schválení. Celé příkazové řádky se zobrazí a uloží, takže mohou obsahovat citlivé hodnoty."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to run the following commands:\n"
@@ -42357,9 +42998,22 @@ msgid_plural ""
 "\n"
 "Approval covers the listed executables with any arguments. Each listed exact command line is saved with its arguments and covers only that command line. Exact command lines are shown and saved in full, so they may contain sensitive values. Approving a shell allows it to run any command."
 msgstr[0] ""
+"Plugin „%s“ žádá o spuštění následujících příkazů:\n"
+"%s\n"
+"\n"
+"Schválení pokrývá uvedené spustitelné soubory s libovolnými argumenty. Uvedený přesný příkazový řádek se uloží s argumenty a pokrývá pouze tento příkazový řádek. Přesné příkazové řádky se zobrazí a uloží celé, takže mohou obsahovat citlivé hodnoty. Schválení shellu mu umožní spustit jakýkoli příkaz."
 msgstr[1] ""
+"Plugin „%s“ žádá o spuštění následujících příkazů:\n"
+"%s\n"
+"\n"
+"Schválení pokrývá uvedené spustitelné soubory s libovolnými argumenty. Každý uvedený přesný příkazový řádek se uloží s argumenty a pokrývá pouze tento příkazový řádek. Přesné příkazové řádky se zobrazí a uloží celé, takže mohou obsahovat citlivé hodnoty. Schválení shellu mu umožní spustit jakýkoli příkaz."
 msgstr[2] ""
+"Plugin „%s“ žádá o spuštění následujících příkazů:\n"
+"%s\n"
+"\n"
+"Schválení pokrývá uvedené spustitelné soubory s libovolnými argumenty. Každý uvedený přesný příkazový řádek se uloží s argumenty a pokrývá pouze tento příkazový řádek. Přesné příkazové řádky se zobrazí a uloží celé, takže mohou obsahovat citlivé hodnoty. Schválení shellu mu umožní spustit jakýkoli příkaz."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to run the following command:\n"
@@ -42372,14 +43026,28 @@ msgid_plural ""
 "\n"
 "Approval covers any arguments. Approving a shell allows it to run any command."
 msgstr[0] ""
+"Plugin „%s“ žádá o spuštění následujícího příkazu:\n"
+"%s\n"
+"\n"
+"Schválení pokrývá libovolné argumenty. Schválení shellu mu umožní spustit jakýkoli příkaz."
 msgstr[1] ""
+"Plugin „%s“ žádá o spuštění následujících příkazů:\n"
+"%s\n"
+"\n"
+"Schválení pokrývá libovolné argumenty. Schválení shellu mu umožní spustit jakýkoli příkaz."
 msgstr[2] ""
+"Plugin „%s“ žádá o spuštění následujících příkazů:\n"
+"%s\n"
+"\n"
+"Schválení pokrývá libovolné argumenty. Schválení shellu mu umožní spustit jakýkoli příkaz."
 
 # AI Translated
 #, c-format, boost-format
 msgid "Plugin \"%s\" is requesting permission to create a thread."
 msgstr "Plugin „%s“ žádá o oprávnění vytvořit vlákno."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #. TRN %s is the plugin's name. "OrcaSlicer's tools" are the commands AI agents call (MCP tools).
 #, c-format, boost-format
 msgid ""
@@ -42387,10 +43055,11 @@ msgid ""
 "\n"
 "Allow it only for a plugin you trust."
 msgstr ""
-"Plugin \"%s\" asks to call APslicer's tools, as AI agents do. With them it can change your project, presets and files, run post-processing scripts and other programs, work in APslicer's window while you use it, and answer dialogs, permission requests included, so it can also give itself any other permission.\n"
+"Plugin „%s“ žádá o volání nástrojů APslicer, jako to dělají agenti AI. S nimi může měnit váš projekt, předvolby a soubory, spouštět skripty následného zpracování a jiné programy, pracovat v okně APslicer, zatímco jej používáte, a odpovídat na dialogy, včetně žádostí o oprávnění, takže si může udělit i jakékoli jiné oprávnění.\n"
 "\n"
-"Allow it only for a plugin you trust."
+"Povolte to pouze u pluginu, kterému důvěřujete."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to replace the running application with:\n"
@@ -42398,12 +43067,17 @@ msgid ""
 "\n"
 "Approval covers any arguments. Approving a shell allows it to run any command."
 msgstr ""
+"Plugin „%s“ žádá o nahrazení běžící aplikace programem:\n"
+"%s\n"
+"\n"
+"Schválení pokrývá libovolné argumenty. Schválení shellu mu umožní spustit jakýkoli příkaz."
 
 # AI Translated
 #, c-format, boost-format
 msgid "Plugin \"%s\" is requesting permission for the Python audit event \"%s\"."
 msgstr "Plugin „%s“ žádá o oprávnění pro auditní událost Pythonu „%s“."
 
+# AI Translated
 #. TRN %1% is the path the plugin tried to create or delete; %2% is the folder saved as a
 #. grant if the user approves.
 #, boost-format
@@ -42411,7 +43085,10 @@ msgid ""
 "Target: %1%\n"
 "Saved folder: %2%"
 msgstr ""
+"Cíl: %1%\n"
+"Uložená složka: %2%"
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to create the following entry:\n"
@@ -42424,9 +43101,22 @@ msgid_plural ""
 "\n"
 "If you approve, the folder shown with each target is saved as a grant for future operations. Each grant covers creating entries directly inside its folder. It does not cover the subfolders inside that folder."
 msgstr[0] ""
+"Plugin „%1%“ žádá o vytvoření následující položky:\n"
+"%2%\n"
+"\n"
+"Pokud schválíte, složka zobrazená u tohoto cíle se uloží jako oprávnění pro budoucí operace. Oprávnění pokrývá vytváření položek přímo v této složce. Nepokrývá podsložky v této složce."
 msgstr[1] ""
+"Plugin „%1%“ žádá o vytvoření následujících položek:\n"
+"%2%\n"
+"\n"
+"Pokud schválíte, složka zobrazená u každého cíle se uloží jako oprávnění pro budoucí operace. Každé oprávnění pokrývá vytváření položek přímo ve své složce. Nepokrývá podsložky v této složce."
 msgstr[2] ""
+"Plugin „%1%“ žádá o vytvoření následujících položek:\n"
+"%2%\n"
+"\n"
+"Pokud schválíte, složka zobrazená u každého cíle se uloží jako oprávnění pro budoucí operace. Každé oprávnění pokrývá vytváření položek přímo ve své složce. Nepokrývá podsložky v této složce."
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to delete the following entry:\n"
@@ -42439,8 +43129,20 @@ msgid_plural ""
 "\n"
 "If you approve, the folder shown with each target is saved as a grant for future operations. Each grant covers deleting entries directly inside its folder. It does not cover the subfolders inside that folder."
 msgstr[0] ""
+"Plugin „%1%“ žádá o smazání následující položky:\n"
+"%2%\n"
+"\n"
+"Pokud schválíte, složka zobrazená u tohoto cíle se uloží jako oprávnění pro budoucí operace. Oprávnění pokrývá mazání položek přímo v této složce. Nepokrývá podsložky v této složce."
 msgstr[1] ""
+"Plugin „%1%“ žádá o smazání následujících položek:\n"
+"%2%\n"
+"\n"
+"Pokud schválíte, složka zobrazená u každého cíle se uloží jako oprávnění pro budoucí operace. Každé oprávnění pokrývá mazání položek přímo ve své složce. Nepokrývá podsložky v této složce."
 msgstr[2] ""
+"Plugin „%1%“ žádá o smazání následujících položek:\n"
+"%2%\n"
+"\n"
+"Pokud schválíte, složka zobrazená u každého cíle se uloží jako oprávnění pro budoucí operace. Každé oprávnění pokrývá mazání položek přímo ve své složce. Nepokrývá podsložky v této složce."
 
 # AI Translated
 msgid "Plugin permission request"
@@ -42450,6 +43152,7 @@ msgstr "Žádost pluginu o oprávnění"
 msgid "Plugin permissions"
 msgstr "Oprávnění pluginu"
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to recursively delete the following folder:\n"
@@ -42457,7 +43160,12 @@ msgid ""
 "\n"
 "This target is a filesystem, drive, or network share root. Approval covers that entire filesystem, drive, or network share, and applies to the next matching attempt within one minute after you approve. The current attempt has already been denied. It is not saved as a permission and cannot be reused for another operation. Protected paths stay blocked."
 msgstr ""
+"Plugin „%1%“ žádá o rekurzivní smazání následující složky:\n"
+"%2%\n"
+"\n"
+"Tento cíl je kořenem souborového systému, jednotky nebo síťové sdílené složky. Schválení pokrývá celý tento souborový systém, jednotku nebo síťovou sdílenou složku a platí pro další odpovídající pokus do jedné minuty po schválení. Aktuální pokus již byl zamítnut. Neukládá se jako oprávnění a nelze jej znovu použít pro jinou operaci. Chráněné cesty zůstávají blokované."
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to recursively delete the following folder:\n"
@@ -42465,7 +43173,12 @@ msgid ""
 "\n"
 "This target is a filesystem, drive, or network share root. Approval covers that entire filesystem, drive, or network share while this operation runs. It is not saved as a permission and cannot be reused for another operation. Protected paths stay blocked."
 msgstr ""
+"Plugin „%1%“ žádá o rekurzivní smazání následující složky:\n"
+"%2%\n"
+"\n"
+"Tento cíl je kořenem souborového systému, jednotky nebo síťové sdílené složky. Schválení pokrývá celý tento souborový systém, jednotku nebo síťovou sdílenou složku, dokud tato operace běží. Neukládá se jako oprávnění a nelze jej znovu použít pro jinou operaci. Chráněné cesty zůstávají blokované."
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to recursively delete the following folder:\n"
@@ -42473,7 +43186,12 @@ msgid ""
 "\n"
 "Approval covers deleting the entries in this folder and everything inside it, and applies to the next matching attempt within one minute after you approve. The current attempt has already been denied. It is not saved as a permission and cannot be reused for another operation. Protected paths stay blocked."
 msgstr ""
+"Plugin „%1%“ žádá o rekurzivní smazání následující složky:\n"
+"%2%\n"
+"\n"
+"Schválení pokrývá smazání položek v této složce a všeho v ní a platí pro další odpovídající pokus do jedné minuty po schválení. Aktuální pokus již byl zamítnut. Neukládá se jako oprávnění a nelze jej znovu použít pro jinou operaci. Chráněné cesty zůstávají blokované."
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to recursively delete the following folder:\n"
@@ -42481,6 +43199,10 @@ msgid ""
 "\n"
 "Approval covers deleting the entries in this folder and everything inside it while this operation runs. It is not saved as a permission and cannot be reused for another operation. Protected paths stay blocked."
 msgstr ""
+"Plugin „%1%“ žádá o rekurzivní smazání následující složky:\n"
+"%2%\n"
+"\n"
+"Schválení pokrývá smazání položek v této složce a všeho v ní, dokud tato operace běží. Neukládá se jako oprávnění a nelze jej znovu použít pro jinou operaci. Chráněné cesty zůstávají blokované."
 
 # AI Translated
 msgid "The preset stores invalid plugin capability configuration JSON."
@@ -42527,8 +43249,9 @@ msgstr "Proces slicování"
 msgid "Resource Texture"
 msgstr "Textura zdroje"
 
+# AI Translated
 msgid "Resource Printer Asset"
-msgstr ""
+msgstr "Zdroj tiskárny"
 
 # AI Translated
 msgid "The plugin's configuration UI was empty. Showing the default editor."
@@ -42696,20 +43419,25 @@ msgstr "Adresář textury zdroje je mimo složku pluginu"
 msgid "Resource texture directory could not be read"
 msgstr "Adresář textury zdroje se nepodařilo přečíst"
 
+# AI Translated
 msgid "Printer asset directory is not set"
-msgstr ""
+msgstr "Adresář zdrojů tiskárny není nastaven"
 
+# AI Translated
 msgid "Printer asset directory could not be resolved"
-msgstr ""
+msgstr "Adresář zdrojů tiskárny nelze určit"
 
+# AI Translated
 msgid "Printer asset path is not a directory"
-msgstr ""
+msgstr "Cesta ke zdrojům tiskárny není adresář"
 
+# AI Translated
 msgid "Printer asset directory is outside the plugin folder"
-msgstr ""
+msgstr "Adresář zdrojů tiskárny je mimo složku pluginu"
 
+# AI Translated
 msgid "Printer asset directory could not be read"
-msgstr ""
+msgstr "Adresář zdrojů tiskárny nelze načíst"
 
 # AI Translated
 #. TRN %1% is the system error message.
@@ -42748,10 +43476,11 @@ msgstr "Interpret Pythonu není inicializován: %1%"
 msgid "Plugin manifest is invalid: %1%"
 msgstr "Manifest pluginu je neplatný: %1%"
 
+# AI Translated
 #. TRN %1% is the uv/installation error detail.
 #, boost-format
 msgid "Failed to install plugin wheel: %1%"
-msgstr ""
+msgstr "Nepodařilo se nainstalovat wheel pluginu: %1%"
 
 # AI Translated
 #, boost-format
@@ -42813,12 +43542,15 @@ msgstr "UUID cloudového pluginu není platný identifikátor: %1%"
 msgid "Failed to create plugin directory %1%: %2%"
 msgstr "Nepodařilo se vytvořit adresář pluginu %1%: %2%"
 
+# AI Translated
 #. TRN %1% is the name of a TOML table, %2% an example of the comment block that holds it.
 #, boost-format
 msgid ""
 "The plugin has no name. Its PEP 723 block needs a %1% table with a name, as in:\n"
 "%2%"
 msgstr ""
+"Plugin nemá název. Jeho blok PEP 723 potřebuje tabulku %1% s názvem, například:\n"
+"%2%"
 
 # AI Translated
 #. TRN %1% is a folder path, %2% the system error message.
@@ -42857,8 +43589,9 @@ msgstr "Zjištěn duplicitní klíč pluginu: %1%"
 msgid "Plugin load is still in progress"
 msgstr "Načítání pluginu stále probíhá"
 
+# AI Translated
 msgid "Plugin update is in progress."
-msgstr ""
+msgstr "Probíhá aktualizace pluginu."
 
 # AI Translated
 #, boost-format
@@ -42884,8 +43617,9 @@ msgstr "Neočekávaná chyba načtení pluginu"
 msgid "Plugin manifest not found: %1%"
 msgstr "Manifest pluginu nebyl nalezen: %1%"
 
+# AI Translated
 msgid "Plugin discovery is still running"
-msgstr ""
+msgstr "Vyhledávání pluginů stále probíhá"
 
 # AI Translated
 msgid "Failed to fetch plugins from the cloud. See logs for details."
@@ -42911,38 +43645,45 @@ msgstr "Nepodařilo se stáhnout cloudový plugin."
 msgid "Only cloud plugins can be updated."
 msgstr "Aktualizovat lze pouze cloudové pluginy."
 
+# AI Translated
 msgid "A plugin update is already in progress."
-msgstr ""
+msgstr "Aktualizace pluginu již probíhá."
 
 # AI Translated
 msgid "No update is available for this plugin."
 msgstr "Pro tento plugin není k dispozici žádná aktualizace."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Sign in to OrcaCloud to update this plugin."
-msgstr "Sign in to Cloud to update this plugin."
+msgstr "Pro aktualizaci tohoto pluginu se přihlaste do Cloud."
 
 # AI Translated
 #, boost-format
 msgid "Failed to read plugin install state: %1%"
 msgstr "Nepodařilo se přečíst stav instalace pluginu: %1%"
 
+# AI Translated
 msgid "The cloud account changed while the plugin was updating. Please try again."
-msgstr ""
+msgstr "Během aktualizace pluginu se změnil cloudový účet. Zkuste to prosím znovu."
 
 # AI Translated
 msgid "Refusing to delete a plugin outside the known plugin directories."
 msgstr "Odmítnuto odstranění pluginu mimo známé adresáře pluginů."
 
+# AI Translated
 #, boost-format
 msgid "The previous version also failed to reload: %1%"
-msgstr ""
+msgstr "Ani předchozí verzi se nepodařilo znovu načíst: %1%"
 
+# AI Translated
 msgid "The previous plugin files could not be restored."
-msgstr ""
+msgstr "Předchozí soubory pluginu nelze obnovit."
 
+# AI Translated
 #, boost-format
 msgid "Updated the plugin, but failed to reload it: %1%"
-msgstr ""
+msgstr "Plugin byl aktualizován, ale nepodařilo se jej znovu načíst: %1%"
 
 # AI Translated
 msgid "Refusing to update a plugin outside the known plugin directories."
@@ -43414,242 +44155,316 @@ msgstr "Odhadovaný čas:"
 msgid "Remaining time:"
 msgstr "Zbývající čas:"
 
+# AI Translated
 msgid "Suggestions"
-msgstr ""
+msgstr "Návrhy"
 
+# AI Translated
 #. TRN Read by a screen reader for the line numbers beside the code editor.
 msgid "Line numbers. Press Enter to use the fold buttons with the arrow keys, and Escape to leave them."
-msgstr ""
+msgstr "Čísla řádků. Stisknutím Enter použijete tlačítka sbalení pomocí šipek, klávesou Escape je opustíte."
 
+# AI Translated
 msgid "Line numbers"
-msgstr ""
+msgstr "Čísla řádků"
 
+# AI Translated
 #. TRN Read by a screen reader for the code editor's text.
 msgid "Code. Press Enter to start editing, and Escape to leave the editor."
-msgstr ""
+msgstr "Kód. Stisknutím Enter zahájíte úpravy, klávesou Escape editor opustíte."
 
+# AI Translated
 msgid "Code editor"
-msgstr ""
+msgstr "Editor kódu"
 
+# AI Translated
 #. TRN Shown when a person types in the code editor while a script runs.
 msgid "You can edit once the run ends."
-msgstr ""
+msgstr "Upravovat můžete po skončení běhu."
 
+# AI Translated
 #. TRN The two %s are line numbers.
 #, c-format, boost-format
 msgid "Unfold lines %s to %s"
-msgstr ""
+msgstr "Rozbalit řádky %s až %s"
 
+# AI Translated
 #. TRN A button beside the code editor's line numbers that shows lines it hid.
 msgctxt "Code editor"
 msgid "Unfold"
-msgstr ""
+msgstr "Rozbalit"
 
+# AI Translated
 #. TRN %s is a line number.
 #, c-format, boost-format
 msgid "Fold the lines from line %s"
-msgstr ""
+msgstr "Sbalit řádky od řádku %s"
 
+# AI Translated
 #. TRN A button beside the code editor's line numbers that hides the lines of a block.
 msgctxt "Code editor"
 msgid "Fold"
-msgstr ""
+msgstr "Sbalit"
 
+# AI Translated
 #. TRN The two %s are line numbers.
 #, c-format, boost-format
 msgid "Fold or unfold lines %s to %s"
-msgstr ""
+msgstr "Sbalit nebo rozbalit řádky %s až %s"
 
+# AI Translated
 msgid "Find all"
-msgstr ""
+msgstr "Najít vše"
 
+# AI Translated
 msgid "Search for"
-msgstr ""
+msgstr "Hledat"
 
+# AI Translated
 msgid "Replace all"
-msgstr ""
+msgstr "Nahradit vše"
 
+# AI Translated
 #. TRN A button of the code editor's search box that replaces the next match.
 msgctxt "Code editor"
 msgid "Replace"
-msgstr ""
+msgstr "Nahradit"
 
+# AI Translated
 msgid "Replace with"
-msgstr ""
+msgstr "Nahradit za"
 
+# AI Translated
 #. TRN The code editor's search box: the first %s is the match the cursor is on, the second how many there are.
 #, c-format, boost-format
 msgid "%s of %s"
-msgstr ""
+msgstr "%s z %s"
 
+# AI Translated
 msgid "Search in the selection"
-msgstr ""
+msgstr "Hledat ve výběru"
 
+# AI Translated
 msgid "Use a regular expression"
-msgstr ""
+msgstr "Použít regulární výraz"
 
+# AI Translated
 #. TRN Shows or hides the replace field of the code editor's search box.
 msgid "Show or hide Replace"
-msgstr ""
+msgstr "Zobrazit nebo skrýt Nahradit"
 
+# AI Translated
 msgid "Match whole words"
-msgstr ""
+msgstr "Pouze celá slova"
 
+# AI Translated
 #. TRN Read by a screen reader as the cursor moves in the code editor; %s is a line number.
 #, c-format, boost-format
 msgid "Cursor on line %s"
-msgstr ""
+msgstr "Kurzor na řádku %s"
 
+# AI Translated
 msgid "Model downloaded"
-msgstr ""
+msgstr "Model stažen"
 
+# AI Translated
 #, boost-format
 msgid "\"%1%\" is ready. What do you want to do?"
-msgstr ""
+msgstr "„%1%“ je připraven. Co chcete udělat?"
 
+# AI Translated
 msgid "Open in APslicer"
-msgstr ""
+msgstr "Otevřít v APsliceru"
 
+# AI Translated
 msgid "Save on my PC"
-msgstr ""
+msgstr "Uložit do mého PC"
 
+# AI Translated
 msgid "Remember my choice (can be changed at the top of the Models tab)"
-msgstr ""
+msgstr "Zapamatovat si mou volbu (lze změnit v horní části karty Modely)"
 
+# AI Translated
 msgid "After a download:"
-msgstr ""
+msgstr "Po stažení:"
 
+# AI Translated
 msgid "Ask me"
-msgstr ""
+msgstr "Zeptat se"
 
+# AI Translated
 msgid "Save the model"
-msgstr ""
+msgstr "Uložit model"
 
+# AI Translated
 #, boost-format
 msgid "Could not save the file: %1%"
-msgstr ""
+msgstr "Soubor nelze uložit: %1%"
 
+# AI Translated
 #, boost-format
 msgid "Delete the printer \"%1%\" from your list?"
-msgstr ""
+msgstr "Odebrat tiskárnu „%1%“ z vašeho seznamu?"
 
+# AI Translated
 msgid "This is your only printer. Add the new one first, then you can delete this one."
-msgstr ""
+msgstr "Toto je vaše jediná tiskárna. Nejprve přidejte novou, pak můžete tuto smazat."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: the quoted control changed to the + Add button
 #, boost-format
 msgid ""
 "Delete the printer \"%1%\" from your list?\n"
-"You can add it back at any time with \"Add or remove printers\"."
+"You can add it back at any time with the \"+ Add\" button."
 msgstr ""
+"Odebrat tiskárnu „%1%“ z vašeho seznamu?\n"
+"Kdykoli ji můžete znovu přidat tlačítkem „+ Přidat“."
 
+# AI Translated
 msgid "Supports:"
-msgstr ""
+msgstr "Podpory:"
 
+# AI Translated
 msgid "Support on build plate only"
-msgstr ""
+msgstr "Podpory pouze na podložce"
 
+# AI Translated
 msgid "Infill:"
-msgstr ""
+msgstr "Výplň:"
 
+# AI Translated
 msgid "Tell APslicer what you changed on your printer. The settings adapt and are saved as a new printer, the original one is kept."
-msgstr ""
+msgstr "Sdělte APsliceru, co jste na své tiskárně změnili. Nastavení se přizpůsobí a uloží jako nová tiskárna, původní zůstane zachována."
 
+# AI Translated
 #, boost-format
 msgid "Step %1% of %2%"
-msgstr ""
+msgstr "Krok %1% z %2%"
 
+# AI Translated
 msgid "Nothing changed: choose at least one modification, or press Cancel."
-msgstr ""
+msgstr "Nic se nezměnilo: zvolte alespoň jednu úpravu, nebo stiskněte Zrušit."
 
+# AI Translated
 msgid "Direct drive: retraction 0.8 mm at 40 mm/s."
-msgstr ""
+msgstr "Direct drive: retrakce 0,8 mm při 40 mm/s."
 
+# AI Translated
 msgid "Bowden: retraction 5 mm at 45 mm/s."
-msgstr ""
+msgstr "Bowden: retrakce 5 mm při 45 mm/s."
 
+# AI Translated
 msgid "Hotend noted in the printer's notes."
-msgstr ""
+msgstr "Hotend zaznamenán v poznámkách tiskárny."
 
+# AI Translated
 msgid "Firmware changed."
-msgstr ""
+msgstr "Firmware změněn."
 
+# AI Translated
 msgid "Firmware not recognised: kept as it is, noted in the printer's notes."
-msgstr ""
+msgstr "Firmware nerozpoznán: ponechán beze změny, zaznamenán v poznámkách tiskárny."
 
+# AI Translated
 msgid "Universal Klipper start and end G-code (no macro needed)."
-msgstr ""
+msgstr "Univerzální počáteční a koncový G-code pro Klipper (bez maker)."
 
+# AI Translated
 #, boost-format
 msgid "Start macro renamed to %1%, end macro to %2%."
-msgstr ""
+msgstr "Startovací makro přejmenováno na %1%, koncové makro na %2%."
 
+# AI Translated
 msgid "Frame and motion noted in the printer's notes (speeds unchanged)."
-msgstr ""
+msgstr "Rám a pohyb zaznamenány v poznámkách tiskárny (rychlosti beze změny)."
 
+# AI Translated
 msgid "Automatic levelling added after homing."
-msgstr ""
+msgstr "Po navádění do výchozí polohy přidáno automatické vyrovnání."
 
+# AI Translated
 #, boost-format
 msgid "Nozzle %1% mm: layer heights from %2% to %3% mm."
-msgstr ""
+msgstr "Tryska %1% mm: výšky vrstev od %2% do %3% mm."
 
+# AI Translated
 msgid "Universal start and end G-code (no macro needed)."
-msgstr ""
+msgstr "Univerzální počáteční a koncový G-code (bez maker)."
 
+# AI Translated
 msgid "Universal start and end G-code"
-msgstr ""
+msgstr "Univerzální počáteční a koncový G-code"
 
+# AI Translated
 msgid "Paste your own start and end G-code in Printer settings > Machine G-code."
-msgstr ""
+msgstr "Vložte vlastní počáteční a koncový G-code do Nastavení tiskárny > G-code zařízení."
 
+# AI Translated
 msgid "Own start and end G-code (to paste in Printer settings)"
-msgstr ""
+msgstr "Vlastní počáteční a koncový G-code (k vložení do Nastavení tiskárny)"
 
+# AI Translated
 msgid "Your notes are saved with the printer."
-msgstr ""
+msgstr "Vaše poznámky se uloží s tiskárnou."
 
+# AI Translated
 #, boost-format
 msgid "Saved as \"%1%\"."
-msgstr ""
+msgstr "Uloženo jako „%1%“."
 
+# AI Translated
 msgid "Choose what this button does: print, send or export"
-msgstr ""
+msgstr "Zvolte, co toto tlačítko dělá: tisk, odeslání nebo export"
 
+# AI Translated
 msgid "Choose what to slice: this plate or all plates"
-msgstr ""
+msgstr "Zvolte, co slicovat: tuto desku nebo všechny desky"
 
+# AI Translated
 msgid "Dark grey"
-msgstr ""
+msgstr "Tmavě šedá"
 
+# AI Translated
 msgid "Grey"
-msgstr ""
+msgstr "Šedá"
 
+# AI Translated
 msgid ""
 "The text colour and the background colour are too close: the text will be hard or impossible to read.\n"
 "\n"
 "Apply anyway?"
 msgstr ""
+"Barva textu a barva pozadí jsou si příliš blízké: text bude obtížně nebo vůbec čitelný.\n"
+"\n"
+"Přesto použít?"
 
+# AI Translated
 msgid "Colours hard to read"
-msgstr ""
+msgstr "Barvy jsou špatně čitelné"
 
+# AI Translated
 msgid "Other…"
-msgstr ""
+msgstr "Jiná…"
 
+# AI Translated
 msgid "Search a printer"
-msgstr ""
+msgstr "Hledat tiskárnu"
 
+# AI Translated
 msgid "Edit printer settings"
-msgstr ""
+msgstr "Upravit nastavení tiskárny"
 
+# AI Translated
 msgid "Drag to resize the window"
-msgstr ""
+msgstr "Tažením změníte velikost okna"
 
+# AI Translated
 msgid "Drag to change the height of this field"
-msgstr ""
+msgstr "Tažením změníte výšku tohoto pole"
 
+# AI Translated
 msgid "Drag to change the width of this field"
-msgstr ""
+msgstr "Tažením změníte šířku tohoto pole"
 
 #: resources/data/hints.ini: [hint:Precise wall]
 msgid ""
@@ -43826,7 +44641,7 @@ msgid ""
 "Did you know that you can subtract one mesh from another using the Negative part modifier? That way you can, for example, create easily resizable holes directly in Orca Slicer."
 msgstr ""
 "Odečíst část\n"
-"Věděli jste, že můžete odečíst jednu síť od druhé pomocí modifikátoru Negativní část? Tímto způsobem můžete například přímo v APslicer Sliceru snadno vytvářet upravitelné otvory."
+"Věděli jste, že můžete odečíst jednu síť od druhé pomocí modifikátoru Negativní část? Tímto způsobem můžete například přímo v APsliceru snadno vytvářet upravitelné otvory."
 
 #: resources/data/hints.ini: [hint:STEP]
 msgid ""
