@@ -240,6 +240,16 @@ Model::~Model()
         Slic3r::remove_backup(*this, true);
 }
 
+// APslicer: infinite or NaN coordinates come only from damaged or crafted files, and break slicing.
+static void check_finite_geometry(const Model &model)
+{
+    for (const ModelObject *object : model.objects)
+        for (const ModelVolume *volume : object->volumes)
+            for (const stl_vertex &vertex : volume->mesh().its.vertices)
+                if (!std::isfinite(vertex.x()) || !std::isfinite(vertex.y()) || !std::isfinite(vertex.z()))
+                    throw Slic3r::RuntimeError(_L("The file format is incompatible and cannot be parsed."));
+}
+
 Model Model::read_from_step(const std::string&                                      input_file,
                             LoadStrategy                                            options,
                             ImportStepProgressFn                                    stepFn,
@@ -288,6 +298,8 @@ _finished:
 
     if (model.objects.empty())
         throw Slic3r::RuntimeError(_L("The supplied file couldn\'t be read because it\'s empty."));
+
+    check_finite_geometry(model);
 
     for (ModelObject *o : model.objects)
         o->input_file = input_file;
@@ -507,6 +519,8 @@ Model Model::read_from_file(const std::string&                                  
     if (model.objects.empty())
         throw Slic3r::RuntimeError(_L("The supplied file couldn\'t be read because it\'s empty."));
 
+    check_finite_geometry(model);
+
     for (ModelObject *o : model.objects)
         o->input_file = input_file;
 
@@ -563,6 +577,8 @@ Model Model::read_from_archive(const std::string& input_file, DynamicPrintConfig
 
     if (!result)
         throw Slic3r::RuntimeError(_L("Loading of a model file failed."));
+
+    check_finite_geometry(model);
 
     for (ModelObject *o : model.objects) {
 //        if (boost::algorithm::iends_with(input_file, ".zip.amf"))

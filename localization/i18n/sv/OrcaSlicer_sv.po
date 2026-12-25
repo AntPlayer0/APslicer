@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 23:06+0100\n"
+"POT-Creation-Date: 2026-12-25 23:21+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -15376,6 +15376,15 @@ msgstr "Expandera sidopanelen"
 msgid "Collapse sidebar"
 msgstr "Fäll ihop sidopanelen"
 
+# AI Translated
+#, boost-format
+msgid "%1% was not opened: this file is a trap that would fill the memory of your computer. Delete it and download the model from another source."
+msgstr "%1% öppnades inte: den här filen är en fälla som skulle fylla datorns minne. Ta bort den och ladda ner modellen från en annan källa."
+
+# AI Translated
+msgid "Suspicious file"
+msgstr "Misstänkt fil"
+
 #, c-format, boost-format
 msgid "Loading file: %s"
 msgstr "Laddar fil: %s"
@@ -15451,10 +15460,6 @@ msgstr ""
 "\n"
 "%1%\n"
 "En 3D-modell behöver aldrig det. Behåll det bara om du själv har skrivit kommandot. Behålla det?"
-
-# AI Translated
-msgid "Suspicious file"
-msgstr "Misstänkt fil"
 
 # AI Translated
 msgid "The 3MF has the following modified G-code in filament or printer presets:"
@@ -30329,6 +30334,10 @@ msgstr "Ogiltig escape-sekvens"
 msgid "Support: generate contact points"
 msgstr "Support: generera kontaktpunkter"
 
+# AI Translated
+msgid "The file format is incompatible and cannot be parsed."
+msgstr "Filformatet är inkompatibelt och kan inte tolkas."
+
 msgid "Loading of a model file failed."
 msgstr "Laddning av modell filen misslyckades."
 
@@ -30338,10 +30347,6 @@ msgstr "Det gick inte att skapa mesh från modellfilen, eller så saknas en gilt
 
 msgid "The supplied file couldn't be read because it's empty."
 msgstr "Den medföljande filen kunde inte läsas eftersom den är tom."
-
-# AI Translated
-msgid "The file format is incompatible and cannot be parsed."
-msgstr "Filformatet är inkompatibelt och kan inte tolkas."
 
 # AI Translated
 msgid "Failed to convert asset to STL via ModelIO."

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 23:06+0100\n"
+"POT-Creation-Date: 2026-12-25 23:21+0100\n"
 "PO-Revision-Date: 2026-07-02 14:13+0300\n"
 "Last-Translator: Gintaras Kučinskas <sharanchius@gmail.com>\n"
 "Language-Team: \n"
@@ -14519,6 +14519,15 @@ msgstr "Išskleisti šoninę juostą"
 msgid "Collapse sidebar"
 msgstr "Sutraukti šoninę juostą"
 
+# AI Translated
+#, boost-format
+msgid "%1% was not opened: this file is a trap that would fill the memory of your computer. Delete it and download the model from another source."
+msgstr "%1% nebuvo atidarytas: šis failas yra spąstai, kurie užpildytų jūsų kompiuterio atmintį. Ištrinkite jį ir atsisiųskite modelį iš kito šaltinio."
+
+# AI Translated
+msgid "Suspicious file"
+msgstr "Įtartinas failas"
+
 #, c-format, boost-format
 msgid "Loading file: %s"
 msgstr "Įkeliamas failas: %s"
@@ -14588,10 +14597,6 @@ msgstr ""
 "\n"
 "%1%\n"
 "3D modeliui to niekada nereikia. Palikite tik jei šią komandą parašėte patys. Palikti?"
-
-# AI Translated
-msgid "Suspicious file"
-msgstr "Įtartinas failas"
 
 # AI Translated
 msgid "The 3MF has the following modified G-code in filament or printer presets:"
@@ -28288,6 +28293,10 @@ msgstr "Netinkama escape seka"
 msgid "Support: generate contact points"
 msgstr "Atramos: generuoti kontaktinius taškus"
 
+# AI Translated
+msgid "The file format is incompatible and cannot be parsed."
+msgstr "Failo formatas nesuderinamas ir jo nepavyksta perskaityti."
+
 msgid "Loading of a model file failed."
 msgstr "Nepavyko įkelti modelio failo."
 
@@ -28296,10 +28305,6 @@ msgstr "Nepavyko suformuoti modelio failo poligonažo arba jame nėra tinkamos g
 
 msgid "The supplied file couldn't be read because it's empty."
 msgstr "Pateikto failo nepavyko nuskaityti, nes jis yra tuščias."
-
-# AI Translated
-msgid "The file format is incompatible and cannot be parsed."
-msgstr "Failo formatas nesuderinamas ir jo nepavyksta perskaityti."
 
 # AI Translated
 msgid "Failed to convert asset to STL via ModelIO."

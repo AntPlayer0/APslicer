@@ -9267,6 +9267,17 @@ std::vector<size_t> Plater::priv::load_files(const std::vector<fs::path>& input_
     if (input_files.empty())
         return std::vector<size_t>();
 
+    // APslicer : archive piégée, refusée avant toute lecture
+    for (const fs::path& file : input_files) {
+        const std::string nom = file.string();
+        if ((boost::algorithm::iends_with(nom, ".3mf") || boost::algorithm::iends_with(nom, ".amf")) && is_zip_bomb_file(nom)) {
+            MessageDialog(q, format_wxstr(_L("%1% was not opened: this file is a trap that would fill the memory of your computer. Delete it and download the model from another source."),
+                                          from_path(file.filename())),
+                          _L("Suspicious file"), wxICON_WARNING | wxOK).ShowModal();
+            return empty_result;
+        }
+    }
+
     const bool previous_thumbnail_state = q->skip_thumbnail_invalid;
     ScopeGuard restore_thumbnail_state([this, previous_thumbnail_state]() {
         // In particular, parser errors and cancelled preparation must restore this flag.

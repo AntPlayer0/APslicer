@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <cstddef>
 #include <cstdio>
 #include <boost/filesystem/path.hpp>
@@ -116,9 +117,46 @@ size_t mz_write_to_cfile(void *opaque, mz_uint64 /*file_ofs*/, const void *buffe
 #endif
 }
 
+// APslicer: real projects expand about 5 to 20 times. Deflate tops out near 1000, which only padding reaches.
+bool is_zip_bomb(mz_zip_archive *zip)
+{
+    constexpr mz_uint64 always_allowed = mz_uint64(1) << 30;
+    constexpr mz_uint64 max_ratio      = 150;
+    const mz_uint64     limit          = std::max(always_allowed, max_ratio * mz_zip_get_archive_size(zip));
+    mz_uint64           total          = 0;
+    for (mz_uint i = 0; i < mz_zip_reader_get_num_files(zip); ++i) {
+        mz_zip_archive_file_stat stat;
+        if (!mz_zip_reader_file_stat(zip, i, &stat))
+            continue;
+        if (stat.m_uncomp_size > limit - total)
+            return true;
+        total += stat.m_uncomp_size;
+    }
+    return false;
+}
+
 bool open_zip_reader(mz_zip_archive *zip, const std::string &fname)
 {
-    return open_zip(zip, fname.c_str(), true);
+    if (!open_zip(zip, fname.c_str(), true))
+        return false;
+    if (is_zip_bomb(zip)) {
+        BOOST_LOG_TRIVIAL(error) << "Refusing an archive that expands abnormally: " << fname;
+        close_zip(zip, true);
+        zip->m_last_error = MZ_ZIP_FILE_TOO_LARGE;
+        return false;
+    }
+    return true;
+}
+
+bool is_zip_bomb_file(const std::string &fname)
+{
+    mz_zip_archive zip;
+    mz_zip_zero_struct(&zip);
+    if (!open_zip(&zip, fname.c_str(), true))
+        return false;
+    const bool bomb = is_zip_bomb(&zip);
+    close_zip(&zip, true);
+    return bomb;
 }
 
 bool open_zip_writer(mz_zip_archive *zip, const std::string &fname)

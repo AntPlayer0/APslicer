@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 23:06+0100\n"
+"POT-Creation-Date: 2026-12-25 23:21+0100\n"
 "PO-Revision-Date: 2025-03-15 10:55+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -14605,6 +14605,15 @@ msgstr "Expandir la barra lateral"
 msgid "Collapse sidebar"
 msgstr "Replegar barra lateral"
 
+# AI Translated
+#, boost-format
+msgid "%1% was not opened: this file is a trap that would fill the memory of your computer. Delete it and download the model from another source."
+msgstr "%1% no s'ha obert: aquest fitxer és un parany que ompliria la memòria de l'ordinador. Suprimiu-lo i baixeu el model des d'una altra font."
+
+# AI Translated
+msgid "Suspicious file"
+msgstr "Fitxer sospitós"
+
 #, c-format, boost-format
 msgid "Loading file: %s"
 msgstr "Carregant fitxer: %s"
@@ -14676,10 +14685,6 @@ msgstr ""
 "\n"
 "%1%\n"
 "Un model 3D no ho necessita mai. Conserveu-lo només si heu escrit aquesta ordre vosaltres mateixos. Voleu conservar-lo?"
-
-# AI Translated
-msgid "Suspicious file"
-msgstr "Fitxer sospitós"
 
 msgid "The 3MF has the following modified G-code in filament or printer presets:"
 msgstr "El fitxer 3MF ha realitzat les següents modificacions al G-code de filament o impressora:"
@@ -28495,6 +28500,10 @@ msgstr "Seqüència d'escapament no vàlida"
 msgid "Support: generate contact points"
 msgstr "Suport: generar punts de contacte"
 
+# AI Translated
+msgid "The file format is incompatible and cannot be parsed."
+msgstr "El format del fitxer és incompatible i no es pot analitzar."
+
 msgid "Loading of a model file failed."
 msgstr "La càrrega d'un fitxer de model ha fallat."
 
@@ -28503,10 +28512,6 @@ msgstr "La generació de malla del fitxer del model ha fallat o la forma no és 
 
 msgid "The supplied file couldn't be read because it's empty."
 msgstr "El fitxer subministrat no s'ha pogut llegir perquè està buit"
-
-# AI Translated
-msgid "The file format is incompatible and cannot be parsed."
-msgstr "El format del fitxer és incompatible i no es pot analitzar."
 
 # AI Translated
 msgid "Failed to convert asset to STL via ModelIO."

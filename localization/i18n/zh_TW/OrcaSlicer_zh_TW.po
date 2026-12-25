@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 23:06+0100\n"
+"POT-Creation-Date: 2026-12-25 23:21+0100\n"
 "PO-Revision-Date: 2025-11-28 13:48-0600\n"
 "Last-Translator: tntchn <15895303+tntchn@users.noreply.github.com>\n"
 "Language-Team: \n"
@@ -14895,6 +14895,15 @@ msgstr "展開側邊欄"
 msgid "Collapse sidebar"
 msgstr "折疊側邊欄"
 
+# AI Translated
+#, boost-format
+msgid "%1% was not opened: this file is a trap that would fill the memory of your computer. Delete it and download the model from another source."
+msgstr "未開啟 %1%：此檔案是會占滿電腦記憶體的惡意檔案。請將其刪除，並從其他來源下載模型。"
+
+# AI Translated
+msgid "Suspicious file"
+msgstr "可疑檔案"
+
 #, c-format, boost-format
 msgid "Loading file: %s"
 msgstr "載入檔案：%s"
@@ -14967,10 +14976,6 @@ msgstr ""
 "\n"
 "%1%\n"
 "3D 模型從不需要這樣做。僅當此指令由您本人撰寫時才保留。要保留嗎？"
-
-# AI Translated
-msgid "Suspicious file"
-msgstr "可疑檔案"
 
 # AI Translated
 msgid "The 3MF has the following modified G-code in filament or printer presets:"
@@ -29462,6 +29467,10 @@ msgstr "無效的跳脫序列"
 msgid "Support: generate contact points"
 msgstr "支撐：正在產生接觸點"
 
+# AI Translated
+msgid "The file format is incompatible and cannot be parsed."
+msgstr "檔案格式不相容，無法解析。"
+
 msgid "Loading of a model file failed."
 msgstr "載入模型檔案失敗。"
 
@@ -29472,10 +29481,6 @@ msgstr "模型檔案網格化失敗，或沒有有效形狀。"
 # AI Translated
 msgid "The supplied file couldn't be read because it's empty."
 msgstr "無法讀取提供的檔案，因為檔案是空的。"
-
-# AI Translated
-msgid "The file format is incompatible and cannot be parsed."
-msgstr "檔案格式不相容，無法解析。"
 
 # AI Translated
 msgid "Failed to convert asset to STL via ModelIO."

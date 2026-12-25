@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: orcaslicerua\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 23:06+0100\n"
+"POT-Creation-Date: 2026-12-25 23:21+0100\n"
 "PO-Revision-Date: 2026-07-17 16:25+0300\n"
 "Last-Translator: Andrij Mizyk <andm1zyk@proton.me>\n"
 "Language-Team: Ukrainian\n"
@@ -14603,6 +14603,15 @@ msgstr "Розгорнути бічну панель"
 msgid "Collapse sidebar"
 msgstr "Згорнути бічну панель"
 
+# AI Translated
+#, boost-format
+msgid "%1% was not opened: this file is a trap that would fill the memory of your computer. Delete it and download the model from another source."
+msgstr "%1% не було відкрито: цей файл — пастка, яка заповнила б пам'ять вашого комп'ютера. Видаліть його та завантажте модель з іншого джерела."
+
+# AI Translated
+msgid "Suspicious file"
+msgstr "Підозрілий файл"
+
 #, c-format, boost-format
 msgid "Loading file: %s"
 msgstr "Завантаження файлу: %s"
@@ -14680,10 +14689,6 @@ msgstr ""
 "\n"
 "%1%\n"
 "3D-моделі це ніколи не потрібно. Залишайте, лише якщо ви самі написали цю команду. Залишити?"
-
-# AI Translated
-msgid "Suspicious file"
-msgstr "Підозрілий файл"
 
 msgid "The 3MF has the following modified G-code in filament or printer presets:"
 msgstr "У файлі 3MF знаходяться наступні змінені G-code в пресетах філаменту або принтера:"
@@ -28771,6 +28776,10 @@ msgstr "Недійсна escape-послідовність"
 msgid "Support: generate contact points"
 msgstr "Підтримка: створення точок контакту"
 
+# AI Translated
+msgid "The file format is incompatible and cannot be parsed."
+msgstr "Формат файлу несумісний, і його не вдається прочитати."
+
 msgid "Loading of a model file failed."
 msgstr "Не вдалося завантажити файл моделі."
 
@@ -28780,10 +28789,6 @@ msgstr "Не вдалося побудувати сітку файлу моде�
 
 msgid "The supplied file couldn't be read because it's empty."
 msgstr "Наданий файл не вдалося прочитати, оскільки він порожній"
-
-# AI Translated
-msgid "The file format is incompatible and cannot be parsed."
-msgstr "Формат файлу несумісний, і його не вдається прочитати."
 
 # AI Translated
 msgid "Failed to convert asset to STL via ModelIO."

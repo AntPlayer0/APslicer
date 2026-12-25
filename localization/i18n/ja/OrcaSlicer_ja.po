@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 23:06+0100\n"
+"POT-Creation-Date: 2026-12-25 23:21+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -14799,6 +14799,15 @@ msgstr "サイドバーを展開"
 msgid "Collapse sidebar"
 msgstr "サイドバーを折りたたむ"
 
+# AI Translated
+#, boost-format
+msgid "%1% was not opened: this file is a trap that would fill the memory of your computer. Delete it and download the model from another source."
+msgstr "%1% は開かれませんでした。このファイルは、コンピューターのメモリを使い果たすように作られた悪意のあるファイルです。削除して、別の入手先からモデルをダウンロードしてください。"
+
+# AI Translated
+msgid "Suspicious file"
+msgstr "不審なファイル"
+
 #, c-format, boost-format
 msgid "Loading file: %s"
 msgstr "ファイルを読込み中: %s"
@@ -14870,10 +14879,6 @@ msgstr ""
 "\n"
 "%1%\n"
 "3Dモデルにこれが必要になることはありません。このコマンドを自分で書いた場合のみ残してください。残しますか？"
-
-# AI Translated
-msgid "Suspicious file"
-msgstr "不審なファイル"
 
 msgid "The 3MF has the following modified G-code in filament or printer presets:"
 msgstr "3MFのフィラメントまたはプリンタープリセットに以下の変更されたG-codeがあります:"
@@ -29497,6 +29502,10 @@ msgstr "無効なエスケープシーケンス"
 msgid "Support: generate contact points"
 msgstr "サポート: 接触点を生成"
 
+# AI Translated
+msgid "The file format is incompatible and cannot be parsed."
+msgstr "ファイル形式に互換性がないため、解析できません。"
+
 msgid "Loading of a model file failed."
 msgstr "モデルファイルの読み込みに失敗しました。"
 
@@ -29505,10 +29514,6 @@ msgstr "モデルファイルのメッシュ処理に失敗したか、有効な
 
 msgid "The supplied file couldn't be read because it's empty."
 msgstr "提供されたファイルは空であるため読み込めませんでした。"
-
-# AI Translated
-msgid "The file format is incompatible and cannot be parsed."
-msgstr "ファイル形式に互換性がないため、解析できません。"
 
 # AI Translated
 msgid "Failed to convert asset to STL via ModelIO."
