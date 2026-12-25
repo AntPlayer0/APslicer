@@ -36,6 +36,23 @@ Mis à jour le 25/12/2026 à 23 h 20. ✅ fait et vu à l'écran · 🟡 codé, 
 - 🟡 Téléchargement de plusieurs pièces : « une plaque par pièce » ou « toutes ensemble » (rangement automatique)
 - 🟡 Liens « Ouvrir dans… » d'un navigateur : APslicer répond quand le logiciel demandé n'est pas installé (Windows ; à tester chez Antho)
 
+## Toutes les imprimantes (nuit du 25 au 26/12) — règle : ce qui est demandé pour une machine vaut pour TOUTES
+- Test automatique (apslicer/test_decoupe.py, toutes marques) : un cube, puis un pont avec supports, G-code relu ligne par ligne.
+  1er passage 3208/3515 sans problème ; 3e passage 3458/3515. Durée médiane du cube de 20 mm : 15 min 30.
+- 🟡 Supports : un pont restait sans support sur certaines marques (deux options cachées), grosses buses, tête 2 vide : corrigé
+- 🟡 Réglage par défaut inexistant ou trop épais pour la buse (96 imprimantes) : corrigé
+- 🟡 Message « réglages non confirmés » (une fois par modèle) ; KINARB : pas de mise à zéro dans le fichier du fabricant, signalé
+- 🟡 CR-X : trouvée dans Cura (taille, accélération et à-coups confirmés) ; son changement de filament à 2 couleurs
+  (sortir 98 mm, entrer 93 mm) à comparer avec sa tête modifiée, chez lui
+- 🟡 Formulaire GitHub « Partager mes réglages » : photo et vidéo obligatoires (visible à la prochaine publication)
+- ❌ Reste : refaire le test avec le nouveau logiciel (limites élargies : Creality K2, SPARKX i7, SeeMeCNC 500) ;
+  Snapmaker U1 et Prusa CORE One INDX (8) non testables ainsi ; Anycubic Kobra 3 : zone interdite trop large au test ;
+  Ginger (granulés, buse 3 mm et plus) sans supports ; Prusa MINI buse 0,25 : couche 0,20 un peu épaisse
+- ❌ Imprimantes vues par Antho et absentes : Raise3D Pro2, XYZ da Vinci miniMaker, EasyThreed K10 (chercher une source sûre) ;
+  3D Systems Cube / CubeX et Tiertime UP Box (format fermé, vérifier si c'est possible)
+- ❌ Questions du début (« ton imprimante est modifiée ? ») à rendre plus claires
+- Journal sur I: : seulement avec une livraison, pour ne pas demander d'accord à Antho à chaque fois. Le reste : ce fichier.
+
 ## Rythme (l'utilisation de la semaine repart le vendredi à 14 h)
 - Le 25/12 à 23 h 40 : 24 % déjà pris en 10 h. Rester vers 11 % par jour : grouper les changements, une seule construction
   à la fois, ne relire que les fichiers utiles, attendre une construction sans la surveiller.
@@ -45,7 +62,6 @@ Mis à jour le 25/12/2026 à 23 h 20. ✅ fait et vu à l'écran · 🟡 codé, 
 - ❌ Modèle plus grand que le plateau : vérifier que la réduction proposée est claire (taille d'origine, taille réduite)
 - ❌ Bande de purge dessinée par la machine (K1 Max : environ 2,5 cm à gauche, à mesurer chez lui) : réglage simple
   « bord réservé » en mm (gauche, droite, avant, arrière) qui remplit la zone exclue du plateau et guide le rangement
-- ❌ Imprimantes sans source sûre : petit message « réglages non vérifiés, fais d'abord un petit test », avec la source affichée
 - ❌ Relever les plaintes fréquentes sur les autres slicers (GitHub, forums) et vérifier qu'APslicer les évite
 - ❌ Aide pour débutants : son beau-père bloque sur des choses simples
 - ⏸️ Microsoft Store : après validation de la version finale
