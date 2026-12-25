@@ -20,7 +20,7 @@ Mis à jour le 25/12/2026 à 23 h 20. ✅ fait et vu à l'écran · 🟡 codé, 
 ## Version 3.3.6 (en construction : langues 51851103392, Windows 51851103489)
 - 🟡 cloud rétabli sur les anciennes installations, flèches sans débordement, accueil avec raccourcis
 
-## Version 3.3.7 (codée, à envoyer après la 3.3.6)
+## Version 3.3.7 (langues en construction depuis le 25/12 à 23 h 50, puis pousser dev33 sur apslicer-2)
 - 🟡 Peser ma bobine : neuve ou entamée, marque, poids de la bobine vide (82 marques, SpoolmanDB)
 - 🟡 Onglet Communauté « À venir »
 - 🟡 Bouton « i » dans la barre du haut : demandes et problèmes sur GitHub
@@ -31,7 +31,7 @@ Mis à jour le 25/12/2026 à 23 h 20. ✅ fait et vu à l'écran · 🟡 codé, 
 - 🟡 Archive piégée refusée (3MF, AMF), coordonnées impossibles refusées (STL, OBJ…)
 - 🟡 Mise à jour : fichier vérifié par son empreinte SHA-256 avant installation ; mise à jour Linux réparée (elle prenait le mauvais fichier)
 
-## Version 3.3.8 (codée, à envoyer avec la sécurité)
+## Aussi dans la 3.3.7
 - 🟡 Creality Cloud : l'onglet Modèles ouvrait une page 404, il ouvre maintenant l'accueil
 - 🟡 Téléchargement de plusieurs pièces : « une plaque par pièce » ou « toutes ensemble » (rangement automatique)
 - 🟡 Liens « Ouvrir dans… » d'un navigateur : APslicer répond quand le logiciel demandé n'est pas installé (Windows ; à tester chez Antho)

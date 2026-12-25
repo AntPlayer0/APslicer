@@ -1793,10 +1793,12 @@ def appliquer_retours_3_3_6(patch):
     patch('src/slic3r/GUI/GLCanvas3D.hpp', [
         (re.compile(r'(    ApsDefil aps_defil\(\) const;\n)(?!    bool     aps_hors_barre)'),
          r'\1    bool     aps_hors_barre(double x) const { const ApsDefil d = aps_defil(); return d.maxi > 0.f && (x < d.gauche + d.fleche || x > d.droite - d.fleche); }\n'),
+        (re.compile(r'(    bool     aps_hors_barre\([^\n]+\n)(?!    bool     aps_barre_repli)'),
+         r'\1    bool     aps_barre_repli(const GLToolbar* barre) const { return barre == &collapse_toolbar(); }\n'),
     ])
     patch('src/slic3r/GUI/GLToolbar.cpp', [
         (re.compile(r'(int GLToolbar::contains_mouse_horizontal\(const Vec2d& mouse_pos, const GLCanvas3D& parent\) const\n\{\n)(?!    if \(parent\.aps_hors)'),
-         r'\1    if (parent.aps_hors_barre(mouse_pos.x()) && this != &parent.collapse_toolbar()) return -1; // APslicer : outil caché derrière une flèche\n'),
+         r'\1    if (parent.aps_hors_barre(mouse_pos.x()) && !parent.aps_barre_repli(this)) return -1; // APslicer : outil caché derrière une flèche\n'),
     ])
     patch('src/slic3r/GUI/Gizmos/GLGizmosManager.cpp', [
         ('    if (! m_enabled)\n        return Undefined;\n\n    float icons_size = m_layout.scaled_icons_size();\n    float border     = m_layout.scaled_border();\n\n    //BBS: GUI refactor: GLToolbar&&Gizmo adjust\n',
