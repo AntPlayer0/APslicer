@@ -1498,11 +1498,10 @@ static int aps_largeur_onglet(Button* btn, const wxString& texte, int em)
         ('{trackSize.x - thumbSize.x - BS + (thumbSize.x - textSize[1].x) / 2, text_y_1}', '{trackSize.x - aps_moitie[1] - BS + (aps_moitie[1] - textSize[1].x) / 2, text_y_1}'),
     ])
     # Préférences : listes plus larges ; noms de langues écrits dans leur langue
-    patch('src/slic3r/GUI/Preferences.hpp', [
-        ('#define DESIGN_COMBOBOX_SIZE wxSize(FromDIP(120), -1)', '#define DESIGN_COMBOBOX_SIZE wxSize(FromDIP(200), -1)'),
-        ('#define DESIGN_LARGE_COMBOBOX_SIZE wxSize(FromDIP(120), -1)', '#define DESIGN_LARGE_COMBOBOX_SIZE wxSize(FromDIP(200), -1)'),
-    ])
+    # (les constantes DESIGN_* sont définies à l'identique dans plusieurs fichiers : on ne touche qu'à leur usage ici)
     patch('src/slic3r/GUI/Preferences.cpp', [
+        ('wxDefaultPosition, DESIGN_LARGE_COMBOBOX_SIZE,', 'wxDefaultPosition, wxSize(FromDIP(200), -1),'),
+        ('wxDefaultPosition, DESIGN_COMBOBOX_SIZE,', 'wxDefaultPosition, wxSize(FromDIP(200), -1),'),
         ('wxString::FromUTF8("Czech")', 'wxString::FromUTF8("Čeština")'),
         ('wxString::FromUTF8("Ukrainian")', 'wxString::FromUTF8("Українська")'),
         ('wxString::FromUTF8("Turkish")', 'wxString::FromUTF8("Türkçe")'),
