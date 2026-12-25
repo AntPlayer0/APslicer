@@ -1,0 +1,45 @@
+name: "Partager mes réglages / Share my settings"
+description: "Tes réglages donnent un super résultat ? Propose-les pour tout le monde. / Great settings? Share them with everyone."
+title: "[Réglages / Settings] "
+labels: ["réglages partagés"]
+body:
+  - type: input
+    id: imprimante
+    attributes:
+      label: Imprimante, avec ses modifications / Printer, with its modifications
+      placeholder: "ex. Anet A8, Marlin, buse 0,4 / e.g. Anet A8, Marlin, 0.4 nozzle"
+    validations:
+      required: true
+  - type: input
+    id: filament
+    attributes:
+      label: Filament (marque, matière, température) / Filament (brand, material, temperature)
+    validations:
+      required: true
+  - type: textarea
+    id: preuves
+    attributes:
+      label: Photo nette ET vidéo de l'impression / Sharp photo AND video of the print
+      description: "Glisse les fichiers ici. Sans photo et vidéo, la proposition ne peut pas être acceptée. / Drop the files here. Without a photo and a video, the settings cannot be accepted."
+    validations:
+      required: true
+  - type: input
+    id: temps
+    attributes:
+      label: Pièce imprimée et temps réel / Printed part and real print time
+      placeholder: "ex. cube XYZ 20 mm, 15 min"
+    validations:
+      required: true
+  - type: textarea
+    id: fichier
+    attributes:
+      label: Projet 3MF ou réglages exportés, dans un ZIP / 3MF project or exported settings, in a ZIP
+    validations:
+      required: true
+  - type: checkboxes
+    id: accord
+    attributes:
+      label: Accord / Agreement
+      options:
+        - label: "Ce sont mes réglages et ils peuvent être ajoutés gratuitement à APslicer. / These are my settings and they may be added to APslicer for free."
+          required: true

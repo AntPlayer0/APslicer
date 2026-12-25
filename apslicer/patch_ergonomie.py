@@ -127,6 +127,7 @@ def appliquer(patch):
     appliquer_retours_3_3_6(patch)
     appliquer_securite_fichiers(patch)
     appliquer_securite_archives(patch)
+    appliquer_confiance(patch)
     patch('src/slic3r/GUI/GUI_Utils.hpp', [
         (": P(parent, id, title, pos, size, style, name)\n    {\n        int dpi = get_dpi_for_window(this);",
          ": P(parent, id, title, pos, size,\n"
@@ -2021,4 +2022,13 @@ static void check_finite_geometry(const Model &model)
         }
     }
 """),
+    ])
+
+
+def appliquer_confiance(patch):
+    # Imprimante aux réglages non confirmés : un message, une fois par modèle (APslicerConfiance.hpp)
+    patch('src/slic3r/GUI/Plater.cpp', [
+        (re.compile(r'(#include "APslicerSupprimer\.hpp"\n)(?!#include "APslicerConfiance)'), r'\1#include "APslicerConfiance.hpp"\n'),
+        (re.compile(r'(void Sidebar::update_all_preset_comboboxes\(bool update_filament_combos\)\n\{\n    PresetBundle &preset_bundle = \*wxGetApp\(\)\.preset_bundle;\n)(?!    apslicer_avertir)'),
+         r'\1    apslicer_avertir_non_verifiee(preset_bundle.printers.get_edited_preset().config);\n'),
     ])

@@ -1,11 +1,13 @@
-"""Test automatique de découpe : pour chaque imprimante APslicer, tranche un cube de 20 mm avec le vrai slicer
+"""Test automatique de découpe : pour chaque imprimante de toutes les marques, tranche un cube de 20 mm avec le vrai slicer
 (en ligne de commande) puis lit le G-code produit.
 
 Contrôles sur le G-code :
 - la découpe réussit et le fichier n'est pas vide ;
 - aucun déplacement d'impression hors du plateau (avec 1 mm de marge) ni au-dessus de la hauteur maximale ;
 - la buse est chauffée (M104/M109) avant la première extrusion ;
-- une mise à zéro (G28 ou macro de démarrage) a lieu avant la première extrusion.
+- une mise à zéro (G28 ou macro de démarrage) a lieu avant la première extrusion ;
+- pour chaque réglage d'impression, un pont est aussi tranché avec les supports : ils doivent exister, avoir une
+  interface lisse sous le pont, et ne pas toucher la pièce (vide d'au moins 0,15 mm au-dessus).
 
 usage : test_decoupe.py <binaire du slicer> <resources/profiles> <dossier de sortie> [part/nombre_de_parts]
 Résultat : <sortie>/resultats.json et un résumé lisible dans le terminal.
@@ -14,7 +16,6 @@ import glob, json, math, os, re, subprocess, sys, tempfile
 
 BIN, PROF, OUT = sys.argv[1:4]
 PART, NPARTS = (int(x) for x in (sys.argv[4] if len(sys.argv) > 4 else '1/1').split('/'))
-VD = os.path.join(PROF, 'APslicer')
 os.makedirs(OUT, exist_ok=True)
 
 
@@ -43,8 +44,9 @@ def aplatit(nom, base):
     return r
 
 
-machines = charge_dossier(os.path.join(VD, 'machine'))
-process = charge_dossier(os.path.join(VD, 'process'))
+MARQUES = sorted(d for d in os.listdir(PROF) if os.path.isdir(os.path.join(PROF, d, 'machine')))
+CATALOGUE = {v: (charge_dossier(os.path.join(PROF, v, 'machine')), charge_dossier(os.path.join(PROF, v, 'process')))
+             for v in MARQUES}
 filaments = charge_dossier(os.path.join(PROF, 'OrcaFilamentLibrary', 'filament'))
 pla_nom = next((n for n in ('Generic PLA @System', 'Generic PLA') if n in filaments), None)
 pla = aplatit(pla_nom, filaments) if pla_nom else None
@@ -61,6 +63,26 @@ with open(CUBE, 'w') as f:
             f.write('   vertex %g %g %g\n' % v[i])
         f.write('  endloop\n endfacet\n')
     f.write('endsolid cube\n')
+
+# Un pont : deux piliers de 6 mm, 24 mm de vide entre eux, tablier de 3 mm
+PONT = os.path.join(OUT, 'pont.stl')
+with open(PONT, 'w') as f:
+    # profil en U renversé (x, z), extrudé sur 10 mm ; chaque face est découpée en triangles
+    quads = [((0, 0), (6, 0), (6, 12), (0, 12)), ((30, 0), (36, 0), (36, 12), (30, 12)), ((0, 12), (6, 12), (6, 15), (0, 15)),
+             ((6, 12), (30, 12), (30, 15), (6, 15)), ((30, 12), (36, 12), (36, 15), (30, 15))]
+    tri = []
+    for q in quads:
+        tri += [((q[0], 0), (q[1], 0), (q[2], 0)), ((q[0], 0), (q[2], 0), (q[3], 0)),
+                ((q[0], 10), (q[2], 10), (q[1], 10)), ((q[0], 10), (q[3], 10), (q[2], 10))]
+    contour = [(0, 0), (6, 0), (6, 12), (30, 12), (30, 0), (36, 0), (36, 12), (36, 15), (30, 15), (6, 15), (0, 15), (0, 12)]
+    for a, b in zip(contour, contour[1:] + contour[:1]):
+        tri += [((a, 0), (b, 10), (b, 0)), ((a, 0), (a, 10), (b, 10))]
+    f.write('solid pont\n')
+    for t in tri:
+        f.write(' facet normal 0 0 0\n  outer loop\n')
+        for (x, z), y in t: f.write('   vertex %g %g %g\n' % (x, y, z))
+        f.write('  endloop\n endfacet\n')
+    f.write('endsolid pont\n')
 
 
 def plateau(m):
@@ -118,6 +140,24 @@ def analyse(gcode, m):
     return prob
 
 
+def analyse_supports(gcode):
+    """Le support existe, porte une interface, et laisse un vide sous le tablier (z = 12 mm)."""
+    z = 0.0; role = ''; types = set(); dessus = 0.0
+    for l in gcode.splitlines():
+        if l.startswith(';TYPE:'):
+            role = l[6:].strip().lower()
+        elif l.startswith(';Z:'):
+            try: z = float(l[3:])
+            except ValueError: pass
+        elif role.startswith('support') and l.startswith(('G1', 'G2', 'G3')) and re.search(r' E0*\.?[0-9]*[1-9]', l) and z < 13:
+            types.add(role); dessus = max(dessus, z)
+    if not types: return ['supports absents sous le pont']
+    prob = []
+    if not any('interface' in t for t in types): prob.append('pas d\'interface de support')
+    if dessus > 12 - 0.15: prob.append(f'support collé au pont (vide de {12 - dessus:.2f} mm)')
+    return prob
+
+
 # G-codes d'origine du fabricant volontairement différents (vérifiés un par un) : signalés, pas comptés comme erreurs
 EXCEPTIONS = {
     'Airwolf 3D Axiom': "le fabricant amorce la buse sur place avant la mise à zéro",
@@ -126,30 +166,41 @@ EXCEPTIONS = {
     'Taz6 Aero': "nettoyage de buse LulzBot sur le bord du plateau",
 }
 
-noms = sorted(n for n, d in machines.items() if d.get('instantiation') == 'true')
+def tranche(m, p, fil, piece, t, nom):
+    """Lance le vrai slicer ; renvoie (G-code ou None, code de retour, journal)."""
+    for nom_f, d in (('m.json', m), ('p.json', p), ('f.json', fil)):
+        json.dump(d, open(os.path.join(t, nom_f), 'w'), ensure_ascii=False)
+    sortie = os.path.join(t, nom)
+    os.makedirs(sortie)
+    cmd = [BIN, '--slice', '0', '--arrange', '1', '--load-settings', f"{t}/m.json;{t}/p.json",
+           '--load-filaments', f'{t}/f.json', '--outputdir', sortie, piece]
+    try:
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=240)
+        code, log = r.returncode, (r.stdout + r.stderr)[-6000:]
+    except subprocess.TimeoutExpired:
+        code, log = 'timeout', ''
+    gc = glob.glob(os.path.join(sortie, '**', '*.gcode'), recursive=True)
+    return (open(gc[0], encoding='utf-8', errors='replace').read() if gc else None), code, log
+
+
+noms = sorted((n, v) for v, (mm, _) in CATALOGUE.items() for n, d in mm.items() if d.get('instantiation') == 'true')
 noms = [n for i, n in enumerate(noms) if i % NPARTS == PART - 1]
 resultats = {}
-for n in noms:
+ponts_faits = set()
+for n, marque in noms:
+    machines, process = CATALOGUE[marque]
     m = aplatit(n, machines)
     pnom = m.get('default_print_profile') or '0.20mm Standard @APslicer'
-    if pnom not in process: pnom = '0.20mm Standard @APslicer'
+    if pnom not in process:
+        compatibles = sorted(k for k, d in process.items() if n in (d.get('compatible_printers') or []))
+        pnom = compatibles[0] if compatibles else '0.20mm Standard @APslicer'
+        if pnom not in process: process = CATALOGUE['APslicer'][1]
     p = aplatit(pnom, process)
     p['compatible_printers'] = []; p['compatible_printers_condition'] = ''
     fil = dict(pla); fil['compatible_printers'] = []; fil['compatible_printers_condition'] = ''
     with tempfile.TemporaryDirectory() as t:
-        for nom_f, d in (('m.json', m), ('p.json', p), ('f.json', fil)):
-            json.dump(d, open(os.path.join(t, nom_f), 'w'), ensure_ascii=False)
-        sortie = os.path.join(t, 'out')
-        os.makedirs(sortie)
-        cmd = [BIN, '--slice', '0', '--arrange', '1', '--load-settings', f"{t}/m.json;{t}/p.json",
-               '--load-filaments', f'{t}/f.json', '--outputdir', sortie, CUBE]
-        try:
-            r = subprocess.run(cmd, capture_output=True, text=True, timeout=240)
-            code, log = r.returncode, (r.stdout + r.stderr)[-6000:]
-        except subprocess.TimeoutExpired:
-            code, log = 'timeout', ''
-        gc = glob.glob(os.path.join(sortie, '**', '*.gcode'), recursive=True)
-        if not gc:
+        texte, code, log = tranche(m, p, fil, CUBE, t, 'cube')
+        if texte is None:
             lignes = [x for x in log.splitlines() if x.strip()]
             avant = [lignes[i - 1] for i, x in enumerate(lignes) if 'run found error' in x and i > 0]
             if avant: lignes = avant + lignes
@@ -157,12 +208,17 @@ for n in noms:
                   [x for x in lignes if re.search(r'error|invalid|exception|failed|cannot|not ', x, re.I)]
             resultats[n] = {'ok': False, 'problemes': [f'découpe impossible (code {code}) : ' + (err[-1].strip()[:200] if err else log.strip()[-200:])]}
         else:
-            texte = open(gc[0], encoding='utf-8', errors='replace').read()
             prob = analyse(texte, m)
             resultats[n] = {'ok': not prob, 'problemes': prob}
             # durée estimée du cube de 20 mm (promesse : rapide et propre par défaut)
-            t = re.search(r'estimated printing time[^=\n]*=\s*([^\n]+)', texte) or re.search(r'total estimated time:\s*([^;\n]+)', texte)
-            if t: resultats[n]['duree'] = t.group(1).strip()
+            duree = re.search(r'estimated printing time[^=\n]*=\s*([^\n]+)', texte) or re.search(r'total estimated time:\s*([^;\n]+)', texte)
+            if duree: resultats[n]['duree'] = duree.group(1).strip()
+            if (marque, pnom) not in ponts_faits:
+                ponts_faits.add((marque, pnom))
+                pont, code, _ = tranche(m, dict(p, enable_support='1'), fil, PONT, t, 'pont')
+                ps = analyse_supports(pont) if pont else [f'pont avec supports impossible (code {code})']
+                resultats[n]['supports'] = ps or 'ok'
+                if ps: resultats[n]['ok'] = False; resultats[n]['problemes'] += ps
     exc = next((v for k, v in EXCEPTIONS.items() if n.startswith(k)), None)
     if exc and not resultats[n]['ok'] and not any('découpe impossible' in x for x in resultats[n]['problemes']):
         resultats[n] = {'ok': True, 'problemes': [], 'note': exc}
