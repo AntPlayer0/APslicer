@@ -51,8 +51,13 @@ for langue in langues:
     appel('window_set', width=1366, height=768)
     appel('app_wait', **{'for': 'idle'})
     appel('settings_set_mode', mode='expert')
-    capture('01_preparer')
-    for i, onglet in enumerate(('apslicer_print_settings', 'apslicer_filament', 'apslicer_printer', 'monitor', 'home'), 2):
+    appel('view_set', tab='prepare')
+    capture('01_preparer', attente=6)
+    mcp('call', 'project_import', json.dumps({'paths': [os.path.abspath('resources/handy_models/3DBenchy.drc')]}), '--wait')
+    appel('window_set', width=1100, height=768)
+    capture('01b_preparer_etroit', attente=6)
+    appel('window_set', width=1366, height=768)
+    for i, onglet in enumerate(('apslicer_print_settings', 'apslicer_filament', 'apslicer_printer', 'monitor_web', 'home'), 2):
         appel('view_set', tab=onglet)
         capture(f'{i:02d}_{onglet}', attente=5)
     appel('view_set', tab='prepare')
