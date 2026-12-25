@@ -12,5 +12,6 @@
 	],
 	"printer_model": "Prusa CORE One L",
 	"printer_notes": "Don't remove the following keywords! These keywords are used in the \"compatible printer\" condition of the print and filament profiles to link the particular print and filament profiles to this printer profile.\nPRINTER_MODEL_COREONE_L\nPG\nNO_TEMPLATES",
-	"printer_variant": "0.4"
+	"printer_variant": "0.4",
+	"before_layer_change_gcode": "[';BEFORE_LAYER_CHANGE\\nG92 E0.0\\n;[layer_z]\\n{if layer_z > 150}\\nM201 X{interpolate_table(layer_z, (0,6000), (150,6000), (200,4000), (331,2000))} Y{interpolate_table(layer_z, (0,6000), (150,6000), (200,4000), (331,2000))}\\n{endif}\\n']\nG92 E0\n"
 }

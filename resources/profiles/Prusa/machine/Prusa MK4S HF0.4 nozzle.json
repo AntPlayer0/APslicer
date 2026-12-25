@@ -17,5 +17,6 @@
 	"printer_notes": [
 		"Don't remove the following keywords! These keywords are used in the \"compatible printer\" condition of the print and filament profiles to link the particular print and filament profiles to this printer profile.\nPRINTER_MODEL_MK4S\nPG\nHF_NOZZLE\nNO_TEMPLATES"
 	],
-	"printer_variant": "0.4"
+	"printer_variant": "0.4",
+	"before_layer_change_gcode": "[';BEFORE_LAYER_CHANGE\\nG92 E0.0\\n;[layer_z]\\nM201 X{interpolate_table(extruded_weight_total, (0,4000), (1400,2500), (10000,2500))} Y{interpolate_table(extruded_weight_total, (0,4000), (1400,2500), (10000,2500))}\\n']\nG92 E0\n"
 }
