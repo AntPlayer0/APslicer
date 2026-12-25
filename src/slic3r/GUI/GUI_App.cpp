@@ -5892,6 +5892,16 @@ std::string GUI_App::handle_web_request(std::string cmd)
             else if (command_str.compare("homepage_openproject") == 0) {
                 this->request_open_project({});
             }
+            // APslicer : raccourcis de l accueil
+            else if (command_str.compare("aps_accueil_imprimantes") == 0) {
+                CallAfter([this] { run_wizard(RunReason::RR_USER, StartPage::SP_PRINTERS); });
+            }
+            else if (command_str.compare("aps_accueil_filaments") == 0) {
+                CallAfter([this] { run_wizard(RunReason::RR_USER, StartPage::SP_FILAMENTS); });
+            }
+            else if (command_str.compare("aps_accueil_modeles") == 0) {
+                CallAfter([this] { if (mainframe != nullptr) mainframe->select_tab(wxString("apslicer_models")); });
+            }
             else if (command_str.compare("homepage_open_cloud") == 0) {
                 this->open_orca_cloud();
             }

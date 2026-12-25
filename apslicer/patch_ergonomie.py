@@ -123,6 +123,7 @@ def appliquer(patch):
     appliquer_haut_degage(patch)
     appliquer_barre_outils_fleches(patch)
     appliquer_clic_droit_objet(patch)
+    appliquer_retours_3_3_5(patch)
     patch('src/slic3r/GUI/GUI_Utils.hpp', [
         (": P(parent, id, title, pos, size, style, name)\n    {\n        int dpi = get_dpi_for_window(this);",
          ": P(parent, id, title, pos, size,\n"
@@ -1503,8 +1504,8 @@ static int aps_largeur_onglet(Button* btn, const wxString& texte, int em)
     # Préférences : listes plus larges ; noms de langues écrits dans leur langue
     # (les constantes DESIGN_* sont définies à l'identique dans plusieurs fichiers : on ne touche qu'à leur usage ici)
     patch('src/slic3r/GUI/Preferences.cpp', [
-        ('wxDefaultPosition, DESIGN_LARGE_COMBOBOX_SIZE,', 'wxDefaultPosition, wxSize(FromDIP(200), -1),'),
-        ('wxDefaultPosition, DESIGN_COMBOBOX_SIZE,', 'wxDefaultPosition, wxSize(FromDIP(200), -1),'),
+        ('wxDefaultPosition, DESIGN_LARGE_COMBOBOX_SIZE,', 'wxDefaultPosition, wxSize(FromDIP(250), -1),'),
+        ('wxDefaultPosition, DESIGN_COMBOBOX_SIZE,', 'wxDefaultPosition, wxSize(FromDIP(250), -1),'),
         ('wxString::FromUTF8("Czech")', 'wxString::FromUTF8("Čeština")'),
         ('wxString::FromUTF8("Ukrainian")', 'wxString::FromUTF8("Українська")'),
         ('wxString::FromUTF8("Turkish")', 'wxString::FromUTF8("Türkçe")'),
@@ -1626,8 +1627,8 @@ void GLCanvas3D::aps_fleches_barre()
                 m_aps_defil = m_aps_defil >= d.maxi - 1.f ? 0.f : std::min(m_aps_defil + page, d.maxi);
             else
                 m_aps_defil = m_aps_defil <= 1.f ? d.maxi : std::max(m_aps_defil - page, 0.f);
-            set_as_dirty();
-            request_extra_frame();
+            // Le GL de cette image est déjà décidé : redessiner juste après, sans attendre un mouvement de souris
+            m_canvas->CallAfter([this]() { set_as_dirty(); request_extra_frame(); wxWakeUpIdle(); });
         }
         const ImVec2 p     = ImGui::GetWindowPos();
         const float  cx    = p.x + 0.5f * d.fleche, cy = p.y + 0.5f * h, t = 0.22f * d.fleche;
@@ -1669,4 +1670,101 @@ def appliquer_clic_droit_objet(patch):
          r'\1        append_menu_items_copy_paste(menu); // APslicer\n        append_menu_item_clone(menu);\n        menu->AppendSeparator();\n\2'),
         (re.compile(r'(        append_menu_items_convert_unit\(transform_menu\);\n        append_menu_item_align_distribute\(menu\);\n)(?!        // APslicer)'),
          r'\1' + re.sub(r'(?m)^', '    ', r'    // APslicer : orienter, ranger, tout sélectionner' + '\n' + commun.replace('MENU', 'menu').replace(r'\n', '\n')).rstrip(' ')),
+    ])
+
+
+def appliquer_retours_3_3_5(patch):
+    # Barre d'outils qui défile : les icônes restent entre les deux flèches, rien ne dépasse derrière
+    patch('src/slic3r/GUI/GLCanvas3D.cpp', [
+        (re.compile(r'(void GLCanvas3D::_render_overlay_toolbars\(\)\n\{\n    glsafe\(::glDisable\(GL_DEPTH_TEST\)\);\n\n)(?!    // APslicer)'),
+         r'\1    // APslicer : dessin limité à la place entre les deux flèches\n'
+         r'    const ApsDefil defil  = aps_defil();\n'
+         r'    const auto     limite = [this, &defil](bool actif) {\n'
+         r'        if (defil.maxi <= 0.f) return;\n'
+         r'        if (actif) {\n'
+         r'            glsafe(::glEnable(GL_SCISSOR_TEST));\n'
+         r'            glsafe(::glScissor(int(defil.gauche + defil.fleche), 0, int(defil.droite - defil.gauche - 2.f * defil.fleche), get_canvas_size().get_height()));\n'
+         r'        } else\n'
+         r'            glsafe(::glDisable(GL_SCISSOR_TEST));\n'
+         r'    };\n'
+         r'    limite(true);\n'),
+        ('    _render_main_toolbar();\n    _render_collapse_toolbar();\n    _render_assemble_view_toolbar();\n',
+         '    _render_main_toolbar();\n    limite(false);\n    _render_collapse_toolbar();\n    limite(true);\n    _render_assemble_view_toolbar();\n'),
+        ('    _render_gizmos_overlay();\n\n    if (m_layers_editing.last_object_id', '    _render_gizmos_overlay();\n    limite(false);\n\n    if (m_layers_editing.last_object_id'),
+    ])
+    # Accueil : trois raccourcis de plus (imprimantes, filaments, modèles 3D)
+    patch('src/slic3r/GUI/WebViewDialog.cpp', [
+        (re.compile(r'(        \{"show_in_folder", _u8L\("Show in folder"\)\},\n)(?!        \{"aps_imprimantes")'),
+         r'\1        {"aps_imprimantes", _u8L("Printers")}, // APslicer : raccourcis de l accueil\n'
+         r'        {"aps_imprimantes_aide", _u8L("Add another printer (brand and model)")},\n'
+         r'        {"aps_filaments", _u8L("Filaments")},\n'
+         r'        {"aps_filaments_aide", _u8L("Add other filaments (brands and types)")},\n'
+         r'        {"aps_modeles", _u8L("3D Models")},\n'
+         r'        {"aps_modeles_aide", _u8L("Download Models")},\n'),
+    ])
+    patch('src/slic3r/GUI/GUI_App.cpp', [
+        (re.compile(r'(            else if \(command_str\.compare\("homepage_openproject"\) == 0\) \{\n                this->request_open_project\(\{\}\);\n            \}\n)(?!            // APslicer)'),
+         r'\1            // APslicer : raccourcis de l accueil\n'
+         r'            else if (command_str.compare("aps_accueil_imprimantes") == 0) {\n'
+         r'                CallAfter([this] { run_wizard(RunReason::RR_USER, StartPage::SP_PRINTERS); });\n'
+         r'            }\n'
+         r'            else if (command_str.compare("aps_accueil_filaments") == 0) {\n'
+         r'                CallAfter([this] { run_wizard(RunReason::RR_USER, StartPage::SP_FILAMENTS); });\n'
+         r'            }\n'
+         r'            else if (command_str.compare("aps_accueil_modeles") == 0) {\n'
+         r'                CallAfter([this] { if (mainframe != nullptr) mainframe->select_tab(wxString("apslicer_models")); });\n'
+         r'            }\n'),
+    ])
+    patch('resources/web/homepage/index.html', [
+        (re.compile(r'(				<div class="TextS1" data-i18n="open_project">Open Project</div>\n				<div class="MenuDesc">3mf</div>\n			</div>\n		</div>)[ \t]*\n(?!		<!-- APslicer)'),
+         r"""\1
+		<!-- APslicer : raccourcis -->
+		<div class="MenuItem" onClick="ApsRaccourci('imprimantes')">
+			<div class="MenuIcon"><span class="ApsIcone ApsImprimantes"></span></div>
+			<div>
+				<div class="TextS1" data-i18n="aps_imprimantes">Printers</div>
+				<div class="MenuDesc" data-i18n="aps_imprimantes_aide">Add another printer (brand and model)</div>
+			</div>
+		</div>
+		<div class="MenuItem" onClick="ApsRaccourci('filaments')">
+			<div class="MenuIcon"><span class="ApsIcone ApsFilaments"></span></div>
+			<div>
+				<div class="TextS1" data-i18n="aps_filaments">Filaments</div>
+				<div class="MenuDesc" data-i18n="aps_filaments_aide">Add other filaments (brands and types)</div>
+			</div>
+		</div>
+		<div class="MenuItem" onClick="ApsRaccourci('modeles')">
+			<div class="MenuIcon"><span class="ApsIcone ApsModeles"></span></div>
+			<div>
+				<div class="TextS1" data-i18n="aps_modeles">3D Models</div>
+				<div class="MenuDesc" data-i18n="aps_modeles_aide">Download Models</div>
+			</div>
+		</div>
+"""),
+    ])
+    patch('resources/web/homepage/js/home.js', [
+        (re.compile(r'\A(?![\s\S]*function ApsRaccourci)([\s\S]*?)(function OnOpenRecentFile\( strPath \)\n)'),
+         r"""\1// APslicer : raccourcis de l'accueil (imprimantes, filaments, modèles 3D)
+function ApsRaccourci( nom )
+{
+	SendWXMessage( JSON.stringify({ sequence_id: Math.round(new Date() / 1000), command: "aps_accueil_" + nom }) );
+}
+
+\2"""),
+    ])
+    def masque(dessin):
+        return ("url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' "
+                "stroke-width='.8' stroke-linecap='round' stroke-linejoin='round'%3E" + dessin + "%3C/svg%3E\")")
+    dessins = {
+        'ApsImprimantes': "%3Cpath d='M3.500 17.500v-15h13v15M1.500 17.500h17M3.500 6.500h13M8 4.500h4v4l-2 2-2-2zM6.500 14.500h7'/%3E",
+        'ApsFilaments': "%3Ccircle cx='9.500' cy='10' r='7.500'/%3E%3Ccircle cx='9.500' cy='10' r='4.800'/%3E%3Ccircle cx='9.500' cy='10' r='1.500'/%3E%3Cpath d='M17 10v7.500h2'/%3E",
+        'ApsModeles': "%3Ccircle cx='5' cy='5' r='3.300'/%3E%3Crect x='11.500' y='1.700' width='6.600' height='6.600'/%3E%3Cpath d='M5 11.500l3.500 6.500h-7zM14.800 11.300l3.300 1.700v3.500l-3.300 1.700-3.300-1.700v-3.500zM11.500 13l3.300 1.700 3.300-1.700M14.800 14.700v3.500'/%3E",
+    }
+    regles = '\n/* APslicer : raccourcis de l accueil, sur plusieurs lignes si la fenêtre est étroite */\n' \
+             '#MenuArea { height: auto; flex: 0 0 auto; flex-wrap: wrap; gap: 16px; padding: 20px 0; }\n' \
+             '#MenuArea .MenuItem { margin-right: 0; padding-right: 14px; box-sizing: border-box; width: 277px; }\n' \
+             '.ApsIcone { display: block; width: 56px; height: 56px; background-color: var(--main-color); }\n' + \
+             ''.join(f'.{n} {{ -webkit-mask: {masque(d)} center/86% no-repeat; mask: {masque(d)} center/86% no-repeat; }}\n' for n, d in dessins.items())
+    patch('resources/web/homepage/css/home.css', [
+        (re.compile(r'\A(?![\s\S]*ApsIcone)([\s\S]*?)(\n\.MenuDesc\n\{)'), lambda m: m.group(1) + regles + m.group(2)),
     ])

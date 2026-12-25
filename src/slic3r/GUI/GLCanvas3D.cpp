@@ -11382,14 +11382,28 @@ void GLCanvas3D::_render_overlay_toolbars()
 {
     glsafe(::glDisable(GL_DEPTH_TEST));
 
+    // APslicer : dessin limité à la place entre les deux flèches
+    const ApsDefil defil  = aps_defil();
+    const auto     limite = [this, &defil](bool actif) {
+        if (defil.maxi <= 0.f) return;
+        if (actif) {
+            glsafe(::glEnable(GL_SCISSOR_TEST));
+            glsafe(::glScissor(int(defil.gauche + defil.fleche), 0, int(defil.droite - defil.gauche - 2.f * defil.fleche), get_canvas_size().get_height()));
+        } else
+            glsafe(::glDisable(GL_SCISSOR_TEST));
+    };
+    limite(true);
     _render_separator_toolbar_right();
     _render_separator_toolbar_left();
     _render_main_toolbar();
+    limite(false);
     _render_collapse_toolbar();
+    limite(true);
     _render_assemble_view_toolbar();
     //BBS: GUI refactor: GLToolbar
     //move gizmos behind of main
     _render_gizmos_overlay();
+    limite(false);
 
     if (m_layers_editing.last_object_id >= 0 && m_layers_editing.object_max_z() > 0.0f)
         m_layers_editing.render_overlay(*this);
@@ -11626,8 +11640,8 @@ void GLCanvas3D::aps_fleches_barre()
                 m_aps_defil = m_aps_defil >= d.maxi - 1.f ? 0.f : std::min(m_aps_defil + page, d.maxi);
             else
                 m_aps_defil = m_aps_defil <= 1.f ? d.maxi : std::max(m_aps_defil - page, 0.f);
-            set_as_dirty();
-            request_extra_frame();
+            // Le GL de cette image est déjà décidé : redessiner juste après, sans attendre un mouvement de souris
+            m_canvas->CallAfter([this]() { set_as_dirty(); request_extra_frame(); wxWakeUpIdle(); });
         }
         const ImVec2 p     = ImGui::GetWindowPos();
         const float  cx    = p.x + 0.5f * d.fleche, cy = p.y + 0.5f * h, t = 0.22f * d.fleche;

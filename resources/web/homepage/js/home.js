@@ -475,6 +475,12 @@ function OnClickOpenProject()
 	SendWXMessage( JSON.stringify(tSend) );		
 }
 
+// APslicer : raccourcis de l'accueil (imprimantes, filaments, modèles 3D)
+function ApsRaccourci( nom )
+{
+	SendWXMessage( JSON.stringify({ sequence_id: Math.round(new Date() / 1000), command: "aps_accueil_" + nom }) );
+}
+
 function OnOpenRecentFile( strPath )
 {
 	var tSend={};
