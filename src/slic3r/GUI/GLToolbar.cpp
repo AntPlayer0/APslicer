@@ -1125,7 +1125,7 @@ int GLToolbar::contains_mouse(const Vec2d& mouse_pos, const GLCanvas3D& parent) 
 
 int GLToolbar::contains_mouse_horizontal(const Vec2d& mouse_pos, const GLCanvas3D& parent) const
 {
-    if (parent.aps_hors_barre(mouse_pos.x()) && this != &parent.collapse_toolbar()) return -1; // APslicer : outil caché derrière une flèche
+    if (parent.aps_hors_barre(mouse_pos.x()) && !parent.aps_barre_repli(this)) return -1; // APslicer : outil caché derrière une flèche
     const Size cnv_size = parent.get_canvas_size();
     const Vec2d scaled_mouse_pos((mouse_pos.x() - 0.5 * (double)cnv_size.get_width()), (0.5 * (double)cnv_size.get_height() - mouse_pos.y()));
 
