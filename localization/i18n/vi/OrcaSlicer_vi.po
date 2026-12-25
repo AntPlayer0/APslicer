@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 20:52+0100\n"
+"POT-Creation-Date: 2026-12-25 23:06+0100\n"
 "PO-Revision-Date: 2025-10-02 17:43+0700\n"
 "Last-Translator: \n"
 "Language-Team: hainguyen.ts13@gmail.com\n"
@@ -6344,6 +6344,10 @@ msgstr "ID của AMS sẽ được đặt lại. Nếu bạn muốn một trình
 msgid "File"
 msgstr "File"
 
+# AI Translated
+msgid "Ask for a printer, suggest an idea or report a problem"
+msgstr "Yêu cầu máy in, đề xuất ý tưởng hoặc báo lỗi"
+
 msgid "Calibration"
 msgstr "Hiệu chỉnh"
 
@@ -8951,6 +8955,11 @@ msgstr "Dự án"
 # AI Translated
 msgid "Models"
 msgstr "Mô hình"
+
+# AI Translated
+msgctxt "Main tab"
+msgid "Community"
+msgstr "Cộng đồng"
 
 msgid "Yes"
 msgstr "Có"
@@ -15011,6 +15020,23 @@ msgstr "Tìm thấy giá trị không hợp lệ trong file 3MF:"
 
 msgid "Please correct them in the Param tabs"
 msgstr "Vui lòng sửa chúng trong tab tham số"
+
+# AI Translated
+#, boost-format
+msgid ""
+"Security warning: this file wants to run a program on your computer when you export the G-code:\n"
+"\n"
+"%1%\n"
+"A 3D model never needs this. Keep it only if you wrote this command yourself. Keep it?"
+msgstr ""
+"Cảnh báo bảo mật: tệp này muốn chạy một chương trình trên máy tính của bạn khi xuất G-code:\n"
+"\n"
+"%1%\n"
+"Mô hình 3D không bao giờ cần điều này. Chỉ giữ lại nếu chính bạn đã viết lệnh này. Giữ lại?"
+
+# AI Translated
+msgid "Suspicious file"
+msgstr "Tệp đáng ngờ"
 
 msgid "The 3MF has the following modified G-code in filament or printer presets:"
 msgstr "File 3MF có G-code đã chỉnh sửa sau trong preset filament hoặc máy in:"
@@ -44829,6 +44855,75 @@ msgstr "Ghi chú của bạn được lưu cùng máy in."
 #, boost-format
 msgid "Saved as \"%1%\"."
 msgstr "Đã lưu thành \"%1%\"."
+
+# AI Translated
+msgid "Weigh my spool"
+msgstr "Cân cuộn của tôi"
+
+# AI Translated
+msgid "My spool is new"
+msgstr "Cuộn của tôi còn mới"
+
+# AI Translated
+msgid "My spool is already started: I weigh it"
+msgstr "Cuộn của tôi đã dùng: tôi cân nó"
+
+# AI Translated
+msgid "Filament weight written on the box"
+msgstr "Khối lượng filament ghi trên hộp"
+
+# AI Translated
+msgid "Weight on the scale (filament + spool)"
+msgstr "Khối lượng trên cân (filament + cuộn)"
+
+# AI Translated
+msgid "Brand"
+msgstr "Thương hiệu"
+
+# AI Translated
+msgid "Empty spool"
+msgstr "Cuộn rỗng"
+
+# AI Translated
+msgid "Weight of the empty spool"
+msgstr "Khối lượng cuộn rỗng"
+
+# AI Translated
+msgid "The empty spool weights come from the free SpoolmanDB database. Two spools of the same model can differ by a few grams."
+msgstr "Khối lượng các cuộn rỗng lấy từ cơ sở dữ liệu tự do SpoolmanDB. Hai cuộn cùng mẫu có thể chênh nhau vài gam."
+
+# AI Translated
+msgid "Other brand"
+msgstr "Thương hiệu khác"
+
+# AI Translated
+msgid "cardboard"
+msgstr "bìa cứng"
+
+# AI Translated
+msgid "plastic"
+msgstr "nhựa"
+
+# AI Translated
+msgid "The scale shows less than the empty spool: check both weights."
+msgstr "Cân hiển thị ít hơn cuộn rỗng: hãy kiểm tra cả hai khối lượng."
+
+# AI Translated
+#, boost-format
+msgid "Filament left: %1% g"
+msgstr "Filament còn lại: %1% g"
+
+# AI Translated
+msgid "Coming soon"
+msgstr "Sắp ra mắt"
+
+# AI Translated
+msgid "Here you will be able to share printer and filament settings, files and tips, ask questions and help each other. Only about APslicer and 3D printing, with moderation and checked files."
+msgstr "Tại đây bạn sẽ có thể chia sẻ cài đặt máy in và filament, tệp và mẹo, đặt câu hỏi và giúp đỡ lẫn nhau. Chỉ về APslicer và in 3D, có kiểm duyệt và tệp được kiểm tra."
+
+# AI Translated
+msgid "Meanwhile, join us on Discord"
+msgstr "Trong lúc chờ, hãy tham gia Discord cùng chúng tôi"
 
 # AI Translated
 msgid "Choose what this button does: print, send or export"

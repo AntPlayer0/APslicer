@@ -207,7 +207,7 @@ GLGizmosManager::EType GLGizmosManager::gizmo_type_of(const std::string& id)
 //BBS: GUI refactor: GLToolbar&&Gizmo adjust
 GLGizmosManager::EType GLGizmosManager::get_gizmo_from_mouse(const Vec2d &mouse_pos) const
 {
-    if (! m_enabled)
+    if (! m_enabled || m_parent.aps_hors_barre(mouse_pos.x())) // APslicer : outil caché derrière une flèche
         return Undefined;
 
     float icons_size = m_layout.scaled_icons_size();

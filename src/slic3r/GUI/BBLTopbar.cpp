@@ -56,7 +56,8 @@ enum CUSTOM_ID
     ID_TITLE,
     ID_MODEL_STORE,
     ID_CALIB,
-    ID_APSL_PREFS, // APslicer : bouton Paramètres
+    ID_APSL_PREFS, // APslicer : bouton Paramètres et demandes
+    ID_APSL_DEMANDE,
     ID_TOOL_BAR = 3200,
     ID_AMS_NOTEBOOK,
 };
@@ -355,6 +356,11 @@ void BBLTopbar::Init(wxFrame* parent)
     wxBitmap redo_inactive_bitmap = create_scaled_bitmap("topbar_redo_inactive", nullptr, TOPBAR_ICON_SIZE);
     m_redo_item->SetDisabledBitmap(redo_inactive_bitmap);
 
+    // APslicer : demandes et problèmes
+    this->AddSpacer(FromDIP(10));
+    this->AddTool(ID_APSL_DEMANDE, "", create_scaled_bitmap("topbar_aps_info", nullptr, TOPBAR_ICON_SIZE),
+                  _L("Ask for a printer, suggest an idea or report a problem"));
+
     this->AddSpacer(FromDIP(10));
 
     wxBitmap calib_bitmap          = create_scaled_bitmap("calib_sf", nullptr, TOPBAR_ICON_SIZE);
@@ -423,6 +429,8 @@ void BBLTopbar::Init(wxFrame* parent)
     this->Bind(wxEVT_AUITOOLBAR_TOOL_DROPDOWN, &BBLTopbar::OnDropdownToolItem, this, ID_TOP_DROPDOWN_MENU);
     this->Bind(wxEVT_AUITOOLBAR_TOOL_DROPDOWN, &BBLTopbar::OnCalibToolItem, this, ID_CALIB);
     this->Bind(wxEVT_AUITOOLBAR_TOOL_DROPDOWN, [](wxAuiToolBarEvent&) { wxGetApp().open_preferences(); }, ID_APSL_PREFS); // APslicer
+    this->Bind(wxEVT_AUITOOLBAR_TOOL_DROPDOWN, [](wxAuiToolBarEvent&) { // APslicer
+        wxLaunchDefaultBrowser("https://github.com/AntPlayer0/APslicer/issues/new/choose", wxBROWSER_NEW_WINDOW); }, ID_APSL_DEMANDE);
     this->Bind(wxEVT_AUITOOLBAR_TOOL_DROPDOWN, &BBLTopbar::OnIconize, this, wxID_ICONIZE_FRAME);
     this->Bind(wxEVT_AUITOOLBAR_TOOL_DROPDOWN, &BBLTopbar::OnFullScreen, this, wxID_MAXIMIZE_FRAME);
     this->Bind(wxEVT_AUITOOLBAR_TOOL_DROPDOWN, &BBLTopbar::OnCloseFrame, this, wxID_CLOSE_FRAME);
@@ -602,6 +610,8 @@ void BBLTopbar::Rescale() {
     item->SetDisabledBitmap(create_scaled_bitmap("calib_sf_inactive", this, TOPBAR_ICON_SIZE));
     if (wxAuiToolBarItem* apsl = this->FindTool(ID_APSL_PREFS)) // APslicer
         apsl->SetBitmap(create_scaled_bitmap("settings", this, TOPBAR_ICON_SIZE));
+    if (wxAuiToolBarItem* demande = this->FindTool(ID_APSL_DEMANDE)) // APslicer
+        demande->SetBitmap(create_scaled_bitmap("topbar_aps_info", this, TOPBAR_ICON_SIZE));
 
     if (m_title_ctrl)
         m_title_ctrl->SetTitle(m_titleText);

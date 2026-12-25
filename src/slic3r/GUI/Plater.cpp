@@ -10074,6 +10074,32 @@ std::vector<size_t> Plater::priv::load_files(const std::vector<fs::path>& input_
                             }
                         }
 
+                        // APslicer : commande cachée dans le projet (script de post-traitement)
+                        {
+                            std::set<std::string> aps_scripts;
+                            auto relever = [&aps_scripts](DynamicPrintConfig& c, bool vider) {
+                                if (auto* o = c.option<ConfigOptionStrings>("post_process")) {
+                                    for (const std::string& v : o->values)
+                                        if (!v.empty()) aps_scripts.insert(v);
+                                    if (vider) o->values.clear();
+                                }
+                            };
+                            relever(config, false);
+                            for (Preset& pr : preset_bundle->prints)
+                                if (pr.is_project_embedded) relever(pr.config, false);
+                            if (!aps_scripts.empty()) {
+                                std::string liste;
+                                for (const std::string& v : aps_scripts) liste += v.substr(0, 300) + "\n";
+                                MessageDialog dlg(q, format_wxstr(_L("Security warning: this file wants to run a program on your computer when you export the G-code:\n\n%1%\nA 3D model never needs this. Keep it only if you wrote this command yourself. Keep it?"), from_u8(liste)),
+                                                  _L("Suspicious file"), wxICON_WARNING | wxYES_NO | wxNO_DEFAULT);
+                                if (dlg.ShowModal() != wxID_YES) {
+                                    relever(config, true);
+                                    for (Preset& pr : preset_bundle->prints)
+                                        if (pr.is_project_embedded) relever(pr.config, true);
+                                }
+                            }
+                        }
+
                         auto choise = wxGetApp().app_config->get("no_warn_when_modified_gcodes");
                         if (!published_config.published && (choise.empty() || choise != "true")) {
                             // BBS: first validate the printer

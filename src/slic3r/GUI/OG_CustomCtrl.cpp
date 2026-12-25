@@ -935,6 +935,14 @@ void OG_CustomCtrl::CtrlLine::render(wxDC& dc, wxCoord h_pos, wxCoord v_pos)
         is_url_string = !suppress_hyperlinks && !og_line.label_path.empty();
         // BBS
         h_pos = draw_text(dc, wxPoint(h_pos, v_pos), label /* + ":" */, text_clr, h_pos + ctrl->opt_group->label_width * ctrl->m_em_unit - h_pos, is_url_string, true);
+        // APslicer : pointillés du nom jusqu à la valeur, pour suivre la ligne des yeux
+        if (const int debut = rect_label.GetRight() + ctrl->m_em_unit, fin = h_pos - ctrl->m_em_unit; fin - debut > 2 * ctrl->m_em_unit) {
+            dc.SetPen(*wxTRANSPARENT_PEN);
+            dc.SetBrush(wxBrush(wxGetApp().dark_mode() ? wxColour(86, 86, 92) : wxColour(200, 200, 200)));
+            const int pas = std::max(5, ctrl->m_em_unit * 7 / 10), pt = std::max(1, ctrl->m_em_unit / 8);
+            for (int x = fin - (fin - debut) / pas * pas; x <= fin; x += pas)
+                dc.DrawRectangle(x, v_pos + height / 2 + ctrl->m_em_unit / 3, pt, pt);
+        }
     }
 
     // If there's a widget, build it and set result to the correct position.

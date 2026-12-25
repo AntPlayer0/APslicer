@@ -179,6 +179,7 @@
 #include "APslicerBackup.hpp"
 #include "APslicerImport.hpp"
 #include "APslicerModels.hpp"
+#include "APslicerCommunaute.hpp"
 #include "LazyPage.hpp"
 
 
@@ -1785,6 +1786,9 @@ void MainFrame::init_tabpanel() {
         auto* models_page = new LazyPage<ModelsPanel>(m_tabpanel, "apslicer_models", 61);
         m_lazy_pages.push_back(models_page);
         m_tabpanel->AddPage("apslicer_models", models_page, _L("Models"), "tab_aps_modeles");
+        auto* communaute = new LazyPage<CommunautePanel>(m_tabpanel, "apslicer_communaute", 62);
+        m_lazy_pages.push_back(communaute);
+        m_tabpanel->AddPage("apslicer_communaute", communaute, _L_CONTEXT("Community", "Main tab"), "tab_aps_communaute");
     }
 
     // show_device() removes this tab for printers without the Bambu device tab, and the page

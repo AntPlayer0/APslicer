@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 20:52+0100\n"
+"POT-Creation-Date: 2026-12-25 23:06+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -6129,6 +6129,10 @@ msgstr "L'ID AMS verrà reimpostato. Se si desidera una sequenza ID specifica, s
 msgid "File"
 msgstr "File"
 
+# AI Translated
+msgid "Ask for a printer, suggest an idea or report a problem"
+msgstr "Richiedi una stampante, proponi un'idea o segnala un problema"
+
 msgid "Calibration"
 msgstr "Calibrazione"
 
@@ -8619,6 +8623,11 @@ msgstr "Progetto"
 # AI Translated
 msgid "Models"
 msgstr "Modelli"
+
+# AI Translated
+msgctxt "Main tab"
+msgid "Community"
+msgstr "Comunità"
 
 msgid "Yes"
 msgstr "Sì"
@@ -14542,6 +14551,23 @@ msgstr "Valori non validi trovati nell'3MF:"
 
 msgid "Please correct them in the Param tabs"
 msgstr "Si prega di correggerli nella scheda dei parametri"
+
+# AI Translated
+#, boost-format
+msgid ""
+"Security warning: this file wants to run a program on your computer when you export the G-code:\n"
+"\n"
+"%1%\n"
+"A 3D model never needs this. Keep it only if you wrote this command yourself. Keep it?"
+msgstr ""
+"Avviso di sicurezza: questo file vuole avviare un programma sul computer durante l'esportazione del G-code:\n"
+"\n"
+"%1%\n"
+"Un modello 3D non ne ha mai bisogno. Conservalo solo se hai scritto tu questo comando. Conservarlo?"
+
+# AI Translated
+msgid "Suspicious file"
+msgstr "File sospetto"
 
 msgid "The 3MF has the following modified G-code in filament or printer presets:"
 msgstr "Il 3MF ha i seguenti G-code modificati nei profili di filamento o della stampante:"
@@ -43938,6 +43964,75 @@ msgstr "Le tue note vengono salvate con la stampante."
 #, boost-format
 msgid "Saved as \"%1%\"."
 msgstr "Salvato come \"%1%\"."
+
+# AI Translated
+msgid "Weigh my spool"
+msgstr "Pesa la mia bobina"
+
+# AI Translated
+msgid "My spool is new"
+msgstr "La mia bobina è nuova"
+
+# AI Translated
+msgid "My spool is already started: I weigh it"
+msgstr "La mia bobina è già iniziata: la peso"
+
+# AI Translated
+msgid "Filament weight written on the box"
+msgstr "Peso del filamento scritto sulla scatola"
+
+# AI Translated
+msgid "Weight on the scale (filament + spool)"
+msgstr "Peso sulla bilancia (filamento + bobina)"
+
+# AI Translated
+msgid "Brand"
+msgstr "Marca"
+
+# AI Translated
+msgid "Empty spool"
+msgstr "Bobina vuota"
+
+# AI Translated
+msgid "Weight of the empty spool"
+msgstr "Peso della bobina vuota"
+
+# AI Translated
+msgid "The empty spool weights come from the free SpoolmanDB database. Two spools of the same model can differ by a few grams."
+msgstr "I pesi delle bobine vuote provengono dal database libero SpoolmanDB. Due bobine dello stesso modello possono differire di qualche grammo."
+
+# AI Translated
+msgid "Other brand"
+msgstr "Altra marca"
+
+# AI Translated
+msgid "cardboard"
+msgstr "cartone"
+
+# AI Translated
+msgid "plastic"
+msgstr "plastica"
+
+# AI Translated
+msgid "The scale shows less than the empty spool: check both weights."
+msgstr "La bilancia indica meno della bobina vuota: controlla entrambi i pesi."
+
+# AI Translated
+#, boost-format
+msgid "Filament left: %1% g"
+msgstr "Filamento rimasto: %1% g"
+
+# AI Translated
+msgid "Coming soon"
+msgstr "Prossimamente"
+
+# AI Translated
+msgid "Here you will be able to share printer and filament settings, files and tips, ask questions and help each other. Only about APslicer and 3D printing, with moderation and checked files."
+msgstr "Qui potrai condividere impostazioni di stampante e filamento, file e consigli, fare domande e aiutarvi a vicenda. Solo su APslicer e la stampa 3D, con moderazione e file verificati."
+
+# AI Translated
+msgid "Meanwhile, join us on Discord"
+msgstr "Nel frattempo, unisciti a noi su Discord"
 
 # AI Translated
 msgid "Choose what this button does: print, send or export"

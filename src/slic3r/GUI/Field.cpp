@@ -1621,6 +1621,17 @@ void Choice::BUILD()
                 ++i;
             }
 		}
+        // APslicer : liste assez large pour son plus long choix (28 em au plus)
+        if (m_opt.width < 0) {
+            int large = 0;
+            for (unsigned int k = 0; k < temp->GetCount(); ++k)
+                large = std::max(large, temp->GetTextExtent(temp->GetString(k)).GetWidth() + 5 * m_em_unit);
+            if (large > size.GetWidth()) {
+                size.SetWidth(std::min(large, 28 * m_em_unit));
+                temp->SetMinSize(wxSize(size.GetWidth(), temp->GetMinSize().GetHeight()));
+                temp->SetSize(wxSize(size.GetWidth(), temp->GetSize().GetHeight()));
+            }
+        }
 		set_selection();
     } else if (m_list) {
         m_list->add_choice(this);
