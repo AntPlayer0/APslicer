@@ -22,6 +22,9 @@
 #include "GUI_App.hpp"
 #include "MainFrame.hpp"
 #include "Plater.hpp"
+#include "PartPlate.hpp"
+#include "MsgDialog.hpp"
+#include "libslic3r/Model.hpp"
 #include "I18N.hpp"
 #include "GUI_Utils.hpp"
 #include "Widgets/Button.hpp"
@@ -243,7 +246,7 @@ private:
             {"Printables", "https://www.printables.com/model"},
             {"Thingiverse", "https://www.thingiverse.com/"},
             {"Cults3D", "https://cults3d.com/fr/mod%C3%A8les-3d/gratuit"},
-            {"Creality Cloud", "https://www.crealitycloud.com/models"},
+            {"Creality Cloud", "https://www.crealitycloud.com/"},
         };
         return s;
     }
@@ -285,7 +288,7 @@ private:
     static bool est_lien_logiciel(const wxString& url)
     {
         const wxString bas = url.Lower();
-        for (const char* sch : {"prusaslicer:", "orcaslicer:", "bambustudio:", "bambustudioopen:", "cura:", "crealityprint:",
+        for (const char* sch : {"prusaslicer:", "orcaslicer:", "bambustudio:", "bambustudioopen:", "cura:", "crealityprint:", "crealityprintlink:",
                                 "creality:", "superslicer:", "apslicer:", "elegooslicer:", "anycubicslicer:", "flashprint:"})
             if (bas.StartsWith(sch)) return true;
         return false;
@@ -326,6 +329,46 @@ private:
         return pieces;
     }
 
+    // Plusieurs pièces dans un téléchargement : un plateau par pièce, ou toutes rangées ensemble (la suite va sur
+    // d'autres plateaux quand un seul ne suffit pas).
+    static void ouvrir_plusieurs_pieces(const std::vector<std::string>& pieces)
+    {
+        Plater*        plater  = wxGetApp().plater();
+        PartPlateList& plateaux = plater->get_partplate_list();
+        const bool     vide     = plater->model().objects.empty();
+        const size_t   places   = PartPlateList::MAX_PLATES_COUNT - plateaux.get_plate_count() + (vide ? 1 : 0);
+        bool           separer  = false;
+        if (pieces.size() <= places) {
+            MessageDialog dlg(wxGetApp().mainframe, format_wxstr(_L("Parts in this download: %1%. How do you want to place them?"), pieces.size()),
+                              _L("Several parts"), wxYES_NO | wxCANCEL | wxICON_QUESTION);
+            dlg.SetButtonLabel(wxID_YES, _L("One plate per part"));
+            dlg.SetButtonLabel(wxID_NO, _L("All together"));
+            const int rep = dlg.ShowModal();
+            if (rep != wxID_YES && rep != wxID_NO) return;
+            separer = rep == wxID_YES;
+        }
+        std::vector<boost::filesystem::path> chemins(pieces.begin(), pieces.end());
+        const std::vector<size_t> objets = plater->load_files(chemins, LoadStrategy::LoadModel, false);
+        if (objets.empty()) return;
+        if (!separer || objets.size() > places) {
+            plater->arrange();
+            return;
+        }
+        for (size_t i = 0; i < objets.size(); ++i) {
+            const int plateau = vide && i == 0 ? 0 : plateaux.create_plate();
+            PartPlate* cible = plateaux.get_plate(plateau);
+            if (cible == nullptr) break;
+            ModelObject* objet = plater->model().objects[objets[i]];
+            if (objet->instances.empty()) continue;
+            ModelInstance* instance = objet->instances.front();
+            Vec3d decalage = cible->get_center_origin() - objet->instance_bounding_box(0).center();
+            decalage.z() = 0.;
+            instance->set_offset(instance->get_offset() + decalage);
+            plateaux.add_to_plate(int(objets[i]), 0, plateau);
+        }
+        plater->changed_objects(objets);
+    }
+
     // depuis_dossier : fichier repéré dans le dossier Téléchargements (importé une seule fois) ; sinon, un
     // téléchargement demandé : importé à chaque fois, même s'il porte le même nom qu'avant.
     void import_file(const std::string& path, bool depuis_dossier = false)
@@ -338,6 +381,10 @@ private:
         wxGetApp().CallAfter([pieces]() {
             if (wxGetApp().mainframe == nullptr || wxGetApp().plater() == nullptr) return;
             wxGetApp().mainframe->select_tab(wxString(TAB_ID_PREPARE));
+            if (pieces.size() > 1 && std::none_of(pieces.begin(), pieces.end(), [](const std::string& p) { return boost::iends_with(p, ".3mf"); })) {
+                ouvrir_plusieurs_pieces(pieces);
+                return;
+            }
             wxArrayString fichiers;
             for (const std::string& p : pieces) fichiers.Add(from_u8(p));
             // même chemin qu'un glisser-déposer : un 3MF d'une autre imprimante ne garde que les pièces

@@ -590,11 +590,16 @@ def appliquer_liens(patch):
         (re.compile(r'( +)associate_url\(L"orcaslicer"\);\n'),
          r'\1associate_url(L"apslicer"); // APslicer : ses propres liens seulement\n\1apslicer_liberer_url(L"orcaslicer");\n'),
     ])
-    patch('src/slic3r/GUI/Downloader.cpp', [
-        ('R"(^(orcaslicer|prusaslicer|bambustudio|cura):', 'R"(^(apslicer|orcaslicer|prusaslicer|bambustudio|cura):'),
+    patch('src/slic3r/GUI/GUI_App.cpp', [
+        (re.compile(r'( +)(apslicer_liberer_url\(L"orcaslicer"\);\n)(?! *apslicer_prendre)'),
+         r'\1\2\1apslicer_prendre_liens_libres([this](const std::wstring& lien) { associate_url(lien); });\n'),
     ])
-    patch('src/slic3r/GUI/InstanceCheck.cpp', [
-        ('R"(^(orcaslicer|prusaslicer|cura|bambustudio):', 'R"(^(apslicer|orcaslicer|prusaslicer|cura|bambustudio):'),
+    for f in ('src/slic3r/GUI/Downloader.cpp', 'src/slic3r/GUI/InstanceCheck.cpp'):
+        patch(f, [(re.compile(r'\(\^\((?:apslicer\|)?orcaslicer\|'), '(^(apslicer|orcaslicer|'),
+                  (re.compile(r'(?<!crealityprintlink\|)(orcaslicer\|prusaslicer)'), r'crealityprintlink|\1')])
+    patch('src/libslic3r/Utils.hpp', [
+        ('return is_orca_open(url) || is_prusaslicer_open(url)',
+         'return boost::starts_with(url, "apslicer://open") || boost::starts_with(url, "crealityprintlink://open") || is_orca_open(url) || is_prusaslicer_open(url)'),
     ])
 
 
