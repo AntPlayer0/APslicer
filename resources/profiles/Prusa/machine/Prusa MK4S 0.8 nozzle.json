@@ -19,5 +19,6 @@
 	"retraction_length": "0.6",
 	"retraction_speed": "25",
 	"wipe": "1",
-	"z_hop": "0.25"
+	"z_hop": "0.25",
+	"before_layer_change_gcode": "[';BEFORE_LAYER_CHANGE\\nG92 E0.0\\n;[layer_z]\\nM201 X{interpolate_table(extruded_weight_total, (0,4000), (1400,2500), (10000,2500))} Y{interpolate_table(extruded_weight_total, (0,4000), (1400,2500), (10000,2500))}\\n']\nG92 E0\n"
 }

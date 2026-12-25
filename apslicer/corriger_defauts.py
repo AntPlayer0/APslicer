@@ -82,7 +82,7 @@ for marque in sorted(os.listdir(dest)):
         relatif = relatif is None or premier(relatif) != 0
         avant, apres = (str(val(machines, m, c) or '') for c in ('before_layer_change_gcode', 'layer_change_gcode'))
         marlin = str(val(machines, m, 'gcode_flavor') or 'marlin') in ('marlin', 'marlin2')  # seul cas où le slicer l'exige
-        if relatif and marlin and 'G92 E0' not in (avant + apres) and 'bambu' not in marque.lower() and marque != 'BBL':
+        if relatif and marlin and not re.search(r'^\s*G92 E0', avant + '\n' + apres, re.M) and 'bambu' not in marque.lower() and marque != 'BBL':
             d['before_layer_change_gcode'] = avant.rstrip('\n') + ('\n' if avant else '') + 'G92 E0\n'
             modifies.add(('machine', m)); bilan['remise à zéro du compteur ajoutée'] += 1
         elif not relatif and re.search(r'^G92 E0', avant, re.M):

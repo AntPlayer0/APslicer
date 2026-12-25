@@ -12,5 +12,6 @@
 		"0.3"
 	],
 	"printer_model": "Prusa MK4S",
-	"printer_variant": "0.3"
+	"printer_variant": "0.3",
+	"before_layer_change_gcode": "[';BEFORE_LAYER_CHANGE\\nG92 E0.0\\n;[layer_z]\\nM201 X{interpolate_table(extruded_weight_total, (0,4000), (1400,2500), (10000,2500))} Y{interpolate_table(extruded_weight_total, (0,4000), (1400,2500), (10000,2500))}\\n']\nG92 E0\n"
 }

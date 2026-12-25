@@ -31,6 +31,9 @@ FORME = {
     # sans ces deux lignes à 0, un pont restait sans support même avec les supports activés (Anycubic, SeeMeCNC, TwoTrees…)
     'bridge_no_support': '0',
     'support_critical_regions_only': '0',
+    # supports avec le même filament que la pièce : certaines machines à 2 têtes demandaient la tête 2, même vide
+    'support_filament': '0',
+    'support_interface_filament': '0',
 }
 ECART = ('support_top_z_distance', 'support_bottom_z_distance')
 
