@@ -31,6 +31,25 @@ Mis à jour le 25/12/2026 à 23 h 20. ✅ fait et vu à l'écran · 🟡 codé, 
 - 🟡 Archive piégée refusée (3MF, AMF), coordonnées impossibles refusées (STL, OBJ…)
 - 🟡 Mise à jour : fichier vérifié par son empreinte SHA-256 avant installation ; mise à jour Linux réparée (elle prenait le mauvais fichier)
 
+## Version 3.3.8 (codée, à envoyer avec la sécurité)
+- 🟡 Creality Cloud : l'onglet Modèles ouvrait une page 404, il ouvre maintenant l'accueil
+- 🟡 Téléchargement de plusieurs pièces : « une plaque par pièce » ou « toutes ensemble » (rangement automatique)
+- 🟡 Liens « Ouvrir dans… » d'un navigateur : APslicer répond quand le logiciel demandé n'est pas installé (Windows ; à tester chez Antho)
+
+## Rythme (l'utilisation de la semaine repart le vendredi à 14 h)
+- Le 25/12 à 23 h 40 : 24 % déjà pris en 10 h. Rester vers 11 % par jour : grouper les changements, une seule construction
+  à la fois, ne relire que les fichiers utiles, attendre une construction sans la surveiller.
+- Quand un point est vu à l'écran et validé : le passer en ✅ et le barrer (~~texte~~).
+
+## Ajouts demandés le 25/12 au soir
+- ❌ Modèle plus grand que le plateau : vérifier que la réduction proposée est claire (taille d'origine, taille réduite)
+- ❌ Bande de purge dessinée par la machine (K1 Max : environ 2,5 cm à gauche, à mesurer chez lui) : réglage simple
+  « bord réservé » en mm (gauche, droite, avant, arrière) qui remplit la zone exclue du plateau et guide le rangement
+- ❌ Imprimantes sans source sûre : petit message « réglages non vérifiés, fais d'abord un petit test », avec la source affichée
+- ❌ Relever les plaintes fréquentes sur les autres slicers (GitHub, forums) et vérifier qu'APslicer les évite
+- ❌ Aide pour débutants : son beau-père bloque sur des choses simples
+- ⏸️ Microsoft Store : après validation de la version finale
+
 ## Ensuite, dans cet ordre
 1. ❌ Sécurité : relire tout ce qui ouvre un fichier (3MF, ZIP, STL, STEP, configurations), limites de taille,
    tests avec des fichiers piégés, reprendre les correctifs d'OrcaSlicer, empreinte SHA-256 publiée avec chaque

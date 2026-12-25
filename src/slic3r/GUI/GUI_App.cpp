@@ -3645,6 +3645,7 @@ bool GUI_App::on_init_inner()
         }
         associate_url(L"apslicer"); // APslicer : ses propres liens seulement
         apslicer_liberer_url(L"orcaslicer");
+        apslicer_prendre_liens_libres([this](const std::wstring& lien) { associate_url(lien); });
 
         if (app_config->get("associate_gcode") == "true")
             associate_files(L"gcode");
@@ -9593,6 +9594,7 @@ void GUI_App::open_preferences(PreferencesTab tab, const std::string& highlight_
                 }
                 associate_url(L"apslicer"); // APslicer : ses propres liens seulement
                 apslicer_liberer_url(L"orcaslicer");
+                apslicer_prendre_liens_libres([this](const std::wstring& lien) { associate_url(lien); });
             }
             else {
                 if (app_config->get("associate_gcode") == "true")
