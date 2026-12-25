@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 09:49+0100\n"
+"POT-Creation-Date: 2026-12-25 14:42+0100\n"
 "PO-Revision-Date: 2026-10-30 19:59-0300\n"
 "Last-Translator: Alexandre Folle de Menezes\n"
 "Language-Team: Portuguese, Brazilian\n"
@@ -4829,8 +4829,10 @@ msgstr "O script foi interrompido."
 msgid "The script ran out of time."
 msgstr "O script excedeu o tempo limite."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Python is not available in this OrcaSlicer."
-msgstr "Python is not available in this APslicer."
+msgstr "O Python não está disponível neste APslicer."
 
 # AI Translated
 msgid "The script could not run."
@@ -4890,9 +4892,11 @@ msgstr "Arquivo de reprodução"
 msgid "Write a replay here, or open one."
 msgstr "Escreva uma reprodução aqui ou abra uma."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #. TRN The first comment line a new replay starts with. MCP is the protocol AI agents use to drive OrcaSlicer.
 msgid "A replay file runs OrcaSlicer's tools in order, the way an AI agent does through MCP."
-msgstr "A replay file runs APslicer's tools in order, the way an AI agent does through MCP."
+msgstr "Um arquivo de reprodução executa as ferramentas do APslicer em ordem, como um agente de IA faz pelo MCP."
 
 # AI Translated
 #. TRN A comment line a new replay starts with. "tool", "args" and "expect" are the file's keys and stay in English.
@@ -4972,11 +4976,15 @@ msgstr "Executando o passo %s"
 msgid "Running step %s of %s"
 msgstr "Executando o passo %s de %s"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Don't use OrcaSlicer until the replay finishes."
-msgstr "Don't use APslicer until the replay finishes."
+msgstr "Não use o APslicer até a reprodução terminar."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "OrcaSlicer is still starting…"
-msgstr "APslicer is still starting…"
+msgstr "O APslicer ainda está iniciando…"
 
 # AI Translated
 msgid "Open a replay file"
@@ -5039,13 +5047,17 @@ msgstr ""
 msgid "Don't save"
 msgstr "Não salvar"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Replays can't run while OrcaSlicer is starting or closing."
-msgstr "Replays can't run while APslicer is starting or closing."
+msgstr "As reproduções não podem ser executadas enquanto o APslicer está iniciando ou fechando."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #. TRN %1% is a step number, %2% the name of the tool the replay asks for.
 #, boost-format
 msgid "Step %1% uses a tool this version of OrcaSlicer doesn't have: %2%"
-msgstr "Step %1% uses a tool this version of APslicer doesn't have: %2%"
+msgstr "O passo %1% usa uma ferramenta que esta versão do APslicer não tem: %2%"
 
 # AI Translated
 #, boost-format
@@ -6008,11 +6020,15 @@ msgstr "Escolha um arquivo para importar a textura da mesa (PNG/SVG):"
 msgid "Choose an STL file to import bed model from:"
 msgstr "Escolha um arquivo STL para importar o modelo da mesa:"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "No installed printer asset pack has a bed model (.stl). Subscribe to a Resource printer assets plugin on Orca Cloud first."
-msgstr "No installed printer asset pack has a bed model (.stl). Subscribe to a Resource printer assets plugin on Cloud first."
+msgstr "Nenhum pacote de recursos de impressora instalado tem um modelo de mesa (.stl). Assine primeiro um plugin de recursos de impressora no Cloud."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "No installed printer asset pack has a bed texture (.png or .svg). Subscribe to a Resource printer assets plugin on Orca Cloud first."
-msgstr "No installed printer asset pack has a bed texture (.png or .svg). Subscribe to a Resource printer assets plugin on Cloud first."
+msgstr "Nenhum pacote de recursos de impressora instalado tem uma textura de mesa (.png ou .svg). Assine primeiro um plugin de recursos de impressora no Cloud."
 
 # AI Translated
 msgid "From asset pack"
@@ -9656,9 +9672,11 @@ msgstr "Os scripts Python estão sujeitos às mesmas verificações de permissã
 msgid "Run Python scripts unrestricted"
 msgstr "Executar scripts Python sem restrições"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #. TRN Python scripts window. --unrestricted-scripts is a command line option: keep it as it is.
 msgid "OrcaSlicer was started with --unrestricted-scripts, so scripts run unrestricted until it closes, whatever this setting says."
-msgstr "APslicer was started with --unrestricted-scripts, so scripts run unrestricted until it closes, whatever this setting says."
+msgstr "O APslicer foi iniciado com --unrestricted-scripts, então os scripts são executados sem restrições até ele ser fechado, independentemente desta configuração."
 
 # AI Translated
 msgid "Small file"
@@ -9799,9 +9817,11 @@ msgstr "Gravando. Clique para parar."
 msgid "List the objects"
 msgstr "Listar os objetos"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #. TRN A comment line of a new script in the Run Script panel. orca.host is the name of OrcaSlicer's Python API.
 msgid "Run Script runs Python with OrcaSlicer's tools and the orca.host API."
-msgstr "Run Script runs Python with APslicer's tools and the orca.host API."
+msgstr "Executar Script executa Python com as ferramentas do APslicer e a API orca.host."
 
 # AI Translated
 #. TRN A comment line of a new script. %1% is the cell marker "# %%", written as is; %2% and %3% are keys, such as
@@ -9909,8 +9929,10 @@ msgstr "Executando a célula %s de %s"
 msgid "Running the file"
 msgstr "Executando o arquivo"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Don't use OrcaSlicer until the script finishes."
-msgstr "Don't use APslicer until the script finishes."
+msgstr "Não use o APslicer até o script terminar."
 
 # AI Translated
 #. TRN The heading of the console's block for a cell; %s is its number.
@@ -10052,10 +10074,12 @@ msgstr "Abra um script ou inicie um novo."
 msgid "Start a script"
 msgstr "Iniciar um script"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #. TRN %s is the cell marker "# %%", written as is. orca.host is the name of OrcaSlicer's Python API.
 #, c-format, boost-format
 msgid "A Python script runs inside OrcaSlicer and can call every tool an AI agent can, plus the whole orca.host API. Split it into cells with %s and try one cell at a time."
-msgstr "A Python script runs inside APslicer and can call every tool an AI agent can, plus the whole orca.host API. Split it into cells with %s and try one cell at a time."
+msgstr "Um script Python é executado dentro do APslicer e pode chamar todas as ferramentas que um agente de IA pode, além de toda a API orca.host. Divida-o em células com %s e teste uma célula por vez."
 
 # AI Translated
 #. TRN A line in the console of the Run Script panel, where Run all started a new session.
@@ -10101,8 +10125,10 @@ msgstr "Não é possível salvar %1% em sua codificação, %2%: %3%"
 msgid "%1% can't be read as Python source: %2%"
 msgstr "%1% não pode ser lido como código-fonte Python: %2%"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Scripts can't run while OrcaSlicer is starting or closing."
-msgstr "Scripts can't run while APslicer is starting or closing."
+msgstr "Os scripts não podem ser executados enquanto o APslicer está iniciando ou fechando."
 
 msgid "The device cannot handle more conversations. Please retry later."
 msgstr "O dispositivo não pode lidar com mais conversas. Por favor, tente novamente mais tarde."
@@ -11754,10 +11780,12 @@ msgstr "Plugin recarregado, mas houve falha ao restaurar o estado inativo."
 msgid "Language"
 msgstr "Idioma"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: changing the language restarts OrcaSlicer."
-msgstr "%1%: changing the language restarts APslicer."
+msgstr "%1%: alterar o idioma reinicia o APslicer."
 
 msgid "Units"
 msgstr "Unidades"
@@ -12222,12 +12250,14 @@ msgstr ""
 "Somente casca: cada camada sem seu preenchimento esparso, preenchimento sólido interno, pontes internas e preenchimento de vão, que ficam sob as paredes e as superfícies. Paredes, superfícies superiores e inferiores, pontes, suportes e a torre de purga são desenhados inteiros, então a impressão parece a mesma vista de fora.\n"
 "As camadas inferior e superior do intervalo visível são sempre desenhadas inteiras; uma camada sem preenchimento próprio, como na combinação de preenchimento, inclui as camadas abaixo até a mais próxima com preenchimento."
 
+# AI Translated
 msgid "Warn when the preview renders slowly"
-msgstr ""
+msgstr "Avisar quando a pré-visualização renderiza lentamente"
 
+# AI Translated
 #. TRN "Shell only" and "Solid model" are values of "Simplify preview while dragging" above; keep them as translated there.
 msgid "Show a notification when the sliced preview draws slower than 15 frames per second for 5 seconds while you drag it. It suggests Shell only, or Solid model when Shell only is already on or would not help."
-msgstr ""
+msgstr "Mostra uma notificação quando a pré-visualização fatiada é desenhada a menos de 15 quadros por segundo durante 5 segundos enquanto você a arrasta. Sugere Somente casca, ou Modelo sólido quando Somente casca já está ativado ou não ajudaria."
 
 msgid "Dim lower layers"
 msgstr "Escurecer camadas inferiores"
@@ -12387,11 +12417,13 @@ msgstr "Arrastar com Mouse Direito"
 msgid "Set the action that dragging the right mouse button should perform."
 msgstr "Defina a ação que arrastar com o botão direito do mouse deve executar."
 
+# AI Translated
 msgid "Colours"
-msgstr ""
+msgstr "Cores"
 
+# AI Translated
 msgid "Main colour"
-msgstr ""
+msgstr "Cor principal"
 
 # AI Translated
 msgid "Colour of the buttons, highlights and icons, for example #E8590C (orange), #7C3AED (purple) or #16A34A (green). Leave empty for the default colour."
@@ -14639,8 +14671,10 @@ msgstr "Escolha a pasta para itens baixados"
 msgid "Choose Download Directory"
 msgstr "Escolha o Diretório de Download"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Another OrcaSlicer window is serving agents. This window takes over when it closes."
-msgstr "Another APslicer window is serving agents. This window takes over when it closes."
+msgstr "Outra janela do APslicer está atendendo os agentes. Esta janela assume quando ela for fechada."
 
 # AI Translated
 msgid "Not running"
@@ -14650,11 +14684,15 @@ msgstr "Parado"
 msgid "The port must be between 1024 and 65535"
 msgstr "A porta deve estar entre 1024 e 65535"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "The agent connects to the open OrcaSlicer while the MCP server is on. The setup holds the access token, so don't share it."
-msgstr "The agent connects to the open APslicer while the MCP server is on. The setup holds the access token, so don't share it."
+msgstr "O agente se conecta ao APslicer aberto enquanto o servidor MCP está ativado. A configuração contém o token de acesso, então não a compartilhe."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "The agent starts this copy of OrcaSlicer when it isn't open, so set the agent up again after OrcaSlicer moves."
-msgstr "The agent starts this copy of APslicer when it isn't open, so set the agent up again after APslicer moves."
+msgstr "O agente inicia esta cópia do APslicer quando ela não está aberta, então configure o agente novamente se o APslicer mudar de local."
 
 # AI Translated
 msgid "Run the copied command in a terminal, then start a new Claude Code session."
@@ -14807,8 +14845,10 @@ msgstr "Métrico"
 msgid "Imperial"
 msgstr "Imperial"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Let AI agents such as Claude Code and Codex open and slice models, change settings and take screenshots while OrcaSlicer is open. Only programs on this computer can connect."
-msgstr "Let AI agents such as Claude Code and Codex open and slice models, change settings and take screenshots while APslicer is open. Only programs on this computer can connect."
+msgstr "Permite que agentes de IA como Claude Code e Codex abram e fatiem modelos, alterem configurações e capturem a tela enquanto o APslicer está aberto. Somente programas deste computador podem se conectar."
 
 # AI Translated
 msgid "Toolbar"
@@ -14829,15 +14869,19 @@ msgstr "O endereço ao qual os agentes se conectam por HTTP, com o token de aces
 msgid "Connection type"
 msgstr "Tipo de conexão"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "How the agent you set up below connects to OrcaSlicer."
-msgstr "How the agent you set up below connects to APslicer."
+msgstr "Como o agente que você configurar abaixo se conecta ao APslicer."
 
 # AI Translated
 msgid "Add to an agent"
 msgstr "Adicionar a um agente"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Copy the setup that connects the chosen agent to OrcaSlicer."
-msgstr "Copy the setup that connects the chosen agent to APslicer."
+msgstr "Copiar a configuração que conecta o agente escolhido ao APslicer."
 
 # AI Translated
 msgid "Whether Python scripts are subject to the same permission checks as plugins, or bypass them."
@@ -17615,7 +17659,7 @@ msgstr "Adicionado"
 
 # AI Translated
 msgid "Layer heights follow the nozzle: from 25 to 75 percent of its diameter."
-msgstr "As alturas de camada acompanham o bico: de 25 a 75% do seu diâmetro."
+msgstr "As alturas de camada acompanham o bico: de 25 a 75 por cento do seu diâmetro."
 
 # AI Translated
 #. TRN %s are the step number and the number of steps
@@ -17635,68 +17679,89 @@ msgstr "Hotend (cabeçote)"
 msgid "The part that melts the filament. A high-flow hotend can print faster; its limit is set in the filament settings."
 msgstr "A peça que derrete o filamento. Um hotend de alto fluxo pode imprimir mais rápido; seu limite é definido nas configurações do filamento."
 
+# AI Translated
 msgid "Standard (V6, MK8…)"
-msgstr ""
+msgstr "Padrão (V6, MK8…)"
 
+# AI Translated
 msgid "High flow (Volcano, CHT, Rapido…)"
-msgstr ""
+msgstr "Alto fluxo (Volcano, CHT, Rapido…)"
 
+# AI Translated
 msgid "Klipper start and end macros"
-msgstr ""
+msgstr "Macros de início e fim do Klipper"
 
+# AI Translated
 msgid "Only for Klipper. Many profiles start with PRINT_START and end with PRINT_END. If your printer.cfg does not have these macros, the print cannot start: choose the universal start."
-msgstr ""
+msgstr "Somente para Klipper. Muitos perfis começam com PRINT_START e terminam com PRINT_END. Se o seu printer.cfg não tiver essas macros, a impressão não consegue começar: escolha o início universal."
 
+# AI Translated
 msgid "Do not change"
-msgstr ""
+msgstr "Não alterar"
 
+# AI Translated
 msgid "My printer.cfg has PRINT_START and PRINT_END"
-msgstr ""
+msgstr "Meu printer.cfg tem PRINT_START e PRINT_END"
 
+# AI Translated
 msgid "I don't know / no macros: universal start"
-msgstr ""
+msgstr "Não sei / sem macros: início universal"
 
+# AI Translated
 msgid "My macro has another name"
-msgstr ""
+msgstr "Minha macro tem outro nome"
 
+# AI Translated
 msgid "Frame and motion"
-msgstr ""
+msgstr "Estrutura e movimento"
 
+# AI Translated
 msgid "For example linear rails, or a reinforced frame (Anet A8 to AM8, aluminium extrusions). Noted in the printer's notes; speeds are not raised automatically."
-msgstr ""
+msgstr "Por exemplo, trilhos lineares ou uma estrutura reforçada (Anet A8 para AM8, perfis de alumínio). Fica registrado nas notas da impressora; as velocidades não são aumentadas automaticamente."
 
+# AI Translated
 msgid "Linear rails"
-msgstr ""
+msgstr "Trilhos lineares"
 
+# AI Translated
 msgid "Reinforced frame"
-msgstr ""
+msgstr "Estrutura reforçada"
 
+# AI Translated
 msgid "Linear rails and reinforced frame"
-msgstr ""
+msgstr "Trilhos lineares e estrutura reforçada"
 
+# AI Translated
 msgid "Added (BLTouch, CR Touch…)"
-msgstr ""
+msgstr "Adicionado (BLTouch, CR Touch…)"
 
+# AI Translated
 msgid "Layer heights follow the nozzle: from 20 to 75 percent of its diameter."
-msgstr ""
+msgstr "As alturas de camada acompanham o bico: de 20 a 75 por cento do seu diâmetro."
 
+# AI Translated
 msgid "Start and end G-code"
-msgstr ""
+msgstr "G-code inicial e final"
 
+# AI Translated
 msgid "The commands sent before and after each print. If you changed them on your printer, or if the print does not start, choose the universal start: it works on every firmware, without macros."
-msgstr ""
+msgstr "Os comandos enviados antes e depois de cada impressão. Se você os alterou na sua impressora, ou se a impressão não começa, escolha o início universal: funciona em qualquer firmware, sem macros."
 
+# AI Translated
 msgid "Universal start and end (no macro needed)"
-msgstr ""
+msgstr "Início e fim universais (sem macros)"
 
+# AI Translated
 msgid "My own: I will paste them in Printer settings > Machine G-code"
-msgstr ""
+msgstr "Os meus: vou colá-los em Configurações da impressora > G-code da máquina"
 
+# AI Translated
 msgid "Anything else?"
-msgstr ""
+msgstr "Mais alguma coisa?"
 
+# AI Translated
 msgid "Optional: other modifications or exact part references. They are saved in the printer's notes."
-msgstr ""
+msgstr "Opcional: outras modificações ou referências exatas de peças. Elas são salvas nas notas da impressora."
 
 msgid "Welcome to Orca Slicer"
 msgstr "Bem-vindo ao APslicer"
@@ -18618,8 +18683,9 @@ msgstr "A torre de purga está muito perto de uma área de exclusão. Pode haver
 msgid "Prime tower is too close to the clumping detection area. There may be collisions when printing."
 msgstr "A torre de purga está muito perto da área de detecção de aglomeração. Pode haver colisões durante a impressão."
 
+# AI Translated
 msgid "The extruder printable areas share no common area, so the prime tower cannot be printed.\n"
-msgstr ""
+msgstr "As áreas imprimíveis das extrusoras não têm nenhuma área em comum, então a torre de purga não pode ser impressa.\n"
 
 # AI Translated
 msgid "Prime tower is partially outside the printable area, and it cannot be printed.\n"
@@ -18655,10 +18721,11 @@ msgstr "A torre de purga só é suportada se todos os objetos tiverem a mesma al
 msgid "No extrusions under current settings."
 msgstr "Nenhuma extrusão com as configurações atuais."
 
+# AI Translated
 #. TRN %1% is a comma-separated list of 1-based filament slots, %2% the configured tool count.
 #, boost-format
 msgid "The print uses filament slots past the configured tool count (used: %1%; configured: %2%). The generated G-code may use a tool the printer does not have."
-msgstr ""
+msgstr "A impressão usa espaços de filamento além do número de ferramentas configurado (usados: %1%; configurados: %2%). O G-code gerado pode usar uma ferramenta que a impressora não tem."
 
 # AI Translated
 #. TRN %1% is the filament number as shown in the filament list, starting from 1.
@@ -18739,9 +18806,10 @@ msgstr "A torre de purga da esteira está ativada, mas o projeto não tem nenhum
 msgid "The project contains multiple managed belt purge towers. Reload the plate or toggle the belt purge tower off and on to regenerate it."
 msgstr "O projeto contém várias torres de purga da esteira gerenciadas. Recarregue a placa ou desative e reative a torre de purga da esteira para regenerá-la."
 
+# AI Translated
 #. TRN "Precise Z height" is a print setting, "prime tower" the tower that purges the nozzle between filaments.
 msgid "Precise Z height is not applied: with the prime tower, objects of different heights that use variable layer height have to share their layers."
-msgstr ""
+msgstr "A altura Z precisa não é aplicada: com a torre de purga, objetos de alturas diferentes que usam altura de camada variável precisam compartilhar suas camadas."
 
 msgid "Enabling both precise Z height and the prime tower may cause slicing errors."
 msgstr "Habilitar a altura Z precisa e a torre de purga juntas pode causar erros de fatiamento."
@@ -18758,10 +18826,11 @@ msgstr "Por favor, selecione a sequência de impressão \"Por objeto\" para impr
 msgid "Spiral vase mode needs no sparse infill, one wall loop and no top shell layers, but the object %1% uses other values, so it will not print as a continuous spiral."
 msgstr "O modo vaso espiral precisa de uma única volta da parede, sem preenchimento esparso e sem camadas de topo da casca, mas o objeto %1% usa outros valores e, por isso, não será impresso como uma espiral contínua."
 
+# AI Translated
 #. TRN %1% is the object name.
 #, boost-format
 msgid "The sparse infill of the object %1% uses the Crossing strategy with more than 3 lines. Its walls overlap over a large area at every crossing, which can over-extrude there and make the nozzle scrape the infill. Use the Non-crossing strategy or fewer lines."
-msgstr ""
+msgstr "O preenchimento esparso do objeto %1% usa a estratégia Com cruzamento com mais de 3 linhas. Suas paredes se sobrepõem em uma área grande a cada cruzamento, o que pode causar superextrusão ali e fazer o bico raspar o preenchimento. Use a estratégia Sem cruzamento ou menos linhas."
 
 #, boost-format
 msgid "While the object %1% itself fits the build volume, it exceeds the maximum build volume height because of material shrinkage compensation."
@@ -18781,8 +18850,9 @@ msgstr "O objeto %1% excede a altura máxima do volume de impressão."
 msgid "Variable layer height is not supported with Organic supports."
 msgstr "A altura de camada variável não é suportada com suportes Orgânicos."
 
+# AI Translated
 msgid "The brim filament cannot be a mixed filament."
-msgstr ""
+msgstr "O filamento da borda não pode ser um filamento misto."
 
 msgid "The wipe tower filament cannot be a mixed filament."
 msgstr "O filamento da torre de purga não pode ser um filamento misto."
@@ -18951,10 +19021,11 @@ msgstr "Exportando G-code"
 msgid "Generating G-code"
 msgstr "Gerando G-code"
 
+# AI Translated
 #. TRN %1% is the object name.
 #, boost-format
 msgid "The prime tower is printed at the height of a spiral vase height range of the object %1%. These layers will not print as a continuous spiral."
-msgstr ""
+msgstr "A torre de purga é impressa na altura de uma faixa de vaso espiral do objeto %1%. Essas camadas não serão impressas como uma espiral contínua."
 
 # AI Translated
 #. TRN %1% is a file path.
@@ -19047,17 +19118,21 @@ msgstr "Textura personalizada da mesa"
 msgid "Bed custom model"
 msgstr "Modelo personalizado da mesa"
 
+# AI Translated
 msgid "Printer asset plugins"
-msgstr ""
+msgstr "Plugins de recursos de impressora"
 
+# AI Translated
 msgid "Resource printer asset plugins whose bed model or texture this printer uses."
-msgstr ""
+msgstr "Plugins de recursos de impressora cujo modelo ou textura de mesa esta impressora usa."
 
+# AI Translated
 msgid "Printer plugins used"
-msgstr ""
+msgstr "Plugins de impressora usados"
 
+# AI Translated
 msgid "Plugin capabilities referenced by this printer preset, stored as name;uuid;capability."
-msgstr ""
+msgstr "Capacidades de plugin referenciados por esta predefinição de impressora, armazenados como name;uuid;capability."
 
 msgid "Elephant foot compensation"
 msgstr "Compensação de pé de elefante"
@@ -19285,8 +19360,9 @@ msgstr "Camadas de penetração da pintura da base"
 msgid "The number of layers, including the bottom surface layer, that take the color painted on a bottom surface. Set to 0 to use the bottom shell layers. A value larger than the bottom shell also colors the sparse infill above the painted area."
 msgstr "O número de camadas, incluindo a camada da superfície inferior, que recebem a cor pintada em uma superfície inferior. Defina como 0 para usar as camadas da casca inferior. Um valor maior que o da casca inferior também colore o preenchimento esparso acima da área pintada."
 
+# AI Translated
 msgid "When enabled on a height range modifier, this Z band is printed in spiral vase mode (single continuous wall, no infill or top solid layers). Use with wall loops = 1 and zero infill. Global Spiral vase in print settings overrides this. Unlike global Spiral vase, there are no solid bottom layers inside the band: spiral slicing starts on the first layer of the modifier. Place solid floors and walls in the print settings below the band; the slicer adds top solid layers on the last normal layer before the band."
-msgstr ""
+msgstr "Quando ativado em um modificador de faixa de altura, esta faixa em Z é impressa no modo vaso espiral (uma única parede contínua, sem preenchimento nem camadas sólidas superiores). Use com voltas da parede = 1 e preenchimento zero. O Vaso espiral global nas configurações de impressão tem prioridade sobre isto. Diferente do Vaso espiral global, não há camadas sólidas inferiores dentro da faixa: o fatiamento em espiral começa na primeira camada do modificador. Coloque pisos e paredes sólidos nas configurações de impressão abaixo da faixa; o fatiador adiciona camadas sólidas superiores na última camada normal antes da faixa."
 
 msgid "Smooth Spiral"
 msgstr "Espiral Suave"
@@ -19795,6 +19871,7 @@ msgstr "Ative esta opção para reduzir a velocidade ao imprimir saliências. As
 msgid "Slow down for curled perimeters"
 msgstr "Reduzir vel. para perímetros encurvados"
 
+# AI Translated
 #, no-c-format, no-boost-format
 msgid ""
 "Enable this option to slow down printing in areas where perimeters may have curled upwards.\n"
@@ -19812,17 +19889,36 @@ msgid ""
 "Note: When this option is enabled, overhang perimeters are treated like overhangs, meaning the overhang speed is applied even if the overhanging perimeter is part of a bridge.\n"
 "For example, when the perimeters are 100% overhanging, with no wall supporting them from underneath, the 75-87% overhang speed will be applied, limited by the bridge speed."
 msgstr ""
+"Ative esta opção para reduzir a velocidade de impressão nas áreas onde os perímetros podem ter se curvado para cima.\n"
+"Por exemplo, uma redução adicional será aplicada ao imprimir saliências em cantos agudos, como a proa do casco do Benchy, reduzindo o encurvamento que se acumula ao longo de várias camadas.\n"
+"\n"
+"Geralmente recomenda-se manter esta opção ativada, a menos que o resfriamento da sua impressora seja forte o suficiente ou a velocidade de impressão baixa o suficiente para que o encurvamento dos perímetros não ocorra.\n"
+"Ao imprimir com uma velocidade alta de perímetro externo, este parâmetro pode introduzir artefatos nas paredes ao reduzir a velocidade, devido à variação potencialmente grande das velocidades de impressão, que impede a extrusora de acompanhar a mudança de fluxo solicitada.\n"
+"A causa principal desses artefatos provavelmente é uma calibração de PA levemente fora, especialmente combinada com um tempo de suavização de PA alto.\n"
+"\n"
+"Recomendações ao ativar esta opção:\n"
+"1. Reduza o tempo de suavização do Pressure Advance para 0,015 - 0,02, para que a extrusora reaja rapidamente às mudanças de velocidade.\n"
+"2. Aumente as velocidades mínimas de impressão para limitar a intensidade da redução e diminuir a variação entre segmentos rápidos e lentos.\n"
+"3. Se os artefatos ainda aparecerem, ative a suavização da extrusão (ERS) para suavizar ainda mais as transições de fluxo.\n"
+"\n"
+"Observação: com esta opção ativada, os perímetros em saliência são tratados como saliências, ou seja, a velocidade de saliência é aplicada mesmo que o perímetro em saliência faça parte de uma ponte.\n"
+"Por exemplo, quando os perímetros estão 100% em saliência, sem nenhuma parede apoiando-os por baixo, será aplicada a velocidade de saliência de 75-87%, limitada pela velocidade de ponte."
 
+# AI Translated
 #, no-c-format, no-boost-format
 msgid ""
 "Speeds for walls that overhang the layer below, by how much of their line width overhangs. The speed blends from the wall speed at 10% to each speed in turn, and reaches each one at the top of its range.\n"
 "Above 87%, the last speed holds while \"Slow down for curled perimeters\" is on. Otherwise the speed blends into the external bridge speed at 100%.\n"
 "A percentage is taken of the outer wall speed for outer walls, and of the inner wall speed for inner walls. 0 keeps the wall speed at that point."
 msgstr ""
+"Velocidades das paredes que ultrapassam a camada de baixo, conforme quanto da largura da linha fica em saliência. A velocidade passa gradualmente da velocidade da parede a 10% para cada velocidade por vez, e atinge cada uma no topo da sua faixa.\n"
+"Acima de 87%, a última velocidade se mantém enquanto \"Reduzir vel. para perímetros encurvados\" estiver ativado. Caso contrário, a velocidade passa gradualmente para a velocidade de ponte externa a 100%.\n"
+"Uma porcentagem é calculada sobre a velocidade da parede externa para as paredes externas, e sobre a velocidade da parede interna para as paredes internas. 0 mantém a velocidade da parede naquele ponto."
 
 msgid "mm/s or %"
 msgstr "mm/s ou %"
 
+# AI Translated
 msgid ""
 "Speed of the externally visible bridge extrusions.\n"
 "\n"
@@ -19830,12 +19926,21 @@ msgid ""
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and \"Max external volumetric speed\"."
 msgstr ""
+"Velocidade das extrusões de ponte visíveis externamente.\n"
+"\n"
+"Além disso, se \"Reduzir vel. para perímetros encurvados\" estiver desativado, será a velocidade de impressão das paredes em saliência apoiadas em menos de 13%, sejam parte de uma ponte ou de uma saliência.\n"
+"\n"
+"A velocidade resultante é limitada pela \"Velocidade volumétrica máxima\" do filamento e pela \"Velocidade volumétrica externa máxima\"."
 
+# AI Translated
 msgid ""
 "Speed of internal bridges. If the value is expressed as a percentage, it will be calculated based on the bridge_speed. Default value is 150%.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Velocidade das pontes internas. Se o valor for expresso em porcentagem, será calculado com base em bridge_speed. O valor padrão é 150%.\n"
+"\n"
+"A velocidade resultante é limitada pela \"Velocidade volumétrica máxima\" do filamento."
 
 msgid "This is the distance from the model to the outermost brim line."
 msgstr "Essa é a distância do modelo até a linha da borda mais externa."
@@ -19932,10 +20037,13 @@ msgstr "Combinar bordas"
 msgid "Combine multiple brims into one when they are close to each other. This can improve brim adhesion."
 msgstr "Combine várias bordas em uma só quando estiverem próximas umas das outras. Isso pode melhorar a adesão das bordas."
 
+# AI Translated
 msgid ""
 "Filament to print the brim.\n"
 "\"Default\" prints it with the first filament that prints the object on the first layer."
 msgstr ""
+"Filamento usado para imprimir a borda.\n"
+"\"Padrão\" a imprime com o primeiro filamento que imprime o objeto na primeira camada."
 
 msgid "Only draw brim over the sharp edges of the model."
 msgstr "Desenhe a borda apenas sobre as arestas vivas do modelo."
@@ -19955,11 +20063,15 @@ msgstr ""
 msgid "Brim ear detection radius"
 msgstr "Raio de detecção da orelha da borda"
 
+# AI Translated
 msgid ""
 "The direction change at a corner is measured over a window of this length along the outline.\n"
 "The window grows while the outline keeps curving, so a rounded corner counts as one corner once its whole turn is seen.\n"
 "0 to measure the angle at every vertex without smoothing."
 msgstr ""
+"A mudança de direção em um canto é medida sobre uma janela deste comprimento ao longo do contorno.\n"
+"A janela cresce enquanto o contorno continua se curvando, de modo que um canto arredondado conta como um único canto quando toda a sua curva é vista.\n"
+"0 para medir o ângulo em cada vértice sem suavização."
 
 msgid "Brim ears outer only"
 msgstr "Apenas orelhas da borda externas"
@@ -20369,20 +20481,28 @@ msgstr "Padrão de linha do preenchimento sólido interno. Se a detecção de pr
 msgid "Line width of outer wall. If expressed as a %, it will be computed over the nozzle diameter."
 msgstr "Largura da linha da parede externa. Se expresso como porcentagem, será calculado sobre o diâmetro do bico."
 
+# AI Translated
 msgid ""
 "This is the printing speed for the outer walls of parts. These are generally printed slower than inner walls for higher quality.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and \"Max external volumetric speed\"."
 msgstr ""
+"Esta é a velocidade de impressão das paredes externas das peças. Geralmente são impressas mais devagar que as paredes internas para obter maior qualidade.\n"
+"\n"
+"A velocidade resultante é limitada pela \"Velocidade volumétrica máxima\" do filamento e pela \"Velocidade volumétrica externa máxima\"."
 
 msgid "Small perimeters"
 msgstr "Pequenos perímetros"
 
+# AI Translated
 msgid ""
 "This separate setting will affect the speed of perimeters having radius <= small_perimeter_threshold (usually holes). If expressed as percentage (for example: 80%) it will be calculated on the outer wall speed setting above.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and, on outer walls, \"Max external volumetric speed\"."
 msgstr ""
+"Esta configuração separada afeta a velocidade dos perímetros com raio <= small_perimeter_threshold (geralmente furos). Se expressa em porcentagem (por exemplo: 80%), será calculada sobre a configuração de velocidade da parede externa acima.\n"
+"\n"
+"A velocidade resultante é limitada pela \"Velocidade volumétrica máxima\" do filamento e, nas paredes externas, pela \"Velocidade volumétrica externa máxima\"."
 
 msgid "Small perimeters threshold"
 msgstr "Limiar de pequenos perímetros"
@@ -20393,11 +20513,15 @@ msgstr "Isso define o limiar para o comprimento do perímetro pequeno. O limiar 
 msgid "Small support perimeters"
 msgstr "Pequenos perímetros de suporte"
 
+# AI Translated
 msgid ""
 "Same as \"Small perimeters\", but for supports. This separate setting will affect the speed of support for areas <= `small_support_perimeter_threshold`. If expressed as a percentage (for example: 80%), it will be calculated on the support or support interface speed setting above.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Igual a \"Pequenos perímetros\", mas para suportes. Esta configuração separada afeta a velocidade do suporte em áreas <= `small_support_perimeter_threshold`. Se expressa em porcentagem (por exemplo: 80%), será calculada sobre a configuração de velocidade de suporte ou de interface de suporte acima.\n"
+"\n"
+"A velocidade resultante é limitada pela \"Velocidade volumétrica máxima\" do filamento."
 
 msgid "Small support perimeters threshold"
 msgstr "Limiar de pequenos perímetros de suporte"
@@ -20405,81 +20529,114 @@ msgstr "Limiar de pequenos perímetros de suporte"
 msgid "This sets the threshold for small support perimeter length. The default threshold is 0mm."
 msgstr "Isto define o limite para o comprimento de pequenos perímetros de suporte. O limite padrão é 0mm."
 
+# AI Translated
 msgid "Volumetric speeds"
-msgstr ""
+msgstr "Velocidades volumétricas"
 
+# AI Translated
 msgid ""
 "Set the speed of each feature as a volumetric flow (mm³/s) instead of a linear speed (mm/s). Each line is then printed at its feature's flow divided by the line's cross section, so lines of different width or height extrude the same flow. A volumetric speed expressed as a percentage is calculated on the filament's \"Max volumetric speed\", which still limits every speed, as \"Max external volumetric speed\" does for the visible features.\n"
 "\n"
 "Small perimeter, overhang, ironing and travel speeds keep their own settings, applied over the resulting speeds. Calibration prints ignore this option."
 msgstr ""
+"Define a velocidade de cada tipo de linha como um fluxo volumétrico (mm³/s) em vez de uma velocidade linear (mm/s). Cada linha é então impressa com o fluxo do seu tipo dividido pela seção transversal da linha, de modo que linhas de largura ou altura diferentes extrudam o mesmo fluxo. Uma velocidade volumétrica expressa em porcentagem é calculada sobre a \"Velocidade volumétrica máxima\" do filamento, que continua limitando todas as velocidades, assim como a \"Velocidade volumétrica externa máxima\" faz para os tipos de linha visíveis.\n"
+"\n"
+"As velocidades de pequenos perímetros, saliências, alisamento e deslocamento mantêm suas próprias configurações, aplicadas sobre as velocidades resultantes. As impressões de calibração ignoram esta opção."
 
+# AI Translated
 msgid ""
 "Volumetric flow of this feature when volumetric speeds are enabled. If expressed as a percentage, it is calculated on the filament's \"Max volumetric speed\".\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Fluxo volumétrico deste tipo de linha quando as velocidades volumétricas estão ativadas. Se expresso em porcentagem, é calculado sobre a \"Velocidade volumétrica máxima\" do filamento.\n"
+"\n"
+"A velocidade resultante é limitada pela \"Velocidade volumétrica máxima\" do filamento."
 
+# AI Translated
 msgid ""
 "Volumetric flow of this feature when volumetric speeds are enabled. If expressed as a percentage, it is calculated on the filament's \"Max volumetric speed\".\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and, on outer walls, \"Max external volumetric speed\"."
 msgstr ""
+"Fluxo volumétrico deste tipo de linha quando as velocidades volumétricas estão ativadas. Se expresso em porcentagem, é calculado sobre a \"Velocidade volumétrica máxima\" do filamento.\n"
+"\n"
+"A velocidade resultante é limitada pela \"Velocidade volumétrica máxima\" do filamento e, nas paredes externas, pela \"Velocidade volumétrica externa máxima\"."
 
+# AI Translated
 msgid ""
 "Volumetric flow of this feature when volumetric speeds are enabled. If expressed as a percentage, it is calculated on the filament's \"Max volumetric speed\".\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and \"Max external volumetric speed\"."
 msgstr ""
+"Fluxo volumétrico deste tipo de linha quando as velocidades volumétricas estão ativadas. Se expresso em porcentagem, é calculado sobre a \"Velocidade volumétrica máxima\" do filamento.\n"
+"\n"
+"A velocidade resultante é limitada pela \"Velocidade volumétrica máxima\" do filamento e pela \"Velocidade volumétrica externa máxima\"."
 
+# AI Translated
 msgid ""
 "Volumetric flow of this feature when volumetric speeds are enabled. If expressed as a percentage, it is calculated on the filament's \"Max volumetric speed\".\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and, unless the surface is ironed, \"Max external volumetric speed\"."
 msgstr ""
+"Fluxo volumétrico deste tipo de linha quando as velocidades volumétricas estão ativadas. Se expresso em porcentagem, é calculado sobre a \"Velocidade volumétrica máxima\" do filamento.\n"
+"\n"
+"A velocidade resultante é limitada pela \"Velocidade volumétrica máxima\" do filamento e, a menos que a superfície seja alisada, pela \"Velocidade volumétrica externa máxima\"."
 
+# AI Translated
 msgid "First layer volumetric speed"
-msgstr ""
+msgstr "Velocidade volumétrica da primeira camada"
 
+# AI Translated
 msgid "mm³/s or %"
-msgstr ""
+msgstr "mm³/s ou %"
 
 msgid "First layer infill"
 msgstr "Preenchimento da primeira camada"
 
+# AI Translated
 msgid "First layer infill volumetric speed"
-msgstr ""
+msgstr "Velocidade volumétrica do preenchimento da primeira camada"
 
 # AI Translated
 msgid "Outer wall volumetric speed"
 msgstr "Velocidade volumétrica da parede externa"
 
+# AI Translated
 msgid "Inner wall volumetric speed"
-msgstr ""
+msgstr "Velocidade volumétrica da parede interna"
 
+# AI Translated
 msgid "Sparse infill volumetric speed"
-msgstr ""
+msgstr "Velocidade volumétrica do preenchimento esparso"
 
+# AI Translated
 msgid "Internal solid infill volumetric speed"
-msgstr ""
+msgstr "Velocidade volumétrica do preenchimento sólido interno"
 
+# AI Translated
 msgid "Top surface volumetric speed"
-msgstr ""
+msgstr "Velocidade volumétrica da superfície superior"
 
+# AI Translated
 msgid "Gap infill volumetric speed"
-msgstr ""
+msgstr "Velocidade volumétrica do preenchimento de vão"
 
+# AI Translated
 msgid "Support volumetric speed"
-msgstr ""
+msgstr "Velocidade volumétrica do suporte"
 
+# AI Translated
 msgid "Support interface volumetric speed"
-msgstr ""
+msgstr "Velocidade volumétrica da interface de suporte"
 
+# AI Translated
 msgid "External bridge volumetric speed"
-msgstr ""
+msgstr "Velocidade volumétrica das pontes externas"
 
+# AI Translated
 msgid "Internal bridge volumetric speed"
-msgstr ""
+msgstr "Velocidade volumétrica das pontes internas"
 
 msgid "Walls printing order"
 msgstr "Ordem de impressão das paredes"
@@ -20804,14 +20961,19 @@ msgstr "Velocidade volumétrica ao purgar filamento. 0 indica a velocidade volum
 msgid "This setting is the volume of filament that can be melted and extruded per second. Printing speed is limited by max volumetric speed, in case of too high and unreasonable speed setting. This value cannot be zero."
 msgstr "Essa configuração representa o volume de filamento que pode ser derretido e extrudado por segundo. A velocidade de impressão é limitada pela velocidade volumétrica máxima, no caso de configurações de velocidade muito altas e irrazoáveis. Este valor não pode ser zero."
 
+# AI Translated
 msgid "Max external volumetric speed"
-msgstr ""
+msgstr "Velocidade volumétrica externa máxima"
 
+# AI Translated
 msgid ""
 "Lower volumetric speed limit for the visible external features: outer walls, external bridges and overhang walls, and top surfaces that are not ironed. It applies on top of the max volumetric speed. 0 means no extra limit.\n"
 "\n"
 "Set it to the highest flow at which this material still prints glossy, to keep the surface finish while the rest of the print runs at the max volumetric speed."
 msgstr ""
+"Limite de velocidade volumétrica mais baixo para os tipos de linha externos visíveis: paredes externas, pontes externas e paredes em saliência, e superfícies superiores que não são alisadas. Aplica-se além da velocidade volumétrica máxima. 0 significa sem limite extra.\n"
+"\n"
+"Defina-o como o maior fluxo em que este material ainda imprime com brilho, para manter o acabamento da superfície enquanto o restante da impressão usa a velocidade volumétrica máxima."
 
 msgid "Filament load time"
 msgstr "Tempo de carga do filamento"
@@ -21130,11 +21292,13 @@ msgstr "Preço do filamento, para propósito estatístico apenas."
 msgid "money/kg"
 msgstr "dinheiro/kg"
 
+# AI Translated
 msgid "Filament left on spool"
-msgstr ""
+msgstr "Filamento restante no carretel"
 
+# AI Translated
 msgid "Weight of filament still on the spool. After slicing, APslicer warns you if the print needs more. 0 = unknown."
-msgstr ""
+msgstr "Peso do filamento que ainda resta no carretel. Após o fatiamento, o APslicer avisa se a impressão precisar de mais. 0 = desconhecido."
 
 msgid "Vendor of filament. For show only."
 msgstr "Fornecedor do filamento. Apenas para mostrar."
@@ -21203,21 +21367,29 @@ msgstr "Multilinhas de Preenchimento"
 msgid "Using multiple lines for the infill pattern, if supported by infill pattern."
 msgstr "Usar múltiplas linhas para o padrão de preenchimento, se suportado pelo padrão de preenchimento."
 
+# AI Translated
 msgid "Sparse infill strategy"
-msgstr ""
+msgstr "Estratégia de preenchimento esparso"
 
+# AI Translated
 msgid ""
 "How the lines of the Grid, Triangles, Tri-hexagon, Cubic, Quarter Cubic, Adaptive Cubic and Support Cubic patterns meet.\n"
 " - Default: crossing with a single line, non-crossing with multiline infill.\n"
 " - Crossing: the lines run straight across each other. With multiline infill, the lines of two walls overlap where they cross.\n"
 " - Non-crossing: the lines turn back where they meet instead of crossing, so the walls touch without overlapping."
 msgstr ""
+"Como as linhas dos padrões Grade, Triângulos, Tri-hexágono, Cúbico, Quarto Cúbico, Cúbico Adaptativo e Cúbico de Suporte se encontram.\n"
+" - Padrão: com cruzamento com uma única linha, sem cruzamento com preenchimento de múltiplas linhas.\n"
+" - Com cruzamento: as linhas passam retas umas sobre as outras. Com preenchimento de múltiplas linhas, as linhas de duas paredes se sobrepõem onde se cruzam.\n"
+" - Sem cruzamento: as linhas voltam onde se encontram em vez de se cruzarem, de modo que as paredes se tocam sem se sobrepor."
 
+# AI Translated
 msgid "Crossing"
-msgstr ""
+msgstr "Com cruzamento"
 
+# AI Translated
 msgid "Non-crossing"
-msgstr ""
+msgstr "Sem cruzamento"
 
 # AI Translated
 msgid "Adaptive density (experimental)"
@@ -21450,17 +21622,25 @@ msgstr "Altura da primeira camada"
 msgid "Height of the first layer. Making the first layer height thicker can improve build plate adhesion."
 msgstr "Altura da primeira camada. Tornar a altura da primeira camada mais espessa pode melhorar a adesão à placa de impressão."
 
+# AI Translated
 msgid ""
 "This is the speed for the walls and brim of the first layer.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and, on outer walls, \"Max external volumetric speed\"."
 msgstr ""
+"Esta é a velocidade das paredes e da borda da primeira camada.\n"
+"\n"
+"A velocidade resultante é limitada pela \"Velocidade volumétrica máxima\" do filamento e, nas paredes externas, pela \"Velocidade volumétrica externa máxima\"."
 
+# AI Translated
 msgid ""
 "This is the speed for the first layer except for walls and brim, such as infill, gap fill and support.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Esta é a velocidade da primeira camada, exceto paredes e borda, como preenchimento, preenchimento de vão e suporte.\n"
+"\n"
+"A velocidade resultante é limitada pela \"Velocidade volumétrica máxima\" do filamento."
 
 msgid "First layer travel speed"
 msgstr "Velocidade de deslocamento da primeira camada"
@@ -21730,11 +21910,15 @@ msgstr "Camadas e Perímetros"
 msgid "Don't print gap fill with a length is smaller than the threshold specified (in mm). This setting applies to top, bottom and solid infill and, if using the classic perimeter generator, to wall gap fill."
 msgstr "Não imprimir preenchimento de lacuna com um comprimento menor que o limiar especificado (em mm). Esta configuração se aplica ao preenchimento superior, inferior e sólido e, se estiver usando o gerador de perímetro clássico, ao preenchimento de lacuna de parede."
 
+# AI Translated
 msgid ""
 "This is the speed for gap infill. Gaps usually have irregular line width and should be printed more slowly.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Esta é a velocidade do preenchimento de vão. Os vãos geralmente têm largura de linha irregular e devem ser impressos mais devagar.\n"
+"\n"
+"A velocidade resultante é limitada pela \"Velocidade volumétrica máxima\" do filamento."
 
 msgid "Precise Z height"
 msgstr "Altura Z precisa"
@@ -22238,11 +22422,15 @@ msgstr "Sobreposição Superior/Inferior de preenchimento sólido/parede"
 msgid "Top solid infill area is enlarged slightly to overlap with wall for better bonding and to minimize the appearance of pinholes where the top infill meets the walls. A value of 25-30% is a good starting point, minimizing the appearance of pinholes. The percentage value is relative to the inner wall line width."
 msgstr "A área de preenchimento sólido superior é ligeiramente alargada para se sobrepor à parede para melhor adesão e para minimizar a aparência de buracos onde o preenchimento superior encontra as paredes. Um valor de 25-30% é um bom ponto de partida, minimizando a aparência dos buracos. O valor percentual é relativo à largura da linha da parede interna."
 
+# AI Translated
 msgid ""
 "This is the speed for internal sparse infill.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Esta é a velocidade do preenchimento esparso interno.\n"
+"\n"
+"A velocidade resultante é limitada pela \"Velocidade volumétrica máxima\" do filamento."
 
 msgid "Inherits profile"
 msgstr "Herda o perfil"
@@ -22338,11 +22526,15 @@ msgstr "Essa é a distância entre as linhas usadas para o alisamento."
 msgid "The distance to keep from the edges. A value of 0 sets this to half of the nozzle diameter."
 msgstr "A distância a ser mantida das bordas. Um valor de 0 define isso como metade do diâmetro do bico."
 
+# AI Translated
 msgid ""
 "This is the print speed for ironing lines.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Esta é a velocidade de impressão das linhas de alisamento.\n"
+"\n"
+"A velocidade resultante é limitada pela \"Velocidade volumétrica máxima\" do filamento."
 
 msgid "Ironing angle offset"
 msgstr "Delocamento de ângulo para alisamento"
@@ -22932,11 +23124,15 @@ msgstr ""
 msgid "Line width of inner wall. If expressed as a %, it will be computed over the nozzle diameter."
 msgstr "Largura de linha da parede interna. Se expressado como %, será computado de acordo com o diâmetro do bico."
 
+# AI Translated
 msgid ""
 "This is the speed for inner walls.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Esta é a velocidade das paredes internas.\n"
+"\n"
+"A velocidade resultante é limitada pela \"Velocidade volumétrica máxima\" do filamento."
 
 msgid "This is the number of walls per layer."
 msgstr "Esse é o número de paredes por camada."
@@ -23399,14 +23595,19 @@ msgstr ""
 "\n"
 "Isso é útil ao imprimir com a ordem de impressão de parede Externa/Interna ou Interna/Externa/Interna, pois nesses modos é mais provável que um perímetro externo seja impresso imediatamente após um movimento de desretração."
 
+# AI Translated
 msgid "Retract after outer wall"
-msgstr ""
+msgstr "Retrair após a parede externa"
 
+# AI Translated
 msgid ""
 "Always retract when the nozzle leaves an outer wall, even if the travel is shorter than the travel distance threshold.\n"
 "\n"
 "Without a retraction, a very short travel, for example to gap infill inside a thin wall, can drag the end of the outer wall inward and leave a visible dent at the seam."
 msgstr ""
+"Sempre retrair quando o bico sai de uma parede externa, mesmo que o deslocamento seja menor que o limiar de distância de deslocamento.\n"
+"\n"
+"Sem retração, um deslocamento muito curto, por exemplo para um preenchimento de vão dentro de uma parede fina, pode arrastar o fim da parede externa para dentro e deixar uma marca visível na costura."
 
 msgid "Wipe speed"
 msgstr "Velocidade de limpeza"
@@ -23519,14 +23720,19 @@ msgstr ""
 msgid "Line width of internal solid infill. If expressed as a %, it will be computed over the nozzle diameter."
 msgstr "Largura da linha de preenchimento sólido interno. Se expresso como uma %, será calculado sobre o diâmetro do bico."
 
+# AI Translated
 msgid ""
 "This is the speed for internal solid infill, not including the top or bottom surface.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Esta é a velocidade do preenchimento sólido interno, sem incluir as superfícies superior e inferior.\n"
+"\n"
+"A velocidade resultante é limitada pela \"Velocidade volumétrica máxima\" do filamento."
 
+# AI Translated
 msgid "This enables spiraling, which smooths out the Z moves of the outer contour and turns a solid model into a single walled print with solid bottom layers. The final generated model has no seam. Global Spiral vase overrides height-range spiral modifiers."
-msgstr ""
+msgstr "Ativa a espiralização, que suaviza os movimentos em Z do contorno externo e transforma um modelo sólido em uma impressão de parede única com camadas inferiores sólidas. O modelo final gerado não tem costura. O Vaso espiral global tem prioridade sobre os modificadores de espiral por faixa de altura."
 
 msgid ""
 "If smooth or traditional mode is selected, a timelapse video will be generated for each print. After each layer is printed, a snapshot is taken with the chamber camera. All of these snapshots are composed into a timelapse video when printing completes.\n"
@@ -23617,11 +23823,13 @@ msgstr "Ferramentas por Ponte"
 msgid "Number of independent toolheads per gantry along X. 2 for IDEX-style."
 msgstr "Número de cabeçotes independentes por ponte ao longo de X. 2 para o estilo IDEX."
 
+# AI Translated
 msgid "Tool 1 Position"
-msgstr ""
+msgstr "Posição da ferramenta 1"
 
+# AI Translated
 msgid "Physical position on the bed where tool T1 is located. Determines how tool indices map to bed zones. For single-gantry setups (IDEX) only left/right matters; for dual-gantry setups (IQEX) all four corners are selectable (front = lower Y / near the operator, rear = higher Y / back of machine)."
-msgstr ""
+msgstr "Posição física na mesa onde a ferramenta T1 está localizada. Determina como os índices de ferramenta correspondem às zonas da mesa. Em configurações de ponte única (IDEX), só esquerda/direita importa; em configurações de ponte dupla (IQEX), os quatro cantos podem ser selecionados (frente = Y menor / perto do operador, trás = Y maior / fundo da máquina)."
 
 msgid "Nozzle Clearance X"
 msgstr "Folga do Bico X"
@@ -23989,11 +24197,15 @@ msgstr "Espaçamento da interface inferior"
 msgid "This is the spacing of bottom interface lines. 0 means solid interface."
 msgstr "Espaçamento das linhas de interface inferior. 0 significa interface sólida."
 
+# AI Translated
 msgid ""
 "This is the speed for support interfaces.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Esta é a velocidade das interfaces de suporte.\n"
+"\n"
+"A velocidade resultante é limitada pela \"Velocidade volumétrica máxima\" do filamento."
 
 msgid "Base pattern"
 msgstr "Padrão da base"
@@ -24038,11 +24250,15 @@ msgstr "Expansão normal de suporte"
 msgid "Expand (+) or shrink (-) the horizontal span of normal support."
 msgstr "Expanda (+) ou contraia (-) a extensão horizontal do suporte normal."
 
+# AI Translated
 msgid ""
 "This is the speed for support.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Esta é a velocidade do suporte.\n"
+"\n"
+"A velocidade resultante é limitada pela \"Velocidade volumétrica máxima\" do filamento."
 
 msgid ""
 "Style and shape of the support.\n"
@@ -24392,11 +24608,15 @@ msgstr "Este G-code é inserido quando o tipo de extrusão do filamento ativo é
 msgid "Line width for top surfaces. If expressed as a %, it will be computed over the nozzle diameter."
 msgstr "Largura da linha para superfícies superiores. Se expressa em %, será calculada sobre o diâmetro do bico."
 
+# AI Translated
 msgid ""
 "This is the speed for solid top surface infill.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and, unless the surface is ironed, \"Max external volumetric speed\"."
 msgstr ""
+"Esta é a velocidade do preenchimento sólido da superfície superior.\n"
+"\n"
+"A velocidade resultante é limitada pela \"Velocidade volumétrica máxima\" do filamento e, a menos que a superfície seja alisada, pela \"Velocidade volumétrica externa máxima\"."
 
 msgid "Top shell layers"
 msgstr "Camadas de topo da casca"
@@ -25174,44 +25394,58 @@ msgstr "Diretório de dados"
 msgid "Load and store settings at the given directory. This is useful for maintaining different profiles or including configurations from a network storage."
 msgstr "Carregar e armazenar configurações no diretório fornecido. Isso é útil para manter diferentes perfis ou incluir configurações de um armazenamento em rede."
 
+# AI Translated
 msgid "Start the MCP server for AI agents on 127.0.0.1 for this run, whatever the preference says."
-msgstr ""
+msgstr "Iniciar o servidor MCP para agentes de IA em 127.0.0.1 nesta execução, independentemente da preferência."
 
+# AI Translated
 msgid "MCP server port"
-msgstr ""
+msgstr "Porta do servidor MCP"
 
+# AI Translated
 msgid "Start the MCP server for this run on this port, as --mcp does. 0 takes the port from the preference, or 13619."
-msgstr ""
+msgstr "Iniciar o servidor MCP nesta execução nesta porta, como --mcp faz. 0 usa a porta da preferência, ou 13619."
 
+# AI Translated
+# Needs human review: Bridge here is a software relay (stdio bridge), not a print Bridge
 msgid "MCP stdio bridge"
-msgstr ""
+msgstr "Ponte stdio do MCP"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Act as an MCP server on standard input and output for clients that cannot use HTTP, forwarding to the running OrcaSlicer (started with --mcp when none answers)."
-msgstr "Act as an MCP server on standard input and output for clients that cannot use HTTP, forwarding to the running APslicer (started with --mcp when none answers)."
+msgstr "Atuar como servidor MCP na entrada e saída padrão para clientes que não podem usar HTTP, encaminhando para o APslicer em execução (iniciado com --mcp quando nenhum responde)."
 
+# AI Translated
 msgid "Run a replay or script"
-msgstr ""
+msgstr "Executar uma reprodução ou um script"
 
+# AI Translated
 msgid "Run a replay (.json) or a Python script (.py) once the GUI is ready, then exit: 0 when it passed or finished, 1 when a step failed or the script did not finish, 2 when the file is invalid or cannot be read."
-msgstr ""
+msgstr "Executar uma reprodução (.json) ou um script Python (.py) quando a interface estiver pronta e depois sair: 0 quando passou ou terminou, 1 quando um passo falhou ou o script não terminou, 2 quando o arquivo é inválido ou não pode ser lido."
 
+# AI Translated
 msgid "Unrestricted Python scripts"
-msgstr ""
+msgstr "Scripts Python sem restrições"
 
+# AI Translated
 msgid "Let Python scripts bypass the permission checks for this run, whatever the preference says."
-msgstr ""
+msgstr "Permitir que os scripts Python ignorem as verificações de permissão nesta execução, independentemente da preferência."
 
+# AI Translated
 msgid "Design tab"
-msgstr ""
+msgstr "Aba Design"
 
+# AI Translated
 msgid "Show the Design tab and offer its commands for this run, whatever the CAD feature preference says."
-msgstr ""
+msgstr "Mostrar a aba Design e oferecer seus comandos nesta execução, independentemente da preferência do recurso CAD."
 
 msgid "Output directory"
 msgstr "Diretório de saída"
 
+# AI Translated
 msgid "This is the output directory for exported files. With --run, it is where the run's files go: a replay's result.json and screenshots, and the files saved without a path."
-msgstr ""
+msgstr "Este é o diretório de saída dos arquivos exportados. Com --run, é para onde vão os arquivos da execução: o result.json e as capturas de tela de uma reprodução, e os arquivos salvos sem caminho."
 
 # AI Translated
 msgid "Export statistics"
@@ -26308,10 +26542,11 @@ msgstr ""
 "Valores possíveis:\n"
 "[\"Perimeter\", \"ExternalPerimeter\", \"OverhangPerimeter\", \"InternalInfill\", \"SolidInfill\", \"TopSolidInfill\", \"BottomSurface\", \"BridgeInfill\", \"GapFill\", \"Ironing\", \"Skirt\", \"Brim\", \"SupportMaterial\", \"SupportMaterialInterface\", \"SupportTransition\", \"WipeTower\", \"Mixed\"]"
 
+# AI Translated
 #. TRN %1% is the filament slot number, %2% the variant the printer requires, %3% the variant whose values are published.
 #, boost-format
 msgid "Slot %1%: the printer needs the \"%2%\" variant, which the filament does not define. Publishing the values printed with \"%3%\"."
-msgstr ""
+msgstr "Espaço %1%: a impressora precisa da variante \"%2%\", que o filamento não define. Publicando os valores impressos com \"%3%\"."
 
 msgid "Error in zip archive"
 msgstr "Erro no arquivo zip"
@@ -27329,13 +27564,15 @@ msgstr ""
 "Quando a opção de escala está ativada (recomendado), ele é redimensionado dinamicamente para corresponder ao diâmetro do bico atual e a uma altura de camada apropriada, tornando o teste preciso e fácil de ler.\n"
 "Desative a escala apenas se quiser imprimir o modelo de referência exatamente como está."
 
+# AI Translated
 msgid "Filament: "
-msgstr ""
+msgstr "Filamento: "
 
+# AI Translated
 #. TRN %1% is a filament preset name, %2% the number of the extruder that prints it.
 #, boost-format
 msgid "%1% (Extruder %2%)"
-msgstr ""
+msgstr "%1% (extrusora %2%)"
 
 msgid "PA Calibration"
 msgstr "Calibração de PA"
@@ -27732,8 +27969,9 @@ msgstr "Timelapse"
 msgid "Enable IFS"
 msgstr "Habilitar IFS"
 
+# AI Translated
 msgid "Flow calibration"
-msgstr ""
+msgstr "Calibração de fluxo"
 
 # AI Translated
 #, c-format, boost-format
@@ -28482,8 +28720,9 @@ msgstr "Sessão válida não detectada. Prosseguir com o login no 3DPrinterOS?"
 msgid "Success!"
 msgstr "Sucesso!"
 
+# AI Translated
 msgid "Tip: a printer that has just been switched on can take up to a minute to answer. Wait a little and test again. The computer and the printer must be on the same network (box or router); one can be on a cable and the other on Wi-Fi."
-msgstr ""
+msgstr "Dica: uma impressora que acabou de ser ligada pode levar até um minuto para responder. Aguarde um pouco e teste novamente. O computador e a impressora precisam estar na mesma rede (modem ou roteador); um pode estar no cabo e o outro no Wi-Fi."
 
 msgid "Generate API Key"
 msgstr "Gerar Chave da API"
@@ -28497,17 +28736,21 @@ msgstr "Chave da API criada."
 msgid "Are you sure to log out?"
 msgstr "Tem certeza de que deseja sair?"
 
+# AI Translated
 msgid "Wi-Fi IP address"
-msgstr ""
+msgstr "Endereço IP Wi-Fi"
 
+# AI Translated
 msgid "Cable (RJ45) IP address"
-msgstr ""
+msgstr "Endereço IP do cabo (RJ45)"
 
+# AI Translated
 msgid "Optional. The address of the printer on its network cable (RJ45). APslicer uses the Wi-Fi address or the cable address, whichever answers, and switches by itself if one stops answering."
-msgstr ""
+msgstr "Opcional. O endereço da impressora no cabo de rede (RJ45). O APslicer usa o endereço Wi-Fi ou o do cabo, o que responder, e troca sozinho se um parar de responder."
 
+# AI Translated
 msgid "Enter the cable (RJ45) IP address first."
-msgstr ""
+msgstr "Digite primeiro o endereço IP do cabo (RJ45)."
 
 msgid "View print host webui in Device tab"
 msgstr "Exibir webui do host de impressão na aba Dispositivo"
@@ -31587,11 +31830,12 @@ msgstr "Esboço vazio — nada foi adicionado"
 msgid "Sketch updated"
 msgstr "Esboço atualizado"
 
+# AI Translated
 #. TRN Design tab status after Confirm on a sketch re-opened for editing. %1% is why the model could
 #. not be rebuilt with the edited sketch, such as a fillet that no longer fits.
 #, boost-format
 msgid "The sketch could not be replaced: %1%"
-msgstr ""
+msgstr "Não foi possível substituir o esboço: %1%"
 
 # AI Translated
 #, c-format
@@ -31728,10 +31972,11 @@ msgstr[1] "%d graus de liberdade"
 msgid "Sketch %d"
 msgstr "Esboço %d"
 
+# AI Translated
 #. TRN %1% is the name of the sketch being edited, as its Feature tree row shows it.
 #, boost-format
 msgid "Editing: %1%   ·   N = look normal to the plane   ·   Confirm or Cancel in the toolbar"
-msgstr ""
+msgstr "Editando: %1%   ·   N = olhar normal ao plano   ·   Confirmar ou Cancelar na barra de ferramentas"
 
 # AI Translated
 #, c-format, boost-format
@@ -32409,8 +32654,9 @@ msgstr "Arraste um canto para dimensionar, o centro para mover  ·  Enter ou ✓
 msgid "  ·  Esc goes back to Select"
 msgstr "  ·  Esc volta para Selecionar"
 
+# AI Translated
 msgid "  ·  click a constraint badge to select it"
-msgstr ""
+msgstr "  ·  clique em um selo de restrição para selecioná-la"
 
 # AI Translated
 #, c-format, boost-format
@@ -32811,10 +33057,11 @@ msgstr "Restrição"
 msgid "Constraints (%d)"
 msgstr "Restrições (%d)"
 
+# AI Translated
 #. TRN Design tab status line. %1% names the selected sketch constraint, e.g. "Horizontal E0·P0 — E0·P1".
 #, boost-format
 msgid "%1% selected — Delete removes it"
-msgstr ""
+msgstr "%1% selecionado — Delete o remove"
 
 msgid "Constraint deleted"
 msgstr "Restrição excluída"
@@ -33612,8 +33859,9 @@ msgstr "Renomear…"
 msgid "Select a feature, or a body, to rename it"
 msgstr "Selecione um recurso, ou um corpo, para renomeá-lo"
 
+# AI Translated
 msgid "Give the selected feature, or the selected body, a name you will recognise in its list"
-msgstr ""
+msgstr "Dê ao recurso ou ao corpo selecionado um nome que você reconheça na lista"
 
 # AI Translated
 msgctxt "Design"
@@ -33960,145 +34208,180 @@ msgstr "Ângulo / distância…"
 msgid "Type the angle between two lines, or the distance between the two picks"
 msgstr "Digitar o ângulo entre duas linhas ou a distância entre as duas seleções"
 
+# AI Translated
 msgctxt "Design"
 msgid "Describe design"
-msgstr ""
+msgstr "Descrever o design"
 
+# AI Translated
 msgctxt "Design"
 msgid "Feature describe"
-msgstr ""
+msgstr "Descrever recurso"
 
+# AI Translated
 msgctxt "Design"
 msgid "Body describe"
-msgstr ""
+msgstr "Descrever corpo"
 
+# AI Translated
 msgctxt "Design"
 msgid "Body section"
-msgstr ""
+msgstr "Seção de corpo"
 
+# AI Translated
 msgctxt "Design"
 msgid "Body compare"
-msgstr ""
+msgstr "Comparar corpos"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch describe"
-msgstr ""
+msgstr "Descrever esboço"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch validate"
-msgstr ""
+msgstr "Validar esboço"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch list constraints"
-msgstr ""
+msgstr "Listar restrições do esboço"
 
+# AI Translated
 msgctxt "Design"
 msgid "Import step"
-msgstr ""
+msgstr "Importar STEP"
 
+# AI Translated
 msgctxt "Design"
 msgid "Import mesh"
-msgstr ""
+msgstr "Importar malha"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch blend curve"
-msgstr ""
+msgstr "Curva de concordância do esboço"
 
+# AI Translated
 msgctxt "Design"
 msgid "Set variable"
-msgstr ""
+msgstr "Definir variável"
 
+# AI Translated
 msgctxt "Design"
 msgid "Feature set expression"
-msgstr ""
+msgstr "Definir expressão do recurso"
 
+# AI Translated
 msgctxt "Design"
 msgid "Feature move"
-msgstr ""
+msgstr "Mover recurso"
 
+# AI Translated
 msgctxt "Design"
 msgid "Feature suppress"
-msgstr ""
+msgstr "Suprimir recurso"
 
+# AI Translated
 msgctxt "Design"
 msgid "Feature rename"
-msgstr ""
+msgstr "Renomear recurso"
 
+# AI Translated
 msgctxt "Design"
 msgid "Body set"
-msgstr ""
+msgstr "Definir corpo"
 
+# AI Translated
 msgctxt "Design"
 msgid "Commit to plate"
-msgstr ""
+msgstr "Enviar para a placa"
 
+# AI Translated
 msgctxt "Design"
 msgid "New design"
-msgstr ""
+msgstr "Novo design"
 
+# AI Translated
 msgctxt "Design"
 msgid "Export step"
-msgstr ""
+msgstr "Exportar STEP"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch finish"
-msgstr ""
+msgstr "Concluir esboço"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch cancel"
-msgstr ""
+msgstr "Cancelar esboço"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch edit"
-msgstr ""
+msgstr "Editar esboço"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch draw"
-msgstr ""
+msgstr "Desenhar no esboço"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch select"
-msgstr ""
+msgstr "Selecionar no esboço"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch repair"
-msgstr ""
+msgstr "Reparar esboço"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch set value"
-msgstr ""
+msgstr "Definir valor do esboço"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch transform"
-msgstr ""
+msgstr "Transformar esboço"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch pattern"
-msgstr ""
+msgstr "Padrão de esboço"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch delete constraint"
-msgstr ""
+msgstr "Excluir restrição do esboço"
 
+# AI Translated
 msgctxt "Design"
 msgid "Align types"
-msgstr ""
+msgstr "Tipos de alinhamento"
 
+# AI Translated
 msgctxt "Design"
 msgid "Select geometry"
-msgstr ""
+msgstr "Selecionar geometria"
 
+# AI Translated
 msgctxt "Design"
 msgid "Confirm tool"
-msgstr ""
+msgstr "Confirmar ferramenta"
 
+# AI Translated
 msgctxt "Design"
 msgid "Cancel tool"
-msgstr ""
+msgstr "Cancelar ferramenta"
 
+# AI Translated
 msgctxt "Design"
 msgid "Place body"
-msgstr ""
+msgstr "Posicionar corpo"
 
 # AI Translated
 msgid "Type the text to insert"
@@ -34503,8 +34786,9 @@ msgstr "precisa de uma face cilíndrica nos dois lados — o conector %1% está 
 msgid "needs a cylindrical face at both ends — connector %1% is on a curved face"
 msgstr "precisa de uma face cilíndrica nos dois lados — o conector %1% está em uma face curva"
 
+# AI Translated
 msgid "A picked face or edge is no longer on the model — pick it again"
-msgstr ""
+msgstr "Uma face ou aresta escolhida não está mais no modelo — escolha-a novamente"
 
 # AI Translated
 msgid "An angled plane needs an edge to tilt about — pick Edge A"
@@ -35198,8 +35482,9 @@ msgstr "Recomendações do Modo Padrão"
 msgid "Target Color"
 msgstr "Cor Alvo"
 
+# AI Translated
 msgid "Matching Color"
-msgstr ""
+msgstr "Cor correspondente"
 
 # AI Translated
 msgid "Select Color Decomposition"
@@ -35307,12 +35592,14 @@ msgstr "Final do degradê"
 msgid "Gradient color"
 msgstr "Cor em degradê"
 
+# AI Translated
 #. TRN: Co-extruded filament has two or more solid colors side by side along its length (e.g. dual color silk).
 msgid "Add co-extruded color"
-msgstr ""
+msgstr "Adicionar cor coextrudada"
 
+# AI Translated
 msgid "Co-extruded color"
-msgstr ""
+msgstr "Cor coextrudada"
 
 msgid "Add color"
 msgstr "Adicionar cor"
@@ -38360,15 +38647,17 @@ msgstr "Clique para editar a proporção"
 msgid "Effect Preview"
 msgstr "Pré-visualização do Efeito"
 
+# AI Translated
 msgid "Mixed Materials"
-msgstr ""
+msgstr "Materiais mistos"
 
 # AI Translated
 msgid "Remove the third material"
 msgstr "Remover o terceiro material"
 
+# AI Translated
 msgid "Add material"
-msgstr ""
+msgstr "Adicionar material"
 
 msgid "Gradient Effect"
 msgstr "Efeito de Degradê"
@@ -38377,8 +38666,9 @@ msgstr "Efeito de Degradê"
 msgid "Enable per-part gradient effect"
 msgstr "Ativar efeito de degradê por peça"
 
+# AI Translated
 msgid "Recommendations"
-msgstr ""
+msgstr "Recomendações"
 
 # AI Translated
 msgid "-- Select --"
@@ -38868,44 +39158,56 @@ msgctxt "Permission category"
 msgid "Events"
 msgstr "Eventos"
 
+# AI Translated
 msgid "Enter an absolute path on this computer. Add /* at the end to include the folder and everything below it; no other wildcard is accepted. A read/write grant can create files through open(), but does not cover create or delete events such as os.mkdir and os.remove."
-msgstr ""
+msgstr "Digite um caminho absoluto neste computador. Adicione /* no final para incluir a pasta e tudo abaixo dela; nenhum outro curinga é aceito. Uma permissão de leitura/gravação pode criar arquivos por meio de open(), mas não abrange eventos de criação ou exclusão, como os.mkdir e os.remove."
 
+# AI Translated
 msgctxt "Permission access"
 msgid "Create"
-msgstr ""
+msgstr "Criação"
 
+# AI Translated
 msgctxt "Permission access"
 msgid "Delete"
-msgstr ""
+msgstr "Exclusão"
 
+# AI Translated
 msgid "File system: Create"
-msgstr ""
+msgstr "Sistema de arquivos: Criação"
 
+# AI Translated
 msgid "File system: Delete"
-msgstr ""
+msgstr "Sistema de arquivos: Exclusão"
 
+# AI Translated
 msgid "Choose none, selected folders, or all folders. Enter an absolute folder path to allow operations directly inside it, or add /* to include all nested folders. No other wildcard is accepted. Delete access allows deleting files and folders inside the granted scope; deleting the granted folder itself requires access to its parent. Some folders are allowed automatically, while protected paths remain blocked. Other operations may require approval. A background operation needing approval is denied first; after approval, a retry may succeed."
-msgstr ""
+msgstr "Escolha nenhuma, as pastas selecionadas ou todas as pastas. Digite um caminho de pasta absoluto para permitir operações diretamente dentro dela, ou adicione /* para incluir todas as subpastas. Nenhum outro curinga é aceito. O acesso de exclusão permite excluir arquivos e pastas dentro do escopo concedido; excluir a própria pasta concedida exige acesso à pasta superior. Algumas pastas são permitidas automaticamente, enquanto caminhos protegidos continuam bloqueados. Outras operações podem exigir aprovação. Uma operação em segundo plano que precisa de aprovação é negada primeiro; após a aprovação, uma nova tentativa pode funcionar."
 
+# AI Translated
 msgctxt "Permission access"
 msgid "None"
-msgstr ""
+msgstr "Nenhuma"
 
+# AI Translated
 msgid "Selected folders"
-msgstr ""
+msgstr "Pastas selecionadas"
 
+# AI Translated
 msgid "All folders"
-msgstr ""
+msgstr "Todas as pastas"
 
+# AI Translated
 msgid "Absolute folder path"
-msgstr ""
+msgstr "Caminho de pasta absoluto"
 
+# AI Translated
 msgid "Add a folder to save selected-folder access. No selected folders are saved until you add one."
-msgstr ""
+msgstr "Adicione uma pasta para salvar o acesso às pastas selecionadas. Nenhuma pasta selecionada é salva até que você adicione uma."
 
+# AI Translated
 msgid "The wildcard is ignored when combined with folder paths. Remove it or choose all folders."
-msgstr ""
+msgstr "O curinga é ignorado quando combinado com caminhos de pasta. Remova-o ou escolha todas as pastas."
 
 # AI Translated
 msgid "C:\\path\\to\\directory\\*"
@@ -38919,11 +39221,13 @@ msgstr "/path/to/directory/*"
 msgid "Enter a full http:// or https:// URL; only its scheme and host are saved, so the grant covers every port, path, and query on that host. A network socket grant also accepts a bare host name or IP address, with or without a port, and covers every port on that host. Other schemes are not accepted. Grants in either list are checked for HTTP and socket access."
 msgstr "Insira uma URL completa http:// ou https://; apenas o esquema e o host são salvos, portanto a permissão abrange todas as portas, caminhos e consultas desse host. Uma permissão de socket de rede também aceita um nome de host ou endereço IP isolado, com ou sem porta, e abrange todas as portas desse host. Outros esquemas não são aceitos. As permissões de qualquer uma das listas são verificadas para acesso HTTP e de socket."
 
+# AI Translated
 msgid "Executable grants cover all arguments. CommandLine: entries cover only the exact command line."
-msgstr ""
+msgstr "As permissões de executável abrangem todos os argumentos. As entradas CommandLine: abrangem apenas a linha de comando exata."
 
+# AI Translated
 msgid "Executable or command name"
-msgstr ""
+msgstr "Nome do executável ou do comando"
 
 # AI Translated
 msgid "Allow this plugin to create threads."
@@ -38933,8 +39237,10 @@ msgstr "Permitir que este plugin crie threads."
 msgid "OrcaSlicer tools"
 msgstr "APslicer tools"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Allow this plugin to call OrcaSlicer's tools, as AI agents do: change your project, presets and files, run post-processing scripts, and answer dialogs, permission requests included."
-msgstr "Allow this plugin to call APslicer's tools, as AI agents do: change your project, presets and files, run post-processing scripts, and answer dialogs, permission requests included."
+msgstr "Permitir que este plugin chame as ferramentas do APslicer, como fazem os agentes de IA: alterar seu projeto, predefinições e arquivos, executar scripts de pós-processamento e responder a caixas de diálogo, incluindo solicitações de permissão."
 
 # AI Translated
 msgid "Enter a category and event separated by a colon, such as Socket:socket.__new__."
@@ -39044,20 +39350,23 @@ msgstr "Adicionar"
 msgid "Add value to %s"
 msgstr "Adicionar valor a %s"
 
+# AI Translated
 #. TRN %s is the original permission value that was removed outside this dialog.
 #, c-format, boost-format
 msgid "The original value is no longer granted: %s. Add the edited value or discard it."
-msgstr ""
+msgstr "O valor original não é mais permitido: %s. Adicione o valor editado ou descarte-o."
 
+# AI Translated
 #. TRN %s is the original permission value before the user's unsaved edit.
 #, c-format, boost-format
 msgid "Unsaved edit of: %s"
-msgstr ""
+msgstr "Edição não salva de: %s"
 
+# AI Translated
 #. TRN %s is the original permission value whose unsaved edit will be discarded.
 #, c-format, boost-format
 msgid "Discard edit of %s"
-msgstr ""
+msgstr "Descartar a edição de %s"
 
 # AI Translated
 msgctxt "Permission value"
@@ -39178,6 +39487,8 @@ msgstr "Plugins Ausentes"
 msgid "Refreshing plugins data"
 msgstr "Atualizando dados dos plugins"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #, c-format, boost-format
 msgid ""
 "Enable full access for \"%s\"?\n"
@@ -39186,29 +39497,37 @@ msgid ""
 "\n"
 "Only enable this for a plugin you trust."
 msgstr ""
-"Enable full access for \"%s\"?\n"
+"Ativar o acesso total para \"%s\"?\n"
 "\n"
-"Full access turns off permission auditing for this plugin: its file system, network, process, thread, event and APslicer tools permissions are no longer checked. The plugin can read and write most files your user account can access, including startup scripts, SSH keys and a writable APslicer installation. Modifying startup or application files can let code run outside these checks. Direct Python access to APslicer's configuration, secret, certificate and install-state paths stays blocked, but subprocesses are not restricted. Full access is not a sandbox.\n"
+"O acesso total desativa a auditoria de permissões deste plugin: suas permissões de sistema de arquivos, rede, processos, threads, eventos e ferramentas do APslicer deixam de ser verificadas. O plugin pode ler e gravar a maioria dos arquivos que sua conta de usuário acessa, incluindo scripts de inicialização, chaves SSH e uma instalação do APslicer com permissão de escrita. Modificar arquivos de inicialização ou do aplicativo pode permitir que código seja executado fora dessas verificações. O acesso direto do Python aos caminhos de configuração, segredos, certificados e estado de instalação do APslicer continua bloqueado, mas os subprocessos não são restritos. O acesso total não é uma sandbox.\n"
 "\n"
-"Only enable this for a plugin you trust."
+"Ative isto apenas para um plugin em que você confia."
 
 # AI Translated
 msgid "Invalid permission save request."
 msgstr "Solicitação inválida para salvar permissões."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Allow \"%s\" to delete entries in all folders?\n"
 "\n"
 "This includes deleting existing files and folders accessible to your account. Protected paths remain blocked. Only allow this for a plugin you trust."
 msgstr ""
+"Permitir que \"%s\" exclua itens em todas as pastas?\n"
+"\n"
+"Isso inclui excluir arquivos e pastas existentes acessíveis à sua conta. Os caminhos protegidos continuam bloqueados. Permita isso apenas para um plugin em que você confia."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Allow \"%s\" to create entries in all folders?\n"
 "\n"
 "This includes creating files and folders accessible to your account. Protected paths remain blocked. Only allow this for a plugin you trust."
 msgstr ""
+"Permitir que \"%s\" crie itens em todas as pastas?\n"
+"\n"
+"Isso inclui criar arquivos e pastas acessíveis à sua conta. Os caminhos protegidos continuam bloqueados. Permita isso apenas para um plugin em que você confia."
 
 # AI Translated
 msgid "Failed to save permissions."
@@ -39219,19 +39538,27 @@ msgstr "Falha ao salvar as permissões."
 msgid "Cannot save \"%1%\": %2%"
 msgstr "Não é possível salvar \"%1%\": %2%"
 
+# AI Translated
 #, boost-format
 msgid ""
 "Allow \"%1%\" to delete entries throughout \"%2%\"?\n"
 "\n"
 "This covers the entire filesystem, drive, or network share named by this path, including existing files and folders in nested folders. Protected paths remain blocked. Only allow this for a plugin you trust."
 msgstr ""
+"Permitir que \"%1%\" exclua itens em todo \"%2%\"?\n"
+"\n"
+"Isso abrange todo o sistema de arquivos, unidade ou compartilhamento de rede indicado por este caminho, incluindo arquivos e pastas existentes nas subpastas. Os caminhos protegidos continuam bloqueados. Permita isso apenas para um plugin em que você confia."
 
+# AI Translated
 #, boost-format
 msgid ""
 "Allow \"%1%\" to create entries throughout \"%2%\"?\n"
 "\n"
 "This covers the entire filesystem, drive, or network share named by this path, including nested folders. Protected paths remain blocked. Only allow this for a plugin you trust."
 msgstr ""
+"Permitir que \"%1%\" crie itens em todo \"%2%\"?\n"
+"\n"
+"Isso abrange todo o sistema de arquivos, unidade ou compartilhamento de rede indicado por este caminho, incluindo as subpastas. Os caminhos protegidos continuam bloqueados. Permita isso apenas para um plugin em que você confia."
 
 # AI Translated
 #, c-format, boost-format
@@ -39381,20 +39708,25 @@ msgstr "Conexão da Impressora"
 msgid "Please set up your printer connection to view the device."
 msgstr "Configure a conexão da sua impressora para visualizar o dispositivo."
 
+# AI Translated
 msgid "In the Prepare tab, click the Wi-Fi icon next to your printer."
-msgstr ""
+msgstr "Na aba Preparar, clique no ícone de Wi-Fi ao lado da sua impressora."
 
+# AI Translated
 msgid "Enter the printer's IP address: Wi-Fi, cable (RJ45), or both. APslicer uses whichever answers."
-msgstr ""
+msgstr "Digite o endereço IP da impressora: Wi-Fi, cabo (RJ45) ou ambos. O APslicer usa o que responder."
 
+# AI Translated
 msgid "The IP address is shown on the printer's screen, in its network or Wi-Fi settings."
-msgstr ""
+msgstr "O endereço IP aparece na tela da impressora, nas configurações de rede ou de Wi-Fi."
 
+# AI Translated
 msgid "Click OK: this Device tab then shows your printer."
-msgstr ""
+msgstr "Clique em OK: esta aba Dispositivo então mostrará sua impressora."
 
+# AI Translated
 msgid "A printer that has just been switched on can take up to a minute to answer: wait a little, then click Refresh."
-msgstr ""
+msgstr "Uma impressora que acabou de ser ligada pode levar até um minuto para responder: aguarde um pouco e clique em Atualizar."
 
 msgid "No model information"
 msgstr "Sem informação do modelo"
@@ -39667,67 +39999,83 @@ msgstr "Não foi possível ler o arquivo de textura."
 msgid "Projection frame - drag over the model, then Apply"
 msgstr "Moldura de projeção - arraste sobre o modelo e clique em Aplicar"
 
+# AI Translated
 msgid "Separator"
-msgstr ""
+msgstr "Separador"
 
+# AI Translated
 msgid "Auto orient"
-msgstr ""
+msgstr "Orientação automática"
 
+# AI Translated
 msgid "Group name"
-msgstr ""
+msgstr "Nome do grupo"
 
+# AI Translated
 msgid "Customize Toolbar"
-msgstr ""
+msgstr "Personalizar barra de ferramentas"
 
+# AI Translated
 msgid "Uncheck an icon to hide it. Select a row and move it to change the order."
-msgstr ""
+msgstr "Desmarque um ícone para ocultá-lo. Selecione uma linha e mova-a para mudar a ordem."
 
+# AI Translated
 msgid "Object tools"
-msgstr ""
+msgstr "Ferramentas de objeto"
 
+# AI Translated
 msgid "Reset to default"
-msgstr ""
+msgstr "Redefinir para o padrão"
 
+# AI Translated
 msgctxt "Move a row"
 msgid "Up"
-msgstr ""
+msgstr "Para cima"
 
+# AI Translated
 msgctxt "Move a row"
 msgid "Down"
-msgstr ""
+msgstr "Para baixo"
 
+# AI Translated
 msgctxt "Verb"
 msgid "Group"
-msgstr ""
+msgstr "Agrupar"
 
+# AI Translated
 msgid "Ungroup"
-msgstr ""
+msgstr "Desagrupar"
 
+# AI Translated
 #. TRN Tooltip of the Move up button in the Customize Toolbar dialog. %1% is a key chord such as "Alt+Arrow Up".
 #. TRN Tooltip of a row's arrow in the Customize Toolbar dialog. %1% is a key chord such as "Alt+Arrow Up".
 #, boost-format
 msgid "Move up (%1%)"
-msgstr ""
+msgstr "Mover para cima (%1%)"
 
+# AI Translated
 #. TRN Tooltip of the Move down button in the Customize Toolbar dialog. %1% is a key chord such as "Alt+Arrow Down".
 #. TRN Tooltip of a row's arrow in the Customize Toolbar dialog. %1% is a key chord such as "Alt+Arrow Down".
 #, boost-format
 msgid "Move down (%1%)"
-msgstr ""
+msgstr "Mover para baixo (%1%)"
 
+# AI Translated
 #. TRN Tooltip of the "Group" button. %1% and %2% are key names such as "Ctrl" and "Shift".
 #, boost-format
 msgid "%1%+click or %2%+click icons of one list to select several, then group them under one toolbar button."
-msgstr ""
+msgstr "%1%+clique ou %2%+clique em ícones de uma mesma lista para selecionar vários e agrupá-los em um único botão da barra de ferramentas."
 
+# AI Translated
 #. TRN Default name of a new toolbar group in the Customize Toolbar dialog. %1% is a number.
 #, boost-format
 msgid "Group %1%"
-msgstr ""
+msgstr "Grupo %1%"
 
+# AI Translated
 #. TRN Shown next to a toolbar icon the current printer or selection leaves off the toolbar.
 msgid "(not on the toolbar right now)"
-msgstr ""
+msgstr "(não está na barra de ferramentas agora)"
 
 # AI Translated
 msgid "Moving island  |  release to drop, Esc to cancel"
@@ -40114,19 +40462,27 @@ msgstr "Não mostrar esta dica novamente"
 msgid "Tip: You can review and change this plugin's saved permissions in the Plugins dialog, on the Permissions tab."
 msgstr "Dica: Você pode revisar e alterar as permissões salvas deste plugin na caixa de diálogo de Plugins, na aba Permissões."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to create files anywhere on this computer.\n"
 "\n"
 "Paths the host denies stay blocked."
 msgstr ""
+"O plugin \"%s\" está solicitando criar arquivos em qualquer lugar deste computador.\n"
+"\n"
+"Os caminhos que o host nega continuam bloqueados."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to delete files anywhere on this computer.\n"
 "\n"
 "Paths the host denies stay blocked."
 msgstr ""
+"O plugin \"%s\" está solicitando excluir arquivos em qualquer lugar deste computador.\n"
+"\n"
+"Os caminhos que o host nega continuam bloqueados."
 
 # AI Translated
 #, c-format, boost-format
@@ -40139,6 +40495,7 @@ msgstr ""
 "\n"
 "Esta operação não expõe um alvo que o hook de auditoria possa exibir."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to create files in the following folder:\n"
@@ -40151,8 +40508,17 @@ msgid_plural ""
 "\n"
 "Approval covers creating entries directly inside each listed folder. Only targets ending in /* or \\* also include their folder's subfolders, at any depth. Exact folder targets cover the entries directly inside that folder only. A target that is a filesystem, drive, or network share root, such as /*, C:\\*, or \\\\server\\share\\*, covers that entire filesystem, drive, or network share."
 msgstr[0] ""
+"O plugin \"%s\" está solicitando criar arquivos na seguinte pasta:\n"
+"%s\n"
+"\n"
+"A aprovação abrange a criação de itens diretamente dentro da pasta listada. Somente um alvo que termine em /* ou \\* inclui também as subpastas dessa pasta, em qualquer profundidade. Um alvo de pasta exato abrange apenas os itens diretamente dentro dessa pasta. Um alvo que seja a raiz de um sistema de arquivos, unidade ou compartilhamento de rede, como /*, C:\\*, ou \\\\server\\share\\*, abrange todo esse sistema de arquivos, unidade ou compartilhamento de rede."
 msgstr[1] ""
+"O plugin \"%s\" está solicitando criar arquivos nas seguintes pastas:\n"
+"%s\n"
+"\n"
+"A aprovação abrange a criação de itens diretamente dentro de cada pasta listada. Somente alvos que terminem em /* ou \\* incluem também as subpastas da sua pasta, em qualquer profundidade. Alvos de pasta exatos abrangem apenas os itens diretamente dentro dessa pasta. Um alvo que seja a raiz de um sistema de arquivos, unidade ou compartilhamento de rede, como /*, C:\\*, ou \\\\server\\share\\*, abrange todo esse sistema de arquivos, unidade ou compartilhamento de rede."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to delete files in the following folder:\n"
@@ -40165,8 +40531,17 @@ msgid_plural ""
 "\n"
 "Approval covers deleting entries directly inside each listed folder. Only targets ending in /* or \\* also include their folder's subfolders, at any depth. Exact folder targets cover the entries directly inside that folder only. A target that is a filesystem, drive, or network share root, such as /*, C:\\*, or \\\\server\\share\\*, covers that entire filesystem, drive, or network share."
 msgstr[0] ""
+"O plugin \"%s\" está solicitando excluir arquivos na seguinte pasta:\n"
+"%s\n"
+"\n"
+"A aprovação abrange a exclusão de itens diretamente dentro da pasta listada. Somente um alvo que termine em /* ou \\* inclui também as subpastas dessa pasta, em qualquer profundidade. Um alvo de pasta exato abrange apenas os itens diretamente dentro dessa pasta. Um alvo que seja a raiz de um sistema de arquivos, unidade ou compartilhamento de rede, como /*, C:\\*, ou \\\\server\\share\\*, abrange todo esse sistema de arquivos, unidade ou compartilhamento de rede."
 msgstr[1] ""
+"O plugin \"%s\" está solicitando excluir arquivos nas seguintes pastas:\n"
+"%s\n"
+"\n"
+"A aprovação abrange a exclusão de itens diretamente dentro de cada pasta listada. Somente alvos que terminem em /* ou \\* incluem também as subpastas da sua pasta, em qualquer profundidade. Alvos de pasta exatos abrangem apenas os itens diretamente dentro dessa pasta. Um alvo que seja a raiz de um sistema de arquivos, unidade ou compartilhamento de rede, como /*, C:\\*, ou \\\\server\\share\\*, abrange todo esse sistema de arquivos, unidade ou compartilhamento de rede."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to create files in the following folder:\n"
@@ -40179,8 +40554,17 @@ msgid_plural ""
 "\n"
 "Approval covers creating entries directly inside each listed folder. Only targets ending in /* or \\* also include their folder's subfolders, at any depth. Exact folder targets cover the entries directly inside that folder only."
 msgstr[0] ""
+"O plugin \"%s\" está solicitando criar arquivos na seguinte pasta:\n"
+"%s\n"
+"\n"
+"A aprovação abrange a criação de itens diretamente dentro da pasta listada. Somente um alvo que termine em /* ou \\* inclui também as subpastas dessa pasta, em qualquer profundidade. Um alvo de pasta exato abrange apenas os itens diretamente dentro dessa pasta."
 msgstr[1] ""
+"O plugin \"%s\" está solicitando criar arquivos nas seguintes pastas:\n"
+"%s\n"
+"\n"
+"A aprovação abrange a criação de itens diretamente dentro de cada pasta listada. Somente alvos que terminem em /* ou \\* incluem também as subpastas da sua pasta, em qualquer profundidade. Alvos de pasta exatos abrangem apenas os itens diretamente dentro dessa pasta."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to delete files in the following folder:\n"
@@ -40193,7 +40577,15 @@ msgid_plural ""
 "\n"
 "Approval covers deleting entries directly inside each listed folder. Only targets ending in /* or \\* also include their folder's subfolders, at any depth. Exact folder targets cover the entries directly inside that folder only."
 msgstr[0] ""
+"O plugin \"%s\" está solicitando excluir arquivos na seguinte pasta:\n"
+"%s\n"
+"\n"
+"A aprovação abrange a exclusão de itens diretamente dentro da pasta listada. Somente um alvo que termine em /* ou \\* inclui também as subpastas dessa pasta, em qualquer profundidade. Um alvo de pasta exato abrange apenas os itens diretamente dentro dessa pasta."
 msgstr[1] ""
+"O plugin \"%s\" está solicitando excluir arquivos nas seguintes pastas:\n"
+"%s\n"
+"\n"
+"A aprovação abrange a exclusão de itens diretamente dentro de cada pasta listada. Somente alvos que terminem em /* ou \\* incluem também as subpastas da sua pasta, em qualquer profundidade. Alvos de pasta exatos abrangem apenas os itens diretamente dentro dessa pasta."
 
 # AI Translated
 #, c-format, boost-format
@@ -40225,6 +40617,7 @@ msgstr[1] ""
 "O plugin \"%s\" está solicitando a leitura/gravação dos seguintes arquivos:\n"
 "%s"
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to create files in the following folder:\n"
@@ -40237,8 +40630,17 @@ msgid_plural ""
 "\n"
 "Approval covers creating entries directly inside each listed folder. It does not cover their subfolders."
 msgstr[0] ""
+"O plugin \"%s\" está solicitando criar arquivos na seguinte pasta:\n"
+"%s\n"
+"\n"
+"A aprovação abrange a criação de itens diretamente dentro da pasta listada. Ela não abrange as subpastas dela."
 msgstr[1] ""
+"O plugin \"%s\" está solicitando criar arquivos nas seguintes pastas:\n"
+"%s\n"
+"\n"
+"A aprovação abrange a criação de itens diretamente dentro de cada pasta listada. Ela não abrange as subpastas delas."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to delete files in the following folder:\n"
@@ -40251,7 +40653,15 @@ msgid_plural ""
 "\n"
 "Approval covers deleting entries directly inside each listed folder. It does not cover their subfolders."
 msgstr[0] ""
+"O plugin \"%s\" está solicitando excluir arquivos na seguinte pasta:\n"
+"%s\n"
+"\n"
+"A aprovação abrange a exclusão de itens diretamente dentro da pasta listada. Ela não abrange as subpastas dela."
 msgstr[1] ""
+"O plugin \"%s\" está solicitando excluir arquivos nas seguintes pastas:\n"
+"%s\n"
+"\n"
+"A aprovação abrange a exclusão de itens diretamente dentro de cada pasta listada. Ela não abrange as subpastas delas."
 
 # AI Translated
 #, c-format, boost-format
@@ -40279,6 +40689,7 @@ msgstr ""
 "\n"
 "A aprovação abrange as conexões de rede diretas aos hosts listados. Ela não restringe portas."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to run the following exact command line:\n"
@@ -40291,8 +40702,17 @@ msgid_plural ""
 "\n"
 "Approval is saved for each exact command line, including its arguments, and covers only that line. A different command line, including different arguments, asks again. The full command lines are shown and saved, so they may contain sensitive values."
 msgstr[0] ""
+"O plugin \"%s\" está solicitando executar a seguinte linha de comando exata:\n"
+"%s\n"
+"\n"
+"A aprovação é salva para esta linha de comando exata, incluindo seus argumentos, e abrange apenas ela. Uma linha de comando diferente, inclusive com argumentos diferentes, pergunta novamente. A linha de comando completa é mostrada e salva, então pode conter valores sensíveis."
 msgstr[1] ""
+"O plugin \"%s\" está solicitando executar as seguintes linhas de comando exatas:\n"
+"%s\n"
+"\n"
+"A aprovação é salva para cada linha de comando exata, incluindo seus argumentos, e abrange apenas essa linha. Uma linha de comando diferente, inclusive com argumentos diferentes, pergunta novamente. As linhas de comando completas são mostradas e salvas, então podem conter valores sensíveis."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to run the following commands:\n"
@@ -40305,8 +40725,17 @@ msgid_plural ""
 "\n"
 "Approval covers the listed executables with any arguments. Each listed exact command line is saved with its arguments and covers only that command line. Exact command lines are shown and saved in full, so they may contain sensitive values. Approving a shell allows it to run any command."
 msgstr[0] ""
+"O plugin \"%s\" está solicitando executar os seguintes comandos:\n"
+"%s\n"
+"\n"
+"A aprovação abrange os executáveis listados com quaisquer argumentos. Uma linha de comando exata listada é salva com seus argumentos e abrange apenas essa linha de comando. As linhas de comando exatas são mostradas e salvas por completo, então podem conter valores sensíveis. Aprovar um shell permite que ele execute qualquer comando."
 msgstr[1] ""
+"O plugin \"%s\" está solicitando executar os seguintes comandos:\n"
+"%s\n"
+"\n"
+"A aprovação abrange os executáveis listados com quaisquer argumentos. Cada linha de comando exata listada é salva com seus argumentos e abrange apenas essa linha de comando. As linhas de comando exatas são mostradas e salvas por completo, então podem conter valores sensíveis. Aprovar um shell permite que ele execute qualquer comando."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to run the following command:\n"
@@ -40319,13 +40748,23 @@ msgid_plural ""
 "\n"
 "Approval covers any arguments. Approving a shell allows it to run any command."
 msgstr[0] ""
+"O plugin \"%s\" está solicitando executar o seguinte comando:\n"
+"%s\n"
+"\n"
+"A aprovação abrange quaisquer argumentos. Aprovar um shell permite que ele execute qualquer comando."
 msgstr[1] ""
+"O plugin \"%s\" está solicitando executar os seguintes comandos:\n"
+"%s\n"
+"\n"
+"A aprovação abrange quaisquer argumentos. Aprovar um shell permite que ele execute qualquer comando."
 
 # AI Translated
 #, c-format, boost-format
 msgid "Plugin \"%s\" is requesting permission to create a thread."
 msgstr "O plugin \"%s\" está solicitando permissão para criar uma thread."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #. TRN %s is the plugin's name. "OrcaSlicer's tools" are the commands AI agents call (MCP tools).
 #, c-format, boost-format
 msgid ""
@@ -40333,10 +40772,11 @@ msgid ""
 "\n"
 "Allow it only for a plugin you trust."
 msgstr ""
-"Plugin \"%s\" asks to call APslicer's tools, as AI agents do. With them it can change your project, presets and files, run post-processing scripts and other programs, work in APslicer's window while you use it, and answer dialogs, permission requests included, so it can also give itself any other permission.\n"
+"O plugin \"%s\" pede para chamar as ferramentas do APslicer, como fazem os agentes de IA. Com elas, ele pode alterar seu projeto, predefinições e arquivos, executar scripts de pós-processamento e outros programas, trabalhar na janela do APslicer enquanto você a usa e responder a caixas de diálogo, incluindo solicitações de permissão, de modo que também pode conceder a si mesmo qualquer outra permissão.\n"
 "\n"
-"Allow it only for a plugin you trust."
+"Permita isso apenas para um plugin em que você confia."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to replace the running application with:\n"
@@ -40344,12 +40784,17 @@ msgid ""
 "\n"
 "Approval covers any arguments. Approving a shell allows it to run any command."
 msgstr ""
+"O plugin \"%s\" está solicitando substituir o aplicativo em execução por:\n"
+"%s\n"
+"\n"
+"A aprovação abrange quaisquer argumentos. Aprovar um shell permite que ele execute qualquer comando."
 
 # AI Translated
 #, c-format, boost-format
 msgid "Plugin \"%s\" is requesting permission for the Python audit event \"%s\"."
 msgstr "O plugin \"%s\" está solicitando permissão para o evento de auditoria do Python \"%s\"."
 
+# AI Translated
 #. TRN %1% is the path the plugin tried to create or delete; %2% is the folder saved as a
 #. grant if the user approves.
 #, boost-format
@@ -40357,7 +40802,10 @@ msgid ""
 "Target: %1%\n"
 "Saved folder: %2%"
 msgstr ""
+"Alvo: %1%\n"
+"Pasta salva: %2%"
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to create the following entry:\n"
@@ -40370,8 +40818,17 @@ msgid_plural ""
 "\n"
 "If you approve, the folder shown with each target is saved as a grant for future operations. Each grant covers creating entries directly inside its folder. It does not cover the subfolders inside that folder."
 msgstr[0] ""
+"O plugin \"%1%\" está solicitando criar o seguinte item:\n"
+"%2%\n"
+"\n"
+"Se você aprovar, a pasta mostrada com este alvo será salva como permissão para operações futuras. A permissão abrange a criação de itens diretamente dentro dessa pasta. Ela não abrange as subpastas dessa pasta."
 msgstr[1] ""
+"O plugin \"%1%\" está solicitando criar os seguintes itens:\n"
+"%2%\n"
+"\n"
+"Se você aprovar, a pasta mostrada com cada alvo será salva como permissão para operações futuras. Cada permissão abrange a criação de itens diretamente dentro da sua pasta. Ela não abrange as subpastas dessa pasta."
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to delete the following entry:\n"
@@ -40384,7 +40841,15 @@ msgid_plural ""
 "\n"
 "If you approve, the folder shown with each target is saved as a grant for future operations. Each grant covers deleting entries directly inside its folder. It does not cover the subfolders inside that folder."
 msgstr[0] ""
+"O plugin \"%1%\" está solicitando excluir o seguinte item:\n"
+"%2%\n"
+"\n"
+"Se você aprovar, a pasta mostrada com este alvo será salva como permissão para operações futuras. A permissão abrange a exclusão de itens diretamente dentro dessa pasta. Ela não abrange as subpastas dessa pasta."
 msgstr[1] ""
+"O plugin \"%1%\" está solicitando excluir os seguintes itens:\n"
+"%2%\n"
+"\n"
+"Se você aprovar, a pasta mostrada com cada alvo será salva como permissão para operações futuras. Cada permissão abrange a exclusão de itens diretamente dentro da sua pasta. Ela não abrange as subpastas dessa pasta."
 
 # AI Translated
 msgid "Plugin permission request"
@@ -40394,6 +40859,7 @@ msgstr "Solicitação de permissão do plugin"
 msgid "Plugin permissions"
 msgstr "Permissões do plugin"
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to recursively delete the following folder:\n"
@@ -40401,7 +40867,12 @@ msgid ""
 "\n"
 "This target is a filesystem, drive, or network share root. Approval covers that entire filesystem, drive, or network share, and applies to the next matching attempt within one minute after you approve. The current attempt has already been denied. It is not saved as a permission and cannot be reused for another operation. Protected paths stay blocked."
 msgstr ""
+"O plugin \"%1%\" está solicitando excluir recursivamente a seguinte pasta:\n"
+"%2%\n"
+"\n"
+"Este alvo é a raiz de um sistema de arquivos, unidade ou compartilhamento de rede. A aprovação abrange todo esse sistema de arquivos, unidade ou compartilhamento de rede e se aplica à próxima tentativa correspondente no minuto seguinte à sua aprovação. A tentativa atual já foi negada. Ela não é salva como permissão e não pode ser reutilizada para outra operação. Os caminhos protegidos continuam bloqueados."
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to recursively delete the following folder:\n"
@@ -40409,7 +40880,12 @@ msgid ""
 "\n"
 "This target is a filesystem, drive, or network share root. Approval covers that entire filesystem, drive, or network share while this operation runs. It is not saved as a permission and cannot be reused for another operation. Protected paths stay blocked."
 msgstr ""
+"O plugin \"%1%\" está solicitando excluir recursivamente a seguinte pasta:\n"
+"%2%\n"
+"\n"
+"Este alvo é a raiz de um sistema de arquivos, unidade ou compartilhamento de rede. A aprovação abrange todo esse sistema de arquivos, unidade ou compartilhamento de rede enquanto esta operação é executada. Ela não é salva como permissão e não pode ser reutilizada para outra operação. Os caminhos protegidos continuam bloqueados."
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to recursively delete the following folder:\n"
@@ -40417,7 +40893,12 @@ msgid ""
 "\n"
 "Approval covers deleting the entries in this folder and everything inside it, and applies to the next matching attempt within one minute after you approve. The current attempt has already been denied. It is not saved as a permission and cannot be reused for another operation. Protected paths stay blocked."
 msgstr ""
+"O plugin \"%1%\" está solicitando excluir recursivamente a seguinte pasta:\n"
+"%2%\n"
+"\n"
+"A aprovação abrange a exclusão dos itens desta pasta e de tudo o que há dentro dela e se aplica à próxima tentativa correspondente no minuto seguinte à sua aprovação. A tentativa atual já foi negada. Ela não é salva como permissão e não pode ser reutilizada para outra operação. Os caminhos protegidos continuam bloqueados."
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to recursively delete the following folder:\n"
@@ -40425,6 +40906,10 @@ msgid ""
 "\n"
 "Approval covers deleting the entries in this folder and everything inside it while this operation runs. It is not saved as a permission and cannot be reused for another operation. Protected paths stay blocked."
 msgstr ""
+"O plugin \"%1%\" está solicitando excluir recursivamente a seguinte pasta:\n"
+"%2%\n"
+"\n"
+"A aprovação abrange a exclusão dos itens desta pasta e de tudo o que há dentro dela enquanto esta operação é executada. Ela não é salva como permissão e não pode ser reutilizada para outra operação. Os caminhos protegidos continuam bloqueados."
 
 # AI Translated
 msgid "The preset stores invalid plugin capability configuration JSON."
@@ -40470,8 +40955,9 @@ msgstr "Pipeline de fatiamento"
 msgid "Resource Texture"
 msgstr "Textura de recurso"
 
+# AI Translated
 msgid "Resource Printer Asset"
-msgstr ""
+msgstr "Recursos de impressora"
 
 # AI Translated
 msgid "The plugin's configuration UI was empty. Showing the default editor."
@@ -40629,20 +41115,25 @@ msgstr "O diretório de textura de recurso está fora da pasta do plugin"
 msgid "Resource texture directory could not be read"
 msgstr "Não foi possível ler o diretório de textura de recurso"
 
+# AI Translated
 msgid "Printer asset directory is not set"
-msgstr ""
+msgstr "O diretório de recursos de impressora não está definido"
 
+# AI Translated
 msgid "Printer asset directory could not be resolved"
-msgstr ""
+msgstr "Não foi possível resolver o diretório de recursos de impressora"
 
+# AI Translated
 msgid "Printer asset path is not a directory"
-msgstr ""
+msgstr "O caminho de recursos de impressora não é um diretório"
 
+# AI Translated
 msgid "Printer asset directory is outside the plugin folder"
-msgstr ""
+msgstr "O diretório de recursos de impressora está fora da pasta do plugin"
 
+# AI Translated
 msgid "Printer asset directory could not be read"
-msgstr ""
+msgstr "Não foi possível ler o diretório de recursos de impressora"
 
 # AI Translated
 #. TRN %1% is the system error message.
@@ -40675,10 +41166,11 @@ msgstr "Interpretador Python não inicializado: %1%"
 msgid "Plugin manifest is invalid: %1%"
 msgstr "O manifesto do plugin é inválido: %1%"
 
+# AI Translated
 #. TRN %1% is the uv/installation error detail.
 #, boost-format
 msgid "Failed to install plugin wheel: %1%"
-msgstr ""
+msgstr "Falha ao instalar o pacote wheel do plugin: %1%"
 
 #, boost-format
 msgid "Failed to install plugin dependencies: %1%"
@@ -40728,12 +41220,15 @@ msgstr "O UUID do plugin da nuvem não é um identificador válido: %1%"
 msgid "Failed to create plugin directory %1%: %2%"
 msgstr "Falha ao criar o diretório do plugin %1%: %2%"
 
+# AI Translated
 #. TRN %1% is the name of a TOML table, %2% an example of the comment block that holds it.
 #, boost-format
 msgid ""
 "The plugin has no name. Its PEP 723 block needs a %1% table with a name, as in:\n"
 "%2%"
 msgstr ""
+"O plugin não tem nome. Seu bloco PEP 723 precisa de uma tabela %1% com um nome, como em:\n"
+"%2%"
 
 #. TRN %1% is a folder path, %2% the system error message.
 #, boost-format
@@ -40765,8 +41260,9 @@ msgstr "Chave de plugin duplicada encontrada: %1%"
 msgid "Plugin load is still in progress"
 msgstr "O carregamento do plugin ainda está em andamento"
 
+# AI Translated
 msgid "Plugin update is in progress."
-msgstr ""
+msgstr "Atualização do plugin em andamento."
 
 #, boost-format
 msgid "Plugin is invalid: %1%"
@@ -40787,8 +41283,9 @@ msgstr "Falha inesperada ao carregar o plugin"
 msgid "Plugin manifest not found: %1%"
 msgstr "Manifesto do plugin não encontrado: %1%"
 
+# AI Translated
 msgid "Plugin discovery is still running"
-msgstr ""
+msgstr "A detecção de plugins ainda está em andamento"
 
 msgid "Failed to fetch plugins from the cloud. See logs for details."
 msgstr "Falha ao buscar os plugins da nuvem. Consulte os logs para mais detalhes."
@@ -40808,36 +41305,43 @@ msgstr "Falha ao baixar o plugin da nuvem."
 msgid "Only cloud plugins can be updated."
 msgstr "Somente plugins da nuvem podem ser atualizados."
 
+# AI Translated
 msgid "A plugin update is already in progress."
-msgstr ""
+msgstr "Uma atualização de plugin já está em andamento."
 
 msgid "No update is available for this plugin."
 msgstr "Nenhuma atualização está disponível para este plugin."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Sign in to OrcaCloud to update this plugin."
-msgstr "Sign in to Cloud to update this plugin."
+msgstr "Entre no Cloud para atualizar este plugin."
 
 # AI Translated
 #, boost-format
 msgid "Failed to read plugin install state: %1%"
 msgstr "Falha ao ler o estado de instalação do plugin: %1%"
 
+# AI Translated
 msgid "The cloud account changed while the plugin was updating. Please try again."
-msgstr ""
+msgstr "A conta na nuvem mudou enquanto o plugin era atualizado. Tente novamente."
 
 msgid "Refusing to delete a plugin outside the known plugin directories."
 msgstr "Recusando excluir um plugin fora dos diretórios de plugins conhecidos."
 
+# AI Translated
 #, boost-format
 msgid "The previous version also failed to reload: %1%"
-msgstr ""
+msgstr "A versão anterior também não pôde ser recarregada: %1%"
 
+# AI Translated
 msgid "The previous plugin files could not be restored."
-msgstr ""
+msgstr "Não foi possível restaurar os arquivos anteriores do plugin."
 
+# AI Translated
 #, boost-format
 msgid "Updated the plugin, but failed to reload it: %1%"
-msgstr ""
+msgstr "O plugin foi atualizado, mas não pôde ser recarregado: %1%"
 
 msgid "Refusing to update a plugin outside the known plugin directories."
 msgstr "Recusando atualizar um plugin fora dos diretórios de plugins conhecidos."
@@ -41215,242 +41719,317 @@ msgstr "Tempo estimado:"
 msgid "Remaining time:"
 msgstr "Tempo restante:"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: English moved to the plural; only the plural inflection changed
 msgid "Suggestions"
-msgstr ""
+msgstr "Sugestões"
 
+# AI Translated
 #. TRN Read by a screen reader for the line numbers beside the code editor.
 msgid "Line numbers. Press Enter to use the fold buttons with the arrow keys, and Escape to leave them."
-msgstr ""
+msgstr "Números de linha. Pressione Enter para usar os botões de recolhimento com as teclas de seta, e Esc para sair deles."
 
+# AI Translated
 msgid "Line numbers"
-msgstr ""
+msgstr "Números de linha"
 
+# AI Translated
 #. TRN Read by a screen reader for the code editor's text.
 msgid "Code. Press Enter to start editing, and Escape to leave the editor."
-msgstr ""
+msgstr "Código. Pressione Enter para começar a editar, e Esc para sair do editor."
 
+# AI Translated
 msgid "Code editor"
-msgstr ""
+msgstr "Editor de código"
 
+# AI Translated
 #. TRN Shown when a person types in the code editor while a script runs.
 msgid "You can edit once the run ends."
-msgstr ""
+msgstr "Você poderá editar quando a execução terminar."
 
+# AI Translated
 #. TRN The two %s are line numbers.
 #, c-format, boost-format
 msgid "Unfold lines %s to %s"
-msgstr ""
+msgstr "Expandir as linhas %s a %s"
 
+# AI Translated
 #. TRN A button beside the code editor's line numbers that shows lines it hid.
 msgctxt "Code editor"
 msgid "Unfold"
-msgstr ""
+msgstr "Expandir"
 
+# AI Translated
 #. TRN %s is a line number.
 #, c-format, boost-format
 msgid "Fold the lines from line %s"
-msgstr ""
+msgstr "Recolher as linhas a partir da linha %s"
 
+# AI Translated
 #. TRN A button beside the code editor's line numbers that hides the lines of a block.
 msgctxt "Code editor"
 msgid "Fold"
-msgstr ""
+msgstr "Recolher"
 
+# AI Translated
 #. TRN The two %s are line numbers.
 #, c-format, boost-format
 msgid "Fold or unfold lines %s to %s"
-msgstr ""
+msgstr "Recolher ou expandir as linhas %s a %s"
 
+# AI Translated
 msgid "Find all"
-msgstr ""
+msgstr "Localizar tudo"
 
+# AI Translated
 msgid "Search for"
-msgstr ""
+msgstr "Buscar"
 
+# AI Translated
 msgid "Replace all"
-msgstr ""
+msgstr "Substituir tudo"
 
+# AI Translated
 #. TRN A button of the code editor's search box that replaces the next match.
 msgctxt "Code editor"
 msgid "Replace"
-msgstr ""
+msgstr "Substituir"
 
+# AI Translated
 msgid "Replace with"
-msgstr ""
+msgstr "Substituir por"
 
+# AI Translated
 #. TRN The code editor's search box: the first %s is the match the cursor is on, the second how many there are.
 #, c-format, boost-format
 msgid "%s of %s"
-msgstr ""
+msgstr "%s de %s"
 
+# AI Translated
 msgid "Search in the selection"
-msgstr ""
+msgstr "Buscar na seleção"
 
+# AI Translated
 msgid "Use a regular expression"
-msgstr ""
+msgstr "Usar uma expressão regular"
 
+# AI Translated
 #. TRN Shows or hides the replace field of the code editor's search box.
 msgid "Show or hide Replace"
-msgstr ""
+msgstr "Mostrar ou ocultar Substituir"
 
+# AI Translated
 msgid "Match whole words"
-msgstr ""
+msgstr "Coincidir palavras inteiras"
 
+# AI Translated
 #. TRN Read by a screen reader as the cursor moves in the code editor; %s is a line number.
 #, c-format, boost-format
 msgid "Cursor on line %s"
-msgstr ""
+msgstr "Cursor na linha %s"
 
+# AI Translated
 msgid "Model downloaded"
-msgstr ""
+msgstr "Modelo baixado"
 
+# AI Translated
 #, boost-format
 msgid "\"%1%\" is ready. What do you want to do?"
-msgstr ""
+msgstr "\"%1%\" está pronto. O que você deseja fazer?"
 
+# AI Translated
 msgid "Open in APslicer"
-msgstr ""
+msgstr "Abrir no APslicer"
 
+# AI Translated
 msgid "Save on my PC"
-msgstr ""
+msgstr "Salvar no meu PC"
 
+# AI Translated
 msgid "Remember my choice (can be changed at the top of the Models tab)"
-msgstr ""
+msgstr "Lembrar minha escolha (pode ser alterada no topo da aba Modelos)"
 
+# AI Translated
 msgid "After a download:"
-msgstr ""
+msgstr "Após um download:"
 
+# AI Translated
 msgid "Ask me"
-msgstr ""
+msgstr "Perguntar"
 
+# AI Translated
 msgid "Save the model"
-msgstr ""
+msgstr "Salvar o modelo"
 
+# AI Translated
 #, boost-format
 msgid "Could not save the file: %1%"
-msgstr ""
+msgstr "Não foi possível salvar o arquivo: %1%"
 
+# AI Translated
 #, boost-format
 msgid "Delete the printer \"%1%\" from your list?"
-msgstr ""
+msgstr "Remover a impressora \"%1%\" da sua lista?"
 
+# AI Translated
 msgid "This is your only printer. Add the new one first, then you can delete this one."
-msgstr ""
+msgstr "Esta é sua única impressora. Adicione a nova primeiro e depois você poderá excluir esta."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: the quoted control changed to the + Add button
 #, boost-format
 msgid ""
 "Delete the printer \"%1%\" from your list?\n"
-"You can add it back at any time with \"Add or remove printers\"."
+"You can add it back at any time with the \"+ Add\" button."
 msgstr ""
+"Remover a impressora \"%1%\" da sua lista?\n"
+"Você pode adicioná-la de volta a qualquer momento com o botão \"+ Adicionar\"."
 
+# AI Translated
 msgid "Supports:"
-msgstr ""
+msgstr "Suportes:"
 
+# AI Translated
 msgid "Support on build plate only"
-msgstr ""
+msgstr "Somente na mesa"
 
+# AI Translated
 msgid "Infill:"
-msgstr ""
+msgstr "Preenchimento:"
 
+# AI Translated
 msgid "Tell APslicer what you changed on your printer. The settings adapt and are saved as a new printer, the original one is kept."
-msgstr ""
+msgstr "Informe ao APslicer o que você mudou na sua impressora. As configurações se adaptam e são salvas como uma nova impressora; a original é mantida."
 
+# AI Translated
 #, boost-format
 msgid "Step %1% of %2%"
-msgstr ""
+msgstr "Etapa %1% de %2%"
 
+# AI Translated
 msgid "Nothing changed: choose at least one modification, or press Cancel."
-msgstr ""
+msgstr "Nada foi alterado: escolha pelo menos uma modificação ou pressione Cancelar."
 
+# AI Translated
 msgid "Direct drive: retraction 0.8 mm at 40 mm/s."
-msgstr ""
+msgstr "Acionamento direto: retração de 0,8 mm a 40 mm/s."
 
+# AI Translated
 msgid "Bowden: retraction 5 mm at 45 mm/s."
-msgstr ""
+msgstr "Bowden: retração de 5 mm a 45 mm/s."
 
+# AI Translated
 msgid "Hotend noted in the printer's notes."
-msgstr ""
+msgstr "Hotend registrado nas notas da impressora."
 
+# AI Translated
 msgid "Firmware changed."
-msgstr ""
+msgstr "Firmware alterado."
 
+# AI Translated
 msgid "Firmware not recognised: kept as it is, noted in the printer's notes."
-msgstr ""
+msgstr "Firmware não reconhecido: mantido como está e registrado nas notas da impressora."
 
+# AI Translated
 msgid "Universal Klipper start and end G-code (no macro needed)."
-msgstr ""
+msgstr "G-code inicial e final universal para Klipper (sem necessidade de macros)."
 
+# AI Translated
 #, boost-format
 msgid "Start macro renamed to %1%, end macro to %2%."
-msgstr ""
+msgstr "Macro de início renomeada para %1%, macro de fim para %2%."
 
+# AI Translated
 msgid "Frame and motion noted in the printer's notes (speeds unchanged)."
-msgstr ""
+msgstr "Estrutura e movimento registrados nas notas da impressora (velocidades inalteradas)."
 
+# AI Translated
 msgid "Automatic levelling added after homing."
-msgstr ""
+msgstr "Nivelamento automático adicionado após o retorno à origem."
 
+# AI Translated
 #, boost-format
 msgid "Nozzle %1% mm: layer heights from %2% to %3% mm."
-msgstr ""
+msgstr "Bico de %1% mm: alturas de camada de %2% a %3% mm."
 
+# AI Translated
 msgid "Universal start and end G-code (no macro needed)."
-msgstr ""
+msgstr "G-code inicial e final universal (sem necessidade de macros)."
 
+# AI Translated
 msgid "Universal start and end G-code"
-msgstr ""
+msgstr "G-code inicial e final universal"
 
+# AI Translated
 msgid "Paste your own start and end G-code in Printer settings > Machine G-code."
-msgstr ""
+msgstr "Cole seu próprio G-code inicial e final em Configurações da Impressora > G-code da máquina."
 
+# AI Translated
 msgid "Own start and end G-code (to paste in Printer settings)"
-msgstr ""
+msgstr "G-code inicial e final próprio (para colar nas configurações da impressora)"
 
+# AI Translated
 msgid "Your notes are saved with the printer."
-msgstr ""
+msgstr "Suas notas são salvas com a impressora."
 
+# AI Translated
 #, boost-format
 msgid "Saved as \"%1%\"."
-msgstr ""
+msgstr "Salva como \"%1%\"."
 
+# AI Translated
 msgid "Choose what this button does: print, send or export"
-msgstr ""
+msgstr "Escolher o que este botão faz: imprimir, enviar ou exportar"
 
+# AI Translated
 msgid "Choose what to slice: this plate or all plates"
-msgstr ""
+msgstr "Escolher o que fatiar: esta placa ou todas as placas"
 
+# AI Translated
 msgid "Dark grey"
-msgstr ""
+msgstr "Cinza-escuro"
 
+# AI Translated
 msgid "Grey"
-msgstr ""
+msgstr "Cinza"
 
+# AI Translated
 msgid ""
 "The text colour and the background colour are too close: the text will be hard or impossible to read.\n"
 "\n"
 "Apply anyway?"
 msgstr ""
+"A cor do texto e a cor de fundo estão muito próximas: o texto ficará difícil ou impossível de ler.\n"
+"\n"
+"Aplicar mesmo assim?"
 
+# AI Translated
 msgid "Colours hard to read"
-msgstr ""
+msgstr "Cores difíceis de ler"
 
+# AI Translated
 msgid "Other…"
-msgstr ""
+msgstr "Outra…"
 
+# AI Translated
 msgid "Search a printer"
-msgstr ""
+msgstr "Buscar uma impressora"
 
+# AI Translated
 msgid "Edit printer settings"
-msgstr ""
+msgstr "Editar as configurações da impressora"
 
+# AI Translated
 msgid "Drag to resize the window"
-msgstr ""
+msgstr "Arraste para redimensionar a janela"
 
+# AI Translated
 msgid "Drag to change the height of this field"
-msgstr ""
+msgstr "Arraste para mudar a altura deste campo"
 
+# AI Translated
 msgid "Drag to change the width of this field"
-msgstr ""
+msgstr "Arraste para mudar a largura deste campo"
 
 #: resources/data/hints.ini: [hint:Precise wall]
 msgid ""

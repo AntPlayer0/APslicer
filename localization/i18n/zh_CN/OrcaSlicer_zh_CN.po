@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Slic3rPE\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 09:49+0100\n"
+"POT-Creation-Date: 2026-12-25 14:42+0100\n"
 "PO-Revision-Date: 2026-06-11 12:37-0300\n"
 "Last-Translator: Handle <mail@bysb.net>\n"
 "Language-Team: \n"
@@ -5132,8 +5132,9 @@ msgstr "脚本已停止。"
 msgid "The script ran out of time."
 msgstr "脚本运行超时。"
 
+# AI Translated
 msgid "Python is not available in this OrcaSlicer."
-msgstr "Python is not available in this APslicer."
+msgstr "此 APslicer 中无法使用 Python。"
 
 # AI Translated
 msgid "The script could not run."
@@ -5193,9 +5194,10 @@ msgstr "回放文件"
 msgid "Write a replay here, or open one."
 msgstr "在此编写回放，或打开一个回放。"
 
+# AI Translated
 #. TRN The first comment line a new replay starts with. MCP is the protocol AI agents use to drive OrcaSlicer.
 msgid "A replay file runs OrcaSlicer's tools in order, the way an AI agent does through MCP."
-msgstr "A replay file runs APslicer's tools in order, the way an AI agent does through MCP."
+msgstr "回放文件会像 AI 智能体通过 MCP 那样，按顺序运行 APslicer 的工具。"
 
 # AI Translated
 #. TRN A comment line a new replay starts with. "tool", "args" and "expect" are the file's keys and stay in English.
@@ -5276,11 +5278,13 @@ msgstr "正在运行第 %s 步"
 msgid "Running step %s of %s"
 msgstr "正在运行第 %s 步，共 %s 步"
 
+# AI Translated
 msgid "Don't use OrcaSlicer until the replay finishes."
-msgstr "Don't use APslicer until the replay finishes."
+msgstr "回放完成之前请勿使用 APslicer。"
 
+# AI Translated
 msgid "OrcaSlicer is still starting…"
-msgstr "APslicer is still starting…"
+msgstr "APslicer 仍在启动…"
 
 # AI Translated
 msgid "Open a replay file"
@@ -5344,13 +5348,15 @@ msgstr ""
 msgid "Don't save"
 msgstr "不保存"
 
+# AI Translated
 msgid "Replays can't run while OrcaSlicer is starting or closing."
-msgstr "Replays can't run while APslicer is starting or closing."
+msgstr "APslicer 启动或关闭期间无法运行回放。"
 
+# AI Translated
 #. TRN %1% is a step number, %2% the name of the tool the replay asks for.
 #, boost-format
 msgid "Step %1% uses a tool this version of OrcaSlicer doesn't have: %2%"
-msgstr "Step %1% uses a tool this version of APslicer doesn't have: %2%"
+msgstr "第 %1% 步使用了此版本 APslicer 中没有的工具：%2%"
 
 # AI Translated
 #, boost-format
@@ -6351,11 +6357,15 @@ msgstr "选择 (PNG/SVG) 文件作为热床纹理："
 msgid "Choose an STL file to import bed model from:"
 msgstr "选择要导入热床模型的 STL 文件："
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "No installed printer asset pack has a bed model (.stl). Subscribe to a Resource printer assets plugin on Orca Cloud first."
-msgstr "No installed printer asset pack has a bed model (.stl). Subscribe to a Resource printer assets plugin on Cloud first."
+msgstr "已安装的打印机资源包中都没有热床模型 (.stl)。请先在 Cloud 上订阅“资源打印机素材”插件。"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "No installed printer asset pack has a bed texture (.png or .svg). Subscribe to a Resource printer assets plugin on Orca Cloud first."
-msgstr "No installed printer asset pack has a bed texture (.png or .svg). Subscribe to a Resource printer assets plugin on Cloud first."
+msgstr "已安装的打印机资源包中都没有热床纹理 (.png 或 .svg)。请先在 Cloud 上订阅“资源打印机素材”插件。"
 
 # AI Translated
 msgid "From asset pack"
@@ -9844,7 +9854,6 @@ msgid "Select objects"
 msgstr "选择对象"
 
 # AI Translated
-# Needs human review: Rewrote a person's translation: different string: Select, not Delete
 msgid "Select All Objects"
 msgstr "选择所有对象"
 
@@ -10000,7 +10009,6 @@ msgid "List presets"
 msgstr "列出预设"
 
 # AI Translated
-# Needs human review: Rewrote a person's translation: different string: a preset, not a part
 msgid "Select a preset"
 msgstr "选择预设"
 
@@ -10084,7 +10092,6 @@ msgid "Stop the print"
 msgstr "停止打印"
 
 # AI Translated
-# Needs human review: Rewrote a person's translation: different string: Open a project, not Open as project
 msgid "Open a project"
 msgstr "打开项目"
 
@@ -10270,9 +10277,10 @@ msgstr "Python 脚本与插件一样需要接受权限检查：包括您在“�
 msgid "Run Python scripts unrestricted"
 msgstr "不受限制地运行 Python 脚本"
 
+# AI Translated
 #. TRN Python scripts window. --unrestricted-scripts is a command line option: keep it as it is.
 msgid "OrcaSlicer was started with --unrestricted-scripts, so scripts run unrestricted until it closes, whatever this setting says."
-msgstr "APslicer was started with --unrestricted-scripts, so scripts run unrestricted until it closes, whatever this setting says."
+msgstr "APslicer 是以 --unrestricted-scripts 启动的，因此在其关闭之前，脚本都不受限制地运行，不论此设置如何。"
 
 # AI Translated
 msgid "Small file"
@@ -10414,9 +10422,10 @@ msgstr "正在录制。点击停止。"
 msgid "List the objects"
 msgstr "列出对象"
 
+# AI Translated
 #. TRN A comment line of a new script in the Run Script panel. orca.host is the name of OrcaSlicer's Python API.
 msgid "Run Script runs Python with OrcaSlicer's tools and the orca.host API."
-msgstr "Run Script runs Python with APslicer's tools and the orca.host API."
+msgstr "“运行脚本”使用 APslicer 的工具和 orca.host API 运行 Python。"
 
 # AI Translated
 #. TRN A comment line of a new script. %1% is the cell marker "# %%", written as is; %2% and %3% are keys, such as
@@ -10524,8 +10533,9 @@ msgstr "正在运行第 %s 个单元格，共 %s 个"
 msgid "Running the file"
 msgstr "正在运行文件"
 
+# AI Translated
 msgid "Don't use OrcaSlicer until the script finishes."
-msgstr "Don't use APslicer until the script finishes."
+msgstr "脚本完成之前请勿使用 APslicer。"
 
 # AI Translated
 #. TRN The heading of the console's block for a cell; %s is its number.
@@ -10667,10 +10677,11 @@ msgstr "打开一个脚本，或新建一个。"
 msgid "Start a script"
 msgstr "开始编写脚本"
 
+# AI Translated
 #. TRN %s is the cell marker "# %%", written as is. orca.host is the name of OrcaSlicer's Python API.
 #, c-format, boost-format
 msgid "A Python script runs inside OrcaSlicer and can call every tool an AI agent can, plus the whole orca.host API. Split it into cells with %s and try one cell at a time."
-msgstr "A Python script runs inside APslicer and can call every tool an AI agent can, plus the whole orca.host API. Split it into cells with %s and try one cell at a time."
+msgstr "Python 脚本在 APslicer 内部运行，可以调用 AI 智能体能调用的所有工具，以及完整的 orca.host API。用 %s 将其拆分为单元格，一次试运行一个单元格。"
 
 # AI Translated
 #. TRN A line in the console of the Run Script panel, where Run all started a new session.
@@ -10714,8 +10725,9 @@ msgstr "无法按原编码 %2% 保存 %1%：%3%"
 msgid "%1% can't be read as Python source: %2%"
 msgstr "无法将 %1% 作为 Python 源代码读取：%2%"
 
+# AI Translated
 msgid "Scripts can't run while OrcaSlicer is starting or closing."
-msgstr "Scripts can't run while APslicer is starting or closing."
+msgstr "APslicer 启动或关闭期间无法运行脚本。"
 
 # AI Translated
 msgid "The device cannot handle more conversations. Please retry later."
@@ -12437,10 +12449,11 @@ msgstr "插件已重新加载，但未能恢复其未激活状态。"
 msgid "Language"
 msgstr "语言"
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: changing the language restarts OrcaSlicer."
-msgstr "%1%: changing the language restarts APslicer."
+msgstr "%1%：更改语言会重启 APslicer。"
 
 msgid "Units"
 msgstr "单位"
@@ -15556,8 +15569,9 @@ msgstr "选择下载项目的文件夹"
 msgid "Choose Download Directory"
 msgstr "选择下载文件夹"
 
+# AI Translated
 msgid "Another OrcaSlicer window is serving agents. This window takes over when it closes."
-msgstr "Another APslicer window is serving agents. This window takes over when it closes."
+msgstr "另一个 APslicer 窗口正在为智能体提供服务。它关闭后，此窗口将接管。"
 
 # AI Translated
 msgid "Not running"
@@ -15567,11 +15581,13 @@ msgstr "未运行"
 msgid "The port must be between 1024 and 65535"
 msgstr "端口必须介于 1024 和 65535 之间"
 
+# AI Translated
 msgid "The agent connects to the open OrcaSlicer while the MCP server is on. The setup holds the access token, so don't share it."
-msgstr "The agent connects to the open APslicer while the MCP server is on. The setup holds the access token, so don't share it."
+msgstr "MCP 服务器开启时，智能体会连接到已打开的 APslicer。该配置包含访问令牌，请勿分享。"
 
+# AI Translated
 msgid "The agent starts this copy of OrcaSlicer when it isn't open, so set the agent up again after OrcaSlicer moves."
-msgstr "The agent starts this copy of APslicer when it isn't open, so set the agent up again after APslicer moves."
+msgstr "APslicer 未打开时，智能体会启动这个 APslicer 副本，因此移动 APslicer 后需要重新设置智能体。"
 
 # AI Translated
 msgid "Run the copied command in a terminal, then start a new Claude Code session."
@@ -15734,8 +15750,9 @@ msgstr "公制"
 msgid "Imperial"
 msgstr "英制"
 
+# AI Translated
 msgid "Let AI agents such as Claude Code and Codex open and slice models, change settings and take screenshots while OrcaSlicer is open. Only programs on this computer can connect."
-msgstr "Let AI agents such as Claude Code and Codex open and slice models, change settings and take screenshots while APslicer is open. Only programs on this computer can connect."
+msgstr "让 Claude Code 和 Codex 等 AI 智能体在 APslicer 打开时打开并切片模型、更改设置和截图。只有此计算机上的程序可以连接。"
 
 # AI Translated
 msgid "Toolbar"
@@ -15756,15 +15773,17 @@ msgstr "智能体通过 HTTP 连接时使用的地址，附带访问令牌。"
 msgid "Connection type"
 msgstr "连接类型"
 
+# AI Translated
 msgid "How the agent you set up below connects to OrcaSlicer."
-msgstr "How the agent you set up below connects to APslicer."
+msgstr "下方设置的智能体如何连接到 APslicer。"
 
 # AI Translated
 msgid "Add to an agent"
 msgstr "添加到智能体"
 
+# AI Translated
 msgid "Copy the setup that connects the chosen agent to OrcaSlicer."
-msgstr "Copy the setup that connects the chosen agent to APslicer."
+msgstr "复制将所选智能体连接到 APslicer 的配置。"
 
 # AI Translated
 msgid "Whether Python scripts are subject to the same permission checks as plugins, or bypass them."
@@ -17340,7 +17359,6 @@ msgid "Set speed for external and internal bridges"
 msgstr "设置外部和内部桥接的速度"
 
 # AI Translated
-# Needs human review: Rewrote a person's translation: new string (volumetric speed); glossary term 体积流量
 msgid "Set volumetric speed for external and internal bridges"
 msgstr "设置外部和内部桥接的体积流量"
 
@@ -18898,7 +18916,7 @@ msgstr "通用开始和结束（无需宏）"
 
 # AI Translated
 msgid "My own: I will paste them in Printer settings > Machine G-code"
-msgstr "我自己的：我会将其粘贴到“打印机设置 > 机器 G-code”中"
+msgstr "我自己的：我会将其粘贴到“打印机设置 > 打印机G-code”中"
 
 # AI Translated
 msgid "Anything else?"
@@ -20469,7 +20487,7 @@ msgid "Hostname, IP or URL"
 msgstr "主机名，IP或者URL"
 
 msgid "Orca Slicer can upload G-code files to a printer host. This field should contain the hostname, IP address or URL of the printer host instance. Print host behind HAProxy with basic auth enabled can be accessed by putting the user name and password into the URL in the following format: https://username:password@your-octopi-address/"
-msgstr "APslicer Slicer可以将G-code文件上传到打印机。此字段应包含打印机实例的主机名、IP地址或URL。对于位于 HAProxy 之后并启用了基本身份验证的打印主机，可按以下格式将用户名和密码写入URL来访问：https://username:password@your-octopi-address/"
+msgstr "APslicer可以将G-code文件上传到打印机。此字段应包含打印机实例的主机名、IP地址或URL。对于位于 HAProxy 之后并启用了基本身份验证的打印主机，可按以下格式将用户名和密码写入URL来访问：https://username:password@your-octopi-address/"
 
 msgid "Device UI"
 msgstr "设备用户界面"
@@ -20483,7 +20501,7 @@ msgid "API Key / Password"
 msgstr "API密钥/密码"
 
 msgid "Orca Slicer can upload G-code files to a printer host. This field should contain the API Key or the password required for authentication."
-msgstr "APslicer Slicer可以将G-code文件上传到打印机。此字段应包含用于身份验证的API密钥或密码。"
+msgstr "APslicer可以将G-code文件上传到打印机。此字段应包含用于身份验证的API密钥或密码。"
 
 msgid "Serial Number"
 msgstr "序列号"
@@ -21983,32 +22001,41 @@ msgstr "首层填充体积流量"
 msgid "Outer wall volumetric speed"
 msgstr "外墙体积流量"
 
+# AI Translated
 msgid "Inner wall volumetric speed"
-msgstr ""
+msgstr "内墙体积流量"
 
+# AI Translated
 msgid "Sparse infill volumetric speed"
-msgstr ""
+msgstr "稀疏填充体积流量"
 
+# AI Translated
 msgid "Internal solid infill volumetric speed"
-msgstr ""
+msgstr "内部实心填充体积流量"
 
+# AI Translated
 msgid "Top surface volumetric speed"
-msgstr ""
+msgstr "顶面体积流量"
 
+# AI Translated
 msgid "Gap infill volumetric speed"
-msgstr ""
+msgstr "缝隙填充体积流量"
 
+# AI Translated
 msgid "Support volumetric speed"
-msgstr ""
+msgstr "支撑体积流量"
 
+# AI Translated
 msgid "Support interface volumetric speed"
-msgstr ""
+msgstr "支撑面体积流量"
 
+# AI Translated
 msgid "External bridge volumetric speed"
-msgstr ""
+msgstr "外部桥接体积流量"
 
+# AI Translated
 msgid "Internal bridge volumetric speed"
-msgstr ""
+msgstr "内部桥接体积流量"
 
 msgid "Walls printing order"
 msgstr "墙顺序"
@@ -22362,14 +22389,19 @@ msgstr "冲刷耗材丝时的体积流量。0 表示最大体积流量。"
 msgid "This setting is the volume of filament that can be melted and extruded per second. Printing speed is limited by max volumetric speed, in case of too high and unreasonable speed setting. This value cannot be zero."
 msgstr "这个设置表示在1秒内能够融化和挤出的耗材丝体积。打印速度会受到最大体积流量的限制，防止设置过高和不合理的速度。不允许设置为0。"
 
+# AI Translated
 msgid "Max external volumetric speed"
-msgstr ""
+msgstr "最大外部体积流量"
 
+# AI Translated
 msgid ""
 "Lower volumetric speed limit for the visible external features: outer walls, external bridges and overhang walls, and top surfaces that are not ironed. It applies on top of the max volumetric speed. 0 means no extra limit.\n"
 "\n"
 "Set it to the highest flow at which this material still prints glossy, to keep the surface finish while the rest of the print runs at the max volumetric speed."
 msgstr ""
+"可见外部走线类型的较低体积流量上限：外墙、外部桥接和悬垂墙，以及未熨烫的顶面。它在最大体积流量之外额外生效。0 表示无额外限制。\n"
+"\n"
+"请将其设为此材料仍能打印出光泽表面的最高流量，以便在其余部分以最大体积流量打印时保持表面效果。"
 
 msgid "Filament load time"
 msgstr "装载耗材丝的时间"
@@ -22739,11 +22771,13 @@ msgstr "耗材丝的价格。只用于统计信息。"
 msgid "money/kg"
 msgstr "金额/kg"
 
+# AI Translated
 msgid "Filament left on spool"
-msgstr ""
+msgstr "料盘剩余耗材丝"
 
+# AI Translated
 msgid "Weight of filament still on the spool. After slicing, APslicer warns you if the print needs more. 0 = unknown."
-msgstr ""
+msgstr "料盘上剩余耗材丝的重量。切片后，如果打印需要更多耗材丝，APslicer 会发出警告。0 = 未知。"
 
 # AI Translated
 msgid "Vendor of filament. For show only."
@@ -22819,21 +22853,29 @@ msgstr "填充多线"
 msgid "Using multiple lines for the infill pattern, if supported by infill pattern."
 msgstr "如果填充图案支持，使用多线进行填充。"
 
+# AI Translated
 msgid "Sparse infill strategy"
-msgstr ""
+msgstr "稀疏填充策略"
 
+# AI Translated
 msgid ""
 "How the lines of the Grid, Triangles, Tri-hexagon, Cubic, Quarter Cubic, Adaptive Cubic and Support Cubic patterns meet.\n"
 " - Default: crossing with a single line, non-crossing with multiline infill.\n"
 " - Crossing: the lines run straight across each other. With multiline infill, the lines of two walls overlap where they cross.\n"
 " - Non-crossing: the lines turn back where they meet instead of crossing, so the walls touch without overlapping."
 msgstr ""
+"网格、三角形、内六边形、立方体、四分之一立方体、自适应立方体和支撑立方体图案的线条如何相交。\n"
+" - 默认：单线时交叉，多线填充时不交叉。\n"
+" - 交叉：线条直接相互穿过。使用多线填充时，两道线壁在交叉处重叠。\n"
+" - 不交叉：线条在相遇处折返而不交叉，因此线壁相接但不重叠。"
 
+# AI Translated
 msgid "Crossing"
-msgstr ""
+msgstr "交叉"
 
+# AI Translated
 msgid "Non-crossing"
-msgstr ""
+msgstr "不交叉"
 
 # AI Translated
 msgid "Adaptive density (experimental)"
@@ -23080,17 +23122,25 @@ msgstr "首层层高"
 msgid "Height of the first layer. Making the first layer height thicker can improve build plate adhesion."
 msgstr "首层层高。适当加厚首层层高，将有助于增加与热床之间的粘接力。"
 
+# AI Translated
 msgid ""
 "This is the speed for the walls and brim of the first layer.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and, on outer walls, \"Max external volumetric speed\"."
 msgstr ""
+"首层墙和 Brim 的速度。\n"
+"\n"
+"最终速度受耗材丝的“最大体积流量”限制，外墙还受“最大外部体积流量”限制。"
 
+# AI Translated
 msgid ""
 "This is the speed for the first layer except for walls and brim, such as infill, gap fill and support.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"首层除墙和 Brim 以外部分的速度，如填充、缝隙填充和支撑。\n"
+"\n"
+"最终速度受耗材丝的“最大体积流量”限制。"
 
 msgid "First layer travel speed"
 msgstr "首层空驶速度"
@@ -23385,11 +23435,15 @@ msgstr "层和墙"
 msgid "Don't print gap fill with a length is smaller than the threshold specified (in mm). This setting applies to top, bottom and solid infill and, if using the classic perimeter generator, to wall gap fill."
 msgstr "不打印长度小于指定阈值（单位为毫米）的缝隙填充。此设置适用于顶部、底部和实心填充；如果使用经典墙生成器，也适用于墙间缝隙填充。"
 
+# AI Translated
 msgid ""
 "This is the speed for gap infill. Gaps usually have irregular line width and should be printed more slowly.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"缝隙填充的速度。缝隙的线宽通常不规则，应以较慢速度打印。\n"
+"\n"
+"最终速度受耗材丝的“最大体积流量”限制。"
 
 msgid "Precise Z height"
 msgstr "精准 Z 高度"
@@ -23936,11 +23990,15 @@ msgstr "顶/底部实心填充/墙重叠率"
 msgid "Top solid infill area is enlarged slightly to overlap with wall for better bonding and to minimize the appearance of pinholes where the top infill meets the walls. A value of 25-30% is a good starting point, minimizing the appearance of pinholes. The percentage value is relative to the inner wall line width."
 msgstr "顶部实心填充区域略微扩大，以便与墙重叠，以获得更好的粘合，并减少顶部填充与墙相接处的小孔出现。25-30%的值是一个很好的起点，可以减少小孔的出现。百分比值相对于内墙线宽。"
 
+# AI Translated
 msgid ""
 "This is the speed for internal sparse infill.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"内部稀疏填充的速度。\n"
+"\n"
+"最终速度受耗材丝的“最大体积流量”限制。"
 
 msgid "Inherits profile"
 msgstr "继承配置文件"
@@ -24042,11 +24100,15 @@ msgstr "熨烫走线的间距。"
 msgid "The distance to keep from the edges. A value of 0 sets this to half of the nozzle diameter."
 msgstr "与边缘保持的距离。0值将其设置为喷嘴直径的一半。"
 
+# AI Translated
 msgid ""
 "This is the print speed for ironing lines.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"熨烫走线的打印速度。\n"
+"\n"
+"最终速度受耗材丝的“最大体积流量”限制。"
 
 msgid "Ironing angle offset"
 msgstr "熨烫角度偏移"
@@ -24529,7 +24591,7 @@ msgid "Host Type"
 msgstr "主机类型"
 
 msgid "Orca Slicer can upload G-code files to a printer host. This field must contain the kind of the host."
-msgstr "APslicer Slicer可以将G-code文件上传到打印机。此字段必须包含主机类型。"
+msgstr "APslicer可以将G-code文件上传到打印机。此字段必须包含主机类型。"
 
 msgid "Nozzle volume"
 msgstr "喷嘴内腔体积"
@@ -24675,11 +24737,15 @@ msgstr ""
 msgid "Line width of inner wall. If expressed as a %, it will be computed over the nozzle diameter."
 msgstr "内墙的线宽。如果以%表示，将根据喷嘴直径计算。"
 
+# AI Translated
 msgid ""
 "This is the speed for inner walls.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"内墙的速度。\n"
+"\n"
+"最终速度受耗材丝的“最大体积流量”限制。"
 
 # AI Translated
 msgid "This is the number of walls per layer."
@@ -25187,14 +25253,19 @@ msgstr ""
 "\n"
 "使用外墙/内墙或内墙/外墙/内墙打印顺序时，此选项很有用，因为在这些模式下，外墙更有可能在装填回抽移动后立即打印。"
 
+# AI Translated
 msgid "Retract after outer wall"
-msgstr ""
+msgstr "外墙后回抽"
 
+# AI Translated
 msgid ""
 "Always retract when the nozzle leaves an outer wall, even if the travel is shorter than the travel distance threshold.\n"
 "\n"
 "Without a retraction, a very short travel, for example to gap infill inside a thin wall, can drag the end of the outer wall inward and leave a visible dent at the seam."
 msgstr ""
+"喷嘴离开外墙时始终回抽，即使空驶距离短于空驶距离阈值。\n"
+"\n"
+"如果不回抽，极短的空驶（例如移到薄壁内的缝隙填充）可能会把外墙末端向内拖动，在接缝处留下明显的凹痕。"
 
 msgid "Wipe speed"
 msgstr "擦拭速度"
@@ -25316,14 +25387,19 @@ msgstr ""
 msgid "Line width of internal solid infill. If expressed as a %, it will be computed over the nozzle diameter."
 msgstr "内部实心填充的线宽。如果以%表示，将根据喷嘴直径计算。"
 
+# AI Translated
 msgid ""
 "This is the speed for internal solid infill, not including the top or bottom surface.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"内部实心填充的速度，不包括顶面和底面。\n"
+"\n"
+"最终速度受耗材丝的“最大体积流量”限制。"
 
+# AI Translated
 msgid "This enables spiraling, which smooths out the Z moves of the outer contour and turns a solid model into a single walled print with solid bottom layers. The final generated model has no seam. Global Spiral vase overrides height-range spiral modifiers."
-msgstr ""
+msgstr "启用螺旋打印，平滑外轮廓的 Z 向移动，并将实心模型变为带实心底层的单层墙打印。最终生成的模型没有接缝。全局“旋转花瓶”优先于高度范围螺旋修改器。"
 
 # AI Translated
 msgid ""
@@ -25427,11 +25503,13 @@ msgstr "每个龙门的工具头数"
 msgid "Number of independent toolheads per gantry along X. 2 for IDEX-style."
 msgstr "每个龙门上沿 X 方向独立运动的工具头数量。IDEX 类机型为 2。"
 
+# AI Translated
 msgid "Tool 1 Position"
-msgstr ""
+msgstr "工具头 1 位置"
 
+# AI Translated
 msgid "Physical position on the bed where tool T1 is located. Determines how tool indices map to bed zones. For single-gantry setups (IDEX) only left/right matters; for dual-gantry setups (IQEX) all four corners are selectable (front = lower Y / near the operator, rear = higher Y / back of machine)."
-msgstr ""
+msgstr "工具头 T1 在热床上的实际位置。决定工具头编号如何映射到热床区域。单龙门结构 (IDEX) 只区分左/右；双龙门结构 (IQEX) 可选择四个角中的任意一个（前 = Y 较小 / 靠近操作者，后 = Y 较大 / 机器后部）。"
 
 # AI Translated
 msgid "Nozzle Clearance X"
@@ -25843,11 +25921,15 @@ msgstr "底部支撑面线距"
 msgid "This is the spacing of bottom interface lines. 0 means solid interface."
 msgstr "底部支撑面走线的线距。0 表示实心支撑面。"
 
+# AI Translated
 msgid ""
 "This is the speed for support interfaces.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"支撑面的速度。\n"
+"\n"
+"最终速度受耗材丝的“最大体积流量”限制。"
 
 msgid "Base pattern"
 msgstr "支撑主体图案"
@@ -25894,11 +25976,15 @@ msgstr "普通支撑拓展"
 msgid "Expand (+) or shrink (-) the horizontal span of normal support."
 msgstr "在水平方向对普通支撑进行拓展（+）或收缩（-）。"
 
+# AI Translated
 msgid ""
 "This is the speed for support.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"支撑的速度。\n"
+"\n"
+"最终速度受耗材丝的“最大体积流量”限制。"
 
 # AI Translated
 msgid ""
@@ -26285,11 +26371,15 @@ msgstr "当当前耗材丝的挤出类型发生变化时插入此 G-code。"
 msgid "Line width for top surfaces. If expressed as a %, it will be computed over the nozzle diameter."
 msgstr "顶面的线宽。如果以%表示，将根据喷嘴直径计算。"
 
+# AI Translated
 msgid ""
 "This is the speed for solid top surface infill.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and, unless the surface is ironed, \"Max external volumetric speed\"."
 msgstr ""
+"顶面实心填充的速度。\n"
+"\n"
+"最终速度受耗材丝的“最大体积流量”限制；除非该表面经过熨烫，还受“最大外部体积流量”限制。"
 
 # AI Translated
 msgid "Top shell layers"
@@ -27166,44 +27256,56 @@ msgstr "数据目录"
 msgid "Load and store settings at the given directory. This is useful for maintaining different profiles or including configurations from a network storage."
 msgstr "在指定目录加载和存储设置。这对于维护不同的配置文件、或含有网络路径的配置文件非常有用。"
 
+# AI Translated
 msgid "Start the MCP server for AI agents on 127.0.0.1 for this run, whatever the preference says."
-msgstr ""
+msgstr "本次运行在 127.0.0.1 上为 AI 智能体启动 MCP 服务器，不论偏好设置如何。"
 
+# AI Translated
 msgid "MCP server port"
-msgstr ""
+msgstr "MCP 服务器端口"
 
+# AI Translated
 msgid "Start the MCP server for this run on this port, as --mcp does. 0 takes the port from the preference, or 13619."
-msgstr ""
+msgstr "本次运行在此端口上启动 MCP 服务器，与 --mcp 相同。0 表示使用偏好设置中的端口，或 13619。"
 
+# AI Translated
 msgid "MCP stdio bridge"
-msgstr ""
+msgstr "MCP stdio 桥接"
 
+# AI Translated
 msgid "Act as an MCP server on standard input and output for clients that cannot use HTTP, forwarding to the running OrcaSlicer (started with --mcp when none answers)."
-msgstr "Act as an MCP server on standard input and output for clients that cannot use HTTP, forwarding to the running APslicer (started with --mcp when none answers)."
+msgstr "为无法使用 HTTP 的客户端在标准输入和输出上充当 MCP 服务器，并转发到正在运行的 APslicer（若无响应则以 --mcp 启动）。"
 
+# AI Translated
 msgid "Run a replay or script"
-msgstr ""
+msgstr "运行回放或脚本"
 
+# AI Translated
 msgid "Run a replay (.json) or a Python script (.py) once the GUI is ready, then exit: 0 when it passed or finished, 1 when a step failed or the script did not finish, 2 when the file is invalid or cannot be read."
-msgstr ""
+msgstr "界面就绪后运行回放 (.json) 或 Python 脚本 (.py)，然后退出：通过或完成时返回 0，有步骤失败或脚本未完成时返回 1，文件无效或无法读取时返回 2。"
 
+# AI Translated
 msgid "Unrestricted Python scripts"
-msgstr ""
+msgstr "不受限制的 Python 脚本"
 
+# AI Translated
 msgid "Let Python scripts bypass the permission checks for this run, whatever the preference says."
-msgstr ""
+msgstr "本次运行允许 Python 脚本跳过权限检查，不论偏好设置如何。"
 
+# AI Translated
 msgid "Design tab"
-msgstr ""
+msgstr "“设计”选项卡"
 
+# AI Translated
 msgid "Show the Design tab and offer its commands for this run, whatever the CAD feature preference says."
-msgstr ""
+msgstr "本次运行显示“设计”选项卡并提供其命令，不论 CAD 功能偏好设置如何。"
 
 msgid "Output directory"
 msgstr "输出路径"
 
+# AI Translated
 msgid "This is the output directory for exported files. With --run, it is where the run's files go: a replay's result.json and screenshots, and the files saved without a path."
-msgstr ""
+msgstr "导出文件的输出路径。使用 --run 时，这里存放本次运行的文件：回放的 result.json 和截图，以及未指定路径保存的文件。"
 
 # AI Translated
 msgid "Export statistics"
@@ -28353,10 +28455,11 @@ msgstr ""
 "可能的值：\n"
 "[\"Perimeter\", \"ExternalPerimeter\", \"OverhangPerimeter\", \"InternalInfill\", \"SolidInfill\", \"TopSolidInfill\", \"BottomSurface\", \"BridgeInfill\", \"GapFill\", \"Ironing\", \"Skirt\", \"Brim\", \"SupportMaterial\", \"SupportMaterialInterface\", \"SupportTransition\", \"WipeTower\", \"Mixed\"]"
 
+# AI Translated
 #. TRN %1% is the filament slot number, %2% the variant the printer requires, %3% the variant whose values are published.
 #, boost-format
 msgid "Slot %1%: the printer needs the \"%2%\" variant, which the filament does not define. Publishing the values printed with \"%3%\"."
-msgstr ""
+msgstr "槽位 %1%：打印机需要“%2%”变体，但该耗材丝未定义。将发布“%3%”的打印值。"
 
 msgid "Error in zip archive"
 msgstr "zip文件中存在错误"
@@ -29424,13 +29527,15 @@ msgstr ""
 "启用缩放选项后（推荐），模型会根据当前喷嘴直径和合适的层高动态调整尺寸，使测试既准确又易于读取。\n"
 "只有当您希望完全按原样打印参考模型时，才关闭缩放。"
 
+# AI Translated
 msgid "Filament: "
-msgstr ""
+msgstr "耗材丝： "
 
+# AI Translated
 #. TRN %1% is a filament preset name, %2% the number of the extruder that prints it.
 #, boost-format
 msgid "%1% (Extruder %2%)"
-msgstr ""
+msgstr "%1%（挤出机 %2%）"
 
 # AI Translated
 msgid "PA Calibration"
@@ -29864,8 +29969,9 @@ msgstr "延时摄影"
 msgid "Enable IFS"
 msgstr "启用 IFS"
 
+# AI Translated
 msgid "Flow calibration"
-msgstr ""
+msgstr "流量校准"
 
 # AI Translated
 #, c-format, boost-format
@@ -30683,8 +30789,9 @@ msgstr "未检测到有效会话。是否继续登录 3DPrinterOS？"
 msgid "Success!"
 msgstr "成功！"
 
+# AI Translated
 msgid "Tip: a printer that has just been switched on can take up to a minute to answer. Wait a little and test again. The computer and the printer must be on the same network (box or router); one can be on a cable and the other on Wi-Fi."
-msgstr ""
+msgstr "提示：刚开机的打印机可能需要最多一分钟才能响应。请稍候再测试。电脑和打印机必须在同一网络（光猫或路由器）中；一台可以用网线，另一台用 Wi-Fi。"
 
 # AI Translated
 msgid "Generate API Key"
@@ -30701,17 +30808,21 @@ msgstr "API 密钥已创建。"
 msgid "Are you sure to log out?"
 msgstr "您确定要登出吗？"
 
+# AI Translated
 msgid "Wi-Fi IP address"
-msgstr ""
+msgstr "Wi-Fi IP 地址"
 
+# AI Translated
 msgid "Cable (RJ45) IP address"
-msgstr ""
+msgstr "网线 (RJ45) IP 地址"
 
+# AI Translated
 msgid "Optional. The address of the printer on its network cable (RJ45). APslicer uses the Wi-Fi address or the cable address, whichever answers, and switches by itself if one stops answering."
-msgstr ""
+msgstr "可选。打印机网线 (RJ45) 连接的地址。APslicer 会使用 Wi-Fi 地址或网线地址中能响应的那个，若其中一个停止响应会自动切换。"
 
+# AI Translated
 msgid "Enter the cable (RJ45) IP address first."
-msgstr ""
+msgstr "请先输入网线 (RJ45) IP 地址。"
 
 # AI Translated
 msgid "View print host webui in Device tab"
@@ -33958,11 +34069,12 @@ msgstr "草图为空，未提交任何内容"
 msgid "Sketch updated"
 msgstr "草图已更新"
 
+# AI Translated
 #. TRN Design tab status after Confirm on a sketch re-opened for editing. %1% is why the model could
 #. not be rebuilt with the edited sketch, such as a fillet that no longer fits.
 #, boost-format
 msgid "The sketch could not be replaced: %1%"
-msgstr ""
+msgstr "无法替换草图：%1%"
 
 # AI Translated
 #, c-format
@@ -34095,10 +34207,11 @@ msgstr[0] "%d 个自由度"
 msgid "Sketch %d"
 msgstr "草图 %d"
 
+# AI Translated
 #. TRN %1% is the name of the sketch being edited, as its Feature tree row shows it.
 #, boost-format
 msgid "Editing: %1%   ·   N = look normal to the plane   ·   Confirm or Cancel in the toolbar"
-msgstr ""
+msgstr "正在编辑：%1%   ·   N = 正视于平面   ·   在工具栏中确定或取消"
 
 # AI Translated
 #, c-format, boost-format
@@ -34781,8 +34894,9 @@ msgstr "拖动角点缩放，拖动中心移动  ·  完成后按 Enter 或 ✓�
 msgid "  ·  Esc goes back to Select"
 msgstr "  ·  按 Esc 返回选择工具"
 
+# AI Translated
 msgid "  ·  click a constraint badge to select it"
-msgstr ""
+msgstr "  ·  点击约束标记即可选中"
 
 # AI Translated
 #, c-format, boost-format
@@ -35224,10 +35338,11 @@ msgstr "约束"
 msgid "Constraints (%d)"
 msgstr "约束 (%d)"
 
+# AI Translated
 #. TRN Design tab status line. %1% names the selected sketch constraint, e.g. "Horizontal E0·P0 — E0·P1".
 #, boost-format
 msgid "%1% selected — Delete removes it"
-msgstr ""
+msgstr "已选中 %1% — 按 Delete 删除"
 
 # AI Translated
 msgid "Constraint deleted"
@@ -36036,8 +36151,9 @@ msgstr "重命名…"
 msgid "Select a feature, or a body, to rename it"
 msgstr "选择一个特征或实体以重命名"
 
+# AI Translated
 msgid "Give the selected feature, or the selected body, a name you will recognise in its list"
-msgstr ""
+msgstr "为所选特征或所选实体起一个在列表中容易辨认的名称"
 
 # AI Translated
 msgctxt "Design"
@@ -36384,145 +36500,180 @@ msgstr "角度 / 距离…"
 msgid "Type the angle between two lines, or the distance between the two picks"
 msgstr "输入两条直线之间的角度，或两个选取对象之间的距离"
 
+# AI Translated
 msgctxt "Design"
 msgid "Describe design"
-msgstr ""
+msgstr "描述设计"
 
+# AI Translated
 msgctxt "Design"
 msgid "Feature describe"
-msgstr ""
+msgstr "描述特征"
 
+# AI Translated
 msgctxt "Design"
 msgid "Body describe"
-msgstr ""
+msgstr "描述实体"
 
+# AI Translated
 msgctxt "Design"
 msgid "Body section"
-msgstr ""
+msgstr "实体截面"
 
+# AI Translated
 msgctxt "Design"
 msgid "Body compare"
-msgstr ""
+msgstr "比较实体"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch describe"
-msgstr ""
+msgstr "描述草图"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch validate"
-msgstr ""
+msgstr "验证草图"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch list constraints"
-msgstr ""
+msgstr "列出草图约束"
 
+# AI Translated
 msgctxt "Design"
 msgid "Import step"
-msgstr ""
+msgstr "导入 STEP"
 
+# AI Translated
 msgctxt "Design"
 msgid "Import mesh"
-msgstr ""
+msgstr "导入网格"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch blend curve"
-msgstr ""
+msgstr "草图过渡曲线"
 
+# AI Translated
 msgctxt "Design"
 msgid "Set variable"
-msgstr ""
+msgstr "设置变量"
 
+# AI Translated
 msgctxt "Design"
 msgid "Feature set expression"
-msgstr ""
+msgstr "设置特征表达式"
 
+# AI Translated
 msgctxt "Design"
 msgid "Feature move"
-msgstr ""
+msgstr "移动特征"
 
+# AI Translated
 msgctxt "Design"
 msgid "Feature suppress"
-msgstr ""
+msgstr "压缩特征"
 
+# AI Translated
 msgctxt "Design"
 msgid "Feature rename"
-msgstr ""
+msgstr "重命名特征"
 
+# AI Translated
 msgctxt "Design"
 msgid "Body set"
-msgstr ""
+msgstr "设置实体"
 
+# AI Translated
 msgctxt "Design"
 msgid "Commit to plate"
-msgstr ""
+msgstr "提交到盘"
 
+# AI Translated
 msgctxt "Design"
 msgid "New design"
-msgstr ""
+msgstr "新建设计"
 
+# AI Translated
 msgctxt "Design"
 msgid "Export step"
-msgstr ""
+msgstr "导出 STEP"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch finish"
-msgstr ""
+msgstr "完成草图"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch cancel"
-msgstr ""
+msgstr "取消草图"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch edit"
-msgstr ""
+msgstr "编辑草图"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch draw"
-msgstr ""
+msgstr "草图绘制"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch select"
-msgstr ""
+msgstr "草图选择"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch repair"
-msgstr ""
+msgstr "修复草图"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch set value"
-msgstr ""
+msgstr "设置草图数值"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch transform"
-msgstr ""
+msgstr "变换草图"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch pattern"
-msgstr ""
+msgstr "草图阵列"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch delete constraint"
-msgstr ""
+msgstr "删除草图约束"
 
+# AI Translated
 msgctxt "Design"
 msgid "Align types"
-msgstr ""
+msgstr "配合类型"
 
+# AI Translated
 msgctxt "Design"
 msgid "Select geometry"
-msgstr ""
+msgstr "选择几何体"
 
+# AI Translated
 msgctxt "Design"
 msgid "Confirm tool"
-msgstr ""
+msgstr "确认工具"
 
+# AI Translated
 msgctxt "Design"
 msgid "Cancel tool"
-msgstr ""
+msgstr "取消工具"
 
+# AI Translated
 msgctxt "Design"
 msgid "Place body"
-msgstr ""
+msgstr "放置实体"
 
 # AI Translated
 msgid "Type the text to insert"
@@ -36986,8 +37137,9 @@ msgstr "两端都需要圆柱面，但连接器 %1% 位于平面上"
 msgid "needs a cylindrical face at both ends — connector %1% is on a curved face"
 msgstr "两端都需要圆柱面，但连接器 %1% 位于曲面上"
 
+# AI Translated
 msgid "A picked face or edge is no longer on the model — pick it again"
-msgstr ""
+msgstr "所选的面或边已不在模型上——请重新选择"
 
 # AI Translated
 msgid "An angled plane needs an edge to tilt about — pick Edge A"
@@ -37681,8 +37833,9 @@ msgstr "标准模式推荐"
 msgid "Target Color"
 msgstr "目标颜色"
 
+# AI Translated
 msgid "Matching Color"
-msgstr ""
+msgstr "匹配颜色"
 
 # AI Translated
 msgid "Select Color Decomposition"
@@ -37805,12 +37958,14 @@ msgstr "渐变终点"
 msgid "Gradient color"
 msgstr "渐变色"
 
+# AI Translated
 #. TRN: Co-extruded filament has two or more solid colors side by side along its length (e.g. dual color silk).
 msgid "Add co-extruded color"
-msgstr ""
+msgstr "添加共挤颜色"
 
+# AI Translated
 msgid "Co-extruded color"
-msgstr ""
+msgstr "共挤颜色"
 
 # AI Translated
 msgid "Add color"
@@ -41076,15 +41231,17 @@ msgstr "单击以编辑比例"
 msgid "Effect Preview"
 msgstr "效果预览"
 
+# AI Translated
 msgid "Mixed Materials"
-msgstr ""
+msgstr "混合材料"
 
 # AI Translated
 msgid "Remove the third material"
 msgstr "移除第三种材料"
 
+# AI Translated
 msgid "Add material"
-msgstr ""
+msgstr "添加材料"
 
 # AI Translated
 msgid "Gradient Effect"
@@ -41094,8 +41251,9 @@ msgstr "渐变效果"
 msgid "Enable per-part gradient effect"
 msgstr "启用逐零件渐变效果"
 
+# AI Translated
 msgid "Recommendations"
-msgstr ""
+msgstr "推荐"
 
 # AI Translated
 msgid "-- Select --"
@@ -41591,44 +41749,56 @@ msgctxt "Permission category"
 msgid "Events"
 msgstr "事件"
 
+# AI Translated
 msgid "Enter an absolute path on this computer. Add /* at the end to include the folder and everything below it; no other wildcard is accepted. A read/write grant can create files through open(), but does not cover create or delete events such as os.mkdir and os.remove."
-msgstr ""
+msgstr "输入此计算机上的绝对路径。在末尾添加 /* 可包含该文件夹及其下的所有内容；不接受其他通配符。读/写授权可以通过 open() 创建文件，但不包括 os.mkdir 和 os.remove 等创建或删除事件。"
 
+# AI Translated
 msgctxt "Permission access"
 msgid "Create"
-msgstr ""
+msgstr "创建"
 
+# AI Translated
 msgctxt "Permission access"
 msgid "Delete"
-msgstr ""
+msgstr "删除"
 
+# AI Translated
 msgid "File system: Create"
-msgstr ""
+msgstr "文件系统：创建"
 
+# AI Translated
 msgid "File system: Delete"
-msgstr ""
+msgstr "文件系统：删除"
 
+# AI Translated
 msgid "Choose none, selected folders, or all folders. Enter an absolute folder path to allow operations directly inside it, or add /* to include all nested folders. No other wildcard is accepted. Delete access allows deleting files and folders inside the granted scope; deleting the granted folder itself requires access to its parent. Some folders are allowed automatically, while protected paths remain blocked. Other operations may require approval. A background operation needing approval is denied first; after approval, a retry may succeed."
-msgstr ""
+msgstr "选择无、选定的文件夹或所有文件夹。输入文件夹的绝对路径可允许直接在其中执行操作，或添加 /* 以包含所有嵌套文件夹。不接受其他通配符。删除权限允许删除授权范围内的文件和文件夹；删除授权的文件夹本身需要其父文件夹的权限。部分文件夹会被自动允许，而受保护的路径仍被阻止。其他操作可能需要批准。需要批准的后台操作会先被拒绝；批准后重试可能会成功。"
 
+# AI Translated
 msgctxt "Permission access"
 msgid "None"
-msgstr ""
+msgstr "无"
 
+# AI Translated
 msgid "Selected folders"
-msgstr ""
+msgstr "选定的文件夹"
 
+# AI Translated
 msgid "All folders"
-msgstr ""
+msgstr "所有文件夹"
 
+# AI Translated
 msgid "Absolute folder path"
-msgstr ""
+msgstr "文件夹绝对路径"
 
+# AI Translated
 msgid "Add a folder to save selected-folder access. No selected folders are saved until you add one."
-msgstr ""
+msgstr "添加一个文件夹以保存选定文件夹的权限。添加之前不会保存任何选定的文件夹。"
 
+# AI Translated
 msgid "The wildcard is ignored when combined with folder paths. Remove it or choose all folders."
-msgstr ""
+msgstr "与文件夹路径同时使用时，通配符会被忽略。请删除通配符或选择所有文件夹。"
 
 # AI Translated
 msgid "C:\\path\\to\\directory\\*"
@@ -41642,22 +41812,26 @@ msgstr "/path/to/directory/*"
 msgid "Enter a full http:// or https:// URL; only its scheme and host are saved, so the grant covers every port, path, and query on that host. A network socket grant also accepts a bare host name or IP address, with or without a port, and covers every port on that host. Other schemes are not accepted. Grants in either list are checked for HTTP and socket access."
 msgstr "请输入完整的 http:// 或 https:// URL；仅保存其协议和主机，因此授权涵盖该主机上的所有端口、路径和查询参数。网络套接字授权还接受单独的主机名或 IP 地址（可带或不带端口），并涵盖该主机上的所有端口。不接受其他协议。两个列表中的授权都会用于 HTTP 和套接字访问的检查。"
 
+# AI Translated
 msgid "Executable grants cover all arguments. CommandLine: entries cover only the exact command line."
-msgstr ""
+msgstr "可执行文件授权涵盖所有参数。CommandLine: 条目仅涵盖完全相同的命令行。"
 
+# AI Translated
 msgid "Executable or command name"
-msgstr ""
+msgstr "可执行文件或命令名称"
 
 # AI Translated
 msgid "Allow this plugin to create threads."
 msgstr "允许此插件创建线程。"
 
+# AI Translated
 #. TRN The name of a plugin permission: calling OrcaSlicer's tools, the commands AI agents call (MCP tools).
 msgid "OrcaSlicer tools"
-msgstr "APslicer tools"
+msgstr "APslicer 工具"
 
+# AI Translated
 msgid "Allow this plugin to call OrcaSlicer's tools, as AI agents do: change your project, presets and files, run post-processing scripts, and answer dialogs, permission requests included."
-msgstr "Allow this plugin to call APslicer's tools, as AI agents do: change your project, presets and files, run post-processing scripts, and answer dialogs, permission requests included."
+msgstr "允许此插件像 AI 智能体一样调用 APslicer 的工具：更改您的项目、预设和文件，运行后处理脚本，并应答对话框（包括权限请求）。"
 
 # AI Translated
 msgid "Enter a category and event separated by a colon, such as Socket:socket.__new__."
@@ -41767,20 +41941,23 @@ msgstr "添加"
 msgid "Add value to %s"
 msgstr "向 %s 添加值"
 
+# AI Translated
 #. TRN %s is the original permission value that was removed outside this dialog.
 #, c-format, boost-format
 msgid "The original value is no longer granted: %s. Add the edited value or discard it."
-msgstr ""
+msgstr "原始值已不再被授权：%s。请添加编辑后的值或放弃。"
 
+# AI Translated
 #. TRN %s is the original permission value before the user's unsaved edit.
 #, c-format, boost-format
 msgid "Unsaved edit of: %s"
-msgstr ""
+msgstr "未保存的编辑：%s"
 
+# AI Translated
 #. TRN %s is the original permission value whose unsaved edit will be discarded.
 #, c-format, boost-format
 msgid "Discard edit of %s"
-msgstr ""
+msgstr "放弃对 %s 的编辑"
 
 # AI Translated
 msgctxt "Permission value"
@@ -41901,6 +42078,7 @@ msgstr "缺失的插件"
 msgid "Refreshing plugins data"
 msgstr "正在刷新插件数据"
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Enable full access for \"%s\"?\n"
@@ -41909,29 +42087,37 @@ msgid ""
 "\n"
 "Only enable this for a plugin you trust."
 msgstr ""
-"Enable full access for \"%s\"?\n"
+"是否为“%s”启用完全访问？\n"
 "\n"
-"Full access turns off permission auditing for this plugin: its file system, network, process, thread, event and APslicer tools permissions are no longer checked. The plugin can read and write most files your user account can access, including startup scripts, SSH keys and a writable APslicer installation. Modifying startup or application files can let code run outside these checks. Direct Python access to APslicer's configuration, secret, certificate and install-state paths stays blocked, but subprocesses are not restricted. Full access is not a sandbox.\n"
+"完全访问会关闭此插件的权限审计：不再检查其文件系统、网络、进程、线程、事件和 APslicer 工具权限。该插件可以读写您的用户账户可访问的大多数文件，包括启动脚本、SSH 密钥和可写入的 APslicer 安装。修改启动文件或应用程序文件可能会让代码在这些检查之外运行。通过 Python 直接访问 APslicer 的配置、机密、证书和安装状态路径仍被阻止，但子进程不受限制。完全访问不是沙盒。\n"
 "\n"
-"Only enable this for a plugin you trust."
+"请只对您信任的插件启用此功能。"
 
 # AI Translated
 msgid "Invalid permission save request."
 msgstr "无效的权限保存请求。"
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Allow \"%s\" to delete entries in all folders?\n"
 "\n"
 "This includes deleting existing files and folders accessible to your account. Protected paths remain blocked. Only allow this for a plugin you trust."
 msgstr ""
+"是否允许“%s”在所有文件夹中删除条目？\n"
+"\n"
+"这包括删除您的账户可访问的现有文件和文件夹。受保护的路径仍被阻止。请只对您信任的插件允许此操作。"
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Allow \"%s\" to create entries in all folders?\n"
 "\n"
 "This includes creating files and folders accessible to your account. Protected paths remain blocked. Only allow this for a plugin you trust."
 msgstr ""
+"是否允许“%s”在所有文件夹中创建条目？\n"
+"\n"
+"这包括创建您的账户可访问的文件和文件夹。受保护的路径仍被阻止。请只对您信任的插件允许此操作。"
 
 # AI Translated
 msgid "Failed to save permissions."
@@ -41942,19 +42128,27 @@ msgstr "保存权限失败。"
 msgid "Cannot save \"%1%\": %2%"
 msgstr "无法保存“%1%”：%2%"
 
+# AI Translated
 #, boost-format
 msgid ""
 "Allow \"%1%\" to delete entries throughout \"%2%\"?\n"
 "\n"
 "This covers the entire filesystem, drive, or network share named by this path, including existing files and folders in nested folders. Protected paths remain blocked. Only allow this for a plugin you trust."
 msgstr ""
+"是否允许“%1%”在整个“%2%”中删除条目？\n"
+"\n"
+"这涵盖此路径所指的整个文件系统、驱动器或网络共享，包括嵌套文件夹中的现有文件和文件夹。受保护的路径仍被阻止。请只对您信任的插件允许此操作。"
 
+# AI Translated
 #, boost-format
 msgid ""
 "Allow \"%1%\" to create entries throughout \"%2%\"?\n"
 "\n"
 "This covers the entire filesystem, drive, or network share named by this path, including nested folders. Protected paths remain blocked. Only allow this for a plugin you trust."
 msgstr ""
+"是否允许“%1%”在整个“%2%”中创建条目？\n"
+"\n"
+"这涵盖此路径所指的整个文件系统、驱动器或网络共享，包括嵌套文件夹。受保护的路径仍被阻止。请只对您信任的插件允许此操作。"
 
 # AI Translated
 #, c-format, boost-format
@@ -42109,20 +42303,25 @@ msgstr "打印机连接"
 msgid "Please set up your printer connection to view the device."
 msgstr "请先设置打印机连接以查看设备。"
 
+# AI Translated
 msgid "In the Prepare tab, click the Wi-Fi icon next to your printer."
-msgstr ""
+msgstr "在“准备”选项卡中，点击打印机旁边的 Wi-Fi 图标。"
 
+# AI Translated
 msgid "Enter the printer's IP address: Wi-Fi, cable (RJ45), or both. APslicer uses whichever answers."
-msgstr ""
+msgstr "输入打印机的 IP 地址：Wi-Fi、网线 (RJ45) 或两者。APslicer 会使用能响应的那个。"
 
+# AI Translated
 msgid "The IP address is shown on the printer's screen, in its network or Wi-Fi settings."
-msgstr ""
+msgstr "IP 地址显示在打印机屏幕上的网络或 Wi-Fi 设置中。"
 
+# AI Translated
 msgid "Click OK: this Device tab then shows your printer."
-msgstr ""
+msgstr "点击“确定”：此“设备”选项卡随后会显示您的打印机。"
 
+# AI Translated
 msgid "A printer that has just been switched on can take up to a minute to answer: wait a little, then click Refresh."
-msgstr ""
+msgstr "刚开机的打印机可能需要最多一分钟才能响应：请稍候，然后点击“刷新”。"
 
 msgid "No model information"
 msgstr "该模型没有相关信息"
@@ -42393,67 +42592,83 @@ msgstr "无法读取纹理文件。"
 msgid "Projection frame - drag over the model, then Apply"
 msgstr "投影框：拖动到模型上，然后单击“应用”"
 
+# AI Translated
 msgid "Separator"
-msgstr ""
+msgstr "分隔符"
 
+# AI Translated
 msgid "Auto orient"
-msgstr ""
+msgstr "自动朝向"
 
+# AI Translated
 msgid "Group name"
-msgstr ""
+msgstr "组名称"
 
+# AI Translated
 msgid "Customize Toolbar"
-msgstr ""
+msgstr "自定义工具栏"
 
+# AI Translated
 msgid "Uncheck an icon to hide it. Select a row and move it to change the order."
-msgstr ""
+msgstr "取消勾选图标即可隐藏。选择一行并移动可更改顺序。"
 
+# AI Translated
 msgid "Object tools"
-msgstr ""
+msgstr "对象工具"
 
+# AI Translated
 msgid "Reset to default"
-msgstr ""
+msgstr "恢复默认"
 
+# AI Translated
 msgctxt "Move a row"
 msgid "Up"
-msgstr ""
+msgstr "上移"
 
+# AI Translated
 msgctxt "Move a row"
 msgid "Down"
-msgstr ""
+msgstr "下移"
 
+# AI Translated
 msgctxt "Verb"
 msgid "Group"
-msgstr ""
+msgstr "编组"
 
+# AI Translated
 msgid "Ungroup"
-msgstr ""
+msgstr "取消编组"
 
+# AI Translated
 #. TRN Tooltip of the Move up button in the Customize Toolbar dialog. %1% is a key chord such as "Alt+Arrow Up".
 #. TRN Tooltip of a row's arrow in the Customize Toolbar dialog. %1% is a key chord such as "Alt+Arrow Up".
 #, boost-format
 msgid "Move up (%1%)"
-msgstr ""
+msgstr "上移 (%1%)"
 
+# AI Translated
 #. TRN Tooltip of the Move down button in the Customize Toolbar dialog. %1% is a key chord such as "Alt+Arrow Down".
 #. TRN Tooltip of a row's arrow in the Customize Toolbar dialog. %1% is a key chord such as "Alt+Arrow Down".
 #, boost-format
 msgid "Move down (%1%)"
-msgstr ""
+msgstr "下移 (%1%)"
 
+# AI Translated
 #. TRN Tooltip of the "Group" button. %1% and %2% are key names such as "Ctrl" and "Shift".
 #, boost-format
 msgid "%1%+click or %2%+click icons of one list to select several, then group them under one toolbar button."
-msgstr ""
+msgstr "在同一列表中按 %1%+点击或 %2%+点击可选择多个图标，然后将它们编组到一个工具栏按钮下。"
 
+# AI Translated
 #. TRN Default name of a new toolbar group in the Customize Toolbar dialog. %1% is a number.
 #, boost-format
 msgid "Group %1%"
-msgstr ""
+msgstr "组 %1%"
 
+# AI Translated
 #. TRN Shown next to a toolbar icon the current printer or selection leaves off the toolbar.
 msgid "(not on the toolbar right now)"
-msgstr ""
+msgstr "（当前不在工具栏上）"
 
 # AI Translated
 msgid "Moving island  |  release to drop, Esc to cancel"
@@ -42842,19 +43057,27 @@ msgstr "不再显示此提示"
 msgid "Tip: You can review and change this plugin's saved permissions in the Plugins dialog, on the Permissions tab."
 msgstr "提示：您可以在插件对话框的“权限”选项卡中查看和更改此插件已保存的权限。"
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to create files anywhere on this computer.\n"
 "\n"
 "Paths the host denies stay blocked."
 msgstr ""
+"插件“%s”正在请求在此计算机上的任意位置创建文件。\n"
+"\n"
+"主程序拒绝的路径仍被阻止。"
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to delete files anywhere on this computer.\n"
 "\n"
 "Paths the host denies stay blocked."
 msgstr ""
+"插件“%s”正在请求在此计算机上的任意位置删除文件。\n"
+"\n"
+"主程序拒绝的路径仍被阻止。"
 
 # AI Translated
 #, c-format, boost-format
@@ -42867,6 +43090,7 @@ msgstr ""
 "\n"
 "此操作未提供审计钩子可显示的目标。"
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to create files in the following folder:\n"
@@ -42879,7 +43103,12 @@ msgid_plural ""
 "\n"
 "Approval covers creating entries directly inside each listed folder. Only targets ending in /* or \\* also include their folder's subfolders, at any depth. Exact folder targets cover the entries directly inside that folder only. A target that is a filesystem, drive, or network share root, such as /*, C:\\*, or \\\\server\\share\\*, covers that entire filesystem, drive, or network share."
 msgstr[0] ""
+"插件“%s”正在请求在以下文件夹中创建文件：\n"
+"%s\n"
+"\n"
+"批准的范围为直接在所列文件夹中创建条目。只有以 /* 或 \\* 结尾的目标才同时包含该文件夹任意深度的子文件夹。精确的文件夹目标仅涵盖直接位于该文件夹中的条目。文件系统、驱动器或网络共享的根目录目标（如 /*、C:\\* 或 \\\\server\\share\\*）涵盖整个文件系统、驱动器或网络共享。"
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to delete files in the following folder:\n"
@@ -42892,7 +43121,12 @@ msgid_plural ""
 "\n"
 "Approval covers deleting entries directly inside each listed folder. Only targets ending in /* or \\* also include their folder's subfolders, at any depth. Exact folder targets cover the entries directly inside that folder only. A target that is a filesystem, drive, or network share root, such as /*, C:\\*, or \\\\server\\share\\*, covers that entire filesystem, drive, or network share."
 msgstr[0] ""
+"插件“%s”正在请求在以下文件夹中删除文件：\n"
+"%s\n"
+"\n"
+"批准的范围为直接删除所列文件夹中的条目。只有以 /* 或 \\* 结尾的目标才同时包含该文件夹任意深度的子文件夹。精确的文件夹目标仅涵盖直接位于该文件夹中的条目。文件系统、驱动器或网络共享的根目录目标（如 /*、C:\\* 或 \\\\server\\share\\*）涵盖整个文件系统、驱动器或网络共享。"
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to create files in the following folder:\n"
@@ -42905,7 +43139,12 @@ msgid_plural ""
 "\n"
 "Approval covers creating entries directly inside each listed folder. Only targets ending in /* or \\* also include their folder's subfolders, at any depth. Exact folder targets cover the entries directly inside that folder only."
 msgstr[0] ""
+"插件“%s”正在请求在以下文件夹中创建文件：\n"
+"%s\n"
+"\n"
+"批准的范围为直接在所列文件夹中创建条目。只有以 /* 或 \\* 结尾的目标才同时包含该文件夹任意深度的子文件夹。精确的文件夹目标仅涵盖直接位于该文件夹中的条目。"
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to delete files in the following folder:\n"
@@ -42918,6 +43157,10 @@ msgid_plural ""
 "\n"
 "Approval covers deleting entries directly inside each listed folder. Only targets ending in /* or \\* also include their folder's subfolders, at any depth. Exact folder targets cover the entries directly inside that folder only."
 msgstr[0] ""
+"插件“%s”正在请求在以下文件夹中删除文件：\n"
+"%s\n"
+"\n"
+"批准的范围为直接删除所列文件夹中的条目。只有以 /* 或 \\* 结尾的目标才同时包含该文件夹任意深度的子文件夹。精确的文件夹目标仅涵盖直接位于该文件夹中的条目。"
 
 # AI Translated
 #, c-format, boost-format
@@ -42943,6 +43186,7 @@ msgstr[0] ""
 "插件“%s”正在请求读写以下文件：\n"
 "%s"
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to create files in the following folder:\n"
@@ -42955,7 +43199,12 @@ msgid_plural ""
 "\n"
 "Approval covers creating entries directly inside each listed folder. It does not cover their subfolders."
 msgstr[0] ""
+"插件“%s”正在请求在以下文件夹中创建文件：\n"
+"%s\n"
+"\n"
+"批准的范围为直接在所列文件夹中创建条目，不包括其子文件夹。"
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to delete files in the following folder:\n"
@@ -42968,6 +43217,10 @@ msgid_plural ""
 "\n"
 "Approval covers deleting entries directly inside each listed folder. It does not cover their subfolders."
 msgstr[0] ""
+"插件“%s”正在请求在以下文件夹中删除文件：\n"
+"%s\n"
+"\n"
+"批准的范围为直接删除所列文件夹中的条目，不包括其子文件夹。"
 
 # AI Translated
 #, c-format, boost-format
@@ -42995,6 +43248,7 @@ msgstr ""
 "\n"
 "批准后，插件可与所列主机建立原始网络连接。批准不限制端口。"
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to run the following exact command line:\n"
@@ -43007,7 +43261,12 @@ msgid_plural ""
 "\n"
 "Approval is saved for each exact command line, including its arguments, and covers only that line. A different command line, including different arguments, asks again. The full command lines are shown and saved, so they may contain sensitive values."
 msgstr[0] ""
+"插件“%s”正在请求运行以下确切的命令行：\n"
+"%s\n"
+"\n"
+"批准仅针对每条完全相同的命令行（包括其参数）保存，且只涵盖该命令行。不同的命令行（包括参数不同）会再次询问。完整的命令行会被显示和保存，因此可能包含敏感值。"
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to run the following commands:\n"
@@ -43020,7 +43279,12 @@ msgid_plural ""
 "\n"
 "Approval covers the listed executables with any arguments. Each listed exact command line is saved with its arguments and covers only that command line. Exact command lines are shown and saved in full, so they may contain sensitive values. Approving a shell allows it to run any command."
 msgstr[0] ""
+"插件“%s”正在请求运行以下命令：\n"
+"%s\n"
+"\n"
+"批准涵盖所列的可执行文件及任意参数。所列的每条确切命令行连同其参数一起保存，且只涵盖该命令行。确切命令行会被完整显示和保存，因此可能包含敏感值。批准 shell 即允许它运行任何命令。"
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to run the following command:\n"
@@ -43033,12 +43297,17 @@ msgid_plural ""
 "\n"
 "Approval covers any arguments. Approving a shell allows it to run any command."
 msgstr[0] ""
+"插件“%s”正在请求运行以下命令：\n"
+"%s\n"
+"\n"
+"批准涵盖任意参数。批准 shell 即允许它运行任何命令。"
 
 # AI Translated
 #, c-format, boost-format
 msgid "Plugin \"%s\" is requesting permission to create a thread."
 msgstr "插件“%s”正在请求创建线程的权限。"
 
+# AI Translated
 #. TRN %s is the plugin's name. "OrcaSlicer's tools" are the commands AI agents call (MCP tools).
 #, c-format, boost-format
 msgid ""
@@ -43046,10 +43315,11 @@ msgid ""
 "\n"
 "Allow it only for a plugin you trust."
 msgstr ""
-"Plugin \"%s\" asks to call APslicer's tools, as AI agents do. With them it can change your project, presets and files, run post-processing scripts and other programs, work in APslicer's window while you use it, and answer dialogs, permission requests included, so it can also give itself any other permission.\n"
+"插件“%s”请求像 AI 智能体一样调用 APslicer 的工具。借助这些工具，它可以更改您的项目、预设和文件，运行后处理脚本和其他程序，在您使用 APslicer 时操作其窗口，并应答对话框（包括权限请求），因此它也能为自己授予任何其他权限。\n"
 "\n"
-"Allow it only for a plugin you trust."
+"请只对您信任的插件允许此操作。"
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to replace the running application with:\n"
@@ -43057,12 +43327,17 @@ msgid ""
 "\n"
 "Approval covers any arguments. Approving a shell allows it to run any command."
 msgstr ""
+"插件“%s”正在请求将正在运行的应用程序替换为：\n"
+"%s\n"
+"\n"
+"批准涵盖任意参数。批准 shell 即允许它运行任何命令。"
 
 # AI Translated
 #, c-format, boost-format
 msgid "Plugin \"%s\" is requesting permission for the Python audit event \"%s\"."
 msgstr "插件“%s”正在请求 Python 审计事件“%s”的权限。"
 
+# AI Translated
 #. TRN %1% is the path the plugin tried to create or delete; %2% is the folder saved as a
 #. grant if the user approves.
 #, boost-format
@@ -43070,7 +43345,10 @@ msgid ""
 "Target: %1%\n"
 "Saved folder: %2%"
 msgstr ""
+"目标：%1%\n"
+"保存的文件夹：%2%"
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to create the following entry:\n"
@@ -43083,7 +43361,12 @@ msgid_plural ""
 "\n"
 "If you approve, the folder shown with each target is saved as a grant for future operations. Each grant covers creating entries directly inside its folder. It does not cover the subfolders inside that folder."
 msgstr[0] ""
+"插件“%1%”正在请求创建以下条目：\n"
+"%2%\n"
+"\n"
+"如果您批准，每个目标旁显示的文件夹将保存为授权，供以后的操作使用。每项授权涵盖直接在其文件夹中创建条目，不包括该文件夹中的子文件夹。"
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to delete the following entry:\n"
@@ -43096,6 +43379,10 @@ msgid_plural ""
 "\n"
 "If you approve, the folder shown with each target is saved as a grant for future operations. Each grant covers deleting entries directly inside its folder. It does not cover the subfolders inside that folder."
 msgstr[0] ""
+"插件“%1%”正在请求删除以下条目：\n"
+"%2%\n"
+"\n"
+"如果您批准，每个目标旁显示的文件夹将保存为授权，供以后的操作使用。每项授权涵盖直接删除其文件夹中的条目，不包括该文件夹中的子文件夹。"
 
 # AI Translated
 msgid "Plugin permission request"
@@ -43105,6 +43392,7 @@ msgstr "插件权限请求"
 msgid "Plugin permissions"
 msgstr "插件权限"
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to recursively delete the following folder:\n"
@@ -43112,7 +43400,12 @@ msgid ""
 "\n"
 "This target is a filesystem, drive, or network share root. Approval covers that entire filesystem, drive, or network share, and applies to the next matching attempt within one minute after you approve. The current attempt has already been denied. It is not saved as a permission and cannot be reused for another operation. Protected paths stay blocked."
 msgstr ""
+"插件“%1%”正在请求递归删除以下文件夹：\n"
+"%2%\n"
+"\n"
+"此目标是文件系统、驱动器或网络共享的根目录。批准涵盖整个文件系统、驱动器或网络共享，并适用于批准后一分钟内的下一次匹配尝试。当前尝试已被拒绝。它不会保存为权限，也不能用于其他操作。受保护的路径仍被阻止。"
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to recursively delete the following folder:\n"
@@ -43120,7 +43413,12 @@ msgid ""
 "\n"
 "This target is a filesystem, drive, or network share root. Approval covers that entire filesystem, drive, or network share while this operation runs. It is not saved as a permission and cannot be reused for another operation. Protected paths stay blocked."
 msgstr ""
+"插件“%1%”正在请求递归删除以下文件夹：\n"
+"%2%\n"
+"\n"
+"此目标是文件系统、驱动器或网络共享的根目录。批准在此操作运行期间涵盖整个文件系统、驱动器或网络共享。它不会保存为权限，也不能用于其他操作。受保护的路径仍被阻止。"
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to recursively delete the following folder:\n"
@@ -43128,7 +43426,12 @@ msgid ""
 "\n"
 "Approval covers deleting the entries in this folder and everything inside it, and applies to the next matching attempt within one minute after you approve. The current attempt has already been denied. It is not saved as a permission and cannot be reused for another operation. Protected paths stay blocked."
 msgstr ""
+"插件“%1%”正在请求递归删除以下文件夹：\n"
+"%2%\n"
+"\n"
+"批准涵盖删除此文件夹中的条目及其中的所有内容，并适用于批准后一分钟内的下一次匹配尝试。当前尝试已被拒绝。它不会保存为权限，也不能用于其他操作。受保护的路径仍被阻止。"
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to recursively delete the following folder:\n"
@@ -43136,6 +43439,10 @@ msgid ""
 "\n"
 "Approval covers deleting the entries in this folder and everything inside it while this operation runs. It is not saved as a permission and cannot be reused for another operation. Protected paths stay blocked."
 msgstr ""
+"插件“%1%”正在请求递归删除以下文件夹：\n"
+"%2%\n"
+"\n"
+"批准在此操作运行期间涵盖删除此文件夹中的条目及其中的所有内容。它不会保存为权限，也不能用于其他操作。受保护的路径仍被阻止。"
 
 # AI Translated
 msgid "The preset stores invalid plugin capability configuration JSON."
@@ -43181,8 +43488,9 @@ msgstr "切片流水线"
 msgid "Resource Texture"
 msgstr "资源纹理"
 
+# AI Translated
 msgid "Resource Printer Asset"
-msgstr ""
+msgstr "资源打印机素材"
 
 # AI Translated
 msgid "The plugin's configuration UI was empty. Showing the default editor."
@@ -43351,20 +43659,25 @@ msgstr "资源纹理目录位于插件文件夹之外"
 msgid "Resource texture directory could not be read"
 msgstr "无法读取资源纹理目录"
 
+# AI Translated
 msgid "Printer asset directory is not set"
-msgstr ""
+msgstr "未设置打印机素材目录"
 
+# AI Translated
 msgid "Printer asset directory could not be resolved"
-msgstr ""
+msgstr "无法解析打印机素材目录"
 
+# AI Translated
 msgid "Printer asset path is not a directory"
-msgstr ""
+msgstr "打印机素材路径不是目录"
 
+# AI Translated
 msgid "Printer asset directory is outside the plugin folder"
-msgstr ""
+msgstr "打印机素材目录位于插件文件夹之外"
 
+# AI Translated
 msgid "Printer asset directory could not be read"
-msgstr ""
+msgstr "无法读取打印机素材目录"
 
 # AI Translated
 #. TRN %1% is the system error message.
@@ -43403,10 +43716,11 @@ msgstr "Python 解释器未初始化：%1%"
 msgid "Plugin manifest is invalid: %1%"
 msgstr "插件清单无效：%1%"
 
+# AI Translated
 #. TRN %1% is the uv/installation error detail.
 #, boost-format
 msgid "Failed to install plugin wheel: %1%"
-msgstr ""
+msgstr "安装插件 wheel 失败：%1%"
 
 # AI Translated
 #, boost-format
@@ -43468,12 +43782,15 @@ msgstr "云端插件 UUID 不是有效的标识符：%1%"
 msgid "Failed to create plugin directory %1%: %2%"
 msgstr "创建插件目录 %1% 失败：%2%"
 
+# AI Translated
 #. TRN %1% is the name of a TOML table, %2% an example of the comment block that holds it.
 #, boost-format
 msgid ""
 "The plugin has no name. Its PEP 723 block needs a %1% table with a name, as in:\n"
 "%2%"
 msgstr ""
+"插件没有名称。其 PEP 723 块需要一个带有 name 的 %1% 表，例如：\n"
+"%2%"
 
 # AI Translated
 #. TRN %1% is a folder path, %2% the system error message.
@@ -43512,8 +43829,9 @@ msgstr "发现重复的插件标识：%1%"
 msgid "Plugin load is still in progress"
 msgstr "插件仍在加载中"
 
+# AI Translated
 msgid "Plugin update is in progress."
-msgstr ""
+msgstr "插件正在更新。"
 
 # AI Translated
 #, boost-format
@@ -43539,8 +43857,9 @@ msgstr "插件加载出现意外失败"
 msgid "Plugin manifest not found: %1%"
 msgstr "未找到插件清单：%1%"
 
+# AI Translated
 msgid "Plugin discovery is still running"
-msgstr ""
+msgstr "插件发现仍在进行"
 
 # AI Translated
 msgid "Failed to fetch plugins from the cloud. See logs for details."
@@ -43566,38 +43885,45 @@ msgstr "下载云端插件失败。"
 msgid "Only cloud plugins can be updated."
 msgstr "只能更新云端插件。"
 
+# AI Translated
 msgid "A plugin update is already in progress."
-msgstr ""
+msgstr "已有插件更新正在进行。"
 
 # AI Translated
 msgid "No update is available for this plugin."
 msgstr "此插件没有可用更新。"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Sign in to OrcaCloud to update this plugin."
-msgstr "Sign in to Cloud to update this plugin."
+msgstr "登录 Cloud 以更新此插件。"
 
 # AI Translated
 #, boost-format
 msgid "Failed to read plugin install state: %1%"
 msgstr "读取插件安装状态失败：%1%"
 
+# AI Translated
 msgid "The cloud account changed while the plugin was updating. Please try again."
-msgstr ""
+msgstr "插件更新期间云端账户发生了变化。请重试。"
 
 # AI Translated
 msgid "Refusing to delete a plugin outside the known plugin directories."
 msgstr "拒绝删除已知插件目录之外的插件。"
 
+# AI Translated
 #, boost-format
 msgid "The previous version also failed to reload: %1%"
-msgstr ""
+msgstr "之前的版本也无法重新加载：%1%"
 
+# AI Translated
 msgid "The previous plugin files could not be restored."
-msgstr ""
+msgstr "无法恢复之前的插件文件。"
 
+# AI Translated
 #, boost-format
 msgid "Updated the plugin, but failed to reload it: %1%"
-msgstr ""
+msgstr "插件已更新，但重新加载失败：%1%"
 
 # AI Translated
 msgid "Refusing to update a plugin outside the known plugin directories."
@@ -44069,242 +44395,316 @@ msgstr "预计时间："
 msgid "Remaining time:"
 msgstr "剩余时间："
 
+# AI Translated
 msgid "Suggestions"
-msgstr ""
+msgstr "建议"
 
+# AI Translated
 #. TRN Read by a screen reader for the line numbers beside the code editor.
 msgid "Line numbers. Press Enter to use the fold buttons with the arrow keys, and Escape to leave them."
-msgstr ""
+msgstr "行号。按 Enter 可用方向键使用折叠按钮，按 Esc 离开。"
 
+# AI Translated
 msgid "Line numbers"
-msgstr ""
+msgstr "行号"
 
+# AI Translated
 #. TRN Read by a screen reader for the code editor's text.
 msgid "Code. Press Enter to start editing, and Escape to leave the editor."
-msgstr ""
+msgstr "代码。按 Enter 开始编辑，按 Esc 离开编辑器。"
 
+# AI Translated
 msgid "Code editor"
-msgstr ""
+msgstr "代码编辑器"
 
+# AI Translated
 #. TRN Shown when a person types in the code editor while a script runs.
 msgid "You can edit once the run ends."
-msgstr ""
+msgstr "运行结束后才能编辑。"
 
+# AI Translated
 #. TRN The two %s are line numbers.
 #, c-format, boost-format
 msgid "Unfold lines %s to %s"
-msgstr ""
+msgstr "展开第 %s 至 %s 行"
 
+# AI Translated
 #. TRN A button beside the code editor's line numbers that shows lines it hid.
 msgctxt "Code editor"
 msgid "Unfold"
-msgstr ""
+msgstr "展开"
 
+# AI Translated
 #. TRN %s is a line number.
 #, c-format, boost-format
 msgid "Fold the lines from line %s"
-msgstr ""
+msgstr "从第 %s 行开始折叠"
 
+# AI Translated
 #. TRN A button beside the code editor's line numbers that hides the lines of a block.
 msgctxt "Code editor"
 msgid "Fold"
-msgstr ""
+msgstr "折叠"
 
+# AI Translated
 #. TRN The two %s are line numbers.
 #, c-format, boost-format
 msgid "Fold or unfold lines %s to %s"
-msgstr ""
+msgstr "折叠或展开第 %s 至 %s 行"
 
+# AI Translated
 msgid "Find all"
-msgstr ""
+msgstr "查找全部"
 
+# AI Translated
 msgid "Search for"
-msgstr ""
+msgstr "查找内容"
 
+# AI Translated
 msgid "Replace all"
-msgstr ""
+msgstr "全部替换"
 
+# AI Translated
 #. TRN A button of the code editor's search box that replaces the next match.
 msgctxt "Code editor"
 msgid "Replace"
-msgstr ""
+msgstr "替换"
 
+# AI Translated
 msgid "Replace with"
-msgstr ""
+msgstr "替换为"
 
+# AI Translated
 #. TRN The code editor's search box: the first %s is the match the cursor is on, the second how many there are.
 #, c-format, boost-format
 msgid "%s of %s"
-msgstr ""
+msgstr "第 %s 个，共 %s 个"
 
+# AI Translated
 msgid "Search in the selection"
-msgstr ""
+msgstr "在选中内容中查找"
 
+# AI Translated
 msgid "Use a regular expression"
-msgstr ""
+msgstr "使用正则表达式"
 
+# AI Translated
 #. TRN Shows or hides the replace field of the code editor's search box.
 msgid "Show or hide Replace"
-msgstr ""
+msgstr "显示或隐藏“替换”"
 
+# AI Translated
 msgid "Match whole words"
-msgstr ""
+msgstr "全字匹配"
 
+# AI Translated
 #. TRN Read by a screen reader as the cursor moves in the code editor; %s is a line number.
 #, c-format, boost-format
 msgid "Cursor on line %s"
-msgstr ""
+msgstr "光标位于第 %s 行"
 
+# AI Translated
 msgid "Model downloaded"
-msgstr ""
+msgstr "模型已下载"
 
+# AI Translated
 #, boost-format
 msgid "\"%1%\" is ready. What do you want to do?"
-msgstr ""
+msgstr "“%1%”已就绪。您想做什么？"
 
+# AI Translated
 msgid "Open in APslicer"
-msgstr ""
+msgstr "在 APslicer 中打开"
 
+# AI Translated
 msgid "Save on my PC"
-msgstr ""
+msgstr "保存到我的电脑"
 
+# AI Translated
 msgid "Remember my choice (can be changed at the top of the Models tab)"
-msgstr ""
+msgstr "记住我的选择（可在“模型”选项卡顶部更改）"
 
+# AI Translated
 msgid "After a download:"
-msgstr ""
+msgstr "下载后："
 
+# AI Translated
 msgid "Ask me"
-msgstr ""
+msgstr "询问我"
 
+# AI Translated
 msgid "Save the model"
-msgstr ""
+msgstr "保存模型"
 
+# AI Translated
 #, boost-format
 msgid "Could not save the file: %1%"
-msgstr ""
+msgstr "无法保存文件：%1%"
 
+# AI Translated
 #, boost-format
 msgid "Delete the printer \"%1%\" from your list?"
-msgstr ""
+msgstr "是否从列表中删除打印机“%1%”？"
 
+# AI Translated
 msgid "This is your only printer. Add the new one first, then you can delete this one."
-msgstr ""
+msgstr "这是您唯一的打印机。请先添加新打印机，然后才能删除这台。"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: the quoted control changed to the + Add button
 #, boost-format
 msgid ""
 "Delete the printer \"%1%\" from your list?\n"
-"You can add it back at any time with \"Add or remove printers\"."
+"You can add it back at any time with the \"+ Add\" button."
 msgstr ""
+"是否从列表中删除打印机“%1%”？\n"
+"您可以随时通过“+ 添加”按钮将其重新添加。"
 
+# AI Translated
 msgid "Supports:"
-msgstr ""
+msgstr "支撑："
 
+# AI Translated
 msgid "Support on build plate only"
-msgstr ""
+msgstr "仅在热床上生成支撑"
 
+# AI Translated
 msgid "Infill:"
-msgstr ""
+msgstr "填充："
 
+# AI Translated
 msgid "Tell APslicer what you changed on your printer. The settings adapt and are saved as a new printer, the original one is kept."
-msgstr ""
+msgstr "告诉 APslicer 您对打印机做了哪些改动。设置会相应调整并保存为一台新打印机，原打印机保留不变。"
 
+# AI Translated
 #, boost-format
 msgid "Step %1% of %2%"
-msgstr ""
+msgstr "第 %1% 步，共 %2% 步"
 
+# AI Translated
 msgid "Nothing changed: choose at least one modification, or press Cancel."
-msgstr ""
+msgstr "没有任何更改：请至少选择一项改装，或按“取消”。"
 
+# AI Translated
 msgid "Direct drive: retraction 0.8 mm at 40 mm/s."
-msgstr ""
+msgstr "近程挤出：回抽 0.8 mm，速度 40 mm/s。"
 
+# AI Translated
 msgid "Bowden: retraction 5 mm at 45 mm/s."
-msgstr ""
+msgstr "远程挤出：回抽 5 mm，速度 45 mm/s。"
 
+# AI Translated
 msgid "Hotend noted in the printer's notes."
-msgstr ""
+msgstr "热端已记录在打印机的备注中。"
 
+# AI Translated
 msgid "Firmware changed."
-msgstr ""
+msgstr "固件已更改。"
 
+# AI Translated
 msgid "Firmware not recognised: kept as it is, noted in the printer's notes."
-msgstr ""
+msgstr "无法识别固件：保持不变，已记录在打印机的备注中。"
 
+# AI Translated
 msgid "Universal Klipper start and end G-code (no macro needed)."
-msgstr ""
+msgstr "通用 Klipper 开始和结束 G-code（无需宏）。"
 
+# AI Translated
 #, boost-format
 msgid "Start macro renamed to %1%, end macro to %2%."
-msgstr ""
+msgstr "开始宏已重命名为 %1%，结束宏已重命名为 %2%。"
 
+# AI Translated
 msgid "Frame and motion noted in the printer's notes (speeds unchanged)."
-msgstr ""
+msgstr "机架和运动系统已记录在打印机的备注中（速度未更改）。"
 
+# AI Translated
 msgid "Automatic levelling added after homing."
-msgstr ""
+msgstr "已在回原点后添加自动调平。"
 
+# AI Translated
 #, boost-format
 msgid "Nozzle %1% mm: layer heights from %2% to %3% mm."
-msgstr ""
+msgstr "喷嘴 %1% mm：层高 %2% 到 %3% mm。"
 
+# AI Translated
 msgid "Universal start and end G-code (no macro needed)."
-msgstr ""
+msgstr "通用开始和结束 G-code（无需宏）。"
 
+# AI Translated
 msgid "Universal start and end G-code"
-msgstr ""
+msgstr "通用开始和结束 G-code"
 
+# AI Translated
 msgid "Paste your own start and end G-code in Printer settings > Machine G-code."
-msgstr ""
+msgstr "请将您自己的开始和结束 G-code 粘贴到“打印机设置 > 打印机G-code”中。"
 
+# AI Translated
 msgid "Own start and end G-code (to paste in Printer settings)"
-msgstr ""
+msgstr "自己的开始和结束 G-code（需粘贴到打印机设置中）"
 
+# AI Translated
 msgid "Your notes are saved with the printer."
-msgstr ""
+msgstr "您的备注已随打印机一起保存。"
 
+# AI Translated
 #, boost-format
 msgid "Saved as \"%1%\"."
-msgstr ""
+msgstr "已保存为“%1%”。"
 
+# AI Translated
 msgid "Choose what this button does: print, send or export"
-msgstr ""
+msgstr "选择此按钮的功能：打印、发送或导出"
 
+# AI Translated
 msgid "Choose what to slice: this plate or all plates"
-msgstr ""
+msgstr "选择切片对象：此盘或所有盘"
 
+# AI Translated
 msgid "Dark grey"
-msgstr ""
+msgstr "深灰色"
 
+# AI Translated
 msgid "Grey"
-msgstr ""
+msgstr "灰色"
 
+# AI Translated
 msgid ""
 "The text colour and the background colour are too close: the text will be hard or impossible to read.\n"
 "\n"
 "Apply anyway?"
 msgstr ""
+"文字颜色和背景颜色过于接近：文字将难以阅读，甚至无法阅读。\n"
+"\n"
+"仍然应用吗？"
 
+# AI Translated
 msgid "Colours hard to read"
-msgstr ""
+msgstr "颜色难以阅读"
 
+# AI Translated
 msgid "Other…"
-msgstr ""
+msgstr "其他…"
 
+# AI Translated
 msgid "Search a printer"
-msgstr ""
+msgstr "搜索打印机"
 
+# AI Translated
 msgid "Edit printer settings"
-msgstr ""
+msgstr "编辑打印机设置"
 
+# AI Translated
 msgid "Drag to resize the window"
-msgstr ""
+msgstr "拖动以调整窗口大小"
 
+# AI Translated
 msgid "Drag to change the height of this field"
-msgstr ""
+msgstr "拖动以更改此字段的高度"
 
+# AI Translated
 msgid "Drag to change the width of this field"
-msgstr ""
+msgstr "拖动以更改此字段的宽度"
 
 #: resources/data/hints.ini: [hint:Precise wall]
 msgid ""
@@ -44380,7 +44780,7 @@ msgid ""
 "Did you know that Orca Slicer offers a wide range of keyboard shortcuts and 3D scene operations?"
 msgstr ""
 "如何使用键盘快捷键\n"
-"您知道吗？APslicer Slicer提供了广泛的键盘快捷键和3D场景操作。"
+"您知道吗？APslicer提供了广泛的键盘快捷键和3D场景操作。"
 
 #: resources/data/hints.ini: [hint:Reverse on even]
 msgid ""
@@ -44501,7 +44901,7 @@ msgid ""
 msgstr ""
 "STEP文件\n"
 "您知道吗，通过切片STEP文件而不是STL文件可以提高打印质量。\n"
-"APslicer Slicer支持切片STEP文件，提供比低分辨率STL更平滑的结果。试试看！"
+"APslicer支持切片STEP文件，提供比低分辨率STL更平滑的结果。试试看！"
 
 # AI Translated
 #: resources/data/hints.ini: [hint:Z seam location]

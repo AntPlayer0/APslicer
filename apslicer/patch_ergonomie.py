@@ -68,7 +68,7 @@ FR = {
     "Colour of the 3D view around the plate. Leave empty to follow the background colour.": "Couleur de la vue 3D autour du plateau. Laisse vide pour suivre la couleur de fond.",
     "Add or remove printers": "Ajouter ou enlever des imprimantes",
     "This is your only printer. Add the new one first, then you can delete this one.": "C'est ta seule imprimante. Ajoute d'abord la nouvelle, ensuite tu pourras supprimer celle-ci.",
-    "Delete the printer \"%1%\" from your list?\nYou can add it back at any time with \"Add or remove printers\".": "Supprimer l'imprimante « %1% » de ta liste ?\nTu pourras la remettre quand tu veux avec « Ajouter ou enlever des imprimantes ».",
+    "Delete the printer \"%1%\" from your list?\nYou can add it back at any time with the \"+ Add\" button.": "Supprimer l'imprimante « %1% » de ta liste ?\nTu pourras la remettre quand tu veux avec le bouton « + Ajouter ».",
     "APslicer is based on %1%, a free and open-source slicer. Thanks to its authors and contributors.": "APslicer est basé sur %1%, un slicer libre et gratuit. Merci à ses auteurs et contributeurs.",
     "Delete this printer": "Supprimer cette imprimante",
     "In the Prepare tab, click the Wi-Fi icon next to your printer.": "Dans l'onglet Préparer, clique sur l'icône Wi-Fi à côté de ton imprimante.",

@@ -70,7 +70,7 @@ inline void apslicer_supprimer_imprimante()
     }
     // TRN %1% is a printer name.
     if (MessageDialog(wxGetApp().mainframe,
-                      format_wxstr(_L("Delete the printer \"%1%\" from your list?\nYou can add it back at any time with \"Add or remove printers\"."), nom),
+                      format_wxstr(_L("Delete the printer \"%1%\" from your list?\nYou can add it back at any time with the \"+ Add\" button."), nom),
                       _L("Delete this printer"), wxYES_NO | wxICON_QUESTION).ShowModal() != wxID_YES)
         return;
     const auto fait = Ops::apply_install_set(Ops::changed_install_set(installe, {}, enlever), Ops::PresetChanges::Ask);

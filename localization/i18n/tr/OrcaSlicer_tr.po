@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 09:49+0100\n"
+"POT-Creation-Date: 2026-12-25 14:42+0100\n"
 "PO-Revision-Date: 2026-08-21 23:18+0300\n"
 "Last-Translator: GlauTech\n"
 "Language-Team: \n"
@@ -5148,8 +5148,10 @@ msgstr "Betik durduruldu."
 msgid "The script ran out of time."
 msgstr "Betiğin süresi doldu."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Python is not available in this OrcaSlicer."
-msgstr "Python is not available in this APslicer."
+msgstr "Python bu APslicer'da kullanılamıyor."
 
 # AI Translated
 msgid "The script could not run."
@@ -5209,9 +5211,11 @@ msgstr "Yeniden oynatma dosyası"
 msgid "Write a replay here, or open one."
 msgstr "Buraya bir yeniden oynatma yazın veya bir tane açın."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #. TRN The first comment line a new replay starts with. MCP is the protocol AI agents use to drive OrcaSlicer.
 msgid "A replay file runs OrcaSlicer's tools in order, the way an AI agent does through MCP."
-msgstr "A replay file runs APslicer's tools in order, the way an AI agent does through MCP."
+msgstr "Bir yeniden oynatma dosyası, APslicer'ın araçlarını bir yapay zekâ ajanının MCP üzerinden yaptığı gibi sırayla çalıştırır."
 
 # AI Translated
 #. TRN A comment line a new replay starts with. "tool", "args" and "expect" are the file's keys and stay in English.
@@ -5292,11 +5296,15 @@ msgstr "%s. adım çalışıyor"
 msgid "Running step %s of %s"
 msgstr "Adım %s / %s çalışıyor"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Don't use OrcaSlicer until the replay finishes."
-msgstr "Don't use APslicer until the replay finishes."
+msgstr "Yeniden oynatma bitene kadar APslicer'ı kullanmayın."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "OrcaSlicer is still starting…"
-msgstr "APslicer is still starting…"
+msgstr "APslicer hâlâ başlatılıyor…"
 
 # AI Translated
 msgid "Open a replay file"
@@ -5359,13 +5367,17 @@ msgstr ""
 msgid "Don't save"
 msgstr "Kaydetme"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Replays can't run while OrcaSlicer is starting or closing."
-msgstr "Replays can't run while APslicer is starting or closing."
+msgstr "APslicer başlatılırken veya kapanırken yeniden oynatmalar çalıştırılamaz."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #. TRN %1% is a step number, %2% the name of the tool the replay asks for.
 #, boost-format
 msgid "Step %1% uses a tool this version of OrcaSlicer doesn't have: %2%"
-msgstr "Step %1% uses a tool this version of APslicer doesn't have: %2%"
+msgstr "Adım %1%, APslicer'ın bu sürümünde olmayan bir araç kullanıyor: %2%"
 
 # AI Translated
 #, boost-format
@@ -6347,11 +6359,15 @@ msgstr "Yatak dokusunu içe aktarmak için bir dosya seçin (PNG/SVG):"
 msgid "Choose an STL file to import bed model from:"
 msgstr "Yatak modelini içe aktarmak için bir STL dosyası seçin:"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "No installed printer asset pack has a bed model (.stl). Subscribe to a Resource printer assets plugin on Orca Cloud first."
-msgstr "No installed printer asset pack has a bed model (.stl). Subscribe to a Resource printer assets plugin on Cloud first."
+msgstr "Yüklü hiçbir yazıcı varlık paketinde yatak modeli (.stl) yok. Önce Cloud'da bir kaynak yazıcı varlıkları eklentisine abone olun."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "No installed printer asset pack has a bed texture (.png or .svg). Subscribe to a Resource printer assets plugin on Orca Cloud first."
-msgstr "No installed printer asset pack has a bed texture (.png or .svg). Subscribe to a Resource printer assets plugin on Cloud first."
+msgstr "Yüklü hiçbir yazıcı varlık paketinde yatak dokusu (.png veya .svg) yok. Önce Cloud'da bir kaynak yazıcı varlıkları eklentisine abone olun."
 
 # AI Translated
 msgid "From asset pack"
@@ -10021,9 +10037,11 @@ msgstr "Python betikleri eklentilerle aynı izin denetimlerine tabidir: Betik Ç
 msgid "Run Python scripts unrestricted"
 msgstr "Python betiklerini kısıtlamasız çalıştır"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #. TRN Python scripts window. --unrestricted-scripts is a command line option: keep it as it is.
 msgid "OrcaSlicer was started with --unrestricted-scripts, so scripts run unrestricted until it closes, whatever this setting says."
-msgstr "APslicer was started with --unrestricted-scripts, so scripts run unrestricted until it closes, whatever this setting says."
+msgstr "APslicer --unrestricted-scripts ile başlatıldı; bu nedenle bu ayar ne derse desin betikler kapanana kadar kısıtlamasız çalışır."
 
 # AI Translated
 msgid "Small file"
@@ -10165,9 +10183,11 @@ msgstr "Kaydediliyor. Durdurmak için tıklayın."
 msgid "List the objects"
 msgstr "Nesneleri listele"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #. TRN A comment line of a new script in the Run Script panel. orca.host is the name of OrcaSlicer's Python API.
 msgid "Run Script runs Python with OrcaSlicer's tools and the orca.host API."
-msgstr "Run Script runs Python with APslicer's tools and the orca.host API."
+msgstr "Betik Çalıştır, Python'u APslicer'ın araçları ve orca.host API'si ile çalıştırır."
 
 # AI Translated
 #. TRN A comment line of a new script. %1% is the cell marker "# %%", written as is; %2% and %3% are keys, such as
@@ -10275,8 +10295,10 @@ msgstr "Hücre %s / %s çalışıyor"
 msgid "Running the file"
 msgstr "Dosya çalıştırılıyor"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Don't use OrcaSlicer until the script finishes."
-msgstr "Don't use APslicer until the script finishes."
+msgstr "Betik bitene kadar APslicer'ı kullanmayın."
 
 # AI Translated
 #. TRN The heading of the console's block for a cell; %s is its number.
@@ -10418,10 +10440,12 @@ msgstr "Bir betik açın veya yeni bir tane başlatın."
 msgid "Start a script"
 msgstr "Bir betik başlat"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #. TRN %s is the cell marker "# %%", written as is. orca.host is the name of OrcaSlicer's Python API.
 #, c-format, boost-format
 msgid "A Python script runs inside OrcaSlicer and can call every tool an AI agent can, plus the whole orca.host API. Split it into cells with %s and try one cell at a time."
-msgstr "A Python script runs inside APslicer and can call every tool an AI agent can, plus the whole orca.host API. Split it into cells with %s and try one cell at a time."
+msgstr "Bir Python betiği APslicer'ın içinde çalışır ve bir yapay zekâ ajanının çağırabildiği her aracı, ayrıca orca.host API'sinin tamamını çağırabilir. Betiği %s ile hücrelere bölün ve her seferinde bir hücreyi deneyin."
 
 # AI Translated
 #. TRN A line in the console of the Run Script panel, where Run all started a new session.
@@ -10467,8 +10491,10 @@ msgstr "%1%, kendi kodlamasında (%2%) kaydedilemiyor: %3%"
 msgid "%1% can't be read as Python source: %2%"
 msgstr "%1% Python kaynağı olarak okunamıyor: %2%"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Scripts can't run while OrcaSlicer is starting or closing."
-msgstr "Scripts can't run while APslicer is starting or closing."
+msgstr "APslicer başlatılırken veya kapanırken betikler çalıştırılamaz."
 
 msgid "The device cannot handle more conversations. Please retry later."
 msgstr "Cihaz daha fazla konuşmayı yönetemiyor. Lütfen daha sonra tekrar deneyin."
@@ -12116,10 +12142,11 @@ msgstr "Eklenti manifest dosyası bulunamadı."
 msgid "Plugin download failed."
 msgstr "Eklenti indirilemedi."
 
+# AI Translated
 #. TRN %1% is a plugin's name.
 #, boost-format
 msgid "\"%1%\" is not installed, and no subscription keeps it listed."
-msgstr ""
+msgstr "\"%1%\" yüklü değil ve onu listede tutan bir abonelik yok."
 
 # AI Translated
 msgid "Failed to unsubscribe plugin."
@@ -12129,15 +12156,17 @@ msgstr "Eklenti aboneliğinden çıkılamadı."
 msgid "Failed to delete plugin."
 msgstr "Eklenti silinemedi."
 
+# AI Translated
 #. TRN %1% is a plugin's name.
 #, boost-format
 msgid "\"%1%\" is a cloud plugin, which is installed again with its cache; leave clear_cache out."
-msgstr ""
+msgstr "\"%1%\" bir bulut eklentisidir ve önbelleğiyle birlikte yeniden yüklenir; clear_cache vermeyin."
 
+# AI Translated
 #. TRN %1% is a plugin's name.
 #, boost-format
 msgid "\"%1%\" is no longer available from the cloud, so it cannot be installed or loaded again."
-msgstr ""
+msgstr "\"%1%\" artık buluttan alınamıyor, bu yüzden yeniden yüklenemez veya yüklenemez."
 
 # AI Translated
 msgid "Plugin failed to load."
@@ -12158,10 +12187,12 @@ msgstr "Eklenti yeniden yüklendi ancak etkin olmayan durumu geri yüklenemedi."
 msgid "Language"
 msgstr "Dil"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: changing the language restarts OrcaSlicer."
-msgstr "%1%: changing the language restarts APslicer."
+msgstr "%1%: dili değiştirmek APslicer'ı yeniden başlatır."
 
 msgid "Units"
 msgstr "Birimler"
@@ -12193,44 +12224,57 @@ msgstr "Açılış ekranını göster"
 msgid "Show the splash screen during startup."
 msgstr "Açılış sırasında açılış ekranını göster."
 
+# AI Translated
 msgid "Settings panel side"
-msgstr ""
+msgstr "Ayarlar panelinin yeri"
 
+# AI Translated
 msgid "Right side"
-msgstr ""
+msgstr "Sağda"
 
+# AI Translated
 msgid "Left side"
-msgstr ""
+msgstr "Solda"
 
+# AI Translated
 msgid "Side of the plater where the printer, filament and print settings panel is shown."
-msgstr ""
+msgstr "Yazıcı, filament ve baskı ayarları panelinin çalışma alanının hangi tarafında gösterileceği."
 
+# AI Translated
 msgid "Touch mode"
-msgstr ""
+msgstr "Dokunmatik mod"
 
+# AI Translated
 msgid "Automatic (tablet mode)"
-msgstr ""
+msgstr "Otomatik (tablet modu)"
 
+# AI Translated
 msgid "Always"
-msgstr ""
+msgstr "Her zaman"
 
+# AI Translated
 msgid "Never"
-msgstr ""
+msgstr "Asla"
 
+# AI Translated
 msgid "Bigger toolbar icons on the plate, for fingers. Automatic: on when a hybrid PC switches to tablet mode."
-msgstr ""
+msgstr "Parmakla kullanım için plakadaki araç çubuğu simgeleri daha büyük. Otomatik: hibrit bir bilgisayar tablet moduna geçtiğinde açılır."
 
+# AI Translated
 msgid "Tab bar position"
-msgstr ""
+msgstr "Sekme çubuğunun konumu"
 
+# AI Translated
 msgid "At the top"
-msgstr ""
+msgstr "Üstte"
 
+# AI Translated
 msgid "At the bottom"
-msgstr ""
+msgstr "Altta"
 
+# AI Translated
 msgid "Where the bar with Prepare, Preview, Device… is shown."
-msgstr ""
+msgstr "Hazırlık, Ön İzleme, Cihaz… çubuğunun gösterileceği yer."
 
 # AI Translated
 msgid "Use window buttons on left side"
@@ -12250,26 +12294,33 @@ msgstr "İki GPU'lu bir bilgisayarda APslicer'ı ekranı süren GPU yerine haric
 msgid "Features"
 msgstr "Özellikler"
 
+# AI Translated
 msgid "Split an object with floating parts"
-msgstr ""
+msgstr "Havada parçaları olan bir nesneyi bölme"
 
+# AI Translated
 msgid "Ask each time"
-msgstr ""
+msgstr "Her seferinde sor"
 
+# AI Translated
 msgid "Keep the parts at their height"
-msgstr ""
+msgstr "Parçaları yüksekliklerinde tut"
 
+# AI Translated
 msgid "Drop the parts on the plate"
-msgstr ""
+msgstr "Parçaları plakaya düşür"
 
+# AI Translated
 msgid "What to do when an object split to objects has parts above the plate."
-msgstr ""
+msgstr "Nesnelere bölünen bir nesnenin plakanın üzerinde parçaları olduğunda ne yapılacağı."
 
+# AI Translated
 msgid "Show the plate name"
-msgstr ""
+msgstr "Plaka adını göster"
 
+# AI Translated
 msgid "Show the name of each plate above it, with the button to rename it."
-msgstr ""
+msgstr "Her plakanın adını, yeniden adlandırma düğmesiyle birlikte plakanın üzerinde göster."
 
 msgid "Multi device management"
 msgstr "Çoklu cihaz yönetimi"
@@ -12285,30 +12336,37 @@ msgstr "CAD özelliği (deneysel)"
 msgid "With this option enabled, the Design tab is shown, where models can be built and edited parametrically. This feature is experimental and still under development."
 msgstr "Bu seçenek etkinleştirildiğinde, modellerin parametrik olarak oluşturulup düzenlenebildiği Tasarım sekmesi gösterilir. Bu özellik deneyseldir ve hâlâ geliştirilmektedir."
 
+# AI Translated
 msgid "AI features"
-msgstr ""
+msgstr "Yapay zekâ özellikleri"
 
+# AI Translated
 msgid "MCP server"
-msgstr ""
+msgstr "MCP sunucusu"
 
+# AI Translated
 msgid "Run a local server that AI agents connect to through the Model Context Protocol (MCP)."
-msgstr ""
+msgstr "Yapay zekâ ajanlarının Model Context Protocol (MCP) üzerinden bağlandığı yerel bir sunucu çalıştır."
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: turning the MCP server off ends the connection of the agents that use it."
-msgstr ""
+msgstr "%1%: MCP sunucusunu kapatmak, onu kullanan ajanların bağlantısını sonlandırır."
 
+# AI Translated
 msgid "Server port"
-msgstr ""
+msgstr "Sunucu bağlantı noktası"
 
+# AI Translated
 msgid "Local port of the MCP server."
-msgstr ""
+msgstr "MCP sunucusunun yerel bağlantı noktası."
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: changing the port moves the MCP server the agents connect to."
-msgstr ""
+msgstr "%1%: bağlantı noktasını değiştirmek, ajanların bağlandığı MCP sunucusunu taşır."
 
 msgid "Load behavior"
 msgstr "Yükleme davranışı"
@@ -12485,10 +12543,11 @@ msgstr "bitler"
 msgid "Associate files to OrcaSlicer"
 msgstr "Dosyaları APslicer ile ilişkilendirin"
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: a file association is a setting of Windows."
-msgstr ""
+msgstr "%1%: dosya ilişkilendirmesi bir Windows ayarıdır."
 
 msgid "Associate 3MF files to OrcaSlicer"
 msgstr ".3mf dosyalarını APslicer ile ilişkilendirin"
@@ -12546,10 +12605,11 @@ msgstr "Karışık sıcaklık sınırlamasını kaldırın"
 msgid "With this option enabled, you can print materials with a large temperature difference together."
 msgstr "Bu seçenek etkinleştirildiğinde, sıcaklık farkı büyük olan malzemeleri bir arada yazdırabilirsiniz."
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: turning it on asks to confirm a warning first."
-msgstr ""
+msgstr "%1%: açmak için önce bir uyarının onaylanması gerekir."
 
 # AI Translated
 msgid "Remember last print action"
@@ -12577,15 +12637,19 @@ msgstr ""
 "Diğer herhangi bir değer her zaman o görünüm türünü açar.\n"
 "Görünüm türünü daha sonra ön izlemede yine değiştirebilirsiniz."
 
+# AI Translated
 msgid "Simplify preview while dragging"
-msgstr ""
+msgstr "Sürüklerken ön izlemeyi sadeleştir"
 
+# AI Translated
 msgid "Solid model"
-msgstr ""
+msgstr "Katı model"
 
+# AI Translated
 msgid "Shell only"
-msgstr ""
+msgstr "Yalnızca kabuk"
 
+# AI Translated
 msgid ""
 "What the sliced preview draws while you drag the camera or a preview slider, or zoom with the mouse wheel, so that large prints stay responsive. The full toolpaths are restored as soon as you let go.\n"
 "Off: the full toolpaths.\n"
@@ -12593,13 +12657,20 @@ msgid ""
 "Shell only: every layer without its sparse infill, internal solid infill, internal bridges and gap fill, which lie under the walls and skins. Walls, top and bottom surfaces, bridges, supports and the prime tower are drawn whole, so the print looks the same from outside.\n"
 "The bottom and top layers of the visible range are always drawn whole; a layer with no infill of its own, as with infill combination, takes the layers down to the nearest one with infill along."
 msgstr ""
+"Kamerayı veya bir ön izleme kaydırıcısını sürüklerken ya da fare tekerleğiyle yakınlaştırırken dilimlenmiş ön izlemenin ne çizdiği; böylece büyük baskılar akıcı kalır. Bıraktığınız anda tam takımyolları geri gelir.\n"
+"Kapalı: tam takımyolları.\n"
+"Katı model: dilimlenmiş nesneler ve prime kulesi, görünür katman aralığına kırpılmış olarak mevcut görünümün renklerinde katı şekiller halinde çizilir; alt ve üst katmanları ile destekler takımyolu olarak çizilir. Negatif hacimler çıkarılmaz. Nesne nesne yapılan baskılar veya bant yazıcıdaki baskılar tam takımyollarını korur.\n"
+"Yalnızca kabuk: her katman; duvarların ve yüzeylerin altında kalan dolgu, iç katı dolgu, iç köprüler ve boşluk doldurma olmadan çizilir. Duvarlar, üst ve alt yüzeyler, köprüler, destekler ve prime kulesi tam çizilir; böylece baskı dışarıdan aynı görünür.\n"
+"Görünür aralığın alt ve üst katmanları her zaman tam çizilir; dolgu birleştirmede olduğu gibi kendi dolgusu olmayan bir katman, dolgulu en yakın katmana kadar olan katmanları da birlikte çizer."
 
+# AI Translated
 msgid "Warn when the preview renders slowly"
-msgstr ""
+msgstr "Ön izleme yavaş işlendiğinde uyar"
 
+# AI Translated
 #. TRN "Shell only" and "Solid model" are values of "Simplify preview while dragging" above; keep them as translated there.
 msgid "Show a notification when the sliced preview draws slower than 15 frames per second for 5 seconds while you drag it. It suggests Shell only, or Solid model when Shell only is already on or would not help."
-msgstr ""
+msgstr "Sürüklerken dilimlenmiş ön izleme 5 saniye boyunca saniyede 15 kareden yavaş çizildiğinde bildirim göster. Yalnızca kabuk önerir; Yalnızca kabuk zaten açıksa veya işe yaramayacaksa Katı model önerir."
 
 # AI Translated
 msgid "Dim lower layers"
@@ -12779,44 +12850,57 @@ msgstr "Sağ fare sürükleme"
 msgid "Set the action that dragging the right mouse button should perform."
 msgstr "Sağ fare düğmesiyle sürüklemenin gerçekleştireceği eylemi ayarlayın."
 
+# AI Translated
 msgid "Colours"
-msgstr ""
+msgstr "Renkler"
 
+# AI Translated
 msgid "Main colour"
-msgstr ""
+msgstr "Ana renk"
 
+# AI Translated
 msgid "Colour of the buttons, highlights and icons, for example #E8590C (orange), #7C3AED (purple) or #16A34A (green). Leave empty for the default colour."
-msgstr ""
+msgstr "Düğmelerin, vurguların ve simgelerin rengi, örneğin #E8590C (turuncu), #7C3AED (mor) veya #16A34A (yeşil). Varsayılan renk için boş bırakın."
 
+# AI Translated
 msgid "Plate colour"
-msgstr ""
+msgstr "Plaka rengi"
 
+# AI Translated
 msgid "Colour of the print plate in the 3D view, for example #3A3A3A. Leave empty for the default colour."
-msgstr ""
+msgstr "3D görünümdeki baskı plakasının rengi, örneğin #3A3A3A. Varsayılan renk için boş bırakın."
 
+# AI Translated
 msgid "Text colour"
-msgstr ""
+msgstr "Metin rengi"
 
+# AI Translated
 msgid "Colour of the text in the windows and panels, for example #1E1E1E. Leave empty for the default colour."
-msgstr ""
+msgstr "Pencerelerdeki ve panellerdeki metnin rengi, örneğin #1E1E1E. Varsayılan renk için boş bırakın."
 
+# AI Translated
 msgid "Background colour"
-msgstr ""
+msgstr "Arka plan rengi"
 
+# AI Translated
 msgid "Colour of the background of the windows and panels, for example #FAF7F2. Leave empty for the default colour."
-msgstr ""
+msgstr "Pencerelerin ve panellerin arka plan rengi, örneğin #FAF7F2. Varsayılan renk için boş bırakın."
 
+# AI Translated
 msgid "Background around the plate"
-msgstr ""
+msgstr "Plaka çevresindeki arka plan"
 
+# AI Translated
 msgid "Colour of the 3D view around the plate. Leave empty to follow the background colour."
-msgstr ""
+msgstr "Plaka çevresindeki 3D görünümün rengi. Arka plan rengini izlemesi için boş bırakın."
 
+# AI Translated
 msgid "Plate takes the colour of the first filament"
-msgstr ""
+msgstr "Plaka ilk filamentin rengini alır"
 
+# AI Translated
 msgid "The plate in the 3D view takes the colour of the first filament. Useful with multicolour printers."
-msgstr ""
+msgstr "3D görünümdeki plaka ilk filamentin rengini alır. Çok renkli yazıcılarda kullanışlıdır."
 
 msgid "General"
 msgstr "Genel"
@@ -12908,11 +12992,13 @@ msgstr ""
 "Gerçekçi görünümde Ön İzleme'deki takımyollarını parlak plastik gibi vurgular.\n"
 "Kapalıyken yarı saydam bir filament mat olur, opak olan ise sade görünümün vurgusunu korur."
 
+# AI Translated
 msgid "Persistent"
-msgstr ""
+msgstr "Kalıcı"
 
+# AI Translated
 msgid "When Outline is enabled in the 3D canvas menu, outlines visible objects even when they are not selected."
-msgstr ""
+msgstr "3D görünüm menüsünde Dış hat etkinken, görünen nesnelerin dış hatlarını seçili olmasalar bile çizer."
 
 msgid "Anti-aliasing"
 msgstr "Anti-Aliasing"
@@ -13051,10 +13137,11 @@ msgstr "Bağlantı"
 msgid "Login region"
 msgstr "Giriş bölgesi"
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: changing the login region signs out of the cloud account."
-msgstr ""
+msgstr "%1%: oturum açma bölgesini değiştirmek bulut hesabından çıkış yapar."
 
 msgid "Stealth mode"
 msgstr "Gizli mod"
@@ -13115,10 +13202,11 @@ msgstr "Bambu Ağ Eklentisi"
 msgid "Enable Bambu network plug-in"
 msgstr "Bambu ağ eklentisini etkinleştir"
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: enabling the Bambu network plug-in downloads and installs it."
-msgstr ""
+msgstr "%1%: Bambu ağ eklentisini etkinleştirmek onu indirir ve yükler."
 
 msgid "Network plug-in version"
 msgstr "Ağ eklentisi sürümü"
@@ -13126,10 +13214,11 @@ msgstr "Ağ eklentisi sürümü"
 msgid "Select the network plug-in version to use"
 msgstr "Kullanılacak ağ eklentisi sürümünü seçin"
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: switching the version downloads or reloads the network plug-in."
-msgstr ""
+msgstr "%1%: sürümü değiştirmek ağ eklentisini indirir veya yeniden yükler."
 
 msgid "Skip AMS blacklist check"
 msgstr "AMS kara liste kontrolünü atla"
@@ -13206,208 +13295,256 @@ msgstr "hata ayıklama"
 msgid "trace"
 msgstr "iz"
 
+# AI Translated
 #. TRN %1% is a preference's key.
 #, boost-format
 msgid "%1% is a checkbox: give true or false."
-msgstr ""
+msgstr "%1% bir onay kutusudur: true veya false verin."
 
+# AI Translated
 #. TRN %1% is a preference's key, %2% the value a call gave it.
 #, boost-format
 msgid "%1% has no choice \"%2%\"."
-msgstr ""
+msgstr "%1% için \"%2%\" seçeneği yok."
 
+# AI Translated
 #. TRN %1% is a preference's key.
 #, boost-format
 msgid "%1% takes a number."
-msgstr ""
+msgstr "%1% bir sayı alır."
 
+# AI Translated
 #. TRN %1% is a preference's key.
 #, boost-format
 msgid "%1% takes a whole number."
-msgstr ""
+msgstr "%1% bir tam sayı alır."
 
+# AI Translated
 #. TRN %1% is a preference's key, %2% and %3% the lowest and highest numbers it takes.
 #, boost-format
 msgid "%1% takes a number from %2% to %3%."
-msgstr ""
+msgstr "%1%, %2% ile %3% arasında bir sayı alır."
 
+# AI Translated
 #. TRN %1% is a preference's key, %2% the lowest number it takes.
 #, boost-format
 msgid "%1% takes a number of at least %2%."
-msgstr ""
+msgstr "%1% en az %2% olan bir sayı alır."
 
+# AI Translated
 #. TRN %1% is a preference's key, %2% the highest number it takes.
 #, boost-format
 msgid "%1% takes a number of at most %2%."
-msgstr ""
+msgstr "%1% en fazla %2% olan bir sayı alır."
 
+# AI Translated
 #. TRN %1% is a preference's key.
 #, boost-format
 msgid "%1% takes a text."
-msgstr ""
+msgstr "%1% bir metin alır."
 
+# AI Translated
 #. TRN %1% is a preference's key, %2% the text a call gave it.
 #, boost-format
 msgid "%1% takes the absolute path of an existing folder, which \"%2%\" is not."
-msgstr ""
+msgstr "%1% mevcut bir klasörün mutlak yolunu alır; \"%2%\" öyle değil."
 
+# AI Translated
 #. TRN %1% is the name of a setting a call asked for.
 #, boost-format
 msgid "%1% is not a setting of the Preferences dialog."
-msgstr ""
+msgstr "%1%, Tercihler iletişim kutusunun bir ayarı değil."
 
+# AI Translated
 #. TRN %1% is the name of a setting that the Preferences dialog shows only in some cases.
 #, boost-format
 msgid "The Preferences dialog does not show %1% now."
-msgstr ""
+msgstr "Tercihler iletişim kutusu şu anda %1% ayarını göstermiyor."
 
+# AI Translated
 #, boost-format
 msgid "\"%1%\" names several hidden presets. Use the preset's internal name."
-msgstr ""
+msgstr "\"%1%\" birden fazla gizli ön ayarı adlandırıyor. Ön ayarın iç adını kullanın."
 
+# AI Translated
 #, boost-format
 msgid "\"%1%\" is not compatible with the selected printer."
-msgstr ""
+msgstr "\"%1%\" seçili yazıcıyla uyumlu değil."
 
+# AI Translated
 #. TRN %1% is a preset name, %2% a filament slot number.
 #, boost-format
 msgid "The selector of filament slot %2% does not offer \"%1%\"."
-msgstr ""
+msgstr "%2% numaralı filament yuvasının seçicisi \"%1%\" sunmuyor."
 
+# AI Translated
 #, boost-format
 msgid "The preset selector does not offer \"%1%\"."
-msgstr ""
+msgstr "Ön ayar seçicisi \"%1%\" sunmuyor."
 
+# AI Translated
 #, boost-format
 msgid "The name \"%1%\" is ambiguous in the selector of filament slot %2%. Use the preset's internal name."
-msgstr ""
+msgstr "\"%1%\" adı %2% numaralı filament yuvasının seçicisinde belirsiz. Ön ayarın iç adını kullanın."
 
+# AI Translated
 #, boost-format
 msgid "The name \"%1%\" is ambiguous in the preset selector. Use the preset's internal name."
-msgstr ""
+msgstr "\"%1%\" adı ön ayar seçicisinde belirsiz. Ön ayarın iç adını kullanın."
 
+# AI Translated
 msgid "The settings tab is not available."
-msgstr ""
+msgstr "Ayarlar sekmesi kullanılamıyor."
 
+# AI Translated
 #. TRN %1% is the filament slot number asked for, %2% the last slot's number.
 #, boost-format
 msgid "Filament slot %1% does not exist (the slots are 1..%2%)"
-msgstr ""
+msgstr "%1% numaralı filament yuvası mevcut değil (yuvalar 1..%2%)"
 
+# AI Translated
 msgid "The unsaved changes cannot be transferred: a printer's changes stay with it."
-msgstr ""
+msgstr "Kaydedilmemiş değişiklikler aktarılamaz: bir yazıcının değişiklikleri onda kalır."
 
+# AI Translated
 #, boost-format
 msgid "The unsaved changes cannot be transferred: \"%1%\" is a filament of another type."
-msgstr ""
+msgstr "Kaydedilmemiş değişiklikler aktarılamaz: \"%1%\" başka türde bir filament."
 
+# AI Translated
 #, boost-format
 msgid "Filament slot %1% is a mixed-color virtual slot, which has no filament preset of its own."
-msgstr ""
+msgstr "%1% numaralı filament yuvası, kendine ait filament ön ayarı olmayan karışık renkli sanal bir yuvadır."
 
+# AI Translated
 #, boost-format
 msgid "Selecting \"%1%\" was cancelled."
-msgstr ""
+msgstr "\"%1%\" seçimi iptal edildi."
 
+# AI Translated
 #. TRN %1% is the preset asked for, %2% the one that is selected.
 #, boost-format
 msgid "\"%2%\" was selected instead of \"%1%\"."
-msgstr ""
+msgstr "\"%1%\" yerine \"%2%\" seçildi."
 
+# AI Translated
 msgid ""
 "No presets were imported.\n"
 "Hint: Make sure you have added the corresponding printer before importing the configs."
 msgstr ""
+"Hiçbir ön ayar içe aktarılmadı.\n"
+"İpucu: Yapılandırmaları içe aktarmadan önce ilgili yazıcıyı eklediğinizden emin olun."
 
 # AI Translated
 msgid "Sign in to sync presets."
 msgstr "Ön ayarları senkronize etmek için oturum açın."
 
+# AI Translated
 msgid "Filament slots belong to a filament (FFF) project, not to a G-code file."
-msgstr ""
+msgstr "Filament yuvaları bir G-code dosyasına değil, filamentli (FFF) bir projeye aittir."
 
+# AI Translated
 msgid "No more filament slots can be added."
-msgstr ""
+msgstr "Daha fazla filament yuvası eklenemez."
 
+# AI Translated
 msgid "The only filament slot cannot be deleted."
-msgstr ""
+msgstr "Tek filament yuvası silinemez."
 
+# AI Translated
 msgid "Give the filaments and their ratios together, or neither for the dialog."
-msgstr ""
+msgstr "Filamentleri ve oranlarını birlikte verin ya da iletişim kutusu için hiçbirini vermeyin."
 
+# AI Translated
 msgid "No filament slot was added."
-msgstr ""
+msgstr "Hiçbir filament yuvası eklenmedi."
 
+# AI Translated
 #. TRN %1% is the number of the last filament slot.
 #, boost-format
 msgid "Filament slot must be 1 to %1%."
-msgstr ""
+msgstr "Filament yuvası 1 ile %1% arasında olmalıdır."
 
+# AI Translated
 #. TRN %1% is the number of the last filament slot.
 #, boost-format
 msgid "The slot to merge into must be 1 to %1%."
-msgstr ""
+msgstr "Birleştirilecek yuva 1 ile %1% arasında olmalıdır."
 
+# AI Translated
 msgid "A filament slot cannot be merged into itself."
-msgstr ""
+msgstr "Bir filament yuvası kendisiyle birleştirilemez."
 
+# AI Translated
 #. TRN %1% is a filament slot number.
 #, boost-format
 msgid "Filament slot %1% is a mixed filament, which can be deleted but not merged."
-msgstr ""
+msgstr "%1% numaralı filament yuvası karışık bir filamenttir; silinebilir ama birleştirilemez."
 
+# AI Translated
 msgid "With one physical filament the mixed filaments are hidden and cannot be deleted; add a filament slot first."
-msgstr ""
+msgstr "Tek bir fiziksel filament varken karışık filamentler gizlidir ve silinemez; önce bir filament yuvası ekleyin."
 
+# AI Translated
 #, boost-format
 msgid "Deleting filament slot %1% shifts the tool numbers of the slots after it."
-msgstr ""
+msgstr "%1% numaralı filament yuvasını silmek, sonraki yuvaların takım numaralarını kaydırır."
 
+# AI Translated
 #. TRN %1% is a filament slot number, %2% the slot of the mixed filament that mixes it.
 #, boost-format
 msgid "Merging filament slot %1% into the mixed filament of slot %2% removes a filament that mixed filament mixes."
-msgstr ""
+msgstr "%1% numaralı filament yuvasını %2% numaralı yuvanın karışık filamentiyle birleştirmek, o karışık filamentin karıştırdığı bir filamenti kaldırır."
 
+# AI Translated
 #. TRN %1% is a filament slot number.
 #, boost-format
 msgid "Merging filament slot %1% was cancelled."
-msgstr ""
+msgstr "%1% numaralı filament yuvasının birleştirilmesi iptal edildi."
 
+# AI Translated
 #. TRN %1% is a filament slot number.
 #, boost-format
 msgid "Deleting filament slot %1% was cancelled."
-msgstr ""
+msgstr "%1% numaralı filament yuvasının silinmesi iptal edildi."
 
+# AI Translated
 msgid "The filament slot was not deleted."
-msgstr ""
+msgstr "Filament yuvası silinmedi."
 
+# AI Translated
 #. TRN %1% is a filament slot number.
 #, boost-format
 msgid "Filament %1% is named twice: a mixed filament mixes each filament once."
-msgstr ""
+msgstr "%1% numaralı filament iki kez belirtilmiş: karışık bir filament her filamenti yalnızca bir kez karıştırır."
 
+# AI Translated
 msgid "A mixed filament mixes two filaments or more."
-msgstr ""
+msgstr "Karışık bir filament iki veya daha fazla filamenti karıştırır."
 
+# AI Translated
 #. TRN %1% is the filament slot asked for, %2% the number of the last filament that can be mixed.
 #, boost-format
 msgid "Filament %1% does not exist: the filaments that mix are 1 to %2%."
-msgstr ""
+msgstr "%1% numaralı filament mevcut değil: karıştırılabilen filamentler 1 ile %2% arasındadır."
 
 # AI Translated
 msgid "Cannot mix different filament types"
 msgstr "Farklı filament türleri karıştırılamaz"
 
+# AI Translated
 msgid "Give one ratio per filament, as percentages that add up to 100."
-msgstr ""
+msgstr "Her filament için, toplamı 100 olan yüzdeler halinde bir oran verin."
 
+# AI Translated
 msgid "No mixed filament was added."
-msgstr ""
+msgstr "Hiçbir karışık filament eklenmedi."
 
+# AI Translated
 #. TRN %1% is a filament slot number.
 #, boost-format
 msgid "Filament slot %1% is not a mixed filament."
-msgstr ""
+msgstr "%1% numaralı filament yuvası karışık bir filament değil."
 
 # AI Translated
 msgid "Connect a printer to synchronize the AMS filament list."
@@ -13435,87 +13572,111 @@ msgstr "Yazıcıdaki filamentlerin tümü bilinmeyen türdedir. Filament tipini 
 msgid "The currently connected printer on the device page is not %s. Please switch to %s before syncing."
 msgstr "Cihaz sayfasında şu anda bağlı olan yazıcı %s değil. Lütfen senkronizasyondan önce %s'e geçin."
 
+# AI Translated
+# Needs human review: "Map" is an option value of a filament sync command; check it matches the label shown in the app
 msgid "Map takes a project with objects on a plate; with none, the filament list is overwritten."
-msgstr ""
+msgstr "Eşleme için plakada nesneleri olan bir proje gerekir; nesne yoksa filament listesinin üzerine yazılır."
 
 msgid "There are no compatible filaments, and sync is not performed."
 msgstr "Uyumlu filament yok ve senkronizasyon gerçekleştirilmiyor."
 
+# AI Translated
 msgid "This printer has no print host. Set one in the printer's connection settings."
-msgstr ""
+msgstr "Bu yazıcının yazdırma sunucusu yok. Yazıcının bağlantı ayarlarından bir tane ayarlayın."
 
+# AI Translated
 msgid "Not every plate is sliced and ready to print. Slice all plates first."
-msgstr ""
+msgstr "Plakaların hepsi dilimlenmiş ve baskıya hazır değil. Önce tüm plakaları dilimleyin."
 
+# AI Translated
 msgid "The plate is not sliced and ready to print. Slice it first."
-msgstr ""
+msgstr "Plaka dilimlenmiş ve baskıya hazır değil. Önce dilimleyin."
 
+# AI Translated
 msgid "For this printer the Print button offers no action on all plates. Name one plate."
-msgstr ""
+msgstr "Bu yazıcı için Yazdır düğmesi tüm plakalarda işlem sunmuyor. Bir plaka belirtin."
 
+# AI Translated
 msgid "This printer's kind of print host has no connection test."
-msgstr ""
+msgstr "Bu yazıcının yazdırma sunucusu türünün bağlantı testi yok."
 
+# AI Translated
 msgid "No printer is connected. Connect one on the Device tab."
-msgstr ""
+msgstr "Bağlı yazıcı yok. Cihaz sekmesinden bir yazıcı bağlayın."
 
+# AI Translated
 #, boost-format
 msgid "The printer's state is %1%, in which its print cannot be paused."
-msgstr ""
+msgstr "Yazıcının durumu %1%; bu durumda baskı duraklatılamaz."
 
+# AI Translated
 #, boost-format
 msgid "The printer's state is %1%, in which no print is paused to resume."
-msgstr ""
+msgstr "Yazıcının durumu %1%; bu durumda sürdürülecek duraklatılmış baskı yok."
 
+# AI Translated
 #, boost-format
 msgid "The printer's state is %1%, in which no print runs to stop."
-msgstr ""
+msgstr "Yazıcının durumu %1%; bu durumda durdurulacak çalışan baskı yok."
 
+# AI Translated
 msgid "The printer does not support this command."
-msgstr ""
+msgstr "Yazıcı bu komutu desteklemiyor."
 
+# AI Translated
 #, boost-format
 msgid "The command was not sent to the printer (error %1%)."
-msgstr ""
+msgstr "Komut yazıcıya gönderilmedi (hata %1%)."
 
+# AI Translated
 msgid "A cut object keeps its number of instances."
-msgstr ""
+msgstr "Kesilmiş bir nesne eş kopya sayısını korur."
 
+# AI Translated
 msgid "The project has unsaved changes."
-msgstr ""
+msgstr "Projede kaydedilmemiş değişiklikler var."
 
+# AI Translated
 #. TRN %1% is a file's path inside a ZIP archive.
 #, boost-format
 msgid "The archive holds no model file %1%."
-msgstr ""
+msgstr "Arşivde %1% model dosyası yok."
 
+# AI Translated
 #. TRN %1% is a file's path.
 #, boost-format
 msgid "%1% could not be read as a ZIP archive."
-msgstr ""
+msgstr "%1% bir ZIP arşivi olarak okunamadı."
 
+# AI Translated
 msgid "Nothing was imported."
-msgstr ""
+msgstr "Hiçbir şey içe aktarılmadı."
 
+# AI Translated
 msgid "A project is saved without G-code, so its file name cannot end in .gcode.3mf. Export the sliced file instead."
-msgstr ""
+msgstr "Proje G-code olmadan kaydedilir, bu yüzden dosya adı .gcode.3mf ile bitemez. Bunun yerine dilimlenmiş dosyayı dışa aktarın."
 
+# AI Translated
 msgid "The project was not saved."
-msgstr ""
+msgstr "Proje kaydedilmedi."
 
+# AI Translated
 msgid "Make every instance of the object printable first."
-msgstr ""
+msgstr "Önce nesnenin tüm eş kopyalarını yazdırılabilir yapın."
 
+# AI Translated
 #. TRN %1% is an object's name.
 #, boost-format
 msgid "\"%1%\" has one instance, and an object keeps at least one."
-msgstr ""
+msgstr "\"%1%\" nesnesinin tek bir eş kopyası var ve bir nesne en az bir eş kopyayı korur."
 
+# AI Translated
 msgid "The number of instances is a whole number from 1 to 1000."
-msgstr ""
+msgstr "Eş kopya sayısı 1 ile 1000 arasında bir tam sayıdır."
 
+# AI Translated
 msgid "Close the gizmo that is editing the object first."
-msgstr ""
+msgstr "Önce nesneyi düzenleyen gizmoyu kapatın."
 
 msgctxt "Layers"
 msgid "Top"
@@ -13844,8 +14005,10 @@ msgctxt "IDEX/IQEX role"
 msgid "Span"
 msgstr "Span"
 
+# AI Translated
+# Needs human review: Check "Takım 1 konumu" matches the translation of the label "Tool 1 Position"
 msgid "Drives every sliced path. Always tool 1 — use Tool 1 Position above to choose which corner of the bed it occupies. It cannot be moved from the grid."
-msgstr ""
+msgstr "Dilimlenen tüm yolları yürütür. Her zaman takım 1'dir: yatağın hangi köşesinde duracağını seçmek için yukarıdaki Takım 1 konumu ayarını kullanın. Kafesten taşınamaz."
 
 # AI Translated
 msgid "Follows the Primary at the firmware level, printing the same paths offset into its own zone."
@@ -14044,23 +14207,28 @@ msgstr "Ayarlanmamış nozul tipleri vardır. Lütfen senkronizasyondan önce t�
 msgid "Sync extruder infomation"
 msgstr "Ekstruder bilgilerini senkronize et"
 
+# AI Translated
 msgid "Delete this printer"
-msgstr ""
+msgstr "Bu yazıcıyı sil"
 
 msgid "Synchronize nozzle information and the number of AMS"
 msgstr "Püskürtme ucu bilgilerini ve AMS sayısını senkronize edin"
 
+# AI Translated
 msgid "+ Add"
-msgstr ""
+msgstr "+ Ekle"
 
+# AI Translated
 msgid "Add another printer (brand and model)"
-msgstr ""
+msgstr "Başka bir yazıcı ekle (marka ve model)"
 
+# AI Translated
 msgid "+ Create"
-msgstr ""
+msgstr "+ Oluştur"
 
+# AI Translated
 msgid "Create a custom printer (your own settings)"
-msgstr ""
+msgstr "Özel bir yazıcı oluştur (kendi ayarlarınızla)"
 
 msgid "Click to edit preset"
 msgstr "Ön ayarı düzenlemek için tıklayın"
@@ -14092,11 +14260,13 @@ msgstr "Son filamenti kaldır"
 msgid "Synchronize filament list from AMS"
 msgstr "Filament listesini AMS'den senkronize edin"
 
+# AI Translated
 msgid "+ More filaments"
-msgstr ""
+msgstr "+ Daha fazla filament"
 
+# AI Translated
 msgid "Add other filaments (brands and types)"
-msgstr ""
+msgstr "Başka filamentler ekle (markalar ve türler)"
 
 msgid "Set filaments to use"
 msgstr "Kullanılacak filamentleri ayarla"
@@ -14127,8 +14297,9 @@ msgstr "Arama plakası, nesne ve parça."
 msgid "Pellets"
 msgstr "Peletler"
 
+# AI Translated
 msgid "The settings of this printer come from a single source (firmware or web search). Check the bed size, the first layer and the retraction before a long print."
-msgstr ""
+msgstr "Bu yazıcının ayarları tek bir kaynaktan (ürün yazılımı veya web araması) geliyor. Uzun bir baskıdan önce yatak boyutunu, ilk katmanı ve geri çekmeyi kontrol edin."
 
 # AI Translated
 msgid "Mixed filament has broken component references"
@@ -14145,8 +14316,9 @@ msgid_plural "Remove all %1% mixed filaments?"
 msgstr[0] "%1% karışık filament kaldırılsın mı?"
 msgstr[1] "%1% karışık filamentin tümü kaldırılsın mı?"
 
+# AI Translated
 msgid "Removing this filament will shift the tool numbers of later filament slots. Check that the filament assignments still match your printer's physical tools. Continue?"
-msgstr ""
+msgstr "Bu filamenti kaldırmak sonraki filament yuvalarının takım numaralarını kaydıracak. Filament atamalarının yazıcınızın fiziksel takımlarıyla hâlâ eşleştiğini kontrol edin. Devam edilsin mi?"
 
 # AI Translated
 msgid "The target mixed filament uses this physical filament as a component. Merging will remove this physical filament and may invalidate the mixed filament. Continue?"
@@ -14362,8 +14534,9 @@ msgstr "Yazıcı bilgilerini senkronize etmek ve ön ayarı otomatik olarak değ
 msgid "This project contains a model made in the Design tab and no other geometry. Enable \"CAD feature (experimental)\" in Preferences and restart to see and edit it; it is kept when the project is saved."
 msgstr "Bu proje, Tasarım sekmesinde oluşturulmuş bir model içeriyor ve başka geometri içermiyor. Görüntülemek ve düzenlemek için Tercihler'de \"CAD özelliği (deneysel)\" seçeneğini etkinleştirin ve yeniden başlatın; model, proje kaydedildiğinde korunur."
 
+# AI Translated
 msgid "The invalid area has been removed, so please define it again using a valid polygon."
-msgstr ""
+msgstr "Geçersiz alan kaldırıldı; lütfen geçerli bir çokgen kullanarak yeniden tanımlayın."
 
 msgid "Your object appears to be too large, do you want to scale it down to fit the print bed automatically?"
 msgstr "Nesneniz çok büyük görünüyor. Plakaya sığacak şekilde otomatik olarak küçültmek istiyor musunuz?"
@@ -14489,9 +14662,10 @@ msgstr "Geçersiz veri"
 msgid "Slicing Canceled"
 msgstr "Dilimleme İptal Edildi"
 
+# AI Translated
 #, boost-format
 msgid "Filament %1%: this print needs %2% g, but only %3% g are left on the spool."
-msgstr ""
+msgstr "Filament %1%: bu baskı %2% g gerektiriyor, ancak makarada yalnızca %3% g kaldı."
 
 # AI Translated
 # Needs human review: 'Tool' (T%d) is rendered 'araç' as in the old translation; the glossary row Tool (printer) is unsettled (Takım / Araç). Check the term once it is settled.
@@ -14756,9 +14930,10 @@ msgstr "Proje olarak aç"
 msgid "Import geometry only"
 msgstr "Yalnızca geometriyi içe aktar"
 
+# AI Translated
 #, boost-format
 msgid "This project was made for another printer (%1%): only the parts were loaded, your printer and settings are kept."
-msgstr ""
+msgstr "Bu proje başka bir yazıcı (%1%) için hazırlanmış: yalnızca parçalar yüklendi, yazıcınız ve ayarlarınız korundu."
 
 msgid "Only one G-code file can be opened at a time."
 msgstr "Aynı anda yalnızca bir G-code dosyası açılabilir."
@@ -14870,10 +15045,13 @@ msgstr ""
 "Nesneye Göre Yazdır:\n"
 "Yazdırma sırasında çarpışmaları önlemek için otomatik düzenlemeyi kullanmanızı önerin."
 
+# AI Translated
 msgid ""
 "Arrange is not available when printing by object with a per-object skirt and Skirt minimum extrusion length is not zero.\n"
 "Please set Skirt minimum extrusion length to zero or change the print sequence or skirt type to use Arrange."
 msgstr ""
+"Nesne başına etekle nesne nesne yazdırılırken ve Etek minimum ekstrüzyon uzunluğu sıfır değilken Hizala kullanılamaz.\n"
+"Hizala'yı kullanmak için Etek minimum ekstrüzyon uzunluğunu sıfıra ayarlayın veya yazdırma sırasını ya da etek tipini değiştirin."
 
 msgid "Send G-code"
 msgstr "G-code gönder"
@@ -14985,10 +15163,11 @@ msgstr "Üçgenler: %1%\n"
 msgid "Use \"Fix Model\" to repair the mesh."
 msgstr "Mesh'i onarmak için \"Modeli Onar\" özelliğini kullanın."
 
+# AI Translated
 #. TRN %1%: plate number, %2%: filament number, %3%: filament preset name, %4%: build plate type, such as "Textured PEI Plate"
 #, boost-format
 msgid "Plate %1%: filament %2% (%3%) has a bed temperature of 0 on the %4%. Filament presets use 0 for plates that do not suit the filament; if you did not set it on purpose, choose another plate."
-msgstr ""
+msgstr "Plaka %1%: %2% numaralı filamentin (%3%) %4% üzerindeki yatak sıcaklığı 0. Filament ön ayarları, filamente uygun olmayan plakalar için 0 kullanır; bilerek ayarlamadıysanız başka bir plaka seçin."
 
 #, c-format, boost-format
 msgid "Plate %d: %s is not suggested for use printing filament %s (%s). If you still want to do this print job, please set this filament's bed temperature to a number that is not zero."
@@ -15098,52 +15277,70 @@ msgstr "İndirilen öğeler için klasör seçin"
 msgid "Choose Download Directory"
 msgstr "İndirme Dizini seçin"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Another OrcaSlicer window is serving agents. This window takes over when it closes."
-msgstr "Another APslicer window is serving agents. This window takes over when it closes."
+msgstr "Başka bir APslicer penceresi ajanlara hizmet veriyor. O kapandığında bu pencere devralır."
 
+# AI Translated
 msgid "Not running"
-msgstr ""
+msgstr "Çalışmıyor"
 
+# AI Translated
 msgid "The port must be between 1024 and 65535"
-msgstr ""
+msgstr "Bağlantı noktası 1024 ile 65535 arasında olmalıdır"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "The agent connects to the open OrcaSlicer while the MCP server is on. The setup holds the access token, so don't share it."
-msgstr "The agent connects to the open APslicer while the MCP server is on. The setup holds the access token, so don't share it."
+msgstr "MCP sunucusu açıkken ajan, açık olan APslicer'a bağlanır. Kurulum erişim belirtecini içerir, bu yüzden paylaşmayın."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "The agent starts this copy of OrcaSlicer when it isn't open, so set the agent up again after OrcaSlicer moves."
-msgstr "The agent starts this copy of APslicer when it isn't open, so set the agent up again after APslicer moves."
+msgstr "Ajan, açık değilse APslicer'ın bu kopyasını başlatır; bu nedenle APslicer taşındıktan sonra ajanı yeniden kurun."
 
+# AI Translated
 msgid "Run the copied command in a terminal, then start a new Claude Code session."
-msgstr ""
+msgstr "Kopyalanan komutu bir terminalde çalıştırın, ardından yeni bir Claude Code oturumu başlatın."
 
+# AI Translated
 msgid "Add the copied lines to config.toml in the .codex folder of your home folder, then start a new Codex session."
-msgstr ""
+msgstr "Kopyalanan satırları ana klasörünüzdeki .codex klasöründe bulunan config.toml dosyasına ekleyin, ardından yeni bir Codex oturumu başlatın."
 
+# AI Translated
 msgid "Add the copied setting to opencode.json in the .config/opencode folder of your home folder, then restart opencode."
-msgstr ""
+msgstr "Kopyalanan ayarı ana klasörünüzdeki .config/opencode klasöründe bulunan opencode.json dosyasına ekleyin, ardından opencode'u yeniden başlatın."
 
+# AI Translated
 msgid "Add the copied entry to cordis.patch.yml in the .dsh folder of your home folder, then restart DeepSeek Harness."
-msgstr ""
+msgstr "Kopyalanan girdiyi ana klasörünüzdeki .dsh klasöründe bulunan cordis.patch.yml dosyasına ekleyin, ardından DeepSeek Harness'ı yeniden başlatın."
 
+# AI Translated
 msgid "Other apps"
-msgstr ""
+msgstr "Diğer uygulamalar"
 
+# AI Translated
 msgid "Add the copied settings to the app's MCP configuration file. For an app that can't connect over HTTP, choose stdio."
-msgstr ""
+msgstr "Kopyalanan ayarları uygulamanın MCP yapılandırma dosyasına ekleyin. HTTP üzerinden bağlanamayan bir uygulama için stdio seçin."
 
+# AI Translated
 #. TRN Preferences, after a setting that a command line option turned on until OrcaSlicer closes. The row
 #. shows the saved setting, which the option does not change.
 msgid "(on for this run by the command line)"
-msgstr ""
+msgstr "(bu çalıştırma için komut satırıyla açık)"
 
+# AI Translated
 msgid "Unrestricted"
-msgstr ""
+msgstr "Kısıtlamasız"
 
+# AI Translated
 msgid "Restricted"
-msgstr ""
+msgstr "Kısıtlı"
 
+# AI Translated
 msgid "Change"
-msgstr ""
+msgstr "Değiştir"
 
 #, c-format, boost-format
 msgid ""
@@ -15257,35 +15454,47 @@ msgstr "Metrik"
 msgid "Imperial"
 msgstr "Imperial"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Let AI agents such as Claude Code and Codex open and slice models, change settings and take screenshots while OrcaSlicer is open. Only programs on this computer can connect."
-msgstr "Let AI agents such as Claude Code and Codex open and slice models, change settings and take screenshots while APslicer is open. Only programs on this computer can connect."
+msgstr "APslicer açıkken Claude Code ve Codex gibi yapay zekâ ajanlarının model açıp dilimlemesine, ayarları değiştirmesine ve ekran görüntüsü almasına izin ver. Yalnızca bu bilgisayardaki programlar bağlanabilir."
 
+# AI Translated
 msgid "Toolbar"
-msgstr ""
+msgstr "Araç çubuğu"
 
 msgid "Customize"
 msgstr "Özelleştir"
 
+# AI Translated
 msgid "Server address"
-msgstr ""
+msgstr "Sunucu adresi"
 
+# AI Translated
 msgid "The address agents connect to over HTTP, with the access token."
-msgstr ""
+msgstr "Ajanların erişim belirteciyle HTTP üzerinden bağlandığı adres."
 
+# AI Translated
 msgid "Connection type"
-msgstr ""
+msgstr "Bağlantı türü"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "How the agent you set up below connects to OrcaSlicer."
-msgstr "How the agent you set up below connects to APslicer."
+msgstr "Aşağıda kurduğunuz ajanın APslicer'a nasıl bağlanacağı."
 
+# AI Translated
 msgid "Add to an agent"
-msgstr ""
+msgstr "Bir ajana ekle"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Copy the setup that connects the chosen agent to OrcaSlicer."
-msgstr "Copy the setup that connects the chosen agent to APslicer."
+msgstr "Seçilen ajanı APslicer'a bağlayan kurulumu kopyala."
 
+# AI Translated
 msgid "Whether Python scripts are subject to the same permission checks as plugins, or bypass them."
-msgstr ""
+msgstr "Python betiklerinin eklentilerle aynı izin denetimlerine tabi olup olmadığı ya da bunları atlayıp atlamadığı."
 
 # AI Translated
 msgid "File associations for the Microsoft Store version are managed by Windows Settings."
@@ -15298,20 +15507,25 @@ msgstr "Windows Varsayılan Uygulamalar Ayarlarını Aç"
 msgid "Associate web links to OrcaSlicer"
 msgstr "Web bağlantılarını APslicer ile ilişkilendirin"
 
+# AI Translated
 msgid "The configured outline color is invalid."
-msgstr ""
+msgstr "Yapılandırılan dış hat rengi geçersiz."
 
+# AI Translated
 msgid "Persistent color"
-msgstr ""
+msgstr "Kalıcı renk"
 
+# AI Translated
 msgid "Choose the color of the persistent outlines of unselected objects."
-msgstr ""
+msgstr "Seçili olmayan nesnelerin kalıcı dış hatlarının rengini seçin."
 
+# AI Translated
 msgid "Selection color"
-msgstr ""
+msgstr "Seçim rengi"
 
+# AI Translated
 msgid "Choose the color of the outlines of selected objects."
-msgstr ""
+msgstr "Seçili nesnelerin dış hatlarının rengini seçin."
 
 # AI Translated
 msgid "3D scene benchmark"
@@ -15562,8 +15776,9 @@ msgstr "Filament %d (karışık)"
 msgid "%1% needs %2%, whose material will not be published."
 msgstr "%1% için %2% gerekiyor, ancak malzemesi yayınlanmayacak."
 
+# AI Translated
 msgid "To publish a mixed filament, publish every filament it uses."
-msgstr ""
+msgstr "Karışık bir filamenti yayımlamak için kullandığı tüm filamentleri yayımlayın."
 
 # AI Translated
 msgid "Publish anyway"
@@ -15593,23 +15808,28 @@ msgstr "Tam Yayınlama"
 msgid "Embed the entire filament of this slot in the 3MF file"
 msgstr "Bu yuvadaki filamentin tamamını 3MF dosyasına göm"
 
+# AI Translated
 msgctxt "Publish"
 msgid "Color"
-msgstr ""
+msgstr "Renk"
 
+# AI Translated
 msgid "Publish this filament slot's color in the 3MF file"
-msgstr ""
+msgstr "Bu filament yuvasının rengini 3MF dosyasında yayımla"
 
+# AI Translated
 msgctxt "Publish"
 msgid "Type"
-msgstr ""
+msgstr "Tür"
 
+# AI Translated
 msgid "Publish this filament slot's material type in the 3MF file"
-msgstr ""
+msgstr "Bu filament yuvasının malzeme türünü 3MF dosyasında yayımla"
 
+# AI Translated
 #, c-format, boost-format
 msgid "Slot %d uses \"%s\". Select that filament in the sidebar first to edit its settings."
-msgstr ""
+msgstr "%d numaralı yuva \"%s\" kullanıyor. Ayarlarını düzenlemek için önce kenar çubuğunda o filamenti seçin."
 
 # AI Translated
 msgid "Filter non-selected"
@@ -15665,10 +15885,13 @@ msgstr "\"%1%\" ön ayarı zaten mevcut ve mevcut yazıcıyla uyumlu değil."
 msgid "Please note that saving will overwrite the current preset."
 msgstr "Kaydetme eyleminin bu ön ayarın yerini alacağını lütfen unutmayın."
 
+# AI Translated
 msgid ""
 "Name is invalid;\n"
 "control characters are not allowed."
 msgstr ""
+"Ad geçersiz;\n"
+"kontrol karakterlerine izin verilmez."
 
 # AI Translated
 msgid "The name is a reserved system name."
@@ -16766,8 +16989,9 @@ msgstr "tam profil adı"
 msgid "symbolic profile name"
 msgstr "sembolik profil adı"
 
+# AI Translated
 msgid "Layers and perimeters"
-msgstr ""
+msgstr "Katmanlar ve çevreler"
 
 msgid "Walls"
 msgstr "Duvarlar"
@@ -16784,8 +17008,9 @@ msgstr "Duvarlar ve Yüzeyler"
 msgid "Bridging"
 msgstr "Köprüleme"
 
+# AI Translated
 msgid "Skirt and brim"
-msgstr ""
+msgstr "Etek ve kenar"
 
 # AI Translated
 msgid "Raft"
@@ -16800,8 +17025,9 @@ msgstr "Destek Ütüleme"
 msgid "Tree supports"
 msgstr "Ağaç Destekler"
 
+# AI Translated
 msgid "Speed definition"
-msgstr ""
+msgstr "Hız tanımı"
 
 # AI Translated
 msgid "First layer speed"
@@ -16816,8 +17042,9 @@ msgstr "Çıkıntı Hızı"
 msgid "Set speed for external and internal bridges"
 msgstr "Harici ve dahili köprüler için hızı ayarlayın"
 
+# AI Translated
 msgid "Set volumetric speed for external and internal bridges"
-msgstr ""
+msgstr "Harici ve dahili köprüler için hacimsel hızı ayarlayın"
 
 msgid "Travel speed"
 msgstr "Seyahat Hızı"
@@ -16851,8 +17078,9 @@ msgstr "Z Konturlama"
 msgid "Special mode"
 msgstr "Özel Mod"
 
+# AI Translated
 msgid "Output options"
-msgstr ""
+msgstr "Çıktı seçenekleri"
 
 msgid "G-code output"
 msgstr "G-code Çıktısı"
@@ -16883,8 +17111,9 @@ msgstr "Sıklıkla"
 msgid "Custom filament print order is unavailable while the plate contains mixed-color filaments."
 msgstr "Plakada karışık renkli filamentler varken özel filament baskı sırası kullanılamaz."
 
+# AI Translated
 msgid "Fuzzy Skin"
-msgstr ""
+msgstr "Pütürlü Yüzey"
 
 #, c-format, boost-format
 msgid ""
@@ -17100,11 +17329,13 @@ msgstr "Seçili yazıcı bölme sıcaklığı kontrolünü desteklemiyor."
 msgid "Set nonzero volumetric speed coefficients before enabling adaptive volumetric speed."
 msgstr "Uyarlanabilir hacimsel hızı etkinleştirmeden önce sıfırdan farklı hacimsel hız katsayıları ayarlayın."
 
+# AI Translated
 msgid "Select wipe tower Type 1 in the printer settings to use this setting."
-msgstr ""
+msgstr "Bu ayarı kullanmak için yazıcı ayarlarında silme kulesi Tip 1'i seçin."
 
+# AI Translated
 msgid "Select wipe tower Type 1 on a printer whose extruder holds more than one nozzle to use this setting."
-msgstr ""
+msgstr "Bu ayarı kullanmak için ekstruderinde birden fazla nozul bulunan bir yazıcıda silme kulesi Tip 1'i seçin."
 
 msgid "Enable multitool ramming to edit this setting."
 msgstr "Bu ayarı düzenlemek için çoklu takım ramming'ini etkinleştirin."
@@ -17274,8 +17505,9 @@ msgstr "Katman Yüksekliği Sınırları"
 msgid "Z-Hop"
 msgstr "Z Sıçraması"
 
+# AI Translated
 msgid "Rarely used setting: switch to Expert mode to see it."
-msgstr ""
+msgstr "Nadiren kullanılan ayar: görmek için Uzman moduna geçin."
 
 msgid "Power loss recovery requires a Bambu Lab printer or the Marlin firmware G-code flavor."
 msgstr "Güç kaybının geri kazanımı için bir Bambu Lab yazıcı ya da Marlin ürün yazılımı G-code türü gerekir."
@@ -17590,10 +17822,11 @@ msgctxt "Nozzle flow type"
 msgid "XHF"
 msgstr "EYA"
 
+# AI Translated
 #. TRN Printer settings extruder tab: the extruder's name, e.g. "Extruder 2", and its nozzle flow tag, e.g. "HF".
 #, c-format, boost-format
 msgid "%s: %s"
-msgstr ""
+msgstr "%s: %s"
 
 # AI Translated
 msgid "No modifications need to be copied."
@@ -17613,10 +17846,11 @@ msgstr "%s parametrelerini değiştir"
 msgid "Do you want to modify the following parameters of the %s to that of the %s?"
 msgstr "%s öğesinin aşağıdaki parametrelerini %s öğesininkilerle değiştirmek istiyor musunuz?"
 
+# AI Translated
 #. TRN %1% is the extruder (or nozzle variant) the values are copied from, %2% the list of those they are copied to, as the switch names them, e.g. "T2 HF, T3 HF".
 #, boost-format
 msgid "Do you want to copy the following parameters of %1% to %2%?"
-msgstr ""
+msgstr "%1% için aşağıdaki parametreleri %2% öğesine kopyalamak istiyor musunuz?"
 
 msgid "Click to reset current value and attach to the global value."
 msgstr "Geçerli değeri sıfırlamak ve genel değere eklemek için tıklayın."
@@ -17763,14 +17997,17 @@ msgstr ""
 "\n"
 "Değiştirdiğiniz ön ayar değerlerini atabilir veya değiştirilen değerleri yeni projeye aktarmayı seçebilirsiniz"
 
+# AI Translated
 msgid "Click the compare button to see the full value."
-msgstr ""
+msgstr "Tam değeri görmek için karşılaştırma düğmesine tıklayın."
 
+# AI Translated
 msgid "Process settings"
-msgstr ""
+msgstr "İşlem ayarları"
 
+# AI Translated
 msgid "Compare the full values"
-msgstr ""
+msgstr "Tam değerleri karşılaştır"
 
 msgid "Others"
 msgstr "Diğer"
@@ -18125,122 +18362,159 @@ msgctxt "Printer vendor"
 msgid "Custom"
 msgstr "Özel"
 
+# AI Translated
 msgid "All brands"
-msgstr ""
+msgstr "Tüm markalar"
 
+# AI Translated
 msgid "Is your printer modified?"
-msgstr ""
+msgstr "Yazıcınız modifiye mi?"
 
+# AI Translated
 msgid "For example another extruder, Klipper firmware, a levelling probe or another nozzle. APslicer then adapts the settings."
-msgstr ""
+msgstr "Örneğin başka bir ekstruder, Klipper ürün yazılımı, bir seviyeleme sensörü veya başka bir nozul. APslicer ayarları buna göre uyarlar."
 
+# AI Translated
 msgid "No, it is original"
-msgstr ""
+msgstr "Hayır, orijinal"
 
+# AI Translated
 msgid "Yes, it is modified"
-msgstr ""
+msgstr "Evet, modifiye"
 
+# AI Translated
 msgid "Direct drive: the motor sits on the print head. Bowden: the motor is on the frame and pushes the filament through a tube."
-msgstr ""
+msgstr "Doğrudan Tahrik: motor baskı kafasının üzerindedir. Bowden: motor gövdededir ve filamenti bir tüp içinden iter."
 
+# AI Translated
 msgid "Original (unchanged)"
-msgstr ""
+msgstr "Orijinal (değiştirilmemiş)"
 
 # AI Translated
 msgid "Firmware"
 msgstr "Ürün yazılımı"
 
+# AI Translated
 msgid "The program inside the printer's board. Klipper also needs a small computer (Raspberry Pi, Sonic Pad…)."
-msgstr ""
+msgstr "Yazıcının kartının içindeki program. Klipper ayrıca küçük bir bilgisayar da gerektirir (Raspberry Pi, Sonic Pad…)."
 
+# AI Translated
 msgid "Levelling probe"
-msgstr ""
+msgstr "Seviyeleme sensörü"
 
+# AI Translated
 msgid "A probe (BLTouch, CR Touch…) measures the bed before each print."
-msgstr ""
+msgstr "Bir sensör (BLTouch, CR Touch…) her baskıdan önce yatağı ölçer."
 
+# AI Translated
 msgid "Added"
-msgstr ""
+msgstr "Eklendi"
 
+# AI Translated
 msgid "Layer heights follow the nozzle: from 25 to 75 percent of its diameter."
-msgstr ""
+msgstr "Katman yükseklikleri nozula bağlıdır: çapının yüzde 25'i ile yüzde 75'i arası."
 
+# AI Translated
 #. TRN %s are the step number and the number of steps
 #, c-format, boost-format
 msgid "Step %s of %s"
-msgstr ""
+msgstr "Adım %s / %s"
 
+# AI Translated
 msgid "Details or exact reference (optional, for \"Other\"):"
-msgstr ""
+msgstr "Ayrıntılar veya tam referans (isteğe bağlı, \"Diğer\" için):"
 
+# AI Translated
 msgid "Hotend (print head)"
-msgstr ""
+msgstr "Hotend (baskı kafası)"
 
+# AI Translated
 msgid "The part that melts the filament. A high-flow hotend can print faster; its limit is set in the filament settings."
-msgstr ""
+msgstr "Filamenti eriten parça. Yüksek akışlı bir hotend daha hızlı baskı yapabilir; sınırı filament ayarlarında belirlenir."
 
+# AI Translated
 msgid "Standard (V6, MK8…)"
-msgstr ""
+msgstr "Standart (V6, MK8…)"
 
+# AI Translated
 msgid "High flow (Volcano, CHT, Rapido…)"
-msgstr ""
+msgstr "Yüksek akış (Volcano, CHT, Rapido…)"
 
+# AI Translated
 msgid "Klipper start and end macros"
-msgstr ""
+msgstr "Klipper başlangıç ve bitiş makroları"
 
+# AI Translated
 msgid "Only for Klipper. Many profiles start with PRINT_START and end with PRINT_END. If your printer.cfg does not have these macros, the print cannot start: choose the universal start."
-msgstr ""
+msgstr "Yalnızca Klipper için. Birçok profil PRINT_START ile başlar ve PRINT_END ile biter. printer.cfg dosyanızda bu makrolar yoksa baskı başlayamaz: evrensel başlangıcı seçin."
 
+# AI Translated
 msgid "Do not change"
-msgstr ""
+msgstr "Değiştirme"
 
+# AI Translated
 msgid "My printer.cfg has PRINT_START and PRINT_END"
-msgstr ""
+msgstr "printer.cfg dosyamda PRINT_START ve PRINT_END var"
 
+# AI Translated
 msgid "I don't know / no macros: universal start"
-msgstr ""
+msgstr "Bilmiyorum / makro yok: evrensel başlangıç"
 
+# AI Translated
 msgid "My macro has another name"
-msgstr ""
+msgstr "Makromun adı farklı"
 
+# AI Translated
 msgid "Frame and motion"
-msgstr ""
+msgstr "Gövde ve hareket"
 
+# AI Translated
 msgid "For example linear rails, or a reinforced frame (Anet A8 to AM8, aluminium extrusions). Noted in the printer's notes; speeds are not raised automatically."
-msgstr ""
+msgstr "Örneğin lineer raylar veya güçlendirilmiş bir gövde (Anet A8'den AM8'e, alüminyum profiller). Yazıcının notlarına eklenir; hızlar otomatik olarak artırılmaz."
 
+# AI Translated
 msgid "Linear rails"
-msgstr ""
+msgstr "Lineer raylar"
 
+# AI Translated
 msgid "Reinforced frame"
-msgstr ""
+msgstr "Güçlendirilmiş gövde"
 
+# AI Translated
 msgid "Linear rails and reinforced frame"
-msgstr ""
+msgstr "Lineer raylar ve güçlendirilmiş gövde"
 
+# AI Translated
 msgid "Added (BLTouch, CR Touch…)"
-msgstr ""
+msgstr "Eklendi (BLTouch, CR Touch…)"
 
+# AI Translated
 msgid "Layer heights follow the nozzle: from 20 to 75 percent of its diameter."
-msgstr ""
+msgstr "Katman yükseklikleri nozula bağlıdır: çapının yüzde 20'si ile yüzde 75'i arası."
 
+# AI Translated
 msgid "Start and end G-code"
-msgstr ""
+msgstr "Başlangıç ve bitiş G-code'u"
 
+# AI Translated
 msgid "The commands sent before and after each print. If you changed them on your printer, or if the print does not start, choose the universal start: it works on every firmware, without macros."
-msgstr ""
+msgstr "Her baskıdan önce ve sonra gönderilen komutlar. Bunları yazıcınızda değiştirdiyseniz veya baskı başlamıyorsa evrensel başlangıcı seçin: makro gerekmeden her ürün yazılımında çalışır."
 
+# AI Translated
 msgid "Universal start and end (no macro needed)"
-msgstr ""
+msgstr "Evrensel başlangıç ve bitiş (makro gerekmez)"
 
+# AI Translated
 msgid "My own: I will paste them in Printer settings > Machine G-code"
-msgstr ""
+msgstr "Kendi kodlarım: bunları Yazıcı ayarları > Yazıcı G-code bölümüne yapıştıracağım"
 
+# AI Translated
 msgid "Anything else?"
-msgstr ""
+msgstr "Başka bir şey var mı?"
 
+# AI Translated
 msgid "Optional: other modifications or exact part references. They are saved in the printer's notes."
-msgstr ""
+msgstr "İsteğe bağlı: diğer değişiklikler veya parçaların tam referansları. Yazıcının notlarına kaydedilir."
 
 msgid "Welcome to Orca Slicer"
 msgstr "APslicer'a hoş geldiniz"
@@ -19234,8 +19508,9 @@ msgstr "Prime Kulesi hariç tutma alanına çok yakın. Yazdırma sırasında ç
 msgid "Prime tower is too close to the clumping detection area. There may be collisions when printing."
 msgstr "Prime Kulesi topaklanma algılama alanına çok yakın. Yazdırma sırasında çarpışmalar olabilir."
 
+# AI Translated
 msgid "The extruder printable areas share no common area, so the prime tower cannot be printed.\n"
-msgstr ""
+msgstr "Ekstruderlerin yazdırılabilir alanlarının ortak bir alanı yok, bu yüzden prime kulesi yazdırılamaz.\n"
 
 # AI Translated
 # Needs human review: Glossary row Prime tower / Wipe tower is unsettled; 'Prime Kulesi' is used as in the catalog.
@@ -19275,10 +19550,11 @@ msgstr "Prime tower yalnızca tüm nesnelerin aynı değişken katman yüksekli�
 msgid "No extrusions under current settings."
 msgstr "Mevcut ayarlarda ekstrüzyon yok."
 
+# AI Translated
 #. TRN %1% is a comma-separated list of 1-based filament slots, %2% the configured tool count.
 #, boost-format
 msgid "The print uses filament slots past the configured tool count (used: %1%; configured: %2%). The generated G-code may use a tool the printer does not have."
-msgstr ""
+msgstr "Baskı, yapılandırılan takım sayısının ötesindeki filament yuvalarını kullanıyor (kullanılan: %1%; yapılandırılan: %2%). Oluşturulan G-code, yazıcıda olmayan bir takımı kullanabilir."
 
 #. TRN %1% is the filament number as shown in the filament list, starting from 1.
 #, boost-format
@@ -19361,9 +19637,10 @@ msgstr "Bant yıkama kulesi etkin ancak projede yıkama kulesi nesnesi yok; fila
 msgid "The project contains multiple managed belt purge towers. Reload the plate or toggle the belt purge tower off and on to regenerate it."
 msgstr "Proje, yönetilen birden fazla bant yıkama kulesi içeriyor. Kuleyi yeniden oluşturmak için plakayı yeniden yükleyin veya bant yıkama kulesini kapatıp yeniden açın."
 
+# AI Translated
 #. TRN "Precise Z height" is a print setting, "prime tower" the tower that purges the nozzle between filaments.
 msgid "Precise Z height is not applied: with the prime tower, objects of different heights that use variable layer height have to share their layers."
-msgstr ""
+msgstr "Hassas Z yüksekliği uygulanmıyor: prime kulesiyle, değişken katman yüksekliği kullanan farklı yükseklikteki nesneler katmanlarını paylaşmak zorundadır."
 
 msgid "Enabling both precise Z height and the prime tower may cause slicing errors."
 msgstr "Hem hassas Z yüksekliğini hem de hazırlık kulesini etkinleştirmek dilimleme hatalarına neden olabilir."
@@ -19380,10 +19657,12 @@ msgstr "Birden fazla nesneyi spiral vazo modunda yazdırmak için lütfen \"Nesn
 msgid "Spiral vase mode needs no sparse infill, one wall loop and no top shell layers, but the object %1% uses other values, so it will not print as a continuous spiral."
 msgstr "Spiral vazo modu dolgu olmamasını, tek duvar döngüsünü ve üst katman olmamasını gerektirir, ancak %1% nesnesi farklı değerler kullandığından sürekli bir spiral olarak yazdırılmayacaktır."
 
+# AI Translated
+# Needs human review: Check "Kesişen"/"Kesişmeyen" match the translated values of Sparse infill strategy
 #. TRN %1% is the object name.
 #, boost-format
 msgid "The sparse infill of the object %1% uses the Crossing strategy with more than 3 lines. Its walls overlap over a large area at every crossing, which can over-extrude there and make the nozzle scrape the infill. Use the Non-crossing strategy or fewer lines."
-msgstr ""
+msgstr "%1% nesnesinin dolgusu 3'ten fazla çizgiyle Kesişen stratejisini kullanıyor. Duvarları her kesişimde geniş bir alanda üst üste biniyor; bu, orada aşırı ekstrüzyona ve nozulun dolguyu sıyırmasına yol açabilir. Kesişmeyen stratejisini veya daha az çizgi kullanın."
 
 #, boost-format
 msgid "While the object %1% itself fits the build volume, it exceeds the maximum build volume height because of material shrinkage compensation."
@@ -19403,8 +19682,9 @@ msgstr "%1% nesnesi maksimum yapı hacmi yüksekliğini aşıyor."
 msgid "Variable layer height is not supported with Organic supports."
 msgstr "Değişken katman yüksekliği Organik desteklerle desteklenmez."
 
+# AI Translated
 msgid "The brim filament cannot be a mixed filament."
-msgstr ""
+msgstr "Kenar filamenti karışık filament olamaz."
 
 # AI Translated
 # Needs human review: Unsettled glossary term (⚠) "Prime tower / Wipe tower": this entry uses "Silme kulesi"; align it once the term is settled.
@@ -19581,10 +19861,11 @@ msgstr "G-code dışa aktarılıyor"
 msgid "Generating G-code"
 msgstr "G-code oluşturuluyor"
 
+# AI Translated
 #. TRN %1% is the object name.
 #, boost-format
 msgid "The prime tower is printed at the height of a spiral vase height range of the object %1%. These layers will not print as a continuous spiral."
-msgstr ""
+msgstr "Prime kulesi, %1% nesnesinin bir spiral vazo yükseklik aralığının yüksekliğinde yazdırılıyor. Bu katmanlar kesintisiz bir spiral olarak yazdırılmayacak."
 
 # AI Translated
 #. TRN %1% is a file path.
@@ -19685,17 +19966,21 @@ msgstr "Özel plaka dokusu"
 msgid "Bed custom model"
 msgstr "Özel plaka modeli"
 
+# AI Translated
 msgid "Printer asset plugins"
-msgstr ""
+msgstr "Yazıcı varlık eklentileri"
 
+# AI Translated
 msgid "Resource printer asset plugins whose bed model or texture this printer uses."
-msgstr ""
+msgstr "Bu yazıcının yatak modelini veya dokusunu kullandığı kaynak yazıcı varlık eklentileri."
 
+# AI Translated
 msgid "Printer plugins used"
-msgstr ""
+msgstr "Kullanılan yazıcı eklentileri"
 
+# AI Translated
 msgid "Plugin capabilities referenced by this printer preset, stored as name;uuid;capability."
-msgstr ""
+msgstr "Bu yazıcı ön ayarının başvurduğu eklenti yetenekleri; name;uuid;capability biçiminde saklanır."
 
 msgid "Elephant foot compensation"
 msgstr "Fil ayağı telafi oranı"
@@ -19933,8 +20218,9 @@ msgstr "Alt boya nüfuz katmanları"
 msgid "The number of layers, including the bottom surface layer, that take the color painted on a bottom surface. Set to 0 to use the bottom shell layers. A value larger than the bottom shell also colors the sparse infill above the painted area."
 msgstr "Alt yüzey katmanı da dahil olmak üzere, alt yüzeye boyanan rengi alan katman sayısı. Alt kabuk katmanlarını kullanmak için 0 olarak ayarlayın. Alt kabuk katman sayısından büyük bir değer, boyanan alanın üstündeki dolguyu da renklendirir."
 
+# AI Translated
 msgid "When enabled on a height range modifier, this Z band is printed in spiral vase mode (single continuous wall, no infill or top solid layers). Use with wall loops = 1 and zero infill. Global Spiral vase in print settings overrides this. Unlike global Spiral vase, there are no solid bottom layers inside the band: spiral slicing starts on the first layer of the modifier. Place solid floors and walls in the print settings below the band; the slicer adds top solid layers on the last normal layer before the band."
-msgstr ""
+msgstr "Bir yükseklik aralığı değiştiricisinde etkinleştirildiğinde bu Z bandı spiral vazo modunda yazdırılır (tek kesintisiz duvar, dolgu veya üst katı katman yok). Duvar döngüleri = 1 ve sıfır dolgu ile kullanın. Baskı ayarlarındaki genel Spiral vazo bunu geçersiz kılar. Genel Spiral vazodan farklı olarak bandın içinde katı alt katman yoktur: spiral dilimleme değiştiricinin ilk katmanında başlar. Katı tabanları ve duvarları bandın altındaki baskı ayarlarına yerleştirin; dilimleyici, banttan önceki son normal katmana üst katı katmanlar ekler."
 
 msgid "Smooth Spiral"
 msgstr "Pürüzsüz spiral"
@@ -20443,6 +20729,7 @@ msgstr "Çıkıntıları yazdırırken yavaşlamak için bu seçeneği etkinleş
 msgid "Slow down for curled perimeters"
 msgstr "Kıvrılmış dış duvarlarda hızı düşür"
 
+# AI Translated
 #, no-c-format, no-boost-format
 msgid ""
 "Enable this option to slow down printing in areas where perimeters may have curled upwards.\n"
@@ -20460,17 +20747,36 @@ msgid ""
 "Note: When this option is enabled, overhang perimeters are treated like overhangs, meaning the overhang speed is applied even if the overhanging perimeter is part of a bridge.\n"
 "For example, when the perimeters are 100% overhanging, with no wall supporting them from underneath, the 75-87% overhang speed will be applied, limited by the bridge speed."
 msgstr ""
+"Dış duvarların yukarı doğru kıvrılmış olabileceği alanlarda baskıyı yavaşlatmak için bu seçeneği etkinleştirin.\n"
+"Örneğin, Benchy gövdesinin ön kısmı gibi keskin köşelerdeki çıkıntılar yazdırılırken ek yavaşlama uygulanır ve birden fazla katmanda biriken kıvrılma azaltılır.\n"
+"\n"
+"Yazıcınızın soğutması yeterince güçlü değilse veya baskı hızı çevre kıvrılmasını önleyecek kadar yavaş değilse bu seçeneğin açık tutulması genellikle önerilir.\n"
+"Yüksek bir dış çevre hızıyla yazdırırken bu parametre yavaşlama sırasında duvarlarda bozulmalara yol açabilir; çünkü baskı hızlarındaki büyük fark, ekstruderin istenen akış değişimine yetişememesine neden olabilir.\n"
+"Bu bozulmaların temel nedeni büyük olasılıkla PA ayarının biraz yanlış olmasıdır, özellikle yüksek bir PA yumuşatma süresiyle birlikte.\n"
+"\n"
+"Bu seçeneği etkinleştirirken öneriler:\n"
+"1. Ekstruderin hız değişimlerine hızlı tepki vermesi için Pressure Advance yumuşatma süresini 0,015 - 0,02'ye düşürün.\n"
+"2. Yavaşlamanın büyüklüğünü sınırlamak ve hızlı ile yavaş bölümler arasındaki farkı azaltmak için minimum baskı hızlarını artırın.\n"
+"3. Bozulmalar hâlâ görünüyorsa akış geçişlerini daha da yumuşatmak için Ekstrüzyon Hızı Yumuşatma'yı (ERS) etkinleştirin.\n"
+"\n"
+"Not: Bu seçenek etkinken çıkıntılı çevreler çıkıntı olarak ele alınır; yani çıkıntılı çevre bir köprünün parçası olsa bile çıkıntı hızı uygulanır.\n"
+"Örneğin çevreler altlarında onları destekleyen bir duvar olmadan %100 çıkıntılı olduğunda, köprü hızıyla sınırlanan %75-87 çıkıntı hızı uygulanır."
 
+# AI Translated
 #, no-c-format, no-boost-format
 msgid ""
 "Speeds for walls that overhang the layer below, by how much of their line width overhangs. The speed blends from the wall speed at 10% to each speed in turn, and reaches each one at the top of its range.\n"
 "Above 87%, the last speed holds while \"Slow down for curled perimeters\" is on. Otherwise the speed blends into the external bridge speed at 100%.\n"
 "A percentage is taken of the outer wall speed for outer walls, and of the inner wall speed for inner walls. 0 keeps the wall speed at that point."
 msgstr ""
+"Alttaki katmanın üzerinden taşan duvarlar için, çizgi genişliklerinin ne kadarının taştığına göre hızlar. Hız, %10'da duvar hızından sırasıyla her bir hıza geçiş yapar ve her birine kendi aralığının üst sınırında ulaşır.\n"
+"%87'nin üzerinde, \"Kıvrılmış dış duvarlarda hızı düşür\" açıkken son hız korunur. Aksi halde hız %100'de harici köprü hızına geçer.\n"
+"Yüzde değeri, dış duvarlar için dış duvar hızı üzerinden, iç duvarlar için iç duvar hızı üzerinden hesaplanır. 0, o noktada duvar hızını korur."
 
 msgid "mm/s or %"
 msgstr "mm/s veya %"
 
+# AI Translated
 msgid ""
 "Speed of the externally visible bridge extrusions.\n"
 "\n"
@@ -20478,12 +20784,21 @@ msgid ""
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and \"Max external volumetric speed\"."
 msgstr ""
+"Dışarıdan görünen köprü ekstrüzyonlarının hızı.\n"
+"\n"
+"Ayrıca Kıvrılmış dış duvarlarda hızı düşür kapalıysa, köprünün veya çıkıntının parçası olsun ya da olmasın %13'ten az desteklenen çıkıntılı duvarların baskı hızı da bu olur.\n"
+"\n"
+"Ortaya çıkan hız, filamentin \"Maksimum hacimsel hız\" ve \"Maksimum harici hacimsel hız\" değerleriyle sınırlıdır."
 
+# AI Translated
 msgid ""
 "Speed of internal bridges. If the value is expressed as a percentage, it will be calculated based on the bridge_speed. Default value is 150%.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"İç köprülerin hızı. Değer yüzde olarak verilirse bridge_speed üzerinden hesaplanır. Varsayılan değer %150'dir.\n"
+"\n"
+"Ortaya çıkan hız, filamentin \"Maksimum hacimsel hız\" değeriyle sınırlıdır."
 
 msgid "This is the distance from the model to the outermost brim line."
 msgstr "Modelden en dış kenar çizgisine kadar olan mesafe."
@@ -20586,10 +20901,13 @@ msgstr "Kenarları birleştir"
 msgid "Combine multiple brims into one when they are close to each other. This can improve brim adhesion."
 msgstr "Birbirine yakın olan birden çok kenarı tek bir kenarda birleştirir. Bu, kenar yapışmasını iyileştirebilir."
 
+# AI Translated
 msgid ""
 "Filament to print the brim.\n"
 "\"Default\" prints it with the first filament that prints the object on the first layer."
 msgstr ""
+"Kenarı yazdırmak için kullanılan filament.\n"
+"\"Varsayılan\", kenarı nesneyi ilk katmanda yazdıran ilk filamentle yazdırır."
 
 msgid "Only draw brim over the sharp edges of the model."
 msgstr "Kenarları yalnızca modelin keskin kenarlarına çizin."
@@ -20609,11 +20927,15 @@ msgstr ""
 msgid "Brim ear detection radius"
 msgstr "Kenar kulak algılama yarıçapı"
 
+# AI Translated
 msgid ""
 "The direction change at a corner is measured over a window of this length along the outline.\n"
 "The window grows while the outline keeps curving, so a rounded corner counts as one corner once its whole turn is seen.\n"
 "0 to measure the angle at every vertex without smoothing."
 msgstr ""
+"Bir köşedeki yön değişimi, dış hat boyunca bu uzunlukta bir pencere üzerinden ölçülür.\n"
+"Dış hat kıvrılmaya devam ettikçe pencere büyür; böylece yuvarlatılmış bir köşe, dönüşünün tamamı görüldüğünde tek köşe sayılır.\n"
+"0, açıyı her köşe noktasında yumuşatmadan ölçer."
 
 # AI Translated
 msgid "Brim ears outer only"
@@ -21050,20 +21372,28 @@ msgstr "İç katı dolgunun çizgi deseni. doğal iç katı dolguyu tespit etme 
 msgid "Line width of outer wall. If expressed as a %, it will be computed over the nozzle diameter."
 msgstr "Dış duvarın çizgi genişliği. % olarak ifade edilirse Nozul çapı üzerinden hesaplanacaktır."
 
+# AI Translated
 msgid ""
 "This is the printing speed for the outer walls of parts. These are generally printed slower than inner walls for higher quality.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and \"Max external volumetric speed\"."
 msgstr ""
+"Bu, parçaların dış duvarları için baskı hızıdır. Daha yüksek kalite için genellikle iç duvarlardan daha yavaş yazdırılırlar.\n"
+"\n"
+"Ortaya çıkan hız, filamentin \"Maksimum hacimsel hız\" ve \"Maksimum harici hacimsel hız\" değerleriyle sınırlıdır."
 
 msgid "Small perimeters"
 msgstr "Küçük çevre (perimeter)"
 
+# AI Translated
 msgid ""
 "This separate setting will affect the speed of perimeters having radius <= small_perimeter_threshold (usually holes). If expressed as percentage (for example: 80%) it will be calculated on the outer wall speed setting above.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and, on outer walls, \"Max external volumetric speed\"."
 msgstr ""
+"Bu ayrı ayar, yarıçapı <= small_perimeter_threshold olan çevrelerin (genellikle delikler) hızını etkiler. Yüzde olarak verilirse (örneğin: %80) yukarıdaki dış duvar hızı ayarı üzerinden hesaplanır.\n"
+"\n"
+"Ortaya çıkan hız, filamentin \"Maksimum hacimsel hız\" değeriyle ve dış duvarlarda \"Maksimum harici hacimsel hız\" değeriyle sınırlıdır."
 
 msgid "Small perimeters threshold"
 msgstr "Küçük çevre (perimeter) eşiği"
@@ -21075,11 +21405,15 @@ msgstr "Bu, küçük çevre uzunluğu için eşiği belirler. Varsayılan eşik 
 msgid "Small support perimeters"
 msgstr "Küçük destek çevreleri"
 
+# AI Translated
 msgid ""
 "Same as \"Small perimeters\", but for supports. This separate setting will affect the speed of support for areas <= `small_support_perimeter_threshold`. If expressed as a percentage (for example: 80%), it will be calculated on the support or support interface speed setting above.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"\"Küçük çevre (perimeter)\" ile aynıdır, ancak destekler içindir. Bu ayrı ayar, <= `small_support_perimeter_threshold` alanlar için destek hızını etkiler. Yüzde olarak verilirse (örneğin: %80) yukarıdaki destek veya destek arayüzü hız ayarı üzerinden hesaplanır.\n"
+"\n"
+"Ortaya çıkan hız, filamentin \"Maksimum hacimsel hız\" değeriyle sınırlıdır."
 
 # AI Translated
 msgid "Small support perimeters threshold"
@@ -21089,81 +21423,114 @@ msgstr "Küçük destek çevreleri eşiği"
 msgid "This sets the threshold for small support perimeter length. The default threshold is 0mm."
 msgstr "Bu, küçük destek çevresi uzunluğu için eşiği belirler. Varsayılan eşik 0 mm'dir."
 
+# AI Translated
 msgid "Volumetric speeds"
-msgstr ""
+msgstr "Hacimsel hızlar"
 
+# AI Translated
 msgid ""
 "Set the speed of each feature as a volumetric flow (mm³/s) instead of a linear speed (mm/s). Each line is then printed at its feature's flow divided by the line's cross section, so lines of different width or height extrude the same flow. A volumetric speed expressed as a percentage is calculated on the filament's \"Max volumetric speed\", which still limits every speed, as \"Max external volumetric speed\" does for the visible features.\n"
 "\n"
 "Small perimeter, overhang, ironing and travel speeds keep their own settings, applied over the resulting speeds. Calibration prints ignore this option."
 msgstr ""
+"Her çizgi tipinin hızını doğrusal hız (mm/s) yerine hacimsel akış (mm³/s) olarak ayarlayın. Her çizgi, kendi tipinin akışının çizgi kesitine bölünmesiyle elde edilen hızda yazdırılır; böylece farklı genişlik veya yükseklikteki çizgiler aynı akışı ekstrüde eder. Yüzde olarak verilen hacimsel hız, filamentin \"Maksimum hacimsel hız\" değeri üzerinden hesaplanır; bu değer, görünür kısımlar için \"Maksimum harici hacimsel hız\" gibi tüm hızları sınırlamaya devam eder.\n"
+"\n"
+"Küçük çevre, çıkıntı, ütüleme ve seyahat hızları kendi ayarlarını korur ve ortaya çıkan hızların üzerine uygulanır. Kalibrasyon baskıları bu seçeneği yok sayar."
 
+# AI Translated
 msgid ""
 "Volumetric flow of this feature when volumetric speeds are enabled. If expressed as a percentage, it is calculated on the filament's \"Max volumetric speed\".\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Hacimsel hızlar etkinken bu çizgi tipinin hacimsel akışı. Yüzde olarak verilirse filamentin \"Maksimum hacimsel hız\" değeri üzerinden hesaplanır.\n"
+"\n"
+"Ortaya çıkan hız, filamentin \"Maksimum hacimsel hız\" değeriyle sınırlıdır."
 
+# AI Translated
 msgid ""
 "Volumetric flow of this feature when volumetric speeds are enabled. If expressed as a percentage, it is calculated on the filament's \"Max volumetric speed\".\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and, on outer walls, \"Max external volumetric speed\"."
 msgstr ""
+"Hacimsel hızlar etkinken bu çizgi tipinin hacimsel akışı. Yüzde olarak verilirse filamentin \"Maksimum hacimsel hız\" değeri üzerinden hesaplanır.\n"
+"\n"
+"Ortaya çıkan hız, filamentin \"Maksimum hacimsel hız\" değeriyle ve dış duvarlarda \"Maksimum harici hacimsel hız\" değeriyle sınırlıdır."
 
+# AI Translated
 msgid ""
 "Volumetric flow of this feature when volumetric speeds are enabled. If expressed as a percentage, it is calculated on the filament's \"Max volumetric speed\".\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and \"Max external volumetric speed\"."
 msgstr ""
+"Hacimsel hızlar etkinken bu çizgi tipinin hacimsel akışı. Yüzde olarak verilirse filamentin \"Maksimum hacimsel hız\" değeri üzerinden hesaplanır.\n"
+"\n"
+"Ortaya çıkan hız, filamentin \"Maksimum hacimsel hız\" ve \"Maksimum harici hacimsel hız\" değerleriyle sınırlıdır."
 
+# AI Translated
 msgid ""
 "Volumetric flow of this feature when volumetric speeds are enabled. If expressed as a percentage, it is calculated on the filament's \"Max volumetric speed\".\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and, unless the surface is ironed, \"Max external volumetric speed\"."
 msgstr ""
+"Hacimsel hızlar etkinken bu çizgi tipinin hacimsel akışı. Yüzde olarak verilirse filamentin \"Maksimum hacimsel hız\" değeri üzerinden hesaplanır.\n"
+"\n"
+"Ortaya çıkan hız, filamentin \"Maksimum hacimsel hız\" değeriyle ve yüzey ütülenmiyorsa \"Maksimum harici hacimsel hız\" değeriyle sınırlıdır."
 
+# AI Translated
 msgid "First layer volumetric speed"
-msgstr ""
+msgstr "İlk katman hacimsel hızı"
 
+# AI Translated
 msgid "mm³/s or %"
-msgstr ""
+msgstr "mm³/s veya %"
 
 msgid "First layer infill"
 msgstr "İlk katman dolgusu"
 
+# AI Translated
 msgid "First layer infill volumetric speed"
-msgstr ""
+msgstr "İlk katman dolgusu hacimsel hızı"
 
 # AI Translated
 msgid "Outer wall volumetric speed"
 msgstr "Dış duvar hacimsel hızı"
 
+# AI Translated
 msgid "Inner wall volumetric speed"
-msgstr ""
+msgstr "İç duvar hacimsel hızı"
 
+# AI Translated
 msgid "Sparse infill volumetric speed"
-msgstr ""
+msgstr "Dolgu hacimsel hızı"
 
+# AI Translated
 msgid "Internal solid infill volumetric speed"
-msgstr ""
+msgstr "İç katı dolgu hacimsel hızı"
 
+# AI Translated
 msgid "Top surface volumetric speed"
-msgstr ""
+msgstr "Üst yüzey hacimsel hızı"
 
+# AI Translated
 msgid "Gap infill volumetric speed"
-msgstr ""
+msgstr "Boşluk doldurma hacimsel hızı"
 
+# AI Translated
 msgid "Support volumetric speed"
-msgstr ""
+msgstr "Destek hacimsel hızı"
 
+# AI Translated
 msgid "Support interface volumetric speed"
-msgstr ""
+msgstr "Destek arayüzü hacimsel hızı"
 
+# AI Translated
 msgid "External bridge volumetric speed"
-msgstr ""
+msgstr "Harici köprü hacimsel hızı"
 
+# AI Translated
 msgid "Internal bridge volumetric speed"
-msgstr ""
+msgstr "İç köprü hacimsel hızı"
 
 msgid "Walls printing order"
 msgstr "Duvar baskı sırası"
@@ -21503,14 +21870,19 @@ msgstr "Filament yıkanırken hacimsel hız. 0 maksimum hacimsel hızı gösteri
 msgid "This setting is the volume of filament that can be melted and extruded per second. Printing speed is limited by max volumetric speed, in case of too high and unreasonable speed setting. This value cannot be zero."
 msgstr "Bu ayar, saniyede ne kadar miktarda filamentin eritilip ekstrude edilebileceğini gösterir. Çok yüksek ve makul olmayan hız ayarı durumunda, yazdırma hızı maksimum hacimsel hız ile sınırlanır. Sıfır olamaz."
 
+# AI Translated
 msgid "Max external volumetric speed"
-msgstr ""
+msgstr "Maksimum harici hacimsel hız"
 
+# AI Translated
 msgid ""
 "Lower volumetric speed limit for the visible external features: outer walls, external bridges and overhang walls, and top surfaces that are not ironed. It applies on top of the max volumetric speed. 0 means no extra limit.\n"
 "\n"
 "Set it to the highest flow at which this material still prints glossy, to keep the surface finish while the rest of the print runs at the max volumetric speed."
 msgstr ""
+"Görünür dış kısımlar için daha düşük hacimsel hız sınırı: dış duvarlar, harici köprüler ve çıkıntılı duvarlar ile ütülenmeyen üst yüzeyler. Maksimum hacimsel hızın üzerine uygulanır. 0, ek sınır olmadığı anlamına gelir.\n"
+"\n"
+"Baskının geri kalanı maksimum hacimsel hızda ilerlerken yüzey kalitesini korumak için bunu, bu malzemenin hâlâ parlak bastığı en yüksek akışa ayarlayın."
 
 msgid "Filament load time"
 msgstr "Filament yükleme süresi"
@@ -21848,11 +22220,13 @@ msgstr "Filament fiyatı. Yalnızca istatistikler için."
 msgid "money/kg"
 msgstr "ücret/kg"
 
+# AI Translated
 msgid "Filament left on spool"
-msgstr ""
+msgstr "Makarada kalan filament"
 
+# AI Translated
 msgid "Weight of filament still on the spool. After slicing, APslicer warns you if the print needs more. 0 = unknown."
-msgstr ""
+msgstr "Makarada hâlâ bulunan filamentin ağırlığı. Dilimlemeden sonra baskı daha fazlasını gerektirirse APslicer sizi uyarır. 0 = bilinmiyor."
 
 msgid "Vendor of filament. For show only."
 msgstr "Filament satıcısı. Yalnızca gösteri için."
@@ -21927,21 +22301,29 @@ msgstr "Çok çizgili dolgu"
 msgid "Using multiple lines for the infill pattern, if supported by infill pattern."
 msgstr "Dolgu deseni tarafından destekleniyorsa, dolgu deseni için birden fazla çizgi kullanılması."
 
+# AI Translated
 msgid "Sparse infill strategy"
-msgstr ""
+msgstr "Dolgu stratejisi"
 
+# AI Translated
 msgid ""
 "How the lines of the Grid, Triangles, Tri-hexagon, Cubic, Quarter Cubic, Adaptive Cubic and Support Cubic patterns meet.\n"
 " - Default: crossing with a single line, non-crossing with multiline infill.\n"
 " - Crossing: the lines run straight across each other. With multiline infill, the lines of two walls overlap where they cross.\n"
 " - Non-crossing: the lines turn back where they meet instead of crossing, so the walls touch without overlapping."
 msgstr ""
+"Kafes, Üçgenler, Üç altıgen, Kübik, Çeyrek küp, Uyarlanabilir kübik ve Destek kübik desenlerinin çizgilerinin nasıl buluştuğu.\n"
+" - Varsayılan: tek çizgide kesişen, çok çizgili dolguda kesişmeyen.\n"
+" - Kesişen: çizgiler birbirinin üzerinden düz geçer. Çok çizgili dolguda iki duvarın çizgileri kesiştikleri yerde üst üste biner.\n"
+" - Kesişmeyen: çizgiler buluştukları yerde kesişmek yerine geri döner; böylece duvarlar üst üste binmeden birbirine değer."
 
+# AI Translated
 msgid "Crossing"
-msgstr ""
+msgstr "Kesişen"
 
+# AI Translated
 msgid "Non-crossing"
-msgstr ""
+msgstr "Kesişmeyen"
 
 # AI Translated
 msgid "Adaptive density (experimental)"
@@ -22182,17 +22564,25 @@ msgstr "İlk katman yüksekliği"
 msgid "Height of the first layer. Making the first layer height thicker can improve build plate adhesion."
 msgstr "İlk katmanın yüksekliği. İlk katman yüksekliğini biraz kalın yapmak, baskı plakasının yapışmasını iyileştirebilir."
 
+# AI Translated
 msgid ""
 "This is the speed for the walls and brim of the first layer.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and, on outer walls, \"Max external volumetric speed\"."
 msgstr ""
+"Bu, ilk katmanın duvarları ve kenarı için hızdır.\n"
+"\n"
+"Ortaya çıkan hız, filamentin \"Maksimum hacimsel hız\" değeriyle ve dış duvarlarda \"Maksimum harici hacimsel hız\" değeriyle sınırlıdır."
 
+# AI Translated
 msgid ""
 "This is the speed for the first layer except for walls and brim, such as infill, gap fill and support.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Bu, duvarlar ve kenar dışında ilk katmanın dolgu, boşluk doldurma ve destek gibi kısımları için hızdır.\n"
+"\n"
+"Ortaya çıkan hız, filamentin \"Maksimum hacimsel hız\" değeriyle sınırlıdır."
 
 msgid "First layer travel speed"
 msgstr "İlk katman seyahat hızı"
@@ -22475,11 +22865,15 @@ msgstr "Katmanlar ve Çevreler"
 msgid "Don't print gap fill with a length is smaller than the threshold specified (in mm). This setting applies to top, bottom and solid infill and, if using the classic perimeter generator, to wall gap fill."
 msgstr "Belirtilen eşikten (mm cinsinden) daha küçük bir uzunluğa sahip boşluk dolgusunu yazdırmayın. Bu ayar üst, alt ve katı dolgu için ve klasik çevre oluşturucu kullanılıyorsa duvar boşluğu dolgusu için geçerlidir."
 
+# AI Translated
 msgid ""
 "This is the speed for gap infill. Gaps usually have irregular line width and should be printed more slowly.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Bu, boşluk doldurma hızıdır. Boşluklar genellikle düzensiz çizgi genişliğine sahiptir ve daha yavaş yazdırılmalıdır.\n"
+"\n"
+"Ortaya çıkan hız, filamentin \"Maksimum hacimsel hız\" değeriyle sınırlıdır."
 
 msgid "Precise Z height"
 msgstr "Hassas z yüksekliği"
@@ -23004,11 +23398,15 @@ msgstr "Üst/Alt katı dolgu/Duvar örtüşmesi"
 msgid "Top solid infill area is enlarged slightly to overlap with wall for better bonding and to minimize the appearance of pinholes where the top infill meets the walls. A value of 25-30% is a good starting point, minimizing the appearance of pinholes. The percentage value is relative to the inner wall line width."
 msgstr "Üst katı dolgu alanı, daha iyi yapışma sağlamak ve üst dolgunun duvarlarla buluştuğu yerde küçük deliklerin görünümünü en aza indirmek için duvarla üst üste gelecek şekilde hafifçe genişletilir. %25-30’luk bir değer, iğne deliklerinin görünümünü en aza indiren iyi bir başlangıç noktasıdır. Yüzde değeri iç duvar çizgi genişliğine göredir."
 
+# AI Translated
 msgid ""
 "This is the speed for internal sparse infill.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Bu, iç dolgu hızıdır.\n"
+"\n"
+"Ortaya çıkan hız, filamentin \"Maksimum hacimsel hız\" değeriyle sınırlıdır."
 
 msgid "Inherits profile"
 msgstr "Miras profil"
@@ -23104,11 +23502,15 @@ msgstr "Ütü çizgileri arasındaki mesafe."
 msgid "The distance to keep from the edges. A value of 0 sets this to half of the nozzle diameter."
 msgstr "Kenarlardan korunacak mesafe. 0 değeri bunu nozul çapının yarısına ayarlar."
 
+# AI Translated
 msgid ""
 "This is the print speed for ironing lines.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Bu, ütüleme çizgilerinin baskı hızıdır.\n"
+"\n"
+"Ortaya çıkan hız, filamentin \"Maksimum hacimsel hız\" değeriyle sınırlıdır."
 
 msgid "Ironing angle offset"
 msgstr "Ütüleme açısı ofseti"
@@ -23735,11 +24137,15 @@ msgstr ""
 msgid "Line width of inner wall. If expressed as a %, it will be computed over the nozzle diameter."
 msgstr "İç duvarın çizgi genişliği. % olarak ifade edilirse Nozul çapı üzerinden hesaplanacaktır."
 
+# AI Translated
 msgid ""
 "This is the speed for inner walls.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Bu, iç duvarlar için hızdır.\n"
+"\n"
+"Ortaya çıkan hız, filamentin \"Maksimum hacimsel hız\" değeriyle sınırlıdır."
 
 msgid "This is the number of walls per layer."
 msgstr "Her katmanın duvar sayısı."
@@ -24227,14 +24633,19 @@ msgstr ""
 "\n"
 "Bu, Dış/İç veya İç/Dış/İç duvar yazdırma sırası ile yazdırırken kullanışlıdır, çünkü bu modlarda, bir geri çekilme hareketinin hemen ardından bir dış çevrenin yazdırılması daha olasıdır."
 
+# AI Translated
 msgid "Retract after outer wall"
-msgstr ""
+msgstr "Dış duvardan sonra geri çek"
 
+# AI Translated
 msgid ""
 "Always retract when the nozzle leaves an outer wall, even if the travel is shorter than the travel distance threshold.\n"
 "\n"
 "Without a retraction, a very short travel, for example to gap infill inside a thin wall, can drag the end of the outer wall inward and leave a visible dent at the seam."
 msgstr ""
+"Seyahat, seyahat mesafesi eşiğinden kısa olsa bile nozul bir dış duvardan ayrıldığında her zaman geri çek.\n"
+"\n"
+"Geri çekme olmadan, örneğin ince bir duvarın içindeki boşluk doldurmaya yapılan çok kısa bir seyahat, dış duvarın ucunu içe doğru sürükleyip dikişte görünür bir çukur bırakabilir."
 
 msgid "Wipe speed"
 msgstr "Temizleme hızı"
@@ -24350,14 +24761,19 @@ msgstr ""
 msgid "Line width of internal solid infill. If expressed as a %, it will be computed over the nozzle diameter."
 msgstr "İç katı dolgunun çizgi genişliği. % olarak ifade edilirse Nozul çapı üzerinden hesaplanacaktır."
 
+# AI Translated
 msgid ""
 "This is the speed for internal solid infill, not including the top or bottom surface.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Bu, üst ve alt yüzey hariç iç katı dolgu hızıdır.\n"
+"\n"
+"Ortaya çıkan hız, filamentin \"Maksimum hacimsel hız\" değeriyle sınırlıdır."
 
+# AI Translated
 msgid "This enables spiraling, which smooths out the Z moves of the outer contour and turns a solid model into a single walled print with solid bottom layers. The final generated model has no seam. Global Spiral vase overrides height-range spiral modifiers."
-msgstr ""
+msgstr "Spirali etkinleştirir; bu, dış konturun Z hareketlerini yumuşatır ve katı bir modeli katı alt katmanlara sahip tek duvarlı bir baskıya dönüştürür. Oluşturulan son modelde dikiş yoktur. Genel Spiral vazo, yükseklik aralığı spiral değiştiricilerini geçersiz kılar."
 
 msgid ""
 "If smooth or traditional mode is selected, a timelapse video will be generated for each print. After each layer is printed, a snapshot is taken with the chamber camera. All of these snapshots are composed into a timelapse video when printing completes.\n"
@@ -24457,11 +24873,13 @@ msgstr "Portal Başına Araç"
 msgid "Number of independent toolheads per gantry along X. 2 for IDEX-style."
 msgstr "X boyunca portal başına bağımsız baskı kafası sayısı. IDEX tipi için 2."
 
+# AI Translated
 msgid "Tool 1 Position"
-msgstr ""
+msgstr "Takım 1 konumu"
 
+# AI Translated
 msgid "Physical position on the bed where tool T1 is located. Determines how tool indices map to bed zones. For single-gantry setups (IDEX) only left/right matters; for dual-gantry setups (IQEX) all four corners are selectable (front = lower Y / near the operator, rear = higher Y / back of machine)."
-msgstr ""
+msgstr "T1 takımının yatak üzerindeki fiziksel konumu. Takım indekslerinin yatak bölgeleriyle nasıl eşleştiğini belirler. Tek portallı kurulumlarda (IDEX) yalnızca sol/sağ önemlidir; çift portallı kurulumlarda (IQEX) dört köşenin tümü seçilebilir (ön = düşük Y / operatöre yakın, arka = yüksek Y / makinenin arkası)."
 
 # AI Translated
 msgid "Nozzle Clearance X"
@@ -24856,11 +25274,15 @@ msgstr "Alt arayüz aralığı"
 msgid "This is the spacing of bottom interface lines. 0 means solid interface."
 msgstr "Alt arayüz çizgilerinin aralığı. Sıfır, sağlam arayüz anlamına gelir."
 
+# AI Translated
 msgid ""
 "This is the speed for support interfaces.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Bu, destek arayüzleri için hızdır.\n"
+"\n"
+"Ortaya çıkan hız, filamentin \"Maksimum hacimsel hız\" değeriyle sınırlıdır."
 
 msgid "Base pattern"
 msgstr "Destek deseni"
@@ -24905,11 +25327,15 @@ msgstr "Normal destek genişletmesi"
 msgid "Expand (+) or shrink (-) the horizontal span of normal support."
 msgstr "Normal desteğin yatay açıklığını genişletin (+) veya daraltın (-)"
 
+# AI Translated
 msgid ""
 "This is the speed for support.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Bu, destek hızıdır.\n"
+"\n"
+"Ortaya çıkan hız, filamentin \"Maksimum hacimsel hız\" değeriyle sınırlıdır."
 
 msgid ""
 "Style and shape of the support.\n"
@@ -25285,11 +25711,15 @@ msgstr "Bu G-code, etkin filament için ekstrüzyon rolü değiştirildiğinde e
 msgid "Line width for top surfaces. If expressed as a %, it will be computed over the nozzle diameter."
 msgstr "Üst yüzeyler için çizgi genişliği. % olarak ifade edilirse Nozul çapı üzerinden hesaplanacaktır."
 
+# AI Translated
 msgid ""
 "This is the speed for solid top surface infill.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and, unless the surface is ironed, \"Max external volumetric speed\"."
 msgstr ""
+"Bu, katı üst yüzey dolgusu hızıdır.\n"
+"\n"
+"Ortaya çıkan hız, filamentin \"Maksimum hacimsel hız\" değeriyle ve yüzey ütülenmiyorsa \"Maksimum harici hacimsel hız\" değeriyle sınırlıdır."
 
 msgid "Top shell layers"
 msgstr "Üst katmanlar"
@@ -26129,44 +26559,57 @@ msgstr "Veri dizini"
 msgid "Load and store settings at the given directory. This is useful for maintaining different profiles or including configurations from a network storage."
 msgstr "Ayarları verilen dizine yükleyin ve saklayın. Bu, farklı profilleri korumak veya bir ağ depolama birimindeki yapılandırmaları dahil etmek için kullanışlıdır."
 
+# AI Translated
 msgid "Start the MCP server for AI agents on 127.0.0.1 for this run, whatever the preference says."
-msgstr ""
+msgstr "Tercih ne derse desin, bu çalıştırma için yapay zekâ ajanlarına yönelik MCP sunucusunu 127.0.0.1 üzerinde başlat."
 
+# AI Translated
 msgid "MCP server port"
-msgstr ""
+msgstr "MCP sunucu bağlantı noktası"
 
+# AI Translated
 msgid "Start the MCP server for this run on this port, as --mcp does. 0 takes the port from the preference, or 13619."
-msgstr ""
+msgstr "Bu çalıştırma için MCP sunucusunu, --mcp'nin yaptığı gibi bu bağlantı noktasında başlat. 0, bağlantı noktasını tercihten veya 13619'dan alır."
 
+# AI Translated
 msgid "MCP stdio bridge"
-msgstr ""
+msgstr "MCP stdio köprüsü"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Act as an MCP server on standard input and output for clients that cannot use HTTP, forwarding to the running OrcaSlicer (started with --mcp when none answers)."
-msgstr "Act as an MCP server on standard input and output for clients that cannot use HTTP, forwarding to the running APslicer (started with --mcp when none answers)."
+msgstr "HTTP kullanamayan istemciler için standart giriş ve çıkışta MCP sunucusu olarak çalış ve istekleri çalışan APslicer'a ilet (yanıt veren yoksa --mcp ile başlatılır)."
 
+# AI Translated
 msgid "Run a replay or script"
-msgstr ""
+msgstr "Bir yeniden oynatma veya betik çalıştır"
 
+# AI Translated
 msgid "Run a replay (.json) or a Python script (.py) once the GUI is ready, then exit: 0 when it passed or finished, 1 when a step failed or the script did not finish, 2 when the file is invalid or cannot be read."
-msgstr ""
+msgstr "Arayüz hazır olduğunda bir yeniden oynatmayı (.json) veya Python betiğini (.py) çalıştırır, ardından çıkar: başarılı olduysa veya bittiyse 0, bir adım başarısız olduysa veya betik bitmediyse 1, dosya geçersizse veya okunamıyorsa 2."
 
+# AI Translated
 msgid "Unrestricted Python scripts"
-msgstr ""
+msgstr "Kısıtlamasız Python betikleri"
 
+# AI Translated
 msgid "Let Python scripts bypass the permission checks for this run, whatever the preference says."
-msgstr ""
+msgstr "Tercih ne derse desin, bu çalıştırma için Python betiklerinin izin denetimlerini atlamasına izin ver."
 
+# AI Translated
 msgid "Design tab"
-msgstr ""
+msgstr "Tasarım sekmesi"
 
+# AI Translated
 msgid "Show the Design tab and offer its commands for this run, whatever the CAD feature preference says."
-msgstr ""
+msgstr "CAD özelliği tercihi ne derse desin, bu çalıştırma için Tasarım sekmesini göster ve komutlarını sun."
 
 msgid "Output directory"
 msgstr "Çıkış dizini"
 
+# AI Translated
 msgid "This is the output directory for exported files. With --run, it is where the run's files go: a replay's result.json and screenshots, and the files saved without a path."
-msgstr ""
+msgstr "Bu, dışa aktarılan dosyaların çıktı dizinidir. --run ile çalıştırmanın dosyaları buraya gider: bir yeniden oynatmanın result.json dosyası ve ekran görüntüleri ile yol belirtilmeden kaydedilen dosyalar."
 
 # AI Translated
 msgid "Export statistics"
@@ -27301,10 +27744,11 @@ msgstr ""
 "Olası değerler:\n"
 "[\"Perimeter\", \"ExternalPerimeter\", \"OverhangPerimeter\", \"InternalInfill\", \"SolidInfill\", \"TopSolidInfill\", \"BottomSurface\", \"BridgeInfill\", \"GapFill\", \"Ironing\", \"Skirt\", \"Brim\", \"SupportMaterial\", \"SupportMaterialInterface\", \"SupportTransition\", \"WipeTower\", \"Mixed\"]"
 
+# AI Translated
 #. TRN %1% is the filament slot number, %2% the variant the printer requires, %3% the variant whose values are published.
 #, boost-format
 msgid "Slot %1%: the printer needs the \"%2%\" variant, which the filament does not define. Publishing the values printed with \"%3%\"."
-msgstr ""
+msgstr "Yuva %1%: yazıcı, filamentin tanımlamadığı \"%2%\" varyantını gerektiriyor. \"%3%\" ile yazdırılan değerler yayımlanıyor."
 
 msgid "Error in zip archive"
 msgstr "Zip arşivinde hata"
@@ -28332,13 +28776,15 @@ msgstr ""
 "Ölçekleme seçeneği etkinleştirildiğinde (önerilir), model mevcut nozul çapınıza ve uygun bir katman yüksekliğine uyacak şekilde dinamik olarak yeniden boyutlandırılır; böylece test hem doğru hem de kolay okunur olur.\n"
 "Ölçeklemeyi yalnızca referans modeli olduğu gibi yazdırmak istiyorsanız kapatın."
 
+# AI Translated
 msgid "Filament: "
-msgstr ""
+msgstr "Filament: "
 
+# AI Translated
 #. TRN %1% is a filament preset name, %2% the number of the extruder that prints it.
 #, boost-format
 msgid "%1% (Extruder %2%)"
-msgstr ""
+msgstr "%1% (Ekstruder %2%)"
 
 msgid "PA Calibration"
 msgstr "PA Kalibrasyonu"
@@ -28757,8 +29203,9 @@ msgstr "Hızlandırılmış"
 msgid "Enable IFS"
 msgstr "IFS'yi etkinleştir"
 
+# AI Translated
 msgid "Flow calibration"
-msgstr ""
+msgstr "Akış kalibrasyonu"
 
 # AI Translated
 #, c-format, boost-format
@@ -29533,8 +29980,9 @@ msgstr "Geçerli oturum algılanmadı. 3DPrinterOS'a giriş yapılsın mı?"
 msgid "Success!"
 msgstr "Başarılı!"
 
+# AI Translated
 msgid "Tip: a printer that has just been switched on can take up to a minute to answer. Wait a little and test again. The computer and the printer must be on the same network (box or router); one can be on a cable and the other on Wi-Fi."
-msgstr ""
+msgstr "İpucu: yeni açılmış bir yazıcının yanıt vermesi bir dakikayı bulabilir. Biraz bekleyip yeniden test edin. Bilgisayar ve yazıcı aynı ağda (modem veya yönlendirici) olmalıdır; biri kabloyla, diğeri Wi-Fi ile bağlı olabilir."
 
 # AI Translated
 msgid "Generate API Key"
@@ -29551,17 +29999,21 @@ msgstr "API anahtarı oluşturuldu."
 msgid "Are you sure to log out?"
 msgstr "Çıkış yaptığınızdan emin misiniz?"
 
+# AI Translated
 msgid "Wi-Fi IP address"
-msgstr ""
+msgstr "Wi-Fi IP adresi"
 
+# AI Translated
 msgid "Cable (RJ45) IP address"
-msgstr ""
+msgstr "Kablolu (RJ45) IP adresi"
 
+# AI Translated
 msgid "Optional. The address of the printer on its network cable (RJ45). APslicer uses the Wi-Fi address or the cable address, whichever answers, and switches by itself if one stops answering."
-msgstr ""
+msgstr "İsteğe bağlı. Yazıcının ağ kablosundaki (RJ45) adresi. APslicer, hangisi yanıt verirse Wi-Fi adresini veya kablolu adresi kullanır ve biri yanıt vermeyi bırakırsa kendiliğinden diğerine geçer."
 
+# AI Translated
 msgid "Enter the cable (RJ45) IP address first."
-msgstr ""
+msgstr "Önce kablolu (RJ45) IP adresini girin."
 
 msgid "View print host webui in Device tab"
 msgstr "Aygıt sekmesinde yazdırma ana bilgisayarı web arayüzünü görüntüleyin"
@@ -32852,11 +33304,12 @@ msgstr "Eskiz boş — hiçbir şey kaydedilmedi"
 msgid "Sketch updated"
 msgstr "Eskiz güncellendi"
 
+# AI Translated
 #. TRN Design tab status after Confirm on a sketch re-opened for editing. %1% is why the model could
 #. not be rebuilt with the edited sketch, such as a fillet that no longer fits.
 #, boost-format
 msgid "The sketch could not be replaced: %1%"
-msgstr ""
+msgstr "Eskiz değiştirilemedi: %1%"
 
 # AI Translated
 #, c-format
@@ -32993,10 +33446,11 @@ msgstr[1] "%d serbestlik derecesi"
 msgid "Sketch %d"
 msgstr "Eskiz %d"
 
+# AI Translated
 #. TRN %1% is the name of the sketch being edited, as its Feature tree row shows it.
 #, boost-format
 msgid "Editing: %1%   ·   N = look normal to the plane   ·   Confirm or Cancel in the toolbar"
-msgstr ""
+msgstr "Düzenleniyor: %1%   ·   N = düzleme dik bak   ·   Araç çubuğunda Onayla veya İptal"
 
 # AI Translated
 #, c-format, boost-format
@@ -33690,8 +34144,9 @@ msgstr "Ölçeklendirmek için bir köşeyi, taşımak için merkezi sürükleyi
 msgid "  ·  Esc goes back to Select"
 msgstr "  ·  Esc ile Seç aracına dönülür"
 
+# AI Translated
 msgid "  ·  click a constraint badge to select it"
-msgstr ""
+msgstr "  ·  seçmek için bir kısıtlama rozetine tıklayın"
 
 # AI Translated
 #, c-format, boost-format
@@ -34136,10 +34591,11 @@ msgstr "Kısıtlama"
 msgid "Constraints (%d)"
 msgstr "Kısıtlamalar (%d)"
 
+# AI Translated
 #. TRN Design tab status line. %1% names the selected sketch constraint, e.g. "Horizontal E0·P0 — E0·P1".
 #, boost-format
 msgid "%1% selected — Delete removes it"
-msgstr ""
+msgstr "%1% seçildi; Delete tuşu onu kaldırır"
 
 # AI Translated
 msgid "Constraint deleted"
@@ -34955,8 +35411,9 @@ msgstr "Yeniden adlandır…"
 msgid "Select a feature, or a body, to rename it"
 msgstr "Yeniden adlandırmak için bir unsur veya gövde seçin"
 
+# AI Translated
 msgid "Give the selected feature, or the selected body, a name you will recognise in its list"
-msgstr ""
+msgstr "Seçili unsura veya seçili gövdeye, listesinde tanıyacağınız bir ad verin"
 
 # AI Translated
 msgctxt "Design"
@@ -35303,145 +35760,180 @@ msgstr "Açı / mesafe…"
 msgid "Type the angle between two lines, or the distance between the two picks"
 msgstr "İki çizgi arasındaki açıyı veya iki seçim arasındaki mesafeyi yazın"
 
+# AI Translated
 msgctxt "Design"
 msgid "Describe design"
-msgstr ""
+msgstr "Tasarımı açıkla"
 
+# AI Translated
 msgctxt "Design"
 msgid "Feature describe"
-msgstr ""
+msgstr "Unsuru açıkla"
 
+# AI Translated
 msgctxt "Design"
 msgid "Body describe"
-msgstr ""
+msgstr "Gövdeyi açıkla"
 
+# AI Translated
 msgctxt "Design"
 msgid "Body section"
-msgstr ""
+msgstr "Gövde kesiti"
 
+# AI Translated
 msgctxt "Design"
 msgid "Body compare"
-msgstr ""
+msgstr "Gövdeleri karşılaştır"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch describe"
-msgstr ""
+msgstr "Eskizi açıkla"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch validate"
-msgstr ""
+msgstr "Eskizi doğrula"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch list constraints"
-msgstr ""
+msgstr "Eskiz kısıtlamalarını listele"
 
+# AI Translated
 msgctxt "Design"
 msgid "Import step"
-msgstr ""
+msgstr "STEP içe aktar"
 
+# AI Translated
 msgctxt "Design"
 msgid "Import mesh"
-msgstr ""
+msgstr "Mesh içe aktar"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch blend curve"
-msgstr ""
+msgstr "Eskizde geçiş eğrisi"
 
+# AI Translated
 msgctxt "Design"
 msgid "Set variable"
-msgstr ""
+msgstr "Değişken ayarla"
 
+# AI Translated
 msgctxt "Design"
 msgid "Feature set expression"
-msgstr ""
+msgstr "Unsur ifadesini ayarla"
 
+# AI Translated
 msgctxt "Design"
 msgid "Feature move"
-msgstr ""
+msgstr "Unsuru taşı"
 
+# AI Translated
 msgctxt "Design"
 msgid "Feature suppress"
-msgstr ""
+msgstr "Unsuru bastır"
 
+# AI Translated
 msgctxt "Design"
 msgid "Feature rename"
-msgstr ""
+msgstr "Unsuru yeniden adlandır"
 
+# AI Translated
 msgctxt "Design"
 msgid "Body set"
-msgstr ""
+msgstr "Gövdeyi ayarla"
 
+# AI Translated
 msgctxt "Design"
 msgid "Commit to plate"
-msgstr ""
+msgstr "Plakaya aktar"
 
+# AI Translated
 msgctxt "Design"
 msgid "New design"
-msgstr ""
+msgstr "Yeni tasarım"
 
+# AI Translated
 msgctxt "Design"
 msgid "Export step"
-msgstr ""
+msgstr "STEP olarak dışa aktar"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch finish"
-msgstr ""
+msgstr "Eskizi bitir"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch cancel"
-msgstr ""
+msgstr "Eskizi iptal et"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch edit"
-msgstr ""
+msgstr "Eskizi düzenle"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch draw"
-msgstr ""
+msgstr "Eskize çiz"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch select"
-msgstr ""
+msgstr "Eskizde seç"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch repair"
-msgstr ""
+msgstr "Eskizi onar"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch set value"
-msgstr ""
+msgstr "Eskizde değer ayarla"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch transform"
-msgstr ""
+msgstr "Eskizi dönüştür"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch pattern"
-msgstr ""
+msgstr "Eskizde çoğaltma"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch delete constraint"
-msgstr ""
+msgstr "Eskiz kısıtlamasını sil"
 
+# AI Translated
 msgctxt "Design"
 msgid "Align types"
-msgstr ""
+msgstr "Türleri hizala"
 
+# AI Translated
 msgctxt "Design"
 msgid "Select geometry"
-msgstr ""
+msgstr "Geometri seç"
 
+# AI Translated
 msgctxt "Design"
 msgid "Confirm tool"
-msgstr ""
+msgstr "Aracı onayla"
 
+# AI Translated
 msgctxt "Design"
 msgid "Cancel tool"
-msgstr ""
+msgstr "Aracı iptal et"
 
+# AI Translated
 msgctxt "Design"
 msgid "Place body"
-msgstr ""
+msgstr "Gövdeyi yerleştir"
 
 # AI Translated
 msgid "Type the text to insert"
@@ -35879,8 +36371,9 @@ msgstr "her iki uçta silindirik bir yüz gerekir — %1% bağlayıcısı düz b
 msgid "needs a cylindrical face at both ends — connector %1% is on a curved face"
 msgstr "her iki uçta silindirik bir yüz gerekir — %1% bağlayıcısı eğri bir yüzde"
 
+# AI Translated
 msgid "A picked face or edge is no longer on the model — pick it again"
-msgstr ""
+msgstr "Seçilen bir yüzey veya kenar artık modelde değil: yeniden seçin"
 
 # AI Translated
 msgid "An angled plane needs an edge to tilt about — pick Edge A"
@@ -36578,8 +37071,9 @@ msgstr "Standart Mod Önerileri"
 msgid "Target Color"
 msgstr "Hedef Renk"
 
+# AI Translated
 msgid "Matching Color"
-msgstr ""
+msgstr "Eşleşen renk"
 
 # AI Translated
 msgid "Select Color Decomposition"
@@ -36709,12 +37203,14 @@ msgstr "Gradyan sonu"
 msgid "Gradient color"
 msgstr "Gradyan rengi"
 
+# AI Translated
 #. TRN: Co-extruded filament has two or more solid colors side by side along its length (e.g. dual color silk).
 msgid "Add co-extruded color"
-msgstr ""
+msgstr "Ortak ekstrüde renk ekle"
 
+# AI Translated
 msgid "Co-extruded color"
-msgstr ""
+msgstr "Ortak ekstrüde renk"
 
 # AI Translated
 msgid "Add color"
@@ -40003,15 +40499,17 @@ msgstr "Oranı düzenlemek için tıklayın"
 msgid "Effect Preview"
 msgstr "Efekt Ön İzlemesi"
 
+# AI Translated
 msgid "Mixed Materials"
-msgstr ""
+msgstr "Karışık malzemeler"
 
 # AI Translated
 msgid "Remove the third material"
 msgstr "Üçüncü malzemeyi kaldır"
 
+# AI Translated
 msgid "Add material"
-msgstr ""
+msgstr "Malzeme ekle"
 
 # AI Translated
 msgid "Gradient Effect"
@@ -40021,8 +40519,9 @@ msgstr "Gradyan Efekti"
 msgid "Enable per-part gradient effect"
 msgstr "Parça başına gradyan efektini etkinleştir"
 
+# AI Translated
 msgid "Recommendations"
-msgstr ""
+msgstr "Öneriler"
 
 # AI Translated
 msgid "-- Select --"
@@ -40519,44 +41018,56 @@ msgctxt "Permission category"
 msgid "Events"
 msgstr "Olaylar"
 
+# AI Translated
 msgid "Enter an absolute path on this computer. Add /* at the end to include the folder and everything below it; no other wildcard is accepted. A read/write grant can create files through open(), but does not cover create or delete events such as os.mkdir and os.remove."
-msgstr ""
+msgstr "Bu bilgisayarda mutlak bir yol girin. Klasörü ve altındaki her şeyi dahil etmek için sonuna /* ekleyin; başka joker karakter kabul edilmez. Okuma/yazma izni open() ile dosya oluşturabilir, ancak os.mkdir ve os.remove gibi oluşturma veya silme olaylarını kapsamaz."
 
+# AI Translated
 msgctxt "Permission access"
 msgid "Create"
-msgstr ""
+msgstr "Oluşturma"
 
+# AI Translated
 msgctxt "Permission access"
 msgid "Delete"
-msgstr ""
+msgstr "Silme"
 
+# AI Translated
 msgid "File system: Create"
-msgstr ""
+msgstr "Dosya sistemi: oluşturma"
 
+# AI Translated
 msgid "File system: Delete"
-msgstr ""
+msgstr "Dosya sistemi: silme"
 
+# AI Translated
 msgid "Choose none, selected folders, or all folders. Enter an absolute folder path to allow operations directly inside it, or add /* to include all nested folders. No other wildcard is accepted. Delete access allows deleting files and folders inside the granted scope; deleting the granted folder itself requires access to its parent. Some folders are allowed automatically, while protected paths remain blocked. Other operations may require approval. A background operation needing approval is denied first; after approval, a retry may succeed."
-msgstr ""
+msgstr "Hiçbiri, seçili klasörler veya tüm klasörler arasından seçin. Doğrudan içinde işlemlere izin vermek için bir klasörün mutlak yolunu girin veya tüm iç içe klasörleri dahil etmek için /* ekleyin. Başka joker karakter kabul edilmez. Silme erişimi, izin verilen kapsam içindeki dosya ve klasörlerin silinmesine izin verir; izin verilen klasörün kendisini silmek üst klasöre erişim gerektirir. Bazı klasörlere otomatik olarak izin verilirken korumalı yollar engelli kalır. Diğer işlemler onay gerektirebilir. Onay gerektiren bir arka plan işlemi önce reddedilir; onaydan sonra yeniden deneme başarılı olabilir."
 
+# AI Translated
 msgctxt "Permission access"
 msgid "None"
-msgstr ""
+msgstr "Hiçbiri"
 
+# AI Translated
 msgid "Selected folders"
-msgstr ""
+msgstr "Seçili klasörler"
 
+# AI Translated
 msgid "All folders"
-msgstr ""
+msgstr "Tüm klasörler"
 
+# AI Translated
 msgid "Absolute folder path"
-msgstr ""
+msgstr "Mutlak klasör yolu"
 
+# AI Translated
 msgid "Add a folder to save selected-folder access. No selected folders are saved until you add one."
-msgstr ""
+msgstr "Seçili klasör erişimini kaydetmek için bir klasör ekleyin. Bir klasör ekleyene kadar hiçbir seçili klasör kaydedilmez."
 
+# AI Translated
 msgid "The wildcard is ignored when combined with folder paths. Remove it or choose all folders."
-msgstr ""
+msgstr "Joker karakter, klasör yollarıyla birlikte kullanıldığında yok sayılır. Kaldırın veya tüm klasörleri seçin."
 
 # AI Translated
 msgid "C:\\path\\to\\directory\\*"
@@ -40570,22 +41081,28 @@ msgstr "/path/to/directory/*"
 msgid "Enter a full http:// or https:// URL; only its scheme and host are saved, so the grant covers every port, path, and query on that host. A network socket grant also accepts a bare host name or IP address, with or without a port, and covers every port on that host. Other schemes are not accepted. Grants in either list are checked for HTTP and socket access."
 msgstr "Tam bir http:// veya https:// URL'si girin; yalnızca şeması ve ana bilgisayarı kaydedilir, bu nedenle izin o ana bilgisayardaki tüm portları, yolları ve sorguları kapsar. Ağ soketi izni ayrıca portlu veya portsuz yalın bir ana bilgisayar adını ya da IP adresini kabul eder ve o ana bilgisayardaki tüm portları kapsar. Diğer şemalar kabul edilmez. Her iki listedeki izinler de HTTP ve soket erişimi için denetlenir."
 
+# AI Translated
 msgid "Executable grants cover all arguments. CommandLine: entries cover only the exact command line."
-msgstr ""
+msgstr "Yürütülebilir dosya izinleri tüm argümanları kapsar. CommandLine: girdileri yalnızca tam komut satırını kapsar."
 
+# AI Translated
 msgid "Executable or command name"
-msgstr ""
+msgstr "Yürütülebilir dosya veya komut adı"
 
 # AI Translated
 msgid "Allow this plugin to create threads."
 msgstr "Bu eklentinin iş parçacıkları oluşturmasına izin verin."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #. TRN The name of a plugin permission: calling OrcaSlicer's tools, the commands AI agents call (MCP tools).
 msgid "OrcaSlicer tools"
-msgstr "APslicer tools"
+msgstr "APslicer araçları"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Allow this plugin to call OrcaSlicer's tools, as AI agents do: change your project, presets and files, run post-processing scripts, and answer dialogs, permission requests included."
-msgstr "Allow this plugin to call APslicer's tools, as AI agents do: change your project, presets and files, run post-processing scripts, and answer dialogs, permission requests included."
+msgstr "Bu eklentinin, yapay zekâ ajanları gibi APslicer'ın araçlarını çağırmasına izin ver: projenizi, ön ayarlarınızı ve dosyalarınızı değiştirmek, son işlem betiklerini çalıştırmak ve izin istekleri dahil iletişim kutularını yanıtlamak."
 
 # AI Translated
 msgid "Enter a category and event separated by a colon, such as Socket:socket.__new__."
@@ -40695,20 +41212,23 @@ msgstr "Ekle"
 msgid "Add value to %s"
 msgstr "%s öğesine değer ekle"
 
+# AI Translated
 #. TRN %s is the original permission value that was removed outside this dialog.
 #, c-format, boost-format
 msgid "The original value is no longer granted: %s. Add the edited value or discard it."
-msgstr ""
+msgstr "Orijinal değere artık izin verilmiyor: %s. Düzenlenen değeri ekleyin veya atın."
 
+# AI Translated
 #. TRN %s is the original permission value before the user's unsaved edit.
 #, c-format, boost-format
 msgid "Unsaved edit of: %s"
-msgstr ""
+msgstr "Kaydedilmemiş düzenleme: %s"
 
+# AI Translated
 #. TRN %s is the original permission value whose unsaved edit will be discarded.
 #, c-format, boost-format
 msgid "Discard edit of %s"
-msgstr ""
+msgstr "%s düzenlemesini at"
 
 # AI Translated
 msgctxt "Permission value"
@@ -40829,6 +41349,8 @@ msgstr "Eksik Eklentiler"
 msgid "Refreshing plugins data"
 msgstr "Eklenti verileri yenileniyor"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #, c-format, boost-format
 msgid ""
 "Enable full access for \"%s\"?\n"
@@ -40837,29 +41359,37 @@ msgid ""
 "\n"
 "Only enable this for a plugin you trust."
 msgstr ""
-"Enable full access for \"%s\"?\n"
+"\"%s\" için tam erişim etkinleştirilsin mi?\n"
 "\n"
-"Full access turns off permission auditing for this plugin: its file system, network, process, thread, event and APslicer tools permissions are no longer checked. The plugin can read and write most files your user account can access, including startup scripts, SSH keys and a writable APslicer installation. Modifying startup or application files can let code run outside these checks. Direct Python access to APslicer's configuration, secret, certificate and install-state paths stays blocked, but subprocesses are not restricted. Full access is not a sandbox.\n"
+"Tam erişim, bu eklenti için izin denetimini kapatır: dosya sistemi, ağ, işlem, iş parçacığı, olay ve APslicer araçları izinleri artık denetlenmez. Eklenti, başlangıç betikleri, SSH anahtarları ve yazılabilir bir APslicer kurulumu dahil, kullanıcı hesabınızın erişebildiği çoğu dosyayı okuyabilir ve yazabilir. Başlangıç veya uygulama dosyalarını değiştirmek, kodun bu denetimlerin dışında çalışmasına yol açabilir. APslicer'ın yapılandırma, gizli bilgi, sertifika ve kurulum durumu yollarına doğrudan Python erişimi engelli kalır, ancak alt işlemler kısıtlanmaz. Tam erişim bir korumalı alan (sandbox) değildir.\n"
 "\n"
-"Only enable this for a plugin you trust."
+"Bunu yalnızca güvendiğiniz bir eklenti için etkinleştirin."
 
 # AI Translated
 msgid "Invalid permission save request."
 msgstr "Geçersiz izin kaydetme isteği."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Allow \"%s\" to delete entries in all folders?\n"
 "\n"
 "This includes deleting existing files and folders accessible to your account. Protected paths remain blocked. Only allow this for a plugin you trust."
 msgstr ""
+"\"%s\" eklentisinin tüm klasörlerdeki girdileri silmesine izin verilsin mi?\n"
+"\n"
+"Bu, hesabınızın erişebildiği mevcut dosya ve klasörlerin silinmesini de kapsar. Korumalı yollar engelli kalır. Buna yalnızca güvendiğiniz bir eklenti için izin verin."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Allow \"%s\" to create entries in all folders?\n"
 "\n"
 "This includes creating files and folders accessible to your account. Protected paths remain blocked. Only allow this for a plugin you trust."
 msgstr ""
+"\"%s\" eklentisinin tüm klasörlerde girdi oluşturmasına izin verilsin mi?\n"
+"\n"
+"Bu, hesabınızın erişebildiği dosya ve klasörlerin oluşturulmasını da kapsar. Korumalı yollar engelli kalır. Buna yalnızca güvendiğiniz bir eklenti için izin verin."
 
 # AI Translated
 msgid "Failed to save permissions."
@@ -40870,19 +41400,27 @@ msgstr "İzinler kaydedilemedi."
 msgid "Cannot save \"%1%\": %2%"
 msgstr "\"%1%\" kaydedilemiyor: %2%"
 
+# AI Translated
 #, boost-format
 msgid ""
 "Allow \"%1%\" to delete entries throughout \"%2%\"?\n"
 "\n"
 "This covers the entire filesystem, drive, or network share named by this path, including existing files and folders in nested folders. Protected paths remain blocked. Only allow this for a plugin you trust."
 msgstr ""
+"\"%1%\" eklentisinin \"%2%\" genelinde girdileri silmesine izin verilsin mi?\n"
+"\n"
+"Bu, iç içe klasörlerdeki mevcut dosya ve klasörler dahil, bu yolun belirttiği dosya sisteminin, sürücünün veya ağ paylaşımının tamamını kapsar. Korumalı yollar engelli kalır. Buna yalnızca güvendiğiniz bir eklenti için izin verin."
 
+# AI Translated
 #, boost-format
 msgid ""
 "Allow \"%1%\" to create entries throughout \"%2%\"?\n"
 "\n"
 "This covers the entire filesystem, drive, or network share named by this path, including nested folders. Protected paths remain blocked. Only allow this for a plugin you trust."
 msgstr ""
+"\"%1%\" eklentisinin \"%2%\" genelinde girdi oluşturmasına izin verilsin mi?\n"
+"\n"
+"Bu, iç içe klasörler dahil, bu yolun belirttiği dosya sisteminin, sürücünün veya ağ paylaşımının tamamını kapsar. Korumalı yollar engelli kalır. Buna yalnızca güvendiğiniz bir eklenti için izin verin."
 
 # AI Translated
 #, c-format, boost-format
@@ -41037,20 +41575,25 @@ msgstr "Yazıcı Bağlantısı"
 msgid "Please set up your printer connection to view the device."
 msgstr "Cihazı görüntülemek için lütfen yazıcı bağlantınızı kurun."
 
+# AI Translated
 msgid "In the Prepare tab, click the Wi-Fi icon next to your printer."
-msgstr ""
+msgstr "Hazırlık sekmesinde yazıcınızın yanındaki Wi-Fi simgesine tıklayın."
 
+# AI Translated
 msgid "Enter the printer's IP address: Wi-Fi, cable (RJ45), or both. APslicer uses whichever answers."
-msgstr ""
+msgstr "Yazıcının IP adresini girin: Wi-Fi, kablolu (RJ45) veya her ikisi. APslicer hangisi yanıt verirse onu kullanır."
 
+# AI Translated
 msgid "The IP address is shown on the printer's screen, in its network or Wi-Fi settings."
-msgstr ""
+msgstr "IP adresi, yazıcının ekranında ağ veya Wi-Fi ayarlarında gösterilir."
 
+# AI Translated
 msgid "Click OK: this Device tab then shows your printer."
-msgstr ""
+msgstr "Tamam'a tıklayın: bu Cihaz sekmesi yazıcınızı gösterecektir."
 
+# AI Translated
 msgid "A printer that has just been switched on can take up to a minute to answer: wait a little, then click Refresh."
-msgstr ""
+msgstr "Yeni açılmış bir yazıcının yanıt vermesi bir dakikayı bulabilir: biraz bekleyin, ardından Yenile'ye tıklayın."
 
 msgid "No model information"
 msgstr "Model bilgisi yok"
@@ -41322,67 +41865,83 @@ msgstr "Doku dosyası okunamadı."
 msgid "Projection frame - drag over the model, then Apply"
 msgstr "Projeksiyon çerçevesi - model üzerine sürükleyin, ardından Uygula"
 
+# AI Translated
 msgid "Separator"
-msgstr ""
+msgstr "Ayırıcı"
 
+# AI Translated
 msgid "Auto orient"
-msgstr ""
+msgstr "Otomatik yönlendir"
 
+# AI Translated
 msgid "Group name"
-msgstr ""
+msgstr "Grup adı"
 
+# AI Translated
 msgid "Customize Toolbar"
-msgstr ""
+msgstr "Araç çubuğunu özelleştir"
 
+# AI Translated
 msgid "Uncheck an icon to hide it. Select a row and move it to change the order."
-msgstr ""
+msgstr "Gizlemek için bir simgenin işaretini kaldırın. Sırayı değiştirmek için bir satır seçip taşıyın."
 
+# AI Translated
 msgid "Object tools"
-msgstr ""
+msgstr "Nesne araçları"
 
+# AI Translated
 msgid "Reset to default"
-msgstr ""
+msgstr "Varsayılana sıfırla"
 
+# AI Translated
 msgctxt "Move a row"
 msgid "Up"
-msgstr ""
+msgstr "Yukarı"
 
+# AI Translated
 msgctxt "Move a row"
 msgid "Down"
-msgstr ""
+msgstr "Aşağı"
 
+# AI Translated
 msgctxt "Verb"
 msgid "Group"
-msgstr ""
+msgstr "Grupla"
 
+# AI Translated
 msgid "Ungroup"
-msgstr ""
+msgstr "Grubu çöz"
 
+# AI Translated
 #. TRN Tooltip of the Move up button in the Customize Toolbar dialog. %1% is a key chord such as "Alt+Arrow Up".
 #. TRN Tooltip of a row's arrow in the Customize Toolbar dialog. %1% is a key chord such as "Alt+Arrow Up".
 #, boost-format
 msgid "Move up (%1%)"
-msgstr ""
+msgstr "Yukarı taşı (%1%)"
 
+# AI Translated
 #. TRN Tooltip of the Move down button in the Customize Toolbar dialog. %1% is a key chord such as "Alt+Arrow Down".
 #. TRN Tooltip of a row's arrow in the Customize Toolbar dialog. %1% is a key chord such as "Alt+Arrow Down".
 #, boost-format
 msgid "Move down (%1%)"
-msgstr ""
+msgstr "Aşağı taşı (%1%)"
 
+# AI Translated
 #. TRN Tooltip of the "Group" button. %1% and %2% are key names such as "Ctrl" and "Shift".
 #, boost-format
 msgid "%1%+click or %2%+click icons of one list to select several, then group them under one toolbar button."
-msgstr ""
+msgstr "Birden fazlasını seçmek için bir listedeki simgelere %1%+tıklama veya %2%+tıklama yapın, ardından bunları tek bir araç çubuğu düğmesi altında gruplayın."
 
+# AI Translated
 #. TRN Default name of a new toolbar group in the Customize Toolbar dialog. %1% is a number.
 #, boost-format
 msgid "Group %1%"
-msgstr ""
+msgstr "Grup %1%"
 
+# AI Translated
 #. TRN Shown next to a toolbar icon the current printer or selection leaves off the toolbar.
 msgid "(not on the toolbar right now)"
-msgstr ""
+msgstr "(şu anda araç çubuğunda değil)"
 
 # AI Translated
 msgid "Moving island  |  release to drop, Esc to cancel"
@@ -41777,19 +42336,27 @@ msgstr "Bu ipucunu bir daha gösterme"
 msgid "Tip: You can review and change this plugin's saved permissions in the Plugins dialog, on the Permissions tab."
 msgstr "İpucu: Bu eklentinin kaydedilmiş izinlerini Eklentiler iletişim kutusunun \"İzinler\" sekmesinde inceleyip değiştirebilirsiniz."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to create files anywhere on this computer.\n"
 "\n"
 "Paths the host denies stay blocked."
 msgstr ""
+"\"%s\" eklentisi bu bilgisayarın herhangi bir yerinde dosya oluşturmak istiyor.\n"
+"\n"
+"Ana uygulamanın reddettiği yollar engelli kalır."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to delete files anywhere on this computer.\n"
 "\n"
 "Paths the host denies stay blocked."
 msgstr ""
+"\"%s\" eklentisi bu bilgisayarın herhangi bir yerindeki dosyaları silmek istiyor.\n"
+"\n"
+"Ana uygulamanın reddettiği yollar engelli kalır."
 
 # AI Translated
 #, c-format, boost-format
@@ -41802,6 +42369,7 @@ msgstr ""
 "\n"
 "Bu işlem, denetim kancasının görüntüleyebileceği bir hedef sunmuyor."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to create files in the following folder:\n"
@@ -41814,8 +42382,17 @@ msgid_plural ""
 "\n"
 "Approval covers creating entries directly inside each listed folder. Only targets ending in /* or \\* also include their folder's subfolders, at any depth. Exact folder targets cover the entries directly inside that folder only. A target that is a filesystem, drive, or network share root, such as /*, C:\\*, or \\\\server\\share\\*, covers that entire filesystem, drive, or network share."
 msgstr[0] ""
+"\"%s\" eklentisi aşağıdaki klasörde dosya oluşturmak istiyor:\n"
+"%s\n"
+"\n"
+"Onay, listelenen klasörün doğrudan içinde girdi oluşturmayı kapsar. Yalnızca /* veya \\* ile biten bir hedef, o klasörün alt klasörlerini de her derinlikte kapsar. Tam bir klasör hedefi yalnızca o klasörün doğrudan içindeki girdileri kapsar. /*, C:\\* veya \\\\server\\share\\* gibi bir dosya sistemi, sürücü veya ağ paylaşımı kökü olan hedef, o dosya sisteminin, sürücünün veya ağ paylaşımının tamamını kapsar."
 msgstr[1] ""
+"\"%s\" eklentisi aşağıdaki klasörlerde dosya oluşturmak istiyor:\n"
+"%s\n"
+"\n"
+"Onay, listelenen her klasörün doğrudan içinde girdi oluşturmayı kapsar. Yalnızca /* veya \\* ile biten hedefler, kendi klasörlerinin alt klasörlerini de her derinlikte kapsar. Tam klasör hedefleri yalnızca o klasörün doğrudan içindeki girdileri kapsar. /*, C:\\* veya \\\\server\\share\\* gibi bir dosya sistemi, sürücü veya ağ paylaşımı kökü olan hedef, o dosya sisteminin, sürücünün veya ağ paylaşımının tamamını kapsar."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to delete files in the following folder:\n"
@@ -41828,8 +42405,17 @@ msgid_plural ""
 "\n"
 "Approval covers deleting entries directly inside each listed folder. Only targets ending in /* or \\* also include their folder's subfolders, at any depth. Exact folder targets cover the entries directly inside that folder only. A target that is a filesystem, drive, or network share root, such as /*, C:\\*, or \\\\server\\share\\*, covers that entire filesystem, drive, or network share."
 msgstr[0] ""
+"\"%s\" eklentisi aşağıdaki klasördeki dosyaları silmek istiyor:\n"
+"%s\n"
+"\n"
+"Onay, listelenen klasörün doğrudan içindeki girdileri silmeyi kapsar. Yalnızca /* veya \\* ile biten bir hedef, o klasörün alt klasörlerini de her derinlikte kapsar. Tam bir klasör hedefi yalnızca o klasörün doğrudan içindeki girdileri kapsar. /*, C:\\* veya \\\\server\\share\\* gibi bir dosya sistemi, sürücü veya ağ paylaşımı kökü olan hedef, o dosya sisteminin, sürücünün veya ağ paylaşımının tamamını kapsar."
 msgstr[1] ""
+"\"%s\" eklentisi aşağıdaki klasörlerdeki dosyaları silmek istiyor:\n"
+"%s\n"
+"\n"
+"Onay, listelenen her klasörün doğrudan içindeki girdileri silmeyi kapsar. Yalnızca /* veya \\* ile biten hedefler, kendi klasörlerinin alt klasörlerini de her derinlikte kapsar. Tam klasör hedefleri yalnızca o klasörün doğrudan içindeki girdileri kapsar. /*, C:\\* veya \\\\server\\share\\* gibi bir dosya sistemi, sürücü veya ağ paylaşımı kökü olan hedef, o dosya sisteminin, sürücünün veya ağ paylaşımının tamamını kapsar."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to create files in the following folder:\n"
@@ -41842,8 +42428,17 @@ msgid_plural ""
 "\n"
 "Approval covers creating entries directly inside each listed folder. Only targets ending in /* or \\* also include their folder's subfolders, at any depth. Exact folder targets cover the entries directly inside that folder only."
 msgstr[0] ""
+"\"%s\" eklentisi aşağıdaki klasörde dosya oluşturmak istiyor:\n"
+"%s\n"
+"\n"
+"Onay, listelenen klasörün doğrudan içinde girdi oluşturmayı kapsar. Yalnızca /* veya \\* ile biten bir hedef, o klasörün alt klasörlerini de her derinlikte kapsar. Tam bir klasör hedefi yalnızca o klasörün doğrudan içindeki girdileri kapsar."
 msgstr[1] ""
+"\"%s\" eklentisi aşağıdaki klasörlerde dosya oluşturmak istiyor:\n"
+"%s\n"
+"\n"
+"Onay, listelenen her klasörün doğrudan içinde girdi oluşturmayı kapsar. Yalnızca /* veya \\* ile biten hedefler, kendi klasörlerinin alt klasörlerini de her derinlikte kapsar. Tam klasör hedefleri yalnızca o klasörün doğrudan içindeki girdileri kapsar."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to delete files in the following folder:\n"
@@ -41856,7 +42451,15 @@ msgid_plural ""
 "\n"
 "Approval covers deleting entries directly inside each listed folder. Only targets ending in /* or \\* also include their folder's subfolders, at any depth. Exact folder targets cover the entries directly inside that folder only."
 msgstr[0] ""
+"\"%s\" eklentisi aşağıdaki klasördeki dosyaları silmek istiyor:\n"
+"%s\n"
+"\n"
+"Onay, listelenen klasörün doğrudan içindeki girdileri silmeyi kapsar. Yalnızca /* veya \\* ile biten bir hedef, o klasörün alt klasörlerini de her derinlikte kapsar. Tam bir klasör hedefi yalnızca o klasörün doğrudan içindeki girdileri kapsar."
 msgstr[1] ""
+"\"%s\" eklentisi aşağıdaki klasörlerdeki dosyaları silmek istiyor:\n"
+"%s\n"
+"\n"
+"Onay, listelenen her klasörün doğrudan içindeki girdileri silmeyi kapsar. Yalnızca /* veya \\* ile biten hedefler, kendi klasörlerinin alt klasörlerini de her derinlikte kapsar. Tam klasör hedefleri yalnızca o klasörün doğrudan içindeki girdileri kapsar."
 
 # AI Translated
 #, c-format, boost-format
@@ -41888,6 +42491,7 @@ msgstr[1] ""
 "\"%s\" eklentisi aşağıdaki dosyaları okumak/yazmak istiyor:\n"
 "%s"
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to create files in the following folder:\n"
@@ -41900,8 +42504,17 @@ msgid_plural ""
 "\n"
 "Approval covers creating entries directly inside each listed folder. It does not cover their subfolders."
 msgstr[0] ""
+"\"%s\" eklentisi aşağıdaki klasörde dosya oluşturmak istiyor:\n"
+"%s\n"
+"\n"
+"Onay, listelenen klasörün doğrudan içinde girdi oluşturmayı kapsar. Alt klasörlerini kapsamaz."
 msgstr[1] ""
+"\"%s\" eklentisi aşağıdaki klasörlerde dosya oluşturmak istiyor:\n"
+"%s\n"
+"\n"
+"Onay, listelenen her klasörün doğrudan içinde girdi oluşturmayı kapsar. Alt klasörlerini kapsamaz."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to delete files in the following folder:\n"
@@ -41914,7 +42527,15 @@ msgid_plural ""
 "\n"
 "Approval covers deleting entries directly inside each listed folder. It does not cover their subfolders."
 msgstr[0] ""
+"\"%s\" eklentisi aşağıdaki klasördeki dosyaları silmek istiyor:\n"
+"%s\n"
+"\n"
+"Onay, listelenen klasörün doğrudan içindeki girdileri silmeyi kapsar. Alt klasörlerini kapsamaz."
 msgstr[1] ""
+"\"%s\" eklentisi aşağıdaki klasörlerdeki dosyaları silmek istiyor:\n"
+"%s\n"
+"\n"
+"Onay, listelenen her klasörün doğrudan içindeki girdileri silmeyi kapsar. Alt klasörlerini kapsamaz."
 
 #, c-format, boost-format
 msgid ""
@@ -41940,6 +42561,7 @@ msgstr ""
 "\n"
 "Onay, listelenen sunuculara ham ağ bağlantılarını kapsar. Portları kısıtlamaz."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to run the following exact command line:\n"
@@ -41952,8 +42574,17 @@ msgid_plural ""
 "\n"
 "Approval is saved for each exact command line, including its arguments, and covers only that line. A different command line, including different arguments, asks again. The full command lines are shown and saved, so they may contain sensitive values."
 msgstr[0] ""
+"\"%s\" eklentisi aşağıdaki tam komut satırını çalıştırmak istiyor:\n"
+"%s\n"
+"\n"
+"Onay, argümanları dahil bu tam komut satırı için kaydedilir ve yalnızca onu kapsar. Farklı argümanlar dahil farklı bir komut satırı yeniden onay ister. Komut satırının tamamı gösterilir ve kaydedilir; bu nedenle hassas değerler içerebilir."
 msgstr[1] ""
+"\"%s\" eklentisi aşağıdaki tam komut satırlarını çalıştırmak istiyor:\n"
+"%s\n"
+"\n"
+"Onay, argümanları dahil her tam komut satırı için kaydedilir ve yalnızca o satırı kapsar. Farklı argümanlar dahil farklı bir komut satırı yeniden onay ister. Komut satırlarının tamamı gösterilir ve kaydedilir; bu nedenle hassas değerler içerebilir."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to run the following commands:\n"
@@ -41966,8 +42597,17 @@ msgid_plural ""
 "\n"
 "Approval covers the listed executables with any arguments. Each listed exact command line is saved with its arguments and covers only that command line. Exact command lines are shown and saved in full, so they may contain sensitive values. Approving a shell allows it to run any command."
 msgstr[0] ""
+"\"%s\" eklentisi aşağıdaki komutları çalıştırmak istiyor:\n"
+"%s\n"
+"\n"
+"Onay, listelenen yürütülebilir dosyaları her türlü argümanla kapsar. Listelenen tam bir komut satırı argümanlarıyla birlikte kaydedilir ve yalnızca o komut satırını kapsar. Tam komut satırları eksiksiz gösterilir ve kaydedilir; bu nedenle hassas değerler içerebilir. Bir kabuğu onaylamak, onun herhangi bir komutu çalıştırmasına izin verir."
 msgstr[1] ""
+"\"%s\" eklentisi aşağıdaki komutları çalıştırmak istiyor:\n"
+"%s\n"
+"\n"
+"Onay, listelenen yürütülebilir dosyaları her türlü argümanla kapsar. Listelenen her tam komut satırı argümanlarıyla birlikte kaydedilir ve yalnızca o komut satırını kapsar. Tam komut satırları eksiksiz gösterilir ve kaydedilir; bu nedenle hassas değerler içerebilir. Bir kabuğu onaylamak, onun herhangi bir komutu çalıştırmasına izin verir."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to run the following command:\n"
@@ -41980,13 +42620,23 @@ msgid_plural ""
 "\n"
 "Approval covers any arguments. Approving a shell allows it to run any command."
 msgstr[0] ""
+"\"%s\" eklentisi aşağıdaki komutu çalıştırmak istiyor:\n"
+"%s\n"
+"\n"
+"Onay her türlü argümanı kapsar. Bir kabuğu onaylamak, onun herhangi bir komutu çalıştırmasına izin verir."
 msgstr[1] ""
+"\"%s\" eklentisi aşağıdaki komutları çalıştırmak istiyor:\n"
+"%s\n"
+"\n"
+"Onay her türlü argümanı kapsar. Bir kabuğu onaylamak, onun herhangi bir komutu çalıştırmasına izin verir."
 
 # AI Translated
 #, c-format, boost-format
 msgid "Plugin \"%s\" is requesting permission to create a thread."
 msgstr "\"%s\" eklentisi bir iş parçacığı oluşturmak için izin istiyor."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #. TRN %s is the plugin's name. "OrcaSlicer's tools" are the commands AI agents call (MCP tools).
 #, c-format, boost-format
 msgid ""
@@ -41994,10 +42644,11 @@ msgid ""
 "\n"
 "Allow it only for a plugin you trust."
 msgstr ""
-"Plugin \"%s\" asks to call APslicer's tools, as AI agents do. With them it can change your project, presets and files, run post-processing scripts and other programs, work in APslicer's window while you use it, and answer dialogs, permission requests included, so it can also give itself any other permission.\n"
+"\"%s\" eklentisi, yapay zekâ ajanları gibi APslicer'ın araçlarını çağırmak istiyor. Bunlarla projenizi, ön ayarlarınızı ve dosyalarınızı değiştirebilir, son işlem betiklerini ve diğer programları çalıştırabilir, siz kullanırken APslicer'ın penceresinde çalışabilir ve izin istekleri dahil iletişim kutularını yanıtlayabilir; bu yüzden kendine başka herhangi bir izni de verebilir.\n"
 "\n"
-"Allow it only for a plugin you trust."
+"Buna yalnızca güvendiğiniz bir eklenti için izin verin."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to replace the running application with:\n"
@@ -42005,12 +42656,17 @@ msgid ""
 "\n"
 "Approval covers any arguments. Approving a shell allows it to run any command."
 msgstr ""
+"\"%s\" eklentisi çalışan uygulamayı şununla değiştirmek istiyor:\n"
+"%s\n"
+"\n"
+"Onay her türlü argümanı kapsar. Bir kabuğu onaylamak, onun herhangi bir komutu çalıştırmasına izin verir."
 
 # AI Translated
 #, c-format, boost-format
 msgid "Plugin \"%s\" is requesting permission for the Python audit event \"%s\"."
 msgstr "\"%s\" eklentisi \"%s\" Python denetim olayı için izin istiyor."
 
+# AI Translated
 #. TRN %1% is the path the plugin tried to create or delete; %2% is the folder saved as a
 #. grant if the user approves.
 #, boost-format
@@ -42018,7 +42674,10 @@ msgid ""
 "Target: %1%\n"
 "Saved folder: %2%"
 msgstr ""
+"Hedef: %1%\n"
+"Kaydedilen klasör: %2%"
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to create the following entry:\n"
@@ -42031,8 +42690,17 @@ msgid_plural ""
 "\n"
 "If you approve, the folder shown with each target is saved as a grant for future operations. Each grant covers creating entries directly inside its folder. It does not cover the subfolders inside that folder."
 msgstr[0] ""
+"\"%1%\" eklentisi aşağıdaki girdiyi oluşturmak istiyor:\n"
+"%2%\n"
+"\n"
+"Onaylarsanız, bu hedefle gösterilen klasör gelecekteki işlemler için bir izin olarak kaydedilir. İzin, o klasörün doğrudan içinde girdi oluşturmayı kapsar. O klasörün içindeki alt klasörleri kapsamaz."
 msgstr[1] ""
+"\"%1%\" eklentisi aşağıdaki girdileri oluşturmak istiyor:\n"
+"%2%\n"
+"\n"
+"Onaylarsanız, her hedefle gösterilen klasör gelecekteki işlemler için bir izin olarak kaydedilir. Her izin, kendi klasörünün doğrudan içinde girdi oluşturmayı kapsar. O klasörün içindeki alt klasörleri kapsamaz."
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to delete the following entry:\n"
@@ -42045,7 +42713,15 @@ msgid_plural ""
 "\n"
 "If you approve, the folder shown with each target is saved as a grant for future operations. Each grant covers deleting entries directly inside its folder. It does not cover the subfolders inside that folder."
 msgstr[0] ""
+"\"%1%\" eklentisi aşağıdaki girdiyi silmek istiyor:\n"
+"%2%\n"
+"\n"
+"Onaylarsanız, bu hedefle gösterilen klasör gelecekteki işlemler için bir izin olarak kaydedilir. İzin, o klasörün doğrudan içindeki girdileri silmeyi kapsar. O klasörün içindeki alt klasörleri kapsamaz."
 msgstr[1] ""
+"\"%1%\" eklentisi aşağıdaki girdileri silmek istiyor:\n"
+"%2%\n"
+"\n"
+"Onaylarsanız, her hedefle gösterilen klasör gelecekteki işlemler için bir izin olarak kaydedilir. Her izin, kendi klasörünün doğrudan içindeki girdileri silmeyi kapsar. O klasörün içindeki alt klasörleri kapsamaz."
 
 # AI Translated
 msgid "Plugin permission request"
@@ -42055,6 +42731,7 @@ msgstr "Eklenti izin isteği"
 msgid "Plugin permissions"
 msgstr "Eklenti izinleri"
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to recursively delete the following folder:\n"
@@ -42062,7 +42739,12 @@ msgid ""
 "\n"
 "This target is a filesystem, drive, or network share root. Approval covers that entire filesystem, drive, or network share, and applies to the next matching attempt within one minute after you approve. The current attempt has already been denied. It is not saved as a permission and cannot be reused for another operation. Protected paths stay blocked."
 msgstr ""
+"\"%1%\" eklentisi aşağıdaki klasörü özyinelemeli olarak silmek istiyor:\n"
+"%2%\n"
+"\n"
+"Bu hedef bir dosya sistemi, sürücü veya ağ paylaşımı köküdür. Onay, o dosya sisteminin, sürücünün veya ağ paylaşımının tamamını kapsar ve onayladıktan sonraki bir dakika içindeki ilk eşleşen denemeye uygulanır. Mevcut deneme zaten reddedildi. Bir izin olarak kaydedilmez ve başka bir işlem için yeniden kullanılamaz. Korumalı yollar engelli kalır."
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to recursively delete the following folder:\n"
@@ -42070,7 +42752,12 @@ msgid ""
 "\n"
 "This target is a filesystem, drive, or network share root. Approval covers that entire filesystem, drive, or network share while this operation runs. It is not saved as a permission and cannot be reused for another operation. Protected paths stay blocked."
 msgstr ""
+"\"%1%\" eklentisi aşağıdaki klasörü özyinelemeli olarak silmek istiyor:\n"
+"%2%\n"
+"\n"
+"Bu hedef bir dosya sistemi, sürücü veya ağ paylaşımı köküdür. Onay, bu işlem sürerken o dosya sisteminin, sürücünün veya ağ paylaşımının tamamını kapsar. Bir izin olarak kaydedilmez ve başka bir işlem için yeniden kullanılamaz. Korumalı yollar engelli kalır."
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to recursively delete the following folder:\n"
@@ -42078,7 +42765,12 @@ msgid ""
 "\n"
 "Approval covers deleting the entries in this folder and everything inside it, and applies to the next matching attempt within one minute after you approve. The current attempt has already been denied. It is not saved as a permission and cannot be reused for another operation. Protected paths stay blocked."
 msgstr ""
+"\"%1%\" eklentisi aşağıdaki klasörü özyinelemeli olarak silmek istiyor:\n"
+"%2%\n"
+"\n"
+"Onay, bu klasördeki girdilerin ve içindeki her şeyin silinmesini kapsar ve onayladıktan sonraki bir dakika içindeki ilk eşleşen denemeye uygulanır. Mevcut deneme zaten reddedildi. Bir izin olarak kaydedilmez ve başka bir işlem için yeniden kullanılamaz. Korumalı yollar engelli kalır."
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to recursively delete the following folder:\n"
@@ -42086,6 +42778,10 @@ msgid ""
 "\n"
 "Approval covers deleting the entries in this folder and everything inside it while this operation runs. It is not saved as a permission and cannot be reused for another operation. Protected paths stay blocked."
 msgstr ""
+"\"%1%\" eklentisi aşağıdaki klasörü özyinelemeli olarak silmek istiyor:\n"
+"%2%\n"
+"\n"
+"Onay, bu işlem sürerken bu klasördeki girdilerin ve içindeki her şeyin silinmesini kapsar. Bir izin olarak kaydedilmez ve başka bir işlem için yeniden kullanılamaz. Korumalı yollar engelli kalır."
 
 # AI Translated
 msgid "The preset stores invalid plugin capability configuration JSON."
@@ -42131,8 +42827,9 @@ msgstr "Dilimleme Hattı"
 msgid "Resource Texture"
 msgstr "Kaynak dokusu"
 
+# AI Translated
 msgid "Resource Printer Asset"
-msgstr ""
+msgstr "Kaynak yazıcı varlığı"
 
 # AI Translated
 msgid "The plugin's configuration UI was empty. Showing the default editor."
@@ -42300,20 +42997,25 @@ msgstr "Kaynak dokusu dizini eklenti klasörünün dışında"
 msgid "Resource texture directory could not be read"
 msgstr "Kaynak dokusu dizini okunamadı"
 
+# AI Translated
 msgid "Printer asset directory is not set"
-msgstr ""
+msgstr "Yazıcı varlık dizini ayarlanmamış"
 
+# AI Translated
 msgid "Printer asset directory could not be resolved"
-msgstr ""
+msgstr "Yazıcı varlık dizini çözümlenemedi"
 
+# AI Translated
 msgid "Printer asset path is not a directory"
-msgstr ""
+msgstr "Yazıcı varlık yolu bir dizin değil"
 
+# AI Translated
 msgid "Printer asset directory is outside the plugin folder"
-msgstr ""
+msgstr "Yazıcı varlık dizini eklenti klasörünün dışında"
 
+# AI Translated
 msgid "Printer asset directory could not be read"
-msgstr ""
+msgstr "Yazıcı varlık dizini okunamadı"
 
 # AI Translated
 #. TRN %1% is the system error message.
@@ -42352,10 +43054,11 @@ msgstr "Python yorumlayıcısı başlatılmadı: %1%"
 msgid "Plugin manifest is invalid: %1%"
 msgstr "Eklenti manifest dosyası geçersiz: %1%"
 
+# AI Translated
 #. TRN %1% is the uv/installation error detail.
 #, boost-format
 msgid "Failed to install plugin wheel: %1%"
-msgstr ""
+msgstr "Eklenti wheel dosyası yüklenemedi: %1%"
 
 # AI Translated
 #, boost-format
@@ -42419,12 +43122,15 @@ msgstr "Bulut eklentisi UUID'si geçerli bir tanımlayıcı değil: %1%"
 msgid "Failed to create plugin directory %1%: %2%"
 msgstr "%1% eklenti dizini oluşturulamadı: %2%"
 
+# AI Translated
 #. TRN %1% is the name of a TOML table, %2% an example of the comment block that holds it.
 #, boost-format
 msgid ""
 "The plugin has no name. Its PEP 723 block needs a %1% table with a name, as in:\n"
 "%2%"
 msgstr ""
+"Eklentinin adı yok. PEP 723 bloğu, ad içeren bir %1% tablosu gerektirir, örneğin:\n"
+"%2%"
 
 # AI Translated
 #. TRN %1% is a folder path, %2% the system error message.
@@ -42463,8 +43169,9 @@ msgstr "Yinelenen eklenti anahtarı bulundu: %1%"
 msgid "Plugin load is still in progress"
 msgstr "Eklenti yüklemesi hâlâ devam ediyor"
 
+# AI Translated
 msgid "Plugin update is in progress."
-msgstr ""
+msgstr "Eklenti güncellemesi sürüyor."
 
 # AI Translated
 #, boost-format
@@ -42490,8 +43197,9 @@ msgstr "Beklenmeyen eklenti yükleme hatası"
 msgid "Plugin manifest not found: %1%"
 msgstr "Eklenti manifest dosyası bulunamadı: %1%"
 
+# AI Translated
 msgid "Plugin discovery is still running"
-msgstr ""
+msgstr "Eklenti keşfi hâlâ sürüyor"
 
 # AI Translated
 msgid "Failed to fetch plugins from the cloud. See logs for details."
@@ -42517,38 +43225,45 @@ msgstr "Bulut eklentisi indirilemedi."
 msgid "Only cloud plugins can be updated."
 msgstr "Yalnızca bulut eklentileri güncellenebilir."
 
+# AI Translated
 msgid "A plugin update is already in progress."
-msgstr ""
+msgstr "Bir eklenti güncellemesi zaten sürüyor."
 
 # AI Translated
 msgid "No update is available for this plugin."
 msgstr "Bu eklenti için güncelleme yok."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Sign in to OrcaCloud to update this plugin."
-msgstr "Sign in to Cloud to update this plugin."
+msgstr "Bu eklentiyi güncellemek için Cloud'da oturum açın."
 
 # AI Translated
 #, boost-format
 msgid "Failed to read plugin install state: %1%"
 msgstr "Eklenti yükleme durumu okunamadı: %1%"
 
+# AI Translated
 msgid "The cloud account changed while the plugin was updating. Please try again."
-msgstr ""
+msgstr "Eklenti güncellenirken bulut hesabı değişti. Lütfen yeniden deneyin."
 
 # AI Translated
 msgid "Refusing to delete a plugin outside the known plugin directories."
 msgstr "Bilinen eklenti dizinlerinin dışındaki bir eklenti silinmeyecek."
 
+# AI Translated
 #, boost-format
 msgid "The previous version also failed to reload: %1%"
-msgstr ""
+msgstr "Önceki sürüm de yeniden yüklenemedi: %1%"
 
+# AI Translated
 msgid "The previous plugin files could not be restored."
-msgstr ""
+msgstr "Önceki eklenti dosyaları geri yüklenemedi."
 
+# AI Translated
 #, boost-format
 msgid "Updated the plugin, but failed to reload it: %1%"
-msgstr ""
+msgstr "Eklenti güncellendi ancak yeniden yüklenemedi: %1%"
 
 # AI Translated
 msgid "Refusing to update a plugin outside the known plugin directories."
@@ -43020,242 +43735,317 @@ msgstr "Tahmini süre:"
 msgid "Remaining time:"
 msgstr "Kalan süre:"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Plural of the human "Telkin"
 msgid "Suggestions"
-msgstr ""
+msgstr "Telkinler"
 
+# AI Translated
 #. TRN Read by a screen reader for the line numbers beside the code editor.
 msgid "Line numbers. Press Enter to use the fold buttons with the arrow keys, and Escape to leave them."
-msgstr ""
+msgstr "Satır numaraları. Katlama düğmelerini ok tuşlarıyla kullanmak için Enter'a, çıkmak için Escape'e basın."
 
+# AI Translated
 msgid "Line numbers"
-msgstr ""
+msgstr "Satır numaraları"
 
+# AI Translated
 #. TRN Read by a screen reader for the code editor's text.
 msgid "Code. Press Enter to start editing, and Escape to leave the editor."
-msgstr ""
+msgstr "Kod. Düzenlemeye başlamak için Enter'a, düzenleyiciden çıkmak için Escape'e basın."
 
+# AI Translated
 msgid "Code editor"
-msgstr ""
+msgstr "Kod düzenleyici"
 
+# AI Translated
 #. TRN Shown when a person types in the code editor while a script runs.
 msgid "You can edit once the run ends."
-msgstr ""
+msgstr "Çalıştırma bittiğinde düzenleyebilirsiniz."
 
+# AI Translated
 #. TRN The two %s are line numbers.
 #, c-format, boost-format
 msgid "Unfold lines %s to %s"
-msgstr ""
+msgstr "%s ile %s arasındaki satırları aç"
 
+# AI Translated
 #. TRN A button beside the code editor's line numbers that shows lines it hid.
 msgctxt "Code editor"
 msgid "Unfold"
-msgstr ""
+msgstr "Aç"
 
+# AI Translated
 #. TRN %s is a line number.
 #, c-format, boost-format
 msgid "Fold the lines from line %s"
-msgstr ""
+msgstr "%s. satırdan itibaren satırları katla"
 
+# AI Translated
 #. TRN A button beside the code editor's line numbers that hides the lines of a block.
 msgctxt "Code editor"
 msgid "Fold"
-msgstr ""
+msgstr "Katla"
 
+# AI Translated
 #. TRN The two %s are line numbers.
 #, c-format, boost-format
 msgid "Fold or unfold lines %s to %s"
-msgstr ""
+msgstr "%s ile %s arasındaki satırları katla veya aç"
 
+# AI Translated
 msgid "Find all"
-msgstr ""
+msgstr "Tümünü bul"
 
+# AI Translated
 msgid "Search for"
-msgstr ""
+msgstr "Aranacak"
 
+# AI Translated
 msgid "Replace all"
-msgstr ""
+msgstr "Tümünü değiştir"
 
+# AI Translated
 #. TRN A button of the code editor's search box that replaces the next match.
 msgctxt "Code editor"
 msgid "Replace"
-msgstr ""
+msgstr "Değiştir"
 
+# AI Translated
 msgid "Replace with"
-msgstr ""
+msgstr "Şununla değiştir"
 
+# AI Translated
 #. TRN The code editor's search box: the first %s is the match the cursor is on, the second how many there are.
 #, c-format, boost-format
 msgid "%s of %s"
-msgstr ""
+msgstr "%s / %s"
 
+# AI Translated
 msgid "Search in the selection"
-msgstr ""
+msgstr "Seçimde ara"
 
+# AI Translated
 msgid "Use a regular expression"
-msgstr ""
+msgstr "Normal ifade kullan"
 
+# AI Translated
 #. TRN Shows or hides the replace field of the code editor's search box.
 msgid "Show or hide Replace"
-msgstr ""
+msgstr "Değiştir'i göster veya gizle"
 
+# AI Translated
 msgid "Match whole words"
-msgstr ""
+msgstr "Tam sözcük eşleştir"
 
+# AI Translated
 #. TRN Read by a screen reader as the cursor moves in the code editor; %s is a line number.
 #, c-format, boost-format
 msgid "Cursor on line %s"
-msgstr ""
+msgstr "İmleç %s. satırda"
 
+# AI Translated
 msgid "Model downloaded"
-msgstr ""
+msgstr "Model indirildi"
 
+# AI Translated
 #, boost-format
 msgid "\"%1%\" is ready. What do you want to do?"
-msgstr ""
+msgstr "\"%1%\" hazır. Ne yapmak istiyorsunuz?"
 
+# AI Translated
 msgid "Open in APslicer"
-msgstr ""
+msgstr "APslicer'da aç"
 
+# AI Translated
 msgid "Save on my PC"
-msgstr ""
+msgstr "Bilgisayarıma kaydet"
 
+# AI Translated
 msgid "Remember my choice (can be changed at the top of the Models tab)"
-msgstr ""
+msgstr "Seçimimi hatırla (Modeller sekmesinin üst kısmından değiştirilebilir)"
 
+# AI Translated
 msgid "After a download:"
-msgstr ""
+msgstr "İndirmeden sonra:"
 
+# AI Translated
 msgid "Ask me"
-msgstr ""
+msgstr "Bana sor"
 
+# AI Translated
 msgid "Save the model"
-msgstr ""
+msgstr "Modeli kaydet"
 
+# AI Translated
 #, boost-format
 msgid "Could not save the file: %1%"
-msgstr ""
+msgstr "Dosya kaydedilemedi: %1%"
 
+# AI Translated
 #, boost-format
 msgid "Delete the printer \"%1%\" from your list?"
-msgstr ""
+msgstr "\"%1%\" yazıcısı listenizden silinsin mi?"
 
+# AI Translated
 msgid "This is your only printer. Add the new one first, then you can delete this one."
-msgstr ""
+msgstr "Bu tek yazıcınız. Önce yenisini ekleyin, ardından bunu silebilirsiniz."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: the quoted control changed to the + Add button
 #, boost-format
 msgid ""
 "Delete the printer \"%1%\" from your list?\n"
-"You can add it back at any time with \"Add or remove printers\"."
+"You can add it back at any time with the \"+ Add\" button."
 msgstr ""
+"\"%1%\" yazıcısı listenizden silinsin mi?\n"
+"Onu istediğiniz zaman \"+ Ekle\" düğmesiyle yeniden ekleyebilirsiniz."
 
+# AI Translated
 msgid "Supports:"
-msgstr ""
+msgstr "Destekler:"
 
+# AI Translated
 msgid "Support on build plate only"
-msgstr ""
+msgstr "Yalnızca plakada destek"
 
+# AI Translated
 msgid "Infill:"
-msgstr ""
+msgstr "Dolgu:"
 
+# AI Translated
 msgid "Tell APslicer what you changed on your printer. The settings adapt and are saved as a new printer, the original one is kept."
-msgstr ""
+msgstr "Yazıcınızda neyi değiştirdiğinizi APslicer'a bildirin. Ayarlar uyarlanır ve yeni bir yazıcı olarak kaydedilir; orijinali korunur."
 
+# AI Translated
 #, boost-format
 msgid "Step %1% of %2%"
-msgstr ""
+msgstr "Adım %1% / %2%"
 
+# AI Translated
 msgid "Nothing changed: choose at least one modification, or press Cancel."
-msgstr ""
+msgstr "Hiçbir şey değişmedi: en az bir değişiklik seçin veya İptal'e basın."
 
+# AI Translated
 msgid "Direct drive: retraction 0.8 mm at 40 mm/s."
-msgstr ""
+msgstr "Doğrudan Tahrik: 40 mm/s hızda 0,8 mm geri çekme."
 
+# AI Translated
 msgid "Bowden: retraction 5 mm at 45 mm/s."
-msgstr ""
+msgstr "Bowden: 45 mm/s hızda 5 mm geri çekme."
 
+# AI Translated
 msgid "Hotend noted in the printer's notes."
-msgstr ""
+msgstr "Hotend yazıcının notlarına eklendi."
 
+# AI Translated
 msgid "Firmware changed."
-msgstr ""
+msgstr "Ürün yazılımı değiştirildi."
 
+# AI Translated
 msgid "Firmware not recognised: kept as it is, noted in the printer's notes."
-msgstr ""
+msgstr "Ürün yazılımı tanınmadı: olduğu gibi bırakıldı ve yazıcının notlarına eklendi."
 
+# AI Translated
 msgid "Universal Klipper start and end G-code (no macro needed)."
-msgstr ""
+msgstr "Evrensel Klipper başlangıç ve bitiş G-code'u (makro gerekmez)."
 
+# AI Translated
 #, boost-format
 msgid "Start macro renamed to %1%, end macro to %2%."
-msgstr ""
+msgstr "Başlangıç makrosu %1%, bitiş makrosu %2% olarak yeniden adlandırıldı."
 
+# AI Translated
 msgid "Frame and motion noted in the printer's notes (speeds unchanged)."
-msgstr ""
+msgstr "Gövde ve hareket yazıcının notlarına eklendi (hızlar değişmedi)."
 
+# AI Translated
 msgid "Automatic levelling added after homing."
-msgstr ""
+msgstr "Home konumuna getirmeden sonra otomatik seviyeleme eklendi."
 
+# AI Translated
 #, boost-format
 msgid "Nozzle %1% mm: layer heights from %2% to %3% mm."
-msgstr ""
+msgstr "Nozul %1% mm: katman yükseklikleri %2% ile %3% mm arası."
 
+# AI Translated
 msgid "Universal start and end G-code (no macro needed)."
-msgstr ""
+msgstr "Evrensel başlangıç ve bitiş G-code'u (makro gerekmez)."
 
+# AI Translated
 msgid "Universal start and end G-code"
-msgstr ""
+msgstr "Evrensel başlangıç ve bitiş G-code'u"
 
+# AI Translated
 msgid "Paste your own start and end G-code in Printer settings > Machine G-code."
-msgstr ""
+msgstr "Kendi başlangıç ve bitiş G-code'unuzu Yazıcı ayarları > Yazıcı G-code bölümüne yapıştırın."
 
+# AI Translated
 msgid "Own start and end G-code (to paste in Printer settings)"
-msgstr ""
+msgstr "Kendi başlangıç ve bitiş G-code'u (Yazıcı ayarlarına yapıştırılacak)"
 
+# AI Translated
 msgid "Your notes are saved with the printer."
-msgstr ""
+msgstr "Notlarınız yazıcıyla birlikte kaydedilir."
 
+# AI Translated
 #, boost-format
 msgid "Saved as \"%1%\"."
-msgstr ""
+msgstr "\"%1%\" olarak kaydedildi."
 
+# AI Translated
 msgid "Choose what this button does: print, send or export"
-msgstr ""
+msgstr "Bu düğmenin ne yapacağını seçin: yazdır, gönder veya dışa aktar"
 
+# AI Translated
 msgid "Choose what to slice: this plate or all plates"
-msgstr ""
+msgstr "Neyin dilimleneceğini seçin: bu plaka veya tüm plakalar"
 
+# AI Translated
 msgid "Dark grey"
-msgstr ""
+msgstr "Koyu gri"
 
+# AI Translated
 msgid "Grey"
-msgstr ""
+msgstr "Gri"
 
+# AI Translated
 msgid ""
 "The text colour and the background colour are too close: the text will be hard or impossible to read.\n"
 "\n"
 "Apply anyway?"
 msgstr ""
+"Metin rengi ile arka plan rengi birbirine çok yakın: metni okumak zor veya imkânsız olacak.\n"
+"\n"
+"Yine de uygulansın mı?"
 
+# AI Translated
 msgid "Colours hard to read"
-msgstr ""
+msgstr "Okunması zor renkler"
 
+# AI Translated
 msgid "Other…"
-msgstr ""
+msgstr "Diğer…"
 
+# AI Translated
 msgid "Search a printer"
-msgstr ""
+msgstr "Yazıcı ara"
 
+# AI Translated
 msgid "Edit printer settings"
-msgstr ""
+msgstr "Yazıcı ayarlarını düzenle"
 
+# AI Translated
 msgid "Drag to resize the window"
-msgstr ""
+msgstr "Pencereyi yeniden boyutlandırmak için sürükleyin"
 
+# AI Translated
 msgid "Drag to change the height of this field"
-msgstr ""
+msgstr "Bu alanın yüksekliğini değiştirmek için sürükleyin"
 
+# AI Translated
 msgid "Drag to change the width of this field"
-msgstr ""
+msgstr "Bu alanın genişliğini değiştirmek için sürükleyin"
 
 #: resources/data/hints.ini: [hint:Precise wall]
 msgid ""

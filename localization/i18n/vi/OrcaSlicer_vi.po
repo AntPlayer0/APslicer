@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 09:49+0100\n"
+"POT-Creation-Date: 2026-12-25 14:42+0100\n"
 "PO-Revision-Date: 2025-10-02 17:43+0700\n"
 "Last-Translator: \n"
 "Language-Team: hainguyen.ts13@gmail.com\n"
@@ -5311,8 +5311,10 @@ msgstr "Script đã bị dừng."
 msgid "The script ran out of time."
 msgstr "Script đã hết thời gian chạy."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Python is not available in this OrcaSlicer."
-msgstr "Python is not available in this APslicer."
+msgstr "Python không khả dụng trong APslicer này."
 
 # AI Translated
 msgid "The script could not run."
@@ -5372,9 +5374,11 @@ msgstr "File phát lại"
 msgid "Write a replay here, or open one."
 msgstr "Viết bản phát lại ở đây, hoặc mở một bản có sẵn."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #. TRN The first comment line a new replay starts with. MCP is the protocol AI agents use to drive OrcaSlicer.
 msgid "A replay file runs OrcaSlicer's tools in order, the way an AI agent does through MCP."
-msgstr "A replay file runs APslicer's tools in order, the way an AI agent does through MCP."
+msgstr "File phát lại chạy các công cụ của APslicer theo thứ tự, giống cách một agent AI làm qua MCP."
 
 # AI Translated
 #. TRN A comment line a new replay starts with. "tool", "args" and "expect" are the file's keys and stay in English.
@@ -5455,11 +5459,15 @@ msgstr "Đang chạy bước %s"
 msgid "Running step %s of %s"
 msgstr "Đang chạy bước %s/%s"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Don't use OrcaSlicer until the replay finishes."
-msgstr "Don't use APslicer until the replay finishes."
+msgstr "Đừng dùng APslicer cho đến khi bản phát lại kết thúc."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "OrcaSlicer is still starting…"
-msgstr "APslicer is still starting…"
+msgstr "APslicer vẫn đang khởi động…"
 
 # AI Translated
 msgid "Open a replay file"
@@ -5522,13 +5530,17 @@ msgstr ""
 msgid "Don't save"
 msgstr "Không lưu"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Replays can't run while OrcaSlicer is starting or closing."
-msgstr "Replays can't run while APslicer is starting or closing."
+msgstr "Không thể chạy bản phát lại khi APslicer đang khởi động hoặc đóng."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #. TRN %1% is a step number, %2% the name of the tool the replay asks for.
 #, boost-format
 msgid "Step %1% uses a tool this version of OrcaSlicer doesn't have: %2%"
-msgstr "Step %1% uses a tool this version of APslicer doesn't have: %2%"
+msgstr "Bước %1% dùng một công cụ mà phiên bản APslicer này không có: %2%"
 
 # AI Translated
 #, boost-format
@@ -6531,11 +6543,15 @@ msgstr "Chọn file để nhập kết cấu bàn in từ (PNG/SVG):"
 msgid "Choose an STL file to import bed model from:"
 msgstr "Chọn file STL để nhập model bàn in từ:"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "No installed printer asset pack has a bed model (.stl). Subscribe to a Resource printer assets plugin on Orca Cloud first."
-msgstr "No installed printer asset pack has a bed model (.stl). Subscribe to a Resource printer assets plugin on Cloud first."
+msgstr "Không có gói tài nguyên máy in nào đã cài có mô hình bàn in (.stl). Hãy đăng ký một plugin tài nguyên máy in trên Cloud trước."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "No installed printer asset pack has a bed texture (.png or .svg). Subscribe to a Resource printer assets plugin on Orca Cloud first."
-msgstr "No installed printer asset pack has a bed texture (.png or .svg). Subscribe to a Resource printer assets plugin on Cloud first."
+msgstr "Không có gói tài nguyên máy in nào đã cài có kết cấu bàn in (.png hoặc .svg). Hãy đăng ký một plugin tài nguyên máy in trên Cloud trước."
 
 # AI Translated
 msgid "From asset pack"
@@ -10459,9 +10475,11 @@ msgstr "Script Python chịu cùng kiểm tra quyền như plugin: các script b
 msgid "Run Python scripts unrestricted"
 msgstr "Chạy script Python không giới hạn"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #. TRN Python scripts window. --unrestricted-scripts is a command line option: keep it as it is.
 msgid "OrcaSlicer was started with --unrestricted-scripts, so scripts run unrestricted until it closes, whatever this setting says."
-msgstr "APslicer was started with --unrestricted-scripts, so scripts run unrestricted until it closes, whatever this setting says."
+msgstr "APslicer đã được khởi động với --unrestricted-scripts, nên script chạy không giới hạn cho đến khi đóng, bất kể cài đặt này là gì."
 
 # AI Translated
 msgid "Small file"
@@ -10603,9 +10621,11 @@ msgstr "Đang quay. Nhấp để dừng."
 msgid "List the objects"
 msgstr "Liệt kê vật thể"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #. TRN A comment line of a new script in the Run Script panel. orca.host is the name of OrcaSlicer's Python API.
 msgid "Run Script runs Python with OrcaSlicer's tools and the orca.host API."
-msgstr "Run Script runs Python with APslicer's tools and the orca.host API."
+msgstr "Chạy script chạy Python với các công cụ của APslicer và API orca.host."
 
 # AI Translated
 #. TRN A comment line of a new script. %1% is the cell marker "# %%", written as is; %2% and %3% are keys, such as
@@ -10713,8 +10733,10 @@ msgstr "Đang chạy ô %s/%s"
 msgid "Running the file"
 msgstr "Đang chạy file"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Don't use OrcaSlicer until the script finishes."
-msgstr "Don't use APslicer until the script finishes."
+msgstr "Đừng dùng APslicer cho đến khi script kết thúc."
 
 # AI Translated
 #. TRN The heading of the console's block for a cell; %s is its number.
@@ -10856,10 +10878,12 @@ msgstr "Mở một script, hoặc bắt đầu script mới."
 msgid "Start a script"
 msgstr "Bắt đầu script"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #. TRN %s is the cell marker "# %%", written as is. orca.host is the name of OrcaSlicer's Python API.
 #, c-format, boost-format
 msgid "A Python script runs inside OrcaSlicer and can call every tool an AI agent can, plus the whole orca.host API. Split it into cells with %s and try one cell at a time."
-msgstr "A Python script runs inside APslicer and can call every tool an AI agent can, plus the whole orca.host API. Split it into cells with %s and try one cell at a time."
+msgstr "Script Python chạy bên trong APslicer và có thể gọi mọi công cụ mà agent AI gọi được, cùng toàn bộ API orca.host. Hãy chia nó thành các ô bằng %s và thử từng ô một."
 
 # AI Translated
 #. TRN A line in the console of the Run Script panel, where Run all started a new session.
@@ -10903,8 +10927,10 @@ msgstr "Không thể lưu %1% theo bảng mã của nó, %2%: %3%"
 msgid "%1% can't be read as Python source: %2%"
 msgstr "Không thể đọc %1% dưới dạng mã nguồn Python: %2%"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Scripts can't run while OrcaSlicer is starting or closing."
-msgstr "Scripts can't run while APslicer is starting or closing."
+msgstr "Không thể chạy script khi APslicer đang khởi động hoặc đóng."
 
 msgid "The device cannot handle more conversations. Please retry later."
 msgstr "Thiết bị không thể xử lý thêm cuộc trò chuyện. Vui lòng thử lại sau."
@@ -12638,10 +12664,12 @@ msgstr "Đã tải lại plugin, nhưng không thể khôi phục trạng thái 
 msgid "Language"
 msgstr "Ngôn ngữ"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: changing the language restarts OrcaSlicer."
-msgstr "%1%: changing the language restarts APslicer."
+msgstr "%1%: đổi ngôn ngữ sẽ khởi động lại APslicer."
 
 msgid "Units"
 msgstr "Đơn vị"
@@ -13332,44 +13360,57 @@ msgstr "Kéo chuột phải"
 msgid "Set the action that dragging the right mouse button should perform."
 msgstr "Đặt hành động sẽ thực hiện khi kéo nút chuột phải."
 
+# AI Translated
 msgid "Colours"
-msgstr ""
+msgstr "Màu sắc"
 
+# AI Translated
 msgid "Main colour"
-msgstr ""
+msgstr "Màu chính"
 
+# AI Translated
 msgid "Colour of the buttons, highlights and icons, for example #E8590C (orange), #7C3AED (purple) or #16A34A (green). Leave empty for the default colour."
-msgstr ""
+msgstr "Màu của nút, vùng làm nổi và biểu tượng, ví dụ #E8590C (cam), #7C3AED (tím) hoặc #16A34A (xanh lá). Để trống để dùng màu mặc định."
 
+# AI Translated
 msgid "Plate colour"
-msgstr ""
+msgstr "Màu plate"
 
+# AI Translated
 msgid "Colour of the print plate in the 3D view, for example #3A3A3A. Leave empty for the default colour."
-msgstr ""
+msgstr "Màu của plate in trong khung nhìn 3D, ví dụ #3A3A3A. Để trống để dùng màu mặc định."
 
+# AI Translated
 msgid "Text colour"
-msgstr ""
+msgstr "Màu chữ"
 
+# AI Translated
 msgid "Colour of the text in the windows and panels, for example #1E1E1E. Leave empty for the default colour."
-msgstr ""
+msgstr "Màu chữ trong cửa sổ và bảng, ví dụ #1E1E1E. Để trống để dùng màu mặc định."
 
+# AI Translated
 msgid "Background colour"
-msgstr ""
+msgstr "Màu nền"
 
+# AI Translated
 msgid "Colour of the background of the windows and panels, for example #FAF7F2. Leave empty for the default colour."
-msgstr ""
+msgstr "Màu nền của cửa sổ và bảng, ví dụ #FAF7F2. Để trống để dùng màu mặc định."
 
+# AI Translated
 msgid "Background around the plate"
-msgstr ""
+msgstr "Nền quanh plate"
 
+# AI Translated
 msgid "Colour of the 3D view around the plate. Leave empty to follow the background colour."
-msgstr ""
+msgstr "Màu của khung nhìn 3D quanh plate. Để trống để theo màu nền."
 
+# AI Translated
 msgid "Plate takes the colour of the first filament"
-msgstr ""
+msgstr "Plate lấy màu của filament đầu tiên"
 
+# AI Translated
 msgid "The plate in the 3D view takes the colour of the first filament. Useful with multicolour printers."
-msgstr ""
+msgstr "Plate trong khung nhìn 3D lấy màu của filament đầu tiên. Hữu ích với máy in nhiều màu."
 
 msgid "General"
 msgstr "Chung"
@@ -13460,11 +13501,13 @@ msgstr ""
 "Hiển thị các đường công cụ trong Xem trước như nhựa bóng ở chế độ xem thực tế.\n"
 "Khi tắt, filament trong mờ không bóng, còn filament không trong suốt giữ vệt sáng của chế độ xem thông thường."
 
+# AI Translated
 msgid "Persistent"
-msgstr ""
+msgstr "Luôn hiển thị"
 
+# AI Translated
 msgid "When Outline is enabled in the 3D canvas menu, outlines visible objects even when they are not selected."
-msgstr ""
+msgstr "Khi bật Đường viền trong menu khung vẽ 3D, viền cả các vật thể đang hiển thị dù chúng không được chọn."
 
 msgid "Anti-aliasing"
 msgstr "Anti-aliasing"
@@ -13604,10 +13647,11 @@ msgstr "Kết nối"
 msgid "Login region"
 msgstr "Khu vực đăng nhập"
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: changing the login region signs out of the cloud account."
-msgstr ""
+msgstr "%1%: đổi khu vực đăng nhập sẽ đăng xuất khỏi tài khoản đám mây."
 
 # AI Translated
 msgid "Stealth mode"
@@ -13674,10 +13718,11 @@ msgstr "Plug-in mạng Bambu"
 msgid "Enable Bambu network plug-in"
 msgstr "Bật plug-in mạng Bambu"
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: enabling the Bambu network plug-in downloads and installs it."
-msgstr ""
+msgstr "%1%: bật plug-in mạng Bambu sẽ tải về và cài đặt nó."
 
 # AI Translated
 msgid "Network plug-in version"
@@ -13687,10 +13732,11 @@ msgstr "Phiên bản plug-in mạng"
 msgid "Select the network plug-in version to use"
 msgstr "Chọn phiên bản plug-in mạng sẽ dùng"
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: switching the version downloads or reloads the network plug-in."
-msgstr ""
+msgstr "%1%: đổi phiên bản sẽ tải về hoặc tải lại plug-in mạng."
 
 msgid "Skip AMS blacklist check"
 msgstr "Bỏ qua kiểm tra danh sách đen AMS"
@@ -13770,208 +13816,256 @@ msgstr "gỡ lỗi"
 msgid "trace"
 msgstr "theo dõi"
 
+# AI Translated
 #. TRN %1% is a preference's key.
 #, boost-format
 msgid "%1% is a checkbox: give true or false."
-msgstr ""
+msgstr "%1% là ô đánh dấu: hãy cho true hoặc false."
 
+# AI Translated
 #. TRN %1% is a preference's key, %2% the value a call gave it.
 #, boost-format
 msgid "%1% has no choice \"%2%\"."
-msgstr ""
+msgstr "%1% không có lựa chọn \"%2%\"."
 
+# AI Translated
 #. TRN %1% is a preference's key.
 #, boost-format
 msgid "%1% takes a number."
-msgstr ""
+msgstr "%1% nhận một số."
 
+# AI Translated
 #. TRN %1% is a preference's key.
 #, boost-format
 msgid "%1% takes a whole number."
-msgstr ""
+msgstr "%1% nhận một số nguyên."
 
+# AI Translated
 #. TRN %1% is a preference's key, %2% and %3% the lowest and highest numbers it takes.
 #, boost-format
 msgid "%1% takes a number from %2% to %3%."
-msgstr ""
+msgstr "%1% nhận một số từ %2% đến %3%."
 
+# AI Translated
 #. TRN %1% is a preference's key, %2% the lowest number it takes.
 #, boost-format
 msgid "%1% takes a number of at least %2%."
-msgstr ""
+msgstr "%1% nhận một số ít nhất là %2%."
 
+# AI Translated
 #. TRN %1% is a preference's key, %2% the highest number it takes.
 #, boost-format
 msgid "%1% takes a number of at most %2%."
-msgstr ""
+msgstr "%1% nhận một số tối đa là %2%."
 
+# AI Translated
 #. TRN %1% is a preference's key.
 #, boost-format
 msgid "%1% takes a text."
-msgstr ""
+msgstr "%1% nhận một chuỗi văn bản."
 
+# AI Translated
 #. TRN %1% is a preference's key, %2% the text a call gave it.
 #, boost-format
 msgid "%1% takes the absolute path of an existing folder, which \"%2%\" is not."
-msgstr ""
+msgstr "%1% nhận đường dẫn tuyệt đối của một thư mục có sẵn, mà \"%2%\" thì không phải."
 
+# AI Translated
 #. TRN %1% is the name of a setting a call asked for.
 #, boost-format
 msgid "%1% is not a setting of the Preferences dialog."
-msgstr ""
+msgstr "%1% không phải là một cài đặt của hộp thoại Tùy chọn."
 
+# AI Translated
 #. TRN %1% is the name of a setting that the Preferences dialog shows only in some cases.
 #, boost-format
 msgid "The Preferences dialog does not show %1% now."
-msgstr ""
+msgstr "Hộp thoại Tùy chọn hiện không hiển thị %1%."
 
+# AI Translated
 #, boost-format
 msgid "\"%1%\" names several hidden presets. Use the preset's internal name."
-msgstr ""
+msgstr "\"%1%\" ứng với nhiều cài đặt sẵn bị ẩn. Hãy dùng tên nội bộ của cài đặt sẵn."
 
+# AI Translated
 #, boost-format
 msgid "\"%1%\" is not compatible with the selected printer."
-msgstr ""
+msgstr "\"%1%\" không tương thích với máy in đã chọn."
 
+# AI Translated
 #. TRN %1% is a preset name, %2% a filament slot number.
 #, boost-format
 msgid "The selector of filament slot %2% does not offer \"%1%\"."
-msgstr ""
+msgstr "Bộ chọn của khe filament %2% không có \"%1%\"."
 
+# AI Translated
 #, boost-format
 msgid "The preset selector does not offer \"%1%\"."
-msgstr ""
+msgstr "Bộ chọn cài đặt sẵn không có \"%1%\"."
 
+# AI Translated
 #, boost-format
 msgid "The name \"%1%\" is ambiguous in the selector of filament slot %2%. Use the preset's internal name."
-msgstr ""
+msgstr "Tên \"%1%\" không rõ ràng trong bộ chọn của khe filament %2%. Hãy dùng tên nội bộ của cài đặt sẵn."
 
+# AI Translated
 #, boost-format
 msgid "The name \"%1%\" is ambiguous in the preset selector. Use the preset's internal name."
-msgstr ""
+msgstr "Tên \"%1%\" không rõ ràng trong bộ chọn cài đặt sẵn. Hãy dùng tên nội bộ của cài đặt sẵn."
 
+# AI Translated
 msgid "The settings tab is not available."
-msgstr ""
+msgstr "Thẻ cài đặt không khả dụng."
 
+# AI Translated
 #. TRN %1% is the filament slot number asked for, %2% the last slot's number.
 #, boost-format
 msgid "Filament slot %1% does not exist (the slots are 1..%2%)"
-msgstr ""
+msgstr "Khe filament %1% không tồn tại (các khe là 1..%2%)"
 
+# AI Translated
 msgid "The unsaved changes cannot be transferred: a printer's changes stay with it."
-msgstr ""
+msgstr "Không thể chuyển các thay đổi chưa lưu: thay đổi của máy in vẫn ở lại với máy in đó."
 
+# AI Translated
 #, boost-format
 msgid "The unsaved changes cannot be transferred: \"%1%\" is a filament of another type."
-msgstr ""
+msgstr "Không thể chuyển các thay đổi chưa lưu: \"%1%\" là filament loại khác."
 
+# AI Translated
 #, boost-format
 msgid "Filament slot %1% is a mixed-color virtual slot, which has no filament preset of its own."
-msgstr ""
+msgstr "Khe filament %1% là khe ảo pha màu, không có cài đặt sẵn filament riêng."
 
+# AI Translated
 #, boost-format
 msgid "Selecting \"%1%\" was cancelled."
-msgstr ""
+msgstr "Đã hủy chọn \"%1%\"."
 
+# AI Translated
 #. TRN %1% is the preset asked for, %2% the one that is selected.
 #, boost-format
 msgid "\"%2%\" was selected instead of \"%1%\"."
-msgstr ""
+msgstr "\"%2%\" đã được chọn thay cho \"%1%\"."
 
+# AI Translated
 msgid ""
 "No presets were imported.\n"
 "Hint: Make sure you have added the corresponding printer before importing the configs."
 msgstr ""
+"Không có cài đặt sẵn nào được nhập.\n"
+"Gợi ý: Đảm bảo bạn đã thêm máy in tương ứng trước khi nhập các cấu hình."
 
 # AI Translated
 msgid "Sign in to sync presets."
 msgstr "Đăng nhập để đồng bộ cài đặt sẵn."
 
+# AI Translated
 msgid "Filament slots belong to a filament (FFF) project, not to a G-code file."
-msgstr ""
+msgstr "Khe filament thuộc về dự án filament (FFF), không thuộc file G-code."
 
+# AI Translated
 msgid "No more filament slots can be added."
-msgstr ""
+msgstr "Không thể thêm khe filament nữa."
 
+# AI Translated
 msgid "The only filament slot cannot be deleted."
-msgstr ""
+msgstr "Không thể xóa khe filament duy nhất."
 
+# AI Translated
 msgid "Give the filaments and their ratios together, or neither for the dialog."
-msgstr ""
+msgstr "Hãy cho filament và tỷ lệ của chúng cùng lúc, hoặc không cho cả hai để dùng hộp thoại."
 
+# AI Translated
 msgid "No filament slot was added."
-msgstr ""
+msgstr "Không có khe filament nào được thêm."
 
+# AI Translated
 #. TRN %1% is the number of the last filament slot.
 #, boost-format
 msgid "Filament slot must be 1 to %1%."
-msgstr ""
+msgstr "Khe filament phải từ 1 đến %1%."
 
+# AI Translated
 #. TRN %1% is the number of the last filament slot.
 #, boost-format
 msgid "The slot to merge into must be 1 to %1%."
-msgstr ""
+msgstr "Khe để gộp vào phải từ 1 đến %1%."
 
+# AI Translated
 msgid "A filament slot cannot be merged into itself."
-msgstr ""
+msgstr "Không thể gộp một khe filament vào chính nó."
 
+# AI Translated
 #. TRN %1% is a filament slot number.
 #, boost-format
 msgid "Filament slot %1% is a mixed filament, which can be deleted but not merged."
-msgstr ""
+msgstr "Khe filament %1% là filament pha trộn, có thể xóa nhưng không thể gộp."
 
+# AI Translated
 msgid "With one physical filament the mixed filaments are hidden and cannot be deleted; add a filament slot first."
-msgstr ""
+msgstr "Khi chỉ có một filament vật lý, các filament pha trộn bị ẩn và không thể xóa; hãy thêm một khe filament trước."
 
+# AI Translated
 #, boost-format
 msgid "Deleting filament slot %1% shifts the tool numbers of the slots after it."
-msgstr ""
+msgstr "Xóa khe filament %1% sẽ dịch số công cụ của các khe phía sau nó."
 
+# AI Translated
 #. TRN %1% is a filament slot number, %2% the slot of the mixed filament that mixes it.
 #, boost-format
 msgid "Merging filament slot %1% into the mixed filament of slot %2% removes a filament that mixed filament mixes."
-msgstr ""
+msgstr "Gộp khe filament %1% vào filament pha trộn của khe %2% sẽ xóa một filament mà filament pha trộn đó đang trộn."
 
+# AI Translated
 #. TRN %1% is a filament slot number.
 #, boost-format
 msgid "Merging filament slot %1% was cancelled."
-msgstr ""
+msgstr "Đã hủy gộp khe filament %1%."
 
+# AI Translated
 #. TRN %1% is a filament slot number.
 #, boost-format
 msgid "Deleting filament slot %1% was cancelled."
-msgstr ""
+msgstr "Đã hủy xóa khe filament %1%."
 
+# AI Translated
 msgid "The filament slot was not deleted."
-msgstr ""
+msgstr "Khe filament chưa bị xóa."
 
+# AI Translated
 #. TRN %1% is a filament slot number.
 #, boost-format
 msgid "Filament %1% is named twice: a mixed filament mixes each filament once."
-msgstr ""
+msgstr "Filament %1% được nêu hai lần: filament pha trộn chỉ trộn mỗi filament một lần."
 
+# AI Translated
 msgid "A mixed filament mixes two filaments or more."
-msgstr ""
+msgstr "Filament pha trộn trộn từ hai filament trở lên."
 
+# AI Translated
 #. TRN %1% is the filament slot asked for, %2% the number of the last filament that can be mixed.
 #, boost-format
 msgid "Filament %1% does not exist: the filaments that mix are 1 to %2%."
-msgstr ""
+msgstr "Filament %1% không tồn tại: các filament có thể trộn là 1 đến %2%."
 
 # AI Translated
 msgid "Cannot mix different filament types"
 msgstr "Không thể pha trộn các loại filament khác nhau"
 
+# AI Translated
 msgid "Give one ratio per filament, as percentages that add up to 100."
-msgstr ""
+msgstr "Hãy cho mỗi filament một tỷ lệ, dưới dạng phần trăm có tổng bằng 100."
 
+# AI Translated
 msgid "No mixed filament was added."
-msgstr ""
+msgstr "Không có filament pha trộn nào được thêm."
 
+# AI Translated
 #. TRN %1% is a filament slot number.
 #, boost-format
 msgid "Filament slot %1% is not a mixed filament."
-msgstr ""
+msgstr "Khe filament %1% không phải filament pha trộn."
 
 # AI Translated
 msgid "Connect a printer to synchronize the AMS filament list."
@@ -14003,87 +14097,110 @@ msgstr "Tất cả filament trên máy in đều thuộc loại không xác đ�
 msgid "The currently connected printer on the device page is not %s. Please switch to %s before syncing."
 msgstr "Máy in đang kết nối trên trang thiết bị không phải là %s. Vui lòng chuyển sang %s trước khi đồng bộ."
 
+# AI Translated
 msgid "Map takes a project with objects on a plate; with none, the filament list is overwritten."
-msgstr ""
+msgstr "Ánh xạ cần một dự án có vật thể trên plate; nếu không có, danh sách filament sẽ bị ghi đè."
 
 msgid "There are no compatible filaments, and sync is not performed."
 msgstr "Không có filament tương thích, và đồng bộ không được thực hiện."
 
+# AI Translated
 msgid "This printer has no print host. Set one in the printer's connection settings."
-msgstr ""
+msgstr "Máy in này không có máy chủ in. Hãy đặt một máy chủ trong cài đặt kết nối của máy in."
 
+# AI Translated
 msgid "Not every plate is sliced and ready to print. Slice all plates first."
-msgstr ""
+msgstr "Không phải plate nào cũng đã slice và sẵn sàng in. Hãy slice tất cả plate trước."
 
+# AI Translated
 msgid "The plate is not sliced and ready to print. Slice it first."
-msgstr ""
+msgstr "Plate chưa được slice và chưa sẵn sàng in. Hãy slice trước."
 
+# AI Translated
 msgid "For this printer the Print button offers no action on all plates. Name one plate."
-msgstr ""
+msgstr "Với máy in này, nút In không có thao tác cho tất cả plate. Hãy nêu một plate."
 
+# AI Translated
 msgid "This printer's kind of print host has no connection test."
-msgstr ""
+msgstr "Loại máy chủ in của máy in này không có kiểm tra kết nối."
 
+# AI Translated
 msgid "No printer is connected. Connect one on the Device tab."
-msgstr ""
+msgstr "Chưa có máy in nào được kết nối. Hãy kết nối ở thẻ Thiết bị."
 
+# AI Translated
 #, boost-format
 msgid "The printer's state is %1%, in which its print cannot be paused."
-msgstr ""
+msgstr "Máy in đang ở trạng thái %1%, không thể tạm dừng bản in."
 
+# AI Translated
 #, boost-format
 msgid "The printer's state is %1%, in which no print is paused to resume."
-msgstr ""
+msgstr "Máy in đang ở trạng thái %1%, không có bản in tạm dừng nào để tiếp tục."
 
+# AI Translated
 #, boost-format
 msgid "The printer's state is %1%, in which no print runs to stop."
-msgstr ""
+msgstr "Máy in đang ở trạng thái %1%, không có bản in nào đang chạy để dừng."
 
+# AI Translated
 msgid "The printer does not support this command."
-msgstr ""
+msgstr "Máy in không hỗ trợ lệnh này."
 
+# AI Translated
 #, boost-format
 msgid "The command was not sent to the printer (error %1%)."
-msgstr ""
+msgstr "Lệnh chưa được gửi tới máy in (lỗi %1%)."
 
+# AI Translated
 msgid "A cut object keeps its number of instances."
-msgstr ""
+msgstr "Vật thể đã cắt giữ nguyên số instance."
 
+# AI Translated
 msgid "The project has unsaved changes."
-msgstr ""
+msgstr "Dự án có thay đổi chưa lưu."
 
+# AI Translated
 #. TRN %1% is a file's path inside a ZIP archive.
 #, boost-format
 msgid "The archive holds no model file %1%."
-msgstr ""
+msgstr "File nén không chứa file mô hình %1%."
 
+# AI Translated
 #. TRN %1% is a file's path.
 #, boost-format
 msgid "%1% could not be read as a ZIP archive."
-msgstr ""
+msgstr "Không thể đọc %1% dưới dạng file nén ZIP."
 
+# AI Translated
 msgid "Nothing was imported."
-msgstr ""
+msgstr "Không có gì được nhập."
 
+# AI Translated
 msgid "A project is saved without G-code, so its file name cannot end in .gcode.3mf. Export the sliced file instead."
-msgstr ""
+msgstr "Dự án được lưu không kèm G-code nên tên file không thể kết thúc bằng .gcode.3mf. Hãy xuất file đã slice thay vào đó."
 
+# AI Translated
 msgid "The project was not saved."
-msgstr ""
+msgstr "Dự án chưa được lưu."
 
+# AI Translated
 msgid "Make every instance of the object printable first."
-msgstr ""
+msgstr "Hãy đặt mọi instance của vật thể thành có thể in trước."
 
+# AI Translated
 #. TRN %1% is an object's name.
 #, boost-format
 msgid "\"%1%\" has one instance, and an object keeps at least one."
-msgstr ""
+msgstr "\"%1%\" chỉ có một instance, và một vật thể phải giữ ít nhất một."
 
+# AI Translated
 msgid "The number of instances is a whole number from 1 to 1000."
-msgstr ""
+msgstr "Số instance là số nguyên từ 1 đến 1000."
 
+# AI Translated
 msgid "Close the gizmo that is editing the object first."
-msgstr ""
+msgstr "Hãy đóng gizmo đang chỉnh sửa vật thể trước."
 
 msgctxt "Layers"
 msgid "Top"
@@ -14436,8 +14553,9 @@ msgctxt "IDEX/IQEX role"
 msgid "Span"
 msgstr "Span"
 
+# AI Translated
 msgid "Drives every sliced path. Always tool 1 — use Tool 1 Position above to choose which corner of the bed it occupies. It cannot be moved from the grid."
-msgstr ""
+msgstr "Điều khiển mọi đường đã slice. Luôn là công cụ 1 — dùng Vị trí công cụ 1 ở trên để chọn góc bàn in mà nó chiếm. Không thể di chuyển nó khỏi lưới."
 
 # AI Translated
 msgid "Follows the Primary at the firmware level, printing the same paths offset into its own zone."
@@ -14645,24 +14763,29 @@ msgstr "Có những loại đầu phun chưa được đặt. Vui lòng đặt l
 msgid "Sync extruder infomation"
 msgstr "Đồng bộ thông tin extruder"
 
+# AI Translated
 msgid "Delete this printer"
-msgstr ""
+msgstr "Xóa máy in này"
 
 # AI Translated
 msgid "Synchronize nozzle information and the number of AMS"
 msgstr "Đồng bộ thông tin đầu phun và số lượng AMS"
 
+# AI Translated
 msgid "+ Add"
-msgstr ""
+msgstr "+ Thêm"
 
+# AI Translated
 msgid "Add another printer (brand and model)"
-msgstr ""
+msgstr "Thêm máy in khác (hãng và model)"
 
+# AI Translated
 msgid "+ Create"
-msgstr ""
+msgstr "+ Tạo"
 
+# AI Translated
 msgid "Create a custom printer (your own settings)"
-msgstr ""
+msgstr "Tạo máy in tùy chỉnh (cài đặt của riêng bạn)"
 
 msgid "Click to edit preset"
 msgstr "Nhấp để chỉnh sửa preset"
@@ -14695,11 +14818,13 @@ msgstr "Xóa filament cuối cùng"
 msgid "Synchronize filament list from AMS"
 msgstr "Đồng bộ danh sách filament từ AMS"
 
+# AI Translated
 msgid "+ More filaments"
-msgstr ""
+msgstr "+ Thêm filament"
 
+# AI Translated
 msgid "Add other filaments (brands and types)"
-msgstr ""
+msgstr "Thêm filament khác (hãng và loại)"
 
 msgid "Set filaments to use"
 msgstr "Đặt filament để sử dụng"
@@ -14730,8 +14855,9 @@ msgstr "Tìm kiếm bản, đối tượng và phần."
 msgid "Pellets"
 msgstr "Viên"
 
+# AI Translated
 msgid "The settings of this printer come from a single source (firmware or web search). Check the bed size, the first layer and the retraction before a long print."
-msgstr ""
+msgstr "Cài đặt của máy in này chỉ đến từ một nguồn (firmware hoặc tìm kiếm web). Hãy kiểm tra kích thước bàn in, lớp đầu tiên và rút filament trước khi in lâu."
 
 # AI Translated
 msgid "Mixed filament has broken component references"
@@ -14747,8 +14873,9 @@ msgid "Remove %1% mixed filament?"
 msgid_plural "Remove all %1% mixed filaments?"
 msgstr[0] "Xóa %1% filament pha trộn?"
 
+# AI Translated
 msgid "Removing this filament will shift the tool numbers of later filament slots. Check that the filament assignments still match your printer's physical tools. Continue?"
-msgstr ""
+msgstr "Xóa filament này sẽ dịch số công cụ của các khe filament phía sau. Hãy kiểm tra việc gán filament vẫn khớp với các công cụ thực của máy in. Tiếp tục?"
 
 # AI Translated
 msgid "The target mixed filament uses this physical filament as a component. Merging will remove this physical filament and may invalidate the mixed filament. Continue?"
@@ -14973,8 +15100,9 @@ msgstr "Bạn có muốn đồng bộ thông tin máy in và tự động chuy�
 msgid "This project contains a model made in the Design tab and no other geometry. Enable \"CAD feature (experimental)\" in Preferences and restart to see and edit it; it is kept when the project is saved."
 msgstr "Dự án này chứa một mô hình được tạo trong tab Thiết kế và không có hình học nào khác. Hãy bật \"Tính năng CAD (thử nghiệm)\" trong Tùy chọn rồi khởi động lại để xem và chỉnh sửa nó; mô hình vẫn được giữ lại khi lưu dự án."
 
+# AI Translated
 msgid "The invalid area has been removed, so please define it again using a valid polygon."
-msgstr ""
+msgstr "Vùng không hợp lệ đã bị xóa, vui lòng xác định lại bằng một đa giác hợp lệ."
 
 msgid "Your object appears to be too large, do you want to scale it down to fit the print bed automatically?"
 msgstr "Đối tượng của bạn có vẻ quá lớn, bạn có muốn thu nhỏ nó để vừa với bàn in tự động?"
@@ -15109,9 +15237,10 @@ msgstr "Dữ liệu không hợp lệ"
 msgid "Slicing Canceled"
 msgstr "Đã hủy slice"
 
+# AI Translated
 #, boost-format
 msgid "Filament %1%: this print needs %2% g, but only %3% g are left on the spool."
-msgstr ""
+msgstr "Filament %1%: bản in này cần %2% g, nhưng trên cuộn chỉ còn %3% g."
 
 # AI Translated
 #, c-format, boost-format
@@ -15381,9 +15510,10 @@ msgstr "Mở như dự án"
 msgid "Import geometry only"
 msgstr "Chỉ nhập hình học"
 
+# AI Translated
 #, boost-format
 msgid "This project was made for another printer (%1%): only the parts were loaded, your printer and settings are kept."
-msgstr ""
+msgstr "Dự án này được làm cho máy in khác (%1%): chỉ các phần được tải, máy in và cài đặt của bạn được giữ nguyên."
 
 msgid "Only one G-code file can be opened at a time."
 msgstr "Chỉ có thể mở một file G-code tại một thời điểm."
@@ -15497,10 +15627,13 @@ msgstr ""
 "In theo đối tượng:\n"
 "Khuyến nghị sử dụng sắp xếp tự động để tránh va chạm khi in."
 
+# AI Translated
 msgid ""
 "Arrange is not available when printing by object with a per-object skirt and Skirt minimum extrusion length is not zero.\n"
 "Please set Skirt minimum extrusion length to zero or change the print sequence or skirt type to use Arrange."
 msgstr ""
+"Không thể dùng Sắp xếp khi in theo từng vật thể với viền riêng cho từng vật thể và chiều dài đùn tối thiểu của viền khác 0.\n"
+"Hãy đặt chiều dài đùn tối thiểu của viền bằng 0 hoặc đổi trình tự in hoặc loại viền để dùng Sắp xếp."
 
 msgid "Send G-code"
 msgstr "Gửi G-code"
@@ -15615,10 +15748,12 @@ msgstr "Tam giác: %1%\n"
 msgid "Use \"Fix Model\" to repair the mesh."
 msgstr "Dùng \"Sửa mô hình\" để sửa lưới."
 
+# AI Translated
+# Needs human review: %4% is a build plate type; 'bản in' used for the sheet sense as in Bản Cool / Bản Engineering
 #. TRN %1%: plate number, %2%: filament number, %3%: filament preset name, %4%: build plate type, such as "Textured PEI Plate"
 #, boost-format
 msgid "Plate %1%: filament %2% (%3%) has a bed temperature of 0 on the %4%. Filament presets use 0 for plates that do not suit the filament; if you did not set it on purpose, choose another plate."
-msgstr ""
+msgstr "Plate %1%: filament %2% (%3%) có nhiệt độ bàn in bằng 0 trên %4%. Cài đặt sẵn filament dùng 0 cho các bản in không phù hợp với filament đó; nếu bạn không cố ý đặt như vậy, hãy chọn bản in khác."
 
 #, c-format, boost-format
 msgid "Plate %d: %s is not suggested for use printing filament %s (%s). If you still want to do this print job, please set this filament's bed temperature to a number that is not zero."
@@ -15739,52 +15874,70 @@ msgstr "Chọn thư mục cho các mục đã tải xuống"
 msgid "Choose Download Directory"
 msgstr "Chọn thư mục tải xuống"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Another OrcaSlicer window is serving agents. This window takes over when it closes."
-msgstr "Another APslicer window is serving agents. This window takes over when it closes."
+msgstr "Một cửa sổ APslicer khác đang phục vụ các agent. Cửa sổ này sẽ tiếp quản khi nó đóng."
 
+# AI Translated
 msgid "Not running"
-msgstr ""
+msgstr "Không chạy"
 
+# AI Translated
 msgid "The port must be between 1024 and 65535"
-msgstr ""
+msgstr "Cổng phải nằm trong khoảng 1024 đến 65535"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "The agent connects to the open OrcaSlicer while the MCP server is on. The setup holds the access token, so don't share it."
-msgstr "The agent connects to the open APslicer while the MCP server is on. The setup holds the access token, so don't share it."
+msgstr "Agent kết nối tới APslicer đang mở khi máy chủ MCP bật. Thiết lập chứa mã truy cập, nên đừng chia sẻ nó."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "The agent starts this copy of OrcaSlicer when it isn't open, so set the agent up again after OrcaSlicer moves."
-msgstr "The agent starts this copy of APslicer when it isn't open, so set the agent up again after APslicer moves."
+msgstr "Agent khởi động bản APslicer này khi nó chưa mở, nên hãy thiết lập lại agent sau khi di chuyển APslicer."
 
+# AI Translated
 msgid "Run the copied command in a terminal, then start a new Claude Code session."
-msgstr ""
+msgstr "Chạy lệnh đã sao chép trong terminal, rồi bắt đầu một phiên Claude Code mới."
 
+# AI Translated
 msgid "Add the copied lines to config.toml in the .codex folder of your home folder, then start a new Codex session."
-msgstr ""
+msgstr "Thêm các dòng đã sao chép vào config.toml trong thư mục .codex của thư mục chính, rồi bắt đầu một phiên Codex mới."
 
+# AI Translated
 msgid "Add the copied setting to opencode.json in the .config/opencode folder of your home folder, then restart opencode."
-msgstr ""
+msgstr "Thêm cài đặt đã sao chép vào opencode.json trong thư mục .config/opencode của thư mục chính, rồi khởi động lại opencode."
 
+# AI Translated
 msgid "Add the copied entry to cordis.patch.yml in the .dsh folder of your home folder, then restart DeepSeek Harness."
-msgstr ""
+msgstr "Thêm mục đã sao chép vào cordis.patch.yml trong thư mục .dsh của thư mục chính, rồi khởi động lại DeepSeek Harness."
 
+# AI Translated
 msgid "Other apps"
-msgstr ""
+msgstr "Ứng dụng khác"
 
+# AI Translated
 msgid "Add the copied settings to the app's MCP configuration file. For an app that can't connect over HTTP, choose stdio."
-msgstr ""
+msgstr "Thêm các cài đặt đã sao chép vào file cấu hình MCP của ứng dụng. Với ứng dụng không thể kết nối qua HTTP, hãy chọn stdio."
 
+# AI Translated
 #. TRN Preferences, after a setting that a command line option turned on until OrcaSlicer closes. The row
 #. shows the saved setting, which the option does not change.
 msgid "(on for this run by the command line)"
-msgstr ""
+msgstr "(được bật cho lần chạy này bằng dòng lệnh)"
 
+# AI Translated
 msgid "Unrestricted"
-msgstr ""
+msgstr "Không giới hạn"
 
+# AI Translated
 msgid "Restricted"
-msgstr ""
+msgstr "Có giới hạn"
 
+# AI Translated
 msgid "Change"
-msgstr ""
+msgstr "Thay đổi"
 
 # AI Translated
 #, c-format, boost-format
@@ -15914,35 +16067,47 @@ msgstr "Hệ mét"
 msgid "Imperial"
 msgstr "Hệ Anh"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Let AI agents such as Claude Code and Codex open and slice models, change settings and take screenshots while OrcaSlicer is open. Only programs on this computer can connect."
-msgstr "Let AI agents such as Claude Code and Codex open and slice models, change settings and take screenshots while APslicer is open. Only programs on this computer can connect."
+msgstr "Cho phép các agent AI như Claude Code và Codex mở và slice mô hình, thay đổi cài đặt và chụp màn hình khi APslicer đang mở. Chỉ các chương trình trên máy tính này mới kết nối được."
 
+# AI Translated
 msgid "Toolbar"
-msgstr ""
+msgstr "Thanh công cụ"
 
 msgid "Customize"
 msgstr "Tùy chỉnh"
 
+# AI Translated
 msgid "Server address"
-msgstr ""
+msgstr "Địa chỉ máy chủ"
 
+# AI Translated
 msgid "The address agents connect to over HTTP, with the access token."
-msgstr ""
+msgstr "Địa chỉ mà agent kết nối qua HTTP, kèm mã truy cập."
 
+# AI Translated
 msgid "Connection type"
-msgstr ""
+msgstr "Kiểu kết nối"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "How the agent you set up below connects to OrcaSlicer."
-msgstr "How the agent you set up below connects to APslicer."
+msgstr "Cách agent bạn thiết lập bên dưới kết nối tới APslicer."
 
+# AI Translated
 msgid "Add to an agent"
-msgstr ""
+msgstr "Thêm vào agent"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Copy the setup that connects the chosen agent to OrcaSlicer."
-msgstr "Copy the setup that connects the chosen agent to APslicer."
+msgstr "Sao chép thiết lập kết nối agent đã chọn tới APslicer."
 
+# AI Translated
 msgid "Whether Python scripts are subject to the same permission checks as plugins, or bypass them."
-msgstr ""
+msgstr "Script Python chịu cùng kiểm tra quyền như plugin, hay bỏ qua chúng."
 
 # AI Translated
 msgid "File associations for the Microsoft Store version are managed by Windows Settings."
@@ -15955,20 +16120,25 @@ msgstr "Mở Cài đặt ứng dụng mặc định của Windows"
 msgid "Associate web links to OrcaSlicer"
 msgstr "Liên kết liên kết web với APslicer"
 
+# AI Translated
 msgid "The configured outline color is invalid."
-msgstr ""
+msgstr "Màu đường viền đã cấu hình không hợp lệ."
 
+# AI Translated
 msgid "Persistent color"
-msgstr ""
+msgstr "Màu viền thường trực"
 
+# AI Translated
 msgid "Choose the color of the persistent outlines of unselected objects."
-msgstr ""
+msgstr "Chọn màu đường viền thường trực của các vật thể không được chọn."
 
+# AI Translated
 msgid "Selection color"
-msgstr ""
+msgstr "Màu vùng chọn"
 
+# AI Translated
 msgid "Choose the color of the outlines of selected objects."
-msgstr ""
+msgstr "Chọn màu đường viền của các vật thể được chọn."
 
 # AI Translated
 msgid "3D scene benchmark"
@@ -16224,8 +16394,9 @@ msgstr "Filament %d (pha trộn)"
 msgid "%1% needs %2%, whose material will not be published."
 msgstr "%1% cần %2%, nhưng vật liệu của nó sẽ không được xuất bản."
 
+# AI Translated
 msgid "To publish a mixed filament, publish every filament it uses."
-msgstr ""
+msgstr "Để xuất bản một filament pha trộn, hãy xuất bản mọi filament mà nó dùng."
 
 # AI Translated
 msgid "Publish anyway"
@@ -16255,23 +16426,28 @@ msgstr "Xuất bản đầy đủ"
 msgid "Embed the entire filament of this slot in the 3MF file"
 msgstr "Nhúng toàn bộ filament của khe này vào tệp 3MF"
 
+# AI Translated
 msgctxt "Publish"
 msgid "Color"
-msgstr ""
+msgstr "Màu"
 
+# AI Translated
 msgid "Publish this filament slot's color in the 3MF file"
-msgstr ""
+msgstr "Xuất bản màu của khe filament này trong file 3MF"
 
+# AI Translated
 msgctxt "Publish"
 msgid "Type"
-msgstr ""
+msgstr "Loại"
 
+# AI Translated
 msgid "Publish this filament slot's material type in the 3MF file"
-msgstr ""
+msgstr "Xuất bản loại vật liệu của khe filament này trong file 3MF"
 
+# AI Translated
 #, c-format, boost-format
 msgid "Slot %d uses \"%s\". Select that filament in the sidebar first to edit its settings."
-msgstr ""
+msgstr "Khe %d dùng \"%s\". Hãy chọn filament đó ở thanh bên trước để chỉnh sửa cài đặt của nó."
 
 # AI Translated
 msgid "Filter non-selected"
@@ -16328,10 +16504,13 @@ msgstr "Preset \"%1%\" đã tồn tại và không tương thích với máy in 
 msgid "Please note that saving will overwrite the current preset."
 msgstr "Vui lòng lưu ý rằng việc lưu sẽ ghi đè preset này."
 
+# AI Translated
 msgid ""
 "Name is invalid;\n"
 "control characters are not allowed."
 msgstr ""
+"Tên không hợp lệ;\n"
+"không cho phép ký tự điều khiển."
 
 # AI Translated
 msgid "The name is a reserved system name."
@@ -17471,8 +17650,9 @@ msgstr "tên hồ sơ đầy đủ"
 msgid "symbolic profile name"
 msgstr "tên hồ sơ tượng trưng"
 
+# AI Translated
 msgid "Layers and perimeters"
-msgstr ""
+msgstr "Lớp và chu vi"
 
 msgid "Walls"
 msgstr "Thành"
@@ -17489,8 +17669,9 @@ msgstr "Thành và bề mặt"
 msgid "Bridging"
 msgstr "Bắc cầu"
 
+# AI Translated
 msgid "Skirt and brim"
-msgstr ""
+msgstr "Viền và brim"
 
 msgid "Raft"
 msgstr "Bè"
@@ -17504,8 +17685,9 @@ msgstr "Ủi support"
 msgid "Tree supports"
 msgstr "Support dạng cây"
 
+# AI Translated
 msgid "Speed definition"
-msgstr ""
+msgstr "Định nghĩa tốc độ"
 
 msgid "First layer speed"
 msgstr "Tốc độ lớp đầu tiên"
@@ -17519,8 +17701,9 @@ msgstr "Tốc độ phần nhô"
 msgid "Set speed for external and internal bridges"
 msgstr "Đặt tốc độ cho cầu bên ngoài và bên trong"
 
+# AI Translated
 msgid "Set volumetric speed for external and internal bridges"
-msgstr ""
+msgstr "Đặt tốc độ thể tích cho cầu bên ngoài và bên trong"
 
 msgid "Travel speed"
 msgstr "Tốc độ di chuyển"
@@ -17553,8 +17736,9 @@ msgstr "Xử lý đường bao Z"
 msgid "Special mode"
 msgstr "Chế độ đặc biệt"
 
+# AI Translated
 msgid "Output options"
-msgstr ""
+msgstr "Tùy chọn đầu ra"
 
 msgid "G-code output"
 msgstr "Đầu ra G-code"
@@ -17587,8 +17771,9 @@ msgstr "Thường xuyên"
 msgid "Custom filament print order is unavailable while the plate contains mixed-color filaments."
 msgstr "Thứ tự in filament tùy chỉnh không khả dụng khi plate có filament pha trộn."
 
+# AI Translated
 msgid "Fuzzy Skin"
-msgstr ""
+msgstr "Fuzzy skin"
 
 #, c-format, boost-format
 msgid ""
@@ -17817,11 +18002,13 @@ msgstr "Máy in đã chọn không hỗ trợ điều khiển nhiệt độ bu�
 msgid "Set nonzero volumetric speed coefficients before enabling adaptive volumetric speed."
 msgstr "Đặt các hệ số tốc độ thể tích khác 0 trước khi bật tốc độ thể tích thích ứng."
 
+# AI Translated
 msgid "Select wipe tower Type 1 in the printer settings to use this setting."
-msgstr ""
+msgstr "Chọn wipe tower Loại 1 trong cài đặt máy in để dùng cài đặt này."
 
+# AI Translated
 msgid "Select wipe tower Type 1 on a printer whose extruder holds more than one nozzle to use this setting."
-msgstr ""
+msgstr "Chọn wipe tower Loại 1 trên máy in có extruder chứa nhiều hơn một đầu phun để dùng cài đặt này."
 
 # AI Translated
 msgid "Enable multitool ramming to edit this setting."
@@ -17998,8 +18185,9 @@ msgstr "Giới hạn chiều cao lớp"
 msgid "Z-Hop"
 msgstr "Z-Hop"
 
+# AI Translated
 msgid "Rarely used setting: switch to Expert mode to see it."
-msgstr ""
+msgstr "Cài đặt ít dùng: chuyển sang chế độ Chuyên gia để xem."
 
 # AI Translated
 msgid "Power loss recovery requires a Bambu Lab printer or the Marlin firmware G-code flavor."
@@ -18356,10 +18544,11 @@ msgctxt "Nozzle flow type"
 msgid "XHF"
 msgstr "XHF"
 
+# AI Translated
 #. TRN Printer settings extruder tab: the extruder's name, e.g. "Extruder 2", and its nozzle flow tag, e.g. "HF".
 #, c-format, boost-format
 msgid "%s: %s"
-msgstr ""
+msgstr "%s: %s"
 
 # AI Translated
 msgid "No modifications need to be copied."
@@ -18379,10 +18568,11 @@ msgstr "Sửa tham số của %s"
 msgid "Do you want to modify the following parameters of the %s to that of the %s?"
 msgstr "Bạn có muốn sửa các tham số sau của %s thành tham số của %s không?"
 
+# AI Translated
 #. TRN %1% is the extruder (or nozzle variant) the values are copied from, %2% the list of those they are copied to, as the switch names them, e.g. "T2 HF, T3 HF".
 #, boost-format
 msgid "Do you want to copy the following parameters of %1% to %2%?"
-msgstr ""
+msgstr "Bạn có muốn sao chép các tham số sau của %1% sang %2% không?"
 
 msgid "Click to reset current value and attach to the global value."
 msgstr "Nhấp để đặt lại giá trị hiện tại và đính kèm với giá trị toàn cục."
@@ -18530,14 +18720,17 @@ msgstr ""
 "\n"
 "Bạn có thể loại bỏ các giá trị preset bạn đã thay đổi, hoặc chọn chuyển các giá trị đã thay đổi sang dự án mới"
 
+# AI Translated
 msgid "Click the compare button to see the full value."
-msgstr ""
+msgstr "Nhấp nút so sánh để xem toàn bộ giá trị."
 
+# AI Translated
 msgid "Process settings"
-msgstr ""
+msgstr "Cài đặt quy trình"
 
+# AI Translated
 msgid "Compare the full values"
-msgstr ""
+msgstr "So sánh toàn bộ giá trị"
 
 msgid "Others"
 msgstr "Khác"
@@ -18929,122 +19122,159 @@ msgctxt "Printer vendor"
 msgid "Custom"
 msgstr "Tùy chỉnh"
 
+# AI Translated
 msgid "All brands"
-msgstr ""
+msgstr "Tất cả hãng"
 
+# AI Translated
 msgid "Is your printer modified?"
-msgstr ""
+msgstr "Máy in của bạn có được độ không?"
 
+# AI Translated
 msgid "For example another extruder, Klipper firmware, a levelling probe or another nozzle. APslicer then adapts the settings."
-msgstr ""
+msgstr "Ví dụ một extruder khác, firmware Klipper, đầu dò cân bàn hoặc đầu phun khác. APslicer sẽ điều chỉnh cài đặt theo."
 
+# AI Translated
 msgid "No, it is original"
-msgstr ""
+msgstr "Không, máy nguyên bản"
 
+# AI Translated
 msgid "Yes, it is modified"
-msgstr ""
+msgstr "Có, đã được độ"
 
+# AI Translated
 msgid "Direct drive: the motor sits on the print head. Bowden: the motor is on the frame and pushes the filament through a tube."
-msgstr ""
+msgstr "Direct Drive: động cơ nằm trên đầu in. Bowden: động cơ nằm trên khung và đẩy filament qua một ống."
 
+# AI Translated
 msgid "Original (unchanged)"
-msgstr ""
+msgstr "Nguyên bản (không đổi)"
 
 # AI Translated
 msgid "Firmware"
 msgstr "Firmware"
 
+# AI Translated
 msgid "The program inside the printer's board. Klipper also needs a small computer (Raspberry Pi, Sonic Pad…)."
-msgstr ""
+msgstr "Chương trình bên trong bo mạch của máy in. Klipper còn cần một máy tính nhỏ (Raspberry Pi, Sonic Pad…)."
 
+# AI Translated
 msgid "Levelling probe"
-msgstr ""
+msgstr "Đầu dò cân bàn"
 
+# AI Translated
 msgid "A probe (BLTouch, CR Touch…) measures the bed before each print."
-msgstr ""
+msgstr "Đầu dò (BLTouch, CR Touch…) đo bàn in trước mỗi lần in."
 
+# AI Translated
 msgid "Added"
-msgstr ""
+msgstr "Đã thêm"
 
+# AI Translated
 msgid "Layer heights follow the nozzle: from 25 to 75 percent of its diameter."
-msgstr ""
+msgstr "Chiều cao lớp theo đầu phun: từ 25 đến 75 phần trăm đường kính của nó."
 
+# AI Translated
 #. TRN %s are the step number and the number of steps
 #, c-format, boost-format
 msgid "Step %s of %s"
-msgstr ""
+msgstr "Bước %s/%s"
 
+# AI Translated
 msgid "Details or exact reference (optional, for \"Other\"):"
-msgstr ""
+msgstr "Chi tiết hoặc mã chính xác (tùy chọn, cho \"Khác\"):"
 
+# AI Translated
 msgid "Hotend (print head)"
-msgstr ""
+msgstr "Hotend (đầu in)"
 
+# AI Translated
 msgid "The part that melts the filament. A high-flow hotend can print faster; its limit is set in the filament settings."
-msgstr ""
+msgstr "Bộ phận làm nóng chảy filament. Hotend lưu lượng cao có thể in nhanh hơn; giới hạn của nó được đặt trong cài đặt filament."
 
+# AI Translated
 msgid "Standard (V6, MK8…)"
-msgstr ""
+msgstr "Tiêu chuẩn (V6, MK8…)"
 
+# AI Translated
 msgid "High flow (Volcano, CHT, Rapido…)"
-msgstr ""
+msgstr "Lưu lượng cao (Volcano, CHT, Rapido…)"
 
+# AI Translated
 msgid "Klipper start and end macros"
-msgstr ""
+msgstr "Macro bắt đầu và kết thúc của Klipper"
 
+# AI Translated
 msgid "Only for Klipper. Many profiles start with PRINT_START and end with PRINT_END. If your printer.cfg does not have these macros, the print cannot start: choose the universal start."
-msgstr ""
+msgstr "Chỉ dành cho Klipper. Nhiều hồ sơ bắt đầu bằng PRINT_START và kết thúc bằng PRINT_END. Nếu printer.cfg của bạn không có các macro này, bản in không thể bắt đầu: hãy chọn khởi động phổ quát."
 
+# AI Translated
 msgid "Do not change"
-msgstr ""
+msgstr "Không thay đổi"
 
+# AI Translated
 msgid "My printer.cfg has PRINT_START and PRINT_END"
-msgstr ""
+msgstr "printer.cfg của tôi có PRINT_START và PRINT_END"
 
+# AI Translated
 msgid "I don't know / no macros: universal start"
-msgstr ""
+msgstr "Không biết / không có macro: khởi động phổ quát"
 
+# AI Translated
 msgid "My macro has another name"
-msgstr ""
+msgstr "Macro của tôi có tên khác"
 
+# AI Translated
 msgid "Frame and motion"
-msgstr ""
+msgstr "Khung và chuyển động"
 
+# AI Translated
 msgid "For example linear rails, or a reinforced frame (Anet A8 to AM8, aluminium extrusions). Noted in the printer's notes; speeds are not raised automatically."
-msgstr ""
+msgstr "Ví dụ ray trượt tuyến tính, hoặc khung gia cố (Anet A8 lên AM8, nhôm định hình). Được ghi vào ghi chú của máy in; tốc độ không tự động tăng."
 
+# AI Translated
 msgid "Linear rails"
-msgstr ""
+msgstr "Ray trượt tuyến tính"
 
+# AI Translated
 msgid "Reinforced frame"
-msgstr ""
+msgstr "Khung gia cố"
 
+# AI Translated
 msgid "Linear rails and reinforced frame"
-msgstr ""
+msgstr "Ray trượt tuyến tính và khung gia cố"
 
+# AI Translated
 msgid "Added (BLTouch, CR Touch…)"
-msgstr ""
+msgstr "Đã thêm (BLTouch, CR Touch…)"
 
+# AI Translated
 msgid "Layer heights follow the nozzle: from 20 to 75 percent of its diameter."
-msgstr ""
+msgstr "Chiều cao lớp theo đầu phun: từ 20 đến 75 phần trăm đường kính của nó."
 
+# AI Translated
 msgid "Start and end G-code"
-msgstr ""
+msgstr "G-code bắt đầu và kết thúc"
 
+# AI Translated
 msgid "The commands sent before and after each print. If you changed them on your printer, or if the print does not start, choose the universal start: it works on every firmware, without macros."
-msgstr ""
+msgstr "Các lệnh gửi trước và sau mỗi lần in. Nếu bạn đã thay đổi chúng trên máy in, hoặc nếu bản in không bắt đầu, hãy chọn khởi động phổ quát: nó chạy trên mọi firmware, không cần macro."
 
+# AI Translated
 msgid "Universal start and end (no macro needed)"
-msgstr ""
+msgstr "Bắt đầu và kết thúc phổ quát (không cần macro)"
 
+# AI Translated
 msgid "My own: I will paste them in Printer settings > Machine G-code"
-msgstr ""
+msgstr "Của riêng tôi: tôi sẽ dán chúng vào Cài đặt máy in > G-code máy"
 
+# AI Translated
 msgid "Anything else?"
-msgstr ""
+msgstr "Còn gì khác không?"
 
+# AI Translated
 msgid "Optional: other modifications or exact part references. They are saved in the printer's notes."
-msgstr ""
+msgstr "Tùy chọn: các thay đổi khác hoặc mã linh kiện chính xác. Chúng được lưu trong ghi chú của máy in."
 
 # AI Translated
 msgid "Welcome to Orca Slicer"
@@ -20057,8 +20287,9 @@ msgstr "Prime tower quá gần vùng loại trừ, có thể có va chạm khi i
 msgid "Prime tower is too close to the clumping detection area. There may be collisions when printing."
 msgstr "Prime tower ở quá gần vùng phát hiện vón cục, có thể xảy ra va chạm khi in."
 
+# AI Translated
 msgid "The extruder printable areas share no common area, so the prime tower cannot be printed.\n"
-msgstr ""
+msgstr "Các vùng in được của extruder không có vùng chung nên không thể in prime tower.\n"
 
 # AI Translated
 msgid "Prime tower is partially outside the printable area, and it cannot be printed.\n"
@@ -20097,10 +20328,11 @@ msgstr "Prime tower chỉ được hỗ trợ nếu tất cả đối tượng c
 msgid "No extrusions under current settings."
 msgstr "Không có đùn dưới cài đặt hiện tại."
 
+# AI Translated
 #. TRN %1% is a comma-separated list of 1-based filament slots, %2% the configured tool count.
 #, boost-format
 msgid "The print uses filament slots past the configured tool count (used: %1%; configured: %2%). The generated G-code may use a tool the printer does not have."
-msgstr ""
+msgstr "Bản in dùng khe filament vượt quá số công cụ đã cấu hình (đã dùng: %1%; đã cấu hình: %2%). G-code tạo ra có thể dùng công cụ mà máy in không có."
 
 # AI Translated
 #. TRN %1% is the filament number as shown in the filament list, starting from 1.
@@ -20183,9 +20415,10 @@ msgstr "Tháp xả băng chuyền đã được bật nhưng dự án không có
 msgid "The project contains multiple managed belt purge towers. Reload the plate or toggle the belt purge tower off and on to regenerate it."
 msgstr "Dự án chứa nhiều tháp xả băng chuyền được quản lý. Hãy tải lại plate hoặc tắt rồi bật lại tháp xả băng chuyền để tạo lại nó."
 
+# AI Translated
 #. TRN "Precise Z height" is a print setting, "prime tower" the tower that purges the nozzle between filaments.
 msgid "Precise Z height is not applied: with the prime tower, objects of different heights that use variable layer height have to share their layers."
-msgstr ""
+msgstr "Chiều cao Z chính xác không được áp dụng: với prime tower, các vật thể cao khác nhau dùng chiều cao lớp biến đổi phải dùng chung các lớp."
 
 msgid "Enabling both precise Z height and the prime tower may cause slicing errors."
 msgstr "Bật cả chiều cao Z chính xác và tháp mồi có thể gây ra lỗi cắt lớp."
@@ -20203,10 +20436,11 @@ msgstr "Vui lòng chọn trình tự in \"Theo đối tượng\" để in nhiề
 msgid "Spiral vase mode needs no sparse infill, one wall loop and no top shell layers, but the object %1% uses other values, so it will not print as a continuous spiral."
 msgstr "Chế độ bình xoắn ốc yêu cầu không có infill thưa, một vòng wall và không có lớp vỏ trên, nhưng vật thể %1% dùng giá trị khác nên sẽ không được in thành đường xoắn ốc liên tục."
 
+# AI Translated
 #. TRN %1% is the object name.
 #, boost-format
 msgid "The sparse infill of the object %1% uses the Crossing strategy with more than 3 lines. Its walls overlap over a large area at every crossing, which can over-extrude there and make the nozzle scrape the infill. Use the Non-crossing strategy or fewer lines."
-msgstr ""
+msgstr "Infill thưa của vật thể %1% dùng chiến lược Giao nhau với hơn 3 đường. Các thành của nó chồng lên nhau trên diện rộng ở mỗi chỗ giao, có thể gây đùn quá mức ở đó và khiến đầu phun cào vào infill. Hãy dùng chiến lược Không giao nhau hoặc ít đường hơn."
 
 #, boost-format
 msgid "While the object %1% itself fits the build volume, it exceeds the maximum build volume height because of material shrinkage compensation."
@@ -20226,8 +20460,9 @@ msgstr "Đối tượng %1% vượt quá chiều cao thể tích xây dựng t�
 msgid "Variable layer height is not supported with Organic supports."
 msgstr "Chiều cao lớp thay đổi không được hỗ trợ với support hữu cơ."
 
+# AI Translated
 msgid "The brim filament cannot be a mixed filament."
-msgstr ""
+msgstr "Filament của brim không thể là filament pha trộn."
 
 # AI Translated
 msgid "The wipe tower filament cannot be a mixed filament."
@@ -20405,10 +20640,11 @@ msgstr "Đang xuất G-code"
 msgid "Generating G-code"
 msgstr "Đang tạo G-code"
 
+# AI Translated
 #. TRN %1% is the object name.
 #, boost-format
 msgid "The prime tower is printed at the height of a spiral vase height range of the object %1%. These layers will not print as a continuous spiral."
-msgstr ""
+msgstr "Prime tower được in ở độ cao của một phạm vi chiều cao bình xoắn ốc của vật thể %1%. Các lớp này sẽ không in thành một đường xoắn liên tục."
 
 # AI Translated
 #. TRN %1% is a file path.
@@ -20508,17 +20744,21 @@ msgstr "Kết cấu bàn in tùy chỉnh"
 msgid "Bed custom model"
 msgstr "Model bàn in tùy chỉnh"
 
+# AI Translated
 msgid "Printer asset plugins"
-msgstr ""
+msgstr "Plugin tài nguyên máy in"
 
+# AI Translated
 msgid "Resource printer asset plugins whose bed model or texture this printer uses."
-msgstr ""
+msgstr "Các plugin tài nguyên máy in mà máy in này dùng mô hình hoặc kết cấu bàn in của chúng."
 
+# AI Translated
 msgid "Printer plugins used"
-msgstr ""
+msgstr "Plugin máy in đã dùng"
 
+# AI Translated
 msgid "Plugin capabilities referenced by this printer preset, stored as name;uuid;capability."
-msgstr ""
+msgstr "Các khả năng plugin mà cài đặt sẵn máy in này tham chiếu, lưu dưới dạng name;uuid;capability."
 
 msgid "Elephant foot compensation"
 msgstr "Bù chân voi"
@@ -20761,8 +21001,9 @@ msgstr "Lớp thấm màu vẽ bề mặt dưới"
 msgid "The number of layers, including the bottom surface layer, that take the color painted on a bottom surface. Set to 0 to use the bottom shell layers. A value larger than the bottom shell also colors the sparse infill above the painted area."
 msgstr "Số lớp, bao gồm lớp bề mặt dưới, nhận màu đã vẽ trên bề mặt dưới. Đặt 0 để dùng các lớp vỏ dưới. Giá trị lớn hơn vỏ dưới cũng áp màu lên infill thưa phía trên vùng đã vẽ."
 
+# AI Translated
 msgid "When enabled on a height range modifier, this Z band is printed in spiral vase mode (single continuous wall, no infill or top solid layers). Use with wall loops = 1 and zero infill. Global Spiral vase in print settings overrides this. Unlike global Spiral vase, there are no solid bottom layers inside the band: spiral slicing starts on the first layer of the modifier. Place solid floors and walls in the print settings below the band; the slicer adds top solid layers on the last normal layer before the band."
-msgstr ""
+msgstr "Khi bật trên một modifier phạm vi chiều cao, dải Z này được in ở chế độ bình xoắn ốc (một thành liên tục duy nhất, không có infill hay lớp đặc trên). Dùng với vòng wall = 1 và infill bằng 0. Bình xoắn ốc toàn cục trong cài đặt in sẽ ghi đè tùy chọn này. Khác với bình xoắn ốc toàn cục, bên trong dải không có lớp đáy đặc: việc slice xoắn ốc bắt đầu ở lớp đầu tiên của modifier. Hãy tạo sàn và thành đặc bằng cài đặt in bên dưới dải; slicer sẽ thêm lớp đặc trên ở lớp bình thường cuối cùng trước dải."
 
 msgid "Smooth Spiral"
 msgstr "Xoắn ốc mịn"
@@ -21294,6 +21535,7 @@ msgstr "Bật tùy chọn này để giảm tốc khi in phần nhô. Tốc đ�
 msgid "Slow down for curled perimeters"
 msgstr "Giảm tốc cho chu vi cong"
 
+# AI Translated
 #, no-c-format, no-boost-format
 msgid ""
 "Enable this option to slow down printing in areas where perimeters may have curled upwards.\n"
@@ -21311,17 +21553,36 @@ msgid ""
 "Note: When this option is enabled, overhang perimeters are treated like overhangs, meaning the overhang speed is applied even if the overhanging perimeter is part of a bridge.\n"
 "For example, when the perimeters are 100% overhanging, with no wall supporting them from underneath, the 75-87% overhang speed will be applied, limited by the bridge speed."
 msgstr ""
+"Bật tùy chọn này để giảm tốc độ in ở những vùng mà chu vi có thể bị cong vênh lên.\n"
+"Ví dụ, sẽ giảm tốc thêm khi in phần nhô ở các góc nhọn như phía trước thân tàu Benchy, giúp giảm cong vênh tích tụ qua nhiều lớp.\n"
+"\n"
+"Nói chung nên bật tùy chọn này, trừ khi quạt làm mát của máy in đủ mạnh hoặc tốc độ in đủ chậm để chu vi không bị cong.\n"
+"Nếu in với tốc độ chu vi ngoài cao, tham số này có thể gây khuyết điểm trên thành khi giảm tốc, do chênh lệch tốc độ in lớn khiến extruder không theo kịp thay đổi lưu lượng được yêu cầu.\n"
+"Nguyên nhân gốc của các khuyết điểm này thường là do tinh chỉnh PA hơi lệch, nhất là khi kết hợp với thời gian làm mịn PA cao.\n"
+"\n"
+"Khuyến nghị khi bật tùy chọn này:\n"
+"1. Giảm thời gian làm mịn Pressure Advance xuống 0.015 - 0.02 để extruder phản ứng nhanh với thay đổi tốc độ.\n"
+"2. Tăng tốc độ in tối thiểu để hạn chế mức giảm tốc và giảm chênh lệch giữa đoạn nhanh và đoạn chậm.\n"
+"3. Nếu vẫn còn khuyết điểm, bật Làm mịn tốc độ đùn (ERS) để chuyển đổi lưu lượng mượt hơn.\n"
+"\n"
+"Lưu ý: Khi bật tùy chọn này, các chu vi nhô ra được xử lý như phần nhô, nghĩa là tốc độ phần nhô được áp dụng ngay cả khi chu vi nhô ra là một phần của cầu.\n"
+"Ví dụ, khi chu vi nhô ra 100% và không có thành nào đỡ bên dưới, tốc độ phần nhô 75-87% sẽ được áp dụng, giới hạn bởi tốc độ cầu."
 
+# AI Translated
 #, no-c-format, no-boost-format
 msgid ""
 "Speeds for walls that overhang the layer below, by how much of their line width overhangs. The speed blends from the wall speed at 10% to each speed in turn, and reaches each one at the top of its range.\n"
 "Above 87%, the last speed holds while \"Slow down for curled perimeters\" is on. Otherwise the speed blends into the external bridge speed at 100%.\n"
 "A percentage is taken of the outer wall speed for outer walls, and of the inner wall speed for inner walls. 0 keeps the wall speed at that point."
 msgstr ""
+"Tốc độ cho các thành nhô ra khỏi lớp bên dưới, theo mức độ nhô của bề rộng đường. Tốc độ chuyển dần từ tốc độ thành ở 10% sang lần lượt từng tốc độ, và đạt mỗi tốc độ ở đầu trên của khoảng tương ứng.\n"
+"Trên 87%, tốc độ cuối cùng được giữ khi \"Giảm tốc cho chu vi cong\" đang bật. Nếu không, tốc độ chuyển dần sang tốc độ cầu ngoài ở 100%.\n"
+"Phần trăm được tính theo tốc độ thành ngoài cho thành ngoài, và theo tốc độ thành trong cho thành trong. 0 giữ tốc độ thành tại điểm đó."
 
 msgid "mm/s or %"
 msgstr "mm/s hoặc %"
 
+# AI Translated
 msgid ""
 "Speed of the externally visible bridge extrusions.\n"
 "\n"
@@ -21329,12 +21590,21 @@ msgid ""
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and \"Max external volumetric speed\"."
 msgstr ""
+"Tốc độ của các đường đùn cầu nhìn thấy từ bên ngoài.\n"
+"\n"
+"Ngoài ra, nếu Giảm tốc cho chu vi cong bị tắt, đây sẽ là tốc độ in của các thành nhô được đỡ dưới 13%, dù chúng là một phần của cầu hay phần nhô.\n"
+"\n"
+"Tốc độ thực tế bị giới hạn bởi \"Tốc độ thể tích tối đa\" và \"Tốc độ thể tích ngoài tối đa\" của filament."
 
+# AI Translated
 msgid ""
 "Speed of internal bridges. If the value is expressed as a percentage, it will be calculated based on the bridge_speed. Default value is 150%.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Tốc độ của cầu bên trong. Nếu giá trị được nhập dưới dạng phần trăm, nó được tính dựa trên bridge_speed. Giá trị mặc định là 150%.\n"
+"\n"
+"Tốc độ thực tế bị giới hạn bởi \"Tốc độ thể tích tối đa\" của filament."
 
 msgid "This is the distance from the model to the outermost brim line."
 msgstr "Khoảng cách từ model đến đường brim ngoài cùng."
@@ -21435,10 +21705,13 @@ msgstr "Gộp brim"
 msgid "Combine multiple brims into one when they are close to each other. This can improve brim adhesion."
 msgstr "Gộp nhiều brim thành một khi chúng ở gần nhau. Điều này có thể cải thiện độ bám của brim."
 
+# AI Translated
 msgid ""
 "Filament to print the brim.\n"
 "\"Default\" prints it with the first filament that prints the object on the first layer."
 msgstr ""
+"Filament dùng để in brim.\n"
+"\"Mặc định\" in nó bằng filament đầu tiên in vật thể ở lớp đầu tiên."
 
 msgid "Only draw brim over the sharp edges of the model."
 msgstr "Chỉ vẽ brim trên các cạnh sắc của model."
@@ -21458,11 +21731,15 @@ msgstr ""
 msgid "Brim ear detection radius"
 msgstr "Bán kính phát hiện tai brim"
 
+# AI Translated
 msgid ""
 "The direction change at a corner is measured over a window of this length along the outline.\n"
 "The window grows while the outline keeps curving, so a rounded corner counts as one corner once its whole turn is seen.\n"
 "0 to measure the angle at every vertex without smoothing."
 msgstr ""
+"Thay đổi hướng tại một góc được đo trên một đoạn có độ dài này dọc theo đường viền.\n"
+"Đoạn đo dài ra khi đường viền tiếp tục cong, nên một góc bo tròn được tính là một góc khi thấy trọn vòng quay của nó.\n"
+"0 để đo góc tại mọi đỉnh mà không làm mượt."
 
 # AI Translated
 msgid "Brim ears outer only"
@@ -21899,20 +22176,28 @@ msgstr "Mẫu đường của infill đặc bên trong. nếu phát hiện infil
 msgid "Line width of outer wall. If expressed as a %, it will be computed over the nozzle diameter."
 msgstr "Độ rộng đường của thành ngoài. Nếu được biểu thị dưới dạng %, nó sẽ được tính trên đường kính đầu phun."
 
+# AI Translated
 msgid ""
 "This is the printing speed for the outer walls of parts. These are generally printed slower than inner walls for higher quality.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and \"Max external volumetric speed\"."
 msgstr ""
+"Đây là tốc độ in thành ngoài của các phần. Thường được in chậm hơn thành trong để có chất lượng cao hơn.\n"
+"\n"
+"Tốc độ thực tế bị giới hạn bởi \"Tốc độ thể tích tối đa\" và \"Tốc độ thể tích ngoài tối đa\" của filament."
 
 msgid "Small perimeters"
 msgstr "Chu vi nhỏ"
 
+# AI Translated
 msgid ""
 "This separate setting will affect the speed of perimeters having radius <= small_perimeter_threshold (usually holes). If expressed as percentage (for example: 80%) it will be calculated on the outer wall speed setting above.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and, on outer walls, \"Max external volumetric speed\"."
 msgstr ""
+"Cài đặt riêng này ảnh hưởng đến tốc độ của các chu vi có bán kính <= small_perimeter_threshold (thường là lỗ). Nếu nhập dưới dạng phần trăm (ví dụ: 80%), nó được tính theo cài đặt tốc độ thành ngoài ở trên.\n"
+"\n"
+"Tốc độ thực tế bị giới hạn bởi \"Tốc độ thể tích tối đa\" của filament và, ở thành ngoài, bởi \"Tốc độ thể tích ngoài tối đa\"."
 
 msgid "Small perimeters threshold"
 msgstr "Ngưỡng chu vi nhỏ"
@@ -21924,11 +22209,15 @@ msgstr "Điều này đặt ngưỡng cho độ dài chu vi nhỏ. Ngưỡng m�
 msgid "Small support perimeters"
 msgstr "Chu vi support nhỏ"
 
+# AI Translated
 msgid ""
 "Same as \"Small perimeters\", but for supports. This separate setting will affect the speed of support for areas <= `small_support_perimeter_threshold`. If expressed as a percentage (for example: 80%), it will be calculated on the support or support interface speed setting above.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Giống \"Chu vi nhỏ\", nhưng dành cho support. Cài đặt riêng này ảnh hưởng đến tốc độ support cho các vùng <= `small_support_perimeter_threshold`. Nếu nhập dưới dạng phần trăm (ví dụ: 80%), nó được tính theo cài đặt tốc độ support hoặc giao diện support ở trên.\n"
+"\n"
+"Tốc độ thực tế bị giới hạn bởi \"Tốc độ thể tích tối đa\" của filament."
 
 # AI Translated
 msgid "Small support perimeters threshold"
@@ -21938,81 +22227,114 @@ msgstr "Ngưỡng chu vi support nhỏ"
 msgid "This sets the threshold for small support perimeter length. The default threshold is 0mm."
 msgstr "Đặt ngưỡng cho độ dài chu vi support nhỏ. Ngưỡng mặc định là 0mm."
 
+# AI Translated
 msgid "Volumetric speeds"
-msgstr ""
+msgstr "Tốc độ thể tích"
 
+# AI Translated
 msgid ""
 "Set the speed of each feature as a volumetric flow (mm³/s) instead of a linear speed (mm/s). Each line is then printed at its feature's flow divided by the line's cross section, so lines of different width or height extrude the same flow. A volumetric speed expressed as a percentage is calculated on the filament's \"Max volumetric speed\", which still limits every speed, as \"Max external volumetric speed\" does for the visible features.\n"
 "\n"
 "Small perimeter, overhang, ironing and travel speeds keep their own settings, applied over the resulting speeds. Calibration prints ignore this option."
 msgstr ""
+"Đặt tốc độ của từng loại đường dưới dạng lưu lượng thể tích (mm³/s) thay vì tốc độ tuyến tính (mm/s). Mỗi đường khi đó được in với lưu lượng của loại đường chia cho tiết diện của đường, nên các đường có bề rộng hoặc chiều cao khác nhau đùn cùng một lưu lượng. Tốc độ thể tích nhập dưới dạng phần trăm được tính theo \"Tốc độ thể tích tối đa\" của filament, giá trị này vẫn giới hạn mọi tốc độ, giống như \"Tốc độ thể tích ngoài tối đa\" giới hạn các loại đường nhìn thấy được.\n"
+"\n"
+"Tốc độ chu vi nhỏ, phần nhô, ủi và di chuyển vẫn giữ cài đặt riêng, áp dụng lên các tốc độ thu được. Các bản in hiệu chỉnh bỏ qua tùy chọn này."
 
+# AI Translated
 msgid ""
 "Volumetric flow of this feature when volumetric speeds are enabled. If expressed as a percentage, it is calculated on the filament's \"Max volumetric speed\".\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Lưu lượng thể tích của loại đường này khi bật tốc độ thể tích. Nếu nhập dưới dạng phần trăm, nó được tính theo \"Tốc độ thể tích tối đa\" của filament.\n"
+"\n"
+"Tốc độ thực tế bị giới hạn bởi \"Tốc độ thể tích tối đa\" của filament."
 
+# AI Translated
 msgid ""
 "Volumetric flow of this feature when volumetric speeds are enabled. If expressed as a percentage, it is calculated on the filament's \"Max volumetric speed\".\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and, on outer walls, \"Max external volumetric speed\"."
 msgstr ""
+"Lưu lượng thể tích của loại đường này khi bật tốc độ thể tích. Nếu nhập dưới dạng phần trăm, nó được tính theo \"Tốc độ thể tích tối đa\" của filament.\n"
+"\n"
+"Tốc độ thực tế bị giới hạn bởi \"Tốc độ thể tích tối đa\" của filament và, ở thành ngoài, bởi \"Tốc độ thể tích ngoài tối đa\"."
 
+# AI Translated
 msgid ""
 "Volumetric flow of this feature when volumetric speeds are enabled. If expressed as a percentage, it is calculated on the filament's \"Max volumetric speed\".\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and \"Max external volumetric speed\"."
 msgstr ""
+"Lưu lượng thể tích của loại đường này khi bật tốc độ thể tích. Nếu nhập dưới dạng phần trăm, nó được tính theo \"Tốc độ thể tích tối đa\" của filament.\n"
+"\n"
+"Tốc độ thực tế bị giới hạn bởi \"Tốc độ thể tích tối đa\" và \"Tốc độ thể tích ngoài tối đa\" của filament."
 
+# AI Translated
 msgid ""
 "Volumetric flow of this feature when volumetric speeds are enabled. If expressed as a percentage, it is calculated on the filament's \"Max volumetric speed\".\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and, unless the surface is ironed, \"Max external volumetric speed\"."
 msgstr ""
+"Lưu lượng thể tích của loại đường này khi bật tốc độ thể tích. Nếu nhập dưới dạng phần trăm, nó được tính theo \"Tốc độ thể tích tối đa\" của filament.\n"
+"\n"
+"Tốc độ thực tế bị giới hạn bởi \"Tốc độ thể tích tối đa\" của filament và, trừ khi bề mặt được ủi, bởi \"Tốc độ thể tích ngoài tối đa\"."
 
+# AI Translated
 msgid "First layer volumetric speed"
-msgstr ""
+msgstr "Tốc độ thể tích lớp đầu"
 
+# AI Translated
 msgid "mm³/s or %"
-msgstr ""
+msgstr "mm³/s hoặc %"
 
 msgid "First layer infill"
 msgstr "Infill lớp đầu tiên"
 
+# AI Translated
 msgid "First layer infill volumetric speed"
-msgstr ""
+msgstr "Tốc độ thể tích infill lớp đầu"
 
 # AI Translated
 msgid "Outer wall volumetric speed"
 msgstr "Tốc độ thể tích thành ngoài"
 
+# AI Translated
 msgid "Inner wall volumetric speed"
-msgstr ""
+msgstr "Tốc độ thể tích thành trong"
 
+# AI Translated
 msgid "Sparse infill volumetric speed"
-msgstr ""
+msgstr "Tốc độ thể tích infill thưa"
 
+# AI Translated
 msgid "Internal solid infill volumetric speed"
-msgstr ""
+msgstr "Tốc độ thể tích infill đặc bên trong"
 
+# AI Translated
 msgid "Top surface volumetric speed"
-msgstr ""
+msgstr "Tốc độ thể tích bề mặt trên"
 
+# AI Translated
 msgid "Gap infill volumetric speed"
-msgstr ""
+msgstr "Tốc độ thể tích lấp khe"
 
+# AI Translated
 msgid "Support volumetric speed"
-msgstr ""
+msgstr "Tốc độ thể tích support"
 
+# AI Translated
 msgid "Support interface volumetric speed"
-msgstr ""
+msgstr "Tốc độ thể tích giao diện support"
 
+# AI Translated
 msgid "External bridge volumetric speed"
-msgstr ""
+msgstr "Tốc độ thể tích cầu ngoài"
 
+# AI Translated
 msgid "Internal bridge volumetric speed"
-msgstr ""
+msgstr "Tốc độ thể tích cầu trong"
 
 msgid "Walls printing order"
 msgstr "Thứ tự in thành"
@@ -22361,14 +22683,19 @@ msgstr "Tốc độ thể tích khi xả filament. Giá trị 0 nghĩa là dùng
 msgid "This setting is the volume of filament that can be melted and extruded per second. Printing speed is limited by max volumetric speed, in case of too high and unreasonable speed setting. This value cannot be zero."
 msgstr "Cài đặt này biểu thị bao nhiêu thể tích filament có thể được nóng chảy và đùn mỗi giây. Tốc độ in bị giới hạn bởi tốc độ thể tích tối đa, trong trường hợp cài đặt tốc độ quá cao và không hợp lý. Không thể bằng không."
 
+# AI Translated
 msgid "Max external volumetric speed"
-msgstr ""
+msgstr "Tốc độ thể tích ngoài tối đa"
 
+# AI Translated
 msgid ""
 "Lower volumetric speed limit for the visible external features: outer walls, external bridges and overhang walls, and top surfaces that are not ironed. It applies on top of the max volumetric speed. 0 means no extra limit.\n"
 "\n"
 "Set it to the highest flow at which this material still prints glossy, to keep the surface finish while the rest of the print runs at the max volumetric speed."
 msgstr ""
+"Giới hạn tốc độ thể tích thấp hơn cho các loại đường bên ngoài nhìn thấy được: thành ngoài, cầu ngoài và thành nhô, và bề mặt trên không được ủi. Nó áp dụng thêm trên tốc độ thể tích tối đa. 0 nghĩa là không có giới hạn thêm.\n"
+"\n"
+"Đặt nó bằng lưu lượng cao nhất mà vật liệu này vẫn in ra bóng, để giữ chất lượng bề mặt trong khi phần còn lại của bản in chạy ở tốc độ thể tích tối đa."
 
 msgid "Filament load time"
 msgstr "Thời gian nạp filament"
@@ -22727,11 +23054,13 @@ msgstr "Giá filament. Chỉ cho thống kê."
 msgid "money/kg"
 msgstr "tiền/kg"
 
+# AI Translated
 msgid "Filament left on spool"
-msgstr ""
+msgstr "Filament còn trên cuộn"
 
+# AI Translated
 msgid "Weight of filament still on the spool. After slicing, APslicer warns you if the print needs more. 0 = unknown."
-msgstr ""
+msgstr "Khối lượng filament còn lại trên cuộn. Sau khi slice, APslicer sẽ cảnh báo nếu bản in cần nhiều hơn. 0 = không rõ."
 
 msgid "Vendor of filament. For show only."
 msgstr "Nhà cung cấp filament. Chỉ để hiển thị."
@@ -22806,21 +23135,29 @@ msgstr "Lấp nhiều đường"
 msgid "Using multiple lines for the infill pattern, if supported by infill pattern."
 msgstr "Sử dụng nhiều đường cho mẫu infill, nếu được hỗ trợ bởi mẫu infill."
 
+# AI Translated
 msgid "Sparse infill strategy"
-msgstr ""
+msgstr "Chiến lược infill thưa"
 
+# AI Translated
 msgid ""
 "How the lines of the Grid, Triangles, Tri-hexagon, Cubic, Quarter Cubic, Adaptive Cubic and Support Cubic patterns meet.\n"
 " - Default: crossing with a single line, non-crossing with multiline infill.\n"
 " - Crossing: the lines run straight across each other. With multiline infill, the lines of two walls overlap where they cross.\n"
 " - Non-crossing: the lines turn back where they meet instead of crossing, so the walls touch without overlapping."
 msgstr ""
+"Cách các đường của mẫu Lưới, Tam giác, Lục giác ba, Khối lập phương, Tứ khối, Khối lập phương thích ứng và Support khối gặp nhau.\n"
+" - Mặc định: giao nhau với một đường đơn, không giao nhau với lấp nhiều đường.\n"
+" - Giao nhau: các đường chạy thẳng cắt qua nhau. Với lấp nhiều đường, các đường của hai thành chồng lên nhau ở chỗ giao.\n"
+" - Không giao nhau: các đường quay lại tại chỗ gặp nhau thay vì cắt qua, nên các thành chạm nhau mà không chồng lên."
 
+# AI Translated
 msgid "Crossing"
-msgstr ""
+msgstr "Giao nhau"
 
+# AI Translated
 msgid "Non-crossing"
-msgstr ""
+msgstr "Không giao nhau"
 
 # AI Translated
 msgid "Adaptive density (experimental)"
@@ -23063,17 +23400,25 @@ msgstr "Chiều cao lớp đầu tiên"
 msgid "Height of the first layer. Making the first layer height thicker can improve build plate adhesion."
 msgstr "Chiều cao của lớp đầu tiên. Làm cho chiều cao lớp đầu tiên dày một chút có thể cải thiện độ bám dính bàn in."
 
+# AI Translated
 msgid ""
 "This is the speed for the walls and brim of the first layer.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and, on outer walls, \"Max external volumetric speed\"."
 msgstr ""
+"Đây là tốc độ cho thành và brim của lớp đầu tiên.\n"
+"\n"
+"Tốc độ thực tế bị giới hạn bởi \"Tốc độ thể tích tối đa\" của filament và, ở thành ngoài, bởi \"Tốc độ thể tích ngoài tối đa\"."
 
+# AI Translated
 msgid ""
 "This is the speed for the first layer except for walls and brim, such as infill, gap fill and support.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Đây là tốc độ cho lớp đầu tiên ngoại trừ thành và brim, chẳng hạn infill, lấp khe và support.\n"
+"\n"
+"Tốc độ thực tế bị giới hạn bởi \"Tốc độ thể tích tối đa\" của filament."
 
 msgid "First layer travel speed"
 msgstr "Tốc độ di chuyển lớp đầu tiên"
@@ -23358,11 +23703,15 @@ msgstr "Lớp và chu vi"
 msgid "Don't print gap fill with a length is smaller than the threshold specified (in mm). This setting applies to top, bottom and solid infill and, if using the classic perimeter generator, to wall gap fill."
 msgstr "Không in lấp khe có độ dài nhỏ hơn ngưỡng được chỉ định (tính bằng mm). Cài đặt này áp dụng cho infill đặc trên, dưới và, nếu sử dụng trình tạo chu vi cổ điển, cho lấp khe thành."
 
+# AI Translated
 msgid ""
 "This is the speed for gap infill. Gaps usually have irregular line width and should be printed more slowly.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Đây là tốc độ lấp khe. Khe thường có bề rộng đường không đều và nên được in chậm hơn.\n"
+"\n"
+"Tốc độ thực tế bị giới hạn bởi \"Tốc độ thể tích tối đa\" của filament."
 
 msgid "Precise Z height"
 msgstr "Chiều cao Z chính xác"
@@ -23897,11 +24246,15 @@ msgstr "Chồng lấp infill đặc/thành trên/dưới"
 msgid "Top solid infill area is enlarged slightly to overlap with wall for better bonding and to minimize the appearance of pinholes where the top infill meets the walls. A value of 25-30% is a good starting point, minimizing the appearance of pinholes. The percentage value is relative to the inner wall line width."
 msgstr "Vùng infill đặc trên được mở rộng một chút để chồng lấp với thành để liên kết tốt hơn và giảm thiểu sự xuất hiện của lỗ kim nơi infill trên gặp thành. Giá trị 25-30% là điểm khởi đầu tốt, giảm thiểu sự xuất hiện của lỗ kim. Giá trị phần trăm tương đối với độ rộng đường của thành trong."
 
+# AI Translated
 msgid ""
 "This is the speed for internal sparse infill.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Đây là tốc độ cho infill thưa bên trong.\n"
+"\n"
+"Tốc độ thực tế bị giới hạn bởi \"Tốc độ thể tích tối đa\" của filament."
 
 msgid "Inherits profile"
 msgstr "Kế thừa hồ sơ"
@@ -23998,11 +24351,15 @@ msgstr "Khoảng cách giữa các đường ủi."
 msgid "The distance to keep from the edges. A value of 0 sets this to half of the nozzle diameter."
 msgstr "Khoảng cách để giữ từ các cạnh. Giá trị 0 đặt điều này thành một nửa đường kính đầu phun."
 
+# AI Translated
 msgid ""
 "This is the print speed for ironing lines.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Đây là tốc độ in các đường ủi.\n"
+"\n"
+"Tốc độ thực tế bị giới hạn bởi \"Tốc độ thể tích tối đa\" của filament."
 
 # AI Translated
 msgid "Ironing angle offset"
@@ -24637,11 +24994,15 @@ msgstr ""
 msgid "Line width of inner wall. If expressed as a %, it will be computed over the nozzle diameter."
 msgstr "Độ rộng đường của thành trong. Nếu được biểu thị dưới dạng %, nó sẽ được tính trên đường kính đầu phun."
 
+# AI Translated
 msgid ""
 "This is the speed for inner walls.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Đây là tốc độ cho thành trong.\n"
+"\n"
+"Tốc độ thực tế bị giới hạn bởi \"Tốc độ thể tích tối đa\" của filament."
 
 msgid "This is the number of walls per layer."
 msgstr "Số lượng thành của mỗi lớp."
@@ -25126,14 +25487,19 @@ msgstr ""
 "\n"
 "Điều này hữu ích khi in với thứ tự in thành Ngoài/Trong hoặc Trong/Ngoài/Trong  vì trong các chế độ này có nhiều khả năng chu vi ngoài được in ngay sau động tác bỏ rút."
 
+# AI Translated
 msgid "Retract after outer wall"
-msgstr ""
+msgstr "Rút sau thành ngoài"
 
+# AI Translated
 msgid ""
 "Always retract when the nozzle leaves an outer wall, even if the travel is shorter than the travel distance threshold.\n"
 "\n"
 "Without a retraction, a very short travel, for example to gap infill inside a thin wall, can drag the end of the outer wall inward and leave a visible dent at the seam."
 msgstr ""
+"Luôn rút filament khi đầu phun rời thành ngoài, kể cả khi quãng di chuyển ngắn hơn ngưỡng khoảng cách di chuyển.\n"
+"\n"
+"Nếu không rút, một quãng di chuyển rất ngắn, ví dụ tới phần lấp khe bên trong thành mỏng, có thể kéo đầu cuối của thành ngoài vào trong và để lại vết lõm thấy rõ ở đường nối."
 
 msgid "Wipe speed"
 msgstr "Tốc độ lau"
@@ -25250,14 +25616,19 @@ msgstr ""
 msgid "Line width of internal solid infill. If expressed as a %, it will be computed over the nozzle diameter."
 msgstr "Độ rộng đường của infill đặc bên trong. Nếu được biểu thị dưới dạng %, nó sẽ được tính trên đường kính đầu phun."
 
+# AI Translated
 msgid ""
 "This is the speed for internal solid infill, not including the top or bottom surface.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Đây là tốc độ cho infill đặc bên trong, không bao gồm bề mặt trên hoặc dưới.\n"
+"\n"
+"Tốc độ thực tế bị giới hạn bởi \"Tốc độ thể tích tối đa\" của filament."
 
+# AI Translated
 msgid "This enables spiraling, which smooths out the Z moves of the outer contour and turns a solid model into a single walled print with solid bottom layers. The final generated model has no seam. Global Spiral vase overrides height-range spiral modifiers."
-msgstr ""
+msgstr "Bật chế độ xoắn ốc, làm mượt các chuyển động Z của đường viền ngoài và biến một mô hình đặc thành bản in một thành với các lớp đáy đặc. Mô hình tạo ra cuối cùng không có đường nối. Bình xoắn ốc toàn cục ghi đè các modifier xoắn ốc theo phạm vi chiều cao."
 
 msgid ""
 "If smooth or traditional mode is selected, a timelapse video will be generated for each print. After each layer is printed, a snapshot is taken with the chamber camera. All of these snapshots are composed into a timelapse video when printing completes.\n"
@@ -25355,11 +25726,13 @@ msgstr "Số công cụ mỗi giàn trục"
 msgid "Number of independent toolheads per gantry along X. 2 for IDEX-style."
 msgstr "Số đầu công cụ độc lập trên mỗi giàn trục theo trục X. 2 cho kiểu IDEX."
 
+# AI Translated
 msgid "Tool 1 Position"
-msgstr ""
+msgstr "Vị trí công cụ 1"
 
+# AI Translated
 msgid "Physical position on the bed where tool T1 is located. Determines how tool indices map to bed zones. For single-gantry setups (IDEX) only left/right matters; for dual-gantry setups (IQEX) all four corners are selectable (front = lower Y / near the operator, rear = higher Y / back of machine)."
-msgstr ""
+msgstr "Vị trí thực trên bàn in nơi đặt công cụ T1. Quyết định cách chỉ số công cụ ánh xạ vào các vùng của bàn in. Với cấu hình một giàn trục (IDEX) chỉ trái/phải có ý nghĩa; với cấu hình hai giàn trục (IQEX) có thể chọn cả bốn góc (trước = Y thấp / gần người vận hành, sau = Y cao / phía sau máy)."
 
 # AI Translated
 msgid "Nozzle Clearance X"
@@ -25746,11 +26119,15 @@ msgstr "Khoảng cách giao diện dưới"
 msgid "This is the spacing of bottom interface lines. 0 means solid interface."
 msgstr "Khoảng cách của các đường giao diện dưới. Giá trị 0 có nghĩa là giao diện đặc."
 
+# AI Translated
 msgid ""
 "This is the speed for support interfaces.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Đây là tốc độ cho giao diện support.\n"
+"\n"
+"Tốc độ thực tế bị giới hạn bởi \"Tốc độ thể tích tối đa\" của filament."
 
 msgid "Base pattern"
 msgstr "Mẫu đế"
@@ -25796,11 +26173,15 @@ msgstr "Mở rộng support thông thường"
 msgid "Expand (+) or shrink (-) the horizontal span of normal support."
 msgstr "Mở rộng (+) hoặc co lại (-) phạm vi ngang của support thông thường."
 
+# AI Translated
 msgid ""
 "This is the speed for support.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Đây là tốc độ cho support.\n"
+"\n"
+"Tốc độ thực tế bị giới hạn bởi \"Tốc độ thể tích tối đa\" của filament."
 
 msgid ""
 "Style and shape of the support.\n"
@@ -26172,11 +26553,15 @@ msgstr "G-code này được chèn khi vai trò đùn thay đổi đối với f
 msgid "Line width for top surfaces. If expressed as a %, it will be computed over the nozzle diameter."
 msgstr "Độ rộng đường cho bề mặt trên. Nếu được biểu thị dưới dạng %, nó sẽ được tính trên đường kính đầu phun."
 
+# AI Translated
 msgid ""
 "This is the speed for solid top surface infill.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and, unless the surface is ironed, \"Max external volumetric speed\"."
 msgstr ""
+"Đây là tốc độ cho infill bề mặt trên đặc.\n"
+"\n"
+"Tốc độ thực tế bị giới hạn bởi \"Tốc độ thể tích tối đa\" của filament và, trừ khi bề mặt được ủi, bởi \"Tốc độ thể tích ngoài tối đa\"."
 
 msgid "Top shell layers"
 msgstr "Lớp vỏ trên"
@@ -27024,44 +27409,57 @@ msgstr "Thư mục dữ liệu"
 msgid "Load and store settings at the given directory. This is useful for maintaining different profiles or including configurations from a network storage."
 msgstr "Nạp và lưu trữ cài đặt tại thư mục đã cho. Điều này hữu ích để duy trì các hồ sơ khác nhau hoặc bao gồm cấu hình từ bộ nhớ mạng."
 
+# AI Translated
 msgid "Start the MCP server for AI agents on 127.0.0.1 for this run, whatever the preference says."
-msgstr ""
+msgstr "Khởi động máy chủ MCP cho agent AI trên 127.0.0.1 trong lần chạy này, bất kể tùy chọn là gì."
 
+# AI Translated
 msgid "MCP server port"
-msgstr ""
+msgstr "Cổng máy chủ MCP"
 
+# AI Translated
 msgid "Start the MCP server for this run on this port, as --mcp does. 0 takes the port from the preference, or 13619."
-msgstr ""
+msgstr "Khởi động máy chủ MCP cho lần chạy này trên cổng này, như --mcp. 0 lấy cổng từ tùy chọn, hoặc 13619."
 
+# AI Translated
 msgid "MCP stdio bridge"
-msgstr ""
+msgstr "Cầu nối MCP stdio"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Act as an MCP server on standard input and output for clients that cannot use HTTP, forwarding to the running OrcaSlicer (started with --mcp when none answers)."
-msgstr "Act as an MCP server on standard input and output for clients that cannot use HTTP, forwarding to the running APslicer (started with --mcp when none answers)."
+msgstr "Hoạt động như một máy chủ MCP trên đầu vào và đầu ra chuẩn cho các client không dùng được HTTP, chuyển tiếp tới APslicer đang chạy (khởi động với --mcp khi không có bản nào phản hồi)."
 
+# AI Translated
 msgid "Run a replay or script"
-msgstr ""
+msgstr "Chạy bản phát lại hoặc script"
 
+# AI Translated
 msgid "Run a replay (.json) or a Python script (.py) once the GUI is ready, then exit: 0 when it passed or finished, 1 when a step failed or the script did not finish, 2 when the file is invalid or cannot be read."
-msgstr ""
+msgstr "Chạy một bản phát lại (.json) hoặc script Python (.py) khi GUI sẵn sàng, rồi thoát: 0 khi đạt hoặc hoàn tất, 1 khi một bước thất bại hoặc script không hoàn tất, 2 khi file không hợp lệ hoặc không đọc được."
 
+# AI Translated
 msgid "Unrestricted Python scripts"
-msgstr ""
+msgstr "Script Python không giới hạn"
 
+# AI Translated
 msgid "Let Python scripts bypass the permission checks for this run, whatever the preference says."
-msgstr ""
+msgstr "Cho phép script Python bỏ qua kiểm tra quyền trong lần chạy này, bất kể tùy chọn là gì."
 
+# AI Translated
 msgid "Design tab"
-msgstr ""
+msgstr "Thẻ Thiết kế"
 
+# AI Translated
 msgid "Show the Design tab and offer its commands for this run, whatever the CAD feature preference says."
-msgstr ""
+msgstr "Hiện thẻ Thiết kế và cung cấp các lệnh của nó trong lần chạy này, bất kể tùy chọn tính năng CAD là gì."
 
 msgid "Output directory"
 msgstr "Thư mục đầu ra"
 
+# AI Translated
 msgid "This is the output directory for exported files. With --run, it is where the run's files go: a replay's result.json and screenshots, and the files saved without a path."
-msgstr ""
+msgstr "Đây là thư mục đầu ra cho các file đã xuất. Với --run, đây là nơi chứa các file của lần chạy: result.json và ảnh chụp màn hình của bản phát lại, cùng các file được lưu không kèm đường dẫn."
 
 # AI Translated
 msgid "Export statistics"
@@ -28190,10 +28588,11 @@ msgstr ""
 "Giá trị có thể có:\n"
 "[\"Perimeter\", \"ExternalPerimeter\", \"OverhangPerimeter\", \"InternalInfill\", \"SolidInfill\", \"TopSolidInfill\", \"BottomSurface\", \"BridgeInfill\", \"GapFill\", \"Ironing\", \"Skirt\", \"Brim\", \"SupportMaterial\", \"SupportMaterialInterface\", \"SupportTransition\", \"WipeTower\", \"Mixed\"]"
 
+# AI Translated
 #. TRN %1% is the filament slot number, %2% the variant the printer requires, %3% the variant whose values are published.
 #, boost-format
 msgid "Slot %1%: the printer needs the \"%2%\" variant, which the filament does not define. Publishing the values printed with \"%3%\"."
-msgstr ""
+msgstr "Khe %1%: máy in cần biến thể \"%2%\", mà filament không định nghĩa. Đang xuất bản các giá trị in với \"%3%\"."
 
 msgid "Error in zip archive"
 msgstr "Lỗi trong file nén zip"
@@ -29233,13 +29632,15 @@ msgstr ""
 "Khi bật tùy chọn chia tỷ lệ (khuyến nghị), mô hình sẽ tự động thay đổi kích thước cho khớp với đường kính đầu phun hiện tại và một chiều cao lớp phù hợp, giúp bài kiểm tra vừa chính xác vừa dễ đọc.\n"
 "Chỉ tắt chia tỷ lệ nếu bạn muốn in mô hình tham chiếu đúng nguyên trạng."
 
+# AI Translated
 msgid "Filament: "
-msgstr ""
+msgstr "Filament: "
 
+# AI Translated
 #. TRN %1% is a filament preset name, %2% the number of the extruder that prints it.
 #, boost-format
 msgid "%1% (Extruder %2%)"
-msgstr ""
+msgstr "%1% (Extruder %2%)"
 
 msgid "PA Calibration"
 msgstr "Hiệu chỉnh PA"
@@ -29676,8 +30077,9 @@ msgstr "Timelapse"
 msgid "Enable IFS"
 msgstr "Bật IFS"
 
+# AI Translated
 msgid "Flow calibration"
-msgstr ""
+msgstr "Hiệu chỉnh lưu lượng"
 
 # AI Translated
 #, c-format, boost-format
@@ -30462,8 +30864,9 @@ msgstr "Không phát hiện phiên hợp lệ. Tiếp tục đăng nhập vào 3
 msgid "Success!"
 msgstr "Thành công!"
 
+# AI Translated
 msgid "Tip: a printer that has just been switched on can take up to a minute to answer. Wait a little and test again. The computer and the printer must be on the same network (box or router); one can be on a cable and the other on Wi-Fi."
-msgstr ""
+msgstr "Mẹo: máy in vừa bật có thể mất tới một phút mới phản hồi. Hãy chờ một chút rồi thử lại. Máy tính và máy in phải ở cùng một mạng (modem hoặc router); một thiết bị có thể dùng cáp và thiết bị kia dùng Wi-Fi."
 
 # AI Translated
 msgid "Generate API Key"
@@ -30480,17 +30883,21 @@ msgstr "Đã tạo khóa API."
 msgid "Are you sure to log out?"
 msgstr "Bạn có chắc chắn đăng xuất không?"
 
+# AI Translated
 msgid "Wi-Fi IP address"
-msgstr ""
+msgstr "Địa chỉ IP Wi-Fi"
 
+# AI Translated
 msgid "Cable (RJ45) IP address"
-msgstr ""
+msgstr "Địa chỉ IP cáp (RJ45)"
 
+# AI Translated
 msgid "Optional. The address of the printer on its network cable (RJ45). APslicer uses the Wi-Fi address or the cable address, whichever answers, and switches by itself if one stops answering."
-msgstr ""
+msgstr "Tùy chọn. Địa chỉ của máy in trên cáp mạng (RJ45). APslicer dùng địa chỉ Wi-Fi hoặc địa chỉ cáp, cái nào phản hồi thì dùng, và tự chuyển nếu một cái ngừng phản hồi."
 
+# AI Translated
 msgid "Enter the cable (RJ45) IP address first."
-msgstr ""
+msgstr "Hãy nhập địa chỉ IP cáp (RJ45) trước."
 
 msgid "View print host webui in Device tab"
 msgstr "Xem webui máy chủ in trong tab Thiết bị"
@@ -33836,11 +34243,12 @@ msgstr "Phác thảo trống — không có gì được áp dụng"
 msgid "Sketch updated"
 msgstr "Đã cập nhật phác thảo"
 
+# AI Translated
 #. TRN Design tab status after Confirm on a sketch re-opened for editing. %1% is why the model could
 #. not be rebuilt with the edited sketch, such as a fillet that no longer fits.
 #, boost-format
 msgid "The sketch could not be replaced: %1%"
-msgstr ""
+msgstr "Không thể thay thế phác thảo: %1%"
 
 # AI Translated
 #, c-format
@@ -33973,10 +34381,11 @@ msgstr[0] "%d bậc tự do"
 msgid "Sketch %d"
 msgstr "Phác thảo %d"
 
+# AI Translated
 #. TRN %1% is the name of the sketch being edited, as its Feature tree row shows it.
 #, boost-format
 msgid "Editing: %1%   ·   N = look normal to the plane   ·   Confirm or Cancel in the toolbar"
-msgstr ""
+msgstr "Đang sửa: %1%   ·   N = nhìn vuông góc với mặt phẳng   ·   Xác nhận hoặc Hủy trên thanh công cụ"
 
 # AI Translated
 #, c-format, boost-format
@@ -34659,8 +35068,9 @@ msgstr "Kéo một góc để co giãn, kéo tâm để di chuyển  ·  Enter h
 msgid "  ·  Esc goes back to Select"
 msgstr "  ·  Esc để quay lại Chọn"
 
+# AI Translated
 msgid "  ·  click a constraint badge to select it"
-msgstr ""
+msgstr "  ·  nhấp vào huy hiệu ràng buộc để chọn nó"
 
 # AI Translated
 #, c-format, boost-format
@@ -35102,10 +35512,11 @@ msgstr "Ràng buộc"
 msgid "Constraints (%d)"
 msgstr "Ràng buộc (%d)"
 
+# AI Translated
 #. TRN Design tab status line. %1% names the selected sketch constraint, e.g. "Horizontal E0·P0 — E0·P1".
 #, boost-format
 msgid "%1% selected — Delete removes it"
-msgstr ""
+msgstr "Đã chọn %1% — Delete để xóa"
 
 # AI Translated
 msgid "Constraint deleted"
@@ -35914,8 +36325,9 @@ msgstr "Đổi tên…"
 msgid "Select a feature, or a body, to rename it"
 msgstr "Hãy chọn một đặc trưng hoặc một khối để đổi tên"
 
+# AI Translated
 msgid "Give the selected feature, or the selected body, a name you will recognise in its list"
-msgstr ""
+msgstr "Đặt cho đặc trưng hoặc khối đã chọn một cái tên bạn sẽ nhận ra trong danh sách"
 
 # AI Translated
 msgctxt "Design"
@@ -36262,145 +36674,180 @@ msgstr "Góc / khoảng cách…"
 msgid "Type the angle between two lines, or the distance between the two picks"
 msgstr "Nhập góc giữa hai đường thẳng, hoặc khoảng cách giữa hai đối tượng đã chọn"
 
+# AI Translated
 msgctxt "Design"
 msgid "Describe design"
-msgstr ""
+msgstr "Mô tả thiết kế"
 
+# AI Translated
 msgctxt "Design"
 msgid "Feature describe"
-msgstr ""
+msgstr "Mô tả đặc trưng"
 
+# AI Translated
 msgctxt "Design"
 msgid "Body describe"
-msgstr ""
+msgstr "Mô tả khối"
 
+# AI Translated
 msgctxt "Design"
 msgid "Body section"
-msgstr ""
+msgstr "Mặt cắt khối"
 
+# AI Translated
 msgctxt "Design"
 msgid "Body compare"
-msgstr ""
+msgstr "So sánh khối"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch describe"
-msgstr ""
+msgstr "Mô tả phác thảo"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch validate"
-msgstr ""
+msgstr "Kiểm tra phác thảo"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch list constraints"
-msgstr ""
+msgstr "Liệt kê ràng buộc phác thảo"
 
+# AI Translated
 msgctxt "Design"
 msgid "Import step"
-msgstr ""
+msgstr "Nhập STEP"
 
+# AI Translated
 msgctxt "Design"
 msgid "Import mesh"
-msgstr ""
+msgstr "Nhập lưới"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch blend curve"
-msgstr ""
+msgstr "Đường cong nối trong phác thảo"
 
+# AI Translated
 msgctxt "Design"
 msgid "Set variable"
-msgstr ""
+msgstr "Đặt biến"
 
+# AI Translated
 msgctxt "Design"
 msgid "Feature set expression"
-msgstr ""
+msgstr "Đặt biểu thức đặc trưng"
 
+# AI Translated
 msgctxt "Design"
 msgid "Feature move"
-msgstr ""
+msgstr "Di chuyển đặc trưng"
 
+# AI Translated
 msgctxt "Design"
 msgid "Feature suppress"
-msgstr ""
+msgstr "Tạm ẩn đặc trưng"
 
+# AI Translated
 msgctxt "Design"
 msgid "Feature rename"
-msgstr ""
+msgstr "Đổi tên đặc trưng"
 
+# AI Translated
 msgctxt "Design"
 msgid "Body set"
-msgstr ""
+msgstr "Đặt khối"
 
+# AI Translated
 msgctxt "Design"
 msgid "Commit to plate"
-msgstr ""
+msgstr "Đưa lên plate"
 
+# AI Translated
 msgctxt "Design"
 msgid "New design"
-msgstr ""
+msgstr "Thiết kế mới"
 
+# AI Translated
 msgctxt "Design"
 msgid "Export step"
-msgstr ""
+msgstr "Xuất STEP"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch finish"
-msgstr ""
+msgstr "Hoàn tất phác thảo"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch cancel"
-msgstr ""
+msgstr "Hủy phác thảo"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch edit"
-msgstr ""
+msgstr "Sửa phác thảo"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch draw"
-msgstr ""
+msgstr "Vẽ phác thảo"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch select"
-msgstr ""
+msgstr "Chọn trong phác thảo"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch repair"
-msgstr ""
+msgstr "Sửa lỗi phác thảo"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch set value"
-msgstr ""
+msgstr "Đặt giá trị phác thảo"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch transform"
-msgstr ""
+msgstr "Biến đổi phác thảo"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch pattern"
-msgstr ""
+msgstr "Mảng trong phác thảo"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch delete constraint"
-msgstr ""
+msgstr "Xóa ràng buộc phác thảo"
 
+# AI Translated
 msgctxt "Design"
 msgid "Align types"
-msgstr ""
+msgstr "Căn chỉnh loại"
 
+# AI Translated
 msgctxt "Design"
 msgid "Select geometry"
-msgstr ""
+msgstr "Chọn hình học"
 
+# AI Translated
 msgctxt "Design"
 msgid "Confirm tool"
-msgstr ""
+msgstr "Xác nhận công cụ"
 
+# AI Translated
 msgctxt "Design"
 msgid "Cancel tool"
-msgstr ""
+msgstr "Hủy công cụ"
 
+# AI Translated
 msgctxt "Design"
 msgid "Place body"
-msgstr ""
+msgstr "Đặt khối"
 
 # AI Translated
 msgid "Type the text to insert"
@@ -36839,8 +37286,9 @@ msgstr "cần một mặt trụ ở cả hai đầu — đầu nối %1% nằm t
 msgid "needs a cylindrical face at both ends — connector %1% is on a curved face"
 msgstr "cần một mặt trụ ở cả hai đầu — đầu nối %1% nằm trên mặt cong"
 
+# AI Translated
 msgid "A picked face or edge is no longer on the model — pick it again"
-msgstr ""
+msgstr "Mặt hoặc cạnh đã chọn không còn trên mô hình — hãy chọn lại"
 
 # AI Translated
 msgid "An angled plane needs an edge to tilt about — pick Edge A"
@@ -37534,8 +37982,9 @@ msgstr "Đề xuất cho chế độ tiêu chuẩn"
 msgid "Target Color"
 msgstr "Màu mục tiêu"
 
+# AI Translated
 msgid "Matching Color"
-msgstr ""
+msgstr "Màu tương ứng"
 
 # AI Translated
 msgid "Select Color Decomposition"
@@ -37658,12 +38107,14 @@ msgstr "Điểm kết thúc chuyển màu"
 msgid "Gradient color"
 msgstr "Màu chuyển màu"
 
+# AI Translated
 #. TRN: Co-extruded filament has two or more solid colors side by side along its length (e.g. dual color silk).
 msgid "Add co-extruded color"
-msgstr ""
+msgstr "Thêm màu đồng đùn"
 
+# AI Translated
 msgid "Co-extruded color"
-msgstr ""
+msgstr "Màu đồng đùn"
 
 # AI Translated
 msgid "Add color"
@@ -40932,15 +41383,17 @@ msgstr "Nhấn để chỉnh sửa tỷ lệ"
 msgid "Effect Preview"
 msgstr "Xem trước hiệu ứng"
 
+# AI Translated
 msgid "Mixed Materials"
-msgstr ""
+msgstr "Vật liệu pha trộn"
 
 # AI Translated
 msgid "Remove the third material"
 msgstr "Xóa vật liệu thứ ba"
 
+# AI Translated
 msgid "Add material"
-msgstr ""
+msgstr "Thêm vật liệu"
 
 # AI Translated
 msgid "Gradient Effect"
@@ -40950,8 +41403,9 @@ msgstr "Hiệu ứng gradient"
 msgid "Enable per-part gradient effect"
 msgstr "Bật hiệu ứng gradient theo từng phần"
 
+# AI Translated
 msgid "Recommendations"
-msgstr ""
+msgstr "Gợi ý"
 
 # AI Translated
 msgid "-- Select --"
@@ -41447,44 +41901,56 @@ msgctxt "Permission category"
 msgid "Events"
 msgstr "Sự kiện"
 
+# AI Translated
 msgid "Enter an absolute path on this computer. Add /* at the end to include the folder and everything below it; no other wildcard is accepted. A read/write grant can create files through open(), but does not cover create or delete events such as os.mkdir and os.remove."
-msgstr ""
+msgstr "Nhập một đường dẫn tuyệt đối trên máy tính này. Thêm /* ở cuối để bao gồm thư mục và mọi thứ bên dưới; không chấp nhận ký tự đại diện nào khác. Quyền đọc/ghi có thể tạo file qua open(), nhưng không bao gồm các sự kiện tạo hoặc xóa như os.mkdir và os.remove."
 
+# AI Translated
 msgctxt "Permission access"
 msgid "Create"
-msgstr ""
+msgstr "Tạo"
 
+# AI Translated
 msgctxt "Permission access"
 msgid "Delete"
-msgstr ""
+msgstr "Xóa"
 
+# AI Translated
 msgid "File system: Create"
-msgstr ""
+msgstr "Hệ thống file: Tạo"
 
+# AI Translated
 msgid "File system: Delete"
-msgstr ""
+msgstr "Hệ thống file: Xóa"
 
+# AI Translated
 msgid "Choose none, selected folders, or all folders. Enter an absolute folder path to allow operations directly inside it, or add /* to include all nested folders. No other wildcard is accepted. Delete access allows deleting files and folders inside the granted scope; deleting the granted folder itself requires access to its parent. Some folders are allowed automatically, while protected paths remain blocked. Other operations may require approval. A background operation needing approval is denied first; after approval, a retry may succeed."
-msgstr ""
+msgstr "Chọn không, thư mục đã chọn, hoặc tất cả thư mục. Nhập đường dẫn tuyệt đối của một thư mục để cho phép thao tác ngay bên trong nó, hoặc thêm /* để bao gồm mọi thư mục con. Không chấp nhận ký tự đại diện nào khác. Quyền xóa cho phép xóa file và thư mục trong phạm vi được cấp; muốn xóa chính thư mục được cấp thì cần quyền trên thư mục cha của nó. Một số thư mục được cho phép tự động, còn các đường dẫn được bảo vệ vẫn bị chặn. Các thao tác khác có thể cần phê duyệt. Một thao tác nền cần phê duyệt sẽ bị từ chối trước; sau khi phê duyệt, thử lại có thể thành công."
 
+# AI Translated
 msgctxt "Permission access"
 msgid "None"
-msgstr ""
+msgstr "Không"
 
+# AI Translated
 msgid "Selected folders"
-msgstr ""
+msgstr "Thư mục đã chọn"
 
+# AI Translated
 msgid "All folders"
-msgstr ""
+msgstr "Tất cả thư mục"
 
+# AI Translated
 msgid "Absolute folder path"
-msgstr ""
+msgstr "Đường dẫn thư mục tuyệt đối"
 
+# AI Translated
 msgid "Add a folder to save selected-folder access. No selected folders are saved until you add one."
-msgstr ""
+msgstr "Thêm một thư mục để lưu quyền truy cập thư mục đã chọn. Chưa có thư mục nào được lưu cho đến khi bạn thêm một thư mục."
 
+# AI Translated
 msgid "The wildcard is ignored when combined with folder paths. Remove it or choose all folders."
-msgstr ""
+msgstr "Ký tự đại diện bị bỏ qua khi dùng cùng đường dẫn thư mục. Hãy xóa nó hoặc chọn tất cả thư mục."
 
 # AI Translated
 msgid "C:\\path\\to\\directory\\*"
@@ -41498,22 +41964,28 @@ msgstr "/path/to/directory/*"
 msgid "Enter a full http:// or https:// URL; only its scheme and host are saved, so the grant covers every port, path, and query on that host. A network socket grant also accepts a bare host name or IP address, with or without a port, and covers every port on that host. Other schemes are not accepted. Grants in either list are checked for HTTP and socket access."
 msgstr "Hãy nhập URL http:// hoặc https:// đầy đủ; chỉ giao thức và máy chủ của URL được lưu, nên quyền được cấp áp dụng cho mọi cổng, đường dẫn và truy vấn trên máy chủ đó. Quyền socket mạng cũng chấp nhận tên máy chủ hoặc địa chỉ IP đơn thuần, có hoặc không có cổng, và áp dụng cho mọi cổng trên máy chủ đó. Không chấp nhận giao thức khác. Quyền được cấp trong cả hai danh sách đều được kiểm tra cho truy cập HTTP và socket."
 
+# AI Translated
 msgid "Executable grants cover all arguments. CommandLine: entries cover only the exact command line."
-msgstr ""
+msgstr "Quyền cho file thực thi bao gồm mọi đối số. Các mục CommandLine: chỉ bao gồm đúng dòng lệnh đó."
 
+# AI Translated
 msgid "Executable or command name"
-msgstr ""
+msgstr "Tên file thực thi hoặc lệnh"
 
 # AI Translated
 msgid "Allow this plugin to create threads."
 msgstr "Cho phép plugin này tạo luồng."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #. TRN The name of a plugin permission: calling OrcaSlicer's tools, the commands AI agents call (MCP tools).
 msgid "OrcaSlicer tools"
-msgstr "APslicer tools"
+msgstr "Công cụ APslicer"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Allow this plugin to call OrcaSlicer's tools, as AI agents do: change your project, presets and files, run post-processing scripts, and answer dialogs, permission requests included."
-msgstr "Allow this plugin to call APslicer's tools, as AI agents do: change your project, presets and files, run post-processing scripts, and answer dialogs, permission requests included."
+msgstr "Cho phép plugin này gọi các công cụ của APslicer như agent AI: thay đổi dự án, cài đặt sẵn và file của bạn, chạy script hậu xử lý và trả lời hộp thoại, kể cả yêu cầu cấp quyền."
 
 # AI Translated
 msgid "Enter a category and event separated by a colon, such as Socket:socket.__new__."
@@ -41623,20 +42095,23 @@ msgstr "Thêm"
 msgid "Add value to %s"
 msgstr "Thêm giá trị vào %s"
 
+# AI Translated
 #. TRN %s is the original permission value that was removed outside this dialog.
 #, c-format, boost-format
 msgid "The original value is no longer granted: %s. Add the edited value or discard it."
-msgstr ""
+msgstr "Giá trị ban đầu không còn được cấp quyền: %s. Hãy thêm giá trị đã sửa hoặc hủy nó."
 
+# AI Translated
 #. TRN %s is the original permission value before the user's unsaved edit.
 #, c-format, boost-format
 msgid "Unsaved edit of: %s"
-msgstr ""
+msgstr "Chỉnh sửa chưa lưu của: %s"
 
+# AI Translated
 #. TRN %s is the original permission value whose unsaved edit will be discarded.
 #, c-format, boost-format
 msgid "Discard edit of %s"
-msgstr ""
+msgstr "Hủy chỉnh sửa của %s"
 
 # AI Translated
 msgctxt "Permission value"
@@ -41757,6 +42232,8 @@ msgstr "Thiếu plugin"
 msgid "Refreshing plugins data"
 msgstr "Đang làm mới dữ liệu plugin"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #, c-format, boost-format
 msgid ""
 "Enable full access for \"%s\"?\n"
@@ -41765,29 +42242,37 @@ msgid ""
 "\n"
 "Only enable this for a plugin you trust."
 msgstr ""
-"Enable full access for \"%s\"?\n"
+"Bật toàn quyền truy cập cho \"%s\"?\n"
 "\n"
-"Full access turns off permission auditing for this plugin: its file system, network, process, thread, event and APslicer tools permissions are no longer checked. The plugin can read and write most files your user account can access, including startup scripts, SSH keys and a writable APslicer installation. Modifying startup or application files can let code run outside these checks. Direct Python access to APslicer's configuration, secret, certificate and install-state paths stays blocked, but subprocesses are not restricted. Full access is not a sandbox.\n"
+"Toàn quyền truy cập tắt việc kiểm tra quyền của plugin này: các quyền hệ thống file, mạng, tiến trình, luồng, sự kiện và công cụ APslicer không còn được kiểm tra. Plugin có thể đọc và ghi hầu hết các file mà tài khoản người dùng của bạn truy cập được, kể cả script khởi động, khóa SSH và bản cài APslicer có thể ghi. Sửa các file khởi động hoặc file ứng dụng có thể cho phép mã chạy ngoài các kiểm tra này. Truy cập Python trực tiếp vào các đường dẫn cấu hình, bí mật, chứng chỉ và trạng thái cài đặt của APslicer vẫn bị chặn, nhưng các tiến trình con không bị giới hạn. Toàn quyền truy cập không phải là sandbox.\n"
 "\n"
-"Only enable this for a plugin you trust."
+"Chỉ bật cho plugin bạn tin tưởng."
 
 # AI Translated
 msgid "Invalid permission save request."
 msgstr "Yêu cầu lưu quyền không hợp lệ."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Allow \"%s\" to delete entries in all folders?\n"
 "\n"
 "This includes deleting existing files and folders accessible to your account. Protected paths remain blocked. Only allow this for a plugin you trust."
 msgstr ""
+"Cho phép \"%s\" xóa các mục trong tất cả thư mục?\n"
+"\n"
+"Điều này bao gồm xóa các file và thư mục hiện có mà tài khoản của bạn truy cập được. Các đường dẫn được bảo vệ vẫn bị chặn. Chỉ cho phép với plugin bạn tin tưởng."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Allow \"%s\" to create entries in all folders?\n"
 "\n"
 "This includes creating files and folders accessible to your account. Protected paths remain blocked. Only allow this for a plugin you trust."
 msgstr ""
+"Cho phép \"%s\" tạo các mục trong tất cả thư mục?\n"
+"\n"
+"Điều này bao gồm tạo file và thư mục mà tài khoản của bạn truy cập được. Các đường dẫn được bảo vệ vẫn bị chặn. Chỉ cho phép với plugin bạn tin tưởng."
 
 # AI Translated
 msgid "Failed to save permissions."
@@ -41798,19 +42283,27 @@ msgstr "Lưu quyền thất bại."
 msgid "Cannot save \"%1%\": %2%"
 msgstr "Không thể lưu \"%1%\": %2%"
 
+# AI Translated
 #, boost-format
 msgid ""
 "Allow \"%1%\" to delete entries throughout \"%2%\"?\n"
 "\n"
 "This covers the entire filesystem, drive, or network share named by this path, including existing files and folders in nested folders. Protected paths remain blocked. Only allow this for a plugin you trust."
 msgstr ""
+"Cho phép \"%1%\" xóa các mục trên toàn bộ \"%2%\"?\n"
+"\n"
+"Điều này bao gồm toàn bộ hệ thống file, ổ đĩa hoặc thư mục chia sẻ mạng mà đường dẫn này chỉ tới, kể cả các file và thư mục hiện có trong thư mục con. Các đường dẫn được bảo vệ vẫn bị chặn. Chỉ cho phép với plugin bạn tin tưởng."
 
+# AI Translated
 #, boost-format
 msgid ""
 "Allow \"%1%\" to create entries throughout \"%2%\"?\n"
 "\n"
 "This covers the entire filesystem, drive, or network share named by this path, including nested folders. Protected paths remain blocked. Only allow this for a plugin you trust."
 msgstr ""
+"Cho phép \"%1%\" tạo các mục trên toàn bộ \"%2%\"?\n"
+"\n"
+"Điều này bao gồm toàn bộ hệ thống file, ổ đĩa hoặc thư mục chia sẻ mạng mà đường dẫn này chỉ tới, kể cả các thư mục con. Các đường dẫn được bảo vệ vẫn bị chặn. Chỉ cho phép với plugin bạn tin tưởng."
 
 # AI Translated
 #, c-format, boost-format
@@ -41965,20 +42458,25 @@ msgstr "Kết nối máy in"
 msgid "Please set up your printer connection to view the device."
 msgstr "Vui lòng thiết lập kết nối máy in để xem thiết bị."
 
+# AI Translated
 msgid "In the Prepare tab, click the Wi-Fi icon next to your printer."
-msgstr ""
+msgstr "Trong thẻ Chuẩn bị, nhấp vào biểu tượng Wi-Fi cạnh máy in của bạn."
 
+# AI Translated
 msgid "Enter the printer's IP address: Wi-Fi, cable (RJ45), or both. APslicer uses whichever answers."
-msgstr ""
+msgstr "Nhập địa chỉ IP của máy in: Wi-Fi, cáp (RJ45), hoặc cả hai. APslicer dùng cái nào phản hồi."
 
+# AI Translated
 msgid "The IP address is shown on the printer's screen, in its network or Wi-Fi settings."
-msgstr ""
+msgstr "Địa chỉ IP được hiển thị trên màn hình máy in, trong cài đặt mạng hoặc Wi-Fi."
 
+# AI Translated
 msgid "Click OK: this Device tab then shows your printer."
-msgstr ""
+msgstr "Nhấp OK: thẻ Thiết bị này sẽ hiển thị máy in của bạn."
 
+# AI Translated
 msgid "A printer that has just been switched on can take up to a minute to answer: wait a little, then click Refresh."
-msgstr ""
+msgstr "Máy in vừa bật có thể mất tới một phút mới phản hồi: hãy chờ một chút, rồi nhấp Làm mới."
 
 # AI Translated
 msgid "No model information"
@@ -42263,67 +42761,83 @@ msgstr "Không thể đọc file kết cấu."
 msgid "Projection frame - drag over the model, then Apply"
 msgstr "Khung chiếu - kéo lên trên mô hình, rồi Áp dụng"
 
+# AI Translated
 msgid "Separator"
-msgstr ""
+msgstr "Dấu phân cách"
 
+# AI Translated
 msgid "Auto orient"
-msgstr ""
+msgstr "Tự động định hướng"
 
+# AI Translated
 msgid "Group name"
-msgstr ""
+msgstr "Tên nhóm"
 
+# AI Translated
 msgid "Customize Toolbar"
-msgstr ""
+msgstr "Tùy chỉnh thanh công cụ"
 
+# AI Translated
 msgid "Uncheck an icon to hide it. Select a row and move it to change the order."
-msgstr ""
+msgstr "Bỏ chọn một biểu tượng để ẩn nó. Chọn một hàng và di chuyển nó để đổi thứ tự."
 
+# AI Translated
 msgid "Object tools"
-msgstr ""
+msgstr "Công cụ vật thể"
 
+# AI Translated
 msgid "Reset to default"
-msgstr ""
+msgstr "Đặt lại về mặc định"
 
+# AI Translated
 msgctxt "Move a row"
 msgid "Up"
-msgstr ""
+msgstr "Lên"
 
+# AI Translated
 msgctxt "Move a row"
 msgid "Down"
-msgstr ""
+msgstr "Xuống"
 
+# AI Translated
 msgctxt "Verb"
 msgid "Group"
-msgstr ""
+msgstr "Nhóm"
 
+# AI Translated
 msgid "Ungroup"
-msgstr ""
+msgstr "Bỏ nhóm"
 
+# AI Translated
 #. TRN Tooltip of the Move up button in the Customize Toolbar dialog. %1% is a key chord such as "Alt+Arrow Up".
 #. TRN Tooltip of a row's arrow in the Customize Toolbar dialog. %1% is a key chord such as "Alt+Arrow Up".
 #, boost-format
 msgid "Move up (%1%)"
-msgstr ""
+msgstr "Di chuyển lên (%1%)"
 
+# AI Translated
 #. TRN Tooltip of the Move down button in the Customize Toolbar dialog. %1% is a key chord such as "Alt+Arrow Down".
 #. TRN Tooltip of a row's arrow in the Customize Toolbar dialog. %1% is a key chord such as "Alt+Arrow Down".
 #, boost-format
 msgid "Move down (%1%)"
-msgstr ""
+msgstr "Di chuyển xuống (%1%)"
 
+# AI Translated
 #. TRN Tooltip of the "Group" button. %1% and %2% are key names such as "Ctrl" and "Shift".
 #, boost-format
 msgid "%1%+click or %2%+click icons of one list to select several, then group them under one toolbar button."
-msgstr ""
+msgstr "%1%+nhấp hoặc %2%+nhấp các biểu tượng của một danh sách để chọn nhiều cái, rồi nhóm chúng dưới một nút thanh công cụ."
 
+# AI Translated
 #. TRN Default name of a new toolbar group in the Customize Toolbar dialog. %1% is a number.
 #, boost-format
 msgid "Group %1%"
-msgstr ""
+msgstr "Nhóm %1%"
 
+# AI Translated
 #. TRN Shown next to a toolbar icon the current printer or selection leaves off the toolbar.
 msgid "(not on the toolbar right now)"
-msgstr ""
+msgstr "(hiện không có trên thanh công cụ)"
 
 # AI Translated
 msgid "Moving island  |  release to drop, Esc to cancel"
@@ -42715,19 +43229,27 @@ msgstr "Không hiển thị mẹo này nữa"
 msgid "Tip: You can review and change this plugin's saved permissions in the Plugins dialog, on the Permissions tab."
 msgstr "Mẹo: Bạn có thể xem lại và thay đổi các quyền đã lưu của plugin này trong hộp thoại Plugin, ở tab Quyền."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to create files anywhere on this computer.\n"
 "\n"
 "Paths the host denies stay blocked."
 msgstr ""
+"Plugin \"%s\" đang yêu cầu tạo file ở bất kỳ đâu trên máy tính này.\n"
+"\n"
+"Các đường dẫn mà máy chủ từ chối vẫn bị chặn."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to delete files anywhere on this computer.\n"
 "\n"
 "Paths the host denies stay blocked."
 msgstr ""
+"Plugin \"%s\" đang yêu cầu xóa file ở bất kỳ đâu trên máy tính này.\n"
+"\n"
+"Các đường dẫn mà máy chủ từ chối vẫn bị chặn."
 
 # AI Translated
 #, c-format, boost-format
@@ -42740,6 +43262,7 @@ msgstr ""
 "\n"
 "Thao tác này không cung cấp đối tượng nào mà audit hook có thể hiển thị."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to create files in the following folder:\n"
@@ -42752,7 +43275,12 @@ msgid_plural ""
 "\n"
 "Approval covers creating entries directly inside each listed folder. Only targets ending in /* or \\* also include their folder's subfolders, at any depth. Exact folder targets cover the entries directly inside that folder only. A target that is a filesystem, drive, or network share root, such as /*, C:\\*, or \\\\server\\share\\*, covers that entire filesystem, drive, or network share."
 msgstr[0] ""
+"Plugin \"%s\" đang yêu cầu tạo file trong các thư mục sau:\n"
+"%s\n"
+"\n"
+"Phê duyệt bao gồm việc tạo file ngay bên trong mỗi thư mục được liệt kê. Chỉ các mục tiêu kết thúc bằng /* hoặc \\* mới bao gồm cả thư mục con của thư mục đó, ở mọi cấp. Mục tiêu là thư mục chính xác chỉ bao gồm các mục ngay bên trong thư mục đó. Mục tiêu là gốc của hệ thống file, ổ đĩa hoặc thư mục chia sẻ mạng, như /*, C:\\* hoặc \\\\server\\share\\*, bao gồm toàn bộ hệ thống file, ổ đĩa hoặc thư mục chia sẻ mạng đó."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to delete files in the following folder:\n"
@@ -42765,7 +43293,12 @@ msgid_plural ""
 "\n"
 "Approval covers deleting entries directly inside each listed folder. Only targets ending in /* or \\* also include their folder's subfolders, at any depth. Exact folder targets cover the entries directly inside that folder only. A target that is a filesystem, drive, or network share root, such as /*, C:\\*, or \\\\server\\share\\*, covers that entire filesystem, drive, or network share."
 msgstr[0] ""
+"Plugin \"%s\" đang yêu cầu xóa file trong các thư mục sau:\n"
+"%s\n"
+"\n"
+"Phê duyệt bao gồm việc xóa file ngay bên trong mỗi thư mục được liệt kê. Chỉ các mục tiêu kết thúc bằng /* hoặc \\* mới bao gồm cả thư mục con của thư mục đó, ở mọi cấp. Mục tiêu là thư mục chính xác chỉ bao gồm các mục ngay bên trong thư mục đó. Mục tiêu là gốc của hệ thống file, ổ đĩa hoặc thư mục chia sẻ mạng, như /*, C:\\* hoặc \\\\server\\share\\*, bao gồm toàn bộ hệ thống file, ổ đĩa hoặc thư mục chia sẻ mạng đó."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to create files in the following folder:\n"
@@ -42778,7 +43311,12 @@ msgid_plural ""
 "\n"
 "Approval covers creating entries directly inside each listed folder. Only targets ending in /* or \\* also include their folder's subfolders, at any depth. Exact folder targets cover the entries directly inside that folder only."
 msgstr[0] ""
+"Plugin \"%s\" đang yêu cầu tạo file trong các thư mục sau:\n"
+"%s\n"
+"\n"
+"Phê duyệt bao gồm việc tạo file ngay bên trong mỗi thư mục được liệt kê. Chỉ các mục tiêu kết thúc bằng /* hoặc \\* mới bao gồm cả thư mục con của thư mục đó, ở mọi cấp. Mục tiêu là thư mục chính xác chỉ bao gồm các mục ngay bên trong thư mục đó."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to delete files in the following folder:\n"
@@ -42791,6 +43329,10 @@ msgid_plural ""
 "\n"
 "Approval covers deleting entries directly inside each listed folder. Only targets ending in /* or \\* also include their folder's subfolders, at any depth. Exact folder targets cover the entries directly inside that folder only."
 msgstr[0] ""
+"Plugin \"%s\" đang yêu cầu xóa file trong các thư mục sau:\n"
+"%s\n"
+"\n"
+"Phê duyệt bao gồm việc xóa file ngay bên trong mỗi thư mục được liệt kê. Chỉ các mục tiêu kết thúc bằng /* hoặc \\* mới bao gồm cả thư mục con của thư mục đó, ở mọi cấp. Mục tiêu là thư mục chính xác chỉ bao gồm các mục ngay bên trong thư mục đó."
 
 # AI Translated
 #, c-format, boost-format
@@ -42816,6 +43358,7 @@ msgstr[0] ""
 "Plugin \"%s\" đang yêu cầu đọc/ghi file sau:\n"
 "%s"
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to create files in the following folder:\n"
@@ -42828,7 +43371,12 @@ msgid_plural ""
 "\n"
 "Approval covers creating entries directly inside each listed folder. It does not cover their subfolders."
 msgstr[0] ""
+"Plugin \"%s\" đang yêu cầu tạo file trong các thư mục sau:\n"
+"%s\n"
+"\n"
+"Phê duyệt bao gồm việc tạo file ngay bên trong mỗi thư mục được liệt kê. Nó không bao gồm các thư mục con."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to delete files in the following folder:\n"
@@ -42841,6 +43389,10 @@ msgid_plural ""
 "\n"
 "Approval covers deleting entries directly inside each listed folder. It does not cover their subfolders."
 msgstr[0] ""
+"Plugin \"%s\" đang yêu cầu xóa file trong các thư mục sau:\n"
+"%s\n"
+"\n"
+"Phê duyệt bao gồm việc xóa file ngay bên trong mỗi thư mục được liệt kê. Nó không bao gồm các thư mục con."
 
 # AI Translated
 #, c-format, boost-format
@@ -42868,6 +43420,7 @@ msgstr ""
 "\n"
 "Quyền được cấp áp dụng cho các kết nối mạng thô đến các máy chủ được liệt kê. Quyền này không giới hạn cổng."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to run the following exact command line:\n"
@@ -42880,7 +43433,12 @@ msgid_plural ""
 "\n"
 "Approval is saved for each exact command line, including its arguments, and covers only that line. A different command line, including different arguments, asks again. The full command lines are shown and saved, so they may contain sensitive values."
 msgstr[0] ""
+"Plugin \"%s\" đang yêu cầu chạy chính xác các dòng lệnh sau:\n"
+"%s\n"
+"\n"
+"Phê duyệt được lưu cho từng dòng lệnh chính xác, kể cả đối số, và chỉ bao gồm dòng đó. Một dòng lệnh khác, kể cả khi khác đối số, sẽ hỏi lại. Toàn bộ dòng lệnh được hiển thị và lưu lại, nên có thể chứa giá trị nhạy cảm."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to run the following commands:\n"
@@ -42893,7 +43451,12 @@ msgid_plural ""
 "\n"
 "Approval covers the listed executables with any arguments. Each listed exact command line is saved with its arguments and covers only that command line. Exact command lines are shown and saved in full, so they may contain sensitive values. Approving a shell allows it to run any command."
 msgstr[0] ""
+"Plugin \"%s\" đang yêu cầu chạy các lệnh sau:\n"
+"%s\n"
+"\n"
+"Phê duyệt bao gồm các file thực thi được liệt kê với bất kỳ đối số nào. Mỗi dòng lệnh chính xác được liệt kê được lưu cùng đối số và chỉ bao gồm dòng lệnh đó. Các dòng lệnh chính xác được hiển thị và lưu đầy đủ, nên có thể chứa giá trị nhạy cảm. Phê duyệt một shell cho phép nó chạy bất kỳ lệnh nào."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to run the following command:\n"
@@ -42906,12 +43469,18 @@ msgid_plural ""
 "\n"
 "Approval covers any arguments. Approving a shell allows it to run any command."
 msgstr[0] ""
+"Plugin \"%s\" đang yêu cầu chạy các lệnh sau:\n"
+"%s\n"
+"\n"
+"Phê duyệt bao gồm mọi đối số. Phê duyệt một shell cho phép nó chạy bất kỳ lệnh nào."
 
 # AI Translated
 #, c-format, boost-format
 msgid "Plugin \"%s\" is requesting permission to create a thread."
 msgstr "Plugin \"%s\" đang yêu cầu quyền tạo một luồng."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #. TRN %s is the plugin's name. "OrcaSlicer's tools" are the commands AI agents call (MCP tools).
 #, c-format, boost-format
 msgid ""
@@ -42919,10 +43488,11 @@ msgid ""
 "\n"
 "Allow it only for a plugin you trust."
 msgstr ""
-"Plugin \"%s\" asks to call APslicer's tools, as AI agents do. With them it can change your project, presets and files, run post-processing scripts and other programs, work in APslicer's window while you use it, and answer dialogs, permission requests included, so it can also give itself any other permission.\n"
+"Plugin \"%s\" yêu cầu gọi các công cụ của APslicer như agent AI. Với chúng, nó có thể thay đổi dự án, cài đặt sẵn và file của bạn, chạy script hậu xử lý và các chương trình khác, thao tác trong cửa sổ APslicer khi bạn đang dùng, và trả lời hộp thoại, kể cả yêu cầu cấp quyền, nên nó cũng có thể tự cấp cho mình bất kỳ quyền nào khác.\n"
 "\n"
-"Allow it only for a plugin you trust."
+"Chỉ cho phép với plugin bạn tin tưởng."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to replace the running application with:\n"
@@ -42930,12 +43500,17 @@ msgid ""
 "\n"
 "Approval covers any arguments. Approving a shell allows it to run any command."
 msgstr ""
+"Plugin \"%s\" đang yêu cầu thay thế ứng dụng đang chạy bằng:\n"
+"%s\n"
+"\n"
+"Phê duyệt bao gồm mọi đối số. Phê duyệt một shell cho phép nó chạy bất kỳ lệnh nào."
 
 # AI Translated
 #, c-format, boost-format
 msgid "Plugin \"%s\" is requesting permission for the Python audit event \"%s\"."
 msgstr "Plugin \"%s\" đang yêu cầu quyền cho sự kiện audit Python \"%s\"."
 
+# AI Translated
 #. TRN %1% is the path the plugin tried to create or delete; %2% is the folder saved as a
 #. grant if the user approves.
 #, boost-format
@@ -42943,7 +43518,10 @@ msgid ""
 "Target: %1%\n"
 "Saved folder: %2%"
 msgstr ""
+"Mục tiêu: %1%\n"
+"Thư mục được lưu: %2%"
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to create the following entry:\n"
@@ -42956,7 +43534,12 @@ msgid_plural ""
 "\n"
 "If you approve, the folder shown with each target is saved as a grant for future operations. Each grant covers creating entries directly inside its folder. It does not cover the subfolders inside that folder."
 msgstr[0] ""
+"Plugin \"%1%\" đang yêu cầu tạo các mục sau:\n"
+"%2%\n"
+"\n"
+"Nếu bạn phê duyệt, thư mục hiển thị cùng mỗi mục tiêu được lưu làm quyền cho các thao tác sau này. Mỗi quyền bao gồm việc tạo các mục ngay bên trong thư mục của nó. Nó không bao gồm các thư mục con bên trong thư mục đó."
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to delete the following entry:\n"
@@ -42969,6 +43552,10 @@ msgid_plural ""
 "\n"
 "If you approve, the folder shown with each target is saved as a grant for future operations. Each grant covers deleting entries directly inside its folder. It does not cover the subfolders inside that folder."
 msgstr[0] ""
+"Plugin \"%1%\" đang yêu cầu xóa các mục sau:\n"
+"%2%\n"
+"\n"
+"Nếu bạn phê duyệt, thư mục hiển thị cùng mỗi mục tiêu được lưu làm quyền cho các thao tác sau này. Mỗi quyền bao gồm việc xóa các mục ngay bên trong thư mục của nó. Nó không bao gồm các thư mục con bên trong thư mục đó."
 
 # AI Translated
 msgid "Plugin permission request"
@@ -42978,6 +43565,7 @@ msgstr "Yêu cầu quyền của plugin"
 msgid "Plugin permissions"
 msgstr "Quyền của plugin"
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to recursively delete the following folder:\n"
@@ -42985,7 +43573,12 @@ msgid ""
 "\n"
 "This target is a filesystem, drive, or network share root. Approval covers that entire filesystem, drive, or network share, and applies to the next matching attempt within one minute after you approve. The current attempt has already been denied. It is not saved as a permission and cannot be reused for another operation. Protected paths stay blocked."
 msgstr ""
+"Plugin \"%1%\" đang yêu cầu xóa đệ quy thư mục sau:\n"
+"%2%\n"
+"\n"
+"Mục tiêu này là gốc của một hệ thống file, ổ đĩa hoặc thư mục chia sẻ mạng. Phê duyệt bao gồm toàn bộ hệ thống file, ổ đĩa hoặc thư mục chia sẻ mạng đó, và áp dụng cho lần thử khớp tiếp theo trong vòng một phút sau khi bạn phê duyệt. Lần thử hiện tại đã bị từ chối. Nó không được lưu làm quyền và không thể dùng lại cho thao tác khác. Các đường dẫn được bảo vệ vẫn bị chặn."
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to recursively delete the following folder:\n"
@@ -42993,7 +43586,12 @@ msgid ""
 "\n"
 "This target is a filesystem, drive, or network share root. Approval covers that entire filesystem, drive, or network share while this operation runs. It is not saved as a permission and cannot be reused for another operation. Protected paths stay blocked."
 msgstr ""
+"Plugin \"%1%\" đang yêu cầu xóa đệ quy thư mục sau:\n"
+"%2%\n"
+"\n"
+"Mục tiêu này là gốc của một hệ thống file, ổ đĩa hoặc thư mục chia sẻ mạng. Phê duyệt bao gồm toàn bộ hệ thống file, ổ đĩa hoặc thư mục chia sẻ mạng đó, và áp dụng trong khi thao tác này chạy. Nó không được lưu làm quyền và không thể dùng lại cho thao tác khác. Các đường dẫn được bảo vệ vẫn bị chặn."
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to recursively delete the following folder:\n"
@@ -43001,7 +43599,12 @@ msgid ""
 "\n"
 "Approval covers deleting the entries in this folder and everything inside it, and applies to the next matching attempt within one minute after you approve. The current attempt has already been denied. It is not saved as a permission and cannot be reused for another operation. Protected paths stay blocked."
 msgstr ""
+"Plugin \"%1%\" đang yêu cầu xóa đệ quy thư mục sau:\n"
+"%2%\n"
+"\n"
+"Phê duyệt bao gồm việc xóa các mục trong thư mục này và mọi thứ bên trong nó, và áp dụng cho lần thử khớp tiếp theo trong vòng một phút sau khi bạn phê duyệt. Lần thử hiện tại đã bị từ chối. Nó không được lưu làm quyền và không thể dùng lại cho thao tác khác. Các đường dẫn được bảo vệ vẫn bị chặn."
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to recursively delete the following folder:\n"
@@ -43009,6 +43612,10 @@ msgid ""
 "\n"
 "Approval covers deleting the entries in this folder and everything inside it while this operation runs. It is not saved as a permission and cannot be reused for another operation. Protected paths stay blocked."
 msgstr ""
+"Plugin \"%1%\" đang yêu cầu xóa đệ quy thư mục sau:\n"
+"%2%\n"
+"\n"
+"Phê duyệt bao gồm việc xóa các mục trong thư mục này và mọi thứ bên trong nó, và áp dụng trong khi thao tác này chạy. Nó không được lưu làm quyền và không thể dùng lại cho thao tác khác. Các đường dẫn được bảo vệ vẫn bị chặn."
 
 # AI Translated
 msgid "The preset stores invalid plugin capability configuration JSON."
@@ -43054,8 +43661,9 @@ msgstr "Quy trình slice"
 msgid "Resource Texture"
 msgstr "Kết cấu tài nguyên"
 
+# AI Translated
 msgid "Resource Printer Asset"
-msgstr ""
+msgstr "Tài nguyên máy in"
 
 # AI Translated
 msgid "The plugin's configuration UI was empty. Showing the default editor."
@@ -43223,20 +43831,25 @@ msgstr "Thư mục kết cấu tài nguyên nằm ngoài thư mục plugin"
 msgid "Resource texture directory could not be read"
 msgstr "Không thể đọc thư mục kết cấu tài nguyên"
 
+# AI Translated
 msgid "Printer asset directory is not set"
-msgstr ""
+msgstr "Chưa đặt thư mục tài nguyên máy in"
 
+# AI Translated
 msgid "Printer asset directory could not be resolved"
-msgstr ""
+msgstr "Không thể xác định thư mục tài nguyên máy in"
 
+# AI Translated
 msgid "Printer asset path is not a directory"
-msgstr ""
+msgstr "Đường dẫn tài nguyên máy in không phải là thư mục"
 
+# AI Translated
 msgid "Printer asset directory is outside the plugin folder"
-msgstr ""
+msgstr "Thư mục tài nguyên máy in nằm ngoài thư mục plugin"
 
+# AI Translated
 msgid "Printer asset directory could not be read"
-msgstr ""
+msgstr "Không thể đọc thư mục tài nguyên máy in"
 
 # AI Translated
 #. TRN %1% is the system error message.
@@ -43275,10 +43888,11 @@ msgstr "Trình thông dịch Python chưa được khởi tạo: %1%"
 msgid "Plugin manifest is invalid: %1%"
 msgstr "Tệp kê khai (manifest) của plugin không hợp lệ: %1%"
 
+# AI Translated
 #. TRN %1% is the uv/installation error detail.
 #, boost-format
 msgid "Failed to install plugin wheel: %1%"
-msgstr ""
+msgstr "Cài đặt wheel của plugin thất bại: %1%"
 
 # AI Translated
 #, boost-format
@@ -43340,12 +43954,15 @@ msgstr "UUID của plugin đám mây không phải định danh hợp lệ: %1%"
 msgid "Failed to create plugin directory %1%: %2%"
 msgstr "Tạo thư mục plugin %1% thất bại: %2%"
 
+# AI Translated
 #. TRN %1% is the name of a TOML table, %2% an example of the comment block that holds it.
 #, boost-format
 msgid ""
 "The plugin has no name. Its PEP 723 block needs a %1% table with a name, as in:\n"
 "%2%"
 msgstr ""
+"Plugin không có tên. Khối PEP 723 của nó cần một bảng %1% có tên, như:\n"
+"%2%"
 
 # AI Translated
 #. TRN %1% is a folder path, %2% the system error message.
@@ -43384,8 +44001,9 @@ msgstr "Phát hiện khóa plugin trùng lặp: %1%"
 msgid "Plugin load is still in progress"
 msgstr "Việc tải plugin vẫn đang diễn ra"
 
+# AI Translated
 msgid "Plugin update is in progress."
-msgstr ""
+msgstr "Đang cập nhật plugin."
 
 # AI Translated
 #, boost-format
@@ -43411,8 +44029,9 @@ msgstr "Lỗi tải plugin không mong đợi"
 msgid "Plugin manifest not found: %1%"
 msgstr "Không tìm thấy tệp kê khai (manifest) của plugin: %1%"
 
+# AI Translated
 msgid "Plugin discovery is still running"
-msgstr ""
+msgstr "Vẫn đang dò tìm plugin"
 
 # AI Translated
 msgid "Failed to fetch plugins from the cloud. See logs for details."
@@ -43438,38 +44057,45 @@ msgstr "Tải xuống plugin đám mây thất bại."
 msgid "Only cloud plugins can be updated."
 msgstr "Chỉ có thể cập nhật các plugin đám mây."
 
+# AI Translated
 msgid "A plugin update is already in progress."
-msgstr ""
+msgstr "Đã có một bản cập nhật plugin đang chạy."
 
 # AI Translated
 msgid "No update is available for this plugin."
 msgstr "Không có bản cập nhật nào cho plugin này."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Sign in to OrcaCloud to update this plugin."
-msgstr "Sign in to Cloud to update this plugin."
+msgstr "Đăng nhập Cloud để cập nhật plugin này."
 
 # AI Translated
 #, boost-format
 msgid "Failed to read plugin install state: %1%"
 msgstr "Đọc trạng thái cài đặt plugin thất bại: %1%"
 
+# AI Translated
 msgid "The cloud account changed while the plugin was updating. Please try again."
-msgstr ""
+msgstr "Tài khoản đám mây đã thay đổi khi đang cập nhật plugin. Vui lòng thử lại."
 
 # AI Translated
 msgid "Refusing to delete a plugin outside the known plugin directories."
 msgstr "Từ chối xóa plugin nằm ngoài các thư mục plugin đã biết."
 
+# AI Translated
 #, boost-format
 msgid "The previous version also failed to reload: %1%"
-msgstr ""
+msgstr "Phiên bản trước cũng không tải lại được: %1%"
 
+# AI Translated
 msgid "The previous plugin files could not be restored."
-msgstr ""
+msgstr "Không thể khôi phục các file plugin trước đó."
 
+# AI Translated
 #, boost-format
 msgid "Updated the plugin, but failed to reload it: %1%"
-msgstr ""
+msgstr "Đã cập nhật plugin nhưng không tải lại được: %1%"
 
 # AI Translated
 msgid "Refusing to update a plugin outside the known plugin directories."
@@ -43941,242 +44567,316 @@ msgstr "Thời gian ước tính:"
 msgid "Remaining time:"
 msgstr "Thời gian còn lại:"
 
+# AI Translated
 msgid "Suggestions"
-msgstr ""
+msgstr "Gợi ý"
 
+# AI Translated
 #. TRN Read by a screen reader for the line numbers beside the code editor.
 msgid "Line numbers. Press Enter to use the fold buttons with the arrow keys, and Escape to leave them."
-msgstr ""
+msgstr "Số dòng. Nhấn Enter để dùng các nút gập bằng phím mũi tên, và Escape để thoát."
 
+# AI Translated
 msgid "Line numbers"
-msgstr ""
+msgstr "Số dòng"
 
+# AI Translated
 #. TRN Read by a screen reader for the code editor's text.
 msgid "Code. Press Enter to start editing, and Escape to leave the editor."
-msgstr ""
+msgstr "Mã. Nhấn Enter để bắt đầu chỉnh sửa, và Escape để thoát trình soạn thảo."
 
+# AI Translated
 msgid "Code editor"
-msgstr ""
+msgstr "Trình soạn thảo mã"
 
+# AI Translated
 #. TRN Shown when a person types in the code editor while a script runs.
 msgid "You can edit once the run ends."
-msgstr ""
+msgstr "Bạn có thể chỉnh sửa khi lần chạy kết thúc."
 
+# AI Translated
 #. TRN The two %s are line numbers.
 #, c-format, boost-format
 msgid "Unfold lines %s to %s"
-msgstr ""
+msgstr "Mở gập các dòng %s đến %s"
 
+# AI Translated
 #. TRN A button beside the code editor's line numbers that shows lines it hid.
 msgctxt "Code editor"
 msgid "Unfold"
-msgstr ""
+msgstr "Mở gập"
 
+# AI Translated
 #. TRN %s is a line number.
 #, c-format, boost-format
 msgid "Fold the lines from line %s"
-msgstr ""
+msgstr "Gập các dòng từ dòng %s"
 
+# AI Translated
 #. TRN A button beside the code editor's line numbers that hides the lines of a block.
 msgctxt "Code editor"
 msgid "Fold"
-msgstr ""
+msgstr "Gập"
 
+# AI Translated
 #. TRN The two %s are line numbers.
 #, c-format, boost-format
 msgid "Fold or unfold lines %s to %s"
-msgstr ""
+msgstr "Gập hoặc mở gập các dòng %s đến %s"
 
+# AI Translated
 msgid "Find all"
-msgstr ""
+msgstr "Tìm tất cả"
 
+# AI Translated
 msgid "Search for"
-msgstr ""
+msgstr "Tìm"
 
+# AI Translated
 msgid "Replace all"
-msgstr ""
+msgstr "Thay thế tất cả"
 
+# AI Translated
 #. TRN A button of the code editor's search box that replaces the next match.
 msgctxt "Code editor"
 msgid "Replace"
-msgstr ""
+msgstr "Thay thế"
 
+# AI Translated
 msgid "Replace with"
-msgstr ""
+msgstr "Thay bằng"
 
+# AI Translated
 #. TRN The code editor's search box: the first %s is the match the cursor is on, the second how many there are.
 #, c-format, boost-format
 msgid "%s of %s"
-msgstr ""
+msgstr "%s/%s"
 
+# AI Translated
 msgid "Search in the selection"
-msgstr ""
+msgstr "Tìm trong vùng chọn"
 
+# AI Translated
 msgid "Use a regular expression"
-msgstr ""
+msgstr "Dùng biểu thức chính quy"
 
+# AI Translated
 #. TRN Shows or hides the replace field of the code editor's search box.
 msgid "Show or hide Replace"
-msgstr ""
+msgstr "Hiện hoặc ẩn Thay thế"
 
+# AI Translated
 msgid "Match whole words"
-msgstr ""
+msgstr "Khớp nguyên từ"
 
+# AI Translated
 #. TRN Read by a screen reader as the cursor moves in the code editor; %s is a line number.
 #, c-format, boost-format
 msgid "Cursor on line %s"
-msgstr ""
+msgstr "Con trỏ ở dòng %s"
 
+# AI Translated
 msgid "Model downloaded"
-msgstr ""
+msgstr "Đã tải mô hình"
 
+# AI Translated
 #, boost-format
 msgid "\"%1%\" is ready. What do you want to do?"
-msgstr ""
+msgstr "\"%1%\" đã sẵn sàng. Bạn muốn làm gì?"
 
+# AI Translated
 msgid "Open in APslicer"
-msgstr ""
+msgstr "Mở trong APslicer"
 
+# AI Translated
 msgid "Save on my PC"
-msgstr ""
+msgstr "Lưu vào máy của tôi"
 
+# AI Translated
 msgid "Remember my choice (can be changed at the top of the Models tab)"
-msgstr ""
+msgstr "Ghi nhớ lựa chọn (có thể đổi ở đầu thẻ Mô hình)"
 
+# AI Translated
 msgid "After a download:"
-msgstr ""
+msgstr "Sau khi tải về:"
 
+# AI Translated
 msgid "Ask me"
-msgstr ""
+msgstr "Hỏi tôi"
 
+# AI Translated
 msgid "Save the model"
-msgstr ""
+msgstr "Lưu mô hình"
 
+# AI Translated
 #, boost-format
 msgid "Could not save the file: %1%"
-msgstr ""
+msgstr "Không thể lưu file: %1%"
 
+# AI Translated
 #, boost-format
 msgid "Delete the printer \"%1%\" from your list?"
-msgstr ""
+msgstr "Xóa máy in \"%1%\" khỏi danh sách của bạn?"
 
+# AI Translated
 msgid "This is your only printer. Add the new one first, then you can delete this one."
-msgstr ""
+msgstr "Đây là máy in duy nhất của bạn. Hãy thêm máy mới trước, rồi bạn có thể xóa máy này."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: the quoted control changed to the + Add button
 #, boost-format
 msgid ""
 "Delete the printer \"%1%\" from your list?\n"
-"You can add it back at any time with \"Add or remove printers\"."
+"You can add it back at any time with the \"+ Add\" button."
 msgstr ""
+"Xóa máy in \"%1%\" khỏi danh sách của bạn?\n"
+"Bạn có thể thêm lại bất cứ lúc nào bằng nút \"+ Thêm\"."
 
+# AI Translated
 msgid "Supports:"
-msgstr ""
+msgstr "Support:"
 
+# AI Translated
 msgid "Support on build plate only"
-msgstr ""
+msgstr "Support chỉ trên bàn in"
 
+# AI Translated
 msgid "Infill:"
-msgstr ""
+msgstr "Infill:"
 
+# AI Translated
 msgid "Tell APslicer what you changed on your printer. The settings adapt and are saved as a new printer, the original one is kept."
-msgstr ""
+msgstr "Cho APslicer biết bạn đã thay đổi gì trên máy in. Cài đặt sẽ được điều chỉnh và lưu thành một máy in mới, máy in gốc vẫn được giữ."
 
+# AI Translated
 #, boost-format
 msgid "Step %1% of %2%"
-msgstr ""
+msgstr "Bước %1%/%2%"
 
+# AI Translated
 msgid "Nothing changed: choose at least one modification, or press Cancel."
-msgstr ""
+msgstr "Không có gì thay đổi: hãy chọn ít nhất một thay đổi, hoặc nhấn Hủy."
 
+# AI Translated
 msgid "Direct drive: retraction 0.8 mm at 40 mm/s."
-msgstr ""
+msgstr "Direct Drive: rút 0.8 mm ở 40 mm/s."
 
+# AI Translated
 msgid "Bowden: retraction 5 mm at 45 mm/s."
-msgstr ""
+msgstr "Bowden: rút 5 mm ở 45 mm/s."
 
+# AI Translated
 msgid "Hotend noted in the printer's notes."
-msgstr ""
+msgstr "Đã ghi hotend vào ghi chú của máy in."
 
+# AI Translated
 msgid "Firmware changed."
-msgstr ""
+msgstr "Đã đổi firmware."
 
+# AI Translated
 msgid "Firmware not recognised: kept as it is, noted in the printer's notes."
-msgstr ""
+msgstr "Không nhận ra firmware: giữ nguyên, đã ghi vào ghi chú của máy in."
 
+# AI Translated
 msgid "Universal Klipper start and end G-code (no macro needed)."
-msgstr ""
+msgstr "G-code bắt đầu và kết thúc Klipper phổ quát (không cần macro)."
 
+# AI Translated
 #, boost-format
 msgid "Start macro renamed to %1%, end macro to %2%."
-msgstr ""
+msgstr "Đã đổi tên macro bắt đầu thành %1%, macro kết thúc thành %2%."
 
+# AI Translated
 msgid "Frame and motion noted in the printer's notes (speeds unchanged)."
-msgstr ""
+msgstr "Đã ghi khung và chuyển động vào ghi chú của máy in (tốc độ không đổi)."
 
+# AI Translated
 msgid "Automatic levelling added after homing."
-msgstr ""
+msgstr "Đã thêm cân bàn tự động sau khi về gốc."
 
+# AI Translated
 #, boost-format
 msgid "Nozzle %1% mm: layer heights from %2% to %3% mm."
-msgstr ""
+msgstr "Đầu phun %1% mm: chiều cao lớp từ %2% đến %3% mm."
 
+# AI Translated
 msgid "Universal start and end G-code (no macro needed)."
-msgstr ""
+msgstr "G-code bắt đầu và kết thúc phổ quát (không cần macro)."
 
+# AI Translated
 msgid "Universal start and end G-code"
-msgstr ""
+msgstr "G-code bắt đầu và kết thúc phổ quát"
 
+# AI Translated
 msgid "Paste your own start and end G-code in Printer settings > Machine G-code."
-msgstr ""
+msgstr "Dán G-code bắt đầu và kết thúc của riêng bạn vào Cài đặt máy in > G-code máy."
 
+# AI Translated
 msgid "Own start and end G-code (to paste in Printer settings)"
-msgstr ""
+msgstr "G-code bắt đầu và kết thúc riêng (để dán vào Cài đặt máy in)"
 
+# AI Translated
 msgid "Your notes are saved with the printer."
-msgstr ""
+msgstr "Ghi chú của bạn được lưu cùng máy in."
 
+# AI Translated
 #, boost-format
 msgid "Saved as \"%1%\"."
-msgstr ""
+msgstr "Đã lưu thành \"%1%\"."
 
+# AI Translated
 msgid "Choose what this button does: print, send or export"
-msgstr ""
+msgstr "Chọn chức năng của nút này: in, gửi hoặc xuất"
 
+# AI Translated
 msgid "Choose what to slice: this plate or all plates"
-msgstr ""
+msgstr "Chọn phần cần slice: plate này hoặc tất cả plate"
 
+# AI Translated
 msgid "Dark grey"
-msgstr ""
+msgstr "Xám đậm"
 
+# AI Translated
 msgid "Grey"
-msgstr ""
+msgstr "Xám"
 
+# AI Translated
 msgid ""
 "The text colour and the background colour are too close: the text will be hard or impossible to read.\n"
 "\n"
 "Apply anyway?"
 msgstr ""
+"Màu chữ và màu nền quá giống nhau: chữ sẽ khó đọc hoặc không đọc được.\n"
+"\n"
+"Vẫn áp dụng?"
 
+# AI Translated
 msgid "Colours hard to read"
-msgstr ""
+msgstr "Màu khó đọc"
 
+# AI Translated
 msgid "Other…"
-msgstr ""
+msgstr "Khác…"
 
+# AI Translated
 msgid "Search a printer"
-msgstr ""
+msgstr "Tìm máy in"
 
+# AI Translated
 msgid "Edit printer settings"
-msgstr ""
+msgstr "Sửa cài đặt máy in"
 
+# AI Translated
 msgid "Drag to resize the window"
-msgstr ""
+msgstr "Kéo để đổi kích thước cửa sổ"
 
+# AI Translated
 msgid "Drag to change the height of this field"
-msgstr ""
+msgstr "Kéo để đổi chiều cao của ô này"
 
+# AI Translated
 msgid "Drag to change the width of this field"
-msgstr ""
+msgstr "Kéo để đổi chiều rộng của ô này"
 
 #: resources/data/hints.ini: [hint:Precise wall]
 msgid ""

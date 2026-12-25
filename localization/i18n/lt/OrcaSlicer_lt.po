@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 09:49+0100\n"
+"POT-Creation-Date: 2026-12-25 14:42+0100\n"
 "PO-Revision-Date: 2026-07-02 14:13+0300\n"
 "Last-Translator: Gintaras Kučinskas <sharanchius@gmail.com>\n"
 "Language-Team: \n"
@@ -3516,8 +3516,10 @@ msgstr "Įtraukti plokštę"
 msgid "Add a new empty plate"
 msgstr "Įtraukti naują tuščią plokštę"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: button label too long for the toolbar
 msgid "Slice plate"
-msgstr "Pjaustyti (Sluoksniuoti) plokštę"
+msgstr "Pjaustyti plokštę"
 
 # AI Translated
 msgid "Slice the current plate"
@@ -5116,8 +5118,10 @@ msgstr "Scenarijus sustabdytas."
 msgid "The script ran out of time."
 msgstr "Baigėsi scenarijui skirtas laikas."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Python is not available in this OrcaSlicer."
-msgstr "Python is not available in this APslicer."
+msgstr "Python šiame APslicer nepasiekiamas."
 
 # AI Translated
 msgid "The script could not run."
@@ -5177,9 +5181,11 @@ msgstr "Pakartojimo failas"
 msgid "Write a replay here, or open one."
 msgstr "Parašykite pakartojimą čia arba atidarykite esamą."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #. TRN The first comment line a new replay starts with. MCP is the protocol AI agents use to drive OrcaSlicer.
 msgid "A replay file runs OrcaSlicer's tools in order, the way an AI agent does through MCP."
-msgstr "A replay file runs APslicer's tools in order, the way an AI agent does through MCP."
+msgstr "Pakartojimo failas paeiliui vykdo APslicer įrankius, kaip tai daro DI agentas per MCP."
 
 # AI Translated
 #. TRN A comment line a new replay starts with. "tool", "args" and "expect" are the file's keys and stay in English.
@@ -5260,11 +5266,15 @@ msgstr "Vykdomas žingsnis %s"
 msgid "Running step %s of %s"
 msgstr "Vykdomas žingsnis %s iš %s"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Don't use OrcaSlicer until the replay finishes."
-msgstr "Don't use APslicer until the replay finishes."
+msgstr "Nenaudokite APslicer, kol pakartojimas nesibaigs."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "OrcaSlicer is still starting…"
-msgstr "APslicer is still starting…"
+msgstr "APslicer dar paleidžiamas…"
 
 # AI Translated
 msgid "Open a replay file"
@@ -5327,13 +5337,17 @@ msgstr ""
 msgid "Don't save"
 msgstr "Neišsaugoti"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Replays can't run while OrcaSlicer is starting or closing."
-msgstr "Replays can't run while APslicer is starting or closing."
+msgstr "Pakartojimų negalima vykdyti, kol APslicer paleidžiamas arba uždaromas."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #. TRN %1% is a step number, %2% the name of the tool the replay asks for.
 #, boost-format
 msgid "Step %1% uses a tool this version of OrcaSlicer doesn't have: %2%"
-msgstr "Step %1% uses a tool this version of APslicer doesn't have: %2%"
+msgstr "%1% žingsnis naudoja įrankį, kurio ši APslicer versija neturi: %2%"
 
 # AI Translated
 #, boost-format
@@ -6328,11 +6342,15 @@ msgstr "Pasirinkite failą pagrindo tekstūros importavimui (PNG / SVG):"
 msgid "Choose an STL file to import bed model from:"
 msgstr "Pasirinkite STL failą, iš kurio norite importuoti pagrindo modelį:"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "No installed printer asset pack has a bed model (.stl). Subscribe to a Resource printer assets plugin on Orca Cloud first."
-msgstr "No installed printer asset pack has a bed model (.stl). Subscribe to a Resource printer assets plugin on Cloud first."
+msgstr "Nė vienas įdiegtas spausdintuvo išteklių paketas neturi pagrindo modelio (.stl). Pirmiausia Cloud užsiprenumeruokite Resource printer assets papildinį."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "No installed printer asset pack has a bed texture (.png or .svg). Subscribe to a Resource printer assets plugin on Orca Cloud first."
-msgstr "No installed printer asset pack has a bed texture (.png or .svg). Subscribe to a Resource printer assets plugin on Cloud first."
+msgstr "Nė vienas įdiegtas spausdintuvo išteklių paketas neturi pagrindo tekstūros (.png arba .svg). Pirmiausia Cloud užsiprenumeruokite Resource printer assets papildinį."
 
 # AI Translated
 msgid "From asset pack"
@@ -10170,9 +10188,11 @@ msgstr "Python scenarijams taikomi tie patys leidimų patikrinimai kaip ir papil
 msgid "Run Python scripts unrestricted"
 msgstr "Vykdyti Python scenarijus be apribojimų"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #. TRN Python scripts window. --unrestricted-scripts is a command line option: keep it as it is.
 msgid "OrcaSlicer was started with --unrestricted-scripts, so scripts run unrestricted until it closes, whatever this setting says."
-msgstr "APslicer was started with --unrestricted-scripts, so scripts run unrestricted until it closes, whatever this setting says."
+msgstr "APslicer paleistas su --unrestricted-scripts, todėl scenarijai vykdomi be apribojimų, kol jis bus uždarytas, nepaisant šio nustatymo."
 
 # AI Translated
 msgid "Small file"
@@ -10314,9 +10334,11 @@ msgstr "Įrašoma. Spustelėkite, kad sustabdytumėte."
 msgid "List the objects"
 msgstr "Išvardyti objektus"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #. TRN A comment line of a new script in the Run Script panel. orca.host is the name of OrcaSlicer's Python API.
 msgid "Run Script runs Python with OrcaSlicer's tools and the orca.host API."
-msgstr "Run Script runs Python with APslicer's tools and the orca.host API."
+msgstr "„Vykdyti scenarijų“ vykdo Python su APslicer įrankiais ir orca.host API."
 
 # AI Translated
 #. TRN A comment line of a new script. %1% is the cell marker "# %%", written as is; %2% and %3% are keys, such as
@@ -10424,8 +10446,10 @@ msgstr "Vykdomas langelis %s iš %s"
 msgid "Running the file"
 msgstr "Vykdomas failas"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Don't use OrcaSlicer until the script finishes."
-msgstr "Don't use APslicer until the script finishes."
+msgstr "Nenaudokite APslicer, kol scenarijus nesibaigs."
 
 # AI Translated
 #. TRN The heading of the console's block for a cell; %s is its number.
@@ -10567,10 +10591,12 @@ msgstr "Atidarykite scenarijų arba pradėkite naują."
 msgid "Start a script"
 msgstr "Pradėti scenarijų"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #. TRN %s is the cell marker "# %%", written as is. orca.host is the name of OrcaSlicer's Python API.
 #, c-format, boost-format
 msgid "A Python script runs inside OrcaSlicer and can call every tool an AI agent can, plus the whole orca.host API. Split it into cells with %s and try one cell at a time."
-msgstr "A Python script runs inside APslicer and can call every tool an AI agent can, plus the whole orca.host API. Split it into cells with %s and try one cell at a time."
+msgstr "Python scenarijus veikia APslicer viduje ir gali iškviesti kiekvieną įrankį, kurį gali iškviesti DI agentas, bei visą orca.host API. Padalykite jį į langelius su %s ir išbandykite po vieną langelį."
 
 # AI Translated
 #. TRN A line in the console of the Run Script panel, where Run all started a new session.
@@ -10618,8 +10644,10 @@ msgstr "Nepavyksta išsaugoti %1% jo koduote %2%: %3%"
 msgid "%1% can't be read as Python source: %2%"
 msgstr "%1% negalima perskaityti kaip Python šaltinio kodo: %2%"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Scripts can't run while OrcaSlicer is starting or closing."
-msgstr "Scripts can't run while APslicer is starting or closing."
+msgstr "Scenarijų negalima vykdyti, kol APslicer paleidžiamas arba uždaromas."
 
 msgid "The device cannot handle more conversations. Please retry later."
 msgstr "Įrenginys negali apdoroti daugiau užklausų. Pabandykite vėliau."
@@ -12311,10 +12339,12 @@ msgstr "Papildinys įkeltas iš naujo, bet nepavyko atkurti neaktyvios būsenos.
 msgid "Language"
 msgstr "Kalba"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: changing the language restarts OrcaSlicer."
-msgstr "%1%: changing the language restarts APslicer."
+msgstr "%1%: pakeitus kalbą APslicer paleidžiamas iš naujo."
 
 msgid "Units"
 msgstr "Vienetai"
@@ -12394,8 +12424,9 @@ msgstr "Viršuje"
 msgid "At the bottom"
 msgstr "Apačioje"
 
+# AI Translated
 msgid "Where the bar with Prepare, Preview, Device… is shown."
-msgstr ""
+msgstr "Kur rodoma juosta su „Paruošimas“, „Peržiūra“, „Įrenginys“ ir kt."
 
 msgid "Use window buttons on left side"
 msgstr "Naudokite kairėje pusėje esančius langų mygtukus"
@@ -12416,26 +12447,33 @@ msgstr "Kompiuteryje su dviem vaizdo plokštėmis „APslicer“ paleidžiama di
 msgid "Features"
 msgstr "Funkcijos"
 
+# AI Translated
 msgid "Split an object with floating parts"
-msgstr ""
+msgstr "Objekto su kabančiomis dalimis padalijimas"
 
+# AI Translated
 msgid "Ask each time"
-msgstr ""
+msgstr "Klausti kiekvieną kartą"
 
+# AI Translated
 msgid "Keep the parts at their height"
-msgstr ""
+msgstr "Palikti dalis jų aukštyje"
 
+# AI Translated
 msgid "Drop the parts on the plate"
-msgstr ""
+msgstr "Nuleisti dalis ant plokštės"
 
+# AI Translated
 msgid "What to do when an object split to objects has parts above the plate."
-msgstr ""
+msgstr "Ką daryti, kai į objektus padalintas objektas turi dalių virš plokštės."
 
+# AI Translated
 msgid "Show the plate name"
-msgstr ""
+msgstr "Rodyti plokštės pavadinimą"
 
+# AI Translated
 msgid "Show the name of each plate above it, with the button to rename it."
-msgstr ""
+msgstr "Virš kiekvienos plokštės rodo jos pavadinimą su pervadinimo mygtuku."
 
 msgid "Multi device management"
 msgstr "Kelių įrenginių valdymas"
@@ -12451,30 +12489,37 @@ msgstr "CAD funkcija (eksperimentinė)"
 msgid "With this option enabled, the Design tab is shown, where models can be built and edited parametrically. This feature is experimental and still under development."
 msgstr "Įjungus šią parinktį, rodomas skirtukas „Projektavimas“, kuriame modelius galima kurti ir redaguoti parametriškai. Ši funkcija yra eksperimentinė ir vis dar kuriama."
 
+# AI Translated
 msgid "AI features"
-msgstr ""
+msgstr "DI funkcijos"
 
+# AI Translated
 msgid "MCP server"
-msgstr ""
+msgstr "MCP serveris"
 
+# AI Translated
 msgid "Run a local server that AI agents connect to through the Model Context Protocol (MCP)."
-msgstr ""
+msgstr "Paleidžia vietinį serverį, prie kurio DI agentai jungiasi per Model Context Protocol (MCP)."
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: turning the MCP server off ends the connection of the agents that use it."
-msgstr ""
+msgstr "%1%: išjungus MCP serverį nutrūksta jį naudojančių agentų ryšys."
 
+# AI Translated
 msgid "Server port"
-msgstr ""
+msgstr "Serverio prievadas"
 
+# AI Translated
 msgid "Local port of the MCP server."
-msgstr ""
+msgstr "Vietinis MCP serverio prievadas."
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: changing the port moves the MCP server the agents connect to."
-msgstr ""
+msgstr "%1%: pakeitus prievadą perkeliamas MCP serveris, prie kurio jungiasi agentai."
 
 msgid "Load behavior"
 msgstr "Įkelti elgseną"
@@ -12648,10 +12693,11 @@ msgstr "bitai"
 msgid "Associate files to OrcaSlicer"
 msgstr "Susieti failus su APslicer"
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: a file association is a setting of Windows."
-msgstr ""
+msgstr "%1%: failų susiejimas yra Windows nustatymas."
 
 msgid "Associate 3MF files to OrcaSlicer"
 msgstr "Susieti 3MF failus su „APslicer“"
@@ -12709,10 +12755,11 @@ msgstr "Pašalinti mišrios temperatūros ribojimą"
 msgid "With this option enabled, you can print materials with a large temperature difference together."
 msgstr "Įjungus šią parinktį, galite kartu spausdinti medžiagas, turinčias didelį temperatūrų skirtumą."
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: turning it on asks to confirm a warning first."
-msgstr ""
+msgstr "%1%: įjungiant pirmiausia reikia patvirtinti įspėjimą."
 
 # AI Translated
 msgid "Remember last print action"
@@ -12740,15 +12787,19 @@ msgstr ""
 "Bet kuri kita reikšmė visada atidaro tą rodinio tipą.\n"
 "Vėliau peržiūroje rodinio tipą vis tiek galima pakeisti."
 
+# AI Translated
 msgid "Simplify preview while dragging"
-msgstr ""
+msgstr "Supaprastinti peržiūrą tempiant"
 
+# AI Translated
 msgid "Solid model"
-msgstr ""
+msgstr "Vientisas modelis"
 
+# AI Translated
 msgid "Shell only"
-msgstr ""
+msgstr "Tik apvalkalas"
 
+# AI Translated
 msgid ""
 "What the sliced preview draws while you drag the camera or a preview slider, or zoom with the mouse wheel, so that large prints stay responsive. The full toolpaths are restored as soon as you let go.\n"
 "Off: the full toolpaths.\n"
@@ -12756,13 +12807,20 @@ msgid ""
 "Shell only: every layer without its sparse infill, internal solid infill, internal bridges and gap fill, which lie under the walls and skins. Walls, top and bottom surfaces, bridges, supports and the prime tower are drawn whole, so the print looks the same from outside.\n"
 "The bottom and top layers of the visible range are always drawn whole; a layer with no infill of its own, as with infill combination, takes the layers down to the nearest one with infill along."
 msgstr ""
+"Ką sluoksniuota peržiūra piešia, kai tempiate kamerą ar peržiūros slankiklį arba keičiate mastelį pelės ratuku, kad dideli spaudiniai išliktų sklandūs. Visos įrankio trajektorijos atkuriamos, kai tik atleidžiate.\n"
+"Išjungta: visos įrankio trajektorijos.\n"
+"Vientisas modelis: sluoksniuoti objektai ir valymo bokštas kaip vientisos formos dabartinio vaizdo spalvomis, apkirpti iki matomo sluoksnių intervalo; jo apatiniai ir viršutiniai sluoksniai bei atramos piešiami kaip įrankio trajektorijos. Neigiami tūriai neišpjaunami. Spausdinant objektą po objekto arba juostiniu spausdintuvu, visos įrankio trajektorijos išlieka.\n"
+"Tik apvalkalas: kiekvienas sluoksnis be reto užpildo, vidinio vientiso užpildo, vidinių tiltų ir plyšių užpildymo, kurie yra po sienelėmis ir paviršiais. Sienelės, viršutiniai ir apatiniai paviršiai, tiltai, atramos ir valymo bokštas piešiami visi, todėl iš išorės spaudinys atrodo taip pat.\n"
+"Apatinis ir viršutinis matomo intervalo sluoksniai visada piešiami visi; sluoksnis be savo užpildo, kaip derinant užpildą, piešiamas kartu su sluoksniais žemyn iki artimiausio sluoksnio su užpildu."
 
+# AI Translated
 msgid "Warn when the preview renders slowly"
-msgstr ""
+msgstr "Įspėti, kai peržiūra atvaizduojama lėtai"
 
+# AI Translated
 #. TRN "Shell only" and "Solid model" are values of "Simplify preview while dragging" above; keep them as translated there.
 msgid "Show a notification when the sliced preview draws slower than 15 frames per second for 5 seconds while you drag it. It suggests Shell only, or Solid model when Shell only is already on or would not help."
-msgstr ""
+msgstr "Rodo pranešimą, kai tempiant sluoksniuota peržiūra 5 sekundes piešiama lėčiau nei 15 kadrų per sekundę. Pasiūlo „Tik apvalkalas“ arba „Vientisas modelis“, kai „Tik apvalkalas“ jau įjungtas arba nepadėtų."
 
 # AI Translated
 msgid "Dim lower layers"
@@ -12933,44 +12991,57 @@ msgstr "Vilkti dešiniuoju pelės mygtuku"
 msgid "Set the action that dragging the right mouse button should perform."
 msgstr "Nustatykite veiksmą, kuris turi būti atliktas, velkant dešinįjį pelės mygtuką."
 
+# AI Translated
 msgid "Colours"
-msgstr ""
+msgstr "Spalvos"
 
+# AI Translated
 msgid "Main colour"
-msgstr ""
+msgstr "Pagrindinė spalva"
 
+# AI Translated
 msgid "Colour of the buttons, highlights and icons, for example #E8590C (orange), #7C3AED (purple) or #16A34A (green). Leave empty for the default colour."
-msgstr ""
+msgstr "Mygtukų, paryškinimų ir piktogramų spalva, pavyzdžiui, #E8590C (oranžinė), #7C3AED (violetinė) arba #16A34A (žalia). Palikite tuščią, kad būtų naudojama numatytoji spalva."
 
+# AI Translated
 msgid "Plate colour"
-msgstr ""
+msgstr "Plokštės spalva"
 
+# AI Translated
 msgid "Colour of the print plate in the 3D view, for example #3A3A3A. Leave empty for the default colour."
-msgstr ""
+msgstr "Spausdinimo plokštės spalva 3D vaizde, pavyzdžiui, #3A3A3A. Palikite tuščią, kad būtų naudojama numatytoji spalva."
 
+# AI Translated
 msgid "Text colour"
-msgstr ""
+msgstr "Teksto spalva"
 
+# AI Translated
 msgid "Colour of the text in the windows and panels, for example #1E1E1E. Leave empty for the default colour."
-msgstr ""
+msgstr "Teksto spalva languose ir skydeliuose, pavyzdžiui, #1E1E1E. Palikite tuščią, kad būtų naudojama numatytoji spalva."
 
+# AI Translated
 msgid "Background colour"
-msgstr ""
+msgstr "Fono spalva"
 
+# AI Translated
 msgid "Colour of the background of the windows and panels, for example #FAF7F2. Leave empty for the default colour."
-msgstr ""
+msgstr "Langų ir skydelių fono spalva, pavyzdžiui, #FAF7F2. Palikite tuščią, kad būtų naudojama numatytoji spalva."
 
+# AI Translated
 msgid "Background around the plate"
-msgstr ""
+msgstr "Fonas aplink plokštę"
 
+# AI Translated
 msgid "Colour of the 3D view around the plate. Leave empty to follow the background colour."
-msgstr ""
+msgstr "3D vaizdo spalva aplink plokštę. Palikite tuščią, kad būtų naudojama fono spalva."
 
+# AI Translated
 msgid "Plate takes the colour of the first filament"
-msgstr ""
+msgstr "Plokštė įgauna pirmosios gijos spalvą"
 
+# AI Translated
 msgid "The plate in the 3D view takes the colour of the first filament. Useful with multicolour printers."
-msgstr ""
+msgstr "Plokštė 3D vaizde įgauna pirmosios gijos spalvą. Naudinga daugiaspalviams spausdintuvams."
 
 msgid "General"
 msgstr "Bendras"
@@ -13056,11 +13127,13 @@ msgstr ""
 "Realistiškame vaizde peržiūroje paryškina įrankių trajektorijas kaip blizgų plastiką.\n"
 "Kai išjungta, peršviečiama gija būna matinė, o nepermatoma išlaiko paprasto vaizdo paryškinimą."
 
+# AI Translated
 msgid "Persistent"
-msgstr ""
+msgstr "Nuolatinis"
 
+# AI Translated
 msgid "When Outline is enabled in the 3D canvas menu, outlines visible objects even when they are not selected."
-msgstr ""
+msgstr "Kai 3D drobės meniu įjungtas „Kontūras“, matomi objektai apvedami kontūru, net kai jie nepasirinkti."
 
 msgid "Anti-aliasing"
 msgstr "Išlyginimas"
@@ -13191,10 +13264,11 @@ msgstr "Ryšys"
 msgid "Login region"
 msgstr "Prisijungimo regionas"
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: changing the login region signs out of the cloud account."
-msgstr ""
+msgstr "%1%: pakeitus prisijungimo regioną atsijungiama nuo debesijos paskyros."
 
 msgid "Stealth mode"
 msgstr "Slaptas režimas"
@@ -13250,10 +13324,11 @@ msgstr "„Bambu“ tinklo papildinys"
 msgid "Enable Bambu network plug-in"
 msgstr "Įjungti „Bambu“ tinklo papildinį"
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: enabling the Bambu network plug-in downloads and installs it."
-msgstr ""
+msgstr "%1%: įjungus „Bambu“ tinklo papildinį, jis atsisiunčiamas ir įdiegiamas."
 
 msgid "Network plug-in version"
 msgstr "Tinklo įskiepio versija"
@@ -13261,10 +13336,11 @@ msgstr "Tinklo įskiepio versija"
 msgid "Select the network plug-in version to use"
 msgstr "Pasirinkite naudotiną tinklo įskiepio versiją"
 
+# AI Translated
 #. TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
 #, boost-format
 msgid "%1%: switching the version downloads or reloads the network plug-in."
-msgstr ""
+msgstr "%1%: pakeitus versiją tinklo papildinys atsisiunčiamas arba įkeliamas iš naujo."
 
 msgid "Skip AMS blacklist check"
 msgstr "Praleisti AMS draudžiamo sąrašo tikrinimą"
@@ -13337,208 +13413,256 @@ msgstr "testavimas"
 msgid "trace"
 msgstr "sekimas"
 
+# AI Translated
 #. TRN %1% is a preference's key.
 #, boost-format
 msgid "%1% is a checkbox: give true or false."
-msgstr ""
+msgstr "%1% yra žymimasis langelis: nurodykite true arba false."
 
+# AI Translated
 #. TRN %1% is a preference's key, %2% the value a call gave it.
 #, boost-format
 msgid "%1% has no choice \"%2%\"."
-msgstr ""
+msgstr "%1% neturi pasirinkimo \"%2%\"."
 
+# AI Translated
 #. TRN %1% is a preference's key.
 #, boost-format
 msgid "%1% takes a number."
-msgstr ""
+msgstr "%1% priima skaičių."
 
+# AI Translated
 #. TRN %1% is a preference's key.
 #, boost-format
 msgid "%1% takes a whole number."
-msgstr ""
+msgstr "%1% priima sveikąjį skaičių."
 
+# AI Translated
 #. TRN %1% is a preference's key, %2% and %3% the lowest and highest numbers it takes.
 #, boost-format
 msgid "%1% takes a number from %2% to %3%."
-msgstr ""
+msgstr "%1% priima skaičių nuo %2% iki %3%."
 
+# AI Translated
 #. TRN %1% is a preference's key, %2% the lowest number it takes.
 #, boost-format
 msgid "%1% takes a number of at least %2%."
-msgstr ""
+msgstr "%1% priima skaičių, ne mažesnį nei %2%."
 
+# AI Translated
 #. TRN %1% is a preference's key, %2% the highest number it takes.
 #, boost-format
 msgid "%1% takes a number of at most %2%."
-msgstr ""
+msgstr "%1% priima skaičių, ne didesnį nei %2%."
 
+# AI Translated
 #. TRN %1% is a preference's key.
 #, boost-format
 msgid "%1% takes a text."
-msgstr ""
+msgstr "%1% priima tekstą."
 
+# AI Translated
 #. TRN %1% is a preference's key, %2% the text a call gave it.
 #, boost-format
 msgid "%1% takes the absolute path of an existing folder, which \"%2%\" is not."
-msgstr ""
+msgstr "%1% priima absoliutų esamo aplanko kelią, o \"%2%\" toks nėra."
 
+# AI Translated
 #. TRN %1% is the name of a setting a call asked for.
 #, boost-format
 msgid "%1% is not a setting of the Preferences dialog."
-msgstr ""
+msgstr "%1% nėra parinkčių dialogo lango nustatymas."
 
+# AI Translated
 #. TRN %1% is the name of a setting that the Preferences dialog shows only in some cases.
 #, boost-format
 msgid "The Preferences dialog does not show %1% now."
-msgstr ""
+msgstr "Parinkčių dialogo langas dabar nerodo %1%."
 
+# AI Translated
 #, boost-format
 msgid "\"%1%\" names several hidden presets. Use the preset's internal name."
-msgstr ""
+msgstr "\"%1%\" atitinka kelis paslėptus profilius. Naudokite vidinį profilio pavadinimą."
 
+# AI Translated
 #, boost-format
 msgid "\"%1%\" is not compatible with the selected printer."
-msgstr ""
+msgstr "\"%1%\" nesuderinamas su pasirinktu spausdintuvu."
 
+# AI Translated
 #. TRN %1% is a preset name, %2% a filament slot number.
 #, boost-format
 msgid "The selector of filament slot %2% does not offer \"%1%\"."
-msgstr ""
+msgstr "Gijos lizdo %2% parinkiklis nesiūlo \"%1%\"."
 
+# AI Translated
 #, boost-format
 msgid "The preset selector does not offer \"%1%\"."
-msgstr ""
+msgstr "Profilio parinkiklis nesiūlo \"%1%\"."
 
+# AI Translated
 #, boost-format
 msgid "The name \"%1%\" is ambiguous in the selector of filament slot %2%. Use the preset's internal name."
-msgstr ""
+msgstr "Pavadinimas \"%1%\" gijos lizdo %2% parinkiklyje nevienareikšmis. Naudokite vidinį profilio pavadinimą."
 
+# AI Translated
 #, boost-format
 msgid "The name \"%1%\" is ambiguous in the preset selector. Use the preset's internal name."
-msgstr ""
+msgstr "Pavadinimas \"%1%\" profilio parinkiklyje nevienareikšmis. Naudokite vidinį profilio pavadinimą."
 
+# AI Translated
 msgid "The settings tab is not available."
-msgstr ""
+msgstr "Nustatymų skirtukas nepasiekiamas."
 
+# AI Translated
 #. TRN %1% is the filament slot number asked for, %2% the last slot's number.
 #, boost-format
 msgid "Filament slot %1% does not exist (the slots are 1..%2%)"
-msgstr ""
+msgstr "Gijos lizdo %1% nėra (lizdai yra 1..%2%)"
 
+# AI Translated
 msgid "The unsaved changes cannot be transferred: a printer's changes stay with it."
-msgstr ""
+msgstr "Neišsaugotų pakeitimų perkelti negalima: spausdintuvo pakeitimai lieka su juo."
 
+# AI Translated
 #, boost-format
 msgid "The unsaved changes cannot be transferred: \"%1%\" is a filament of another type."
-msgstr ""
+msgstr "Neišsaugotų pakeitimų perkelti negalima: \"%1%\" yra kito tipo gija."
 
+# AI Translated
 #, boost-format
 msgid "Filament slot %1% is a mixed-color virtual slot, which has no filament preset of its own."
-msgstr ""
+msgstr "Gijos lizdas %1% yra mišrių spalvų virtualus lizdas, neturintis savo gijos profilio."
 
+# AI Translated
 #, boost-format
 msgid "Selecting \"%1%\" was cancelled."
-msgstr ""
+msgstr "\"%1%\" pasirinkimas atšauktas."
 
+# AI Translated
 #. TRN %1% is the preset asked for, %2% the one that is selected.
 #, boost-format
 msgid "\"%2%\" was selected instead of \"%1%\"."
-msgstr ""
+msgstr "Vietoj \"%1%\" pasirinkta \"%2%\"."
 
+# AI Translated
 msgid ""
 "No presets were imported.\n"
 "Hint: Make sure you have added the corresponding printer before importing the configs."
 msgstr ""
+"Neimportuotas nė vienas profilis.\n"
+"Patarimas: prieš importuodami profilius įsitikinkite, kad pridėjote atitinkamą spausdintuvą."
 
 # AI Translated
 msgid "Sign in to sync presets."
 msgstr "Prisijunkite, kad sinchronizuotumėte profilius."
 
+# AI Translated
 msgid "Filament slots belong to a filament (FFF) project, not to a G-code file."
-msgstr ""
+msgstr "Gijų lizdai priklauso gijinio (FFF) spausdinimo projektui, o ne G-code failui."
 
+# AI Translated
 msgid "No more filament slots can be added."
-msgstr ""
+msgstr "Daugiau gijų lizdų pridėti negalima."
 
+# AI Translated
 msgid "The only filament slot cannot be deleted."
-msgstr ""
+msgstr "Vienintelio gijos lizdo ištrinti negalima."
 
+# AI Translated
 msgid "Give the filaments and their ratios together, or neither for the dialog."
-msgstr ""
+msgstr "Nurodykite gijas ir jų santykius kartu arba nieko – tada atsidarys dialogo langas."
 
+# AI Translated
 msgid "No filament slot was added."
-msgstr ""
+msgstr "Nepridėtas nė vienas gijos lizdas."
 
+# AI Translated
 #. TRN %1% is the number of the last filament slot.
 #, boost-format
 msgid "Filament slot must be 1 to %1%."
-msgstr ""
+msgstr "Gijos lizdas turi būti nuo 1 iki %1%."
 
+# AI Translated
 #. TRN %1% is the number of the last filament slot.
 #, boost-format
 msgid "The slot to merge into must be 1 to %1%."
-msgstr ""
+msgstr "Lizdas, į kurį sujungiama, turi būti nuo 1 iki %1%."
 
+# AI Translated
 msgid "A filament slot cannot be merged into itself."
-msgstr ""
+msgstr "Gijos lizdo negalima sujungti su juo pačiu."
 
+# AI Translated
 #. TRN %1% is a filament slot number.
 #, boost-format
 msgid "Filament slot %1% is a mixed filament, which can be deleted but not merged."
-msgstr ""
+msgstr "Gijos lizdas %1% yra mišri gija, kurią galima ištrinti, bet ne sujungti."
 
+# AI Translated
 msgid "With one physical filament the mixed filaments are hidden and cannot be deleted; add a filament slot first."
-msgstr ""
+msgstr "Turint vieną fizinę giją, mišrios gijos paslėptos ir jų ištrinti negalima; pirmiausia pridėkite gijos lizdą."
 
+# AI Translated
 #, boost-format
 msgid "Deleting filament slot %1% shifts the tool numbers of the slots after it."
-msgstr ""
+msgstr "Ištrynus gijos lizdą %1%, pasislenka po jo esančių lizdų įrankių numeriai."
 
+# AI Translated
 #. TRN %1% is a filament slot number, %2% the slot of the mixed filament that mixes it.
 #, boost-format
 msgid "Merging filament slot %1% into the mixed filament of slot %2% removes a filament that mixed filament mixes."
-msgstr ""
+msgstr "Sujungus gijos lizdą %1% su lizdo %2% mišria gija, pašalinama gija, kurią ta mišri gija maišo."
 
+# AI Translated
 #. TRN %1% is a filament slot number.
 #, boost-format
 msgid "Merging filament slot %1% was cancelled."
-msgstr ""
+msgstr "Gijos lizdo %1% sujungimas atšauktas."
 
+# AI Translated
 #. TRN %1% is a filament slot number.
 #, boost-format
 msgid "Deleting filament slot %1% was cancelled."
-msgstr ""
+msgstr "Gijos lizdo %1% ištrynimas atšauktas."
 
+# AI Translated
 msgid "The filament slot was not deleted."
-msgstr ""
+msgstr "Gijos lizdas neištrintas."
 
+# AI Translated
 #. TRN %1% is a filament slot number.
 #, boost-format
 msgid "Filament %1% is named twice: a mixed filament mixes each filament once."
-msgstr ""
+msgstr "Gija %1% nurodyta du kartus: mišri gija kiekvieną giją maišo tik kartą."
 
+# AI Translated
 msgid "A mixed filament mixes two filaments or more."
-msgstr ""
+msgstr "Mišri gija maišo dvi ar daugiau gijų."
 
+# AI Translated
 #. TRN %1% is the filament slot asked for, %2% the number of the last filament that can be mixed.
 #, boost-format
 msgid "Filament %1% does not exist: the filaments that mix are 1 to %2%."
-msgstr ""
+msgstr "Gijos %1% nėra: maišyti galima gijas nuo 1 iki %2%."
 
 # AI Translated
 msgid "Cannot mix different filament types"
 msgstr "Negalima maišyti skirtingų tipų gijų"
 
+# AI Translated
 msgid "Give one ratio per filament, as percentages that add up to 100."
-msgstr ""
+msgstr "Nurodykite po vieną santykį kiekvienai gijai procentais, kurių suma lygi 100."
 
+# AI Translated
 msgid "No mixed filament was added."
-msgstr ""
+msgstr "Nepridėta jokia mišri gija."
 
+# AI Translated
 #. TRN %1% is a filament slot number.
 #, boost-format
 msgid "Filament slot %1% is not a mixed filament."
-msgstr ""
+msgstr "Gijos lizdas %1% nėra mišri gija."
 
 # AI Translated
 msgid "Connect a printer to synchronize the AMS filament list."
@@ -13566,87 +13690,110 @@ msgstr "Visos spausdintuve esančios gijos yra nežinomo tipo. Gijos tipą nusta
 msgid "The currently connected printer on the device page is not %s. Please switch to %s before syncing."
 msgstr "Įrenginio puslapyje šiuo metu prijungtas spausdintuvas nėra %s. Prieš sinchronizuodami perjunkite į %s."
 
+# AI Translated
 msgid "Map takes a project with objects on a plate; with none, the filament list is overwritten."
-msgstr ""
+msgstr "Susiejimui reikia projekto su objektais plokštėje; be jų gijų sąrašas perrašomas."
 
 msgid "There are no compatible filaments, and sync is not performed."
 msgstr "Čia nėra suderinamų gijų, sinchronizacija nebuvo atlikta."
 
+# AI Translated
 msgid "This printer has no print host. Set one in the printer's connection settings."
-msgstr ""
+msgstr "Šis spausdintuvas neturi spausdinimo serverio. Nustatykite jį spausdintuvo ryšio nustatymuose."
 
+# AI Translated
 msgid "Not every plate is sliced and ready to print. Slice all plates first."
-msgstr ""
+msgstr "Ne visos plokštės sluoksniuotos ir paruoštos spausdinti. Pirmiausia sluoksniuokite visas plokštes."
 
+# AI Translated
 msgid "The plate is not sliced and ready to print. Slice it first."
-msgstr ""
+msgstr "Plokštė nesluoksniuota ir neparuošta spausdinti. Pirmiausia ją sluoksniuokite."
 
+# AI Translated
 msgid "For this printer the Print button offers no action on all plates. Name one plate."
-msgstr ""
+msgstr "Šiam spausdintuvui mygtukas „Spausdinti“ nesiūlo veiksmo visoms plokštėms. Nurodykite vieną plokštę."
 
+# AI Translated
 msgid "This printer's kind of print host has no connection test."
-msgstr ""
+msgstr "Šio spausdintuvo spausdinimo serverio tipas neturi ryšio testo."
 
+# AI Translated
 msgid "No printer is connected. Connect one on the Device tab."
-msgstr ""
+msgstr "Neprijungtas joks spausdintuvas. Prijunkite jį skirtuke „Įrenginys“."
 
+# AI Translated
 #, boost-format
 msgid "The printer's state is %1%, in which its print cannot be paused."
-msgstr ""
+msgstr "Spausdintuvo būsena yra %1%, kurioje spausdinimo pristabdyti negalima."
 
+# AI Translated
 #, boost-format
 msgid "The printer's state is %1%, in which no print is paused to resume."
-msgstr ""
+msgstr "Spausdintuvo būsena yra %1%, kurioje nėra pristabdyto spausdinimo, kurį būtų galima tęsti."
 
+# AI Translated
 #, boost-format
 msgid "The printer's state is %1%, in which no print runs to stop."
-msgstr ""
+msgstr "Spausdintuvo būsena yra %1%, kurioje nevyksta spausdinimas, kurį būtų galima sustabdyti."
 
+# AI Translated
 msgid "The printer does not support this command."
-msgstr ""
+msgstr "Spausdintuvas nepalaiko šios komandos."
 
+# AI Translated
 #, boost-format
 msgid "The command was not sent to the printer (error %1%)."
-msgstr ""
+msgstr "Komanda nebuvo išsiųsta į spausdintuvą (klaida %1%)."
 
+# AI Translated
 msgid "A cut object keeps its number of instances."
-msgstr ""
+msgstr "Perpjautas objektas išlaiko savo kopijų skaičių."
 
+# AI Translated
 msgid "The project has unsaved changes."
-msgstr ""
+msgstr "Projekte yra neišsaugotų pakeitimų."
 
+# AI Translated
 #. TRN %1% is a file's path inside a ZIP archive.
 #, boost-format
 msgid "The archive holds no model file %1%."
-msgstr ""
+msgstr "Archyve nėra modelio failo %1%."
 
+# AI Translated
 #. TRN %1% is a file's path.
 #, boost-format
 msgid "%1% could not be read as a ZIP archive."
-msgstr ""
+msgstr "%1% nepavyko perskaityti kaip ZIP archyvo."
 
+# AI Translated
 msgid "Nothing was imported."
-msgstr ""
+msgstr "Nieko neimportuota."
 
+# AI Translated
 msgid "A project is saved without G-code, so its file name cannot end in .gcode.3mf. Export the sliced file instead."
-msgstr ""
+msgstr "Projektas išsaugomas be G-code, todėl jo failo pavadinimas negali baigtis .gcode.3mf. Vietoj to eksportuokite sluoksniuotą failą."
 
+# AI Translated
 msgid "The project was not saved."
-msgstr ""
+msgstr "Projektas neišsaugotas."
 
+# AI Translated
 msgid "Make every instance of the object printable first."
-msgstr ""
+msgstr "Pirmiausia leiskite spausdinti visas objekto kopijas."
 
+# AI Translated
 #. TRN %1% is an object's name.
 #, boost-format
 msgid "\"%1%\" has one instance, and an object keeps at least one."
-msgstr ""
+msgstr "\"%1%\" turi vieną kopiją, o objektas visada turi bent vieną."
 
+# AI Translated
 msgid "The number of instances is a whole number from 1 to 1000."
-msgstr ""
+msgstr "Kopijų skaičius yra sveikasis skaičius nuo 1 iki 1000."
 
+# AI Translated
 msgid "Close the gizmo that is editing the object first."
-msgstr ""
+msgstr "Pirmiausia uždarykite manipuliatorių, kuris redaguoja objektą."
 
 msgctxt "Layers"
 msgid "Top"
@@ -13977,8 +14124,9 @@ msgctxt "IDEX/IQEX role"
 msgid "Span"
 msgstr "Span"
 
+# AI Translated
 msgid "Drives every sliced path. Always tool 1 — use Tool 1 Position above to choose which corner of the bed it occupies. It cannot be moved from the grid."
-msgstr ""
+msgstr "Valdo visas sluoksniuotas trajektorijas. Visada 1 įrankis – naudodami aukščiau esančią „1 įrankio padėtis“ pasirinkite, kurį pagrindo kampą jis užima. Jo negalima perkelti iš tinklelio."
 
 # AI Translated
 msgid "Follows the Primary at the firmware level, printing the same paths offset into its own zone."
@@ -14176,23 +14324,28 @@ msgstr "Yra nenustatytų purkštukų tipų. Prieš sinchronizuodami nustatykite 
 msgid "Sync extruder infomation"
 msgstr "Sinchronizuoti ekstruderio informaciją"
 
+# AI Translated
 msgid "Delete this printer"
-msgstr ""
+msgstr "Ištrinti šį spausdintuvą"
 
 msgid "Synchronize nozzle information and the number of AMS"
 msgstr "Sinchronizuoti purkštuko informaciją ir AMS skaičių"
 
+# AI Translated
 msgid "+ Add"
-msgstr ""
+msgstr "+ Pridėti"
 
+# AI Translated
 msgid "Add another printer (brand and model)"
-msgstr ""
+msgstr "Pridėti kitą spausdintuvą (prekės ženklas ir modelis)"
 
+# AI Translated
 msgid "+ Create"
-msgstr ""
+msgstr "+ Sukurti"
 
+# AI Translated
 msgid "Create a custom printer (your own settings)"
-msgstr ""
+msgstr "Sukurti pasirinktinį spausdintuvą (savi nustatymai)"
 
 msgid "Click to edit preset"
 msgstr "Spustelėkite, norėdami redaguoti profilį"
@@ -14224,11 +14377,13 @@ msgstr "Pašalinti paskutinę giją"
 msgid "Synchronize filament list from AMS"
 msgstr "Sinchronizuoti gijų sąrašą iš AMS"
 
+# AI Translated
 msgid "+ More filaments"
-msgstr ""
+msgstr "+ Daugiau gijų"
 
+# AI Translated
 msgid "Add other filaments (brands and types)"
-msgstr ""
+msgstr "Pridėti kitų gijų (prekės ženklai ir tipai)"
 
 msgid "Set filaments to use"
 msgstr "Nustatyti gijas naudojimui"
@@ -14259,8 +14414,9 @@ msgstr "Plokštės, objekto ir dalies paieška."
 msgid "Pellets"
 msgstr "Granulės"
 
+# AI Translated
 msgid "The settings of this printer come from a single source (firmware or web search). Check the bed size, the first layer and the retraction before a long print."
-msgstr ""
+msgstr "Šio spausdintuvo nustatymai gauti iš vieno šaltinio (programinės aparatinės įrangos arba paieškos internete). Prieš ilgą spausdinimą patikrinkite pagrindo dydį, pirmąjį sluoksnį ir atitraukimą."
 
 # AI Translated
 msgid "Mixed filament has broken component references"
@@ -14278,8 +14434,9 @@ msgstr[0] "Pašalinti %1% mišrią giją?"
 msgstr[1] "Pašalinti visas %1% mišrias gijas?"
 msgstr[2] "Pašalinti visas %1% mišrių gijų?"
 
+# AI Translated
 msgid "Removing this filament will shift the tool numbers of later filament slots. Check that the filament assignments still match your printer's physical tools. Continue?"
-msgstr ""
+msgstr "Pašalinus šią giją, pasislinks tolesnių gijų lizdų įrankių numeriai. Patikrinkite, ar gijų priskyrimai vis dar atitinka fizinius jūsų spausdintuvo įrankius. Tęsti?"
 
 # AI Translated
 msgid "The target mixed filament uses this physical filament as a component. Merging will remove this physical filament and may invalidate the mixed filament. Continue?"
@@ -14496,8 +14653,9 @@ msgstr "Ar norite sinchronizuoti spausdintuvo informaciją ir automatiškai perj
 msgid "This project contains a model made in the Design tab and no other geometry. Enable \"CAD feature (experimental)\" in Preferences and restart to see and edit it; it is kept when the project is saved."
 msgstr "Šiame projekte yra skirtuke „Projektavimas“ sukurtas modelis ir jokios kitos geometrijos. Įjunkite \"CAD funkcija (eksperimentinė)\" skiltyje „Parinktys“ ir paleiskite programą iš naujo, kad galėtumėte jį matyti ir redaguoti; išsaugant projektą jis išlaikomas."
 
+# AI Translated
 msgid "The invalid area has been removed, so please define it again using a valid polygon."
-msgstr ""
+msgstr "Netinkama sritis pašalinta, todėl apibrėžkite ją iš naujo tinkamu daugiakampiu."
 
 msgid "Your object appears to be too large, do you want to scale it down to fit the print bed automatically?"
 msgstr "Jūsų objektas per didelis. Ar norite jį automatiškai sumažinti, kad tilptų ant spausdinimo pagrindo?"
@@ -14621,9 +14779,10 @@ msgstr "Netinkami duomenys"
 msgid "Slicing Canceled"
 msgstr "Sluoksniavimas atšauktas"
 
+# AI Translated
 #, boost-format
 msgid "Filament %1%: this print needs %2% g, but only %3% g are left on the spool."
-msgstr ""
+msgstr "Gija %1%: šiam spausdinimui reikia %2% g, bet ritėje liko tik %3% g."
 
 # AI Translated
 #, c-format, boost-format
@@ -14889,9 +15048,10 @@ msgstr "Atidaryti kaip projektą"
 msgid "Import geometry only"
 msgstr "Importuoti tik geometriją"
 
+# AI Translated
 #, boost-format
 msgid "This project was made for another printer (%1%): only the parts were loaded, your printer and settings are kept."
-msgstr ""
+msgstr "Šis projektas sukurtas kitam spausdintuvui (%1%): įkeltos tik dalys, jūsų spausdintuvas ir nustatymai išlaikyti."
 
 # AI Translated
 msgid "Only one G-code file can be opened at a time."
@@ -15005,10 +15165,13 @@ msgstr ""
 "Spausdinimas pagal objektus:\n"
 "Siekiant spausdinant išvengti susidūrimų, patariama naudoti automatinį išdėstymą."
 
+# AI Translated
 msgid ""
 "Arrange is not available when printing by object with a per-object skirt and Skirt minimum extrusion length is not zero.\n"
 "Please set Skirt minimum extrusion length to zero or change the print sequence or skirt type to use Arrange."
 msgstr ""
+"„Išdėstyti“ nepasiekiama spausdinant po objektą su kiekvieno objekto apvadu, kai „Minimalus apvado išspaudimo ilgis“ nėra nulis.\n"
+"Nustatykite „Minimalus apvado išspaudimo ilgis“ į nulį arba pakeiskite spausdinimo eigą ar apvado tipą, kad galėtumėte naudoti „Išdėstyti“."
 
 # AI Translated
 msgid "Send G-code"
@@ -15120,10 +15283,11 @@ msgstr "Trikampių: %1%\n"
 msgid "Use \"Fix Model\" to repair the mesh."
 msgstr "Naudokite funkciją „Sutaisyti modelį“, kad pataisytumėte dalį."
 
+# AI Translated
 #. TRN %1%: plate number, %2%: filament number, %3%: filament preset name, %4%: build plate type, such as "Textured PEI Plate"
 #, boost-format
 msgid "Plate %1%: filament %2% (%3%) has a bed temperature of 0 on the %4%. Filament presets use 0 for plates that do not suit the filament; if you did not set it on purpose, choose another plate."
-msgstr ""
+msgstr "Plokštė %1%: gija %2% (%3%) turi 0 pagrindo temperatūrą ant %4%. Gijų profiliai naudoja 0 tiems pagrindams, kurie gijai netinka; jei to nenustatėte sąmoningai, pasirinkite kitą pagrindą."
 
 #, c-format, boost-format
 msgid "Plate %d: %s is not suggested for use printing filament %s (%s). If you still want to do this print job, please set this filament's bed temperature to a number that is not zero."
@@ -15233,52 +15397,70 @@ msgstr "Pasirinkite atsisiunčiamų failų aplanką"
 msgid "Choose Download Directory"
 msgstr "Pasirinkite parsisiuntimo katalogą"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Another OrcaSlicer window is serving agents. This window takes over when it closes."
-msgstr "Another APslicer window is serving agents. This window takes over when it closes."
+msgstr "Agentus aptarnauja kitas APslicer langas. Šis langas perims, kai jis bus uždarytas."
 
+# AI Translated
 msgid "Not running"
-msgstr ""
+msgstr "Neveikia"
 
+# AI Translated
 msgid "The port must be between 1024 and 65535"
-msgstr ""
+msgstr "Prievadas turi būti nuo 1024 iki 65535"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "The agent connects to the open OrcaSlicer while the MCP server is on. The setup holds the access token, so don't share it."
-msgstr "The agent connects to the open APslicer while the MCP server is on. The setup holds the access token, so don't share it."
+msgstr "Agentas jungiasi prie atidaryto APslicer, kol MCP serveris įjungtas. Sąrankoje yra prieigos raktas, todėl ja nesidalykite."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "The agent starts this copy of OrcaSlicer when it isn't open, so set the agent up again after OrcaSlicer moves."
-msgstr "The agent starts this copy of APslicer when it isn't open, so set the agent up again after APslicer moves."
+msgstr "Agentas paleidžia šią APslicer kopiją, kai ji neatidaryta, todėl perkėlę APslicer agentą nustatykite iš naujo."
 
+# AI Translated
 msgid "Run the copied command in a terminal, then start a new Claude Code session."
-msgstr ""
+msgstr "Paleiskite nukopijuotą komandą terminale, tada pradėkite naują Claude Code seansą."
 
+# AI Translated
 msgid "Add the copied lines to config.toml in the .codex folder of your home folder, then start a new Codex session."
-msgstr ""
+msgstr "Pridėkite nukopijuotas eilutes į config.toml savo namų aplanko .codex aplanke, tada pradėkite naują Codex seansą."
 
+# AI Translated
 msgid "Add the copied setting to opencode.json in the .config/opencode folder of your home folder, then restart opencode."
-msgstr ""
+msgstr "Pridėkite nukopijuotą nustatymą į opencode.json savo namų aplanko .config/opencode aplanke, tada iš naujo paleiskite opencode."
 
+# AI Translated
 msgid "Add the copied entry to cordis.patch.yml in the .dsh folder of your home folder, then restart DeepSeek Harness."
-msgstr ""
+msgstr "Pridėkite nukopijuotą įrašą į cordis.patch.yml savo namų aplanko .dsh aplanke, tada iš naujo paleiskite DeepSeek Harness."
 
+# AI Translated
 msgid "Other apps"
-msgstr ""
+msgstr "Kitos programos"
 
+# AI Translated
 msgid "Add the copied settings to the app's MCP configuration file. For an app that can't connect over HTTP, choose stdio."
-msgstr ""
+msgstr "Pridėkite nukopijuotus nustatymus į programos MCP konfigūracijos failą. Programai, kuri negali jungtis per HTTP, pasirinkite stdio."
 
+# AI Translated
 #. TRN Preferences, after a setting that a command line option turned on until OrcaSlicer closes. The row
 #. shows the saved setting, which the option does not change.
 msgid "(on for this run by the command line)"
-msgstr ""
+msgstr "(šiam paleidimui įjungta komandų eilute)"
 
+# AI Translated
 msgid "Unrestricted"
-msgstr ""
+msgstr "Be apribojimų"
 
+# AI Translated
 msgid "Restricted"
-msgstr ""
+msgstr "Apribota"
 
+# AI Translated
 msgid "Change"
-msgstr ""
+msgstr "Keisti"
 
 #, c-format, boost-format
 msgid ""
@@ -15391,35 +15573,47 @@ msgstr "Metrinė"
 msgid "Imperial"
 msgstr "Imperinė"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Let AI agents such as Claude Code and Codex open and slice models, change settings and take screenshots while OrcaSlicer is open. Only programs on this computer can connect."
-msgstr "Let AI agents such as Claude Code and Codex open and slice models, change settings and take screenshots while APslicer is open. Only programs on this computer can connect."
+msgstr "Leidžia DI agentams, tokiems kaip Claude Code ir Codex, atidaryti ir sluoksniuoti modelius, keisti nustatymus ir daryti ekrano kopijas, kol APslicer atidarytas. Prisijungti gali tik šio kompiuterio programos."
 
+# AI Translated
 msgid "Toolbar"
-msgstr ""
+msgstr "Įrankių juosta"
 
 msgid "Customize"
 msgstr "Pritaikyti"
 
+# AI Translated
 msgid "Server address"
-msgstr ""
+msgstr "Serverio adresas"
 
+# AI Translated
 msgid "The address agents connect to over HTTP, with the access token."
-msgstr ""
+msgstr "Adresas, prie kurio agentai jungiasi per HTTP su prieigos raktu."
 
+# AI Translated
 msgid "Connection type"
-msgstr ""
+msgstr "Ryšio tipas"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "How the agent you set up below connects to OrcaSlicer."
-msgstr "How the agent you set up below connects to APslicer."
+msgstr "Kaip žemiau nustatomas agentas jungiasi prie APslicer."
 
+# AI Translated
 msgid "Add to an agent"
-msgstr ""
+msgstr "Pridėti prie agento"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Copy the setup that connects the chosen agent to OrcaSlicer."
-msgstr "Copy the setup that connects the chosen agent to APslicer."
+msgstr "Nukopijuokite sąranką, kuri prijungia pasirinktą agentą prie APslicer."
 
+# AI Translated
 msgid "Whether Python scripts are subject to the same permission checks as plugins, or bypass them."
-msgstr ""
+msgstr "Ar Python scenarijams taikomi tie patys leidimų patikrinimai kaip papildiniams, ar jie juos apeina."
 
 msgid "File associations for the Microsoft Store version are managed by Windows Settings."
 msgstr "„Microsoft Store“ versijos failų susiejimai valdomi „Windows“ nustatymuose."
@@ -15430,20 +15624,25 @@ msgstr "Atidaryti „Windows“ numatytųjų programų nustatymus"
 msgid "Associate web links to OrcaSlicer"
 msgstr "Susieti interneto nuorodas su APslicer"
 
+# AI Translated
 msgid "The configured outline color is invalid."
-msgstr ""
+msgstr "Nustatyta kontūro spalva netinkama."
 
+# AI Translated
 msgid "Persistent color"
-msgstr ""
+msgstr "Nuolatinė spalva"
 
+# AI Translated
 msgid "Choose the color of the persistent outlines of unselected objects."
-msgstr ""
+msgstr "Pasirinkite nuolatinių nepasirinktų objektų kontūrų spalvą."
 
+# AI Translated
 msgid "Selection color"
-msgstr ""
+msgstr "Pasirinkimo spalva"
 
+# AI Translated
 msgid "Choose the color of the outlines of selected objects."
-msgstr ""
+msgstr "Pasirinkite pasirinktų objektų kontūrų spalvą."
 
 # AI Translated
 msgid "3D scene benchmark"
@@ -15687,8 +15886,9 @@ msgstr "Gija %d (mišri)"
 msgid "%1% needs %2%, whose material will not be published."
 msgstr "%1% reikalauja %2%, kurios medžiaga nebus paskelbta."
 
+# AI Translated
 msgid "To publish a mixed filament, publish every filament it uses."
-msgstr ""
+msgstr "Norėdami paskelbti mišrią giją, paskelbkite visas jos naudojamas gijas."
 
 # AI Translated
 msgid "Publish anyway"
@@ -15718,23 +15918,28 @@ msgstr "Pilnas talpinimas"
 msgid "Embed the entire filament of this slot in the 3MF file"
 msgstr "Įterpti visą šio lizdo giją į 3MF failą"
 
+# AI Translated
 msgctxt "Publish"
 msgid "Color"
-msgstr ""
+msgstr "Spalva"
 
+# AI Translated
 msgid "Publish this filament slot's color in the 3MF file"
-msgstr ""
+msgstr "Paskelbti šio gijos lizdo spalvą 3MF faile"
 
+# AI Translated
 msgctxt "Publish"
 msgid "Type"
-msgstr ""
+msgstr "Tipas"
 
+# AI Translated
 msgid "Publish this filament slot's material type in the 3MF file"
-msgstr ""
+msgstr "Paskelbti šio gijos lizdo medžiagos tipą 3MF faile"
 
+# AI Translated
 #, c-format, boost-format
 msgid "Slot %d uses \"%s\". Select that filament in the sidebar first to edit its settings."
-msgstr ""
+msgstr "Lizdas %d naudoja \"%s\". Norėdami redaguoti jo nustatymus, pirmiausia pasirinkite tą giją šoniniame skydelyje."
 
 # AI Translated
 msgid "Filter non-selected"
@@ -15790,10 +15995,13 @@ msgstr "Profilis „%1%“ jau egzistuoja ir yra nesuderinamas su dabartiniu spa
 msgid "Please note that saving will overwrite the current preset."
 msgstr "Atkreipkite dėmesį, kad išsaugojus bus perrašytas šis profilis."
 
+# AI Translated
 msgid ""
 "Name is invalid;\n"
 "control characters are not allowed."
 msgstr ""
+"Pavadinimas netinkamas;\n"
+"valdymo simboliai neleidžiami."
 
 # AI Translated
 msgid "The name is a reserved system name."
@@ -16876,8 +17084,9 @@ msgstr "pilnas profilio pavadinimas"
 msgid "symbolic profile name"
 msgstr "simbolinis profilio pavadinimas"
 
+# AI Translated
 msgid "Layers and perimeters"
-msgstr ""
+msgstr "Sluoksniai ir perimetrai"
 
 msgid "Walls"
 msgstr "Sienos"
@@ -16894,8 +17103,9 @@ msgstr "Sienos ir paviršiai"
 msgid "Bridging"
 msgstr "Tiltai"
 
+# AI Translated
 msgid "Skirt and brim"
-msgstr ""
+msgstr "Apvadas ir kraštas"
 
 msgid "Raft"
 msgstr "Platforma"
@@ -16909,8 +17119,9 @@ msgstr "Atramų lyginimas"
 msgid "Tree supports"
 msgstr "Medžio tipo atramos"
 
+# AI Translated
 msgid "Speed definition"
-msgstr ""
+msgstr "Greičio apibrėžimas"
 
 msgid "First layer speed"
 msgstr "Pradinio sluoksnio greitis"
@@ -16924,8 +17135,9 @@ msgstr "Iškyšų greitis"
 msgid "Set speed for external and internal bridges"
 msgstr "Vidinių ir išorinių tiltų greitis"
 
+# AI Translated
 msgid "Set volumetric speed for external and internal bridges"
-msgstr ""
+msgstr "Vidinių ir išorinių tiltų tūrinis greitis"
 
 msgid "Travel speed"
 msgstr "Judėjimo greitis"
@@ -16958,8 +17170,9 @@ msgstr "Z ašies kontūravimas"
 msgid "Special mode"
 msgstr "Specialus režimas"
 
+# AI Translated
 msgid "Output options"
-msgstr ""
+msgstr "Išvesties parinktys"
 
 # AI Translated
 msgid "G-code output"
@@ -16994,8 +17207,9 @@ msgstr "Dažnai"
 msgid "Custom filament print order is unavailable while the plate contains mixed-color filaments."
 msgstr "Pasirinktinė gijų spausdinimo tvarka negalima, kol plokštėje yra mišrios spalvos gijų."
 
+# AI Translated
 msgid "Fuzzy Skin"
-msgstr ""
+msgstr "Grublėtas paviršius"
 
 # AI Translated
 #, c-format, boost-format
@@ -17228,11 +17442,13 @@ msgstr "Pasirinktas spausdintuvas nepalaiko kameros temperatūros valdymo."
 msgid "Set nonzero volumetric speed coefficients before enabling adaptive volumetric speed."
 msgstr "Prieš įjungdami prisitaikantį tūrinį greitį, nustatykite nenulinius tūrinio greičio koeficientus."
 
+# AI Translated
 msgid "Select wipe tower Type 1 in the printer settings to use this setting."
-msgstr ""
+msgstr "Pasirinkite valymo bokšto tipą „1 tipas“ spausdintuvo nustatymuose, kad galėtumėte naudoti šį nustatymą."
 
+# AI Translated
 msgid "Select wipe tower Type 1 on a printer whose extruder holds more than one nozzle to use this setting."
-msgstr ""
+msgstr "Pasirinkite valymo bokšto tipą „1 tipas“ spausdintuve, kurio ekstruderyje yra daugiau nei vienas purkštukas, kad galėtumėte naudoti šį nustatymą."
 
 # AI Translated
 msgid "Enable multitool ramming to edit this setting."
@@ -17414,8 +17630,9 @@ msgstr "Sluoksnio aukščio ribos"
 msgid "Z-Hop"
 msgstr "Z šuolis"
 
+# AI Translated
 msgid "Rarely used setting: switch to Expert mode to see it."
-msgstr ""
+msgstr "Retai naudojamas nustatymas: norėdami jį matyti, perjunkite į eksperto režimą."
 
 # AI Translated
 msgid "Power loss recovery requires a Bambu Lab printer or the Marlin firmware G-code flavor."
@@ -17771,10 +17988,11 @@ msgctxt "Nozzle flow type"
 msgid "XHF"
 msgstr "XHF"
 
+# AI Translated
 #. TRN Printer settings extruder tab: the extruder's name, e.g. "Extruder 2", and its nozzle flow tag, e.g. "HF".
 #, c-format, boost-format
 msgid "%s: %s"
-msgstr ""
+msgstr "%s: %s"
 
 msgid "No modifications need to be copied."
 msgstr "Nereikia kopijuoti jokių modifikacijų"
@@ -17790,10 +18008,11 @@ msgstr "Modifikuoti %s parametrus"
 msgid "Do you want to modify the following parameters of the %s to that of the %s?"
 msgstr "Ar norite pakeisti šiuos %s parametrus į %s parametrus?"
 
+# AI Translated
 #. TRN %1% is the extruder (or nozzle variant) the values are copied from, %2% the list of those they are copied to, as the switch names them, e.g. "T2 HF, T3 HF".
 #, boost-format
 msgid "Do you want to copy the following parameters of %1% to %2%?"
-msgstr ""
+msgstr "Ar norite nukopijuoti šiuos %1% parametrus į %2%?"
 
 msgid "Click to reset current value and attach to the global value."
 msgstr "Spustelėkite , jei norite iš naujo nustatyti dabartinę reikšmę ir prijungti ją prie bendros reikšmės."
@@ -17937,14 +18156,17 @@ msgstr ""
 "\n"
 "Galite atmesti pakeistas profilio reikšmes arba pasirinkti perkelti jas į naują projektą"
 
+# AI Translated
 msgid "Click the compare button to see the full value."
-msgstr ""
+msgstr "Spustelėkite palyginimo mygtuką, kad pamatytumėte visą reikšmę."
 
+# AI Translated
 msgid "Process settings"
-msgstr ""
+msgstr "Apdorojimo nustatymai"
 
+# AI Translated
 msgid "Compare the full values"
-msgstr ""
+msgstr "Palyginti visas reikšmes"
 
 msgid "Others"
 msgstr "Kita"
@@ -18297,122 +18519,159 @@ msgctxt "Printer vendor"
 msgid "Custom"
 msgstr "Pasirinktiniai"
 
+# AI Translated
 msgid "All brands"
-msgstr ""
+msgstr "Visi prekės ženklai"
 
+# AI Translated
 msgid "Is your printer modified?"
-msgstr ""
+msgstr "Ar jūsų spausdintuvas modifikuotas?"
 
+# AI Translated
 msgid "For example another extruder, Klipper firmware, a levelling probe or another nozzle. APslicer then adapts the settings."
-msgstr ""
+msgstr "Pavyzdžiui, kitas ekstruderis, Klipper programinė aparatinė įranga, lygiavimo zondas ar kitas purkštukas. Tada APslicer pritaiko nustatymus."
 
+# AI Translated
 msgid "No, it is original"
-msgstr ""
+msgstr "Ne, jis originalus"
 
+# AI Translated
 msgid "Yes, it is modified"
-msgstr ""
+msgstr "Taip, jis modifikuotas"
 
+# AI Translated
 msgid "Direct drive: the motor sits on the print head. Bowden: the motor is on the frame and pushes the filament through a tube."
-msgstr ""
+msgstr "Tiesioginė pavara (Direct Drive): variklis yra ant spausdinimo galvutės. Bowden: variklis yra ant rėmo ir stumia giją vamzdeliu."
 
+# AI Translated
 msgid "Original (unchanged)"
-msgstr ""
+msgstr "Originalus (nepakeistas)"
 
 # AI Translated
 msgid "Firmware"
 msgstr "Programinė aparatinė įranga"
 
+# AI Translated
 msgid "The program inside the printer's board. Klipper also needs a small computer (Raspberry Pi, Sonic Pad…)."
-msgstr ""
+msgstr "Programa spausdintuvo plokštėje. Klipper dar reikia mažo kompiuterio (Raspberry Pi, Sonic Pad…)."
 
+# AI Translated
 msgid "Levelling probe"
-msgstr ""
+msgstr "Lygiavimo zondas"
 
+# AI Translated
 msgid "A probe (BLTouch, CR Touch…) measures the bed before each print."
-msgstr ""
+msgstr "Zondas (BLTouch, CR Touch…) prieš kiekvieną spausdinimą išmatuoja pagrindą."
 
+# AI Translated
 msgid "Added"
-msgstr ""
+msgstr "Pridėtas"
 
+# AI Translated
 msgid "Layer heights follow the nozzle: from 25 to 75 percent of its diameter."
-msgstr ""
+msgstr "Sluoksnių aukščiai priklauso nuo purkštuko: nuo 25 iki 75 procentų jo skersmens."
 
+# AI Translated
 #. TRN %s are the step number and the number of steps
 #, c-format, boost-format
 msgid "Step %s of %s"
-msgstr ""
+msgstr "Žingsnis %s iš %s"
 
+# AI Translated
 msgid "Details or exact reference (optional, for \"Other\"):"
-msgstr ""
+msgstr "Išsami informacija ar tikslus žymuo (neprivaloma, pasirinkimui „Kita“):"
 
+# AI Translated
 msgid "Hotend (print head)"
-msgstr ""
+msgstr "Kaitinimo blokas (Hotend)"
 
+# AI Translated
 msgid "The part that melts the filament. A high-flow hotend can print faster; its limit is set in the filament settings."
-msgstr ""
+msgstr "Dalis, kuri lydo giją. Didelio srauto kaitinimo blokas gali spausdinti greičiau; jo riba nustatoma gijos nustatymuose."
 
+# AI Translated
 msgid "Standard (V6, MK8…)"
-msgstr ""
+msgstr "Standartinis (V6, MK8…)"
 
+# AI Translated
 msgid "High flow (Volcano, CHT, Rapido…)"
-msgstr ""
+msgstr "Didelis srautas (Volcano, CHT, Rapido…)"
 
+# AI Translated
 msgid "Klipper start and end macros"
-msgstr ""
+msgstr "Klipper pradžios ir pabaigos makrokomandos"
 
+# AI Translated
 msgid "Only for Klipper. Many profiles start with PRINT_START and end with PRINT_END. If your printer.cfg does not have these macros, the print cannot start: choose the universal start."
-msgstr ""
+msgstr "Tik Klipper. Daugelis profilių prasideda PRINT_START ir baigiasi PRINT_END. Jei jūsų printer.cfg neturi šių makrokomandų, spausdinimas negali prasidėti: pasirinkite universalią pradžią."
 
+# AI Translated
 msgid "Do not change"
-msgstr ""
+msgstr "Nekeisti"
 
+# AI Translated
 msgid "My printer.cfg has PRINT_START and PRINT_END"
-msgstr ""
+msgstr "Mano printer.cfg turi PRINT_START ir PRINT_END"
 
+# AI Translated
 msgid "I don't know / no macros: universal start"
-msgstr ""
+msgstr "Nežinau / makrokomandų nėra: universali pradžia"
 
+# AI Translated
 msgid "My macro has another name"
-msgstr ""
+msgstr "Mano makrokomanda vadinasi kitaip"
 
+# AI Translated
 msgid "Frame and motion"
-msgstr ""
+msgstr "Rėmas ir judėjimas"
 
+# AI Translated
 msgid "For example linear rails, or a reinforced frame (Anet A8 to AM8, aluminium extrusions). Noted in the printer's notes; speeds are not raised automatically."
-msgstr ""
+msgstr "Pavyzdžiui, linijiniai bėgeliai ar sustiprintas rėmas (Anet A8 į AM8, aliuminio profiliai). Pažymima spausdintuvo pastabose; greičiai automatiškai nedidinami."
 
+# AI Translated
 msgid "Linear rails"
-msgstr ""
+msgstr "Linijiniai bėgeliai"
 
+# AI Translated
 msgid "Reinforced frame"
-msgstr ""
+msgstr "Sustiprintas rėmas"
 
+# AI Translated
 msgid "Linear rails and reinforced frame"
-msgstr ""
+msgstr "Linijiniai bėgeliai ir sustiprintas rėmas"
 
+# AI Translated
 msgid "Added (BLTouch, CR Touch…)"
-msgstr ""
+msgstr "Pridėtas (BLTouch, CR Touch…)"
 
+# AI Translated
 msgid "Layer heights follow the nozzle: from 20 to 75 percent of its diameter."
-msgstr ""
+msgstr "Sluoksnių aukščiai priklauso nuo purkštuko: nuo 20 iki 75 procentų jo skersmens."
 
+# AI Translated
 msgid "Start and end G-code"
-msgstr ""
+msgstr "Pradžios ir pabaigos G-code"
 
+# AI Translated
 msgid "The commands sent before and after each print. If you changed them on your printer, or if the print does not start, choose the universal start: it works on every firmware, without macros."
-msgstr ""
+msgstr "Komandos, siunčiamos prieš kiekvieną spausdinimą ir po jo. Jei jas pakeitėte spausdintuve arba spausdinimas neprasideda, pasirinkite universalią pradžią: ji veikia su bet kokia programine aparatine įranga, be makrokomandų."
 
+# AI Translated
 msgid "Universal start and end (no macro needed)"
-msgstr ""
+msgstr "Universali pradžia ir pabaiga (makrokomandų nereikia)"
 
+# AI Translated
 msgid "My own: I will paste them in Printer settings > Machine G-code"
-msgstr ""
+msgstr "Savas: įklijuosiu juos į Spausdintuvo nustatymai > Įrenginio G-code"
 
+# AI Translated
 msgid "Anything else?"
-msgstr ""
+msgstr "Dar kas nors?"
 
+# AI Translated
 msgid "Optional: other modifications or exact part references. They are saved in the printer's notes."
-msgstr ""
+msgstr "Neprivaloma: kiti pakeitimai ar tikslūs dalių žymenys. Jie išsaugomi spausdintuvo pastabose."
 
 msgid "Welcome to Orca Slicer"
 msgstr "Pasisveikinkite su APslicer"
@@ -19389,8 +19648,9 @@ msgstr "Valymo bokštas yra per arti uždraustos srities, spausdinant gali įvyk
 msgid "Prime tower is too close to the clumping detection area. There may be collisions when printing."
 msgstr "Valymo bokštas yra per arti sulipimo aptikimo (clumping detection) srities, spausdinant gali įvykti susidūrimų."
 
+# AI Translated
 msgid "The extruder printable areas share no common area, so the prime tower cannot be printed.\n"
-msgstr ""
+msgstr "Ekstruderių spausdinimo sritys neturi bendros srities, todėl valymo bokšto atspausdinti negalima.\n"
 
 # AI Translated
 msgid "Prime tower is partially outside the printable area, and it cannot be printed.\n"
@@ -19426,10 +19686,11 @@ msgstr "Valymo bokštas palaikomas tik tada, kai visi objektai turi vienodą kin
 msgid "No extrusions under current settings."
 msgstr "Pagal dabartinius nustatymus nėra išspaudimų."
 
+# AI Translated
 #. TRN %1% is a comma-separated list of 1-based filament slots, %2% the configured tool count.
 #, boost-format
 msgid "The print uses filament slots past the configured tool count (used: %1%; configured: %2%). The generated G-code may use a tool the printer does not have."
-msgstr ""
+msgstr "Spausdinimui naudojami gijų lizdai, viršijantys nustatytą įrankių skaičių (naudojama: %1%; nustatyta: %2%). Sugeneruotas G-code gali naudoti įrankį, kurio spausdintuvas neturi."
 
 # AI Translated
 #. TRN %1% is the filament number as shown in the filament list, starting from 1.
@@ -19511,9 +19772,10 @@ msgstr "Juostos valymo bokštas įjungtas, tačiau projekte nėra valymo bokšto
 msgid "The project contains multiple managed belt purge towers. Reload the plate or toggle the belt purge tower off and on to regenerate it."
 msgstr "Projekte yra keli automatiškai valdomi juostos valymo bokštai. Iš naujo įkelkite plokštę arba išjunkite ir vėl įjunkite juostos valymo bokštą, kad jis būtų sugeneruotas iš naujo."
 
+# AI Translated
 #. TRN "Precise Z height" is a print setting, "prime tower" the tower that purges the nozzle between filaments.
 msgid "Precise Z height is not applied: with the prime tower, objects of different heights that use variable layer height have to share their layers."
-msgstr ""
+msgstr "Tikslus Z aukštis netaikomas: su valymo bokštu skirtingo aukščio objektai, naudojantys kintamą sluoksnio aukštį, turi dalytis sluoksniais."
 
 msgid "Enabling both precise Z height and the prime tower may cause slicing errors."
 msgstr "Vienu metu įjungus tikslų Z aukštį ir valymo bokštą, gali kilti pjaustymo klaidų."
@@ -19530,10 +19792,11 @@ msgstr "Pasirinkite spausdinimo seką \"Pagal objektą\", jei norite spausdinti 
 msgid "Spiral vase mode needs no sparse infill, one wall loop and no top shell layers, but the object %1% uses other values, so it will not print as a continuous spiral."
 msgstr "Spiralinės vazos režimui reikia, kad nebūtų reto užpildo, būtų vienas sienelės kontūras ir nebūtų viršutinio apvalkalo sluoksnių, tačiau objektas %1% naudoja kitas reikšmes, todėl jis nebus spausdinamas kaip ištisinė spiralė."
 
+# AI Translated
 #. TRN %1% is the object name.
 #, boost-format
 msgid "The sparse infill of the object %1% uses the Crossing strategy with more than 3 lines. Its walls overlap over a large area at every crossing, which can over-extrude there and make the nozzle scrape the infill. Use the Non-crossing strategy or fewer lines."
-msgstr ""
+msgstr "Objekto %1% retas užpildas naudoja „Kertantis“ strategiją su daugiau nei 3 linijomis. Jo sienelės kiekvienoje sankirtoje persidengia dideliu plotu, todėl ten gali būti per daug išspaudžiama ir purkštukas gali braukti užpildą. Naudokite „Nekertantis“ strategiją arba mažiau linijų."
 
 #, boost-format
 msgid "While the object %1% itself fits the build volume, it exceeds the maximum build volume height because of material shrinkage compensation."
@@ -19553,8 +19816,9 @@ msgstr "Objektas %1% viršija maksimalų galimą spausdinimo tūrio aukštį."
 msgid "Variable layer height is not supported with Organic supports."
 msgstr "Kintamas sluoksnio aukštis nepalaikomas su \" Organinėmis atramomis\"."
 
+# AI Translated
 msgid "The brim filament cannot be a mixed filament."
-msgstr ""
+msgstr "Krašto gija negali būti mišri gija."
 
 # AI Translated
 msgid "The wipe tower filament cannot be a mixed filament."
@@ -19727,10 +19991,11 @@ msgstr "Eksportuojamas G-code"
 msgid "Generating G-code"
 msgstr "Generuojamas G-code"
 
+# AI Translated
 #. TRN %1% is the object name.
 #, boost-format
 msgid "The prime tower is printed at the height of a spiral vase height range of the object %1%. These layers will not print as a continuous spiral."
-msgstr ""
+msgstr "Valymo bokštas spausdinamas objekto %1% spiralinės vazos aukščio diapazono aukštyje. Šie sluoksniai nebus atspausdinti kaip ištisinė spiralė."
 
 # AI Translated
 #. TRN %1% is a file path.
@@ -19823,17 +20088,21 @@ msgstr "Pasirinktinė pagrindo tekstūra"
 msgid "Bed custom model"
 msgstr "Pasirinktinis pagrindo modelis"
 
+# AI Translated
 msgid "Printer asset plugins"
-msgstr ""
+msgstr "Spausdintuvo išteklių papildiniai"
 
+# AI Translated
 msgid "Resource printer asset plugins whose bed model or texture this printer uses."
-msgstr ""
+msgstr "Spausdintuvo išteklių papildiniai (Resource printer asset), kurių pagrindo modelį ar tekstūrą naudoja šis spausdintuvas."
 
+# AI Translated
 msgid "Printer plugins used"
-msgstr ""
+msgstr "Naudojami spausdintuvo papildiniai"
 
+# AI Translated
 msgid "Plugin capabilities referenced by this printer preset, stored as name;uuid;capability."
-msgstr ""
+msgstr "Šio spausdintuvo profilio naudojamos papildinių galimybės, saugomos kaip name;uuid;capability."
 
 msgid "Elephant foot compensation"
 msgstr "Dramblio pėdos kompensacija"
@@ -20068,8 +20337,9 @@ msgstr "Apatiniai piešimo įsiskverbimo sluoksniai"
 msgid "The number of layers, including the bottom surface layer, that take the color painted on a bottom surface. Set to 0 to use the bottom shell layers. A value larger than the bottom shell also colors the sparse infill above the painted area."
 msgstr "Sluoksnių, įskaitant apatinio paviršiaus sluoksnį, kurie perima ant apatinio paviršiaus nupieštą spalvą, skaičius. Nustatykite 0, kad būtų naudojami apatiniai apvalkalo sluoksniai. Reikšmė, didesnė už apatinį apvalkalą, taip pat nuspalvina retą užpildą virš nupieštos srities."
 
+# AI Translated
 msgid "When enabled on a height range modifier, this Z band is printed in spiral vase mode (single continuous wall, no infill or top solid layers). Use with wall loops = 1 and zero infill. Global Spiral vase in print settings overrides this. Unlike global Spiral vase, there are no solid bottom layers inside the band: spiral slicing starts on the first layer of the modifier. Place solid floors and walls in the print settings below the band; the slicer adds top solid layers on the last normal layer before the band."
-msgstr ""
+msgstr "Kai įjungta aukščio diapazono modifikatoriuje, ši Z juosta spausdinama spiralinės vazos režimu (viena ištisinė sienelė, be užpildo ir viršutinių vientisų sluoksnių). Naudokite su sienelės kontūrai = 1 ir nuliniu užpildu. Globali spiralinė vaza spausdinimo nustatymuose šį nustatymą perrašo. Skirtingai nei globali spiralinė vaza, juostos viduje nėra vientisų apatinių sluoksnių: spiralinis sluoksniavimas prasideda pirmajame modifikatoriaus sluoksnyje. Vientisus pagrindus ir sieneles nustatykite spausdinimo nustatymuose žemiau juostos; pjaustyklė prideda viršutinius vientisus sluoksnius paskutiniame įprastame sluoksnyje prieš juostą."
 
 msgid "Smooth Spiral"
 msgstr "Sklandi spiralė"
@@ -20574,6 +20844,7 @@ msgstr "Įjunkite šią parinktį, kad sulėtintumėte greitį spausdinant išky
 msgid "Slow down for curled perimeters"
 msgstr "Sulėtinti greitį riečiantis perimetrams"
 
+# AI Translated
 #, no-c-format, no-boost-format
 msgid ""
 "Enable this option to slow down printing in areas where perimeters may have curled upwards.\n"
@@ -20591,17 +20862,36 @@ msgid ""
 "Note: When this option is enabled, overhang perimeters are treated like overhangs, meaning the overhang speed is applied even if the overhanging perimeter is part of a bridge.\n"
 "For example, when the perimeters are 100% overhanging, with no wall supporting them from underneath, the 75-87% overhang speed will be applied, limited by the bridge speed."
 msgstr ""
+"Įjunkite šią parinktį, kad spausdinimas sulėtėtų vietose, kur perimetrai galėjo užsiriesti į viršų.\n"
+"Pavyzdžiui, papildomas sulėtinimas taikomas spausdinant iškyšas aštriuose kampuose, kaip Benchy korpuso priekyje, taip mažinant užsirietimą, kuris kaupiasi per kelis sluoksnius.\n"
+"\n"
+"Paprastai rekomenduojama šią parinktį laikyti įjungtą, nebent spausdintuvo aušinimas pakankamai galingas arba spausdinimo greitis pakankamai mažas, kad perimetrai neužsirietų.\n"
+"Spausdinant dideliu išorinio perimetro greičiu, šis parametras lėtinant gali sukelti sienelių artefaktų, nes dėl galimai didelių spausdinimo greičių skirtumų ekstruderis gali nespėti su reikiamu srauto pokyčiu.\n"
+"Pagrindinė šių artefaktų priežastis greičiausiai yra šiek tiek netiksliai suderintas PA, ypač kartu su ilgu PA glotninimo laiku.\n"
+"\n"
+"Rekomendacijos įjungus šią parinktį:\n"
+"1. Sumažinkite Pressure Advance glotninimo laiką iki 0,015–0,02, kad ekstruderis greitai reaguotų į greičio pokyčius.\n"
+"2. Padidinkite minimalius spausdinimo greičius, kad apribotumėte sulėtinimo dydį ir sumažintumėte skirtumą tarp greitų ir lėtų atkarpų.\n"
+"3. Jei artefaktai vis tiek atsiranda, įjunkite išstūmimo greičio išlyginimą (ERS), kad dar labiau išlygintumėte srauto perėjimus.\n"
+"\n"
+"Pastaba: įjungus šią parinktį, iškyšų perimetrai laikomi iškyšomis, t. y. iškyšų greitis taikomas net jei iškyšos perimetras yra tilto dalis.\n"
+"Pavyzdžiui, kai perimetrai 100 % kabo ir iš apačios jų neremia jokia sienelė, taikomas 75–87 % iškyšos greitis, ribojamas tilto greičio."
 
+# AI Translated
 #, no-c-format, no-boost-format
 msgid ""
 "Speeds for walls that overhang the layer below, by how much of their line width overhangs. The speed blends from the wall speed at 10% to each speed in turn, and reaches each one at the top of its range.\n"
 "Above 87%, the last speed holds while \"Slow down for curled perimeters\" is on. Otherwise the speed blends into the external bridge speed at 100%.\n"
 "A percentage is taken of the outer wall speed for outer walls, and of the inner wall speed for inner walls. 0 keeps the wall speed at that point."
 msgstr ""
+"Greičiai sienelėms, kurios kabo virš žemiau esančio sluoksnio, pagal tai, kokia jų linijos pločio dalis kabo. Greitis tolygiai pereina nuo sienelės greičio ties 10 % paeiliui į kiekvieną greitį ir pasiekia kiekvieną jo intervalo viršuje.\n"
+"Virš 87 % išlieka paskutinis greitis, kol įjungta „Sulėtinti greitį riečiantis perimetrams“. Kitu atveju greitis tolygiai pereina į išorinio tilto greitį ties 100 %.\n"
+"Procentai skaičiuojami nuo išorinės sienelės greičio išorinėms sienelėms ir nuo vidinės sienelės greičio vidinėms sienelėms. 0 tame taške palieka sienelės greitį."
 
 msgid "mm/s or %"
 msgstr "mm/s arba %"
 
+# AI Translated
 msgid ""
 "Speed of the externally visible bridge extrusions.\n"
 "\n"
@@ -20609,12 +20899,21 @@ msgid ""
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and \"Max external volumetric speed\"."
 msgstr ""
+"Iš išorės matomų tiltų išspaudimų greitis.\n"
+"\n"
+"Be to, jei „Sulėtinti greitį riečiantis perimetrams“ išjungta, tai bus kabančių sienelių, paremtų mažiau nei 13 %, spausdinimo greitis, nesvarbu, ar jos yra tilto, ar iškyšos dalis.\n"
+"\n"
+"Gautą greitį riboja gijos „Maksimalus tūrinis greitis“ ir „Maksimalus išorinis tūrinis greitis“."
 
+# AI Translated
 msgid ""
 "Speed of internal bridges. If the value is expressed as a percentage, it will be calculated based on the bridge_speed. Default value is 150%.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Vidinių tiltų greitis. Jei reikšmė išreikšta procentais, ji apskaičiuojama pagal bridge_speed. Numatytoji reikšmė – 150 %.\n"
+"\n"
+"Gautą greitį riboja gijos „Maksimalus tūrinis greitis“."
 
 msgid "This is the distance from the model to the outermost brim line."
 msgstr "Atstumas nuo modelio iki išorinės krašto linijos"
@@ -20720,10 +21019,13 @@ msgstr "Apjungti kraštus"
 msgid "Combine multiple brims into one when they are close to each other. This can improve brim adhesion."
 msgstr "Apjungia kelis arti vienas kito esančius kraštus į vieną. Tai gali pagerinti krašto sukibimą su pagrindu."
 
+# AI Translated
 msgid ""
 "Filament to print the brim.\n"
 "\"Default\" prints it with the first filament that prints the object on the first layer."
 msgstr ""
+"Gija kraštui spausdinti.\n"
+"„Numatytasis“ spausdina jį pirmąja gija, kuria objektas spausdinamas pirmajame sluoksnyje."
 
 # AI Translated
 msgid "Only draw brim over the sharp edges of the model."
@@ -20747,11 +21049,15 @@ msgstr ""
 msgid "Brim ear detection radius"
 msgstr "Krašto „ausų“ aptikimo spindulys"
 
+# AI Translated
 msgid ""
 "The direction change at a corner is measured over a window of this length along the outline.\n"
 "The window grows while the outline keeps curving, so a rounded corner counts as one corner once its whole turn is seen.\n"
 "0 to measure the angle at every vertex without smoothing."
 msgstr ""
+"Krypties pokytis kampe matuojamas per tokio ilgio langą išilgai kontūro.\n"
+"Langas didėja, kol kontūras toliau lenkiasi, todėl suapvalintas kampas laikomas vienu kampu, kai matomas visas jo posūkis.\n"
+"0 – kampas matuojamas kiekvienoje viršūnėje be glotninimo."
 
 # AI Translated
 msgid "Brim ears outer only"
@@ -21187,20 +21493,28 @@ msgstr "Vidinio tvirto užpildo linijų raštas. Jei įjungta funkcija „Aptikt
 msgid "Line width of outer wall. If expressed as a %, it will be computed over the nozzle diameter."
 msgstr "Išorinės sienelės linijos plotis. Jei nurodomas procentais (%), jis apskaičiuojamas pagal purkštuko skersmenį."
 
+# AI Translated
 msgid ""
 "This is the printing speed for the outer walls of parts. These are generally printed slower than inner walls for higher quality.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and \"Max external volumetric speed\"."
 msgstr ""
+"Tai dalių išorinių sienelių spausdinimo greitis. Jos paprastai spausdinamos lėčiau nei vidinės sienelės, kad kokybė būtų geresnė.\n"
+"\n"
+"Gautą greitį riboja gijos „Maksimalus tūrinis greitis“ ir „Maksimalus išorinis tūrinis greitis“."
 
 msgid "Small perimeters"
 msgstr "Mažos trajektorijos (Small perimeters)"
 
+# AI Translated
 msgid ""
 "This separate setting will affect the speed of perimeters having radius <= small_perimeter_threshold (usually holes). If expressed as percentage (for example: 80%) it will be calculated on the outer wall speed setting above.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and, on outer walls, \"Max external volumetric speed\"."
 msgstr ""
+"Šis atskiras nustatymas veikia perimetrų, kurių spindulys <= small_perimeter_threshold (paprastai skylių), greitį. Jei išreikštas procentais (pavyzdžiui, 80 %), jis apskaičiuojamas pagal aukščiau esantį išorinės sienelės greičio nustatymą.\n"
+"\n"
+"Gautą greitį riboja gijos „Maksimalus tūrinis greitis“, o išorinėms sienelėms – „Maksimalus išorinis tūrinis greitis“."
 
 msgid "Small perimeters threshold"
 msgstr "Mažų perimetrų riba"
@@ -21211,11 +21525,15 @@ msgstr "Nustato mažų perimetrų ilgio arba spindulio ribą. Numatytoji reikšm
 msgid "Small support perimeters"
 msgstr "Maži atramų perimetrai"
 
+# AI Translated
 msgid ""
 "Same as \"Small perimeters\", but for supports. This separate setting will affect the speed of support for areas <= `small_support_perimeter_threshold`. If expressed as a percentage (for example: 80%), it will be calculated on the support or support interface speed setting above.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Tas pats kaip „Mažos trajektorijos (Small perimeters)“, bet atramoms. Šis atskiras nustatymas veikia atramų greitį sritims <= `small_support_perimeter_threshold`. Jei išreikštas procentais (pavyzdžiui, 80 %), jis apskaičiuojamas pagal aukščiau esantį atramų arba atramų sąsajos greičio nustatymą.\n"
+"\n"
+"Gautą greitį riboja gijos „Maksimalus tūrinis greitis“."
 
 msgid "Small support perimeters threshold"
 msgstr "Mažo atramų perimetro ribos"
@@ -21223,81 +21541,115 @@ msgstr "Mažo atramų perimetro ribos"
 msgid "This sets the threshold for small support perimeter length. The default threshold is 0mm."
 msgstr "Nustatoma mažo atramų perimetro ilgio riba. Numatytoji riba yra 0 mm"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: the label is now plural (the on/off switch for volumetric speeds), not the single speed value
 msgid "Volumetric speeds"
-msgstr ""
+msgstr "Tūriniai greičiai"
 
+# AI Translated
 msgid ""
 "Set the speed of each feature as a volumetric flow (mm³/s) instead of a linear speed (mm/s). Each line is then printed at its feature's flow divided by the line's cross section, so lines of different width or height extrude the same flow. A volumetric speed expressed as a percentage is calculated on the filament's \"Max volumetric speed\", which still limits every speed, as \"Max external volumetric speed\" does for the visible features.\n"
 "\n"
 "Small perimeter, overhang, ironing and travel speeds keep their own settings, applied over the resulting speeds. Calibration prints ignore this option."
 msgstr ""
+"Nustato kiekvieno linijos tipo greitį kaip tūrinį srautą (mm³/s), o ne kaip linijinį greitį (mm/s). Tada kiekviena linija spausdinama jos tipo srautu, padalytu iš linijos skerspjūvio, todėl skirtingo pločio ar aukščio linijos išspaudžia tą patį srautą. Procentais išreikštas tūrinis greitis apskaičiuojamas pagal gijos „Maksimalus tūrinis greitis“, kuris vis tiek riboja kiekvieną greitį, kaip ir „Maksimalus išorinis tūrinis greitis“ matomiems linijų tipams.\n"
+"\n"
+"Mažų perimetrų, iškyšų, lyginimo ir tuščiosios eigos greičiai išlaiko savo nustatymus, taikomus gautiems greičiams. Kalibravimo spaudiniai šią parinktį ignoruoja."
 
+# AI Translated
 msgid ""
 "Volumetric flow of this feature when volumetric speeds are enabled. If expressed as a percentage, it is calculated on the filament's \"Max volumetric speed\".\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Šio linijos tipo tūrinis srautas, kai įjungti tūriniai greičiai. Jei išreikštas procentais, jis apskaičiuojamas pagal gijos „Maksimalus tūrinis greitis“.\n"
+"\n"
+"Gautą greitį riboja gijos „Maksimalus tūrinis greitis“."
 
+# AI Translated
 msgid ""
 "Volumetric flow of this feature when volumetric speeds are enabled. If expressed as a percentage, it is calculated on the filament's \"Max volumetric speed\".\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and, on outer walls, \"Max external volumetric speed\"."
 msgstr ""
+"Šio linijos tipo tūrinis srautas, kai įjungti tūriniai greičiai. Jei išreikštas procentais, jis apskaičiuojamas pagal gijos „Maksimalus tūrinis greitis“.\n"
+"\n"
+"Gautą greitį riboja gijos „Maksimalus tūrinis greitis“, o išorinėms sienelėms – „Maksimalus išorinis tūrinis greitis“."
 
+# AI Translated
 msgid ""
 "Volumetric flow of this feature when volumetric speeds are enabled. If expressed as a percentage, it is calculated on the filament's \"Max volumetric speed\".\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and \"Max external volumetric speed\"."
 msgstr ""
+"Šio linijos tipo tūrinis srautas, kai įjungti tūriniai greičiai. Jei išreikštas procentais, jis apskaičiuojamas pagal gijos „Maksimalus tūrinis greitis“.\n"
+"\n"
+"Gautą greitį riboja gijos „Maksimalus tūrinis greitis“ ir „Maksimalus išorinis tūrinis greitis“."
 
+# AI Translated
 msgid ""
 "Volumetric flow of this feature when volumetric speeds are enabled. If expressed as a percentage, it is calculated on the filament's \"Max volumetric speed\".\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and, unless the surface is ironed, \"Max external volumetric speed\"."
 msgstr ""
+"Šio linijos tipo tūrinis srautas, kai įjungti tūriniai greičiai. Jei išreikštas procentais, jis apskaičiuojamas pagal gijos „Maksimalus tūrinis greitis“.\n"
+"\n"
+"Gautą greitį riboja gijos „Maksimalus tūrinis greitis“ ir, jei paviršius nelyginamas, „Maksimalus išorinis tūrinis greitis“."
 
+# AI Translated
 msgid "First layer volumetric speed"
-msgstr ""
+msgstr "Pirmojo sluoksnio tūrinis greitis"
 
+# AI Translated
 msgid "mm³/s or %"
-msgstr ""
+msgstr "mm³/s arba %"
 
 msgid "First layer infill"
 msgstr "Pirmojo sluoksnio užpildas"
 
+# AI Translated
 msgid "First layer infill volumetric speed"
-msgstr ""
+msgstr "Pirmojo sluoksnio užpildo tūrinis greitis"
 
 # AI Translated
 msgid "Outer wall volumetric speed"
 msgstr "Išorinės sienelės tūrinis greitis"
 
+# AI Translated
 msgid "Inner wall volumetric speed"
-msgstr ""
+msgstr "Vidinės sienelės tūrinis greitis"
 
+# AI Translated
 msgid "Sparse infill volumetric speed"
-msgstr ""
+msgstr "Reto užpildo tūrinis greitis"
 
+# AI Translated
 msgid "Internal solid infill volumetric speed"
-msgstr ""
+msgstr "Vidinio vientiso užpildo tūrinis greitis"
 
+# AI Translated
 msgid "Top surface volumetric speed"
-msgstr ""
+msgstr "Viršutinio paviršiaus tūrinis greitis"
 
+# AI Translated
 msgid "Gap infill volumetric speed"
-msgstr ""
+msgstr "Tarpų užpildo tūrinis greitis"
 
+# AI Translated
 msgid "Support volumetric speed"
-msgstr ""
+msgstr "Atramų tūrinis greitis"
 
+# AI Translated
 msgid "Support interface volumetric speed"
-msgstr ""
+msgstr "Atramų sąsajos tūrinis greitis"
 
+# AI Translated
 msgid "External bridge volumetric speed"
-msgstr ""
+msgstr "Išorinio tilto tūrinis greitis"
 
+# AI Translated
 msgid "Internal bridge volumetric speed"
-msgstr ""
+msgstr "Vidinio tilto tūrinis greitis"
 
 msgid "Walls printing order"
 msgstr "Sienelių spausdinimo eiliškumas"
@@ -21636,14 +21988,19 @@ msgstr "Tūrinis greitis pravalant giją. 0 nurodo maksimalų tūrinį greitį."
 msgid "This setting is the volume of filament that can be melted and extruded per second. Printing speed is limited by max volumetric speed, in case of too high and unreasonable speed setting. This value cannot be zero."
 msgstr "Gijos tūris, kurį galima išlydyti ir išspausti per sekundę. Jei nustatytas per didelis ir nepagrįstas greitis, spausdinimo greitį riboja maksimalus tūrinis greitis. Ši reikšmė negali būti lygi nuliui"
 
+# AI Translated
 msgid "Max external volumetric speed"
-msgstr ""
+msgstr "Maksimalus išorinis tūrinis greitis"
 
+# AI Translated
 msgid ""
 "Lower volumetric speed limit for the visible external features: outer walls, external bridges and overhang walls, and top surfaces that are not ironed. It applies on top of the max volumetric speed. 0 means no extra limit.\n"
 "\n"
 "Set it to the highest flow at which this material still prints glossy, to keep the surface finish while the rest of the print runs at the max volumetric speed."
 msgstr ""
+"Žemesnė tūrinio greičio riba matomiems išoriniams linijų tipams: išorinėms sienelėms, išoriniams tiltams ir kabančioms sienelėms bei nelyginamiems viršutiniams paviršiams. Ji taikoma papildomai prie maksimalaus tūrinio greičio. 0 reiškia, kad papildomos ribos nėra.\n"
+"\n"
+"Nustatykite didžiausią srautą, kuriuo ši medžiaga dar spausdina blizgiai, kad išlaikytumėte paviršiaus apdailą, o likusi spaudinio dalis būtų spausdinama maksimaliu tūriniu greičiu."
 
 msgid "Filament load time"
 msgstr "Gijos įkrovimo laikas"
@@ -21979,11 +22336,13 @@ msgstr "Gijos kaina, tik statistikai."
 msgid "money/kg"
 msgstr "pinigų/kg"
 
+# AI Translated
 msgid "Filament left on spool"
-msgstr ""
+msgstr "Ritėje likusi gija"
 
+# AI Translated
 msgid "Weight of filament still on the spool. After slicing, APslicer warns you if the print needs more. 0 = unknown."
-msgstr ""
+msgstr "Ritėje dar likusios gijos svoris. Po sluoksniavimo APslicer įspės, jei spausdinimui reikės daugiau. 0 = nežinoma."
 
 msgid "Vendor of filament. For show only."
 msgstr "Gijos prekės ženklas. Tik parodymui."
@@ -22054,21 +22413,29 @@ msgstr "Užpildyti kelias eilutes"
 msgid "Using multiple lines for the infill pattern, if supported by infill pattern."
 msgstr "Kelių linijų naudojimas užpildo raštui, jei tai palaiko pats užpildo raštas."
 
+# AI Translated
 msgid "Sparse infill strategy"
-msgstr ""
+msgstr "Reto užpildo strategija"
 
+# AI Translated
 msgid ""
 "How the lines of the Grid, Triangles, Tri-hexagon, Cubic, Quarter Cubic, Adaptive Cubic and Support Cubic patterns meet.\n"
 " - Default: crossing with a single line, non-crossing with multiline infill.\n"
 " - Crossing: the lines run straight across each other. With multiline infill, the lines of two walls overlap where they cross.\n"
 " - Non-crossing: the lines turn back where they meet instead of crossing, so the walls touch without overlapping."
 msgstr ""
+"Kaip susitinka raštų „Tinklelis“, „Trikampiai“, „Trijų šešiakampių sistema“, „Kubinis“, „Ketvirtis kubo“, „Prisitaikantis kubinis“ ir „Atraminis kubinis (Support Cubic)“ linijos.\n"
+" - Numatytasis: kertantis su viena linija, nekertantis su kelių linijų užpildu.\n"
+" - Kertantis: linijos eina tiesiai viena per kitą. Su kelių linijų užpildu dviejų sienelių linijos persidengia sankirtoje.\n"
+" - Nekertantis: linijos susitikimo vietoje apsisuka atgal, užuot kirtusios, todėl sienelės liečiasi nepersidengdamos."
 
+# AI Translated
 msgid "Crossing"
-msgstr ""
+msgstr "Kertantis"
 
+# AI Translated
 msgid "Non-crossing"
-msgstr ""
+msgstr "Nekertantis"
 
 # AI Translated
 msgid "Adaptive density (experimental)"
@@ -22305,17 +22672,25 @@ msgstr "Pirmojo sluoksnio aukštis"
 msgid "Height of the first layer. Making the first layer height thicker can improve build plate adhesion."
 msgstr "Pirmojo sluoksnio aukštis. Padarius pirmąjį sluoksnį storesnį, galima pagerinti sukibimą su pagrindu."
 
+# AI Translated
 msgid ""
 "This is the speed for the walls and brim of the first layer.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and, on outer walls, \"Max external volumetric speed\"."
 msgstr ""
+"Tai pirmojo sluoksnio sienelių ir krašto greitis.\n"
+"\n"
+"Gautą greitį riboja gijos „Maksimalus tūrinis greitis“, o išorinėms sienelėms – „Maksimalus išorinis tūrinis greitis“."
 
+# AI Translated
 msgid ""
 "This is the speed for the first layer except for walls and brim, such as infill, gap fill and support.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Tai pirmojo sluoksnio greitis, išskyrus sieneles ir kraštą, pavyzdžiui, užpildui, plyšių užpildymui ir atramoms.\n"
+"\n"
+"Gautą greitį riboja gijos „Maksimalus tūrinis greitis“."
 
 msgid "First layer travel speed"
 msgstr "Pirmojo sluoksnio tuščiosios eigos (travel) greitis"
@@ -22585,11 +22960,15 @@ msgstr "Sluoksniai ir perimetrai"
 msgid "Don't print gap fill with a length is smaller than the threshold specified (in mm). This setting applies to top, bottom and solid infill and, if using the classic perimeter generator, to wall gap fill."
 msgstr "Nespausdinti tarpų užpildymo, kurio ilgis mažesnis už nurodytą ribą milimetrais. Šis nustatymas taikomas viršutiniam, apatiniam ir vientisam užpildui, o naudojant klasikinį perimetro generatorių – ir sienelių tarpų užpildymui."
 
+# AI Translated
 msgid ""
 "This is the speed for gap infill. Gaps usually have irregular line width and should be printed more slowly.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Tai tarpų užpildo greitis. Tarpų linijos plotis paprastai netolygus, todėl juos reikėtų spausdinti lėčiau.\n"
+"\n"
+"Gautą greitį riboja gijos „Maksimalus tūrinis greitis“."
 
 msgid "Precise Z height"
 msgstr "Tikslus Z aukštis"
@@ -23116,11 +23495,15 @@ msgstr "Viršutinio / apatinio vientiso užpildo ir sienelės persidengimas"
 msgid "Top solid infill area is enlarged slightly to overlap with wall for better bonding and to minimize the appearance of pinholes where the top infill meets the walls. A value of 25-30% is a good starting point, minimizing the appearance of pinholes. The percentage value is relative to the inner wall line width."
 msgstr "Viršutinio vientiso užpildo plotas yra šiek tiek padidinamas, kad persidengtų su sienele geresniam sukibimui ir sumažintų mikroskylučių susidarymą sandūroje, kur viršutinis užpildas susiduria su sienelėmis. 25-30% vertė yra geras pradinis taškas, sumažinantis skylučių matomumą. Procentinė vertė yra santykinė su vidinės sienelės linijos pločiu."
 
+# AI Translated
 msgid ""
 "This is the speed for internal sparse infill.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Tai vidinio reto užpildo greitis.\n"
+"\n"
+"Gautą greitį riboja gijos „Maksimalus tūrinis greitis“."
 
 msgid "Inherits profile"
 msgstr "Paveldi profilį"
@@ -23216,11 +23599,15 @@ msgstr "Atstumas tarp lyginimo linijų"
 msgid "The distance to keep from the edges. A value of 0 sets this to half of the nozzle diameter."
 msgstr "Atstumas, kurį reikia išlaikyti nuo kraštų. Įrašius 0, nustatoma pusė purkštuko skersmens vertės."
 
+# AI Translated
 msgid ""
 "This is the print speed for ironing lines.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Tai lyginimo linijų spausdinimo greitis.\n"
+"\n"
+"Gautą greitį riboja gijos „Maksimalus tūrinis greitis“."
 
 msgid "Ironing angle offset"
 msgstr "Lyginimo kampo nuokrypis (offset)"
@@ -23831,11 +24218,15 @@ msgstr ""
 msgid "Line width of inner wall. If expressed as a %, it will be computed over the nozzle diameter."
 msgstr "Vidinės sienelės linijos plotis. Jei išreiškiama %, reikšmė apskaičiuojama pagal purkštuko skersmenį."
 
+# AI Translated
 msgid ""
 "This is the speed for inner walls.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Tai vidinių sienelių greitis.\n"
+"\n"
+"Gautą greitį riboja gijos „Maksimalus tūrinis greitis“."
 
 msgid "This is the number of walls per layer."
 msgstr "Sienelių skaičius kiekviename sluoksnyje."
@@ -24316,14 +24707,19 @@ msgstr ""
 "\n"
 "Tai naudinga spausdinant „Išorinė/Vidinė“ arba „Vidinė/Išorinė/Vidinė“ sienelių tvarka, nes šiuose režimuose išorinis perimetras dažniausiai pradedamas spausdinti iškart po gijos sugrąžinimo judesio."
 
+# AI Translated
 msgid "Retract after outer wall"
-msgstr ""
+msgstr "Atitraukimas po išorinės sienelės"
 
+# AI Translated
 msgid ""
 "Always retract when the nozzle leaves an outer wall, even if the travel is shorter than the travel distance threshold.\n"
 "\n"
 "Without a retraction, a very short travel, for example to gap infill inside a thin wall, can drag the end of the outer wall inward and leave a visible dent at the seam."
 msgstr ""
+"Visada atitraukti, kai purkštukas palieka išorinę sienelę, net jei tuščioji eiga trumpesnė už tuščios eigos atstumo ribą.\n"
+"\n"
+"Be atitraukimo labai trumpa tuščioji eiga, pavyzdžiui, į tarpų užpildą plonos sienelės viduje, gali įtraukti išorinės sienelės galą į vidų ir palikti matomą įdubą ties siūle."
 
 msgid "Wipe speed"
 msgstr "Gijos valymo greitis"
@@ -24437,14 +24833,19 @@ msgstr ""
 msgid "Line width of internal solid infill. If expressed as a %, it will be computed over the nozzle diameter."
 msgstr "Vidinio vientiso užpildo linijos plotis. Jei išreiškiamas %, jis apskaičiuojamas pagal purkštuko skersmenį."
 
+# AI Translated
 msgid ""
 "This is the speed for internal solid infill, not including the top or bottom surface.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Tai vidinio vientiso užpildo greitis, neįskaitant viršutinio ir apatinio paviršiaus.\n"
+"\n"
+"Gautą greitį riboja gijos „Maksimalus tūrinis greitis“."
 
+# AI Translated
 msgid "This enables spiraling, which smooths out the Z moves of the outer contour and turns a solid model into a single walled print with solid bottom layers. The final generated model has no seam. Global Spiral vase overrides height-range spiral modifiers."
-msgstr ""
+msgstr "Įjungia spiralinį spausdinimą, kuris išlygina išorinio kontūro Z judesius ir paverčia vientisą modelį vienos sienelės spaudiniu su vientisais apatiniais sluoksniais. Galutinis modelis neturi siūlės. Globali spiralinė vaza perrašo aukščio diapazono spiralinius modifikatorius."
 
 msgid ""
 "If smooth or traditional mode is selected, a timelapse video will be generated for each print. After each layer is printed, a snapshot is taken with the chamber camera. All of these snapshots are composed into a timelapse video when printing completes.\n"
@@ -24545,11 +24946,13 @@ msgstr "Įrankių skaičius portale"
 msgid "Number of independent toolheads per gantry along X. 2 for IDEX-style."
 msgstr "Nepriklausomų spausdinimo galvučių skaičius viename portale išilgai X. 2 – IDEX tipo sistemoms."
 
+# AI Translated
 msgid "Tool 1 Position"
-msgstr ""
+msgstr "1 įrankio padėtis"
 
+# AI Translated
 msgid "Physical position on the bed where tool T1 is located. Determines how tool indices map to bed zones. For single-gantry setups (IDEX) only left/right matters; for dual-gantry setups (IQEX) all four corners are selectable (front = lower Y / near the operator, rear = higher Y / back of machine)."
-msgstr ""
+msgstr "Fizinė vieta ant pagrindo, kurioje yra įrankis T1. Nustato, kaip įrankių indeksai susiejami su pagrindo zonomis. Vieno portalo sistemoms (IDEX) svarbi tik kairė/dešinė; dviejų portalų sistemoms (IQEX) galima rinktis visus keturis kampus (priekis = mažesnė Y / arčiau operatoriaus, galas = didesnė Y / mašinos galinė dalis)."
 
 # AI Translated
 msgid "Nozzle Clearance X"
@@ -24929,11 +25332,15 @@ msgstr "Apatinės sąsajos tarpas"
 msgid "This is the spacing of bottom interface lines. 0 means solid interface."
 msgstr "Tai yra apatinių sąsajos linijų tarpas. 0 reiškia vientisą sąsają."
 
+# AI Translated
 msgid ""
 "This is the speed for support interfaces.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Tai atramų sąsajos greitis.\n"
+"\n"
+"Gautą greitį riboja gijos „Maksimalus tūrinis greitis“."
 
 msgid "Base pattern"
 msgstr "Atramų pagrindo raštas"
@@ -24978,11 +25385,15 @@ msgstr "Įprastas atramų išplėtimas."
 msgid "Expand (+) or shrink (-) the horizontal span of normal support."
 msgstr "Išplėsti (+) arba susiaurinti (-) įprastų atramų horizontalųjį plotą."
 
+# AI Translated
 msgid ""
 "This is the speed for support.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\"."
 msgstr ""
+"Tai atramų greitis.\n"
+"\n"
+"Gautą greitį riboja gijos „Maksimalus tūrinis greitis“."
 
 msgid ""
 "Style and shape of the support.\n"
@@ -25361,11 +25772,15 @@ msgstr "Šis G-code įterpiamas, kai pasikeičia aktyvios gijos išspaudimo tipa
 msgid "Line width for top surfaces. If expressed as a %, it will be computed over the nozzle diameter."
 msgstr "Viršutinių paviršių linijos plotis. Jei išreiškiamas %, jis bus apskaičiuojamas pagal purkštuko skersmenį."
 
+# AI Translated
 msgid ""
 "This is the speed for solid top surface infill.\n"
 "\n"
 "The resulting speed is limited by the filament's \"Max volumetric speed\" and, unless the surface is ironed, \"Max external volumetric speed\"."
 msgstr ""
+"Tai viršutinio paviršiaus vientiso užpildo greitis.\n"
+"\n"
+"Gautą greitį riboja gijos „Maksimalus tūrinis greitis“ ir, jei paviršius nelyginamas, „Maksimalus išorinis tūrinis greitis“."
 
 msgid "Top shell layers"
 msgstr "Viršutiniai apvalkalo sluoksniai"
@@ -26198,44 +26613,57 @@ msgstr "Duomenų katalogas"
 msgid "Load and store settings at the given directory. This is useful for maintaining different profiles or including configurations from a network storage."
 msgstr "Įkelti ir išsaugoti nustatymus nurodytame kataloge. Tai naudinga norint išlaikyti skirtingus profilius arba įtraukti konfigūracijas iš tinklo saugyklos."
 
+# AI Translated
 msgid "Start the MCP server for AI agents on 127.0.0.1 for this run, whatever the preference says."
-msgstr ""
+msgstr "Šiam paleidimui paleidžia MCP serverį DI agentams adresu 127.0.0.1, nepaisant parinkties."
 
+# AI Translated
 msgid "MCP server port"
-msgstr ""
+msgstr "MCP serverio prievadas"
 
+# AI Translated
 msgid "Start the MCP server for this run on this port, as --mcp does. 0 takes the port from the preference, or 13619."
-msgstr ""
+msgstr "Šiam paleidimui paleidžia MCP serverį šiuo prievadu, kaip --mcp. 0 – prievadas imamas iš parinkties arba 13619."
 
+# AI Translated
 msgid "MCP stdio bridge"
-msgstr ""
+msgstr "MCP stdio tiltas"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Act as an MCP server on standard input and output for clients that cannot use HTTP, forwarding to the running OrcaSlicer (started with --mcp when none answers)."
-msgstr "Act as an MCP server on standard input and output for clients that cannot use HTTP, forwarding to the running APslicer (started with --mcp when none answers)."
+msgstr "Veikia kaip MCP serveris per standartinę įvestį ir išvestį klientams, kurie negali naudoti HTTP, ir persiunčia užklausas veikiančiam APslicer (paleidžiamam su --mcp, kai joks neatsako)."
 
+# AI Translated
 msgid "Run a replay or script"
-msgstr ""
+msgstr "Vykdyti pakartojimą arba scenarijų"
 
+# AI Translated
 msgid "Run a replay (.json) or a Python script (.py) once the GUI is ready, then exit: 0 when it passed or finished, 1 when a step failed or the script did not finish, 2 when the file is invalid or cannot be read."
-msgstr ""
+msgstr "Kai grafinė sąsaja paruošta, vykdo pakartojimą (.json) arba Python scenarijų (.py) ir tada išeina: 0 – kai pavyko arba baigėsi, 1 – kai žingsnis nepavyko arba scenarijus nebaigė, 2 – kai failas netinkamas arba jo negalima perskaityti."
 
+# AI Translated
 msgid "Unrestricted Python scripts"
-msgstr ""
+msgstr "Neriboti Python scenarijai"
 
+# AI Translated
 msgid "Let Python scripts bypass the permission checks for this run, whatever the preference says."
-msgstr ""
+msgstr "Šiam paleidimui leidžia Python scenarijams apeiti leidimų patikrinimus, nepaisant parinkties."
 
+# AI Translated
 msgid "Design tab"
-msgstr ""
+msgstr "Skirtukas „Projektavimas“"
 
+# AI Translated
 msgid "Show the Design tab and offer its commands for this run, whatever the CAD feature preference says."
-msgstr ""
+msgstr "Šiam paleidimui rodo skirtuką „Projektavimas“ ir siūlo jo komandas, nepaisant CAD funkcijos parinkties."
 
 msgid "Output directory"
 msgstr "Išvesties katalogas"
 
+# AI Translated
 msgid "This is the output directory for exported files. With --run, it is where the run's files go: a replay's result.json and screenshots, and the files saved without a path."
-msgstr ""
+msgstr "Tai eksportuojamų failų išvesties katalogas. Su --run čia patenka vykdymo failai: pakartojimo result.json ir ekrano kopijos bei be kelio išsaugoti failai."
 
 # AI Translated
 msgid "Export statistics"
@@ -27348,10 +27776,11 @@ msgstr ""
 "Galimos reikšmės:\n"
 "[\"Perimeter\", \"ExternalPerimeter\", \"OverhangPerimeter\", \"InternalInfill\", \"SolidInfill\", \"TopSolidInfill\", \"BottomSurface\", \"BridgeInfill\", \"GapFill\", \"Ironing\", \"Skirt\", \"Brim\", \"SupportMaterial\", \"SupportMaterialInterface\", \"SupportTransition\", \"WipeTower\", \"Mixed\"]"
 
+# AI Translated
 #. TRN %1% is the filament slot number, %2% the variant the printer requires, %3% the variant whose values are published.
 #, boost-format
 msgid "Slot %1%: the printer needs the \"%2%\" variant, which the filament does not define. Publishing the values printed with \"%3%\"."
-msgstr ""
+msgstr "Lizdas %1%: spausdintuvui reikia varianto \"%2%\", kurio gija neapibrėžia. Skelbiamos reikšmės, spausdintos su \"%3%\"."
 
 msgid "Error in zip archive"
 msgstr "Klaida zip archyve"
@@ -28381,13 +28810,15 @@ msgstr ""
 "Kai mastelio keitimo parinktis įjungta (rekomenduojama), modelio dydis dinamiškai pritaikomas prie jūsų dabartinio purkštuko skersmens ir tinkamo sluoksnio aukščio, todėl testas yra ir tikslus, ir lengvai įskaitomas.\n"
 "Mastelio keitimą išjunkite tik tuo atveju, jei norite spausdinti etaloninį modelį tiksliai tokį, koks jis yra."
 
+# AI Translated
 msgid "Filament: "
-msgstr ""
+msgstr "Gija: "
 
+# AI Translated
 #. TRN %1% is a filament preset name, %2% the number of the extruder that prints it.
 #, boost-format
 msgid "%1% (Extruder %2%)"
-msgstr ""
+msgstr "%1% (ekstruderis %2%)"
 
 msgid "PA Calibration"
 msgstr "PA kalibravimas (Pressure Advance)"
@@ -28793,8 +29224,9 @@ msgstr "Laiko intervalai"
 msgid "Enable IFS"
 msgstr "Įjungti IFS"
 
+# AI Translated
 msgid "Flow calibration"
-msgstr ""
+msgstr "Srauto kalibravimas"
 
 # AI Translated
 #, c-format, boost-format
@@ -29549,8 +29981,9 @@ msgstr "Nerasta galiojančios sesijos. Prisijungti prie „3DPrinterOS“?"
 msgid "Success!"
 msgstr "Pavyko!"
 
+# AI Translated
 msgid "Tip: a printer that has just been switched on can take up to a minute to answer. Wait a little and test again. The computer and the printer must be on the same network (box or router); one can be on a cable and the other on Wi-Fi."
-msgstr ""
+msgstr "Patarimas: ką tik įjungtam spausdintuvui atsakyti gali prireikti iki minutės. Šiek tiek palaukite ir išbandykite dar kartą. Kompiuteris ir spausdintuvas turi būti tame pačiame tinkle (modemas ar maršrutizatorius); vienas gali būti prijungtas kabeliu, o kitas – per Wi-Fi."
 
 # AI Translated
 msgid "Generate API Key"
@@ -29567,17 +30000,21 @@ msgstr "API raktas sukurtas."
 msgid "Are you sure to log out?"
 msgstr "Ar tikrai norite atsijungti?"
 
+# AI Translated
 msgid "Wi-Fi IP address"
-msgstr ""
+msgstr "Wi-Fi IP adresas"
 
+# AI Translated
 msgid "Cable (RJ45) IP address"
-msgstr ""
+msgstr "Kabelio (RJ45) IP adresas"
 
+# AI Translated
 msgid "Optional. The address of the printer on its network cable (RJ45). APslicer uses the Wi-Fi address or the cable address, whichever answers, and switches by itself if one stops answering."
-msgstr ""
+msgstr "Neprivaloma. Spausdintuvo adresas jo tinklo kabeliu (RJ45). APslicer naudoja Wi-Fi arba kabelio adresą – tą, kuris atsako, ir pats persijungia, jei vienas nustoja atsakyti."
 
+# AI Translated
 msgid "Enter the cable (RJ45) IP address first."
-msgstr ""
+msgstr "Pirmiausia įveskite kabelio (RJ45) IP adresą."
 
 msgid "View print host webui in Device tab"
 msgstr "Rodyti tinklo mazgo (host) puslapį skirtuke „Įrenginys“"
@@ -32754,11 +33191,12 @@ msgstr "Eskizas tuščias — nieko neišsaugota"
 msgid "Sketch updated"
 msgstr "Eskizas atnaujintas"
 
+# AI Translated
 #. TRN Design tab status after Confirm on a sketch re-opened for editing. %1% is why the model could
 #. not be rebuilt with the edited sketch, such as a fillet that no longer fits.
 #, boost-format
 msgid "The sketch could not be replaced: %1%"
-msgstr ""
+msgstr "Nepavyko pakeisti eskizo: %1%"
 
 # AI Translated
 #, c-format
@@ -32899,10 +33337,11 @@ msgstr[2] "%d laisvės laipsnių"
 msgid "Sketch %d"
 msgstr "Eskizas %d"
 
+# AI Translated
 #. TRN %1% is the name of the sketch being edited, as its Feature tree row shows it.
 #, boost-format
 msgid "Editing: %1%   ·   N = look normal to the plane   ·   Confirm or Cancel in the toolbar"
-msgstr ""
+msgstr "Redaguojama: %1%   ·   N = žiūrėti statmenai plokštumai   ·   „Patvirtinti“ arba „Atšaukti“ įrankių juostoje"
 
 # AI Translated
 #, c-format, boost-format
@@ -33607,8 +34046,9 @@ msgstr "Vilkite kampą, kad pakeistumėte mastelį, centrą – kad perkeltumėt
 msgid "  ·  Esc goes back to Select"
 msgstr "  ·  Esc – grįžti į įrankį „Pasirinkti“"
 
+# AI Translated
 msgid "  ·  click a constraint badge to select it"
-msgstr ""
+msgstr "  ·  spustelėkite apribojimo ženkliuką, kad jį pasirinktumėte"
 
 # AI Translated
 #, c-format, boost-format
@@ -34056,10 +34496,11 @@ msgstr "Apribojimas"
 msgid "Constraints (%d)"
 msgstr "Apribojimai (%d)"
 
+# AI Translated
 #. TRN Design tab status line. %1% names the selected sketch constraint, e.g. "Horizontal E0·P0 — E0·P1".
 #, boost-format
 msgid "%1% selected — Delete removes it"
-msgstr ""
+msgstr "Pasirinkta: %1% – Delete pašalina"
 
 # AI Translated
 msgid "Constraint deleted"
@@ -34882,8 +35323,9 @@ msgstr "Pervardyti…"
 msgid "Select a feature, or a body, to rename it"
 msgstr "Pasirinkite elementą arba kūną, kad jį pervardytumėte"
 
+# AI Translated
 msgid "Give the selected feature, or the selected body, a name you will recognise in its list"
-msgstr ""
+msgstr "Suteikite pasirinktam elementui ar kūnui pavadinimą, kurį atpažinsite jo sąraše"
 
 # AI Translated
 msgctxt "Design"
@@ -35230,145 +35672,180 @@ msgstr "Kampas / atstumas…"
 msgid "Type the angle between two lines, or the distance between the two picks"
 msgstr "Įveskite kampą tarp dviejų linijų arba atstumą tarp dviejų pasirinktų objektų"
 
+# AI Translated
 msgctxt "Design"
 msgid "Describe design"
-msgstr ""
+msgstr "Aprašyti projektą"
 
+# AI Translated
 msgctxt "Design"
 msgid "Feature describe"
-msgstr ""
+msgstr "Elemento aprašymas"
 
+# AI Translated
 msgctxt "Design"
 msgid "Body describe"
-msgstr ""
+msgstr "Kūno aprašymas"
 
+# AI Translated
 msgctxt "Design"
 msgid "Body section"
-msgstr ""
+msgstr "Kūno pjūvis"
 
+# AI Translated
 msgctxt "Design"
 msgid "Body compare"
-msgstr ""
+msgstr "Kūnų palyginimas"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch describe"
-msgstr ""
+msgstr "Eskizo aprašymas"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch validate"
-msgstr ""
+msgstr "Eskizo patikra"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch list constraints"
-msgstr ""
+msgstr "Eskizo apribojimų sąrašas"
 
+# AI Translated
 msgctxt "Design"
 msgid "Import step"
-msgstr ""
+msgstr "STEP importavimas"
 
+# AI Translated
 msgctxt "Design"
 msgid "Import mesh"
-msgstr ""
+msgstr "Tinklelio importavimas"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch blend curve"
-msgstr ""
+msgstr "Eskizo jungiamoji kreivė"
 
+# AI Translated
 msgctxt "Design"
 msgid "Set variable"
-msgstr ""
+msgstr "Kintamojo nustatymas"
 
+# AI Translated
 msgctxt "Design"
 msgid "Feature set expression"
-msgstr ""
+msgstr "Elemento išraiška"
 
+# AI Translated
 msgctxt "Design"
 msgid "Feature move"
-msgstr ""
+msgstr "Elemento perkėlimas"
 
+# AI Translated
 msgctxt "Design"
 msgid "Feature suppress"
-msgstr ""
+msgstr "Elemento slopinimas"
 
+# AI Translated
 msgctxt "Design"
 msgid "Feature rename"
-msgstr ""
+msgstr "Elemento pervadinimas"
 
+# AI Translated
 msgctxt "Design"
 msgid "Body set"
-msgstr ""
+msgstr "Kūno nustatymas"
 
+# AI Translated
 msgctxt "Design"
 msgid "Commit to plate"
-msgstr ""
+msgstr "Perduoti į plokštę"
 
+# AI Translated
 msgctxt "Design"
 msgid "New design"
-msgstr ""
+msgstr "Naujas modelis"
 
+# AI Translated
 msgctxt "Design"
 msgid "Export step"
-msgstr ""
+msgstr "STEP eksportavimas"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch finish"
-msgstr ""
+msgstr "Eskizo užbaigimas"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch cancel"
-msgstr ""
+msgstr "Eskizo atšaukimas"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch edit"
-msgstr ""
+msgstr "Eskizo redagavimas"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch draw"
-msgstr ""
+msgstr "Braižymas eskize"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch select"
-msgstr ""
+msgstr "Pasirinkimas eskize"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch repair"
-msgstr ""
+msgstr "Eskizo taisymas"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch set value"
-msgstr ""
+msgstr "Reikšmės nustatymas eskize"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch transform"
-msgstr ""
+msgstr "Eskizo transformavimas"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch pattern"
-msgstr ""
+msgstr "Masyvas eskize"
 
+# AI Translated
 msgctxt "Design"
 msgid "Sketch delete constraint"
-msgstr ""
+msgstr "Eskizo apribojimo trynimas"
 
+# AI Translated
 msgctxt "Design"
 msgid "Align types"
-msgstr ""
+msgstr "Lygiavimo tipai"
 
+# AI Translated
 msgctxt "Design"
 msgid "Select geometry"
-msgstr ""
+msgstr "Geometrijos pasirinkimas"
 
+# AI Translated
 msgctxt "Design"
 msgid "Confirm tool"
-msgstr ""
+msgstr "Įrankio patvirtinimas"
 
+# AI Translated
 msgctxt "Design"
 msgid "Cancel tool"
-msgstr ""
+msgstr "Įrankio atšaukimas"
 
+# AI Translated
 msgctxt "Design"
 msgid "Place body"
-msgstr ""
+msgstr "Kūno padėjimas"
 
 # AI Translated
 msgid "Type the text to insert"
@@ -35806,8 +36283,9 @@ msgstr "abiejuose galuose reikia cilindrinio paviršiaus — jungtis %1% yra ant
 msgid "needs a cylindrical face at both ends — connector %1% is on a curved face"
 msgstr "abiejuose galuose reikia cilindrinio paviršiaus — jungtis %1% yra ant išlenkto paviršiaus"
 
+# AI Translated
 msgid "A picked face or edge is no longer on the model — pick it again"
-msgstr ""
+msgstr "Pasirinkto paviršiaus ar briaunos modelyje nebėra – pasirinkite iš naujo"
 
 # AI Translated
 msgid "An angled plane needs an edge to tilt about — pick Edge A"
@@ -36501,8 +36979,9 @@ msgstr "Standartinio režimo rekomendacijos"
 msgid "Target Color"
 msgstr "Tikslinė spalva"
 
+# AI Translated
 msgid "Matching Color"
-msgstr ""
+msgstr "Atitinkanti spalva"
 
 # AI Translated
 msgid "Select Color Decomposition"
@@ -36633,12 +37112,14 @@ msgstr "Gradiento pabaiga"
 msgid "Gradient color"
 msgstr "Gradiento spalva"
 
+# AI Translated
 #. TRN: Co-extruded filament has two or more solid colors side by side along its length (e.g. dual color silk).
 msgid "Add co-extruded color"
-msgstr ""
+msgstr "Pridėti koekstruzinę spalvą"
 
+# AI Translated
 msgid "Co-extruded color"
-msgstr ""
+msgstr "Koekstruzinė spalva"
 
 # AI Translated
 msgid "Add color"
@@ -39937,15 +40418,17 @@ msgstr "Spustelėkite, norėdami redaguoti santykį"
 msgid "Effect Preview"
 msgstr "Efekto peržiūra"
 
+# AI Translated
 msgid "Mixed Materials"
-msgstr ""
+msgstr "Mišrios medžiagos"
 
 # AI Translated
 msgid "Remove the third material"
 msgstr "Pašalinti trečiąją medžiagą"
 
+# AI Translated
 msgid "Add material"
-msgstr ""
+msgstr "Pridėti medžiagą"
 
 # AI Translated
 msgid "Gradient Effect"
@@ -39955,8 +40438,9 @@ msgstr "Gradiento efektas"
 msgid "Enable per-part gradient effect"
 msgstr "Įjungti gradiento efektą kiekvienai daliai"
 
+# AI Translated
 msgid "Recommendations"
-msgstr ""
+msgstr "Rekomendacijos"
 
 # AI Translated
 msgid "-- Select --"
@@ -40453,44 +40937,56 @@ msgctxt "Permission category"
 msgid "Events"
 msgstr "Įvykiai"
 
+# AI Translated
 msgid "Enter an absolute path on this computer. Add /* at the end to include the folder and everything below it; no other wildcard is accepted. A read/write grant can create files through open(), but does not cover create or delete events such as os.mkdir and os.remove."
-msgstr ""
+msgstr "Įveskite absoliutų kelią šiame kompiuteryje. Pabaigoje pridėkite /*, kad būtų įtrauktas aplankas ir viskas, kas po juo; kiti pakaitos simboliai nepriimami. Skaitymo / rašymo leidimas leidžia kurti failus per open(), bet neapima kūrimo ar trynimo įvykių, tokių kaip os.mkdir ir os.remove."
 
+# AI Translated
 msgctxt "Permission access"
 msgid "Create"
-msgstr ""
+msgstr "Kūrimas"
 
+# AI Translated
 msgctxt "Permission access"
 msgid "Delete"
-msgstr ""
+msgstr "Trynimas"
 
+# AI Translated
 msgid "File system: Create"
-msgstr ""
+msgstr "Failų sistema: kūrimas"
 
+# AI Translated
 msgid "File system: Delete"
-msgstr ""
+msgstr "Failų sistema: trynimas"
 
+# AI Translated
 msgid "Choose none, selected folders, or all folders. Enter an absolute folder path to allow operations directly inside it, or add /* to include all nested folders. No other wildcard is accepted. Delete access allows deleting files and folders inside the granted scope; deleting the granted folder itself requires access to its parent. Some folders are allowed automatically, while protected paths remain blocked. Other operations may require approval. A background operation needing approval is denied first; after approval, a retry may succeed."
-msgstr ""
+msgstr "Pasirinkite nė vieno, pasirinktus aplankus arba visus aplankus. Įveskite absoliutų aplanko kelią, kad leistumėte operacijas tiesiai jame, arba pridėkite /*, kad būtų įtraukti visi įdėtiniai aplankai. Kiti pakaitos simboliai nepriimami. Trynimo prieiga leidžia trinti failus ir aplankus suteiktoje srityje; norint ištrinti patį suteiktą aplanką, reikia prieigos prie jo tėvinio aplanko. Kai kurie aplankai leidžiami automatiškai, o apsaugoti keliai lieka užblokuoti. Kitoms operacijoms gali reikėti patvirtinimo. Foninė operacija, kuriai reikia patvirtinimo, iš pradžių atmetama; po patvirtinimo pakartotinis bandymas gali pavykti."
 
+# AI Translated
 msgctxt "Permission access"
 msgid "None"
-msgstr ""
+msgstr "Nė vienas"
 
+# AI Translated
 msgid "Selected folders"
-msgstr ""
+msgstr "Pasirinkti aplankai"
 
+# AI Translated
 msgid "All folders"
-msgstr ""
+msgstr "Visi aplankai"
 
+# AI Translated
 msgid "Absolute folder path"
-msgstr ""
+msgstr "Absoliutus aplanko kelias"
 
+# AI Translated
 msgid "Add a folder to save selected-folder access. No selected folders are saved until you add one."
-msgstr ""
+msgstr "Pridėkite aplanką, kad būtų išsaugota prieiga prie pasirinktų aplankų. Kol nepridėsite, joks pasirinktas aplankas neišsaugomas."
 
+# AI Translated
 msgid "The wildcard is ignored when combined with folder paths. Remove it or choose all folders."
-msgstr ""
+msgstr "Pakaitos simbolis ignoruojamas, kai derinamas su aplankų keliais. Pašalinkite jį arba pasirinkite visus aplankus."
 
 # AI Translated
 msgid "C:\\path\\to\\directory\\*"
@@ -40504,22 +41000,28 @@ msgstr "/path/to/directory/*"
 msgid "Enter a full http:// or https:// URL; only its scheme and host are saved, so the grant covers every port, path, and query on that host. A network socket grant also accepts a bare host name or IP address, with or without a port, and covers every port on that host. Other schemes are not accepted. Grants in either list are checked for HTTP and socket access."
 msgstr "Įveskite visą http:// arba https:// URL; išsaugomi tik jo schema ir serveris, todėl leidimas apima visus to serverio prievadus, kelius ir užklausas. Tinklo lizdo leidimas taip pat priima vien mazgo pavadinimą ar IP adresą, su prievadu arba be jo, ir apima visus to serverio prievadus. Kitos schemos nepriimamos. Bet kurio sąrašo leidimai tikrinami HTTP ir lizdų prieigai."
 
+# AI Translated
 msgid "Executable grants cover all arguments. CommandLine: entries cover only the exact command line."
-msgstr ""
+msgstr "Vykdomojo failo leidimai apima visus argumentus. CommandLine: įrašai apima tik tikslią komandų eilutę."
 
+# AI Translated
 msgid "Executable or command name"
-msgstr ""
+msgstr "Vykdomasis failas arba komandos pavadinimas"
 
 # AI Translated
 msgid "Allow this plugin to create threads."
 msgstr "Leisti šiam papildiniui kurti vykdymo gijas."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #. TRN The name of a plugin permission: calling OrcaSlicer's tools, the commands AI agents call (MCP tools).
 msgid "OrcaSlicer tools"
-msgstr "APslicer tools"
+msgstr "APslicer įrankiai"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Allow this plugin to call OrcaSlicer's tools, as AI agents do: change your project, presets and files, run post-processing scripts, and answer dialogs, permission requests included."
-msgstr "Allow this plugin to call APslicer's tools, as AI agents do: change your project, presets and files, run post-processing scripts, and answer dialogs, permission requests included."
+msgstr "Leisti šiam papildiniui iškviesti APslicer įrankius, kaip tai daro DI agentai: keisti jūsų projektą, profilius ir failus, vykdyti papildomo apdorojimo scenarijus ir atsakyti į dialogo langus, įskaitant leidimų užklausas."
 
 # AI Translated
 msgid "Enter a category and event separated by a colon, such as Socket:socket.__new__."
@@ -40629,20 +41131,23 @@ msgstr "Įtraukti"
 msgid "Add value to %s"
 msgstr "Įtraukti reikšmę į „%s“"
 
+# AI Translated
 #. TRN %s is the original permission value that was removed outside this dialog.
 #, c-format, boost-format
 msgid "The original value is no longer granted: %s. Add the edited value or discard it."
-msgstr ""
+msgstr "Pradinė reikšmė nebesuteikta: %s. Įtraukite pakeistą reikšmę arba jos atsisakykite."
 
+# AI Translated
 #. TRN %s is the original permission value before the user's unsaved edit.
 #, c-format, boost-format
 msgid "Unsaved edit of: %s"
-msgstr ""
+msgstr "Neišsaugotas pakeitimas: %s"
 
+# AI Translated
 #. TRN %s is the original permission value whose unsaved edit will be discarded.
 #, c-format, boost-format
 msgid "Discard edit of %s"
-msgstr ""
+msgstr "Atsisakyti %s pakeitimo"
 
 # AI Translated
 msgctxt "Permission value"
@@ -40763,6 +41268,8 @@ msgstr "Trūkstami papildiniai"
 msgid "Refreshing plugins data"
 msgstr "Atnaujinami papildinių duomenys"
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #, c-format, boost-format
 msgid ""
 "Enable full access for \"%s\"?\n"
@@ -40771,29 +41278,37 @@ msgid ""
 "\n"
 "Only enable this for a plugin you trust."
 msgstr ""
-"Enable full access for \"%s\"?\n"
+"Įjungti visišką prieigą „%s“?\n"
 "\n"
-"Full access turns off permission auditing for this plugin: its file system, network, process, thread, event and APslicer tools permissions are no longer checked. The plugin can read and write most files your user account can access, including startup scripts, SSH keys and a writable APslicer installation. Modifying startup or application files can let code run outside these checks. Direct Python access to APslicer's configuration, secret, certificate and install-state paths stays blocked, but subprocesses are not restricted. Full access is not a sandbox.\n"
+"Visiška prieiga išjungia šio papildinio leidimų auditą: jo failų sistemos, tinklo, procesų, vykdymo gijų, įvykių ir APslicer įrankių leidimai nebetikrinami. Papildinys gali skaityti ir rašyti daugumą failų, prieinamų jūsų naudotojo paskyrai, įskaitant paleisties scenarijus, SSH raktus ir rašomą APslicer diegimą. Paleisties ar programos failų keitimas gali leisti vykdyti kodą už šių patikrinimų ribų. Tiesioginė Python prieiga prie APslicer konfigūracijos, slaptų duomenų, sertifikatų ir diegimo būsenos kelių lieka užblokuota, tačiau antriniai procesai neribojami. Visiška prieiga nėra izoliuota aplinka (sandbox).\n"
 "\n"
-"Only enable this for a plugin you trust."
+"Įjunkite ją tik papildiniui, kuriuo pasitikite."
 
 # AI Translated
 msgid "Invalid permission save request."
 msgstr "Netinkama leidimų išsaugojimo užklausa."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Allow \"%s\" to delete entries in all folders?\n"
 "\n"
 "This includes deleting existing files and folders accessible to your account. Protected paths remain blocked. Only allow this for a plugin you trust."
 msgstr ""
+"Leisti „%s“ trinti įrašus visuose aplankuose?\n"
+"\n"
+"Tai apima esamų failų ir aplankų, prieinamų jūsų paskyrai, trynimą. Apsaugoti keliai lieka užblokuoti. Leiskite tai tik papildiniui, kuriuo pasitikite."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Allow \"%s\" to create entries in all folders?\n"
 "\n"
 "This includes creating files and folders accessible to your account. Protected paths remain blocked. Only allow this for a plugin you trust."
 msgstr ""
+"Leisti „%s“ kurti įrašus visuose aplankuose?\n"
+"\n"
+"Tai apima failų ir aplankų, prieinamų jūsų paskyrai, kūrimą. Apsaugoti keliai lieka užblokuoti. Leiskite tai tik papildiniui, kuriuo pasitikite."
 
 # AI Translated
 msgid "Failed to save permissions."
@@ -40804,19 +41319,27 @@ msgstr "Nepavyko išsaugoti leidimų."
 msgid "Cannot save \"%1%\": %2%"
 msgstr "Negalima išsaugoti „%1%“: %2%"
 
+# AI Translated
 #, boost-format
 msgid ""
 "Allow \"%1%\" to delete entries throughout \"%2%\"?\n"
 "\n"
 "This covers the entire filesystem, drive, or network share named by this path, including existing files and folders in nested folders. Protected paths remain blocked. Only allow this for a plugin you trust."
 msgstr ""
+"Leisti „%1%“ trinti įrašus visame „%2%“?\n"
+"\n"
+"Tai apima visą šiuo keliu nurodytą failų sistemą, diską ar tinklo bendrinamą aplanką, įskaitant esamus failus ir aplankus įdėtiniuose aplankuose. Apsaugoti keliai lieka užblokuoti. Leiskite tai tik papildiniui, kuriuo pasitikite."
 
+# AI Translated
 #, boost-format
 msgid ""
 "Allow \"%1%\" to create entries throughout \"%2%\"?\n"
 "\n"
 "This covers the entire filesystem, drive, or network share named by this path, including nested folders. Protected paths remain blocked. Only allow this for a plugin you trust."
 msgstr ""
+"Leisti „%1%“ kurti įrašus visame „%2%“?\n"
+"\n"
+"Tai apima visą šiuo keliu nurodytą failų sistemą, diską ar tinklo bendrinamą aplanką, įskaitant įdėtinius aplankus. Apsaugoti keliai lieka užblokuoti. Leiskite tai tik papildiniui, kuriuo pasitikite."
 
 # AI Translated
 #, c-format, boost-format
@@ -40971,20 +41494,25 @@ msgstr "Spausdintuvo ryšys"
 msgid "Please set up your printer connection to view the device."
 msgstr "Nustatykite spausdintuvo ryšį, kad galėtumėte peržiūrėti įrenginį."
 
+# AI Translated
 msgid "In the Prepare tab, click the Wi-Fi icon next to your printer."
-msgstr ""
+msgstr "Skirtuke „Paruošimas“ spustelėkite Wi-Fi piktogramą šalia savo spausdintuvo."
 
+# AI Translated
 msgid "Enter the printer's IP address: Wi-Fi, cable (RJ45), or both. APslicer uses whichever answers."
-msgstr ""
+msgstr "Įveskite spausdintuvo IP adresą: Wi-Fi, kabelio (RJ45) arba abu. APslicer naudoja tą, kuris atsako."
 
+# AI Translated
 msgid "The IP address is shown on the printer's screen, in its network or Wi-Fi settings."
-msgstr ""
+msgstr "IP adresas rodomas spausdintuvo ekrane, jo tinklo arba Wi-Fi nustatymuose."
 
+# AI Translated
 msgid "Click OK: this Device tab then shows your printer."
-msgstr ""
+msgstr "Spustelėkite „Gerai“: tada šiame skirtuke „Įrenginys“ bus rodomas jūsų spausdintuvas."
 
+# AI Translated
 msgid "A printer that has just been switched on can take up to a minute to answer: wait a little, then click Refresh."
-msgstr ""
+msgstr "Ką tik įjungtam spausdintuvui atsakyti gali prireikti iki minutės: šiek tiek palaukite, tada spustelėkite „Atnaujinti“."
 
 msgid "No model information"
 msgstr "Nėra informacijos apie modelį"
@@ -41258,67 +41786,83 @@ msgstr "Nepavyko nuskaityti tekstūros failo."
 msgid "Projection frame - drag over the model, then Apply"
 msgstr "Projekcijos rėmelis - vilkite virš modelio, tada „Taikyti“"
 
+# AI Translated
 msgid "Separator"
-msgstr ""
+msgstr "Skirtukas"
 
+# AI Translated
 msgid "Auto orient"
-msgstr ""
+msgstr "Automatiškai orientuoti"
 
+# AI Translated
 msgid "Group name"
-msgstr ""
+msgstr "Grupės pavadinimas"
 
+# AI Translated
 msgid "Customize Toolbar"
-msgstr ""
+msgstr "Pritaikyti įrankių juostą"
 
+# AI Translated
 msgid "Uncheck an icon to hide it. Select a row and move it to change the order."
-msgstr ""
+msgstr "Nuimkite žymėjimą, kad piktograma būtų paslėpta. Pasirinkite eilutę ir perkelkite ją, kad pakeistumėte tvarką."
 
+# AI Translated
 msgid "Object tools"
-msgstr ""
+msgstr "Objektų įrankiai"
 
+# AI Translated
 msgid "Reset to default"
-msgstr ""
+msgstr "Atkurti numatytuosius"
 
+# AI Translated
 msgctxt "Move a row"
 msgid "Up"
-msgstr ""
+msgstr "Aukštyn"
 
+# AI Translated
 msgctxt "Move a row"
 msgid "Down"
-msgstr ""
+msgstr "Žemyn"
 
+# AI Translated
 msgctxt "Verb"
 msgid "Group"
-msgstr ""
+msgstr "Grupuoti"
 
+# AI Translated
 msgid "Ungroup"
-msgstr ""
+msgstr "Išgrupuoti"
 
+# AI Translated
 #. TRN Tooltip of the Move up button in the Customize Toolbar dialog. %1% is a key chord such as "Alt+Arrow Up".
 #. TRN Tooltip of a row's arrow in the Customize Toolbar dialog. %1% is a key chord such as "Alt+Arrow Up".
 #, boost-format
 msgid "Move up (%1%)"
-msgstr ""
+msgstr "Perkelti aukštyn (%1%)"
 
+# AI Translated
 #. TRN Tooltip of the Move down button in the Customize Toolbar dialog. %1% is a key chord such as "Alt+Arrow Down".
 #. TRN Tooltip of a row's arrow in the Customize Toolbar dialog. %1% is a key chord such as "Alt+Arrow Down".
 #, boost-format
 msgid "Move down (%1%)"
-msgstr ""
+msgstr "Perkelti žemyn (%1%)"
 
+# AI Translated
 #. TRN Tooltip of the "Group" button. %1% and %2% are key names such as "Ctrl" and "Shift".
 #, boost-format
 msgid "%1%+click or %2%+click icons of one list to select several, then group them under one toolbar button."
-msgstr ""
+msgstr "%1%+spustelėjimu arba %2%+spustelėjimu pasirinkite kelias vieno sąrašo piktogramas, tada sugrupuokite jas po vienu įrankių juostos mygtuku."
 
+# AI Translated
 #. TRN Default name of a new toolbar group in the Customize Toolbar dialog. %1% is a number.
 #, boost-format
 msgid "Group %1%"
-msgstr ""
+msgstr "Grupė %1%"
 
+# AI Translated
 #. TRN Shown next to a toolbar icon the current printer or selection leaves off the toolbar.
 msgid "(not on the toolbar right now)"
-msgstr ""
+msgstr "(šiuo metu nėra įrankių juostoje)"
 
 # AI Translated
 msgid "Moving island  |  release to drop, Esc to cancel"
@@ -41717,19 +42261,27 @@ msgstr "Daugiau nerodyti šio patarimo"
 msgid "Tip: You can review and change this plugin's saved permissions in the Plugins dialog, on the Permissions tab."
 msgstr "Patarimas: šio papildinio išsaugotus leidimus galite peržiūrėti ir pakeisti dialogo lange „Papildiniai“, skirtuke „Leidimai“."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to create files anywhere on this computer.\n"
 "\n"
 "Paths the host denies stay blocked."
 msgstr ""
+"Papildinys „%s“ prašo leidimo kurti failus bet kurioje šio kompiuterio vietoje.\n"
+"\n"
+"Keliai, kuriuos pagrindinė programa draudžia, lieka užblokuoti."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to delete files anywhere on this computer.\n"
 "\n"
 "Paths the host denies stay blocked."
 msgstr ""
+"Papildinys „%s“ prašo leidimo trinti failus bet kurioje šio kompiuterio vietoje.\n"
+"\n"
+"Keliai, kuriuos pagrindinė programa draudžia, lieka užblokuoti."
 
 # AI Translated
 #, c-format, boost-format
@@ -41742,6 +42294,7 @@ msgstr ""
 "\n"
 "Ši operacija nepateikia tikslo, kurį audito kabliukas galėtų parodyti."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to create files in the following folder:\n"
@@ -41754,9 +42307,22 @@ msgid_plural ""
 "\n"
 "Approval covers creating entries directly inside each listed folder. Only targets ending in /* or \\* also include their folder's subfolders, at any depth. Exact folder targets cover the entries directly inside that folder only. A target that is a filesystem, drive, or network share root, such as /*, C:\\*, or \\\\server\\share\\*, covers that entire filesystem, drive, or network share."
 msgstr[0] ""
+"Papildinys „%s“ prašo leidimo kurti failus šiame aplanke:\n"
+"%s\n"
+"\n"
+"Patvirtinimas leidžia kurti įrašus tiesiai nurodytame aplanke. To aplanko poaplankius bet kokiu gyliu apima tik tikslas, kurio pabaiga /* arba \\*. Tikslus aplanko tikslas apima tik įrašus tiesiai tame aplanke. Tikslas, kuris yra failų sistemos, disko ar tinklo bendrinamo aplanko šaknis, pavyzdžiui, /*, C:\\* ar \\\\server\\share\\*, apima visą tą failų sistemą, diską ar tinklo bendrinamą aplanką."
 msgstr[1] ""
+"Papildinys „%s“ prašo leidimo kurti failus šiuose aplankuose:\n"
+"%s\n"
+"\n"
+"Patvirtinimas leidžia kurti įrašus tiesiai kiekviename nurodytame aplanke. Savo aplanko poaplankius bet kokiu gyliu apima tik tikslai, kurių pabaiga /* arba \\*. Tikslūs aplankų tikslai apima tik įrašus tiesiai tame aplanke. Tikslas, kuris yra failų sistemos, disko ar tinklo bendrinamo aplanko šaknis, pavyzdžiui, /*, C:\\* ar \\\\server\\share\\*, apima visą tą failų sistemą, diską ar tinklo bendrinamą aplanką."
 msgstr[2] ""
+"Papildinys „%s“ prašo leidimo kurti failus šiuose aplankuose:\n"
+"%s\n"
+"\n"
+"Patvirtinimas leidžia kurti įrašus tiesiai kiekviename nurodytame aplanke. Savo aplanko poaplankius bet kokiu gyliu apima tik tikslai, kurių pabaiga /* arba \\*. Tikslūs aplankų tikslai apima tik įrašus tiesiai tame aplanke. Tikslas, kuris yra failų sistemos, disko ar tinklo bendrinamo aplanko šaknis, pavyzdžiui, /*, C:\\* ar \\\\server\\share\\*, apima visą tą failų sistemą, diską ar tinklo bendrinamą aplanką."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to delete files in the following folder:\n"
@@ -41769,9 +42335,22 @@ msgid_plural ""
 "\n"
 "Approval covers deleting entries directly inside each listed folder. Only targets ending in /* or \\* also include their folder's subfolders, at any depth. Exact folder targets cover the entries directly inside that folder only. A target that is a filesystem, drive, or network share root, such as /*, C:\\*, or \\\\server\\share\\*, covers that entire filesystem, drive, or network share."
 msgstr[0] ""
+"Papildinys „%s“ prašo leidimo trinti failus šiame aplanke:\n"
+"%s\n"
+"\n"
+"Patvirtinimas leidžia trinti įrašus tiesiai nurodytame aplanke. To aplanko poaplankius bet kokiu gyliu apima tik tikslas, kurio pabaiga /* arba \\*. Tikslus aplanko tikslas apima tik įrašus tiesiai tame aplanke. Tikslas, kuris yra failų sistemos, disko ar tinklo bendrinamo aplanko šaknis, pavyzdžiui, /*, C:\\* ar \\\\server\\share\\*, apima visą tą failų sistemą, diską ar tinklo bendrinamą aplanką."
 msgstr[1] ""
+"Papildinys „%s“ prašo leidimo trinti failus šiuose aplankuose:\n"
+"%s\n"
+"\n"
+"Patvirtinimas leidžia trinti įrašus tiesiai kiekviename nurodytame aplanke. Savo aplanko poaplankius bet kokiu gyliu apima tik tikslai, kurių pabaiga /* arba \\*. Tikslūs aplankų tikslai apima tik įrašus tiesiai tame aplanke. Tikslas, kuris yra failų sistemos, disko ar tinklo bendrinamo aplanko šaknis, pavyzdžiui, /*, C:\\* ar \\\\server\\share\\*, apima visą tą failų sistemą, diską ar tinklo bendrinamą aplanką."
 msgstr[2] ""
+"Papildinys „%s“ prašo leidimo trinti failus šiuose aplankuose:\n"
+"%s\n"
+"\n"
+"Patvirtinimas leidžia trinti įrašus tiesiai kiekviename nurodytame aplanke. Savo aplanko poaplankius bet kokiu gyliu apima tik tikslai, kurių pabaiga /* arba \\*. Tikslūs aplankų tikslai apima tik įrašus tiesiai tame aplanke. Tikslas, kuris yra failų sistemos, disko ar tinklo bendrinamo aplanko šaknis, pavyzdžiui, /*, C:\\* ar \\\\server\\share\\*, apima visą tą failų sistemą, diską ar tinklo bendrinamą aplanką."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to create files in the following folder:\n"
@@ -41784,9 +42363,22 @@ msgid_plural ""
 "\n"
 "Approval covers creating entries directly inside each listed folder. Only targets ending in /* or \\* also include their folder's subfolders, at any depth. Exact folder targets cover the entries directly inside that folder only."
 msgstr[0] ""
+"Papildinys „%s“ prašo leidimo kurti failus šiame aplanke:\n"
+"%s\n"
+"\n"
+"Patvirtinimas leidžia kurti įrašus tiesiai nurodytame aplanke. To aplanko poaplankius bet kokiu gyliu apima tik tikslas, kurio pabaiga /* arba \\*. Tikslus aplanko tikslas apima tik įrašus tiesiai tame aplanke."
 msgstr[1] ""
+"Papildinys „%s“ prašo leidimo kurti failus šiuose aplankuose:\n"
+"%s\n"
+"\n"
+"Patvirtinimas leidžia kurti įrašus tiesiai kiekviename nurodytame aplanke. Savo aplanko poaplankius bet kokiu gyliu apima tik tikslai, kurių pabaiga /* arba \\*. Tikslūs aplankų tikslai apima tik įrašus tiesiai tame aplanke."
 msgstr[2] ""
+"Papildinys „%s“ prašo leidimo kurti failus šiuose aplankuose:\n"
+"%s\n"
+"\n"
+"Patvirtinimas leidžia kurti įrašus tiesiai kiekviename nurodytame aplanke. Savo aplanko poaplankius bet kokiu gyliu apima tik tikslai, kurių pabaiga /* arba \\*. Tikslūs aplankų tikslai apima tik įrašus tiesiai tame aplanke."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to delete files in the following folder:\n"
@@ -41799,8 +42391,20 @@ msgid_plural ""
 "\n"
 "Approval covers deleting entries directly inside each listed folder. Only targets ending in /* or \\* also include their folder's subfolders, at any depth. Exact folder targets cover the entries directly inside that folder only."
 msgstr[0] ""
+"Papildinys „%s“ prašo leidimo trinti failus šiame aplanke:\n"
+"%s\n"
+"\n"
+"Patvirtinimas leidžia trinti įrašus tiesiai nurodytame aplanke. To aplanko poaplankius bet kokiu gyliu apima tik tikslas, kurio pabaiga /* arba \\*. Tikslus aplanko tikslas apima tik įrašus tiesiai tame aplanke."
 msgstr[1] ""
+"Papildinys „%s“ prašo leidimo trinti failus šiuose aplankuose:\n"
+"%s\n"
+"\n"
+"Patvirtinimas leidžia trinti įrašus tiesiai kiekviename nurodytame aplanke. Savo aplanko poaplankius bet kokiu gyliu apima tik tikslai, kurių pabaiga /* arba \\*. Tikslūs aplankų tikslai apima tik įrašus tiesiai tame aplanke."
 msgstr[2] ""
+"Papildinys „%s“ prašo leidimo trinti failus šiuose aplankuose:\n"
+"%s\n"
+"\n"
+"Patvirtinimas leidžia trinti įrašus tiesiai kiekviename nurodytame aplanke. Savo aplanko poaplankius bet kokiu gyliu apima tik tikslai, kurių pabaiga /* arba \\*. Tikslūs aplankų tikslai apima tik įrašus tiesiai tame aplanke."
 
 # AI Translated
 #, c-format, boost-format
@@ -41838,6 +42442,7 @@ msgstr[2] ""
 "Papildinys „%s“ prašo leidimo skaityti ir rašyti šiuos failus:\n"
 "%s"
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to create files in the following folder:\n"
@@ -41850,9 +42455,22 @@ msgid_plural ""
 "\n"
 "Approval covers creating entries directly inside each listed folder. It does not cover their subfolders."
 msgstr[0] ""
+"Papildinys „%s“ prašo leidimo kurti failus šiame aplanke:\n"
+"%s\n"
+"\n"
+"Patvirtinimas leidžia kurti įrašus tiesiai nurodytame aplanke. Jis neapima jo poaplankių."
 msgstr[1] ""
+"Papildinys „%s“ prašo leidimo kurti failus šiuose aplankuose:\n"
+"%s\n"
+"\n"
+"Patvirtinimas leidžia kurti įrašus tiesiai kiekviename nurodytame aplanke. Jis neapima jų poaplankių."
 msgstr[2] ""
+"Papildinys „%s“ prašo leidimo kurti failus šiuose aplankuose:\n"
+"%s\n"
+"\n"
+"Patvirtinimas leidžia kurti įrašus tiesiai kiekviename nurodytame aplanke. Jis neapima jų poaplankių."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to delete files in the following folder:\n"
@@ -41865,8 +42483,20 @@ msgid_plural ""
 "\n"
 "Approval covers deleting entries directly inside each listed folder. It does not cover their subfolders."
 msgstr[0] ""
+"Papildinys „%s“ prašo leidimo trinti failus šiame aplanke:\n"
+"%s\n"
+"\n"
+"Patvirtinimas leidžia trinti įrašus tiesiai nurodytame aplanke. Jis neapima jo poaplankių."
 msgstr[1] ""
+"Papildinys „%s“ prašo leidimo trinti failus šiuose aplankuose:\n"
+"%s\n"
+"\n"
+"Patvirtinimas leidžia trinti įrašus tiesiai kiekviename nurodytame aplanke. Jis neapima jų poaplankių."
 msgstr[2] ""
+"Papildinys „%s“ prašo leidimo trinti failus šiuose aplankuose:\n"
+"%s\n"
+"\n"
+"Patvirtinimas leidžia trinti įrašus tiesiai kiekviename nurodytame aplanke. Jis neapima jų poaplankių."
 
 # AI Translated
 #, c-format, boost-format
@@ -41894,6 +42524,7 @@ msgstr ""
 "\n"
 "Leidimas apima tiesioginius tinklo ryšius su nurodytais serveriais. Jis neriboja prievadų."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to run the following exact command line:\n"
@@ -41906,9 +42537,22 @@ msgid_plural ""
 "\n"
 "Approval is saved for each exact command line, including its arguments, and covers only that line. A different command line, including different arguments, asks again. The full command lines are shown and saved, so they may contain sensitive values."
 msgstr[0] ""
+"Papildinys „%s“ prašo leidimo vykdyti šią tikslią komandų eilutę:\n"
+"%s\n"
+"\n"
+"Patvirtinimas išsaugomas šiai tiksliai komandų eilutei su jos argumentais ir apima tik ją. Kita komandų eilutė, įskaitant kitus argumentus, vėl paklaus. Visa komandų eilutė rodoma ir išsaugoma, todėl joje gali būti jautrių reikšmių."
 msgstr[1] ""
+"Papildinys „%s“ prašo leidimo vykdyti šias tikslias komandų eilutes:\n"
+"%s\n"
+"\n"
+"Patvirtinimas išsaugomas kiekvienai tiksliai komandų eilutei su jos argumentais ir apima tik tą eilutę. Kita komandų eilutė, įskaitant kitus argumentus, vėl paklaus. Visos komandų eilutės rodomos ir išsaugomos, todėl jose gali būti jautrių reikšmių."
 msgstr[2] ""
+"Papildinys „%s“ prašo leidimo vykdyti šias tikslias komandų eilutes:\n"
+"%s\n"
+"\n"
+"Patvirtinimas išsaugomas kiekvienai tiksliai komandų eilutei su jos argumentais ir apima tik tą eilutę. Kita komandų eilutė, įskaitant kitus argumentus, vėl paklaus. Visos komandų eilutės rodomos ir išsaugomos, todėl jose gali būti jautrių reikšmių."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to run the following commands:\n"
@@ -41921,9 +42565,22 @@ msgid_plural ""
 "\n"
 "Approval covers the listed executables with any arguments. Each listed exact command line is saved with its arguments and covers only that command line. Exact command lines are shown and saved in full, so they may contain sensitive values. Approving a shell allows it to run any command."
 msgstr[0] ""
+"Papildinys „%s“ prašo leidimo vykdyti šias komandas:\n"
+"%s\n"
+"\n"
+"Patvirtinimas apima nurodytus vykdomuosius failus su bet kokiais argumentais. Nurodyta tiksli komandų eilutė išsaugoma su argumentais ir apima tik tą komandų eilutę. Tikslios komandų eilutės rodomos ir išsaugomos visos, todėl jose gali būti jautrių reikšmių. Patvirtinus apvalkalą (shell), jis galės vykdyti bet kokią komandą."
 msgstr[1] ""
+"Papildinys „%s“ prašo leidimo vykdyti šias komandas:\n"
+"%s\n"
+"\n"
+"Patvirtinimas apima nurodytus vykdomuosius failus su bet kokiais argumentais. Kiekviena nurodyta tiksli komandų eilutė išsaugoma su argumentais ir apima tik tą komandų eilutę. Tikslios komandų eilutės rodomos ir išsaugomos visos, todėl jose gali būti jautrių reikšmių. Patvirtinus apvalkalą (shell), jis galės vykdyti bet kokią komandą."
 msgstr[2] ""
+"Papildinys „%s“ prašo leidimo vykdyti šias komandas:\n"
+"%s\n"
+"\n"
+"Patvirtinimas apima nurodytus vykdomuosius failus su bet kokiais argumentais. Kiekviena nurodyta tiksli komandų eilutė išsaugoma su argumentais ir apima tik tą komandų eilutę. Tikslios komandų eilutės rodomos ir išsaugomos visos, todėl jose gali būti jautrių reikšmių. Patvirtinus apvalkalą (shell), jis galės vykdyti bet kokią komandą."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to run the following command:\n"
@@ -41936,14 +42593,28 @@ msgid_plural ""
 "\n"
 "Approval covers any arguments. Approving a shell allows it to run any command."
 msgstr[0] ""
+"Papildinys „%s“ prašo leidimo vykdyti šią komandą:\n"
+"%s\n"
+"\n"
+"Patvirtinimas apima bet kokius argumentus. Patvirtinus apvalkalą (shell), jis galės vykdyti bet kokią komandą."
 msgstr[1] ""
+"Papildinys „%s“ prašo leidimo vykdyti šias komandas:\n"
+"%s\n"
+"\n"
+"Patvirtinimas apima bet kokius argumentus. Patvirtinus apvalkalą (shell), jis galės vykdyti bet kokią komandą."
 msgstr[2] ""
+"Papildinys „%s“ prašo leidimo vykdyti šias komandas:\n"
+"%s\n"
+"\n"
+"Patvirtinimas apima bet kokius argumentus. Patvirtinus apvalkalą (shell), jis galės vykdyti bet kokią komandą."
 
 # AI Translated
 #, c-format, boost-format
 msgid "Plugin \"%s\" is requesting permission to create a thread."
 msgstr "Papildinys „%s“ prašo leidimo sukurti vykdymo giją."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 #. TRN %s is the plugin's name. "OrcaSlicer's tools" are the commands AI agents call (MCP tools).
 #, c-format, boost-format
 msgid ""
@@ -41951,10 +42622,11 @@ msgid ""
 "\n"
 "Allow it only for a plugin you trust."
 msgstr ""
-"Plugin \"%s\" asks to call APslicer's tools, as AI agents do. With them it can change your project, presets and files, run post-processing scripts and other programs, work in APslicer's window while you use it, and answer dialogs, permission requests included, so it can also give itself any other permission.\n"
+"Papildinys „%s“ prašo leidimo iškviesti APslicer įrankius, kaip tai daro DI agentai. Su jais jis gali keisti jūsų projektą, profilius ir failus, vykdyti papildomo apdorojimo scenarijus ir kitas programas, dirbti APslicer lange, kol jį naudojate, ir atsakyti į dialogo langus, įskaitant leidimų užklausas, todėl gali sau suteikti ir bet kokį kitą leidimą.\n"
 "\n"
-"Allow it only for a plugin you trust."
+"Leiskite tai tik papildiniui, kuriuo pasitikite."
 
+# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" is requesting to replace the running application with:\n"
@@ -41962,12 +42634,17 @@ msgid ""
 "\n"
 "Approval covers any arguments. Approving a shell allows it to run any command."
 msgstr ""
+"Papildinys „%s“ prašo leidimo pakeisti veikiančią programą šia:\n"
+"%s\n"
+"\n"
+"Patvirtinimas apima bet kokius argumentus. Patvirtinus apvalkalą (shell), jis galės vykdyti bet kokią komandą."
 
 # AI Translated
 #, c-format, boost-format
 msgid "Plugin \"%s\" is requesting permission for the Python audit event \"%s\"."
 msgstr "Papildinys „%s“ prašo leidimo Python audito įvykiui „%s“."
 
+# AI Translated
 #. TRN %1% is the path the plugin tried to create or delete; %2% is the folder saved as a
 #. grant if the user approves.
 #, boost-format
@@ -41975,7 +42652,10 @@ msgid ""
 "Target: %1%\n"
 "Saved folder: %2%"
 msgstr ""
+"Tikslas: %1%\n"
+"Išsaugotas aplankas: %2%"
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to create the following entry:\n"
@@ -41988,9 +42668,22 @@ msgid_plural ""
 "\n"
 "If you approve, the folder shown with each target is saved as a grant for future operations. Each grant covers creating entries directly inside its folder. It does not cover the subfolders inside that folder."
 msgstr[0] ""
+"Papildinys „%1%“ prašo leidimo sukurti šį įrašą:\n"
+"%2%\n"
+"\n"
+"Jei patvirtinsite, prie šio tikslo rodomas aplankas bus išsaugotas kaip leidimas būsimoms operacijoms. Leidimas leidžia kurti įrašus tiesiai tame aplanke. Jis neapima to aplanko poaplankių."
 msgstr[1] ""
+"Papildinys „%1%“ prašo leidimo sukurti šiuos įrašus:\n"
+"%2%\n"
+"\n"
+"Jei patvirtinsite, prie kiekvieno tikslo rodomas aplankas bus išsaugotas kaip leidimas būsimoms operacijoms. Kiekvienas leidimas leidžia kurti įrašus tiesiai savo aplanke. Jis neapima to aplanko poaplankių."
 msgstr[2] ""
+"Papildinys „%1%“ prašo leidimo sukurti šiuos įrašus:\n"
+"%2%\n"
+"\n"
+"Jei patvirtinsite, prie kiekvieno tikslo rodomas aplankas bus išsaugotas kaip leidimas būsimoms operacijoms. Kiekvienas leidimas leidžia kurti įrašus tiesiai savo aplanke. Jis neapima to aplanko poaplankių."
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to delete the following entry:\n"
@@ -42003,8 +42696,20 @@ msgid_plural ""
 "\n"
 "If you approve, the folder shown with each target is saved as a grant for future operations. Each grant covers deleting entries directly inside its folder. It does not cover the subfolders inside that folder."
 msgstr[0] ""
+"Papildinys „%1%“ prašo leidimo ištrinti šį įrašą:\n"
+"%2%\n"
+"\n"
+"Jei patvirtinsite, prie šio tikslo rodomas aplankas bus išsaugotas kaip leidimas būsimoms operacijoms. Leidimas leidžia trinti įrašus tiesiai tame aplanke. Jis neapima to aplanko poaplankių."
 msgstr[1] ""
+"Papildinys „%1%“ prašo leidimo ištrinti šiuos įrašus:\n"
+"%2%\n"
+"\n"
+"Jei patvirtinsite, prie kiekvieno tikslo rodomas aplankas bus išsaugotas kaip leidimas būsimoms operacijoms. Kiekvienas leidimas leidžia trinti įrašus tiesiai savo aplanke. Jis neapima to aplanko poaplankių."
 msgstr[2] ""
+"Papildinys „%1%“ prašo leidimo ištrinti šiuos įrašus:\n"
+"%2%\n"
+"\n"
+"Jei patvirtinsite, prie kiekvieno tikslo rodomas aplankas bus išsaugotas kaip leidimas būsimoms operacijoms. Kiekvienas leidimas leidžia trinti įrašus tiesiai savo aplanke. Jis neapima to aplanko poaplankių."
 
 # AI Translated
 msgid "Plugin permission request"
@@ -42014,6 +42719,7 @@ msgstr "Papildinio leidimo užklausa"
 msgid "Plugin permissions"
 msgstr "Papildinio leidimai"
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to recursively delete the following folder:\n"
@@ -42021,7 +42727,12 @@ msgid ""
 "\n"
 "This target is a filesystem, drive, or network share root. Approval covers that entire filesystem, drive, or network share, and applies to the next matching attempt within one minute after you approve. The current attempt has already been denied. It is not saved as a permission and cannot be reused for another operation. Protected paths stay blocked."
 msgstr ""
+"Papildinys „%1%“ prašo leidimo rekursyviai ištrinti šį aplanką:\n"
+"%2%\n"
+"\n"
+"Šis tikslas yra failų sistemos, disko ar tinklo bendrinamo aplanko šaknis. Patvirtinimas apima visą tą failų sistemą, diską ar tinklo bendrinamą aplanką ir taikomas kitam atitinkančiam bandymui per vieną minutę po patvirtinimo. Dabartinis bandymas jau atmestas. Jis neišsaugomas kaip leidimas ir negali būti pakartotinai naudojamas kitai operacijai. Apsaugoti keliai lieka užblokuoti."
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to recursively delete the following folder:\n"
@@ -42029,7 +42740,12 @@ msgid ""
 "\n"
 "This target is a filesystem, drive, or network share root. Approval covers that entire filesystem, drive, or network share while this operation runs. It is not saved as a permission and cannot be reused for another operation. Protected paths stay blocked."
 msgstr ""
+"Papildinys „%1%“ prašo leidimo rekursyviai ištrinti šį aplanką:\n"
+"%2%\n"
+"\n"
+"Šis tikslas yra failų sistemos, disko ar tinklo bendrinamo aplanko šaknis. Patvirtinimas apima visą tą failų sistemą, diską ar tinklo bendrinamą aplanką, kol vykdoma ši operacija. Jis neišsaugomas kaip leidimas ir negali būti pakartotinai naudojamas kitai operacijai. Apsaugoti keliai lieka užblokuoti."
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to recursively delete the following folder:\n"
@@ -42037,7 +42753,12 @@ msgid ""
 "\n"
 "Approval covers deleting the entries in this folder and everything inside it, and applies to the next matching attempt within one minute after you approve. The current attempt has already been denied. It is not saved as a permission and cannot be reused for another operation. Protected paths stay blocked."
 msgstr ""
+"Papildinys „%1%“ prašo leidimo rekursyviai ištrinti šį aplanką:\n"
+"%2%\n"
+"\n"
+"Patvirtinimas apima įrašų šiame aplanke ir visko, kas jame yra, trynimą ir taikomas kitam atitinkančiam bandymui per vieną minutę po patvirtinimo. Dabartinis bandymas jau atmestas. Jis neišsaugomas kaip leidimas ir negali būti pakartotinai naudojamas kitai operacijai. Apsaugoti keliai lieka užblokuoti."
 
+# AI Translated
 #, boost-format
 msgid ""
 "Plugin \"%1%\" is requesting to recursively delete the following folder:\n"
@@ -42045,6 +42766,10 @@ msgid ""
 "\n"
 "Approval covers deleting the entries in this folder and everything inside it while this operation runs. It is not saved as a permission and cannot be reused for another operation. Protected paths stay blocked."
 msgstr ""
+"Papildinys „%1%“ prašo leidimo rekursyviai ištrinti šį aplanką:\n"
+"%2%\n"
+"\n"
+"Patvirtinimas apima įrašų šiame aplanke ir visko, kas jame yra, trynimą, kol vykdoma ši operacija. Jis neišsaugomas kaip leidimas ir negali būti pakartotinai naudojamas kitai operacijai. Apsaugoti keliai lieka užblokuoti."
 
 # AI Translated
 msgid "The preset stores invalid plugin capability configuration JSON."
@@ -42091,8 +42816,9 @@ msgstr "Sluoksniavimo grandinė"
 msgid "Resource Texture"
 msgstr "Išteklių tekstūra"
 
+# AI Translated
 msgid "Resource Printer Asset"
-msgstr ""
+msgstr "Spausdintuvo išteklius"
 
 # AI Translated
 msgid "The plugin's configuration UI was empty. Showing the default editor."
@@ -42260,20 +42986,25 @@ msgstr "Išteklių tekstūros katalogas yra už papildinio aplanko ribų"
 msgid "Resource texture directory could not be read"
 msgstr "Nepavyko nuskaityti išteklių tekstūros katalogo"
 
+# AI Translated
 msgid "Printer asset directory is not set"
-msgstr ""
+msgstr "Spausdintuvo išteklių katalogas nenustatytas"
 
+# AI Translated
 msgid "Printer asset directory could not be resolved"
-msgstr ""
+msgstr "Nepavyko nustatyti spausdintuvo išteklių katalogo"
 
+# AI Translated
 msgid "Printer asset path is not a directory"
-msgstr ""
+msgstr "Spausdintuvo išteklių kelias nėra katalogas"
 
+# AI Translated
 msgid "Printer asset directory is outside the plugin folder"
-msgstr ""
+msgstr "Spausdintuvo išteklių katalogas yra už papildinio aplanko ribų"
 
+# AI Translated
 msgid "Printer asset directory could not be read"
-msgstr ""
+msgstr "Nepavyko perskaityti spausdintuvo išteklių katalogo"
 
 # AI Translated
 #. TRN %1% is the system error message.
@@ -42312,10 +43043,11 @@ msgstr "Python interpretatorius neinicializuotas: %1%"
 msgid "Plugin manifest is invalid: %1%"
 msgstr "Netinkamas papildinio manifestas: %1%"
 
+# AI Translated
 #. TRN %1% is the uv/installation error detail.
 #, boost-format
 msgid "Failed to install plugin wheel: %1%"
-msgstr ""
+msgstr "Nepavyko įdiegti papildinio wheel paketo: %1%"
 
 # AI Translated
 #, boost-format
@@ -42379,12 +43111,15 @@ msgstr "Debesies papildinio UUID nėra tinkamas identifikatorius: %1%"
 msgid "Failed to create plugin directory %1%: %2%"
 msgstr "Nepavyko sukurti papildinio katalogo %1%: %2%"
 
+# AI Translated
 #. TRN %1% is the name of a TOML table, %2% an example of the comment block that holds it.
 #, boost-format
 msgid ""
 "The plugin has no name. Its PEP 723 block needs a %1% table with a name, as in:\n"
 "%2%"
 msgstr ""
+"Papildinys neturi pavadinimo. Jo PEP 723 blokui reikia lentelės %1% su pavadinimu, pavyzdžiui:\n"
+"%2%"
 
 # AI Translated
 #. TRN %1% is a folder path, %2% the system error message.
@@ -42423,8 +43158,9 @@ msgstr "Aptiktas pasikartojantis papildinio raktas: %1%"
 msgid "Plugin load is still in progress"
 msgstr "Papildinio įkėlimas dar vyksta"
 
+# AI Translated
 msgid "Plugin update is in progress."
-msgstr ""
+msgstr "Vyksta papildinio atnaujinimas."
 
 # AI Translated
 #, boost-format
@@ -42450,8 +43186,9 @@ msgstr "Netikėta papildinio įkėlimo klaida"
 msgid "Plugin manifest not found: %1%"
 msgstr "Papildinio manifestas nerastas: %1%"
 
+# AI Translated
 msgid "Plugin discovery is still running"
-msgstr ""
+msgstr "Papildinių paieška dar vyksta"
 
 # AI Translated
 msgid "Failed to fetch plugins from the cloud. See logs for details."
@@ -42477,38 +43214,45 @@ msgstr "Nepavyko atsisiųsti debesies papildinio."
 msgid "Only cloud plugins can be updated."
 msgstr "Atnaujinti galima tik debesies papildinius."
 
+# AI Translated
 msgid "A plugin update is already in progress."
-msgstr ""
+msgstr "Papildinio atnaujinimas jau vyksta."
 
 # AI Translated
 msgid "No update is available for this plugin."
 msgstr "Šiam papildiniui naujinio nėra."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Sign in to OrcaCloud to update this plugin."
-msgstr "Sign in to Cloud to update this plugin."
+msgstr "Norėdami atnaujinti šį papildinį, prisijunkite prie Cloud."
 
 # AI Translated
 #, boost-format
 msgid "Failed to read plugin install state: %1%"
 msgstr "Nepavyko perskaityti papildinio diegimo būsenos: %1%"
 
+# AI Translated
 msgid "The cloud account changed while the plugin was updating. Please try again."
-msgstr ""
+msgstr "Atnaujinant papildinį pasikeitė debesijos paskyra. Bandykite dar kartą."
 
 # AI Translated
 msgid "Refusing to delete a plugin outside the known plugin directories."
 msgstr "Atsisakoma ištrinti papildinį, esantį už žinomų papildinių katalogų ribų."
 
+# AI Translated
 #, boost-format
 msgid "The previous version also failed to reload: %1%"
-msgstr ""
+msgstr "Ankstesnės versijos taip pat nepavyko įkelti iš naujo: %1%"
 
+# AI Translated
 msgid "The previous plugin files could not be restored."
-msgstr ""
+msgstr "Nepavyko atkurti ankstesnių papildinio failų."
 
+# AI Translated
 #, boost-format
 msgid "Updated the plugin, but failed to reload it: %1%"
-msgstr ""
+msgstr "Papildinys atnaujintas, bet jo nepavyko įkelti iš naujo: %1%"
 
 # AI Translated
 msgid "Refusing to update a plugin outside the known plugin directories."
@@ -42980,242 +43724,316 @@ msgstr "Numatomas laikas:"
 msgid "Remaining time:"
 msgstr "Liko laiko:"
 
+# AI Translated
 msgid "Suggestions"
-msgstr ""
+msgstr "Rekomendacijos"
 
+# AI Translated
 #. TRN Read by a screen reader for the line numbers beside the code editor.
 msgid "Line numbers. Press Enter to use the fold buttons with the arrow keys, and Escape to leave them."
-msgstr ""
+msgstr "Eilučių numeriai. Paspauskite Enter, kad rodyklių klavišais naudotumėte suskleidimo mygtukus, ir Escape, kad juos paliktumėte."
 
+# AI Translated
 msgid "Line numbers"
-msgstr ""
+msgstr "Eilučių numeriai"
 
+# AI Translated
 #. TRN Read by a screen reader for the code editor's text.
 msgid "Code. Press Enter to start editing, and Escape to leave the editor."
-msgstr ""
+msgstr "Kodas. Paspauskite Enter, kad pradėtumėte redaguoti, ir Escape, kad paliktumėte rengyklę."
 
+# AI Translated
 msgid "Code editor"
-msgstr ""
+msgstr "Kodo rengyklė"
 
+# AI Translated
 #. TRN Shown when a person types in the code editor while a script runs.
 msgid "You can edit once the run ends."
-msgstr ""
+msgstr "Redaguoti galėsite, kai vykdymas baigsis."
 
+# AI Translated
 #. TRN The two %s are line numbers.
 #, c-format, boost-format
 msgid "Unfold lines %s to %s"
-msgstr ""
+msgstr "Išskleisti eilutes nuo %s iki %s"
 
+# AI Translated
 #. TRN A button beside the code editor's line numbers that shows lines it hid.
 msgctxt "Code editor"
 msgid "Unfold"
-msgstr ""
+msgstr "Išskleisti"
 
+# AI Translated
 #. TRN %s is a line number.
 #, c-format, boost-format
 msgid "Fold the lines from line %s"
-msgstr ""
+msgstr "Suskleisti eilutes nuo %s eilutės"
 
+# AI Translated
 #. TRN A button beside the code editor's line numbers that hides the lines of a block.
 msgctxt "Code editor"
 msgid "Fold"
-msgstr ""
+msgstr "Suskleisti"
 
+# AI Translated
 #. TRN The two %s are line numbers.
 #, c-format, boost-format
 msgid "Fold or unfold lines %s to %s"
-msgstr ""
+msgstr "Suskleisti arba išskleisti eilutes nuo %s iki %s"
 
+# AI Translated
 msgid "Find all"
-msgstr ""
+msgstr "Rasti visus"
 
+# AI Translated
 msgid "Search for"
-msgstr ""
+msgstr "Ieškoti"
 
+# AI Translated
 msgid "Replace all"
-msgstr ""
+msgstr "Pakeisti visus"
 
+# AI Translated
 #. TRN A button of the code editor's search box that replaces the next match.
 msgctxt "Code editor"
 msgid "Replace"
-msgstr ""
+msgstr "Pakeisti"
 
+# AI Translated
 msgid "Replace with"
-msgstr ""
+msgstr "Pakeisti į"
 
+# AI Translated
 #. TRN The code editor's search box: the first %s is the match the cursor is on, the second how many there are.
 #, c-format, boost-format
 msgid "%s of %s"
-msgstr ""
+msgstr "%s iš %s"
 
+# AI Translated
 msgid "Search in the selection"
-msgstr ""
+msgstr "Ieškoti pažymėtoje srityje"
 
+# AI Translated
 msgid "Use a regular expression"
-msgstr ""
+msgstr "Naudoti reguliariąją išraišką"
 
+# AI Translated
 #. TRN Shows or hides the replace field of the code editor's search box.
 msgid "Show or hide Replace"
-msgstr ""
+msgstr "Rodyti arba slėpti „Pakeisti“"
 
+# AI Translated
 msgid "Match whole words"
-msgstr ""
+msgstr "Tik ištisi žodžiai"
 
+# AI Translated
 #. TRN Read by a screen reader as the cursor moves in the code editor; %s is a line number.
 #, c-format, boost-format
 msgid "Cursor on line %s"
-msgstr ""
+msgstr "Žymeklis %s eilutėje"
 
+# AI Translated
 msgid "Model downloaded"
-msgstr ""
+msgstr "Modelis atsisiųstas"
 
+# AI Translated
 #, boost-format
 msgid "\"%1%\" is ready. What do you want to do?"
-msgstr ""
+msgstr "„%1%“ paruoštas. Ką norite daryti?"
 
+# AI Translated
 msgid "Open in APslicer"
-msgstr ""
+msgstr "Atidaryti APslicer"
 
+# AI Translated
 msgid "Save on my PC"
-msgstr ""
+msgstr "Išsaugoti mano kompiuteryje"
 
+# AI Translated
 msgid "Remember my choice (can be changed at the top of the Models tab)"
-msgstr ""
+msgstr "Prisiminti mano pasirinkimą (galima pakeisti skirtuko „Modeliai“ viršuje)"
 
+# AI Translated
 msgid "After a download:"
-msgstr ""
+msgstr "Atsisiuntus:"
 
+# AI Translated
 msgid "Ask me"
-msgstr ""
+msgstr "Klausti manęs"
 
+# AI Translated
 msgid "Save the model"
-msgstr ""
+msgstr "Išsaugoti modelį"
 
+# AI Translated
 #, boost-format
 msgid "Could not save the file: %1%"
-msgstr ""
+msgstr "Nepavyko išsaugoti failo: %1%"
 
+# AI Translated
 #, boost-format
 msgid "Delete the printer \"%1%\" from your list?"
-msgstr ""
+msgstr "Pašalinti spausdintuvą „%1%“ iš sąrašo?"
 
+# AI Translated
 msgid "This is your only printer. Add the new one first, then you can delete this one."
-msgstr ""
+msgstr "Tai vienintelis jūsų spausdintuvas. Pirmiausia pridėkite naują, tada galėsite ištrinti šį."
 
+# AI Translated
+# Needs human review: Rewrote a person's translation: the quoted control changed to the + Add button
 #, boost-format
 msgid ""
 "Delete the printer \"%1%\" from your list?\n"
-"You can add it back at any time with \"Add or remove printers\"."
+"You can add it back at any time with the \"+ Add\" button."
 msgstr ""
+"Pašalinti spausdintuvą „%1%“ iš sąrašo?\n"
+"Bet kada galėsite jį vėl pridėti mygtuku „+ Pridėti“."
 
+# AI Translated
 msgid "Supports:"
-msgstr ""
+msgstr "Atramos:"
 
+# AI Translated
 msgid "Support on build plate only"
-msgstr ""
+msgstr "Atramos tik ant pagrindo"
 
+# AI Translated
 msgid "Infill:"
-msgstr ""
+msgstr "Užpildas:"
 
+# AI Translated
 msgid "Tell APslicer what you changed on your printer. The settings adapt and are saved as a new printer, the original one is kept."
-msgstr ""
+msgstr "Nurodykite APslicer, ką pakeitėte savo spausdintuve. Nustatymai prisitaikys ir bus išsaugoti kaip naujas spausdintuvas, o originalus išliks."
 
+# AI Translated
 #, boost-format
 msgid "Step %1% of %2%"
-msgstr ""
+msgstr "Žingsnis %1% iš %2%"
 
+# AI Translated
 msgid "Nothing changed: choose at least one modification, or press Cancel."
-msgstr ""
+msgstr "Niekas nepakeista: pasirinkite bent vieną pakeitimą arba paspauskite „Atšaukti“."
 
+# AI Translated
 msgid "Direct drive: retraction 0.8 mm at 40 mm/s."
-msgstr ""
+msgstr "Tiesioginė pavara (Direct Drive): atitraukimas 0,8 mm, 40 mm/s."
 
+# AI Translated
 msgid "Bowden: retraction 5 mm at 45 mm/s."
-msgstr ""
+msgstr "Bowden: atitraukimas 5 mm, 45 mm/s."
 
+# AI Translated
 msgid "Hotend noted in the printer's notes."
-msgstr ""
+msgstr "Kaitinimo blokas pažymėtas spausdintuvo pastabose."
 
+# AI Translated
 msgid "Firmware changed."
-msgstr ""
+msgstr "Programinė aparatinė įranga pakeista."
 
+# AI Translated
 msgid "Firmware not recognised: kept as it is, noted in the printer's notes."
-msgstr ""
+msgstr "Programinė aparatinė įranga neatpažinta: palikta tokia, kokia yra, pažymėta spausdintuvo pastabose."
 
+# AI Translated
 msgid "Universal Klipper start and end G-code (no macro needed)."
-msgstr ""
+msgstr "Universalus Klipper pradžios ir pabaigos G-code (makrokomandų nereikia)."
 
+# AI Translated
 #, boost-format
 msgid "Start macro renamed to %1%, end macro to %2%."
-msgstr ""
+msgstr "Pradžios makrokomanda pervadinta į %1%, pabaigos – į %2%."
 
+# AI Translated
 msgid "Frame and motion noted in the printer's notes (speeds unchanged)."
-msgstr ""
+msgstr "Rėmas ir judėjimas pažymėti spausdintuvo pastabose (greičiai nepakeisti)."
 
+# AI Translated
 msgid "Automatic levelling added after homing."
-msgstr ""
+msgstr "Po grąžinimo į pradinę padėtį pridėtas automatinis lygiavimas."
 
+# AI Translated
 #, boost-format
 msgid "Nozzle %1% mm: layer heights from %2% to %3% mm."
-msgstr ""
+msgstr "Purkštukas %1% mm: sluoksnių aukščiai nuo %2% iki %3% mm."
 
+# AI Translated
 msgid "Universal start and end G-code (no macro needed)."
-msgstr ""
+msgstr "Universalus pradžios ir pabaigos G-code (makrokomandų nereikia)."
 
+# AI Translated
 msgid "Universal start and end G-code"
-msgstr ""
+msgstr "Universalus pradžios ir pabaigos G-code"
 
+# AI Translated
 msgid "Paste your own start and end G-code in Printer settings > Machine G-code."
-msgstr ""
+msgstr "Įklijuokite savo pradžios ir pabaigos G-code į Spausdintuvo nustatymai > Įrenginio G-code."
 
+# AI Translated
 msgid "Own start and end G-code (to paste in Printer settings)"
-msgstr ""
+msgstr "Savas pradžios ir pabaigos G-code (įklijuoti į spausdintuvo nustatymus)"
 
+# AI Translated
 msgid "Your notes are saved with the printer."
-msgstr ""
+msgstr "Jūsų pastabos išsaugomos su spausdintuvu."
 
+# AI Translated
 #, boost-format
 msgid "Saved as \"%1%\"."
-msgstr ""
+msgstr "Išsaugota kaip „%1%“."
 
+# AI Translated
 msgid "Choose what this button does: print, send or export"
-msgstr ""
+msgstr "Pasirinkite, ką daro šis mygtukas: spausdina, siunčia ar eksportuoja"
 
+# AI Translated
 msgid "Choose what to slice: this plate or all plates"
-msgstr ""
+msgstr "Pasirinkite, ką sluoksniuoti: šią plokštę ar visas plokštes"
 
+# AI Translated
 msgid "Dark grey"
-msgstr ""
+msgstr "Tamsiai pilka"
 
+# AI Translated
 msgid "Grey"
-msgstr ""
+msgstr "Pilka"
 
+# AI Translated
 msgid ""
 "The text colour and the background colour are too close: the text will be hard or impossible to read.\n"
 "\n"
 "Apply anyway?"
 msgstr ""
+"Teksto ir fono spalvos per daug panašios: tekstą bus sunku arba neįmanoma perskaityti.\n"
+"\n"
+"Vis tiek taikyti?"
 
+# AI Translated
 msgid "Colours hard to read"
-msgstr ""
+msgstr "Sunkiai įskaitomos spalvos"
 
+# AI Translated
 msgid "Other…"
-msgstr ""
+msgstr "Kita…"
 
+# AI Translated
 msgid "Search a printer"
-msgstr ""
+msgstr "Ieškoti spausdintuvo"
 
+# AI Translated
 msgid "Edit printer settings"
-msgstr ""
+msgstr "Redaguoti spausdintuvo nustatymus"
 
+# AI Translated
 msgid "Drag to resize the window"
-msgstr ""
+msgstr "Vilkite, kad pakeistumėte lango dydį"
 
+# AI Translated
 msgid "Drag to change the height of this field"
-msgstr ""
+msgstr "Vilkite, kad pakeistumėte šio lauko aukštį"
 
+# AI Translated
 msgid "Drag to change the width of this field"
-msgstr ""
+msgstr "Vilkite, kad pakeistumėte šio lauko plotį"
 
 #: resources/data/hints.ini: [hint:Precise wall]
 msgid ""
