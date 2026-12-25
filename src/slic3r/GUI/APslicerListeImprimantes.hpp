@@ -27,6 +27,7 @@
 #include <wx/statbmp.h>
 #include <wx/stattext.h>
 
+#include <boost/algorithm/string/predicate.hpp>
 #include <boost/filesystem.hpp>
 
 #include <functional>
@@ -74,24 +75,51 @@ public:
 private:
     static constexpr int VISIBLES = 5;
 
-    // image de l'imprimante (photo du modèle si elle existe, sinon l'image par défaut)
-    static std::string image_de(const wxString& libelle)
+    // image d'un modèle, ou vide
+    static std::string image_du_modele(const PresetBundle& pb, const std::string& modele)
     {
-        PresetBundle* pb = wxGetApp().preset_bundle;
-        if (pb == nullptr) return "printer_placeholder";
-        const Preset* pr = pb->printers.find_preset(into_u8(libelle), false);
-        if (pr == nullptr)
-            for (const Preset& p : pb->printers)
-                if (from_u8(p.label(false)) == libelle || from_u8(p.name) == libelle) { pr = &p; break; }
-        if (pr == nullptr || !pr->config.has("printer_model")) return "printer_placeholder";
-        const std::string modele = pr->config.opt_string("printer_model");
-        for (const auto& [id, vendeur] : pb->vendors)
+        if (modele.empty()) return {};
+        for (const auto& [id, vendeur] : pb.vendors)
             for (const auto& m : vendeur.models)
                 if (m.name == modele) {
                     const boost::filesystem::path f = boost::filesystem::path(resources_dir()) / "profiles" / id / (modele + "_cover.png");
                     boost::system::error_code ec;
                     if (boost::filesystem::exists(f, ec)) return f.string();
                 }
+        return {};
+    }
+
+    // Image de l'imprimante. Le menu montre le nom du modèle pour une imprimante d'origine, le nom du réglage pour une
+    // imprimante à soi ; celle-ci peut avoir perdu son modèle : on remonte alors à l'imprimante dont elle vient, puis au
+    // modèle dont le nom commence le sien (« Creality CR-X Pro v2 » → « Creality CR-X Pro »).
+    static std::string image_de(wxString libelle)
+    {
+        PresetBundle* pb = wxGetApp().preset_bundle;
+        if (pb == nullptr) return "printer_placeholder";
+        const wxString modifie = from_u8(Preset::suffix_modified()); // devant ou derrière le nom d'un réglage changé
+        if (libelle.StartsWith(modifie)) libelle = libelle.Mid(modifie.length());
+        if (libelle.EndsWith(modifie)) libelle = libelle.Left(libelle.length() - modifie.length());
+        libelle.Trim(true).Trim(false);
+        const std::string nom = into_u8(libelle);
+        if (const std::string f = image_du_modele(*pb, nom); !f.empty()) return f;
+        const Preset* pr = pb->printers.find_preset(nom, false);
+        if (pr == nullptr)
+            for (const Preset& p : pb->printers)
+                if (from_u8(p.label(false)) == libelle || p.alias == nom) { pr = &p; break; }
+        for (int n = 0; pr != nullptr && n < 8; ++n) {
+            if (const auto* o = pr->config.option<ConfigOptionString>("printer_model"))
+                if (const std::string f = image_du_modele(*pb, o->value); !f.empty()) return f;
+            const Preset* parent = pb->printers.get_preset_parent(*pr);
+            if (parent == pr) break;
+            pr = parent;
+        }
+        std::string meilleur;
+        for (const auto& [id, vendeur] : pb->vendors)
+            for (const auto& m : vendeur.models)
+                if (m.name.size() > meilleur.size() && m.name.size() >= 6 && boost::istarts_with(nom, m.name) &&
+                    (nom.size() == m.name.size() || nom[m.name.size()] == ' ') && !image_du_modele(*pb, m.name).empty())
+                    meilleur = m.name;
+        if (const std::string f = image_du_modele(*pb, meilleur); !f.empty()) return f;
         return "printer_placeholder";
     }
 

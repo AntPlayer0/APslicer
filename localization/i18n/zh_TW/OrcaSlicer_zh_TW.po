@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 20:52+0100\n"
+"POT-Creation-Date: 2026-12-25 23:06+0100\n"
 "PO-Revision-Date: 2025-11-28 13:48-0600\n"
 "Last-Translator: tntchn <15895303+tntchn@users.noreply.github.com>\n"
 "Language-Team: \n"
@@ -6346,6 +6346,10 @@ msgstr "AMS ID 將會重設。若需要特定的 ID 順序，請在重設前中�
 msgid "File"
 msgstr "檔案"
 
+# AI Translated
+msgid "Ask for a printer, suggest an idea or report a problem"
+msgstr "請求新增列印裝置、提出建議或回報問題"
+
 msgid "Calibration"
 msgstr "校正"
 
@@ -8938,6 +8942,11 @@ msgstr "專案"
 # AI Translated
 msgid "Models"
 msgstr "模型"
+
+# AI Translated
+msgctxt "Main tab"
+msgid "Community"
+msgstr "社群"
 
 msgid "Yes"
 msgstr "是"
@@ -14945,6 +14954,23 @@ msgstr "在 3MF 檔案中發現無效值："
 
 msgid "Please correct them in the Param tabs"
 msgstr "請在參數設定頁更正它們"
+
+# AI Translated
+#, boost-format
+msgid ""
+"Security warning: this file wants to run a program on your computer when you export the G-code:\n"
+"\n"
+"%1%\n"
+"A 3D model never needs this. Keep it only if you wrote this command yourself. Keep it?"
+msgstr ""
+"安全警告：此檔案想在匯出 G-code 時於您的電腦上執行程式：\n"
+"\n"
+"%1%\n"
+"3D 模型從不需要這樣做。僅當此指令由您本人撰寫時才保留。要保留嗎？"
+
+# AI Translated
+msgid "Suspicious file"
+msgstr "可疑檔案"
 
 # AI Translated
 msgid "The 3MF has the following modified G-code in filament or printer presets:"
@@ -45207,6 +45233,75 @@ msgstr "您的備註已隨列印裝置一起儲存。"
 #, boost-format
 msgid "Saved as \"%1%\"."
 msgstr "已儲存為「%1%」。"
+
+# AI Translated
+msgid "Weigh my spool"
+msgstr "秤量我的線盤"
+
+# AI Translated
+msgid "My spool is new"
+msgstr "我的線盤是新的"
+
+# AI Translated
+msgid "My spool is already started: I weigh it"
+msgstr "我的線盤已使用：我來秤重"
+
+# AI Translated
+msgid "Filament weight written on the box"
+msgstr "包裝盒上標示的線材重量"
+
+# AI Translated
+msgid "Weight on the scale (filament + spool)"
+msgstr "秤上的重量（線材 + 線盤）"
+
+# AI Translated
+msgid "Brand"
+msgstr "品牌"
+
+# AI Translated
+msgid "Empty spool"
+msgstr "空線盤"
+
+# AI Translated
+msgid "Weight of the empty spool"
+msgstr "空線盤重量"
+
+# AI Translated
+msgid "The empty spool weights come from the free SpoolmanDB database. Two spools of the same model can differ by a few grams."
+msgstr "空線盤重量來自自由資料庫 SpoolmanDB。同一型號的兩個線盤可能相差幾公克。"
+
+# AI Translated
+msgid "Other brand"
+msgstr "其他品牌"
+
+# AI Translated
+msgid "cardboard"
+msgstr "紙板"
+
+# AI Translated
+msgid "plastic"
+msgstr "塑膠"
+
+# AI Translated
+msgid "The scale shows less than the empty spool: check both weights."
+msgstr "秤的讀數小於空線盤：請檢查這兩個重量。"
+
+# AI Translated
+#, boost-format
+msgid "Filament left: %1% g"
+msgstr "剩餘線材：%1% g"
+
+# AI Translated
+msgid "Coming soon"
+msgstr "即將推出"
+
+# AI Translated
+msgid "Here you will be able to share printer and filament settings, files and tips, ask questions and help each other. Only about APslicer and 3D printing, with moderation and checked files."
+msgstr "在這裡，您將可以分享列印裝置和線材設定、檔案與技巧，提出問題並互相幫助。僅限 APslicer 和 3D 列印相關內容，並有審核和檔案檢查。"
+
+# AI Translated
+msgid "Meanwhile, join us on Discord"
+msgstr "在此期間，歡迎加入我們的 Discord"
 
 # AI Translated
 msgid "Choose what this button does: print, send or export"

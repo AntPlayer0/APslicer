@@ -595,7 +595,9 @@ void OptionsGroup::activate_line(Line& line)
 
     // add extra sizers if any
     for (auto extra_widget : line.get_extra_widgets()) {
-        if (line.get_extra_widgets().size() == 1 && !staticbox) {
+        // APslicer : le bouton « Peser ma bobine » se met à côté de la valeur, pas sous le groupe
+        const bool aps_a_cote = custom_ctrl != nullptr && option_set.front().opt.opt_key == "filament_remaining_weight";
+        if (line.get_extra_widgets().size() == 1 && !staticbox && !aps_a_cote) {
             // extra widget for non-staticbox option group (like for the frequently used parameters on the sidebar) should be wxALIGN_RIGHT
             const auto v_sizer = new wxBoxSizer(wxVERTICAL);
             sizer->Add(v_sizer, option_set.size() == 1 ? 0 : 1, wxEXPAND);

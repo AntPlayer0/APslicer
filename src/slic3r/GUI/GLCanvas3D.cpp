@@ -11602,11 +11602,13 @@ float GLCanvas3D::get_top_toolbar_height() const
 // APslicer : place libre pour la barre, largeur d'une flèche et défilement maximal (0 = tout tient)
 GLCanvas3D::ApsDefil GLCanvas3D::aps_defil() const
 {
+    // Barre courte et centrée : 60 % de la vue au plus, le reste des outils se voit avec les flèches
     ApsDefil    d;
-    const float repli = get_collapse_toolbar_width();
-    d.gauche = is_collapse_toolbar_on_left() ? repli : 0.f;
-    d.droite = get_canvas_size().get_width() - (is_collapse_toolbar_on_left() ? 0.f : repli);
-    const float barre = get_top_toolbar_width();
+    const float vue    = get_canvas_size().get_width();
+    const float barre  = get_top_toolbar_width();
+    const float largeur = std::min(std::max(0.6f * vue, 12.f * get_top_toolbar_height()), vue - 2.f * get_collapse_toolbar_width());
+    d.gauche = 0.5f * (vue - largeur);
+    d.droite = d.gauche + largeur;
     if (m_canvas_type == ECanvasType::CanvasView3D && m_main_toolbar.is_enabled() && barre > d.droite - d.gauche) {
         d.fleche = 0.6f * get_top_toolbar_height();
         d.maxi   = std::max(0.f, barre - (d.droite - d.gauche - 2.f * d.fleche));
@@ -11632,7 +11634,7 @@ void GLCanvas3D::aps_fleches_barre()
     for (const bool vers_droite : {false, true}) {
         ImGui::SetNextWindowPos(ImVec2(vers_droite ? d.droite - d.fleche : d.gauche, 0.f), ImGuiCond_Always);
         ImGui::SetNextWindowSize(ImVec2(d.fleche, h), ImGuiCond_Always);
-        ImGui::PushStyleColor(ImGuiCol_WindowBg, m_is_dark ? ImVec4(0.18f, 0.18f, 0.19f, 0.94f) : ImVec4(0.98f, 0.98f, 0.98f, 0.94f));
+        ImGui::PushStyleColor(ImGuiCol_WindowBg, ImVec4(0.f, 0.f, 0.f, 0.f));
         ImGui::Begin(vers_droite ? "##aps_barre_suite" : "##aps_barre_debut", nullptr,
                      ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoSavedSettings | ImGuiWindowFlags_NoFocusOnAppearing);
         if (ImGui::InvisibleButton("##fleche", ImVec2(d.fleche, h))) {
@@ -11644,6 +11646,8 @@ void GLCanvas3D::aps_fleches_barre()
             m_canvas->CallAfter([this]() { set_as_dirty(); request_extra_frame(); wxWakeUpIdle(); });
         }
         const ImVec2 p     = ImGui::GetWindowPos();
+        ImGui::GetWindowDrawList()->AddRectFilled(p, ImVec2(p.x + d.fleche, p.y + h), m_is_dark ? IM_COL32(46, 46, 49, 240) : IM_COL32(250, 250, 250, 240),
+                                                  0.2f * h, vers_droite ? ImDrawFlags_RoundCornersBottomRight : ImDrawFlags_RoundCornersBottomLeft);
         const float  cx    = p.x + 0.5f * d.fleche, cy = p.y + 0.5f * h, t = 0.22f * d.fleche;
         const float  sens  = vers_droite ? 1.f : -1.f;
         const ImU32  trait = ImGui::IsItemHovered() ? IM_COL32(int(::aptheme::rf() * 255), int(::aptheme::gf() * 255), int(::aptheme::bf() * 255), 255) : (m_is_dark ? IM_COL32(220, 220, 220, 200) : IM_COL32(60, 66, 70, 200));

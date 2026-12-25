@@ -47,6 +47,7 @@
 #include <wx/uri.h>
 #include <wx/utils.h>
 
+#include <algorithm>
 #include <atomic>
 #include <ctime>
 #include <map>
@@ -315,7 +316,9 @@ private:
             if (!mz_zip_reader_file_stat(&zip, i, &st) || st.m_is_directory) continue;
             std::string nom = st.m_filename;
             nom = nom.substr(nom.find_last_of("/\\") + 1);
-            if (nom.empty() || nom[0] == '.' || !est_piece(nom)) continue;
+            // Sécurité : pas de lettre de lecteur ni de flux caché dans le nom, pas de fichier démesuré (« bombe » ZIP)
+            std::replace(nom.begin(), nom.end(), ':', '_');
+            if (nom.empty() || nom[0] == '.' || !est_piece(nom) || st.m_uncomp_size > (mz_uint64(2) << 30)) continue;
             const std::string dest = (dossier / nom).string();
             if (mz_zip_reader_extract_to_file(&zip, i, dest.c_str(), 0)) pieces.push_back(dest);
         }

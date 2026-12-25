@@ -10,6 +10,7 @@
 #include "libslic3r/PresetBundle.hpp"
 #include "libslic3r/miniz_extension.hpp"
 
+#include <algorithm>
 #include <boost/algorithm/string.hpp>
 #include <boost/filesystem.hpp>
 #include <boost/nowide/fstream.hpp>
@@ -122,6 +123,8 @@ inline std::vector<std::string> deplier_zips(const std::vector<std::string>& fil
             if (boost::iends_with(nom, "bundle_structure.json")) { paquet = true; break; }
             if (!boost::iends_with(nom, ".json")) continue;
             nom = nom.substr(nom.find_last_of("/\\") + 1);
+            std::replace(nom.begin(), nom.end(), ':', '_'); // sécurité : pas de lettre de lecteur dans le nom
+            if (st.m_uncomp_size > (mz_uint64(64) << 20)) continue; // un réglage ne pèse pas 64 Mo
             boost::system::error_code ec;
             boost::filesystem::create_directories(out_dir, ec);
             const std::string dest = (boost::filesystem::path(out_dir) / ("zip" + std::to_string(n++) + "_" + nom)).string();

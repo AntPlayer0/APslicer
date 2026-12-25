@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 20:52+0100\n"
+"POT-Creation-Date: 2026-12-25 23:06+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -6294,6 +6294,10 @@ msgstr "AMS IDがリセットされます。特定のID順序が必要な場合�
 msgid "File"
 msgstr "ファイル"
 
+# AI Translated
+msgid "Ask for a printer, suggest an idea or report a problem"
+msgstr "プリンターのリクエスト、アイデアの提案、問題の報告"
+
 msgid "Calibration"
 msgstr "キャリブレーション"
 
@@ -8871,6 +8875,11 @@ msgstr "プロジェクト"
 # AI Translated
 msgid "Models"
 msgstr "モデル"
+
+# AI Translated
+msgctxt "Main tab"
+msgid "Community"
+msgstr "コミュニティ"
 
 msgid "Yes"
 msgstr "はい"
@@ -14848,6 +14857,23 @@ msgstr "3MFに無効な値が見つかりました:"
 
 msgid "Please correct them in the Param tabs"
 msgstr "パラメータタブで修正してください"
+
+# AI Translated
+#, boost-format
+msgid ""
+"Security warning: this file wants to run a program on your computer when you export the G-code:\n"
+"\n"
+"%1%\n"
+"A 3D model never needs this. Keep it only if you wrote this command yourself. Keep it?"
+msgstr ""
+"セキュリティ警告: このファイルは、G-codeのエクスポート時にコンピューターでプログラムを実行しようとしています:\n"
+"\n"
+"%1%\n"
+"3Dモデルにこれが必要になることはありません。このコマンドを自分で書いた場合のみ残してください。残しますか？"
+
+# AI Translated
+msgid "Suspicious file"
+msgstr "不審なファイル"
 
 msgid "The 3MF has the following modified G-code in filament or printer presets:"
 msgstr "3MFのフィラメントまたはプリンタープリセットに以下の変更されたG-codeがあります:"
@@ -45223,6 +45249,75 @@ msgstr "メモはプリンターとともに保存されます。"
 #, boost-format
 msgid "Saved as \"%1%\"."
 msgstr "「%1%」として保存しました。"
+
+# AI Translated
+msgid "Weigh my spool"
+msgstr "スプールを量る"
+
+# AI Translated
+msgid "My spool is new"
+msgstr "新品のスプール"
+
+# AI Translated
+msgid "My spool is already started: I weigh it"
+msgstr "使いかけのスプール（量る）"
+
+# AI Translated
+msgid "Filament weight written on the box"
+msgstr "箱に書かれたフィラメントの重さ"
+
+# AI Translated
+msgid "Weight on the scale (filament + spool)"
+msgstr "はかりの重さ（フィラメント + スプール）"
+
+# AI Translated
+msgid "Brand"
+msgstr "ブランド"
+
+# AI Translated
+msgid "Empty spool"
+msgstr "空のスプール"
+
+# AI Translated
+msgid "Weight of the empty spool"
+msgstr "空のスプールの重さ"
+
+# AI Translated
+msgid "The empty spool weights come from the free SpoolmanDB database. Two spools of the same model can differ by a few grams."
+msgstr "空のスプールの重さは、フリーのデータベース SpoolmanDB によるものです。同じモデルでも数グラム異なる場合があります。"
+
+# AI Translated
+msgid "Other brand"
+msgstr "その他のブランド"
+
+# AI Translated
+msgid "cardboard"
+msgstr "紙製"
+
+# AI Translated
+msgid "plastic"
+msgstr "プラスチック製"
+
+# AI Translated
+msgid "The scale shows less than the empty spool: check both weights."
+msgstr "はかりの値が空のスプールより軽くなっています。両方の重さを確認してください。"
+
+# AI Translated
+#, boost-format
+msgid "Filament left: %1% g"
+msgstr "フィラメント残量: %1% g"
+
+# AI Translated
+msgid "Coming soon"
+msgstr "近日公開"
+
+# AI Translated
+msgid "Here you will be able to share printer and filament settings, files and tips, ask questions and help each other. Only about APslicer and 3D printing, with moderation and checked files."
+msgstr "ここでは、プリンターやフィラメントの設定、ファイル、コツを共有し、質問し、助け合えるようになります。APslicer と 3D プリントに関する内容のみで、モデレーションとファイルの確認を行います。"
+
+# AI Translated
+msgid "Meanwhile, join us on Discord"
+msgstr "それまでは Discord にご参加ください"
 
 # AI Translated
 msgid "Choose what this button does: print, send or export"

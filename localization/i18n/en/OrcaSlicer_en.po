@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 20:52+0100\n"
+"POT-Creation-Date: 2026-12-25 23:06+0100\n"
 "PO-Revision-Date: 2026-06-17 15:44-0300\n"
 "Last-Translator: Alexandre Folle de Menezes\n"
 "Language-Team: \n"
@@ -5505,6 +5505,9 @@ msgstr ""
 msgid "File"
 msgstr ""
 
+msgid "Ask for a printer, suggest an idea or report a problem"
+msgstr ""
+
 msgid "Calibration"
 msgstr ""
 
@@ -7679,6 +7682,10 @@ msgid "Project"
 msgstr ""
 
 msgid "Models"
+msgstr ""
+
+msgctxt "Main tab"
+msgid "Community"
 msgstr ""
 
 msgid "Yes"
@@ -12625,6 +12632,17 @@ msgid "Invalid values found in the 3MF:"
 msgstr ""
 
 msgid "Please correct them in the Param tabs"
+msgstr ""
+
+#, boost-format
+msgid ""
+"Security warning: this file wants to run a program on your computer when you export the G-code:\n"
+"\n"
+"%1%\n"
+"A 3D model never needs this. Keep it only if you wrote this command yourself. Keep it?"
+msgstr ""
+
+msgid "Suspicious file"
 msgstr ""
 
 msgid "The 3MF has the following modified G-code in filament or printer presets:"
@@ -36490,6 +36508,58 @@ msgstr ""
 
 #, boost-format
 msgid "Saved as \"%1%\"."
+msgstr ""
+
+msgid "Weigh my spool"
+msgstr ""
+
+msgid "My spool is new"
+msgstr ""
+
+msgid "My spool is already started: I weigh it"
+msgstr ""
+
+msgid "Filament weight written on the box"
+msgstr ""
+
+msgid "Weight on the scale (filament + spool)"
+msgstr ""
+
+msgid "Brand"
+msgstr ""
+
+msgid "Empty spool"
+msgstr ""
+
+msgid "Weight of the empty spool"
+msgstr ""
+
+msgid "The empty spool weights come from the free SpoolmanDB database. Two spools of the same model can differ by a few grams."
+msgstr ""
+
+msgid "Other brand"
+msgstr ""
+
+msgid "cardboard"
+msgstr ""
+
+msgid "plastic"
+msgstr ""
+
+msgid "The scale shows less than the empty spool: check both weights."
+msgstr ""
+
+#, boost-format
+msgid "Filament left: %1% g"
+msgstr ""
+
+msgid "Coming soon"
+msgstr ""
+
+msgid "Here you will be able to share printer and filament settings, files and tips, ask questions and help each other. Only about APslicer and 3D printing, with moderation and checked files."
+msgstr ""
+
+msgid "Meanwhile, join us on Discord"
 msgstr ""
 
 msgid "Choose what this button does: print, send or export"

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 20:52+0100\n"
+"POT-Creation-Date: 2026-12-25 23:06+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -6142,6 +6142,10 @@ msgstr "Az AMS azonosító alaphelyzetbe lesz állítva. Ha meghatározott azono
 msgid "File"
 msgstr "Fájl"
 
+# AI Translated
+msgid "Ask for a printer, suggest an idea or report a problem"
+msgstr "Nyomtató kérése, ötlet javaslása vagy hiba jelentése"
+
 msgid "Calibration"
 msgstr "Kalibrálás"
 
@@ -8646,6 +8650,11 @@ msgstr "Projekt"
 # AI Translated
 msgid "Models"
 msgstr "Modellek"
+
+# AI Translated
+msgctxt "Main tab"
+msgid "Community"
+msgstr "Közösség"
 
 msgid "Yes"
 msgstr "Igen"
@@ -14559,6 +14568,23 @@ msgstr "Érvénytelen értékek találhatók a 3MF-ben:"
 
 msgid "Please correct them in the Param tabs"
 msgstr "Javítsd őket a paraméter füleken"
+
+# AI Translated
+#, boost-format
+msgid ""
+"Security warning: this file wants to run a program on your computer when you export the G-code:\n"
+"\n"
+"%1%\n"
+"A 3D model never needs this. Keep it only if you wrote this command yourself. Keep it?"
+msgstr ""
+"Biztonsági figyelmeztetés: ez a fájl programot akar futtatni a számítógépeden a G-code exportálásakor:\n"
+"\n"
+"%1%\n"
+"Egy 3D modellnek erre soha nincs szüksége. Csak akkor tartsd meg, ha te írtad ezt a parancsot. Megtartod?"
+
+# AI Translated
+msgid "Suspicious file"
+msgstr "Gyanús fájl"
 
 # AI Translated
 msgid "The 3MF has the following modified G-code in filament or printer presets:"
@@ -44103,6 +44129,75 @@ msgstr "A jegyzeteid a nyomtatóval együtt mentődnek."
 #, boost-format
 msgid "Saved as \"%1%\"."
 msgstr "Mentve ezen a néven: „%1%”."
+
+# AI Translated
+msgid "Weigh my spool"
+msgstr "Tekercsem lemérése"
+
+# AI Translated
+msgid "My spool is new"
+msgstr "A tekercsem új"
+
+# AI Translated
+msgid "My spool is already started: I weigh it"
+msgstr "A tekercsem már megkezdett: lemérem"
+
+# AI Translated
+msgid "Filament weight written on the box"
+msgstr "A dobozon feltüntetett filamentsúly"
+
+# AI Translated
+msgid "Weight on the scale (filament + spool)"
+msgstr "Súly a mérlegen (filament + tekercs)"
+
+# AI Translated
+msgid "Brand"
+msgstr "Márka"
+
+# AI Translated
+msgid "Empty spool"
+msgstr "Üres tekercs"
+
+# AI Translated
+msgid "Weight of the empty spool"
+msgstr "Az üres tekercs súlya"
+
+# AI Translated
+msgid "The empty spool weights come from the free SpoolmanDB database. Two spools of the same model can differ by a few grams."
+msgstr "Az üres tekercsek súlya a szabad SpoolmanDB adatbázisból származik. Két azonos típusú tekercs között néhány gramm eltérés lehet."
+
+# AI Translated
+msgid "Other brand"
+msgstr "Más márka"
+
+# AI Translated
+msgid "cardboard"
+msgstr "karton"
+
+# AI Translated
+msgid "plastic"
+msgstr "műanyag"
+
+# AI Translated
+msgid "The scale shows less than the empty spool: check both weights."
+msgstr "A mérleg kevesebbet mutat, mint az üres tekercs: ellenőrizd mindkét súlyt."
+
+# AI Translated
+#, boost-format
+msgid "Filament left: %1% g"
+msgstr "Maradék filament: %1% g"
+
+# AI Translated
+msgid "Coming soon"
+msgstr "Hamarosan"
+
+# AI Translated
+msgid "Here you will be able to share printer and filament settings, files and tips, ask questions and help each other. Only about APslicer and 3D printing, with moderation and checked files."
+msgstr "Itt megoszthatsz majd nyomtató- és filamentbeállításokat, fájlokat és tippeket, kérdéseket tehetsz fel, és segíthettek egymásnak. Csak az APslicerről és a 3D nyomtatásról, moderálással és ellenőrzött fájlokkal."
+
+# AI Translated
+msgid "Meanwhile, join us on Discord"
+msgstr "Addig is csatlakozz hozzánk a Discordon"
 
 # AI Translated
 msgid "Choose what this button does: print, send or export"

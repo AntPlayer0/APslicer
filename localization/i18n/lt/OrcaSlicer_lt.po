@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 20:52+0100\n"
+"POT-Creation-Date: 2026-12-25 23:06+0100\n"
 "PO-Revision-Date: 2026-07-02 14:13+0300\n"
 "Last-Translator: Gintaras Kučinskas <sharanchius@gmail.com>\n"
 "Language-Team: \n"
@@ -6139,6 +6139,10 @@ msgstr "AMS ID bus nustatyti iš naujo. Jei norite tam tikros ID sekos, prieš n
 msgid "File"
 msgstr "Failas"
 
+# AI Translated
+msgid "Ask for a printer, suggest an idea or report a problem"
+msgstr "Prašyti spausdintuvo, pasiūlyti idėją arba pranešti apie problemą"
+
 msgid "Calibration"
 msgstr "Kalibravimas"
 
@@ -8668,6 +8672,11 @@ msgstr "Projektas"
 # AI Translated
 msgid "Models"
 msgstr "Modeliai"
+
+# AI Translated
+msgctxt "Main tab"
+msgid "Community"
+msgstr "Bendruomenė"
 
 msgid "Yes"
 msgstr "Taip"
@@ -14566,6 +14575,23 @@ msgstr "3MF rasti netinkami duomenys:"
 
 msgid "Please correct them in the Param tabs"
 msgstr "Prašome juos ištaisyti parametrų skirtukuose"
+
+# AI Translated
+#, boost-format
+msgid ""
+"Security warning: this file wants to run a program on your computer when you export the G-code:\n"
+"\n"
+"%1%\n"
+"A 3D model never needs this. Keep it only if you wrote this command yourself. Keep it?"
+msgstr ""
+"Saugos įspėjimas: šis failas nori paleisti programą jūsų kompiuteryje eksportuojant G-code:\n"
+"\n"
+"%1%\n"
+"3D modeliui to niekada nereikia. Palikite tik jei šią komandą parašėte patys. Palikti?"
+
+# AI Translated
+msgid "Suspicious file"
+msgstr "Įtartinas failas"
 
 # AI Translated
 msgid "The 3MF has the following modified G-code in filament or printer presets:"
@@ -43988,6 +44014,75 @@ msgstr "Jūsų pastabos išsaugomos su spausdintuvu."
 #, boost-format
 msgid "Saved as \"%1%\"."
 msgstr "Išsaugota kaip „%1%“."
+
+# AI Translated
+msgid "Weigh my spool"
+msgstr "Pasverti mano ritę"
+
+# AI Translated
+msgid "My spool is new"
+msgstr "Mano ritė nauja"
+
+# AI Translated
+msgid "My spool is already started: I weigh it"
+msgstr "Mano ritė jau pradėta: ją sveriu"
+
+# AI Translated
+msgid "Filament weight written on the box"
+msgstr "Ant dėžutės nurodytas gijos svoris"
+
+# AI Translated
+msgid "Weight on the scale (filament + spool)"
+msgstr "Svoris ant svarstyklių (gija + ritė)"
+
+# AI Translated
+msgid "Brand"
+msgstr "Prekės ženklas"
+
+# AI Translated
+msgid "Empty spool"
+msgstr "Tuščia ritė"
+
+# AI Translated
+msgid "Weight of the empty spool"
+msgstr "Tuščios ritės svoris"
+
+# AI Translated
+msgid "The empty spool weights come from the free SpoolmanDB database. Two spools of the same model can differ by a few grams."
+msgstr "Tuščių ričių svoriai paimti iš laisvos duomenų bazės SpoolmanDB. Dvi to paties modelio ritės gali skirtis keliais gramais."
+
+# AI Translated
+msgid "Other brand"
+msgstr "Kitas prekės ženklas"
+
+# AI Translated
+msgid "cardboard"
+msgstr "kartonas"
+
+# AI Translated
+msgid "plastic"
+msgstr "plastikas"
+
+# AI Translated
+msgid "The scale shows less than the empty spool: check both weights."
+msgstr "Svarstyklės rodo mažiau nei tuščia ritė: patikrinkite abu svorius."
+
+# AI Translated
+#, boost-format
+msgid "Filament left: %1% g"
+msgstr "Liko gijos: %1% g"
+
+# AI Translated
+msgid "Coming soon"
+msgstr "Netrukus"
+
+# AI Translated
+msgid "Here you will be able to share printer and filament settings, files and tips, ask questions and help each other. Only about APslicer and 3D printing, with moderation and checked files."
+msgstr "Čia galėsite dalytis spausdintuvų ir gijų nustatymais, failais ir patarimais, užduoti klausimus ir padėti vieni kitiems. Tik apie APslicer ir 3D spausdinimą, su moderavimu ir patikrintais failais."
+
+# AI Translated
+msgid "Meanwhile, join us on Discord"
+msgstr "Kol kas prisijunkite prie mūsų Discord"
 
 # AI Translated
 msgid "Choose what this button does: print, send or export"

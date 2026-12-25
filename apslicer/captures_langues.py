@@ -57,7 +57,7 @@ for langue in langues:
     appel('window_set', width=1100, height=768)
     capture('01b_preparer_etroit', attente=6)
     appel('window_set', width=1366, height=768)
-    for i, onglet in enumerate(('apslicer_print_settings', 'apslicer_filament', 'apslicer_printer', 'monitor_web', 'home'), 2):
+    for i, onglet in enumerate(('apslicer_print_settings', 'apslicer_filament', 'apslicer_printer', 'apslicer_communaute', 'home'), 2):
         appel('view_set', tab=onglet)
         capture(f'{i:02d}_{onglet}', attente=5)
     appel('view_set', tab='prepare')

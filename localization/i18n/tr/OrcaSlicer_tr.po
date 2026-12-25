@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 20:52+0100\n"
+"POT-Creation-Date: 2026-12-25 23:06+0100\n"
 "PO-Revision-Date: 2026-08-21 23:18+0300\n"
 "Last-Translator: GlauTech\n"
 "Language-Team: \n"
@@ -6167,6 +6167,10 @@ msgstr "AMS Kimliği sıfırlanacak. Belirli bir kimlik dizisi istiyorsanız, s�
 msgid "File"
 msgstr "Dosya"
 
+# AI Translated
+msgid "Ask for a printer, suggest an idea or report a problem"
+msgstr "Yazıcı iste, fikir öner veya sorun bildir"
+
 msgid "Calibration"
 msgstr "Kalibrasyon"
 
@@ -8524,6 +8528,11 @@ msgstr "Proje"
 # AI Translated
 msgid "Models"
 msgstr "Modeller"
+
+# AI Translated
+msgctxt "Main tab"
+msgid "Community"
+msgstr "Topluluk"
 
 msgid "Yes"
 msgstr "Evet"
@@ -14448,6 +14457,23 @@ msgstr "3mf'de geçersiz değerler bulundu:"
 
 msgid "Please correct them in the Param tabs"
 msgstr "Lütfen bunları parametre sekmelerinde düzeltin"
+
+# AI Translated
+#, boost-format
+msgid ""
+"Security warning: this file wants to run a program on your computer when you export the G-code:\n"
+"\n"
+"%1%\n"
+"A 3D model never needs this. Keep it only if you wrote this command yourself. Keep it?"
+msgstr ""
+"Güvenlik uyarısı: bu dosya, G-code dışa aktarılırken bilgisayarınızda bir program çalıştırmak istiyor:\n"
+"\n"
+"%1%\n"
+"Bir 3D modelin buna asla ihtiyacı yoktur. Yalnızca bu komutu kendiniz yazdıysanız saklayın. Saklansın mı?"
+
+# AI Translated
+msgid "Suspicious file"
+msgstr "Şüpheli dosya"
 
 msgid "The 3MF has the following modified G-code in filament or printer presets:"
 msgstr "3mf dosyasında filament veya yazıcı ön ayarlarında şu değiştirilmiş G-code'ları bulunmaktadır:"
@@ -43998,6 +44024,75 @@ msgstr "Notlarınız yazıcıyla birlikte kaydedilir."
 #, boost-format
 msgid "Saved as \"%1%\"."
 msgstr "\"%1%\" olarak kaydedildi."
+
+# AI Translated
+msgid "Weigh my spool"
+msgstr "Makaramı tart"
+
+# AI Translated
+msgid "My spool is new"
+msgstr "Makaram yeni"
+
+# AI Translated
+msgid "My spool is already started: I weigh it"
+msgstr "Makaram kullanılmış: tartıyorum"
+
+# AI Translated
+msgid "Filament weight written on the box"
+msgstr "Kutuda yazan filament ağırlığı"
+
+# AI Translated
+msgid "Weight on the scale (filament + spool)"
+msgstr "Tartıdaki ağırlık (filament + makara)"
+
+# AI Translated
+msgid "Brand"
+msgstr "Marka"
+
+# AI Translated
+msgid "Empty spool"
+msgstr "Boş makara"
+
+# AI Translated
+msgid "Weight of the empty spool"
+msgstr "Boş makaranın ağırlığı"
+
+# AI Translated
+msgid "The empty spool weights come from the free SpoolmanDB database. Two spools of the same model can differ by a few grams."
+msgstr "Boş makara ağırlıkları özgür SpoolmanDB veritabanından gelir. Aynı modelden iki makara birkaç gram farklı olabilir."
+
+# AI Translated
+msgid "Other brand"
+msgstr "Diğer marka"
+
+# AI Translated
+msgid "cardboard"
+msgstr "karton"
+
+# AI Translated
+msgid "plastic"
+msgstr "plastik"
+
+# AI Translated
+msgid "The scale shows less than the empty spool: check both weights."
+msgstr "Tartı boş makaradan daha az gösteriyor: her iki ağırlığı da kontrol edin."
+
+# AI Translated
+#, boost-format
+msgid "Filament left: %1% g"
+msgstr "Kalan filament: %1% g"
+
+# AI Translated
+msgid "Coming soon"
+msgstr "Yakında"
+
+# AI Translated
+msgid "Here you will be able to share printer and filament settings, files and tips, ask questions and help each other. Only about APslicer and 3D printing, with moderation and checked files."
+msgstr "Burada yazıcı ve filament ayarlarını, dosyaları ve ipuçlarını paylaşabilecek, soru sorabilecek ve birbirinize yardım edebileceksiniz. Yalnızca APslicer ve 3D baskı hakkında, moderasyonlu ve kontrol edilmiş dosyalarla."
+
+# AI Translated
+msgid "Meanwhile, join us on Discord"
+msgstr "Bu arada Discord'da bize katılın"
 
 # AI Translated
 msgid "Choose what this button does: print, send or export"

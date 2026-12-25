@@ -5186,35 +5186,14 @@ float GUI_App::toolbar_icon_scale(const bool is_limited/* = false*/) const
 
     //return icon_sc;
 
-    const std::string& auto_val = app_config->get("toolkit_size");
-
-    if (auto_val.empty())
-        return icon_sc * aps_tactile;
-
-    int int_val =  100;
-    // correct value in respect to toolkit_size
-    int_val = std::min(atoi(auto_val.c_str()), int_val);
-
-    if (is_limited && int_val < 50)
-        int_val = 50;
-
-    return 0.01f * int_val * icon_sc * aps_tactile;
+    // APslicer : taille fixe ; ce qui ne tient pas se voit avec les flèches
+    (void) is_limited;
+    return 0.85f * icon_sc * aps_tactile;
 }
 
 void GUI_App::set_auto_toolbar_icon_scale(float scale) const
 {
-#ifdef __APPLE__
-    const float icon_sc = 1.0f; // for Retina display will be used its own scale
-#else
-    const float icon_sc = m_em_unit * 0.1f;
-#endif // __APPLE__
-
-    // APslicer : au moins 85 % ; en dessous, la barre défile avec des flèches
-    long int_val = std::max(85, std::min(int(std::lround(scale / icon_sc * 100)), 100));
-    std::string val = std::to_string(int_val);
-    if (app_config->get("toolkit_size") == val) return;
-
-    app_config->set("toolkit_size", val);
+    (void) scale; // APslicer : la barre défile au lieu de rétrécir
 }
 
 // check user printer_presets for the containing information about "Print Host upload"

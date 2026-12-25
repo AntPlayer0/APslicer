@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Slic3rPE\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 20:52+0100\n"
+"POT-Creation-Date: 2026-12-25 23:06+0100\n"
 "PO-Revision-Date: 2026-06-11 12:37-0300\n"
 "Last-Translator: Handle <mail@bysb.net>\n"
 "Language-Team: \n"
@@ -6157,6 +6157,10 @@ msgstr "AMS ID 将被重置。如果您需要特定的 ID 序列，请在重置�
 msgid "File"
 msgstr "文件"
 
+# AI Translated
+msgid "Ask for a printer, suggest an idea or report a problem"
+msgstr "请求添加打印机、提出建议或报告问题"
+
 msgid "Calibration"
 msgstr "校准"
 
@@ -8751,6 +8755,11 @@ msgstr "项目"
 # AI Translated
 msgid "Models"
 msgstr "模型"
+
+# AI Translated
+msgctxt "Main tab"
+msgid "Community"
+msgstr "社区"
 
 msgid "Yes"
 msgstr "是"
@@ -14714,6 +14723,23 @@ msgstr "在3mf文件中发现无效值："
 
 msgid "Please correct them in the Param tabs"
 msgstr "请在参数页更正它们"
+
+# AI Translated
+#, boost-format
+msgid ""
+"Security warning: this file wants to run a program on your computer when you export the G-code:\n"
+"\n"
+"%1%\n"
+"A 3D model never needs this. Keep it only if you wrote this command yourself. Keep it?"
+msgstr ""
+"安全警告：此文件想在导出 G-code 时在您的电脑上运行程序：\n"
+"\n"
+"%1%\n"
+"3D 模型从不需要这样做。仅当此命令由您本人编写时才保留。要保留吗？"
+
+# AI Translated
+msgid "Suspicious file"
+msgstr "可疑文件"
 
 # AI Translated
 msgid "The 3MF has the following modified G-code in filament or printer presets:"
@@ -44657,6 +44683,75 @@ msgstr "您的备注已随打印机一起保存。"
 #, boost-format
 msgid "Saved as \"%1%\"."
 msgstr "已保存为“%1%”。"
+
+# AI Translated
+msgid "Weigh my spool"
+msgstr "称量我的料盘"
+
+# AI Translated
+msgid "My spool is new"
+msgstr "我的料盘是新的"
+
+# AI Translated
+msgid "My spool is already started: I weigh it"
+msgstr "我的料盘已使用：我来称重"
+
+# AI Translated
+msgid "Filament weight written on the box"
+msgstr "包装盒上标注的耗材重量"
+
+# AI Translated
+msgid "Weight on the scale (filament + spool)"
+msgstr "秤上的重量（耗材 + 料盘）"
+
+# AI Translated
+msgid "Brand"
+msgstr "品牌"
+
+# AI Translated
+msgid "Empty spool"
+msgstr "空料盘"
+
+# AI Translated
+msgid "Weight of the empty spool"
+msgstr "空料盘重量"
+
+# AI Translated
+msgid "The empty spool weights come from the free SpoolmanDB database. Two spools of the same model can differ by a few grams."
+msgstr "空料盘重量来自自由数据库 SpoolmanDB。同一型号的两个料盘可能相差几克。"
+
+# AI Translated
+msgid "Other brand"
+msgstr "其他品牌"
+
+# AI Translated
+msgid "cardboard"
+msgstr "纸板"
+
+# AI Translated
+msgid "plastic"
+msgstr "塑料"
+
+# AI Translated
+msgid "The scale shows less than the empty spool: check both weights."
+msgstr "秤的读数小于空料盘：请检查这两个重量。"
+
+# AI Translated
+#, boost-format
+msgid "Filament left: %1% g"
+msgstr "剩余耗材：%1% g"
+
+# AI Translated
+msgid "Coming soon"
+msgstr "即将推出"
+
+# AI Translated
+msgid "Here you will be able to share printer and filament settings, files and tips, ask questions and help each other. Only about APslicer and 3D printing, with moderation and checked files."
+msgstr "在这里，您将可以分享打印机和耗材设置、文件与技巧，提出问题并互相帮助。仅限 APslicer 和 3D 打印相关内容，并有审核和文件检查。"
+
+# AI Translated
+msgid "Meanwhile, join us on Discord"
+msgstr "在此期间，欢迎加入我们的 Discord"
 
 # AI Translated
 msgid "Choose what this button does: print, send or export"

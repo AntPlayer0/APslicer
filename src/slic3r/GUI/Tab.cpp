@@ -15,6 +15,8 @@
 
 #include "Search.hpp"
 #include "OG_CustomCtrl.hpp"
+#include "APslicerBobine.hpp"
+#include <wx/dcclient.h>
 
 #include "libslic3r/Config.hpp"
 #include <boost/any.hpp>
@@ -5276,7 +5278,11 @@ void TabFilament::build()
         optgroup->append_single_option_line("filament_shrink", "material_basic_information#shrinkage-xy");
         optgroup->append_single_option_line("filament_shrinkage_compensation_z", "material_basic_information#shrinkage-z");
         optgroup->append_single_option_line("filament_cost", "material_basic_information#price");
-        optgroup->append_single_option_line("filament_remaining_weight"); // APslicer
+        { // APslicer : filament restant, avec le bouton « Peser ma bobine »
+            Line bobine = optgroup->create_single_option_line("filament_remaining_weight");
+            bobine.append_widget(apslicer_bouton_bobine);
+            optgroup->append_line(bobine);
+        }
         //BBS
         optgroup->append_single_option_line("temperature_vitrification", "material_basic_information#softening-temperature");
         optgroup->append_single_option_line("idle_temperature", "material_basic_information#idle-temperature");
@@ -10274,6 +10280,19 @@ void Page::activate(ConfigOptionMode mode, std::function<void()> throw_if_cancel
 bool Page::activate_group(size_t i, ConfigOptionMode mode, std::function<void()> throw_if_canceled)
 {
     auto& group = m_optgroups[i];
+    // APslicer : colonne des noms à la largeur utile de la page (la même pour tous ses groupes)
+    if (group->custom_ctrl == nullptr && group->label_width == 52) {
+        const int  em = std::max(1, em_unit(m_parent));
+        wxClientDC dc(m_parent);
+        dc.SetFont(Label::Body_14);
+        int large = 20;
+        for (const auto& g : m_optgroups)
+            for (const Line& l : g->get_lines()) {
+                const int w = (dc.GetTextExtent(l.label).GetWidth() + em - 1) / em + 3;
+                if (w <= 36) large = std::max(large, w);
+            }
+        group->label_width = large;
+    }
     if (!group->activate(throw_if_canceled))
         return false;
     if (group->custom_ctrl)

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 20:52+0100\n"
+"POT-Creation-Date: 2026-12-25 23:06+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -6587,6 +6587,10 @@ msgstr "AMS-ID:n återställs. Om du vill ha en särskild ID-ordning kopplar du 
 msgid "File"
 msgstr "Fil"
 
+# AI Translated
+msgid "Ask for a printer, suggest an idea or report a problem"
+msgstr "Be om en skrivare, föreslå en idé eller rapportera ett problem"
+
 msgid "Calibration"
 msgstr "Kalibrering"
 
@@ -9254,6 +9258,11 @@ msgstr "Projekt"
 # AI Translated
 msgid "Models"
 msgstr "Modeller"
+
+# AI Translated
+msgctxt "Main tab"
+msgid "Community"
+msgstr "Community"
 
 msgid "Yes"
 msgstr "Ja"
@@ -15429,6 +15438,23 @@ msgstr "Ogiltiga värden hittades i 3MF:"
 
 msgid "Please correct them in the Param tabs"
 msgstr "Vänligen korrigera dem i Parameter flikarna"
+
+# AI Translated
+#, boost-format
+msgid ""
+"Security warning: this file wants to run a program on your computer when you export the G-code:\n"
+"\n"
+"%1%\n"
+"A 3D model never needs this. Keep it only if you wrote this command yourself. Keep it?"
+msgstr ""
+"Säkerhetsvarning: den här filen vill köra ett program på din dator när G-koden exporteras:\n"
+"\n"
+"%1%\n"
+"En 3D-modell behöver aldrig det. Behåll det bara om du själv har skrivit kommandot. Behålla det?"
+
+# AI Translated
+msgid "Suspicious file"
+msgstr "Misstänkt fil"
 
 # AI Translated
 msgid "The 3MF has the following modified G-code in filament or printer presets:"
@@ -46325,6 +46351,75 @@ msgstr "Dina anteckningar sparas med skrivaren."
 #, boost-format
 msgid "Saved as \"%1%\"."
 msgstr "Sparad som \"%1%\"."
+
+# AI Translated
+msgid "Weigh my spool"
+msgstr "Väg min spole"
+
+# AI Translated
+msgid "My spool is new"
+msgstr "Min spole är ny"
+
+# AI Translated
+msgid "My spool is already started: I weigh it"
+msgstr "Min spole är redan påbörjad: jag väger den"
+
+# AI Translated
+msgid "Filament weight written on the box"
+msgstr "Filamentvikt som står på kartongen"
+
+# AI Translated
+msgid "Weight on the scale (filament + spool)"
+msgstr "Vikt på vågen (filament + spole)"
+
+# AI Translated
+msgid "Brand"
+msgstr "Märke"
+
+# AI Translated
+msgid "Empty spool"
+msgstr "Tom spole"
+
+# AI Translated
+msgid "Weight of the empty spool"
+msgstr "Den tomma spolens vikt"
+
+# AI Translated
+msgid "The empty spool weights come from the free SpoolmanDB database. Two spools of the same model can differ by a few grams."
+msgstr "De tomma spolarnas vikter kommer från den fria databasen SpoolmanDB. Två spolar av samma modell kan skilja sig åt med några gram."
+
+# AI Translated
+msgid "Other brand"
+msgstr "Annat märke"
+
+# AI Translated
+msgid "cardboard"
+msgstr "kartong"
+
+# AI Translated
+msgid "plastic"
+msgstr "plast"
+
+# AI Translated
+msgid "The scale shows less than the empty spool: check both weights."
+msgstr "Vågen visar mindre än den tomma spolen: kontrollera båda vikterna."
+
+# AI Translated
+#, boost-format
+msgid "Filament left: %1% g"
+msgstr "Filament kvar: %1% g"
+
+# AI Translated
+msgid "Coming soon"
+msgstr "Kommer snart"
+
+# AI Translated
+msgid "Here you will be able to share printer and filament settings, files and tips, ask questions and help each other. Only about APslicer and 3D printing, with moderation and checked files."
+msgstr "Här kommer du att kunna dela skrivar- och filamentinställningar, filer och tips, ställa frågor och hjälpa varandra. Endast om APslicer och 3D-utskrift, med moderering och kontrollerade filer."
+
+# AI Translated
+msgid "Meanwhile, join us on Discord"
+msgstr "Häng med oss på Discord så länge"
 
 # AI Translated
 msgid "Choose what this button does: print, send or export"

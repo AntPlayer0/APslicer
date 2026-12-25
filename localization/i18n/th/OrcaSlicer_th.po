@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 20:52+0100\n"
+"POT-Creation-Date: 2026-12-25 23:06+0100\n"
 "PO-Revision-Date: 2026-06-19 13:40+0700\n"
 "Last-Translator: Icezaza\n"
 "Language-Team: Thai\n"
@@ -6109,6 +6109,10 @@ msgstr "รหัส AMS จะถูกรีเซ็ต หากคุณต
 msgid "File"
 msgstr "ไฟล์"
 
+# AI Translated
+msgid "Ask for a printer, suggest an idea or report a problem"
+msgstr "ขอเครื่องพิมพ์ เสนอไอเดีย หรือรายงานปัญหา"
+
 msgid "Calibration"
 msgstr "การปรับเทียบ"
 
@@ -8597,6 +8601,11 @@ msgstr "โปรเจกต์"
 # AI Translated
 msgid "Models"
 msgstr "โมเดล"
+
+# AI Translated
+msgctxt "Main tab"
+msgid "Community"
+msgstr "ชุมชน"
 
 msgid "Yes"
 msgstr "ใช่"
@@ -14472,6 +14481,23 @@ msgstr "พบค่าที่ไม่ถูกต้องใน 3MF:"
 
 msgid "Please correct them in the Param tabs"
 msgstr "โปรดแก้ไขให้ถูกต้องในแท็บพารามิเตอร์"
+
+# AI Translated
+#, boost-format
+msgid ""
+"Security warning: this file wants to run a program on your computer when you export the G-code:\n"
+"\n"
+"%1%\n"
+"A 3D model never needs this. Keep it only if you wrote this command yourself. Keep it?"
+msgstr ""
+"คำเตือนด้านความปลอดภัย: ไฟล์นี้ต้องการเรียกใช้โปรแกรมบนคอมพิวเตอร์ของคุณเมื่อส่งออก G-code:\n"
+"\n"
+"%1%\n"
+"โมเดล 3 มิติไม่จำเป็นต้องใช้สิ่งนี้เลย เก็บไว้เฉพาะเมื่อคุณเขียนคำสั่งนี้เองเท่านั้น เก็บไว้หรือไม่?"
+
+# AI Translated
+msgid "Suspicious file"
+msgstr "ไฟล์น่าสงสัย"
 
 msgid "The 3MF has the following modified G-code in filament or printer presets:"
 msgstr "3MF มี G-code ที่แก้ไขแล้วต่อไปนี้ในฟิลาเมนต์หรือพรีเซ็ตเครื่องพิมพ์:"
@@ -43859,6 +43885,75 @@ msgstr "บันทึกหมายเหตุของคุณไว้ก
 #, boost-format
 msgid "Saved as \"%1%\"."
 msgstr "บันทึกเป็น \"%1%\" แล้ว"
+
+# AI Translated
+msgid "Weigh my spool"
+msgstr "ชั่งม้วนของฉัน"
+
+# AI Translated
+msgid "My spool is new"
+msgstr "ม้วนของฉันเป็นม้วนใหม่"
+
+# AI Translated
+msgid "My spool is already started: I weigh it"
+msgstr "ม้วนของฉันใช้ไปแล้ว: ฉันจะชั่ง"
+
+# AI Translated
+msgid "Filament weight written on the box"
+msgstr "น้ำหนักเส้นพลาสติกที่เขียนบนกล่อง"
+
+# AI Translated
+msgid "Weight on the scale (filament + spool)"
+msgstr "น้ำหนักบนเครื่องชั่ง (เส้นพลาสติก + ม้วน)"
+
+# AI Translated
+msgid "Brand"
+msgstr "ยี่ห้อ"
+
+# AI Translated
+msgid "Empty spool"
+msgstr "ม้วนเปล่า"
+
+# AI Translated
+msgid "Weight of the empty spool"
+msgstr "น้ำหนักม้วนเปล่า"
+
+# AI Translated
+msgid "The empty spool weights come from the free SpoolmanDB database. Two spools of the same model can differ by a few grams."
+msgstr "น้ำหนักม้วนเปล่ามาจากฐานข้อมูลเสรี SpoolmanDB ม้วนรุ่นเดียวกันสองม้วนอาจต่างกันไม่กี่กรัม"
+
+# AI Translated
+msgid "Other brand"
+msgstr "ยี่ห้ออื่น"
+
+# AI Translated
+msgid "cardboard"
+msgstr "กระดาษแข็ง"
+
+# AI Translated
+msgid "plastic"
+msgstr "พลาสติก"
+
+# AI Translated
+msgid "The scale shows less than the empty spool: check both weights."
+msgstr "เครื่องชั่งแสดงน้อยกว่าม้วนเปล่า: โปรดตรวจสอบน้ำหนักทั้งสอง"
+
+# AI Translated
+#, boost-format
+msgid "Filament left: %1% g"
+msgstr "เส้นพลาสติกที่เหลือ: %1% g"
+
+# AI Translated
+msgid "Coming soon"
+msgstr "เร็วๆ นี้"
+
+# AI Translated
+msgid "Here you will be able to share printer and filament settings, files and tips, ask questions and help each other. Only about APslicer and 3D printing, with moderation and checked files."
+msgstr "ที่นี่คุณจะสามารถแบ่งปันการตั้งค่าเครื่องพิมพ์และเส้นพลาสติก ไฟล์และเคล็ดลับ ถามคำถาม และช่วยเหลือกัน เฉพาะเรื่อง APslicer และการพิมพ์ 3 มิติ โดยมีการดูแลและไฟล์ที่ผ่านการตรวจสอบ"
+
+# AI Translated
+msgid "Meanwhile, join us on Discord"
+msgstr "ระหว่างนี้ เข้าร่วมกับเราบน Discord"
 
 # AI Translated
 msgid "Choose what this button does: print, send or export"

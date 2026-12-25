@@ -124,6 +124,8 @@ def appliquer(patch):
     appliquer_barre_outils_fleches(patch)
     appliquer_clic_droit_objet(patch)
     appliquer_retours_3_3_5(patch)
+    appliquer_retours_3_3_6(patch)
+    appliquer_securite_fichiers(patch)
     patch('src/slic3r/GUI/GUI_Utils.hpp', [
         (": P(parent, id, title, pos, size, style, name)\n    {\n        int dpi = get_dpi_for_window(this);",
          ": P(parent, id, title, pos, size,\n"
@@ -1589,11 +1591,13 @@ def appliquer_barre_outils_fleches(patch):
          r"""\1// APslicer : place libre pour la barre, largeur d'une flèche et défilement maximal (0 = tout tient)
 GLCanvas3D::ApsDefil GLCanvas3D::aps_defil() const
 {
+    // Barre courte et centrée : 60 % de la vue au plus, le reste des outils se voit avec les flèches
     ApsDefil    d;
-    const float repli = get_collapse_toolbar_width();
-    d.gauche = is_collapse_toolbar_on_left() ? repli : 0.f;
-    d.droite = get_canvas_size().get_width() - (is_collapse_toolbar_on_left() ? 0.f : repli);
-    const float barre = get_top_toolbar_width();
+    const float vue    = get_canvas_size().get_width();
+    const float barre  = get_top_toolbar_width();
+    const float largeur = std::min(std::max(0.6f * vue, 12.f * get_top_toolbar_height()), vue - 2.f * get_collapse_toolbar_width());
+    d.gauche = 0.5f * (vue - largeur);
+    d.droite = d.gauche + largeur;
     if (m_canvas_type == ECanvasType::CanvasView3D && m_main_toolbar.is_enabled() && barre > d.droite - d.gauche) {
         d.fleche = 0.6f * get_top_toolbar_height();
         d.maxi   = std::max(0.f, barre - (d.droite - d.gauche - 2.f * d.fleche));
@@ -1619,7 +1623,7 @@ void GLCanvas3D::aps_fleches_barre()
     for (const bool vers_droite : {false, true}) {
         ImGui::SetNextWindowPos(ImVec2(vers_droite ? d.droite - d.fleche : d.gauche, 0.f), ImGuiCond_Always);
         ImGui::SetNextWindowSize(ImVec2(d.fleche, h), ImGuiCond_Always);
-        ImGui::PushStyleColor(ImGuiCol_WindowBg, m_is_dark ? ImVec4(0.18f, 0.18f, 0.19f, 0.94f) : ImVec4(0.98f, 0.98f, 0.98f, 0.94f));
+        ImGui::PushStyleColor(ImGuiCol_WindowBg, ImVec4(0.f, 0.f, 0.f, 0.f));
         ImGui::Begin(vers_droite ? "##aps_barre_suite" : "##aps_barre_debut", nullptr,
                      ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoSavedSettings | ImGuiWindowFlags_NoFocusOnAppearing);
         if (ImGui::InvisibleButton("##fleche", ImVec2(d.fleche, h))) {
@@ -1631,6 +1635,8 @@ void GLCanvas3D::aps_fleches_barre()
             m_canvas->CallAfter([this]() { set_as_dirty(); request_extra_frame(); wxWakeUpIdle(); });
         }
         const ImVec2 p     = ImGui::GetWindowPos();
+        ImGui::GetWindowDrawList()->AddRectFilled(p, ImVec2(p.x + d.fleche, p.y + h), m_is_dark ? IM_COL32(46, 46, 49, 240) : IM_COL32(250, 250, 250, 240),
+                                                  0.2f * h, vers_droite ? ImDrawFlags_RoundCornersBottomRight : ImDrawFlags_RoundCornersBottomLeft);
         const float  cx    = p.x + 0.5f * d.fleche, cy = p.y + 0.5f * h, t = 0.22f * d.fleche;
         const float  sens  = vers_droite ? 1.f : -1.f;
         const ImU32  trait = ImGui::IsItemHovered() ? IM_COL32(int(::aptheme::rf() * 255), int(::aptheme::gf() * 255), int(::aptheme::bf() * 255), 255) : (m_is_dark ? IM_COL32(220, 220, 220, 200) : IM_COL32(60, 66, 70, 200));
@@ -1767,4 +1773,151 @@ function ApsRaccourci( nom )
              ''.join(f'.{n} {{ -webkit-mask: {masque(d)} center/86% no-repeat; mask: {masque(d)} center/86% no-repeat; }}\n' for n, d in dessins.items())
     patch('resources/web/homepage/css/home.css', [
         (re.compile(r'\A(?![\s\S]*ApsIcone)([\s\S]*?)(\n\.MenuDesc\n\{)'), lambda m: m.group(1) + regles + m.group(2)),
+    ])
+
+
+def appliquer_retours_3_3_6(patch):
+    # Outils au-dessus du plateau : toujours la même taille (85 %), et ceux qui sont cachés derrière les flèches ne se cliquent pas
+    patch('src/slic3r/GUI/GUI_App.cpp', [
+        (re.compile(r'    const std::string& auto_val = app_config->get\("toolkit_size"\);\n\n    if \(auto_val\.empty\(\)\)\n        return icon_sc \* aps_tactile;\n[\s\S]*?    return 0\.01f \* int_val \* icon_sc \* aps_tactile;\n'),
+         r'    // APslicer : taille fixe ; ce qui ne tient pas se voit avec les flèches\n    (void) is_limited;\n    return 0.85f * icon_sc * aps_tactile;\n'),
+        (re.compile(r'(void GUI_App::set_auto_toolbar_icon_scale\(float scale\) const\n\{\n)[\s\S]*?\n\}\n'),
+         r'\1    (void) scale; // APslicer : la barre défile au lieu de rétrécir\n}\n'),
+    ])
+    patch('src/slic3r/GUI/GLCanvas3D.hpp', [
+        (re.compile(r'(    ApsDefil aps_defil\(\) const;\n)(?!    bool     aps_hors_barre)'),
+         r'\1    bool     aps_hors_barre(double x) const { const ApsDefil d = aps_defil(); return d.maxi > 0.f && (x < d.gauche + d.fleche || x > d.droite - d.fleche); }\n'),
+    ])
+    patch('src/slic3r/GUI/GLToolbar.cpp', [
+        (re.compile(r'(int GLToolbar::contains_mouse_horizontal\(const Vec2d& mouse_pos, const GLCanvas3D& parent\) const\n\{\n)(?!    if \(parent\.aps_hors)'),
+         r'\1    if (parent.aps_hors_barre(mouse_pos.x()) && this != &parent.collapse_toolbar()) return -1; // APslicer : outil caché derrière une flèche\n'),
+    ])
+    patch('src/slic3r/GUI/Gizmos/GLGizmosManager.cpp', [
+        ('    if (! m_enabled)\n        return Undefined;\n\n    float icons_size = m_layout.scaled_icons_size();\n    float border     = m_layout.scaled_border();\n\n    //BBS: GUI refactor: GLToolbar&&Gizmo adjust\n',
+         '    if (! m_enabled || m_parent.aps_hors_barre(mouse_pos.x())) // APslicer : outil caché derrière une flèche\n        return Undefined;\n\n    float icons_size = m_layout.scaled_icons_size();\n    float border     = m_layout.scaled_border();\n\n    //BBS: GUI refactor: GLToolbar&&Gizmo adjust\n'),
+    ])
+    # Pages de réglages : la valeur est plus près de son nom (colonne à la largeur du plus long nom de la page, 36 em au plus ;
+    # un nom plus long passe sur deux lignes), et des pointillés discrets relient le nom à la valeur.
+    patch('src/slic3r/GUI/Tab.cpp', [
+        (re.compile(r'(    auto& group = m_optgroups\[i\];\n)(    if \(!group->activate\(throw_if_canceled\)\))'),
+         r"""\1    // APslicer : colonne des noms à la largeur utile de la page (la même pour tous ses groupes)
+    if (group->custom_ctrl == nullptr && group->label_width == 52) {
+        const int  em = std::max(1, em_unit(m_parent));
+        wxClientDC dc(m_parent);
+        dc.SetFont(Label::Body_14);
+        int large = 20;
+        for (const auto& g : m_optgroups)
+            for (const Line& l : g->get_lines()) {
+                const int w = (dc.GetTextExtent(l.label).GetWidth() + em - 1) / em + 3;
+                if (w <= 36) large = std::max(large, w);
+            }
+        group->label_width = large;
+    }
+\2"""),
+    ])
+    patch('src/slic3r/GUI/OG_CustomCtrl.cpp', [
+        (re.compile(r'(        h_pos = draw_text\(dc, wxPoint\(h_pos, v_pos\), label [^\n]*is_url_string, true\);\n)(?!        // APslicer)'),
+         r'\1'
+         '        // APslicer : pointillés du nom jusqu à la valeur, pour suivre la ligne des yeux\n'
+         '        if (const int debut = rect_label.GetRight() + ctrl->m_em_unit, fin = h_pos - ctrl->m_em_unit; fin - debut > 2 * ctrl->m_em_unit) {\n'
+         '            dc.SetPen(*wxTRANSPARENT_PEN);\n'
+         '            dc.SetBrush(wxBrush(wxGetApp().dark_mode() ? wxColour(86, 86, 92) : wxColour(200, 200, 200)));\n'
+         '            const int pas = std::max(5, ctrl->m_em_unit * 7 / 10), pt = std::max(1, ctrl->m_em_unit / 8);\n'
+         '            for (int x = fin - (fin - debut) / pas * pas; x <= fin; x += pas)\n'
+         '                dc.DrawRectangle(x, v_pos + height / 2 + ctrl->m_em_unit / 3, pt, pt);\n'
+         '        }\n'),
+    ])
+    # Listes de choix : assez larges pour leur plus long choix
+    patch('src/slic3r/GUI/Field.cpp', [
+        (re.compile(r'(                    temp->Append\(_\(el\)\);\n                \}\n                \+\+i;\n            \}\n		\}\n)(?!        // APslicer)'),
+         r"""\1        // APslicer : liste assez large pour son plus long choix (28 em au plus)
+        if (m_opt.width < 0) {
+            int large = 0;
+            for (unsigned int k = 0; k < temp->GetCount(); ++k)
+                large = std::max(large, temp->GetTextExtent(temp->GetString(k)).GetWidth() + 5 * m_em_unit);
+            if (large > size.GetWidth()) {
+                size.SetWidth(std::min(large, 28 * m_em_unit));
+                temp->SetMinSize(wxSize(size.GetWidth(), temp->GetMinSize().GetHeight()));
+                temp->SetSize(wxSize(size.GetWidth(), temp->GetSize().GetHeight()));
+            }
+        }
+"""),
+    ])
+    # Liste des imprimantes : la même image qu'en haut, aussi pour une imprimante d'origine (son nom y est celui du modèle)
+    # ou modifiée (image de l'imprimante dont elle vient) — voir APslicerListeImprimantes.hpp.
+    # Peser ma bobine : bouton à côté de « Filament restant sur la bobine »
+    patch('src/slic3r/GUI/Tab.cpp', [
+        (re.compile(r'\A(?![\s\S]*#include "APslicerBobine\.hpp")([\s\S]*?#include "OG_CustomCtrl\.hpp"\n)'), r'\1#include "APslicerBobine.hpp"\n#include <wx/dcclient.h>\n'),
+        ('        optgroup->append_single_option_line("filament_remaining_weight"); // APslicer\n',
+         '        { // APslicer : filament restant, avec le bouton « Peser ma bobine »\n'
+         '            Line bobine = optgroup->create_single_option_line("filament_remaining_weight");\n'
+         '            bobine.append_widget(apslicer_bouton_bobine);\n'
+         '            optgroup->append_line(bobine);\n'
+         '        }\n'),
+    ])
+    patch('src/slic3r/GUI/OptionsGroup.cpp', [
+        ('        if (line.get_extra_widgets().size() == 1 && !staticbox) {\n',
+         '        // APslicer : le bouton « Peser ma bobine » se met à côté de la valeur, pas sous le groupe\n'
+         '        const bool aps_a_cote = custom_ctrl != nullptr && option_set.front().opt.opt_key == "filament_remaining_weight";\n'
+         '        if (line.get_extra_widgets().size() == 1 && !staticbox && !aps_a_cote) {\n'),
+    ])
+    # Bouton « i » entre Rétablir et Calibration : demander une imprimante, une idée, signaler un problème (page GitHub)
+    patch('src/slic3r/GUI/BBLTopbar.cpp', [
+        ('    ID_APSL_PREFS, // APslicer : bouton Paramètres\n', '    ID_APSL_PREFS, // APslicer : bouton Paramètres et demandes\n    ID_APSL_DEMANDE,\n'),
+        (re.compile(r'(    m_redo_item->SetDisabledBitmap\(redo_inactive_bitmap\);\n)(?!\n    // APslicer)'),
+         r'\1\n    // APslicer : demandes et problèmes\n    this->AddSpacer(FromDIP(10));\n'
+         r'    this->AddTool(ID_APSL_DEMANDE, "", create_scaled_bitmap("topbar_aps_info", nullptr, TOPBAR_ICON_SIZE),\n'
+         r'                  _L("Ask for a printer, suggest an idea or report a problem"));\n'),
+        (re.compile(r'(    this->Bind\(wxEVT_AUITOOLBAR_TOOL_DROPDOWN, \[\]\(wxAuiToolBarEvent&\) \{ wxGetApp\(\)\.open_preferences\(\); \}, ID_APSL_PREFS\);[^\n]*\n)(?!    this->Bind\(wxEVT_AUITOOLBAR_TOOL_DROPDOWN, \[\]\(wxAuiToolBarEvent&\) \{ // APslicer)'),
+         r'\1    this->Bind(wxEVT_AUITOOLBAR_TOOL_DROPDOWN, [](wxAuiToolBarEvent&) { // APslicer\n'
+         r'        wxLaunchDefaultBrowser("https://github.com/AntPlayer0/APslicer/issues/new/choose", wxBROWSER_NEW_WINDOW); }, ID_APSL_DEMANDE);\n'),
+        (re.compile(r'(        apsl->SetBitmap\(create_scaled_bitmap\("settings", this, TOPBAR_ICON_SIZE\)\);\n)(?!    if \(wxAuiToolBarItem\* demande)'),
+         r'\1    if (wxAuiToolBarItem* demande = this->FindTool(ID_APSL_DEMANDE)) // APslicer\n'
+         r'        demande->SetBitmap(create_scaled_bitmap("topbar_aps_info", this, TOPBAR_ICON_SIZE));\n'),
+    ])
+    # Onglet « Communauté » (à venir), à côté de « Modèles »
+    patch('src/slic3r/GUI/MainFrame.cpp', [
+        (re.compile(r'(#include "APslicerModels\.hpp"\n)(?!#include "APslicerCommunaute\.hpp")'), r'\1#include "APslicerCommunaute.hpp"\n'),
+        (re.compile(r'(        m_tabpanel->AddPage\("apslicer_models", models_page, _L\("Models"\), "tab_aps_modeles"\);\n)(?!        auto\* communaute)'),
+         r'\1        auto* communaute = new LazyPage<CommunautePanel>(m_tabpanel, "apslicer_communaute", 62);\n'
+         r'        m_lazy_pages.push_back(communaute);\n'
+         r'        m_tabpanel->AddPage("apslicer_communaute", communaute, _L_CONTEXT("Community", "Main tab"), "tab_aps_communaute");\n'),
+    ])
+    patch('localization/i18n/list.txt', [
+        (re.compile(r'(src/slic3r/GUI/APslicerMods\.hpp\n)(?!src/slic3r/GUI/APslicerBobine)'), r'\1src/slic3r/GUI/APslicerBobine.hpp\nsrc/slic3r/GUI/APslicerCommunaute.hpp\n'),
+    ])
+
+
+def appliquer_securite_fichiers(patch):
+    # Un projet 3MF peut contenir un « script de post-traitement » : une commande lancée sur le PC à l'export du G-code
+    # (même famille que la faille CVE-2023-47268 de PrusaSlicer). Elle est retirée du projet, sauf accord explicite.
+    patch('src/slic3r/GUI/Plater.cpp', [
+        (re.compile(r'(\n)(                        auto choise = wxGetApp\(\)\.app_config->get\("no_warn_when_modified_gcodes"\);\n)'),
+         lambda m: m.group(0) if 'aps_scripts' in m.string else m.group(1) + r"""                        // APslicer : commande cachée dans le projet (script de post-traitement)
+                        {
+                            std::set<std::string> aps_scripts;
+                            auto relever = [&aps_scripts](DynamicPrintConfig& c, bool vider) {
+                                if (auto* o = c.option<ConfigOptionStrings>("post_process")) {
+                                    for (const std::string& v : o->values)
+                                        if (!v.empty()) aps_scripts.insert(v);
+                                    if (vider) o->values.clear();
+                                }
+                            };
+                            relever(config, false);
+                            for (Preset& pr : preset_bundle->prints)
+                                if (pr.is_project_embedded) relever(pr.config, false);
+                            if (!aps_scripts.empty()) {
+                                std::string liste;
+                                for (const std::string& v : aps_scripts) liste += v.substr(0, 300) + "\n";
+                                MessageDialog dlg(q, format_wxstr(_L("Security warning: this file wants to run a program on your computer when you export the G-code:\n\n%1%\nA 3D model never needs this. Keep it only if you wrote this command yourself. Keep it?"), from_u8(liste)),
+                                                  _L("Suspicious file"), wxICON_WARNING | wxYES_NO | wxNO_DEFAULT);
+                                if (dlg.ShowModal() != wxID_YES) {
+                                    relever(config, true);
+                                    for (Preset& pr : preset_bundle->prints)
+                                        if (pr.is_project_embedded) relever(pr.config, true);
+                                }
+                            }
+                        }
+
+""" + m.group(2)),
     ])
