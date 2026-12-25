@@ -28,6 +28,8 @@ Mis à jour le 25/12/2026 à 23 h 20. ✅ fait et vu à l'écran · 🟡 codé, 
 - 🟡 Outils du plateau : barre courte et centrée, flèches
 - 🟡 Images dans la liste des imprimantes
 - 🟡 Alerte et retrait des commandes cachées dans un projet 3MF
+- 🟡 Archive piégée refusée (3MF, AMF), coordonnées impossibles refusées (STL, OBJ…)
+- 🟡 Mise à jour : fichier vérifié par son empreinte SHA-256 avant installation ; mise à jour Linux réparée (elle prenait le mauvais fichier)
 
 ## Ensuite, dans cet ordre
 1. ❌ Sécurité : relire tout ce qui ouvre un fichier (3MF, ZIP, STL, STEP, configurations), limites de taille,

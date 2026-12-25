@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 23:06+0100\n"
+"POT-Creation-Date: 2026-12-25 23:21+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -12533,6 +12533,13 @@ msgstr ""
 msgid "Collapse sidebar"
 msgstr ""
 
+#, possible-boost-format
+msgid "%1% was not opened: this file is a trap that would fill the memory of your computer. Delete it and download the model from another source."
+msgstr ""
+
+msgid "Suspicious file"
+msgstr ""
+
 #, possible-c-format, possible-boost-format
 msgid "Loading file: %s"
 msgstr ""
@@ -12593,9 +12600,6 @@ msgid ""
 "\n"
 "%1%\n"
 "A 3D model never needs this. Keep it only if you wrote this command yourself. Keep it?"
-msgstr ""
-
-msgid "Suspicious file"
 msgstr ""
 
 msgid "The 3MF has the following modified G-code in filament or printer presets:"
@@ -24122,6 +24126,9 @@ msgstr ""
 msgid "Support: generate contact points"
 msgstr ""
 
+msgid "The file format is incompatible and cannot be parsed."
+msgstr ""
+
 msgid "Loading of a model file failed."
 msgstr ""
 
@@ -24129,9 +24136,6 @@ msgid "Meshing of a model file failed or no valid shape."
 msgstr ""
 
 msgid "The supplied file couldn't be read because it's empty."
-msgstr ""
-
-msgid "The file format is incompatible and cannot be parsed."
 msgstr ""
 
 msgid "Failed to convert asset to STL via ModelIO."

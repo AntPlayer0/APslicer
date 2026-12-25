@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Slic3rPE\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 23:06+0100\n"
+"POT-Creation-Date: 2026-12-25 23:21+0100\n"
 "PO-Revision-Date: 2026-06-11 12:37-0300\n"
 "Last-Translator: Handle <mail@bysb.net>\n"
 "Language-Team: \n"
@@ -14666,6 +14666,15 @@ msgstr "展开侧边栏"
 msgid "Collapse sidebar"
 msgstr "折叠侧边栏"
 
+# AI Translated
+#, boost-format
+msgid "%1% was not opened: this file is a trap that would fill the memory of your computer. Delete it and download the model from another source."
+msgstr "未打开 %1%：该文件是一个会占满电脑内存的恶意文件。请将其删除，并从其他来源下载模型。"
+
+# AI Translated
+msgid "Suspicious file"
+msgstr "可疑文件"
+
 #, c-format, boost-format
 msgid "Loading file: %s"
 msgstr "加载文件：%s"
@@ -14736,10 +14745,6 @@ msgstr ""
 "\n"
 "%1%\n"
 "3D 模型从不需要这样做。仅当此命令由您本人编写时才保留。要保留吗？"
-
-# AI Translated
-msgid "Suspicious file"
-msgstr "可疑文件"
 
 # AI Translated
 msgid "The 3MF has the following modified G-code in filament or printer presets:"
@@ -28966,6 +28971,10 @@ msgstr "无效的转义序列"
 msgid "Support: generate contact points"
 msgstr "支撑：正在生成接触点"
 
+# AI Translated
+msgid "The file format is incompatible and cannot be parsed."
+msgstr "文件格式不兼容，无法解析。"
+
 msgid "Loading of a model file failed."
 msgstr "加载模型文件失败。"
 
@@ -28974,10 +28983,6 @@ msgstr "模型文件的网格划分失败，或缺少有效的形状。"
 
 msgid "The supplied file couldn't be read because it's empty."
 msgstr "无法读取提供的文件，因为该文件内容为空。"
-
-# AI Translated
-msgid "The file format is incompatible and cannot be parsed."
-msgstr "文件格式不兼容，无法解析。"
 
 # AI Translated
 msgid "Failed to convert asset to STL via ModelIO."

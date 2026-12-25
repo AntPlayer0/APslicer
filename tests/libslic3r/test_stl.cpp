@@ -3,6 +3,7 @@
 #include "libslic3r/TriangleMesh.hpp"
 #include <cstdint>
 #include <ios>
+#include <limits>
 #include <string>
 #include "libslic3r/Point.hpp"
 
@@ -85,4 +86,18 @@ TEST_CASE("A binary STL whose facet bytes never exceed 127 is read as binary", "
     Model model;
     REQUIRE(load_stl(file.string().c_str(), &model));
     REQUIRE(is_approx(model.objects.front()->volumes.front()->mesh().size(), Vec3d(10, 10, 10)));
+}
+
+TEST_CASE("A model with coordinates that are not finite is refused", "[stl][security]")
+{
+    ScopedTemporaryFile file(".stl");
+    std::string stl(80, '\0');
+    const auto append = [&stl](const auto &value) { stl.append(reinterpret_cast<const char *>(&value), sizeof(value)); };
+    append(uint32_t(1));
+    const float inf = std::numeric_limits<float>::infinity();
+    for (float value : {0.f, 0.f, 1.f, 0.f, 0.f, 0.f, 10.f, 0.f, 0.f, 0.f, inf, 0.f})
+        append(value);
+    append(uint16_t(0));
+    boost::nowide::ofstream(file.string(), std::ios::binary) << stl;
+    REQUIRE_THROWS(Model::read_from_file(file.string()));
 }

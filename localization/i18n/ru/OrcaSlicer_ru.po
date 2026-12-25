@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OrcaSlicer V2.5.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 23:06+0100\n"
+"POT-Creation-Date: 2026-12-25 23:21+0100\n"
 "PO-Revision-Date: 2026-02-25 13:38+0300\n"
 "Last-Translator: Felix14_v2\n"
 "Language-Team: Felix14_v2 (ДС/ТГ: @felix14_v2, почта: aleks111001@list.ru), Andylg <andylg@yandex.ru>\n"
@@ -14175,6 +14175,15 @@ msgstr "Развернуть боковую панель"
 msgid "Collapse sidebar"
 msgstr "Свернуть боковую панель"
 
+# AI Translated
+#, boost-format
+msgid "%1% was not opened: this file is a trap that would fill the memory of your computer. Delete it and download the model from another source."
+msgstr "%1% не был открыт: этот файл — ловушка, которая заполнила бы память вашего компьютера. Удалите его и загрузите модель из другого источника."
+
+# AI Translated
+msgid "Suspicious file"
+msgstr "Подозрительный файл"
+
 #, c-format, boost-format
 msgid "Loading file: %s"
 msgstr "Загрузка файла: %s"
@@ -14245,10 +14254,6 @@ msgstr ""
 "\n"
 "%1%\n"
 "3D-модели это никогда не нужно. Оставляйте, только если вы сами написали эту команду. Оставить?"
-
-# AI Translated
-msgid "Suspicious file"
-msgstr "Подозрительный файл"
 
 msgid "The 3MF has the following modified G-code in filament or printer presets:"
 msgstr "В профиле материала или принтера этого 3MF файла содержится следующий модифицированный G-код:"
@@ -27904,6 +27909,10 @@ msgstr "Недопустимая escape-последовательность"
 msgid "Support: generate contact points"
 msgstr "Поддержка: генерация точек контакта"
 
+# AI Translated
+msgid "The file format is incompatible and cannot be parsed."
+msgstr "Формат файла несовместим и не может быть прочитан."
+
 msgid "Loading of a model file failed."
 msgstr "Не удалось загрузить файл модели."
 
@@ -27912,10 +27921,6 @@ msgstr "Не удалось обнаружить форму или создат�
 
 msgid "The supplied file couldn't be read because it's empty."
 msgstr "Невозможно прочитать файл, так как он пуст."
-
-# AI Translated
-msgid "The file format is incompatible and cannot be parsed."
-msgstr "Формат файла несовместим и не может быть прочитан."
 
 # AI Translated
 msgid "Failed to convert asset to STL via ModelIO."

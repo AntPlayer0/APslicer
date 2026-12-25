@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 23:06+0100\n"
+"POT-Creation-Date: 2026-12-25 23:21+0100\n"
 "PO-Revision-Date: 2026-10-30 19:59-0300\n"
 "Last-Translator: Alexandre Folle de Menezes\n"
 "Language-Team: Portuguese, Brazilian\n"
@@ -13858,6 +13858,15 @@ msgstr "Expandir barra lateral"
 msgid "Collapse sidebar"
 msgstr "Recolher barra lateral"
 
+# AI Translated
+#, boost-format
+msgid "%1% was not opened: this file is a trap that would fill the memory of your computer. Delete it and download the model from another source."
+msgstr "%1% não foi aberto: este arquivo é uma armadilha que encheria a memória do seu computador. Exclua-o e baixe o modelo de outra fonte."
+
+# AI Translated
+msgid "Suspicious file"
+msgstr "Arquivo suspeito"
+
 #, c-format, boost-format
 msgid "Loading file: %s"
 msgstr "Carregando arquivo: %s"
@@ -13927,10 +13936,6 @@ msgstr ""
 "\n"
 "%1%\n"
 "Um modelo 3D nunca precisa disso. Mantenha somente se você mesmo escreveu este comando. Manter?"
-
-# AI Translated
-msgid "Suspicious file"
-msgstr "Arquivo suspeito"
 
 msgid "The 3MF has the following modified G-code in filament or printer presets:"
 msgstr "O 3MF tem os seguintes G-code modificados em predefinições de filamento ou impressora:"
@@ -27052,6 +27057,9 @@ msgstr "Sequência de escape inválida"
 msgid "Support: generate contact points"
 msgstr "Suporte: gerar pontos de contato"
 
+msgid "The file format is incompatible and cannot be parsed."
+msgstr "O formato do arquivo é incompatível e não pode ser processado."
+
 msgid "Loading of a model file failed."
 msgstr "Falha ao carregar um arquivo de modelo."
 
@@ -27060,9 +27068,6 @@ msgstr "A geração da malha do arquivo do modelo falhou ou não há forma váli
 
 msgid "The supplied file couldn't be read because it's empty."
 msgstr "O arquivo fornecido não pôde ser lido porque está vazio."
-
-msgid "The file format is incompatible and cannot be parsed."
-msgstr "O formato do arquivo é incompatível e não pode ser processado."
 
 # AI Translated
 # Needs human review: 'asset' translated as 'arquivo' (macOS ModelIO import error); check it reads right for a 3D asset file.

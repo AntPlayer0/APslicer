@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 23:06+0100\n"
+"POT-Creation-Date: 2026-12-25 23:21+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -14495,6 +14495,15 @@ msgstr "Espandi barra laterale"
 msgid "Collapse sidebar"
 msgstr "Riduci barra laterale"
 
+# AI Translated
+#, boost-format
+msgid "%1% was not opened: this file is a trap that would fill the memory of your computer. Delete it and download the model from another source."
+msgstr "%1% non è stato aperto: questo file è una trappola che riempirebbe la memoria del computer. Eliminalo e scarica il modello da un'altra fonte."
+
+# AI Translated
+msgid "Suspicious file"
+msgstr "File sospetto"
+
 #, c-format, boost-format
 msgid "Loading file: %s"
 msgstr "Caricamento file: %s"
@@ -14564,10 +14573,6 @@ msgstr ""
 "\n"
 "%1%\n"
 "Un modello 3D non ne ha mai bisogno. Conservalo solo se hai scritto tu questo comando. Conservarlo?"
-
-# AI Translated
-msgid "Suspicious file"
-msgstr "File sospetto"
 
 msgid "The 3MF has the following modified G-code in filament or printer presets:"
 msgstr "Il 3MF ha i seguenti G-code modificati nei profili di filamento o della stampante:"
@@ -28225,6 +28230,10 @@ msgstr "Sequenza di escape non valida"
 msgid "Support: generate contact points"
 msgstr "Supporto: generazione punti di contatto"
 
+# AI Translated
+msgid "The file format is incompatible and cannot be parsed."
+msgstr "Il formato del file non è compatibile e non può essere interpretato."
+
 msgid "Loading of a model file failed."
 msgstr "Caricamento file del modello non riuscito."
 
@@ -28233,10 +28242,6 @@ msgstr "La generazione della mesh del file del modello è fallita o la forma non
 
 msgid "The supplied file couldn't be read because it's empty."
 msgstr "Impossibile leggere il file fornito perché è vuoto"
-
-# AI Translated
-msgid "The file format is incompatible and cannot be parsed."
-msgstr "Il formato del file non è compatibile e non può essere interpretato."
 
 # AI Translated
 msgid "Failed to convert asset to STL via ModelIO."

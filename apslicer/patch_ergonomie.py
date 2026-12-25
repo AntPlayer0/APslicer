@@ -126,6 +126,7 @@ def appliquer(patch):
     appliquer_retours_3_3_5(patch)
     appliquer_retours_3_3_6(patch)
     appliquer_securite_fichiers(patch)
+    appliquer_securite_archives(patch)
     patch('src/slic3r/GUI/GUI_Utils.hpp', [
         (": P(parent, id, title, pos, size, style, name)\n    {\n        int dpi = get_dpi_for_window(this);",
          ": P(parent, id, title, pos, size,\n"
@@ -1920,4 +1921,97 @@ def appliquer_securite_fichiers(patch):
                         }
 
 """ + m.group(2)),
+    ])
+
+
+def appliquer_securite_archives(patch):
+    # Archive piégée (« bombe » : quelques Ko qui se déplient en dizaines de Go) : refusée partout, avec un message clair.
+    patch('src/libslic3r/miniz_extension.hpp', [
+        (re.compile(r'(?<!is_zip_bomb\(mz_zip_archive \*zip\);\n)(bool open_zip_reader\(mz_zip_archive \*zip, const std::string &fname_utf8\);\n)'),
+         r"""// APslicer: true when the entries expand to an amount no real project reaches, relative to the archive size.
+bool is_zip_bomb(mz_zip_archive *zip);
+\1"""),
+        (re.compile(r'(bool close_zip_writer\(mz_zip_archive \*zip\);\n)(?!bool is_zip_bomb_file)'),
+         r'\1bool is_zip_bomb_file(const std::string &fname_utf8);\n'),
+    ])
+    patch('src/libslic3r/miniz_extension.cpp', [
+        (re.compile(r'\nbool open_zip_reader\(mz_zip_archive \*zip, const std::string &fname\)\n\{\n    return open_zip\(zip, fname\.c_str\(\), true\);\n\}\n'),
+         r"""
+// APslicer: real projects expand about 5 to 20 times. Deflate tops out near 1000, which only padding reaches.
+bool is_zip_bomb(mz_zip_archive *zip)
+{
+    constexpr mz_uint64 always_allowed = mz_uint64(1) << 30;
+    constexpr mz_uint64 max_ratio      = 150;
+    const mz_uint64     limit          = std::max(always_allowed, max_ratio * mz_zip_get_archive_size(zip));
+    mz_uint64           total          = 0;
+    for (mz_uint i = 0; i < mz_zip_reader_get_num_files(zip); ++i) {
+        mz_zip_archive_file_stat stat;
+        if (!mz_zip_reader_file_stat(zip, i, &stat))
+            continue;
+        if (stat.m_uncomp_size > limit - total)
+            return true;
+        total += stat.m_uncomp_size;
+    }
+    return false;
+}
+
+bool open_zip_reader(mz_zip_archive *zip, const std::string &fname)
+{
+    if (!open_zip(zip, fname.c_str(), true))
+        return false;
+    if (is_zip_bomb(zip)) {
+        BOOST_LOG_TRIVIAL(error) << "Refusing an archive that expands abnormally: " << fname;
+        close_zip(zip, true);
+        zip->m_last_error = MZ_ZIP_FILE_TOO_LARGE;
+        return false;
+    }
+    return true;
+}
+
+bool is_zip_bomb_file(const std::string &fname)
+{
+    mz_zip_archive zip;
+    mz_zip_zero_struct(&zip);
+    if (!open_zip(&zip, fname.c_str(), true))
+        return false;
+    const bool bomb = is_zip_bomb(&zip);
+    close_zip(&zip, true);
+    return bomb;
+}
+"""),
+        (re.compile(r'\A(?!#include <algorithm>\n)'), '#include <algorithm>\n'),
+    ])
+    # Coordonnées impossibles (infini, « pas un nombre ») dans un STL, OBJ, 3MF… : elles font planter la découpe
+    patch('src/libslic3r/Model.cpp', [
+        (re.compile(r'(\n)((?:// [^\n]*\n)*Model Model::read_from_step\()'),
+         lambda m: m.group(0) if 'check_finite_geometry' in m.string else m.group(1) + r"""// APslicer: infinite or NaN coordinates come only from damaged or crafted files, and break slicing.
+static void check_finite_geometry(const Model &model)
+{
+    for (const ModelObject *object : model.objects)
+        for (const ModelVolume *volume : object->volumes)
+            for (const stl_vertex &vertex : volume->mesh().its.vertices)
+                if (!std::isfinite(vertex.x()) || !std::isfinite(vertex.y()) || !std::isfinite(vertex.z()))
+                    throw Slic3r::RuntimeError(_L("The file format is incompatible and cannot be parsed."));
+}
+
+""" + m.group(2)),
+        (re.compile(r'(?<!check_finite_geometry\(model\);\n\n)(    for \(ModelObject \*o : model\.objects\)\n        o->input_file = input_file;\n)'),
+         r'    check_finite_geometry(model);\n\n\1'),
+        (re.compile(r'(?<!check_finite_geometry\(model\);\n\n)(    for \(ModelObject \*o : model\.objects\) \{\n//        if \(boost::algorithm::iends_with\(input_file, "\.zip\.amf"\)\))'),
+         r'    check_finite_geometry(model);\n\n\1'),
+    ])
+    patch('src/slic3r/GUI/Plater.cpp', [
+        (re.compile(r'(    if \(input_files\.empty\(\)\)\n        return std::vector<size_t>\(\);\n)(?!\n    // APslicer : archive piégée)'),
+         r"""\1
+    // APslicer : archive piégée, refusée avant toute lecture
+    for (const fs::path& file : input_files) {
+        const std::string nom = file.string();
+        if ((boost::algorithm::iends_with(nom, ".3mf") || boost::algorithm::iends_with(nom, ".amf")) && is_zip_bomb_file(nom)) {
+            MessageDialog(q, format_wxstr(_L("%1% was not opened: this file is a trap that would fill the memory of your computer. Delete it and download the model from another source."),
+                                          from_path(file.filename())),
+                          _L("Suspicious file"), wxICON_WARNING | wxOK).ShowModal();
+            return empty_result;
+        }
+    }
+"""),
     ])

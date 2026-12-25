@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OrcaSlicer 2.3.0-rc\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 23:06+0100\n"
+"POT-Creation-Date: 2026-12-25 23:21+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Krzysztof Morga <<tlumaczeniebs@gmail.com>>\n"
 "Language-Team: \n"
@@ -14727,6 +14727,15 @@ msgstr "Rozwiń pasek boczny"
 msgid "Collapse sidebar"
 msgstr "Zwiń pasek boczny"
 
+# AI Translated
+#, boost-format
+msgid "%1% was not opened: this file is a trap that would fill the memory of your computer. Delete it and download the model from another source."
+msgstr "%1% nie został otwarty: ten plik to pułapka, która zapełniłaby pamięć komputera. Usuń go i pobierz model z innego źródła."
+
+# AI Translated
+msgid "Suspicious file"
+msgstr "Podejrzany plik"
+
 #, c-format, boost-format
 msgid "Loading file: %s"
 msgstr "Wczytywanie pliku: %s"
@@ -14800,10 +14809,6 @@ msgstr ""
 "\n"
 "%1%\n"
 "Model 3D nigdy tego nie potrzebuje. Zachowaj tylko wtedy, gdy samodzielnie napisałeś to polecenie. Zachować?"
-
-# AI Translated
-msgid "Suspicious file"
-msgstr "Podejrzany plik"
 
 msgid "The 3MF has the following modified G-code in filament or printer presets:"
 msgstr "Plik 3MF ma zmodyfikowane G-code w profilach filamentu lub drukarki:"
@@ -28758,6 +28763,10 @@ msgstr "Nieprawidłowa sekwencja ucieczki"
 msgid "Support: generate contact points"
 msgstr "Podpory: tworzenie miejsc kontaktowych"
 
+# AI Translated
+msgid "The file format is incompatible and cannot be parsed."
+msgstr "Format pliku jest niezgodny i nie można go odczytać."
+
 msgid "Loading of a model file failed."
 msgstr "Nie udało się wczytać pliku modelu."
 
@@ -28766,10 +28775,6 @@ msgstr "Siatkowanie pliku modelu nie powiodło się lub nie ma prawidłowego ksz
 
 msgid "The supplied file couldn't be read because it's empty."
 msgstr "Dostarczony plik nie mógł być odczytany, ponieważ jest pusty"
-
-# AI Translated
-msgid "The file format is incompatible and cannot be parsed."
-msgstr "Format pliku jest niezgodny i nie można go odczytać."
 
 # AI Translated
 msgid "Failed to convert asset to STL via ModelIO."

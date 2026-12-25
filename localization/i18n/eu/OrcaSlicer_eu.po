@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 23:06+0100\n"
+"POT-Creation-Date: 2026-12-25 23:21+0100\n"
 "PO-Revision-Date: 2026-10-19 18:56+0200\n"
 "Last-Translator: Manu Goiogana <mgoiogana@gmail.com>\n"
 "Language-Team: \n"
@@ -14298,6 +14298,15 @@ msgstr "Zabaldu alboko barra"
 msgid "Collapse sidebar"
 msgstr "Tolestu alboko barra"
 
+# AI Translated
+#, boost-format
+msgid "%1% was not opened: this file is a trap that would fill the memory of your computer. Delete it and download the model from another source."
+msgstr "%1% ez da ireki: fitxategi hau zure ordenagailuaren memoria beteko lukeen tranpa bat da. Ezabatu eta deskargatu modeloa beste iturri batetik."
+
+# AI Translated
+msgid "Suspicious file"
+msgstr "Fitxategi susmagarria"
+
 #, c-format, boost-format
 msgid "Loading file: %s"
 msgstr "%s fitxategia kargatzen"
@@ -14368,10 +14377,6 @@ msgstr ""
 "\n"
 "%1%\n"
 "3D modelo batek ez du inoiz hori behar. Gorde agindu hau zuk zeuk idatzi baduzu bakarrik. Gorde?"
-
-# AI Translated
-msgid "Suspicious file"
-msgstr "Fitxategi susmagarria"
 
 msgid "The 3MF has the following modified G-code in filament or printer presets:"
 msgstr "3MF fitxategiak aldatutako G-code hau dauka filamentuen edo inprimagailuaren aurrezarpenetan:"
@@ -27899,6 +27904,10 @@ msgstr "Ihes-sekuentzia baliogabea"
 msgid "Support: generate contact points"
 msgstr "Euskarriak: sortu kontaktu-puntuak"
 
+# AI Translated
+msgid "The file format is incompatible and cannot be parsed."
+msgstr "Fitxategi-formatua bateraezina da eta ezin da analizatu."
+
 msgid "Loading of a model file failed."
 msgstr "Modelo-fitxategia kargatzeak huts egin du."
 
@@ -27907,10 +27916,6 @@ msgstr "Modelo-fitxategiaren sareztatzeak huts egin du edo ez dago baliozko form
 
 msgid "The supplied file couldn't be read because it's empty."
 msgstr "Emandako fitxategia ezin izan da irakurri hutsik dagoelako."
-
-# AI Translated
-msgid "The file format is incompatible and cannot be parsed."
-msgstr "Fitxategi-formatua bateraezina da eta ezin da analizatu."
 
 # AI Translated
 msgid "Failed to convert asset to STL via ModelIO."

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 23:06+0100\n"
+"POT-Creation-Date: 2026-12-25 23:21+0100\n"
 "PO-Revision-Date: 2026-06-19 13:40+0700\n"
 "Last-Translator: Icezaza\n"
 "Language-Team: Thai\n"
@@ -14425,6 +14425,15 @@ msgstr "ขยายแถบด้านข้าง"
 msgid "Collapse sidebar"
 msgstr "ยุบแถบด้านข้าง"
 
+# AI Translated
+#, boost-format
+msgid "%1% was not opened: this file is a trap that would fill the memory of your computer. Delete it and download the model from another source."
+msgstr "ไม่ได้เปิด %1%: ไฟล์นี้เป็นกับดักที่จะทำให้หน่วยความจำของคอมพิวเตอร์เต็ม โปรดลบไฟล์แล้วดาวน์โหลดโมเดลจากแหล่งอื่น"
+
+# AI Translated
+msgid "Suspicious file"
+msgstr "ไฟล์น่าสงสัย"
+
 #, c-format, boost-format
 msgid "Loading file: %s"
 msgstr "กำลังโหลดไฟล์: %s"
@@ -14494,10 +14503,6 @@ msgstr ""
 "\n"
 "%1%\n"
 "โมเดล 3 มิติไม่จำเป็นต้องใช้สิ่งนี้เลย เก็บไว้เฉพาะเมื่อคุณเขียนคำสั่งนี้เองเท่านั้น เก็บไว้หรือไม่?"
-
-# AI Translated
-msgid "Suspicious file"
-msgstr "ไฟล์น่าสงสัย"
 
 msgid "The 3MF has the following modified G-code in filament or printer presets:"
 msgstr "3MF มี G-code ที่แก้ไขแล้วต่อไปนี้ในฟิลาเมนต์หรือพรีเซ็ตเครื่องพิมพ์:"
@@ -28339,6 +28344,10 @@ msgstr "ลำดับเอสเคปไม่ถูกต้อง"
 msgid "Support: generate contact points"
 msgstr "ส่วนรองรับ: สร้างจุดติดต่อ"
 
+# AI Translated
+msgid "The file format is incompatible and cannot be parsed."
+msgstr "รูปแบบไฟล์ไม่รองรับ จึงไม่สามารถอ่านข้อมูลได้"
+
 msgid "Loading of a model file failed."
 msgstr "การโหลดไฟล์โมเดลล้มเหลว"
 
@@ -28347,10 +28356,6 @@ msgstr "การประสานไฟล์โมเดลล้มเหล
 
 msgid "The supplied file couldn't be read because it's empty."
 msgstr "ไม่สามารถอ่านไฟล์ที่ให้มาได้เนื่องจากไฟล์ว่างเปล่า"
-
-# AI Translated
-msgid "The file format is incompatible and cannot be parsed."
-msgstr "รูปแบบไฟล์ไม่รองรับ จึงไม่สามารถอ่านข้อมูลได้"
 
 # AI Translated
 msgid "Failed to convert asset to STL via ModelIO."

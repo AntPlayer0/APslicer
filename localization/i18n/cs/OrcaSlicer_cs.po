@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 23:06+0100\n"
+"POT-Creation-Date: 2026-12-25 23:21+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Jakub Hencl\n"
 "Language-Team: \n"
@@ -14623,6 +14623,15 @@ msgstr "Rozbalit postranní panel"
 msgid "Collapse sidebar"
 msgstr "Sbalit postranní panel"
 
+# AI Translated
+#, boost-format
+msgid "%1% was not opened: this file is a trap that would fill the memory of your computer. Delete it and download the model from another source."
+msgstr "%1% nebyl otevřen: tento soubor je past, která by zaplnila paměť vašeho počítače. Smažte jej a stáhněte model z jiného zdroje."
+
+# AI Translated
+msgid "Suspicious file"
+msgstr "Podezřelý soubor"
+
 #, c-format, boost-format
 msgid "Loading file: %s"
 msgstr "Načítání souboru: %s"
@@ -14692,10 +14701,6 @@ msgstr ""
 "\n"
 "%1%\n"
 "3D model to nikdy nepotřebuje. Ponechte jej, pouze pokud jste tento příkaz napsali sami. Ponechat?"
-
-# AI Translated
-msgid "Suspicious file"
-msgstr "Podezřelý soubor"
 
 msgid "The 3MF has the following modified G-code in filament or printer presets:"
 msgstr "Soubor 3MF obsahuje následující upravený G-code v předvolbách filamentu nebo tiskárny:"
@@ -28508,6 +28513,10 @@ msgstr "Neplatná escape sekvence"
 msgid "Support: generate contact points"
 msgstr "Podpora: generovat kontaktní body"
 
+# AI Translated
+msgid "The file format is incompatible and cannot be parsed."
+msgstr "Formát souboru není kompatibilní a nelze jej načíst."
+
 msgid "Loading of a model file failed."
 msgstr "Načítání souboru modelu selhalo."
 
@@ -28516,10 +28525,6 @@ msgstr "Síťování modelového souboru selhalo nebo nebyl nalezen platný tvar
 
 msgid "The supplied file couldn't be read because it's empty."
 msgstr "Zadaný soubor nelze načíst, protože je prázdný."
-
-# AI Translated
-msgid "The file format is incompatible and cannot be parsed."
-msgstr "Formát souboru není kompatibilní a nelze jej načíst."
 
 # AI Translated
 msgid "Failed to convert asset to STL via ModelIO."

@@ -7,10 +7,13 @@
 
 namespace Slic3r {
 
+// APslicer: true when the entries expand to an amount no real project reaches, relative to the archive size.
+bool is_zip_bomb(mz_zip_archive *zip);
 bool open_zip_reader(mz_zip_archive *zip, const std::string &fname_utf8);
 bool open_zip_writer(mz_zip_archive *zip, const std::string &fname_utf8);
 bool close_zip_reader(mz_zip_archive *zip);
 bool close_zip_writer(mz_zip_archive *zip);
+bool is_zip_bomb_file(const std::string &fname_utf8);
 std::string decode_archive_entry_path(mz_zip_archive *zip, const mz_zip_archive_file_stat &stat);
 // Extracts every entry of the archive under dest_dir. Nothing is written if any entry would resolve outside dest_dir.
 bool extract_archive_confined(const std::string &zip_path_utf8, const std::string &dest_dir);

@@ -3057,3 +3057,27 @@ TEST_CASE("Spiral height bands and their flow settings survive an Orca 3MF round
         CHECK_THAT(config.opt_float("range_spiral_finishing_flow_ratio"), Catch::Matchers::WithinAbs(0.6, 1e-6));
     }
 }
+
+TEST_CASE("An archive that expands abnormally is refused", "[3mf][security]")
+{
+    // Entries of zeros: a few MB on disk, more than 1 GB once expanded.
+    ScopedTemporaryFile file(".3mf");
+    mz_zip_archive zip;
+    mz_zip_zero_struct(&zip);
+    REQUIRE(open_zip_writer(&zip, file.string()));
+    const std::string zeros(size_t(180) << 20, '\0');
+    const int entries = GENERATE(1, 6);
+    for (int i = 0; i < entries; ++i)
+        REQUIRE(mz_zip_writer_add_mem(&zip, ("part" + std::to_string(i)).c_str(), zeros.data(), zeros.size(), MZ_BEST_SPEED));
+    REQUIRE(mz_zip_writer_finalize_archive(&zip));
+    REQUIRE(close_zip_writer(&zip));
+
+    const bool bomb = entries == 6;
+    CHECK(is_zip_bomb_file(file.string()) == bomb);
+    mz_zip_archive reader;
+    mz_zip_zero_struct(&reader);
+    const bool opened = open_zip_reader(&reader, file.string());
+    CHECK(opened == !bomb);
+    if (opened)
+        close_zip_reader(&reader);
+}

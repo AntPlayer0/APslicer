@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 23:06+0100\n"
+"POT-Creation-Date: 2026-12-25 23:21+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -14512,6 +14512,15 @@ msgstr "Az oldalsáv kibontása"
 msgid "Collapse sidebar"
 msgstr "&Az oldalsáv összecsukása"
 
+# AI Translated
+#, boost-format
+msgid "%1% was not opened: this file is a trap that would fill the memory of your computer. Delete it and download the model from another source."
+msgstr "%1% nem lett megnyitva: ez a fájl egy csapda, amely megtöltené a számítógép memóriáját. Törölje, és töltse le a modellt más forrásból."
+
+# AI Translated
+msgid "Suspicious file"
+msgstr "Gyanús fájl"
+
 #, c-format, boost-format
 msgid "Loading file: %s"
 msgstr "Fájl betöltése: %s"
@@ -14581,10 +14590,6 @@ msgstr ""
 "\n"
 "%1%\n"
 "Egy 3D modellnek erre soha nincs szüksége. Csak akkor tartsd meg, ha te írtad ezt a parancsot. Megtartod?"
-
-# AI Translated
-msgid "Suspicious file"
-msgstr "Gyanús fájl"
 
 # AI Translated
 msgid "The 3MF has the following modified G-code in filament or printer presets:"
@@ -28362,6 +28367,10 @@ msgstr "Érvénytelen escape-sorozat"
 msgid "Support: generate contact points"
 msgstr "Támasz: érintkezési pontok generálása"
 
+# AI Translated
+msgid "The file format is incompatible and cannot be parsed."
+msgstr "A fájlformátum nem kompatibilis, ezért nem értelmezhető."
+
 msgid "Loading of a model file failed."
 msgstr "A modellfájl betöltése sikertelen."
 
@@ -28370,10 +28379,6 @@ msgstr "A modellfájl hálósítása sikertelen volt, vagy nincs érvényes alak
 
 msgid "The supplied file couldn't be read because it's empty."
 msgstr "A megadott fájl nem olvasható be, mert üres"
-
-# AI Translated
-msgid "The file format is incompatible and cannot be parsed."
-msgstr "A fájlformátum nem kompatibilis, ezért nem értelmezhető."
 
 # AI Translated
 msgid "Failed to convert asset to STL via ModelIO."

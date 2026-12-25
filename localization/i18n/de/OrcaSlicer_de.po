@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 23:06+0100\n"
+"POT-Creation-Date: 2026-12-25 23:21+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Heiko Liebscher <hliebschergmail.com>\n"
 "Language-Team: \n"
@@ -14423,6 +14423,15 @@ msgstr "Seitenleiste erweitern"
 msgid "Collapse sidebar"
 msgstr "Seitenleiste reduzieren"
 
+# AI Translated
+#, boost-format
+msgid "%1% was not opened: this file is a trap that would fill the memory of your computer. Delete it and download the model from another source."
+msgstr "%1% wurde nicht geöffnet: Diese Datei ist eine Falle, die den Speicher Ihres Computers füllen würde. Löschen Sie sie und laden Sie das Modell aus einer anderen Quelle herunter."
+
+# AI Translated
+msgid "Suspicious file"
+msgstr "Verdächtige Datei"
+
 #, c-format, boost-format
 msgid "Loading file: %s"
 msgstr "Datei wird geladen: %s"
@@ -14492,10 +14501,6 @@ msgstr ""
 "\n"
 "%1%\n"
 "Ein 3D-Modell braucht das nie. Behalten Sie es nur, wenn Sie diesen Befehl selbst geschrieben haben. Behalten?"
-
-# AI Translated
-msgid "Suspicious file"
-msgstr "Verdächtige Datei"
 
 msgid "The 3MF has the following modified G-code in filament or printer presets:"
 msgstr "Die 3MF hat folgende modifizierte G-Codes in Filament- oder Druckerprofilen:"
@@ -28113,6 +28118,10 @@ msgstr "Ungültige Escape-Sequenz"
 msgid "Support: generate contact points"
 msgstr "Stützen: Kontaktstellen erstellen"
 
+# AI Translated
+msgid "The file format is incompatible and cannot be parsed."
+msgstr "Das Dateiformat ist nicht kompatibel und kann nicht gelesen werden."
+
 msgid "Loading of a model file failed."
 msgstr "Das Laden der Modelldatei ist fehlgeschlagen."
 
@@ -28121,10 +28130,6 @@ msgstr "Das Erstellen eines Netzes aus der Modelldatei ist fehlgeschlagen oder e
 
 msgid "The supplied file couldn't be read because it's empty."
 msgstr "Die angegebene Datei konnte nicht gelesen werden, weil sie leer ist."
-
-# AI Translated
-msgid "The file format is incompatible and cannot be parsed."
-msgstr "Das Dateiformat ist nicht kompatibel und kann nicht gelesen werden."
 
 # AI Translated
 msgid "Failed to convert asset to STL via ModelIO."

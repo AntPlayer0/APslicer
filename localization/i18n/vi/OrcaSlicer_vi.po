@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 23:06+0100\n"
+"POT-Creation-Date: 2026-12-25 23:21+0100\n"
 "PO-Revision-Date: 2025-10-02 17:43+0700\n"
 "Last-Translator: \n"
 "Language-Team: hainguyen.ts13@gmail.com\n"
@@ -14961,6 +14961,15 @@ msgstr "Mở rộng thanh bên"
 msgid "Collapse sidebar"
 msgstr "Thu gọn thanh bên"
 
+# AI Translated
+#, boost-format
+msgid "%1% was not opened: this file is a trap that would fill the memory of your computer. Delete it and download the model from another source."
+msgstr "%1% không được mở: tệp này là một cái bẫy sẽ làm đầy bộ nhớ máy tính của bạn. Hãy xóa tệp và tải mô hình từ nguồn khác."
+
+# AI Translated
+msgid "Suspicious file"
+msgstr "Tệp đáng ngờ"
+
 #, c-format, boost-format
 msgid "Loading file: %s"
 msgstr "Đang tải file: %s"
@@ -15033,10 +15042,6 @@ msgstr ""
 "\n"
 "%1%\n"
 "Mô hình 3D không bao giờ cần điều này. Chỉ giữ lại nếu chính bạn đã viết lệnh này. Giữ lại?"
-
-# AI Translated
-msgid "Suspicious file"
-msgstr "Tệp đáng ngờ"
 
 msgid "The 3MF has the following modified G-code in filament or printer presets:"
 msgstr "File 3MF có G-code đã chỉnh sửa sau trong preset filament hoặc máy in:"
@@ -29098,6 +29103,10 @@ msgstr "Chuỗi thoát không hợp lệ"
 msgid "Support: generate contact points"
 msgstr "Support: tạo điểm tiếp xúc"
 
+# AI Translated
+msgid "The file format is incompatible and cannot be parsed."
+msgstr "Định dạng tệp không tương thích nên không thể phân tích."
+
 msgid "Loading of a model file failed."
 msgstr "Nạp file model thất bại."
 
@@ -29107,10 +29116,6 @@ msgstr "Tạo lưới cho file mô hình thất bại hoặc không có hình d�
 
 msgid "The supplied file couldn't be read because it's empty."
 msgstr "File được cung cấp không thể đọc được vì nó trống"
-
-# AI Translated
-msgid "The file format is incompatible and cannot be parsed."
-msgstr "Định dạng tệp không tương thích nên không thể phân tích."
 
 # AI Translated
 msgid "Failed to convert asset to STL via ModelIO."
