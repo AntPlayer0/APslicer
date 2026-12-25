@@ -494,8 +494,8 @@ void AppConfig::set_defaults()
         set("slicer_uuid", to_string(uuid));
     }
 
-    if (get("apslicer_cloud_dispo").empty()) { // APslicer : cloud disponible d office (rétabli une seule fois)
-        set("apslicer_cloud_dispo", "1");
+    if (get("apslicer_cloud_off") == "1") { // APslicer : cloud coupé d office par une ancienne version, rétabli une seule fois
+        set("apslicer_cloud_off", "0");
         set_bool("stealth_mode", false);
         set_bool("hide_login_side_panel", false);
     }

@@ -145,13 +145,14 @@ def appliquer(patch):
          r'    }\n'),
     ])
     # Cloud disponible d'office (demande d'Antho, 25/12/2026) : le bouton de connexion est sur l'accueil, personne n'est obligé
-    # de se connecter. Les versions 3.x l'avaient coupé et caché d'office : on le rétablit une seule fois ; ensuite, le choix fait
-    # dans Préférences > En ligne (mode furtif, panneau de connexion caché) est respecté.
+    # de se connecter. Les versions 3.0 à 3.3.4 l'avaient coupé d'office et marqué « apslicer_cloud_off = 1 » dans les réglages :
+    # on le rétablit une seule fois pour elles (set_defaults() passe aussi avant la lecture du fichier : la marque doit donc
+    # venir du fichier). Ensuite, le choix fait dans Paramètres > En ligne est respecté.
     patch('src/libslic3r/AppConfig.cpp', [
-        (re.compile(r'    if \(get\("apslicer_cloud_off"\)\.empty\(\)\) \{[^\n]*\n[^\n]*\n[^\n]*\n[^\n]*\n    \}\n'), ''),
-        (re.compile(r'\A(?![\s\S]*apslicer_cloud_dispo)([\s\S]*?)(    // Orca\n    if \(get\("stealth_mode"\)\.empty\(\)\) \{\n)'),
-         r'\1    if (get("apslicer_cloud_dispo").empty()) { // APslicer : cloud disponible d office (rétabli une seule fois)\n'
-         r'        set("apslicer_cloud_dispo", "1");\n        set_bool("stealth_mode", false);\n        set_bool("hide_login_side_panel", false);\n    }\n\2')])
+        (re.compile(r'    if \(get\("apslicer_cloud_(?:off|dispo)"\)\.empty\(\)\) \{[^\n]*\n[^\n]*\n[^\n]*\n[^\n]*\n    \}\n'), ''),
+        (re.compile(r'\A(?![\s\S]*apslicer_cloud_off)([\s\S]*?)(    // Orca\n    if \(get\("stealth_mode"\)\.empty\(\)\) \{\n)'),
+         r'\1    if (get("apslicer_cloud_off") == "1") { // APslicer : cloud coupé d office par une ancienne version, rétabli une seule fois\n'
+         r'        set("apslicer_cloud_off", "0");\n        set_bool("stealth_mode", false);\n        set_bool("hide_login_side_panel", false);\n    }\n\2')])
     patch('resources/web/guide/22/22.js', [('window.location.href="../4orca/index.html";', 'window.location.href="../5/index.html"; // APslicer : pas de page « Mode furtif »')])
     # Assistant : après les filaments, l'étape « Ton imprimante est-elle modifiée ? » (page web guide/aps), puis la fin
     patch('resources/web/guide/22/22.js', [

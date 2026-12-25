@@ -91,6 +91,12 @@ static json home_page_strings()
         {"clear_all", _u8L("Clear all")},
         {"remove", _u8L("Remove")},
         {"show_in_folder", _u8L("Show in folder")},
+        {"aps_imprimantes", _u8L("Printers")}, // APslicer : raccourcis de l accueil
+        {"aps_imprimantes_aide", _u8L("Add another printer (brand and model)")},
+        {"aps_filaments", _u8L("Filaments")},
+        {"aps_filaments_aide", _u8L("Add other filaments (brands and types)")},
+        {"aps_modeles", _u8L("3D Models")},
+        {"aps_modeles_aide", _u8L("Download Models")},
     };
 }
 
