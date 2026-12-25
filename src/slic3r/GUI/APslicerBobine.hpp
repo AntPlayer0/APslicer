@@ -33,6 +33,7 @@
 #include <wx/stattext.h>
 #include <wx/textctrl.h>
 
+#include <algorithm>
 #include <cmath>
 #include <exception>
 #include <string>
@@ -217,6 +218,10 @@ inline wxSizer* apslicer_bouton_bobine(wxWindow* parent)
 {
     auto* b = new Button(parent, _L("Weigh my spool"));
     b->SetStyle(ButtonStyle::Regular, ButtonType::Parameter);
+    // Ce style a une largeur fixe : on l'élargit au texte, plus long en allemand ou en russe
+    const wxSize taille(std::max(b->GetMinSize().GetWidth(), b->GetTextExtent(b->GetLabel()).GetWidth() + parent->FromDIP(24)), b->GetMinSize().GetHeight());
+    b->SetMinSize(taille);
+    b->SetMaxSize(taille);
     b->Bind(wxEVT_BUTTON, [](wxCommandEvent&) {
         wxGetApp().CallAfter([] {
             Tab* tab = wxGetApp().get_tab(Preset::TYPE_FILAMENT);
