@@ -98,7 +98,9 @@ CenteredTitle::CenteredTitle(wxWindow* parent)
         const int total_w  = logo_w + brand_w + dc.GetTextExtent(sep + ellipsized).GetWidth();
 
         int y = rect.y + (rect.height - textHeight) / 2 + 1;
-        int x = rect.x + wxMax(FromDIP(4), (rect.width - total_w) / 2);
+        // APslicer : centré sur la fenêtre, sans sortir de la place disponible
+        const int milieu = GetParent()->GetClientSize().GetWidth() / 2 - GetPosition().x;
+        int x = rect.x + wxMax(FromDIP(4), wxMin(milieu - total_w / 2, rect.width - total_w - FromDIP(4)));
         if (logo.IsOk()) {
             dc.DrawBitmap(logo, x, rect.y + (rect.height - logo_size) / 2, true);
             x += logo_w;

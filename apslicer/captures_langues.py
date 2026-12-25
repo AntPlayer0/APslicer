@@ -1,0 +1,69 @@
+#!/usr/bin/env python3
+# Captures d'écran d'APslicer langue par langue (Linux, écran virtuel), pour voir si un texte est coupé ou déborde.
+# Usage : captures_langues.py <AppRun> <dossier de sortie> <langue> [<langue>…]   (langues : codes de localization/i18n)
+import json, os, subprocess, sys, tempfile, time
+
+app, sortie, langues = sys.argv[1], sys.argv[2], sys.argv[3:]
+CODES = {'ca': 'ca_ES', 'cs': 'cs_CZ', 'de': 'de_DE', 'en': 'en_US', 'es': 'es_ES', 'eu': 'eu_ES', 'fr': 'fr_FR', 'hu': 'hu_HU',
+         'it': 'it_IT', 'ja': 'ja_JP', 'ko': 'ko_KR', 'lt': 'lt_LT', 'nl': 'nl_NL', 'pl': 'pl_PL', 'pt_BR': 'pt_BR', 'ru': 'ru_RU',
+         'sv': 'sv_SE', 'th': 'th_TH', 'tr': 'tr_TR', 'uk': 'uk_UA', 'vi': 'vi_VN', 'zh_CN': 'zh_CN', 'zh_TW': 'zh_TW'}
+OUTIL = [sys.executable, 'tools/mcp/orca_mcp.py']
+
+
+def mcp(*args, delai=150):
+    try:
+        r = subprocess.run([*OUTIL, *args], capture_output=True, text=True, timeout=delai)
+        if r.returncode:
+            print('  ÉCHEC', args[:3], (r.stdout + r.stderr)[-300:], flush=True)
+        return r.stdout
+    except subprocess.TimeoutExpired:
+        print('  TROP LONG', args[:3], flush=True)
+        return ''
+
+
+def appel(outil, **args):
+    return mcp('call', outil, json.dumps(args))
+
+
+for langue in langues:
+    print('==', langue, flush=True)
+    donnees = tempfile.mkdtemp(prefix=f'ap_{langue}_')
+    dossier = os.path.join(sortie, langue)
+    os.makedirs(dossier, exist_ok=True)
+
+    def capture(nom, cible='main', attente=3):
+        time.sleep(attente)
+        mcp('screenshot', os.path.join(dossier, nom + '.png'), '--target', cible)
+
+    lancer = ['launch', '--xvfb', '--width', '1366', '--height', '768', '--bin', app, '--datadir', donnees,
+              '--vendor', 'Creality', '--printer', 'Creality K1 Max@0.4', '--']
+    # 1er lancement : crée les réglages ; puis on choisit la langue et on relance, comme le fait le logiciel
+    mcp(*lancer, delai=240)
+    mcp('stop')
+    conf = os.path.join(donnees, 'APslicer.conf')
+    texte = open(conf, encoding='utf-8').read()
+    reglages, _ = json.JSONDecoder().raw_decode(texte)
+    reglages.setdefault('app', {})['language'] = CODES[langue]
+    with open(conf, 'w', encoding='utf-8') as f:
+        json.dump(reglages, f, indent=2, ensure_ascii=False)
+        f.write('\n')
+    mcp(*lancer, delai=240)
+    appel('window_set', width=1366, height=768)
+    appel('app_wait', **{'for': 'idle'})
+    appel('settings_set_mode', mode='expert')
+    capture('01_preparer')
+    for i, onglet in enumerate(('apslicer_print_settings', 'apslicer_filament', 'apslicer_printer', 'monitor', 'home'), 2):
+        appel('view_set', tab=onglet)
+        capture(f'{i:02d}_{onglet}', attente=5)
+    appel('view_set', tab='prepare')
+    for onglet in (os.environ.get('ONGLETS_PREFS') or 'general,control').split(','):
+        appel('window_open', window='preferences', tab=onglet)
+        capture(f'10_preferences_{onglet}', 'dialog')
+        appel('keyboard_press', keys='Escape')
+        appel('dialog_answer', answer='close')
+    appel('window_open', window='about')
+    capture('11_a_propos', 'dialog')
+    appel('keyboard_press', keys='Escape')
+    appel('window_open', window='setup_wizard')
+    capture('12_assistant', 'dialog', 8)
+    mcp('stop')

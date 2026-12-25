@@ -148,6 +148,7 @@ void SwitchButton::Rescale()
 			textSize[1] = dc.GetTextExtent(labels[1]);
 		}
 		float fontScale = 0;
+		int   aps_moitie[2] = {0, 0}; // APslicer : largeur de chaque moitié
 		{
 			thumbSize = textSize[0];
 			auto size = textSize[1];
@@ -161,10 +162,18 @@ void SwitchButton::Rescale()
 #ifdef __WXOSX__
             maxWidth *= scale;
 #endif
-			if (trackSize.x > maxWidth) {
-                fontScale   = float(maxWidth) / trackSize.x;
-                thumbSize.x -= (trackSize.x - maxWidth) / 2;
-                trackSize.x = maxWidth;
+			aps_moitie[0] = aps_moitie[1] = thumbSize.x;
+			if (maxWidth > 0 && trackSize.x > maxWidth) {
+                // APslicer : d abord des moitiés inégales, puis un texte plus petit seulement si ça ne suffit pas
+                aps_moitie[0] = textSize[0].x + BS * 12;
+                aps_moitie[1] = textSize[1].x + BS * 12;
+                trackSize.x   = aps_moitie[0] + aps_moitie[1] + BS * 2;
+                if (trackSize.x > maxWidth) {
+                    fontScale     = float(maxWidth) / trackSize.x;
+                    aps_moitie[0] = int(aps_moitie[0] * fontScale);
+                    aps_moitie[1] = maxWidth - BS * 2 - aps_moitie[0];
+                    trackSize.x   = maxWidth;
+                }
 			}
 		}
 		for (int i = 0; i < 2; ++i) {
@@ -183,10 +192,12 @@ void SwitchButton::Rescale()
             memdc.SetFont(dc.GetFont());
 #ifdef __WXMSW__
             const double scale = GetDPIScaleFactor();
-			fontScale = scale;
+			const float aps_texte = (fontScale > 0 ? fontScale : 1.f) * scale; // APslicer : garde la réduction du texte
+#else
+            const float aps_texte = fontScale;
 #endif
-            if (fontScale) {
-                memdc.SetFont(dc.GetFont().Scaled(fontScale));
+            if (aps_texte) {
+                memdc.SetFont(dc.GetFont().Scaled(aps_texte));
                 textSize[0] = memdc.GetTextExtent(labels[0]);
                 textSize[1] = memdc.GetTextExtent(labels[1]);
 			}
@@ -202,7 +213,7 @@ void SwitchButton::Rescale()
                 dc2.DrawRoundedRectangle(wxRect({0, 0}, trackSize), trackSize.y / 2.0);
 				dc2.SetBrush(wxBrush(thumb_color.colorForStates(StateColor::Checked | StateColor::Enabled)));
 				dc2.SetPen(wxPen(thumb_color.colorForStates(StateColor::Checked | StateColor::Enabled)));
-                dc2.DrawRoundedRectangle(wxRect({ i == 0 ? BS : (trackSize.x - thumbSize.x - BS), BS}, thumbSize), thumbSize.y / 2.0);
+                dc2.DrawRoundedRectangle(wxRect({ i == 0 ? BS : (trackSize.x - aps_moitie[1] - BS), BS}, wxSize(aps_moitie[i], thumbSize.y)), thumbSize.y / 2.0);
 			}
             memdc.SetTextForeground(text_color.colorForStates(state ^ StateColor::Checked));
             auto text_y = BS + (thumbSize.y - textSize[0].y) / 2;
@@ -211,7 +222,7 @@ void SwitchButton::Rescale()
                 text_y -= FromDIP(2);
             }
 #endif
-            memdc.DrawText(labels[0], {BS + (thumbSize.x - textSize[0].x) / 2, text_y});
+            memdc.DrawText(labels[0], {BS + (aps_moitie[0] - textSize[0].x) / 2, text_y});
             memdc.SetTextForeground(text_color2.count() == 0 ? text_color.colorForStates(state) : text_color2.colorForStates(state));
             auto text_y_1 = BS + (thumbSize.y - textSize[1].y) / 2;
 #ifdef __APPLE__
@@ -219,7 +230,7 @@ void SwitchButton::Rescale()
                 text_y_1 -= FromDIP(2);
             }
 #endif
-            memdc.DrawText(labels[1], {trackSize.x - thumbSize.x - BS + (thumbSize.x - textSize[1].x) / 2, text_y_1});
+            memdc.DrawText(labels[1], {trackSize.x - aps_moitie[1] - BS + (aps_moitie[1] - textSize[1].x) / 2, text_y_1});
 			memdc.SelectObject(wxNullBitmap);
 #ifdef __WXOSX__
             bmp = wxBitmap(bmp.ConvertToImage(), -1, scale);

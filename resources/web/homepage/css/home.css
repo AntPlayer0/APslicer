@@ -585,8 +585,8 @@ body.cloud-mode #LeftBoard
 	-webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
 	-webkit-mask-position: center; mask-position: center;
 }
-.MenuIcon img[src$="i4.png"] { -webkit-mask-image: url(../img/i4.png); mask-image: url(../img/i4.png); }
-.MenuIcon img[src$="i5.png"] { -webkit-mask-image: url(../img/i5.png); mask-image: url(../img/i5.png); }
+.MenuIcon img[src$="i4.png"] { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='6' y='6' width='52' height='52' rx='8'/%3E%3Cpath d='M32 18v28M18 32h28'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='6' y='6' width='52' height='52' rx='8'/%3E%3Cpath d='M32 18v28M18 32h28'/%3E%3C/svg%3E"); }
+.MenuIcon img[src$="i5.png"] { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M38 6h12a8 8 0 0 1 8 8v36a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8V16'/%3E%3Cpath d='M12 6c12 0 20 6 20 18v22M18 32l14 14 14-14'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M38 6h12a8 8 0 0 1 8 8v36a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8V16'/%3E%3Cpath d='M12 6c12 0 20 6 20 18v22M18 32l14 14 14-14'/%3E%3C/svg%3E"); }
 
 .MenuDesc
 {

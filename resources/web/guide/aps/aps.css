@@ -4,7 +4,7 @@
 #ApsChoix { margin-top: 6mm; display: flex; flex-direction: column; gap: 8px; max-width: 520px; }
 .ApsChoix { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 1px solid #DBDBDB; border-radius: 6px; cursor: pointer; }
 .ApsChoix:hover { border-color: var(--main-color); }
-.ApsChoix.Choisi { border-color: var(--main-color); background: var(--main-color-hover, #fff4ee); }
+.ApsChoix.Choisi { border-color: var(--main-color); background: var(--checked-bg, #fff4ee); }
 .ApsChoix input { accent-color: var(--main-color); width: 16px; height: 16px; margin: 0; }
 .ApsDetail { margin-top: 4mm; }
 .ApsTexte { width: 100%; max-width: 520px; box-sizing: border-box; padding: 8px 10px; border: 1px solid #DBDBDB; border-radius: 6px; font: inherit; }
