@@ -7,7 +7,9 @@
 // Les poids des bobines vides viennent de SpoolmanDB (base libre, licence MIT), rangés dans
 // resources/data/apslicer_bobines.json par apslicer/bobines_vides.py. Rien n'est inventé : une marque absente
 // de la base se remplit à la main.
+#include "GUI.hpp"
 #include "GUI_App.hpp"
+#include "MainFrame.hpp"
 #include "GUI_Utils.hpp"
 #include "I18N.hpp"
 #include "Tab.hpp"
