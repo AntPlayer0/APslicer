@@ -1328,13 +1328,14 @@ void MainFrame::update_layout()
 #endif
         m_tabpanel->InsertPage(prepare_pos, TAB_ID_PREPARE, m_plater, _L("Prepare"), "tab_3d_active");
         m_tabpanel->InsertPage(prepare_pos + 1, TAB_ID_PREVIEW, m_plater, _L("Preview"), "tab_preview_active");
-        // APslicer : réglages d impression, filaments et imprimantes en pages entières, façon PrusaSlicer
+        // APslicer : réglages d impression, imprimantes et filaments en pages entières, façon PrusaSlicer
         if (m_param_panel != nullptr && m_tabpanel->FindPageByName("apslicer_print_settings") == wxNOT_FOUND)
-            m_tabpanel->InsertPage(prepare_pos + 2, "apslicer_print_settings", m_param_panel, _L("Print settings"), "tab_auxiliary_active");
+            // TRN Short name of the tab with the print settings (quality, supports, speed...). Noun, one word if possible.
+            m_tabpanel->InsertPage(prepare_pos + 2, "apslicer_print_settings", m_param_panel, _L_CONTEXT("Printing", "Main tab"), "tab_aps_impression");
         if (m_param_dialog != nullptr && m_tabpanel->FindPageByName("apslicer_filament") == wxNOT_FOUND) {
             m_param_dialog->panel()->Reparent(m_tabpanel);
-            m_tabpanel->InsertPage(prepare_pos + 3, "apslicer_filament", m_param_dialog->panel(), _L("Filaments"), "tab_auxiliary_active");
-            m_tabpanel->InsertPage(prepare_pos + 4, "apslicer_printer", m_param_dialog->panel(), _L("Printers"), "tab_auxiliary_active");
+            m_tabpanel->InsertPage(prepare_pos + 3, "apslicer_printer", m_param_dialog->panel(), _L("Printers"), "tab_aps_imprimantes");
+            m_tabpanel->InsertPage(prepare_pos + 4, "apslicer_filament", m_param_dialog->panel(), _L("Filaments"), "tab_aps_filaments");
         }
         m_main_sizer->Add(m_tabpanel, 1, wxEXPAND | wxTOP, 0);
 
@@ -1555,8 +1556,14 @@ void MainFrame::update_title_colour_after_set_title()
 #endif
 }
 
+void MainFrame::apslicer_option_haut() { show_option(m_aps_option_voulue); }
+
 void MainFrame::show_option(bool show)
 {
+    // APslicer : en bas du panneau de gauche, les mêmes boutons ; ceux du haut servent quand le panneau est caché
+    m_aps_option_voulue = show;
+    if (m_slice_btn == nullptr || m_print_btn == nullptr || m_slice_option_btn == nullptr || m_print_option_btn == nullptr) return;
+    if (m_plater != nullptr && m_plater->is_sidebar_enabled() && !m_plater->is_sidebar_collapsed()) show = false;
     if (!show) {
         if (m_slice_btn->IsShown()) {
             m_slice_btn->Hide();
@@ -1564,6 +1571,7 @@ void MainFrame::show_option(bool show)
             m_slice_option_btn->Hide();
             m_print_option_btn->Hide();
             Layout();
+            fit_tab_labels(); // APslicer
         }
     } else {
         if (!m_slice_btn->IsShown()) {
@@ -1572,6 +1580,7 @@ void MainFrame::show_option(bool show)
             m_slice_option_btn->Show();
             m_print_option_btn->Show();
             Layout();
+            fit_tab_labels(); // APslicer
         }
     }
 }
@@ -1770,12 +1779,12 @@ void MainFrame::init_tabpanel() {
 
     m_project_page = new LazyPage<ProjectPanel>(m_tabpanel, TAB_ID_PROJECT, 60);
     m_lazy_pages.push_back(m_project_page);
-    m_tabpanel->AddPage(TAB_ID_PROJECT, m_project_page, _L("Project"), "tab_auxiliary_active");
+    m_tabpanel->AddPage(TAB_ID_PROJECT, m_project_page, _L("Project"), "tab_aps_projet");
     // APslicer : onglet Modèles (sites de modèles 3D, téléchargement direct sur le plateau)
     {
         auto* models_page = new LazyPage<ModelsPanel>(m_tabpanel, "apslicer_models", 61);
         m_lazy_pages.push_back(models_page);
-        m_tabpanel->AddPage("apslicer_models", models_page, _L("Models"), "tab_auxiliary_active");
+        m_tabpanel->AddPage("apslicer_models", models_page, _L("Models"), "tab_aps_modeles");
     }
 
     // show_device() removes this tab for printers without the Bambu device tab, and the page
@@ -1934,7 +1943,8 @@ void MainFrame::fit_tab_labels()
 
     // Compact (last to first)
     for (size_t i = count - 1; i >= 1; --i) {
-        int right = ScreenToClient(side->ClientToScreen({})).x;
+        // APslicer : boutons du haut cachés = toute la largeur est libre
+        int right = side->IsShown() ? ScreenToClient(side->ClientToScreen({})).x : GetClientSize().GetWidth();
         int left  = sizer->GetSize().GetWidth();
         // The overflow button sits between the tab buttons and the side tools, so it is not free space.
         if (const wxWindow* overflow = ctrl->GetOverflowButton())

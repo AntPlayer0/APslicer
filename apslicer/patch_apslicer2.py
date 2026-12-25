@@ -136,20 +136,22 @@ def appliquer(patch):
     # onglet Modèles (src/slic3r/GUI/APslicerModels.hpp), construit seulement à la première ouverture
     patch('src/slic3r/GUI/MainFrame.cpp', [
         (re.compile(r'(#include "APslicerImport\.hpp"\n)(?!#include "APslicerModels\.hpp")'), r'\1#include "APslicerModels.hpp"\n#include "LazyPage.hpp"\n'),
-        (re.compile(r'(    m_tabpanel->AddPage\(TAB_ID_PROJECT, m_project_page, _L\("Project"\), "tab_auxiliary_active"\);\n)(?!    // APslicer : onglet Modèles)'),
+        (re.compile(r'(    m_tabpanel->AddPage\(TAB_ID_PROJECT, m_project_page, _L\("Project"\), "tab_(?:auxiliary_active|aps_projet)"\);\n)(?!    // APslicer : onglet Modèles)'),
          r'\1    // APslicer : onglet Modèles (sites de modèles 3D, téléchargement direct sur le plateau)\n'
          r'    {\n'
          r'        auto* models_page = new LazyPage<ModelsPanel>(m_tabpanel, "apslicer_models", 61);\n'
          r'        m_lazy_pages.push_back(models_page);\n'
-         r'        m_tabpanel->AddPage("apslicer_models", models_page, _L("Models"), "tab_auxiliary_active");\n'
+         r'        m_tabpanel->AddPage("apslicer_models", models_page, _L("Models"), "tab_aps_modeles");\n'
          r'    }\n'),
     ])
-    # Pas de cloud d'Orca (géré par l'équipe d'OrcaSlicer, pas par APslicer) : mode hors ligne d'office, une fois pour toutes,
-    # panneau de connexion caché, et l'assistant ne montre plus la page « Mode furtif »
+    # Cloud disponible d'office (demande d'Antho, 25/12/2026) : le bouton de connexion est sur l'accueil, personne n'est obligé
+    # de se connecter. Les versions 3.x l'avaient coupé et caché d'office : on le rétablit une seule fois ; ensuite, le choix fait
+    # dans Préférences > En ligne (mode furtif, panneau de connexion caché) est respecté.
     patch('src/libslic3r/AppConfig.cpp', [
-        (re.compile(r'\A(?![\s\S]*apslicer_cloud_off)([\s\S]*?)(    // Orca\n    if \(get\("stealth_mode"\)\.empty\(\)\) \{\n)'),
-         r'\1    if (get("apslicer_cloud_off").empty()) { // APslicer : pas de cloud d Orca\n'
-         r'        set("apslicer_cloud_off", "1");\n        set_bool("stealth_mode", true);\n        set_bool("hide_login_side_panel", true);\n    }\n\2')])
+        (re.compile(r'    if \(get\("apslicer_cloud_off"\)\.empty\(\)\) \{[^\n]*\n[^\n]*\n[^\n]*\n[^\n]*\n    \}\n'), ''),
+        (re.compile(r'\A(?![\s\S]*apslicer_cloud_dispo)([\s\S]*?)(    // Orca\n    if \(get\("stealth_mode"\)\.empty\(\)\) \{\n)'),
+         r'\1    if (get("apslicer_cloud_dispo").empty()) { // APslicer : cloud disponible d office (rétabli une seule fois)\n'
+         r'        set("apslicer_cloud_dispo", "1");\n        set_bool("stealth_mode", false);\n        set_bool("hide_login_side_panel", false);\n    }\n\2')])
     patch('resources/web/guide/22/22.js', [('window.location.href="../4orca/index.html";', 'window.location.href="../5/index.html"; // APslicer : pas de page « Mode furtif »')])
     # Assistant : après les filaments, l'étape « Ton imprimante est-elle modifiée ? » (page web guide/aps), puis la fin
     patch('resources/web/guide/22/22.js', [
@@ -198,13 +200,14 @@ def appliquer(patch):
          r'\1    // APslicer : réglages d impression dans leur propre page (onglet « Réglages d impression »)\n'),
     ])
     PAGES = (r'\1'
-             r'        // APslicer : réglages d impression, filaments et imprimantes en pages entières, façon PrusaSlicer\n'
+             r'        // APslicer : réglages d impression, imprimantes et filaments en pages entières, façon PrusaSlicer\n'
              r'        if (m_param_panel != nullptr && m_tabpanel->FindPageByName("apslicer_print_settings") == wxNOT_FOUND)\n'
-             r'            m_tabpanel->InsertPage(prepare_pos + 2, "apslicer_print_settings", m_param_panel, _L("Print settings"), "tab_auxiliary_active");\n'
+             r'            // TRN Short name of the tab with the print settings (quality, supports, speed...). Noun, one word if possible.\n'
+             r'            m_tabpanel->InsertPage(prepare_pos + 2, "apslicer_print_settings", m_param_panel, _L_CONTEXT("Printing", "Main tab"), "tab_aps_impression");\n'
              r'        if (m_param_dialog != nullptr && m_tabpanel->FindPageByName("apslicer_filament") == wxNOT_FOUND) {\n'
              r'            m_param_dialog->panel()->Reparent(m_tabpanel);\n'
-             r'            m_tabpanel->InsertPage(prepare_pos + 3, "apslicer_filament", m_param_dialog->panel(), _L("Filaments"), "tab_auxiliary_active");\n'
-             r'            m_tabpanel->InsertPage(prepare_pos + 4, "apslicer_printer", m_param_dialog->panel(), _L("Printers"), "tab_auxiliary_active");\n'
+             r'            m_tabpanel->InsertPage(prepare_pos + 3, "apslicer_printer", m_param_dialog->panel(), _L("Printers"), "tab_aps_imprimantes");\n'
+             r'            m_tabpanel->InsertPage(prepare_pos + 4, "apslicer_filament", m_param_dialog->panel(), _L("Filaments"), "tab_aps_filaments");\n'
              r'        }\n')
     patch('src/slic3r/GUI/MainFrame.cpp', [
         (re.compile(r'(        m_tabpanel->InsertPage\(prepare_pos \+ 1, TAB_ID_PREVIEW, m_plater, _L\("Preview"\), "tab_preview_active"\);\n)(?!        // APslicer : réglages d impression)'), PAGES),

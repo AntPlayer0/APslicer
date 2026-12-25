@@ -120,6 +120,9 @@ def appliquer(patch):
     appliquer_reglages_sous_barre(patch)
     appliquer_demarrage_adaptatif(patch)
     appliquer_textes_entiers(patch)
+    appliquer_haut_degage(patch)
+    appliquer_barre_outils_fleches(patch)
+    appliquer_clic_droit_objet(patch)
     patch('src/slic3r/GUI/GUI_Utils.hpp', [
         (": P(parent, id, title, pos, size, style, name)\n    {\n        int dpi = get_dpi_for_window(this);",
          ": P(parent, id, title, pos, size,\n"
@@ -1531,3 +1534,139 @@ static int aps_largeur_onglet(Button* btn, const wxString& texte, int em)
             (re.compile(r'<path d="(?:M23\.527,29\.084|M19\.774,28|M26\.361,28\.441|M1\.5,30\.5)[^>]*/>'), ''),
             ('viewBox="0 0 32 32"', 'viewBox="-1 -1 27 27"'),
         ])
+
+
+def appliquer_haut_degage(patch):
+    # « Découper » et « Exporter » sont en bas du panneau : ceux du haut ne se montrent que si ce panneau est caché,
+    # et les onglets gardent la place pour leur texte.
+    patch('src/slic3r/GUI/MainFrame.hpp', [
+        (re.compile(r'(    void        show_option\(bool show\);\n)(?!    void        apslicer_option_haut)'),
+         r'\1    void        apslicer_option_haut(); // APslicer : boutons du haut selon le panneau de gauche\n'
+         r'    bool        m_aps_option_voulue{true};\n'),
+    ])
+    patch('src/slic3r/GUI/MainFrame.cpp', [
+        ('_L("Project"), "tab_auxiliary_active"', '_L("Project"), "tab_aps_projet"'),
+        (re.compile(r'void MainFrame::show_option\(bool show\)\n\{\n(?!    // APslicer)'),
+         r'void MainFrame::apslicer_option_haut() { show_option(m_aps_option_voulue); }\n\n'
+         r'void MainFrame::show_option(bool show)\n{\n'
+         r'    // APslicer : en bas du panneau de gauche, les mêmes boutons ; ceux du haut servent quand le panneau est caché\n'
+         r'    m_aps_option_voulue = show;\n'
+         r'    if (m_slice_btn == nullptr || m_print_btn == nullptr || m_slice_option_btn == nullptr || m_print_option_btn == nullptr) return;\n'
+         r'    if (m_plater != nullptr && m_plater->is_sidebar_enabled() && !m_plater->is_sidebar_collapsed()) show = false;\n'),
+        (re.compile(r'(            m_print_option_btn->Hide\(\);\n            Layout\(\);\n)(?!            fit_tab_labels)'), r'\1            fit_tab_labels(); // APslicer\n'),
+        (re.compile(r'(            m_print_option_btn->Show\(\);\n            Layout\(\);\n)(?!            fit_tab_labels)'), r'\1            fit_tab_labels(); // APslicer\n'),
+        ('        int right = ScreenToClient(side->ClientToScreen({})).x;\n',
+         '        // APslicer : boutons du haut cachés = toute la largeur est libre\n'
+         '        int right = side->IsShown() ? ScreenToClient(side->ClientToScreen({})).x : GetClientSize().GetWidth();\n'),
+    ])
+    patch('src/slic3r/GUI/Plater.cpp', [
+        (re.compile(r'(        notification_manager->set_sidebar_collapsed\(sidebar\.IsShown\(\)\);\n        m_aui_mgr\.Update\(\);\n    \}\n)(?!    // APslicer)'),
+         r'\1    // APslicer : panneau caché ou montré = boutons du haut montrés ou cachés\n'
+         r'    if (wxGetApp().mainframe != nullptr) wxGetApp().mainframe->apslicer_option_haut();\n'),
+    ])
+
+
+def appliquer_barre_outils_fleches(patch):
+    # Barre d'outils au-dessus du plateau : les icônes ne rétrécissent plus en dessous de 85 %. Quand tout ne tient pas,
+    # une flèche de chaque côté fait défiler la suite ; au bout, on revient au début.
+    patch('src/slic3r/GUI/GUI_App.cpp', [
+        ('    long int_val = std::min(int(std::lround(scale / icon_sc * 100)), 100);\n    std::string val = std::to_string(int_val);\n',
+         '    // APslicer : au moins 85 % ; en dessous, la barre défile avec des flèches\n'
+         '    long int_val = std::max(85, std::min(int(std::lround(scale / icon_sc * 100)), 100));\n    std::string val = std::to_string(int_val);\n'
+         '    if (app_config->get("toolkit_size") == val) return;\n'),
+    ])
+    patch('src/slic3r/GUI/GLCanvas3D.hpp', [
+        (re.compile(r'(    int get_main_toolbar_offset\(\) const;\n)(?!    // APslicer)'),
+         r'\1    // APslicer : barre d outils plus large que la vue = flèches de défilement\n'
+         r'    float m_aps_defil{0.f};\n'
+         r'    struct ApsDefil { float gauche{0.f}, droite{0.f}, fleche{0.f}, maxi{0.f}; };\n'
+         r'    ApsDefil aps_defil() const;\n'
+         r'    void     aps_fleches_barre();\n'),
+    ])
+    patch('src/slic3r/GUI/GLCanvas3D.cpp', [
+        (re.compile(r'\A(?![\s\S]*GLCanvas3D::aps_defil\(\))([\s\S]*?)(int GLCanvas3D::get_main_toolbar_offset\(\) const\n)'),
+         r"""\1// APslicer : place libre pour la barre, largeur d'une flèche et défilement maximal (0 = tout tient)
+GLCanvas3D::ApsDefil GLCanvas3D::aps_defil() const
+{
+    ApsDefil    d;
+    const float repli = get_collapse_toolbar_width();
+    d.gauche = is_collapse_toolbar_on_left() ? repli : 0.f;
+    d.droite = get_canvas_size().get_width() - (is_collapse_toolbar_on_left() ? 0.f : repli);
+    const float barre = get_top_toolbar_width();
+    if (m_canvas_type == ECanvasType::CanvasView3D && m_main_toolbar.is_enabled() && barre > d.droite - d.gauche) {
+        d.fleche = 0.6f * get_top_toolbar_height();
+        d.maxi   = std::max(0.f, barre - (d.droite - d.gauche - 2.f * d.fleche));
+    }
+    return d;
+}
+
+// APslicer : une flèche discrète de chaque côté ; au bout de la barre, on repart de l'autre côté
+void GLCanvas3D::aps_fleches_barre()
+{
+    const ApsDefil d = aps_defil();
+    if (d.maxi <= 0.f) {
+        m_aps_defil = 0.f;
+        return;
+    }
+    m_aps_defil = std::clamp(m_aps_defil, 0.f, d.maxi);
+    const float  h    = get_top_toolbar_height();
+    const float  page = 0.8f * (d.droite - d.gauche - 2.f * d.fleche);
+    ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(0.f, 0.f));
+    ImGui::PushStyleVar(ImGuiStyleVar_WindowBorderSize, 0.f);
+    ImGui::PushStyleVar(ImGuiStyleVar_WindowRounding, 0.f);
+    ImGui::PushStyleVar(ImGuiStyleVar_WindowMinSize, ImVec2(1.f, 1.f));
+    for (const bool vers_droite : {false, true}) {
+        ImGui::SetNextWindowPos(ImVec2(vers_droite ? d.droite - d.fleche : d.gauche, 0.f), ImGuiCond_Always);
+        ImGui::SetNextWindowSize(ImVec2(d.fleche, h), ImGuiCond_Always);
+        ImGui::PushStyleColor(ImGuiCol_WindowBg, m_is_dark ? ImVec4(0.18f, 0.18f, 0.19f, 0.94f) : ImVec4(0.98f, 0.98f, 0.98f, 0.94f));
+        ImGui::Begin(vers_droite ? "##aps_barre_suite" : "##aps_barre_debut", nullptr,
+                     ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoSavedSettings | ImGuiWindowFlags_NoFocusOnAppearing);
+        if (ImGui::InvisibleButton("##fleche", ImVec2(d.fleche, h))) {
+            if (vers_droite)
+                m_aps_defil = m_aps_defil >= d.maxi - 1.f ? 0.f : std::min(m_aps_defil + page, d.maxi);
+            else
+                m_aps_defil = m_aps_defil <= 1.f ? d.maxi : std::max(m_aps_defil - page, 0.f);
+            set_as_dirty();
+            request_extra_frame();
+        }
+        const ImVec2 p     = ImGui::GetWindowPos();
+        const float  cx    = p.x + 0.5f * d.fleche, cy = p.y + 0.5f * h, t = 0.22f * d.fleche;
+        const float  sens  = vers_droite ? 1.f : -1.f;
+        const ImU32  trait = ImGui::IsItemHovered() ? IM_COL32(int(::aptheme::rf() * 255), int(::aptheme::gf() * 255), int(::aptheme::bf() * 255), 255) : (m_is_dark ? IM_COL32(220, 220, 220, 200) : IM_COL32(60, 66, 70, 200));
+        const ImVec2 pts[3] = {ImVec2(cx - sens * 0.5f * t, cy - t), ImVec2(cx + sens * 0.5f * t, cy), ImVec2(cx - sens * 0.5f * t, cy + t)};
+        ImGui::GetWindowDrawList()->AddPolyline(pts, 3, trait, 0, std::max(1.5f, 0.09f * d.fleche));
+        ImGui::End();
+        ImGui::PopStyleColor();
+    }
+    ImGui::PopStyleVar(4);
+}
+
+\2"""),
+        (re.compile(r'(int GLCanvas3D::get_main_toolbar_offset\(\) const\n\{\n)(?!    // APslicer)'),
+         r'\1    // APslicer : barre qui défile\n'
+         r'    if (const ApsDefil d = aps_defil(); d.maxi > 0.f)\n'
+         r'        return int(d.gauche + d.fleche - std::clamp(m_aps_defil, 0.f, d.maxi));\n'),
+        ('    _render_paint_toolbar();\n\n    // The options window of a pressed toolbar item', '    _render_paint_toolbar();\n    aps_fleches_barre(); // APslicer\n\n    // The options window of a pressed toolbar item'),
+        ('                               m_gizmos.get_overlay_state_hash() })\n        boost::hash_combine(hash, state_hash);\n',
+         '                               m_gizmos.get_overlay_state_hash(),\n                               size_t(get_main_toolbar_offset() + (1 << 20)) }) // APslicer : barre qui défile\n        boost::hash_combine(hash, state_hash);\n'),
+    ])
+
+
+def appliquer_clic_droit_objet(patch):
+    # Clic droit sur un ou plusieurs objets : orienter, ranger, tout sélectionner ; sur plusieurs, aussi copier, coller, cloner.
+    commun = (r'    append_menu_item(MENU, wxID_ANY, _L("Auto orient"), "",\n'
+              r'        [](wxCommandEvent&) { plater()->set_prepare_state(Job::PREPARE_STATE_DEFAULT); plater()->orient(); }, "", nullptr,\n'
+              r'        []() { return plater()->can_arrange(); }, m_parent);\n'
+              r'    append_menu_item(MENU, wxID_ANY, _L("Arrange"), "",\n'
+              r'        [](wxCommandEvent&) { plater()->set_prepare_state(Job::PREPARE_STATE_DEFAULT); plater()->arrange(); }, "", nullptr,\n'
+              r'        []() { return plater()->can_arrange(); }, m_parent);\n'
+              r'    append_menu_item(MENU, wxID_ANY, _L("Select All"), "",\n'
+              r'        [](wxCommandEvent&) { plater()->select_all(); }, "", nullptr, []() { return true; }, m_parent);\n')
+    patch('src/slic3r/GUI/GUI_Factories.cpp', [
+        (re.compile(r'(    append_menu_item_align_distribute\(&m_object_menu\);\n)(?!    // APslicer)'),
+         r'\1    // APslicer : orienter, ranger, tout sélectionner\n' + commun.replace('MENU', '&m_object_menu')),
+        (re.compile(r'(            index\+\+;\n        \}\n)(        append_menu_item_center\(menu\);\n)'),
+         r'\1        append_menu_items_copy_paste(menu); // APslicer\n        append_menu_item_clone(menu);\n        menu->AppendSeparator();\n\2'),
+        (re.compile(r'(        append_menu_items_convert_unit\(transform_menu\);\n        append_menu_item_align_distribute\(menu\);\n)(?!        // APslicer)'),
+         r'\1' + re.sub(r'(?m)^', '    ', r'    // APslicer : orienter, ranger, tout sélectionner' + '\n' + commun.replace('MENU', 'menu').replace(r'\n', '\n')).rstrip(' ')),
+    ])

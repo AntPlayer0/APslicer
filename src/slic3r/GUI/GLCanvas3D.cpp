@@ -8665,7 +8665,15 @@ bool GLCanvas3D::_init_main_toolbar()
              {"paste", "aps_paste", L("Paste")},
              {"clone", "aps_clone", L("Clone")},
              {"undo", "aps_undo", L("Undo")},
-             {"redo", "aps_redo", L("Redo")}}) {
+             {"redo", "aps_redo", L("Redo")},
+             {"selectall", "aps_selectall", L("Select All")},
+             {"center", "aps_center", L("Center")},
+             {"drop", "aps_drop", L("Drop")},
+             {"mirrorx", "aps_mirrorx", L("Mirror along the X axis")},
+             {"mirrory", "aps_mirrory", L("Mirror along the Y axis")},
+             {"fill", "aps_fill", L("Fill bed with copies")},
+             {"fit", "aps_fit", L("Scale to build volume")},
+             {"fix", "aps_fix", L("Fix Model")}}) {
         item.name          = nom;
         item.icon_filename = std::string(icone) + (m_is_dark ? "_dark.svg" : ".svg");
         item.tooltip       = _u8L(bulle);
@@ -8682,11 +8690,20 @@ bool GLCanvas3D::_init_main_toolbar()
             else if (n == "clone") wxPostEvent(m_canvas, SimpleEvent(EVT_GLTOOLBAR_CLONE));
             else if (Plater* p = wxGetApp().plater()) {
                 if (n == "undo") p->undo();
-                else p->redo();
+                else if (n == "redo") p->redo();
+                else if (n == "selectall") p->select_all();
+                else if (n == "center") p->center_selection();
+                else if (n == "drop") p->drop_selection();
+                else if (n == "mirrorx") p->mirror(X);
+                else if (n == "mirrory") p->mirror(Y);
+                // Après le clic : ces actions peuvent ouvrir une fenêtre
+                else if (n == "fill") m_canvas->CallAfter([p]() { p->fill_bed_with_copies(); });
+                else if (n == "fit") m_canvas->CallAfter([p]() { p->scale_selection_to_fit_print_volume(); });
+                else if (n == "fix") m_canvas->CallAfter([]() { wxGetApp().obj_list()->fix_through_cgal(); });
             }
         };
         item.visibility_callback  = GLToolbarItem::Default_Visibility_Callback;
-        item.enabling_callback    = [n]() -> bool {
+        item.enabling_callback    = [this, n]() -> bool {
             Plater* p = wxGetApp().plater();
             if (p == nullptr) return false;
             if (n == "delete" || n == "clone") return p->can_delete();
@@ -8694,7 +8711,14 @@ bool GLCanvas3D::_init_main_toolbar()
             if (n == "copy") return p->can_copy_to_clipboard();
             if (n == "paste") return p->can_paste_from_clipboard();
             if (n == "undo") return p->can_undo();
-            return p->can_redo();
+            if (n == "redo") return p->can_redo();
+            if (n == "selectall") return !p->model().objects.empty();
+            if (n == "center") return m_selection.can_center();
+            if (n == "drop") return !m_selection.is_empty() && !m_selection.is_wipe_tower() && m_selection.can_drop();
+            if (n == "mirrorx" || n == "mirrory") return p->can_mirror();
+            if (n == "fill") return p->can_increase_instances();
+            if (n == "fit") return p->can_scale_to_print_volume();
+            return p->can_fix_through_cgal();
         };
         if (!m_main_toolbar.add_item(item))
             return false;
@@ -11308,6 +11332,7 @@ void GLCanvas3D::_render_overlays()
     // BBS
     //_render_view_toolbar();
     _render_paint_toolbar();
+    aps_fleches_barre(); // APslicer
 
     // The options window of a pressed toolbar item (arrange). Placed here too: the GL half places it later in the frame.
     _place_main_toolbar();
@@ -11378,7 +11403,8 @@ size_t GLCanvas3D::_overlay_signature(const ImDrawData* draw_data) const
     for (size_t state_hash : { m_main_toolbar.get_state_hash(), m_separator_toolbar.get_state_hash(),
                                m_assemble_view_toolbar.get_state_hash(),
                                collapse_toolbar().get_state_hash(),
-                               m_gizmos.get_overlay_state_hash() })
+                               m_gizmos.get_overlay_state_hash(),
+                               size_t(get_main_toolbar_offset() + (1 << 20)) }) // APslicer : barre qui défile
         boost::hash_combine(hash, state_hash);
     return hash;
 }
@@ -11559,8 +11585,67 @@ float GLCanvas3D::get_top_toolbar_height() const
     return std::max({ m_main_toolbar.get_height(), m_gizmos.get_scaled_total_height(), m_assemble_view_toolbar.get_height() });
 }
 
+// APslicer : place libre pour la barre, largeur d'une flèche et défilement maximal (0 = tout tient)
+GLCanvas3D::ApsDefil GLCanvas3D::aps_defil() const
+{
+    ApsDefil    d;
+    const float repli = get_collapse_toolbar_width();
+    d.gauche = is_collapse_toolbar_on_left() ? repli : 0.f;
+    d.droite = get_canvas_size().get_width() - (is_collapse_toolbar_on_left() ? 0.f : repli);
+    const float barre = get_top_toolbar_width();
+    if (m_canvas_type == ECanvasType::CanvasView3D && m_main_toolbar.is_enabled() && barre > d.droite - d.gauche) {
+        d.fleche = 0.6f * get_top_toolbar_height();
+        d.maxi   = std::max(0.f, barre - (d.droite - d.gauche - 2.f * d.fleche));
+    }
+    return d;
+}
+
+// APslicer : une flèche discrète de chaque côté ; au bout de la barre, on repart de l'autre côté
+void GLCanvas3D::aps_fleches_barre()
+{
+    const ApsDefil d = aps_defil();
+    if (d.maxi <= 0.f) {
+        m_aps_defil = 0.f;
+        return;
+    }
+    m_aps_defil = std::clamp(m_aps_defil, 0.f, d.maxi);
+    const float  h    = get_top_toolbar_height();
+    const float  page = 0.8f * (d.droite - d.gauche - 2.f * d.fleche);
+    ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(0.f, 0.f));
+    ImGui::PushStyleVar(ImGuiStyleVar_WindowBorderSize, 0.f);
+    ImGui::PushStyleVar(ImGuiStyleVar_WindowRounding, 0.f);
+    ImGui::PushStyleVar(ImGuiStyleVar_WindowMinSize, ImVec2(1.f, 1.f));
+    for (const bool vers_droite : {false, true}) {
+        ImGui::SetNextWindowPos(ImVec2(vers_droite ? d.droite - d.fleche : d.gauche, 0.f), ImGuiCond_Always);
+        ImGui::SetNextWindowSize(ImVec2(d.fleche, h), ImGuiCond_Always);
+        ImGui::PushStyleColor(ImGuiCol_WindowBg, m_is_dark ? ImVec4(0.18f, 0.18f, 0.19f, 0.94f) : ImVec4(0.98f, 0.98f, 0.98f, 0.94f));
+        ImGui::Begin(vers_droite ? "##aps_barre_suite" : "##aps_barre_debut", nullptr,
+                     ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoSavedSettings | ImGuiWindowFlags_NoFocusOnAppearing);
+        if (ImGui::InvisibleButton("##fleche", ImVec2(d.fleche, h))) {
+            if (vers_droite)
+                m_aps_defil = m_aps_defil >= d.maxi - 1.f ? 0.f : std::min(m_aps_defil + page, d.maxi);
+            else
+                m_aps_defil = m_aps_defil <= 1.f ? d.maxi : std::max(m_aps_defil - page, 0.f);
+            set_as_dirty();
+            request_extra_frame();
+        }
+        const ImVec2 p     = ImGui::GetWindowPos();
+        const float  cx    = p.x + 0.5f * d.fleche, cy = p.y + 0.5f * h, t = 0.22f * d.fleche;
+        const float  sens  = vers_droite ? 1.f : -1.f;
+        const ImU32  trait = ImGui::IsItemHovered() ? IM_COL32(int(::aptheme::rf() * 255), int(::aptheme::gf() * 255), int(::aptheme::bf() * 255), 255) : (m_is_dark ? IM_COL32(220, 220, 220, 200) : IM_COL32(60, 66, 70, 200));
+        const ImVec2 pts[3] = {ImVec2(cx - sens * 0.5f * t, cy - t), ImVec2(cx + sens * 0.5f * t, cy), ImVec2(cx - sens * 0.5f * t, cy + t)};
+        ImGui::GetWindowDrawList()->AddPolyline(pts, 3, trait, 0, std::max(1.5f, 0.09f * d.fleche));
+        ImGui::End();
+        ImGui::PopStyleColor();
+    }
+    ImGui::PopStyleVar(4);
+}
+
 int GLCanvas3D::get_main_toolbar_offset() const
 {
+    // APslicer : barre qui défile
+    if (const ApsDefil d = aps_defil(); d.maxi > 0.f)
+        return int(d.gauche + d.fleche - std::clamp(m_aps_defil, 0.f, d.maxi));
     const float cnv_width              = get_canvas_size().get_width();
     const float collapse_toolbar_width = get_collapse_toolbar_width() * 2;
     const float toolbar_total_width    = get_top_toolbar_width() + collapse_toolbar_width;

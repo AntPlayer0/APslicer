@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 14:42+0100\n"
+"POT-Creation-Date: 2026-12-25 20:52+0100\n"
 "PO-Revision-Date: 2026-07-02 14:13+0300\n"
 "Last-Translator: Gintaras Kučinskas <sharanchius@gmail.com>\n"
 "Language-Team: \n"
@@ -3407,6 +3407,16 @@ msgstr "Rodyti etiketes"
 msgid "Instances"
 msgstr "Kopijos"
 
+# AI Translated
+msgid "Auto orient"
+msgstr "Automatiškai orientuoti"
+
+msgid "Arrange"
+msgstr "Išdėstyti"
+
+msgid "Select All"
+msgstr "Pasirinkti viską"
+
 msgid "Auto orientation"
 msgstr "Automatinė padėtis"
 
@@ -3441,9 +3451,6 @@ msgstr "Išskaidyti spalvą"
 msgid "Delete this filament"
 msgstr "Ištrinti šią giją"
 
-msgid "Select All"
-msgstr "Pasirinkti viską"
-
 msgid "Select all objects on the current plate"
 msgstr "Pasirinkti visus objektus dabartinėje plokštėje"
 
@@ -3458,9 +3465,6 @@ msgstr "Ištrinti visus"
 
 msgid "Delete all objects on the current plate"
 msgstr "Ištrinti visus objektus dabartinėje plokštėje"
-
-msgid "Arrange"
-msgstr "Išdėstyti"
 
 msgid "Arrange current plate"
 msgstr "Išdėstyti dabartinės plokštės objektus"
@@ -8648,6 +8652,12 @@ msgstr "Paruošimas"
 
 msgid "Preview"
 msgstr "Peržiūra"
+
+# AI Translated
+#. TRN Short name of the tab with the print settings (quality, supports, speed...). Noun, one word if possible.
+msgctxt "Main tab"
+msgid "Printing"
+msgstr "Spausdinimas"
 
 msgid "Printers"
 msgstr "Spausdintuvai"
@@ -41791,10 +41801,6 @@ msgid "Separator"
 msgstr "Skirtukas"
 
 # AI Translated
-msgid "Auto orient"
-msgstr "Automatiškai orientuoti"
-
-# AI Translated
 msgid "Group name"
 msgstr "Grupės pavadinimas"
 
@@ -44247,7 +44253,8 @@ msgstr ""
 "Ar žinojote, kad daug dalių turintį modelį galite padalyti į atskirus, spausdinimui paruoštus pagrindus? Tai supaprastins visų dalių sekimo procesą."
 
 # AI Translated
-#: resources/data/hints.ini: [hint:Speed up your print with Adaptive Layer Height]
+#: resources/data/hints.ini: [hint:Speed up your print with Adaptive Layer
+#: Height]
 msgid ""
 "Speed up your print with Adaptive Layer Height\n"
 "Did you know that you can print a model even faster by using the Adaptive Layer Height option? Check it out!"
@@ -44319,7 +44326,8 @@ msgstr ""
 "Tvirtumo didinimas\n"
 "Ar žinojote, kad modelio tvirtumui padidinti galite naudoti daugiau sienelės kontūrų ir didesnį reto užpildo tankį?"
 
-#: resources/data/hints.ini: [hint:When do you need to print with the printer door opened]
+#: resources/data/hints.ini: [hint:When do you need to print with the printer
+#: door opened]
 msgid ""
 "When do you need to print with the printer door opened?\n"
 "Did you know that opening the printer door can reduce the probability of extruder/hotend clogging when printing lower temperature filament with a higher enclosure temperature? There is more info about this in the Wiki."

@@ -1295,6 +1295,11 @@ public:
     void select_plate();
     //BBS: GUI refactor: GLToolbar&&gizmo
     int get_main_toolbar_offset() const;
+    // APslicer : barre d outils plus large que la vue = flèches de défilement
+    float m_aps_defil{0.f};
+    struct ApsDefil { float gauche{0.f}, droite{0.f}, fleche{0.f}, maxi{0.f}; };
+    ApsDefil aps_defil() const;
+    void     aps_fleches_barre();
     // ORCA the top toolbar row: main toolbar, separator, gizmo bar and assemble view toolbar (not the collapse toolbar)
     float get_top_toolbar_width() const;
     float get_top_toolbar_height() const;

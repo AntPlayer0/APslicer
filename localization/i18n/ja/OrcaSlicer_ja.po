@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 14:42+0100\n"
+"POT-Creation-Date: 2026-12-25 20:52+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -3563,6 +3563,16 @@ msgstr "ラベルを表示"
 msgid "Instances"
 msgstr "インスタンス"
 
+# AI Translated
+msgid "Auto orient"
+msgstr "自動向き調整"
+
+msgid "Arrange"
+msgstr "レイアウト"
+
+msgid "Select All"
+msgstr "全てを選択"
+
 msgid "Auto orientation"
 msgstr "自動向き調整"
 
@@ -3597,9 +3607,6 @@ msgstr "色を分解"
 msgid "Delete this filament"
 msgstr "このフィラメントを削除"
 
-msgid "Select All"
-msgstr "全てを選択"
-
 msgid "Select all objects on the current plate"
 msgstr "現在のプレート上のすべてのオブジェクトを選択"
 
@@ -3614,9 +3621,6 @@ msgstr "全てを削除"
 
 msgid "Delete all objects on the current plate"
 msgstr "現在のプレート上の全てのオブジェクトを削除"
-
-msgid "Arrange"
-msgstr "レイアウト"
 
 msgid "Arrange current plate"
 msgstr "現在のプレートをレイアウト"
@@ -8850,6 +8854,12 @@ msgstr "準備"
 
 msgid "Preview"
 msgstr "プレビュー"
+
+# AI Translated
+#. TRN Short name of the tab with the print settings (quality, supports, speed...). Noun, one word if possible.
+msgctxt "Main tab"
+msgid "Printing"
+msgstr "印刷"
 
 # AI Translated
 msgid "Printers"
@@ -43160,10 +43170,6 @@ msgid "Separator"
 msgstr "区切り"
 
 # AI Translated
-msgid "Auto orient"
-msgstr "自動向き調整"
-
-# AI Translated
 msgid "Group name"
 msgstr "グループ名"
 
@@ -45499,7 +45505,8 @@ msgstr ""
 "一つのモデルを分割し、複数のプレートで造形することもできます。"
 
 # AI Translated
-#: resources/data/hints.ini: [hint:Speed up your print with Adaptive Layer Height]
+#: resources/data/hints.ini: [hint:Speed up your print with Adaptive Layer
+#: Height]
 msgid ""
 "Speed up your print with Adaptive Layer Height\n"
 "Did you know that you can print a model even faster by using the Adaptive Layer Height option? Check it out!"
@@ -45571,7 +45578,8 @@ msgstr ""
 "強度の向上\n"
 "壁面層数やスパース インフィル密度を増やして造形強度を向上できます。"
 
-#: resources/data/hints.ini: [hint:When do you need to print with the printer door opened]
+#: resources/data/hints.ini: [hint:When do you need to print with the printer
+#: door opened]
 msgid ""
 "When do you need to print with the printer door opened?\n"
 "Did you know that opening the printer door can reduce the probability of extruder/hotend clogging when printing lower temperature filament with a higher enclosure temperature? There is more info about this in the Wiki."

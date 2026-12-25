@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 14:42+0100\n"
+"POT-Creation-Date: 2026-12-25 20:52+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Jakub Hencl\n"
 "Language-Team: \n"
@@ -3444,6 +3444,16 @@ msgstr "Zobrazit popisky"
 msgid "Instances"
 msgstr "Instance"
 
+# AI Translated
+msgid "Auto orient"
+msgstr "Automaticky orientovat"
+
+msgid "Arrange"
+msgstr "Rozložit"
+
+msgid "Select All"
+msgstr "Vybrat vše"
+
 msgid "Auto orientation"
 msgstr "Automatická orientace"
 
@@ -3478,9 +3488,6 @@ msgstr "Rozložit barvu"
 msgid "Delete this filament"
 msgstr "Smazat tento filament"
 
-msgid "Select All"
-msgstr "Vybrat vše"
-
 msgid "Select all objects on the current plate"
 msgstr "Vybrat všechny objekty na aktuální desce"
 
@@ -3495,9 +3502,6 @@ msgstr "Smazat vše"
 
 msgid "Delete all objects on the current plate"
 msgstr "Smazat všechny objekty na aktuální desce"
-
-msgid "Arrange"
-msgstr "Rozložit"
 
 msgid "Arrange current plate"
 msgstr "Rozložit aktuální desku"
@@ -8699,6 +8703,12 @@ msgstr "Připravit"
 
 msgid "Preview"
 msgstr "Náhled"
+
+# AI Translated
+#. TRN Short name of the tab with the print settings (quality, supports, speed...). Noun, one word if possible.
+msgctxt "Main tab"
+msgid "Printing"
+msgstr "Tisk"
 
 # AI Translated
 msgid "Printers"
@@ -42224,10 +42234,6 @@ msgid "Separator"
 msgstr "Oddělovač"
 
 # AI Translated
-msgid "Auto orient"
-msgstr "Automaticky orientovat"
-
-# AI Translated
 msgid "Group name"
 msgstr "Název skupiny"
 
@@ -44677,7 +44683,8 @@ msgstr ""
 "Rozdělte své tisky na desky\n"
 "Věděli jste, že můžete rozdělit model s mnoha částmi na jednotlivé desky připravené k tisku? To zjednoduší sledování všech částí."
 
-#: resources/data/hints.ini: [hint:Speed up your print with Adaptive Layer Height]
+#: resources/data/hints.ini: [hint:Speed up your print with Adaptive Layer
+#: Height]
 msgid ""
 "Speed up your print with Adaptive Layer Height\n"
 "Did you know that you can print a model even faster by using the Adaptive Layer Height option? Check it out!"
@@ -44750,7 +44757,8 @@ msgstr ""
 "Věděli jste, že pro zvýšení pevnosti modelu můžete použít více smyček stěn a vyšší hustotu řídké výplně?"
 
 # AI Translated
-#: resources/data/hints.ini: [hint:When do you need to print with the printer door opened]
+#: resources/data/hints.ini: [hint:When do you need to print with the printer
+#: door opened]
 msgid ""
 "When do you need to print with the printer door opened?\n"
 "Did you know that opening the printer door can reduce the probability of extruder/hotend clogging when printing lower temperature filament with a higher enclosure temperature? There is more info about this in the Wiki."

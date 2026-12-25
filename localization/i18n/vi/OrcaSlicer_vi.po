@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 14:42+0100\n"
+"POT-Creation-Date: 2026-12-25 20:52+0100\n"
 "PO-Revision-Date: 2025-10-02 17:43+0700\n"
 "Last-Translator: \n"
 "Language-Team: hainguyen.ts13@gmail.com\n"
@@ -3537,6 +3537,16 @@ msgstr "Hiện nhãn"
 msgid "Instances"
 msgstr "Các instance"
 
+# AI Translated
+msgid "Auto orient"
+msgstr "Tự động định hướng"
+
+msgid "Arrange"
+msgstr "Sắp xếp"
+
+msgid "Select All"
+msgstr "Chọn tất cả"
+
 msgid "Auto orientation"
 msgstr "Tự động định hướng"
 
@@ -3574,9 +3584,6 @@ msgstr "Phân tách màu"
 msgid "Delete this filament"
 msgstr "Xóa filament này"
 
-msgid "Select All"
-msgstr "Chọn tất cả"
-
 msgid "Select all objects on the current plate"
 msgstr "chọn tất cả vật thể trên plate hiện tại"
 
@@ -3593,9 +3600,6 @@ msgstr "Xóa tất cả"
 
 msgid "Delete all objects on the current plate"
 msgstr "xóa tất cả vật thể trên plate hiện tại"
-
-msgid "Arrange"
-msgstr "Sắp xếp"
 
 msgid "Arrange current plate"
 msgstr "sắp xếp plate hiện tại"
@@ -8930,6 +8934,12 @@ msgstr "Chuẩn bị"
 
 msgid "Preview"
 msgstr "Xem trước"
+
+# AI Translated
+#. TRN Short name of the tab with the print settings (quality, supports, speed...). Noun, one word if possible.
+msgctxt "Main tab"
+msgid "Printing"
+msgstr "In"
 
 # AI Translated
 msgid "Printers"
@@ -42766,10 +42776,6 @@ msgid "Separator"
 msgstr "Dấu phân cách"
 
 # AI Translated
-msgid "Auto orient"
-msgstr "Tự động định hướng"
-
-# AI Translated
 msgid "Group name"
 msgstr "Tên nhóm"
 
@@ -45089,7 +45095,8 @@ msgstr ""
 "Chia bản in thành các bản\n"
 "Bạn có biết rằng bạn có thể chia model có nhiều phần thành các bản riêng lẻ sẵn sàng in không? Điều này sẽ đơn giản hóa quy trình theo dõi tất cả các phần."
 
-#: resources/data/hints.ini: [hint:Speed up your print with Adaptive Layer Height]
+#: resources/data/hints.ini: [hint:Speed up your print with Adaptive Layer
+#: Height]
 msgid ""
 "Speed up your print with Adaptive Layer Height\n"
 "Did you know that you can print a model even faster by using the Adaptive Layer Height option? Check it out!"
@@ -45161,7 +45168,8 @@ msgstr ""
 "Cải thiện độ bền\n"
 "Bạn có biết rằng bạn có thể sử dụng nhiều vòng thành hơn và mật độ infill thưa cao hơn để cải thiện độ bền của model không?"
 
-#: resources/data/hints.ini: [hint:When do you need to print with the printer door opened]
+#: resources/data/hints.ini: [hint:When do you need to print with the printer
+#: door opened]
 msgid ""
 "When do you need to print with the printer door opened?\n"
 "Did you know that opening the printer door can reduce the probability of extruder/hotend clogging when printing lower temperature filament with a higher enclosure temperature? There is more info about this in the Wiki."
