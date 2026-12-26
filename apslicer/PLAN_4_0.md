@@ -160,6 +160,14 @@ Mis à jour le 26/12/2026 à 15 h. ✅ fait et vu à l'écran · 🟡 codé, pas
 - Messages et groupes façon WhatsApp (pas de serveurs façon Discord).
 - Modifier un message : libre tant que personne n'a répondu ; après une réponse, encore 1 minute. Suppression possible.
 - Bloquer, signaler, refuser les invitations de groupe, masquer des contenus. Modération des insultes par défaut.
+- Ajouts du 26/12, 16 h 40 :
+  - Versions : après la 3.3.10, on passe à la 3.4.0 puis 3.4.1… (tests de la communauté compris ; plusieurs comptes d'essai)
+  - Compte : pseudo au choix, modifiable ; suppression du compte dans les Paramètres (données effacées), export de ses données
+  - Amis : on entre l'identifiant de la personne, elle reçoit une demande et accepte. Personne n'est ajouté à un groupe sans son accord
+  - Groupes : administrateur, modérateurs désignés, expulser, bannir, réglages de sécurité du groupe
+  - Sujet : impression 3D et ce qui s'y rapporte. Hors-sujet : rappel poli, pas de blocage dur ; orienter vers le Discord d'Antho
+  - Contenu sexuel ou pornographique : interdit, contrôlé, signalable. Liens partagés autorisés mais vérifiés
+  - Taille maximale des fichiers : à fixer selon la place du serveur du beau-père
 - Sécurité : aucune arnaque ; fichiers analysés, liens signalés, limites d'envoi, sauvegardes, données minimales, règles
   pour les mineurs et RGPD à prévoir avant l'ouverture.
 
