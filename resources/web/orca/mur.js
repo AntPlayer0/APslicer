@@ -23,7 +23,7 @@ var TM = (navigator.language || "").toLowerCase().indexOf("fr") === 0 ? {
   cameras: "\uD83D\uDCF7 Cam\u00e9ras", reglages: "\u2699 R\u00e9glages", creerPerso: "\u2726 Cr\u00e9er mon atelier personnalis\u00e9", ouvrirPerso: "\u2726 Mon atelier personnalis\u00e9",
   retourAtelier: "\u2190 Retour \u00e0 l'atelier", reglagesTitre: "Apparence de l'atelier", couleursEtat: "Couleur de chaque \u00e9tat",
   etats: { impression: "En impression", fini: "Termin\u00e9", libre: "Libre", pause: "En pause", horsligne: "Hors ligne", erreur: "Erreur" },
-  fond: "Fond du mur", fondDefaut: "Par d\u00e9faut", imageTitre: "Image d'une imprimante", imageTexte: "Si ton imprimante n'a pas d'image, ou pour mettre ta propre photo :",
+  fond: "Fond du mur", fondDefaut: "Par d\u00e9faut", imageTitre: "Image d'une imprimante", imageTexte: "Si votre imprimante n'a pas d'image, ou pour mettre votre propre photo :",
   importer: "Importer une image\u2026", retirerImage: "Remettre l'image d'origine", toutRemettre: "Tout remettre par d\u00e9faut", tropGros: "Image trop lourde pour \u00eatre gard\u00e9e"
 } : {
   mur: "Wall", surveillance: "Monitoring", perso: "Custom workshop", chercher: "Find a printer\u2026",

@@ -58,7 +58,7 @@ DropDown::DropDown(std::vector<Item> &items)
     , state_handler(this)
     , border_color(0xDBDBDB)
     , text_color(std::make_pair(0x909090, (int) StateColor::Disabled),
-        std::make_pair(0x363636, (int) StateColor::Normal))
+        std::make_pair(0x262E30, (int) StateColor::Normal)) // APslicer : bien lisible
     , selector_border_color(std::make_pair(::aptheme::hexl(0), (int) StateColor::Hovered),
         std::make_pair(*wxWHITE, (int) StateColor::Normal))
     , selector_background_color(std::make_pair(::aptheme::hexl(6), (int) StateColor::Checked), // ORCA updated background color for checked item
@@ -335,6 +335,8 @@ void DropDown::render(wxDC &dc)
         if (rcContent.GetBottom() > 0 && rcContent.y < size.y) {
             if (selected_item == hover_item)
                 dc.SetBrush(wxBrush(selector_background_color.colorForStates(states | StateColor::Checked)));
+            else
+                dc.SetBrush(wxBrush(StateColor::darkModeColorFor(wxColour("#E8E8E8")))); // APslicer : ligne survolée
             dc.SetPen(wxPen(selector_border_color.colorForStates(states)));
             rcContent.Deflate(4, 1);
             dc.DrawRectangle(rcContent);

@@ -497,7 +497,10 @@ void Button::render(wxDC& dc)
                 text = wxControl::Ellipsize(text, dc, wxELLIPSIZE_END, size.x - pt.x);
             pt.y += (rcContent.height - textSize.y) / 2;
         }
-        dc.SetTextForeground(text_color.colorForStates(states));
+        // APslicer : un texte blanc devient noir sur une couleur principale très claire
+        const wxColour couleur = text_color.colorForStates(states);
+        dc.SetTextForeground((states & StateColor::Enabled) && background_color.count() > 0 && background_color2.count() == 0 ?
+                                 ::aptheme::texte_lisible(couleur, background_color.colorForStates(states)) : couleur);
 #if 0
         dc.SetBrush(*wxLIGHT_GREY);
         dc.SetPen(wxPen(*wxLIGHT_GREY));

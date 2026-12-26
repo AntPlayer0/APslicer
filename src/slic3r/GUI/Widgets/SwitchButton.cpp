@@ -215,7 +215,7 @@ void SwitchButton::Rescale()
 				dc2.SetPen(wxPen(thumb_color.colorForStates(StateColor::Checked | StateColor::Enabled)));
                 dc2.DrawRoundedRectangle(wxRect({ i == 0 ? BS : (trackSize.x - aps_moitie[1] - BS), BS}, wxSize(aps_moitie[i], thumbSize.y)), thumbSize.y / 2.0);
 			}
-            memdc.SetTextForeground(text_color.colorForStates(state ^ StateColor::Checked));
+            memdc.SetTextForeground(::aptheme::texte_lisible(text_color.colorForStates(state ^ StateColor::Checked), i == 0 ? thumb_color.colorForStates(StateColor::Checked | StateColor::Enabled) : track_color.colorForStates(state)));
             auto text_y = BS + (thumbSize.y - textSize[0].y) / 2;
 #ifdef __APPLE__
             if (Slic3r::is_mac_version_15()) {
@@ -223,7 +223,7 @@ void SwitchButton::Rescale()
             }
 #endif
             memdc.DrawText(labels[0], {BS + (aps_moitie[0] - textSize[0].x) / 2, text_y});
-            memdc.SetTextForeground(text_color2.count() == 0 ? text_color.colorForStates(state) : text_color2.colorForStates(state));
+            memdc.SetTextForeground(::aptheme::texte_lisible(text_color2.count() == 0 ? text_color.colorForStates(state) : text_color2.colorForStates(state), i == 1 ? thumb_color.colorForStates(StateColor::Checked | StateColor::Enabled) : track_color.colorForStates(state)));
             auto text_y_1 = BS + (thumbSize.y - textSize[1].y) / 2;
 #ifdef __APPLE__
             if (Slic3r::is_mac_version_15()) {
@@ -618,7 +618,7 @@ void SwitchBoard::doRender(wxDC &dc)
 	}
 
     if (switch_left) {
-		dc.SetTextForeground(*wxWHITE);
+		dc.SetTextForeground(::aptheme::texte_lisible(*wxWHITE, ::aptheme::accent()));
     } else {
         dc.SetTextForeground(0x333333);
 	}
@@ -638,7 +638,7 @@ void SwitchBoard::doRender(wxDC &dc)
 
     auto right_txt_size = dc.GetTextExtent(rightLabel);
     if (switch_right) {
-        dc.SetTextForeground(*wxWHITE);
+        dc.SetTextForeground(::aptheme::texte_lisible(*wxWHITE, ::aptheme::accent()));
     } else {
         dc.SetTextForeground(0x333333);
     }

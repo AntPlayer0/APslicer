@@ -26,10 +26,12 @@
 #include <wx/panel.h>
 #include <wx/sizer.h>
 #include <boost/algorithm/string/replace.hpp>
+#include <boost/algorithm/string/predicate.hpp>
 #include <boost/log/trivial.hpp>
 #include <boost/format.hpp>
 #include <wx/utils.h>
 #include <wx/string.h>
+#include <wx/image.h>
 
 #include "GUI.hpp"
 #include "GUI_App.hpp"
@@ -453,6 +455,29 @@ wxBitmap create_menu_bitmap(const std::string& bmp_name)
 // win is used to get a correct em_unit value
 // It's important for bitmaps of dialogs.
 // if win == nullptr, em_unit value of MainFrame will be used
+// APslicer : une imprimante noire ne se voit pas sur un fond sombre ; son image est posée sur un carré clair
+static wxBitmap aps_image_visible(const wxBitmap& image)
+{
+    wxImage img = image.ConvertToImage();
+    if (!img.IsOk()) return image;
+    if (!img.HasAlpha()) img.InitAlpha();
+    const int      l = img.GetWidth(), h = img.GetHeight();
+    const double   r = std::max(2.0, std::min(l, h) * 0.12); // coins arrondis
+    unsigned char *rgb = img.GetData(), *alpha = img.GetAlpha();
+    for (int y = 0; y < h; ++y)
+        for (int x = 0; x < l; ++x) {
+            const int    i  = y * l + x;
+            const double dx = std::max({r - x - 0.5, x + 0.5 - (l - r), 0.0}), dy = std::max({r - y - 0.5, y + 0.5 - (h - r), 0.0});
+            const double a  = alpha[i] / 255.0;
+            const int    fond[3] = {0xE4, 0xE6, 0xEA};
+            for (int c = 0; c < 3; ++c) rgb[3 * i + c] = (unsigned char) (rgb[3 * i + c] * a + fond[c] * (1.0 - a) + 0.5);
+            alpha[i] = (unsigned char) (255.0 * std::clamp(r + 0.5 - std::sqrt(dx * dx + dy * dy), 0.0, 1.0) + 0.5);
+        }
+    wxBitmap resultat(img);
+    resultat.SetScaleFactor(image.GetScaleFactor());
+    return resultat;
+}
+
 wxBitmap create_scaled_bitmap(  const std::string& bmp_name_in,
                                 wxWindow *win/* = nullptr*/,
                                 const int px_cnt/* = 16*/,
@@ -504,6 +529,7 @@ wxBitmap create_scaled_bitmap(  const std::string& bmp_name_in,
     // ORCA MSW needs to set scale factor for bitmaps loaded from cache because they arent auto scaled by wxBitmapBundle like bitmaps
     bmp->SetScaleFactor(win ? win->GetDPIScaleFactor() : (wxWindow::FromDIP(100, nullptr) / 100.0));
 #endif
+    if (dark_mode && !grayscale && boost::ends_with(bmp_name, "_cover")) return aps_image_visible(*bmp); // APslicer
     return *bmp;
 }
 

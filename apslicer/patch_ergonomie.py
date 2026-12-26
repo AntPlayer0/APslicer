@@ -35,17 +35,17 @@ FR = {
     "+ Create": "+ Créer",
     "My printers": "Mes imprimantes",
     "Start and end G-code": "G-code de démarrage et de fin",
-    "The commands sent before and after each print. If you changed them on your printer, or if the print does not start, choose the universal start: it works on every firmware, without macros.": "Les commandes envoyées avant et après chaque impression. Si tu les as changées sur ton imprimante, ou si l'impression ne démarre pas, choisis le démarrage universel : il marche sur tous les firmwares, sans macro.",
+    "The commands sent before and after each print. If you changed them on your printer, or if the print does not start, choose the universal start: it works on every firmware, without macros.": "Les commandes envoyées avant et après chaque impression. Si vous les avez changées sur votre imprimante, ou si l'impression ne démarre pas, choisissez le démarrage universel : il marche sur tous les firmwares, sans macro.",
     "Universal start and end (no macro needed)": "Démarrage et fin universels (sans macro)",
     "My own: I will paste them in Printer settings > Machine G-code": "Les miens : je les colle dans Réglages imprimante > G-code machine",
     "Universal start and end G-code (no macro needed).": "G-code de démarrage et de fin universels (sans macro).",
     "Universal start and end G-code": "G-code de démarrage et de fin universels",
-    "Paste your own start and end G-code in Printer settings > Machine G-code.": "Colle ton G-code de démarrage et de fin dans Réglages imprimante > G-code machine.",
+    "Paste your own start and end G-code in Printer settings > Machine G-code.": "Collez votre G-code de démarrage et de fin dans Réglages imprimante > G-code machine.",
     "Own start and end G-code (to paste in Printer settings)": "G-code de démarrage et de fin personnels (à coller dans les réglages de l'imprimante)",
-    "Delete the printer \"%1%\" from your list?": "Enlever l'imprimante « %1% » de ta liste ?",
+    "Delete the printer \"%1%\" from your list?": "Enlever l'imprimante « %1% » de votre liste ?",
     "Choose what this button does: print, send or export": "Choisir ce que fait ce bouton : imprimer, envoyer ou exporter",
     "Choose what to slice: this plate or all plates": "Choisir quoi découper : cette plaque ou toutes les plaques",
-    "Create a custom printer (your own settings)": "Créer une imprimante personnalisée (tes propres réglages)",
+    "Create a custom printer (your own settings)": "Créer une imprimante personnalisée (vos propres réglages)",
     "Right side": "À droite",
     "Left side": "À gauche",
     "Side of the plater where the printer, filament and print settings panel is shown.": "Côté du plateau où s'affiche le panneau des réglages d'imprimante, de filament et d'impression.",
@@ -54,7 +54,7 @@ FR = {
     "Add other filaments (brands and types)": "Ajouter d'autres filaments (marques et types)",
     "Follow APslicer and its creator AntPlayer:": "Suivre APslicer et son créateur AntPlayer :",
     "Model downloaded": "Modèle téléchargé",
-    "\"%1%\" is ready. What do you want to do?": "« %1% » est prêt. Que veux-tu faire ?",
+    "\"%1%\" is ready. What do you want to do?": "« %1% » est prêt. Que voulez-vous faire ?",
     "Open in APslicer": "Ouvrir dans APslicer",
     "Save on my PC": "Enregistrer sur mon PC",
     "Both": "Les deux",
@@ -65,16 +65,16 @@ FR = {
     "Could not save the file: %1%": "Impossible d'enregistrer le fichier : %1%",
     "More options": "Plus d'options",
     "Background around the plate": "Fond autour du plateau",
-    "Colour of the 3D view around the plate. Leave empty to follow the background colour.": "Couleur de la vue 3D autour du plateau. Laisse vide pour suivre la couleur de fond.",
+    "Colour of the 3D view around the plate. Leave empty to follow the background colour.": "Couleur de la vue 3D autour du plateau. Laissez vide pour suivre la couleur de fond.",
     "Add or remove printers": "Ajouter ou enlever des imprimantes",
-    "This is your only printer. Add the new one first, then you can delete this one.": "C'est ta seule imprimante. Ajoute d'abord la nouvelle, ensuite tu pourras supprimer celle-ci.",
-    "Delete the printer \"%1%\" from your list?\nYou can add it back at any time with the \"+ Add\" button.": "Supprimer l'imprimante « %1% » de ta liste ?\nTu pourras la remettre quand tu veux avec le bouton « + Ajouter ».",
+    "This is your only printer. Add the new one first, then you can delete this one.": "C'est votre seule imprimante. Ajoutez d'abord la nouvelle, ensuite vous pourrez supprimer celle-ci.",
+    "Delete the printer \"%1%\" from your list?\nYou can add it back at any time with the \"+ Add\" button.": "Supprimer l'imprimante « %1% » de votre liste ?\nTu pourras la remettre quand tu veux avec le bouton « + Ajouter ».",
     "APslicer is based on %1%, a free and open-source slicer. Thanks to its authors and contributors.": "APslicer est basé sur %1%, un slicer libre et gratuit. Merci à ses auteurs et contributeurs.",
     "Delete this printer": "Supprimer cette imprimante",
-    "In the Prepare tab, click the Wi-Fi icon next to your printer.": "Dans l'onglet Préparer, clique sur l'icône Wi-Fi à côté de ton imprimante.",
-    "Enter the printer's IP address: Wi-Fi, cable (RJ45), or both. APslicer uses whichever answers.": "Entre l'adresse IP de l'imprimante : Wi-Fi, câble (RJ45), ou les deux. APslicer utilise celle qui répond.",
+    "In the Prepare tab, click the Wi-Fi icon next to your printer.": "Dans l'onglet Préparer, cliquez sur l'icône Wi-Fi à côté de votre imprimante.",
+    "Enter the printer's IP address: Wi-Fi, cable (RJ45), or both. APslicer uses whichever answers.": "Entrez l'adresse IP de l'imprimante : Wi-Fi, câble (RJ45), ou les deux. APslicer utilise celle qui répond.",
     "The IP address is shown on the printer's screen, in its network or Wi-Fi settings.": "L'adresse IP s'affiche sur l'écran de l'imprimante, dans ses réglages réseau ou Wi-Fi.",
-    "Click OK: this Device tab then shows your printer.": "Clique sur OK : cet onglet Appareil affiche alors ton imprimante.",
+    "Click OK: this Device tab then shows your printer.": "Cliquez sur OK : cet onglet Appareil affiche alors votre imprimante.",
 }
 
 
@@ -3055,3 +3055,63 @@ void PartPlateList::aps_ranger_icones()
     patch('src/slic3r/CMakeLists.txt', [
         (re.compile(r'\A(?![\s\S]*APslicerColonne)([\s\S]*?)' + re.escape('    GUI/ToolbarCustomizeDialog.cpp\n')),
          lambda m: m.group(1) + '    GUI/APslicerColonne.cpp\n    GUI/ToolbarCustomizeDialog.cpp\n')])
+
+    # Visibilité, quelle que soit la couleur choisie : cases, listes déroulantes, textes posés sur la couleur principale
+    patch('src/slic3r/GUI/BitmapCache.cpp', [
+        (re.compile(r'\A(?![\s\S]*cadre d une case cochée)([\s\S]*?)' + re.escape('    replaces["\\"#00FF00\\""] = "\\"#52c7b8\\"";\n')),
+         lambda m: m.group(1) + '    replaces["\\"#00FF00\\""] = "\\"#52c7b8\\"";\n    if (bitmap_name.find("check_") != std::string::npos) { // APslicer : cadre d une case cochée (visible sur une ligne choisie) et coche lisible\n        const wxColour fond(dark_mode ? ::aptheme::shade(1) : ::aptheme::shade(0));\n        replaces["#E8590D"]     = dark_mode ? ::aptheme::accent_sur_sombre(4.5) : std::string(::aptheme::shade(0));\n        replaces["stroke:#fff"] = "stroke:" + std::string(::aptheme::texte_lisible(*wxWHITE, fond).GetAsString(wxC2S_HTML_SYNTAX).ToUTF8());\n    }\n'),
+        (re.compile(r'\A(?![\s\S]*cases visibles sur du noir)([\s\S]*?)' + re.escape('        replaces["#DBDBDB"] = "#4A4A51"; // ORCA border color\n')),
+         lambda m: m.group(1) + '        replaces["#DBDBDB"] = "#4A4A51"; // ORCA border color\n        if ((bitmap_name.find("check_") != std::string::npos || bitmap_name.find("radio_") != std::string::npos) && bitmap_name.find("disabled") == std::string::npos) replaces["#DBDBDB"] = "#94949C"; // APslicer : cases visibles sur du noir\n'),
+    ])
+    patch('src/slic3r/GUI/Widgets/DropDown.cpp', [
+        ('std::make_pair(0x363636, (int) StateColor::Normal))\n    , selector_border_color', 'std::make_pair(0x262E30, (int) StateColor::Normal)) // APslicer : bien lisible\n    , selector_border_color'),
+        ('                dc.SetBrush(wxBrush(selector_background_color.colorForStates(states | StateColor::Checked)));\n            dc.SetPen(wxPen(selector_border_color',
+         '                dc.SetBrush(wxBrush(selector_background_color.colorForStates(states | StateColor::Checked)));\n            else\n                dc.SetBrush(wxBrush(StateColor::darkModeColorFor(wxColour("#E8E8E8")))); // APslicer : ligne survolée\n            dc.SetPen(wxPen(selector_border_color'),
+    ])
+    patch('src/slic3r/GUI/Widgets/Button.cpp', [
+        ('        dc.SetTextForeground(text_color.colorForStates(states));\n#if 0',
+         '        // APslicer : un texte blanc devient noir sur une couleur principale très claire\n        const wxColour couleur = text_color.colorForStates(states);\n        dc.SetTextForeground((states & StateColor::Enabled) && background_color.count() > 0 && background_color2.count() == 0 ?\n                                 ::aptheme::texte_lisible(couleur, background_color.colorForStates(states)) : couleur);\n#if 0')])
+    patch('src/slic3r/GUI/Widgets/SwitchButton.cpp', [
+        ('dc.SetTextForeground(*wxWHITE);', 'dc.SetTextForeground(::aptheme::texte_lisible(*wxWHITE, ::aptheme::accent()));'),
+        ('            memdc.SetTextForeground(text_color.colorForStates(state ^ StateColor::Checked));', '            memdc.SetTextForeground(::aptheme::texte_lisible(text_color.colorForStates(state ^ StateColor::Checked), i == 0 ? thumb_color.colorForStates(StateColor::Checked | StateColor::Enabled) : track_color.colorForStates(state)));'),
+        ('            memdc.SetTextForeground(text_color2.count() == 0 ? text_color.colorForStates(state) : text_color2.colorForStates(state));',
+         '            memdc.SetTextForeground(::aptheme::texte_lisible(text_color2.count() == 0 ? text_color.colorForStates(state) : text_color2.colorForStates(state), i == 1 ? thumb_color.colorForStates(StateColor::Checked | StateColor::Enabled) : track_color.colorForStates(state)));')])
+    patch('src/slic3r/GUI/Field.cpp', [
+        ('dc2.SetFont(wxFont(11, wxFONTFAMILY_DEFAULT, wxFONTSTYLE_NORMAL, wxFONTWEIGHT_NORMAL));', 'dc2.SetFont(btn->GetFont()); // APslicer : même police que les autres champs')])
+    patch('src/slic3r/GUI/ImGuiWrapper.cpp', [
+        ('ImGuiCol_Border, ImVec4(0.f / 255.f, 150.f / 255.f, 136.f / 255.f, 1.f)', 'ImGuiCol_Border, ImVec4(::aptheme::rf(), ::aptheme::gf(), ::aptheme::bf(), 1.f)'),
+        ('decode_color_to_float_array("#008172")', 'decode_color_to_float_array(::aptheme::accent_cstr())')])
+    patch('src/slic3r/GUI/wxExtensions.cpp', [
+        (re.compile(r'\A(?![\s\S]*aps_image_visible)([\s\S]*?)' + re.escape('wxBitmap create_scaled_bitmap(  const std::string& bmp_name_in,')),
+         lambda m: m.group(1) + r"""// APslicer : une imprimante noire ne se voit pas sur un fond sombre ; son image est posée sur un carré clair
+static wxBitmap aps_image_visible(const wxBitmap& image)
+{
+    wxImage img = image.ConvertToImage();
+    if (!img.IsOk()) return image;
+    if (!img.HasAlpha()) img.InitAlpha();
+    const int      l = img.GetWidth(), h = img.GetHeight();
+    const double   r = std::max(2.0, std::min(l, h) * 0.12); // coins arrondis
+    unsigned char *rgb = img.GetData(), *alpha = img.GetAlpha();
+    for (int y = 0; y < h; ++y)
+        for (int x = 0; x < l; ++x) {
+            const int    i  = y * l + x;
+            const double dx = std::max({r - x - 0.5, x + 0.5 - (l - r), 0.0}), dy = std::max({r - y - 0.5, y + 0.5 - (h - r), 0.0});
+            const double a  = alpha[i] / 255.0;
+            const int    fond[3] = {0xE4, 0xE6, 0xEA};
+            for (int c = 0; c < 3; ++c) rgb[3 * i + c] = (unsigned char) (rgb[3 * i + c] * a + fond[c] * (1.0 - a) + 0.5);
+            alpha[i] = (unsigned char) (255.0 * std::clamp(r + 0.5 - std::sqrt(dx * dx + dy * dy), 0.0, 1.0) + 0.5);
+        }
+    wxBitmap resultat(img);
+    resultat.SetScaleFactor(image.GetScaleFactor());
+    return resultat;
+}
+
+wxBitmap create_scaled_bitmap(  const std::string& bmp_name_in,"""),
+        (re.compile(r'\A(?![\s\S]*return aps_image_visible)([\s\S]*?bmp->SetScaleFactor\(win \? win->GetDPIScaleFactor\(\) : \(wxWindow::FromDIP\(100, nullptr\) / 100\.0\)\);\n#endif\n)'),
+         r'\1    if (dark_mode && !grayscale && boost::ends_with(bmp_name, "_cover")) return aps_image_visible(*bmp); // APslicer\n'),
+        (re.compile(r'(#include <boost/algorithm/string/replace\.hpp>\n)(?!#include <boost/algorithm/string/predicate)'), r'\1#include <boost/algorithm/string/predicate.hpp>\n'),
+        (re.compile(r'(#include <wx/string\.h>\n)(?!#include <wx/image)'), r'\1#include <wx/image.h>\n'),
+    ])
+    patch('src/slic3r/GUI/Plater.cpp', [
+        (re.compile(r'\A(?![\s\S]*image de l imprimante suit le thème)([\s\S]*?void Sidebar::sys_color_changed\(\)[\s\S]*?)' + re.escape('    p->image_printer->SetSize(FromDIP(PRINTER_THUMBNAIL_SIZE));\n')),
+         lambda m: m.group(1) + '    update_printer_thumbnail(); // APslicer : image de l imprimante suit le thème\n    p->image_printer->SetSize(FromDIP(PRINTER_THUMBNAIL_SIZE));\n')])

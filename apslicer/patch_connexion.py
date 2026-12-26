@@ -4,10 +4,10 @@ s'allumer peut mettre un moment à répondre."""
 import re
 
 FR = {
-    "A printer that has just been switched on can take up to a minute to answer: wait a little, then click Refresh.": "Une imprimante qui vient de s'allumer peut mettre jusqu'à une minute à répondre : attends un peu, puis clique sur Actualiser.",
+    "A printer that has just been switched on can take up to a minute to answer: wait a little, then click Refresh.": "Une imprimante qui vient de s'allumer peut mettre jusqu'à une minute à répondre : attendez un peu, puis cliquez sur Actualiser.",
     "Tip: a printer that has just been switched on can take up to a minute to answer. Wait a little and test again. The computer and the printer must be on the same network (box or router); one can be on a cable and the other on Wi-Fi.":
-        "Astuce : une imprimante qui vient de s'allumer peut mettre jusqu'à une minute à répondre. Attends un peu et teste encore. L'ordinateur et l'imprimante doivent être sur le même réseau (même box ou routeur) ; l'un peut être en câble et l'autre en Wi-Fi.",
-    "Enter the cable (RJ45) IP address first.": "Entre d'abord l'adresse IP câble (RJ45).",
+        "Astuce : une imprimante qui vient de s'allumer peut mettre jusqu'à une minute à répondre. Attendez un peu et testez encore. L'ordinateur et l'imprimante doivent être sur le même réseau (même box ou routeur) ; l'un peut être en câble et l'autre en Wi-Fi.",
+    "Enter the cable (RJ45) IP address first.": "Entrez d'abord l'adresse IP câble (RJ45).",
 }
 
 LIGNE2 = '''        m_optgroup->append_single_option_line(Option(def, "apslicer_host2"));

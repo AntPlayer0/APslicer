@@ -107,6 +107,21 @@ inline std::string accent_sur_sombre(double contraste = 3.2)
     }
     return "#FFFFFF";
 }
+// Écart de contraste entre deux couleurs (WCAG : 1 = identiques, 21 = noir sur blanc).
+inline double contraste(const wxColour& a, const wxColour& b)
+{
+    auto l = [](int v) { const double x = v / 255.0; return x <= 0.03928 ? x / 12.92 : std::pow((x + 0.055) / 1.055, 2.4); };
+    auto lum = [&l](const wxColour& c) { return 0.2126 * l(c.Red()) + 0.7152 * l(c.Green()) + 0.0722 * l(c.Blue()); };
+    const double x = lum(a), y = lum(b);
+    return (std::max(x, y) + 0.05) / (std::min(x, y) + 0.05);
+}
+// Texte illisible sur son fond (blanc sur jaune, par exemple) : noir ou blanc, celui qui se lit le mieux.
+inline wxColour texte_lisible(const wxColour& texte, const wxColour& fond)
+{
+    if (!texte.IsOk() || !fond.IsOk() || fond.Alpha() < 255 || contraste(texte, fond) >= 2.4) return texte;
+    const wxColour noir(0x26, 0x2E, 0x30), blanc(255, 255, 255);
+    return contraste(noir, fond) > contraste(blanc, fond) ? noir : blanc;
+}
 inline wxColour accent_texte(bool sombre) { return sombre ? wxColour(accent_sur_sombre(4.5)) : accent(); }
 
 // Mode sombre : les teintes claires de la couleur principale (fond d'un élément choisi, d'un champ actif…)

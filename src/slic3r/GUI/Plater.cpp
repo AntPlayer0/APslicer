@@ -5768,6 +5768,7 @@ void Sidebar::sys_color_changed()
         p->big_bed_image_popup->sys_color_changed();
 
     p->btn_edit_printer->msw_rescale();
+    update_printer_thumbnail(); // APslicer : image de l imprimante suit le thème
     p->image_printer->SetSize(FromDIP(PRINTER_THUMBNAIL_SIZE));
     p->image_printer_bed->SetSize(FromDIP(PRINTER_THUMBNAIL_SIZE));
 

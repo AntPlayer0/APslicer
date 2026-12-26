@@ -38,7 +38,7 @@ inline std::vector<std::pair<std::string, wxString>> apslicer_palette(const std:
         return {{"#E6E8EB", _L("Light grey")}, {"#D9DDE3", _L("Grey")}, {"#DCE6F2", _L("Blue")}, {"#4A4F57", _L("Dark grey")}, {"#2A2D33", _L("Black")}};
     if (key == "apslicer_plate_color")
         return {{"#3A3A3A", _L("Grey")}, {"#1E1E1E", _L("Black")}, {"#C8C8C8", _L("Light grey")}, {"#2B3A55", _L("Blue")}, {"#3B2F2F", _L("Brown")}};
-    return {{::aptheme::accent_cstr(), _L("Orange")}, {"#7C3AED", _L("Purple")}, {"#2563EB", _L("Blue")}, {"#16A34A", _L("Green")},
+    return {{::aptheme::default_hex(), _L("Orange")}, {"#7C3AED", _L("Purple")}, {"#2563EB", _L("Blue")}, {"#16A34A", _L("Green")},
             {"#DC2626", _L("Red")},    {"#DB2777", _L("Pink")},   {"#0D9488", _L("Teal")}, {"#4B5563", _L("Grey")}};
 }
 
@@ -85,7 +85,7 @@ inline void apslicer_colour_picker(wxWindow* parent, wxBoxSizer* row, const std:
         for (Pastille& p : *pastilles) {
             const bool choisi = !v.empty() && wxColour(wxString::FromUTF8(v)) == p.col;
             p.btn->SetBorderWidth(parent->FromDIP(choisi ? 3 : 1));
-            p.btn->SetBorderColor(StateColor(std::make_pair(choisi ? wxColour("#1E1E1E") : wxColour("#BDBDBD"), (int) StateColor::Normal)));
+            p.btn->SetBorderColor(StateColor(std::make_pair(choisi ? wxColour("#262E30") : wxColour("#BDBDBD"), (int) StateColor::Normal)));
             p.btn->Refresh();
         }
     };

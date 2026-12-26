@@ -358,6 +358,11 @@ wxBitmap* BitmapCache::load_svg(const std::string &bitmap_name, unsigned target_
     replaces["\"#E8590C\""] = std::string("\"") + ::aptheme::shade(0) + "\"";
     replaces[":#E8590C"] = std::string(":") + ::aptheme::shade(0);
     replaces["\"#00FF00\""] = "\"#52c7b8\"";
+    if (bitmap_name.find("check_") != std::string::npos) { // APslicer : cadre d une case cochée (visible sur une ligne choisie) et coche lisible
+        const wxColour fond(dark_mode ? ::aptheme::shade(1) : ::aptheme::shade(0));
+        replaces["#E8590D"]     = dark_mode ? ::aptheme::accent_sur_sombre(4.5) : std::string(::aptheme::shade(0));
+        replaces["stroke:#fff"] = "stroke:" + std::string(::aptheme::texte_lisible(*wxWHITE, fond).GetAsString(wxC2S_HTML_SYNTAX).ToUTF8());
+    }
     if (dark_mode) {
         // APslicer : une case cochée garde un fond foncé ; les dessins fins doivent se voir
         const bool        aps_fond   = (bitmap_name.find("check") != std::string::npos || bitmap_name.find("toggle") != std::string::npos || bitmap_name.find("radio") != std::string::npos) && bitmap_name.find("_off") == std::string::npos;
@@ -374,6 +379,7 @@ wxBitmap* BitmapCache::load_svg(const std::string &bitmap_name, unsigned target_
         replaces[":#E8590C"] = std::string(":") + aps_sombre;
         replaces["\"#F1F1F1\""] = "\"#36363B\"";
         replaces["#DBDBDB"] = "#4A4A51"; // ORCA border color
+        if ((bitmap_name.find("check_") != std::string::npos || bitmap_name.find("radio_") != std::string::npos) && bitmap_name.find("disabled") == std::string::npos) replaces["#DBDBDB"] = "#94949C"; // APslicer : cases visibles sur du noir
         replaces["#F0F0F1"] = "#333337"; // ORCA disabled background color
         replaces["#262E30"] = "#EFEFF0"; // ORCA
     } else {
