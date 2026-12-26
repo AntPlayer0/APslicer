@@ -79,6 +79,29 @@ Mis à jour le 25/12/2026 à 23 h 20. ✅ fait et vu à l'écran · 🟡 codé, 
 - ❌ Cube de 20 mm : 15 min en général ; regarder les 1 % au-dessus de 37 min
 - ❌ 562 imprimantes sans source sûre : message affiché ; chercher une 2e source, une par une
 
+## Accessibilité (demandé le 26/12, à faire dans la 3.3.8, avant la communauté)
+- ❌ Paramètres > Accessibilité, appliqué tout de suite :
+  - mode dyslexie : police adaptée et libre (ex. OpenDyslexic, vérifier sa licence et les langues couvertes), lettres et lignes plus espacées ;
+  - texte plus grand (myopie), contraste renforcé ;
+  - daltonisme : couleurs adaptées aux trois formes courantes, partout où une couleur porte un sens (mur d'imprimantes,
+    aperçu, erreurs), et toujours un mot ou une icône en plus de la couleur ;
+  - utilisable au clavier. À vérifier avec les captures de toutes les langues.
+
+## Communauté : cahier des charges d'Antho (26/12). Serveur prêté par son beau-père, à préparer avec lui
+- Compte : un seul, le plus simple possible. À vérifier : le cloud actuel de l'accueil est celui d'Orca, il ne nous appartient pas.
+- Partage de réglages : photo et vidéo obligatoires (étoile rouge). Contrôle automatique des valeurs (températures, vitesses,
+  G-code, aucune commande cachée), essai de découpe, puis validation humaine avant d'être visible. Un détecteur d'images IA
+  n'est pas fiable : demander une vidéo continue de la machine avec un code du jour écrit sur un papier.
+- Profils façon YouTube : photo, bannière, chaîne. Apparence modifiable. Interface propre à APslicer.
+- Messages et groupes façon WhatsApp (pas de serveurs façon Discord).
+- Modifier un message : libre tant que personne n'a répondu ; après une réponse, encore 1 minute. Suppression possible.
+- Bloquer, signaler, refuser les invitations de groupe, masquer des contenus. Modération des insultes par défaut.
+- Sécurité : aucune arnaque ; fichiers analysés, liens signalés, limites d'envoi, sauvegardes, données minimales, règles
+  pour les mineurs et RGPD à prévoir avant l'ouverture.
+
+## Prévenir Antho
+- Pour une autorisation ou une version prête : notification sur le téléphone. Pas la nuit (avant 9 h), il dort.
+
 ## Imprimantes vues par Antho sur Le Bon Coin et absentes du catalogue
 - ❌ Raise3D Pro2 et Pro2 Plus (305×305×300 et 305×305×605, 280 de large à 2 têtes, G-code accepté)
 - ❌ Dagoma Discovery200 (200×200×200, réglages dans dagoma3d/CuraByDagoma), EasyThreeD K10, FoldaRap, UP Box, UP Mini,
