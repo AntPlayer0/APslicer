@@ -115,6 +115,13 @@ Mis à jour le 25/12/2026 à 23 h 20. ✅ fait et vu à l'écran · 🟡 codé, 
 - Sécurité : aucune arnaque ; fichiers analysés, liens signalés, limites d'envoi, sauvegardes, données minimales, règles
   pour les mineurs et RGPD à prévoir avant l'ouverture.
 
+## Description complète pour GitHub et le Microsoft Store (demandé le 26/12 ; à écrire quand la version finale est validée, FR + EN)
+- Comment marche APslicer, simplement : choisir son imprimante, le filament, d'origine ou modifiée, découper, envoyer.
+- Toutes les fonctions, dont l'accessibilité (dyslexie, vue, daltonisme), la sécurité des fichiers, les langues.
+- Combien d'imprimantes, comment elles sont vérifiées, ce que veut dire « réglages non confirmés ».
+- Pourquoi certaines imprimantes manquent : fichiers fermés du fabricant (Zortrax, Cube, UP), résine, ou aucune source sûre ;
+  et comment en demander une.
+
 ## Prévenir Antho
 - Pour une autorisation ou une version prête : notification sur le téléphone. Pas la nuit (avant 9 h), il dort.
 
