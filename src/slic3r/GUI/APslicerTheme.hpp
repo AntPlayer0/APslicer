@@ -89,6 +89,7 @@ inline unsigned long hexl(int i)
     std::sscanf(shade(i) + 1, "%02x%02x%02x", &r, &g, &b);
     return (r << 16) | (g << 8) | b;
 }
+inline wxColour fond_actuel(bool sombre); // fond des fenêtres : celui choisi, sinon celui d'origine
 // Couleur principale éclaircie juste ce qu'il faut pour se lire sur un fond sombre (écart de contraste demandé, règle
 // WCAG : 3 pour un dessin, 4,5 pour un texte). Une couleur déjà assez claire n'est pas changée.
 inline std::string accent_sur_sombre(double contraste = 3.2)
@@ -98,7 +99,8 @@ inline std::string accent_sur_sombre(double contraste = 3.2)
         return 0.2126 * l(r) + 0.7152 * l(g) + 0.0722 * l(b);
     };
     const Palette& p    = palette();
-    const double   fond = lum(0x36, 0x36, 0x3C);
+    const wxColour f    = fond_actuel(true);
+    const double   fond = lum(f.Red(), f.Green(), f.Blue());
     for (double t = 0.0; t < 1.0; t += 0.04) {
         const std::string h = mix_hex(p.r, p.g, p.b, 255, 255, 255, t);
         unsigned r = 0, g = 0, b = 0;
@@ -122,7 +124,22 @@ inline wxColour texte_lisible(const wxColour& texte, const wxColour& fond)
     const wxColour noir(0x26, 0x2E, 0x30), blanc(255, 255, 255);
     return contraste(noir, fond) > contraste(blanc, fond) ? noir : blanc;
 }
-inline wxColour accent_texte(bool sombre) { return sombre ? wxColour(accent_sur_sombre(4.5)) : accent(); }
+// Couleur principale assombrie juste ce qu'il faut pour se lire sur un fond clair (jaune, blanc cassé…).
+inline std::string accent_sur_clair(double mini = 2.4)
+{
+    const Palette& p    = palette();
+    const wxColour fond = fond_actuel(false);
+    for (double t = 0.0; t < 1.0; t += 0.04)
+        if (const std::string h = mix_hex(p.r, p.g, p.b, 0, 0, 0, t); contraste(wxColour(h), fond) >= mini) return h;
+    return "#000000";
+}
+inline wxColour accent_texte(bool sombre) { return wxColour(sombre ? accent_sur_sombre(4.5) : accent_sur_clair(3.0)); }
+// Cadre d'un bouton rempli : le même que le bouton, sauf si sa couleur se confond avec le fond (bleu encre sur noir…).
+inline wxColour accent_bord(bool sombre)
+{
+    if (contraste(accent(), fond_actuel(sombre)) >= 1.6) return accent();
+    return wxColour(sombre ? accent_sur_sombre(3.0) : accent_sur_clair(3.0));
+}
 
 // Mode sombre : les teintes claires de la couleur principale (fond d'un élément choisi, d'un champ actif…)
 // deviennent une teinte sombre de cette couleur, pour que le texte clair reste lisible. Marche avec
@@ -241,6 +258,20 @@ inline UserColours& user_colours()
     return u;
 }
 
+inline wxColour fond_actuel(bool sombre)
+{
+    const UserColours& u = user_colours();
+    return u.has_bg ? u.bg : sombre ? wxColour(0x36, 0x36, 0x3C) : wxColour(255, 255, 255);
+}
+// Un fond choisi décide du mode (dessins clairs sur un fond foncé, et l'inverse) : 1 sombre, 0 clair, -1 pas de fond choisi.
+inline int mode_du_fond(const std::string& bg)
+{
+    unsigned r = 0, g = 0, b = 0;
+    if (bg.size() != 7 || bg[0] != '#' || std::sscanf(bg.c_str() + 1, "%02x%02x%02x", &r, &g, &b) != 3) return -1;
+    const wxColour c((unsigned char) r, (unsigned char) g, (unsigned char) b);
+    return contraste(*wxWHITE, c) >= contraste(*wxBLACK, c) ? 1 : 0;
+}
+
 inline void set_user_colours(const std::string& text, const std::string& bg, bool sombre = false)
 {
     auto ok = [](const std::string& h) { return h.size() == 7 && h[0] == '#' && wxColour(h).IsOk(); };
@@ -252,9 +283,10 @@ inline void set_user_colours(const std::string& text, const std::string& bg, boo
     // Fond choisi sans couleur de texte : le texte se règle tout seul pour rester lisible (clair sur fond sombre,
     // foncé sur fond clair).
     if (u.has_bg && !u.has_text) {
-        const double lum = 0.299 * u.bg.Red() + 0.587 * u.bg.Green() + 0.114 * u.bg.Blue();
+        const bool fonce = mode_du_fond(bg) == 1;
         u.has_text = true;
-        u.text     = lum < 128. ? wxColour(0xE5, 0xE5, 0xE5) : wxColour(0x26, 0x2E, 0x30);
+        u.text     = fonce ? wxColour(0xE5, 0xE5, 0xE5) : wxColour(0x26, 0x2E, 0x30);
+        if (contraste(u.text, u.bg) < 4.5) u.text = fonce ? *wxWHITE : *wxBLACK; // fond gris moyen
     }
     (void) sombre; // le choix de l\'utilisateur est respecté (avertissement dans les Paramètres)
     ++generation();

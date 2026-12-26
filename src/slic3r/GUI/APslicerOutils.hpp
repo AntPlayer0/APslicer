@@ -65,6 +65,7 @@ public:
         });
         Bind(wxEVT_MOTION, [this](wxMouseEvent& e) {
             m_souris = e.GetPosition();
+            if (m_tenu >= 0 && !e.LeftIsDown()) { m_tenu = -1; if (HasCapture()) ReleaseMouse(); Refresh(); } // bouton relâché ailleurs
             if (m_tenu < 0) { bulle(case_a(m_souris)); return; }
             const wxPoint d = m_souris - m_depart;
             if (!m_bouge && std::abs(d.x) + std::abs(d.y) < FromDIP(6)) return;

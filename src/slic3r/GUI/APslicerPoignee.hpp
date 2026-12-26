@@ -62,6 +62,7 @@ private:
     }
     void on_move(wxMouseEvent& e)
     {
+        if (m_actif && !e.LeftIsDown()) on_up(e); // bouton relâché ailleurs (veille, autre fenêtre) : la souris est rendue
         if (!m_actif) return;
         wxTopLevelWindow* f = fenetre();
         if (f == nullptr) return;
@@ -127,6 +128,7 @@ public:
             if (!HasCapture()) CaptureMouse();
         });
         Bind(wxEVT_MOTION, [this](wxMouseEvent& e) {
+            if (m_actif && !e.LeftIsDown()) { m_actif = false; if (HasCapture()) ReleaseMouse(); } // bouton relâché ailleurs
             if (!m_actif || m_cible == nullptr) return;
             const int h = std::max(FromDIP(60), m_h0 + ClientToScreen(e.GetPosition()).y - m_depart);
             m_cible->SetMinSize(wxSize(m_cible->GetMinSize().GetWidth(), h));
@@ -184,6 +186,7 @@ public:
             if (!HasCapture()) CaptureMouse();
         });
         Bind(wxEVT_MOTION, [this](wxMouseEvent& e) {
+            if (m_actif && !e.LeftIsDown()) { m_actif = false; if (HasCapture()) ReleaseMouse(); } // bouton relâché ailleurs
             if (!m_actif || m_cible == nullptr) return;
             const int l = std::max(FromDIP(120), m_l0 + ClientToScreen(e.GetPosition()).x - m_depart);
             if (m_rangee != nullptr && m_colonne != nullptr)

@@ -192,6 +192,7 @@ std::map<wxColour, wxColour> const & StateColor::GetDarkMap()
 }
 
 void StateColor::SetDarkMode(bool dark) { gDarkMode = dark; }
+bool StateColor::aps_sombre() { return gDarkMode; } // APslicer
 
 static wxColour couleur_du_mode(wxColour const &color);
 

@@ -4,8 +4,47 @@
 #include <vector>
 #include <algorithm>
 #include <wx/window.h>
+#include <wx/timer.h>
+#include <wx/utils.h>
 
 wxDEFINE_EVENT(EVT_ENABLE_CHANGED, wxCommandEvent);
+
+// APslicer : tant qu'un élément se croit survolé ou enfoncé, vérifie que c'est vrai. Windows oublie parfois de signaler
+// la sortie de la souris (menu, autre fenêtre, veille) : l'élément gardait alors un voile clair.
+class ApsVeille : public wxTimer
+{
+public:
+    static ApsVeille& get() { static auto* v = new ApsVeille; return *v; } // jamais détruit : wx se ferme avant
+    void suivre(StateHandler* h)
+    {
+        if (std::find(m_suivis.begin(), m_suivis.end(), h) == m_suivis.end()) m_suivis.push_back(h);
+        if (!IsRunning()) Start(500);
+    }
+    void oublier(StateHandler* h)
+    {
+        m_suivis.erase(std::remove(m_suivis.begin(), m_suivis.end(), h), m_suivis.end());
+        if (m_suivis.empty() && IsRunning()) Stop();
+    }
+    void Notify() override
+    {
+        if (wxGetMouseState().LeftIsDown()) return; // geste en cours
+        wxPoint         ou;
+        const wxWindow* dessous = wxFindWindowAtPointer(ou);
+        const auto      copie   = m_suivis;
+        for (StateHandler* h : copie)
+            if (std::find(m_suivis.begin(), m_suivis.end(), h) != m_suivis.end() && h->aps_verifier(dessous)) oublier(h);
+    }
+
+private:
+    std::vector<StateHandler*> m_suivis;
+};
+
+bool StateHandler::aps_verifier(const wxWindow* dessous)
+{
+    while (dessous != nullptr && dessous != owner_) dessous = dessous->GetParent();
+    set_state(0, dessous == owner_ ? Pressed : (Pressed | Hovered));
+    return (states_ & Hovered) == 0;
+}
 
 StateHandler::StateHandler(wxWindow * owner)
     : owner_(owner)
@@ -17,7 +56,11 @@ StateHandler::StateHandler(wxWindow * owner)
         states_ |= Focused;
 }
 
-StateHandler::~StateHandler() { owner_->RemoveEventHandler(this); }
+StateHandler::~StateHandler()
+{
+    if (aps_suivi_) ApsVeille::get().oublier(this);
+    owner_->RemoveEventHandler(this);
+}
 
 void StateHandler::attach(StateColor const &color)
 {
@@ -118,6 +161,12 @@ void StateHandler::changed(wxEvent &event)
             }
         }
     }
+#ifdef __WXMSW__
+    if (states_ & (Hovered | Pressed)) { // APslicer
+        aps_suivi_ = true;
+        ApsVeille::get().suivre(this);
+    }
+#endif
     if (old != states_ && (old | states2_) != (states_ | states2_)) {
         if (parent_)
             parent_->changed(states_ | states2_);

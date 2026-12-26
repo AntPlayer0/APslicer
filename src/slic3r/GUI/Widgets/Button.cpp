@@ -348,7 +348,7 @@ void Button::SetStyle(const ButtonStyle style, const ButtonType type)
 
     this->SetBorderWidth(this->FromDIP(1));
 
-    bool is_dark = StateColor::darkModeColorFor("#FFFFFF") != wxColour("#FFFFFF");
+    bool is_dark = StateColor::aps_sombre(); // APslicer : juste même avec un fond choisi
 
     auto clr_arr = style == ButtonStyle::Regular  ? btn_regular :
                    style == ButtonStyle::Confirm  ? btn_confirm :
@@ -367,7 +367,7 @@ void Button::SetStyle(const ButtonStyle style, const ButtonType type)
     auto border_color  = StateColor(std::pair(wxColour(clr_arr[0]), (int) StateColor::Disabled),
                                     std::pair(wxColour(clr_arr[2]), (int) (StateColor::Hovered | ~StateColor::Focused)),
                                     std::pair(wxColour(focus_clr), (int) StateColor::Focused),
-                                    std::pair(wxColour(clr_arr[3]), (int) StateColor::Normal));
+                                    std::pair(style == ButtonStyle::Confirm ? ::aptheme::accent_bord(is_dark) : wxColour(clr_arr[3]), (int) StateColor::Normal)); // APslicer : se détache du fond
     border_color.setTakeFocusedAsHovered(false);
     this->SetBorderColor(border_color);
     this->SetTextColor(StateColor(std::pair(wxColour(clr_arr[5]), (int) StateColor::Disabled),
@@ -597,8 +597,8 @@ void Button::mouseReleased(wxMouseEvent& event)
 
 void Button::mouseCaptureLost(wxMouseCaptureLostEvent& event)
 {
-    wxMouseEvent evt;
-    mouseReleased(evt);
+    pressedDown = false; // APslicer : geste annulé, pas un clic
+    state_handler.set_state(0, StateHandler::Pressed);
 }
 
 void Button::keyDownUp(wxKeyEvent& event)

@@ -20,6 +20,7 @@
 #include <vector>
 
 #include <imgui.h>
+#include <wx/glcanvas.h>
 #include <wx/window.h>
 
 namespace Slic3r::GUI {

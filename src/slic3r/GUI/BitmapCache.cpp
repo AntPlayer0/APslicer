@@ -330,7 +330,7 @@ error:
 
 NSVGimage* BitmapCache::aps_svg(const char* filename)
 {
-    const std::string couleur = wxGetApp().dark_mode() ? ::aptheme::accent_sur_sombre() : std::string(::aptheme::shade(0));
+    const std::string couleur = wxGetApp().dark_mode() ? ::aptheme::accent_sur_sombre() : ::aptheme::accent_sur_clair();
     if (couleur == ::aptheme::default_hex())
         return nsvgParseFromFile(filename, "px", 96.0f);
     return nsvgParseFromFileWithReplace(filename, "px", 96.0f, {{::aptheme::default_hex(), couleur}});
@@ -384,6 +384,10 @@ wxBitmap* BitmapCache::load_svg(const std::string &bitmap_name, unsigned target_
         replaces["#262E30"] = "#EFEFF0"; // ORCA
     } else {
         replaces["#949494"] = "#7C8282"; // ORCA replace icon line color for light theme
+        if (bitmap_name.find("check") == std::string::npos && bitmap_name.find("toggle") == std::string::npos) { // APslicer : dessins fins assombris si la couleur est très claire
+            replaces["\"#E8590C\""] = "\"" + ::aptheme::accent_sur_clair() + "\"";
+            replaces[":#E8590C"]   = ":" + ::aptheme::accent_sur_clair();
+        }
         if (bitmap_name.find("check_") != std::string::npos || bitmap_name.find("radio_") != std::string::npos) replaces["#DBDBDB"] = "#8E9196"; // APslicer : cases visibles sur du blanc
     }
 

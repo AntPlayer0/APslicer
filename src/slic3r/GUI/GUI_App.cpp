@@ -2726,15 +2726,36 @@ wxGLContext* GUI_App::init_glcontext(wxGLCanvas& canvas)
         init_params != nullptr ? init_params->opengl_compatibility_profile : false, init_params != nullptr ? init_params->opengl_debug : false);
 }
 
+// APslicer : au premier lancement, un PC modeste reçoit un affichage 3D plus léger. Seuls les réglages encore à leur
+// valeur d'origine changent, et une seule fois : la personne reste libre de tout remettre dans Paramètres > Graphismes.
+static void aps_alleger_affichage(AppConfig* config)
+{
+    if (config == nullptr || !config->get("apslicer_affichage_regle").empty()) return;
+    config->set("apslicer_affichage_regle", "1");
+    const std::string carte = OpenGLManager::get_gl_info().get_renderer();
+    bool              modeste = std::thread::hardware_concurrency() <= 4;
+    for (const char* nom : {"Intel(R) HD", "Intel(R) UHD", "HD Graphics", "llvmpipe", "Microsoft Basic", "GDI Generic"})
+        modeste = modeste || carte.find(nom) != std::string::npos;
+    BOOST_LOG_TRIVIAL(info) << "APslicer : affichage " << (modeste ? "allégé" : "normal") << ", carte " << carte;
+    if (!modeste) return;
+    if (config->get(SETTING_OPENGL_AA_SAMPLES) == "4") config->set(SETTING_OPENGL_AA_SAMPLES, "2");
+    if (config->get(SETTING_OPENGL_FPS_CAP) == "0") config->set(SETTING_OPENGL_FPS_CAP, "60");
+    if (config->get_bool(SETTING_OPENGL_REALISTIC_GLOSS)) config->set_bool(SETTING_OPENGL_REALISTIC_GLOSS, false);
+}
+
 bool GUI_App::init_opengl()
 {
 #ifdef __linux__
     bool status = m_opengl_mgr->init_gl();
-    if (status)
+    if (status) {
         m_opengl_initialized = true;
+        aps_alleger_affichage(app_config); // APslicer
+    }
     return status;
 #else
-    return m_opengl_mgr->init_gl();
+    const bool status = m_opengl_mgr->init_gl();
+    if (status) aps_alleger_affichage(app_config); // APslicer
+    return status;
 #endif
 }
 
@@ -4766,7 +4787,9 @@ bool GUI_App::dark_mode()
     // proper dark mode was first introduced.
     return wxPlatformInfo::Get().CheckOSVersion(10, 14) && mac_dark_mode();
 #else
-    // When the user has explicitly chosen a mode, honour it directly.
+    // APslicer : un fond choisi décide du mode, sinon les dessins et les cadres ne se voient plus
+    if (const int mode = ::aptheme::mode_du_fond(wxGetApp().app_config->get("apslicer_bg_color")); mode >= 0) return mode == 1;
+    // When the user has explicitly chosen a mode, honor it directly.
     // Falling through to check_dark_mode() for an explicit "0" would query
     // wxSystemSettings::GetAppearance().IsDark(), which is contaminated by
     // wxWidgets 3.3's MSWEnableDarkMode(DarkMode_Auto) and can return true
@@ -9684,7 +9707,9 @@ void GUI_App::open_preferences(PreferencesTab tab, const std::string& highlight_
             Bed3D::DEFAULT_MODEL_COLOR = plateau_origine; Bed3D::DEFAULT_MODEL_COLOR_DARK = plateau_origine_sombre; PartPlate::SELECT_COLOR = selection_origine;
         }
         ::aptheme::set_user_colours(app_config->get("apslicer_text_color"), app_config->get("apslicer_bg_color"));
-        // APslicer : texte et fond tout de suite
+        // APslicer : texte et fond, puis mode clair ou sombre, tout de suite
+        Update_dark_mode_flag();
+        force_colors_update();
         init_label_colours();
         // APslicer : police, taille, contraste, daltonisme
         ::aptheme::set_accessibilite(app_config->get("apslicer_police"), app_config->get("apslicer_taille_texte"),

@@ -3115,3 +3115,111 @@ wxBitmap create_scaled_bitmap(  const std::string& bmp_name_in,"""),
     patch('src/slic3r/GUI/Plater.cpp', [
         (re.compile(r'\A(?![\s\S]*image de l imprimante suit le thème)([\s\S]*?void Sidebar::sys_color_changed\(\)[\s\S]*?)' + re.escape('    p->image_printer->SetSize(FromDIP(PRINTER_THUMBNAIL_SIZE));\n')),
          lambda m: m.group(1) + '    update_printer_thumbnail(); // APslicer : image de l imprimante suit le thème\n    p->image_printer->SetSize(FromDIP(PRINTER_THUMBNAIL_SIZE));\n')])
+
+    # Fond très foncé ou très clair choisi : le mode (dessins clairs ou foncés) suit ce fond
+    patch('src/slic3r/GUI/GUI_App.cpp', [
+        ('    // When the user has explicitly chosen a mode, honour it directly.\n    // Falling through',
+         '    // APslicer : un fond choisi décide du mode, sinon les dessins et les cadres ne se voient plus\n    if (const int mode = ::aptheme::mode_du_fond(wxGetApp().app_config->get("apslicer_bg_color")); mode >= 0) return mode == 1;\n    // When the user has explicitly chosen a mode, honor it directly.\n    // Falling through'),
+        ('        // APslicer : texte et fond tout de suite\n        init_label_colours();\n',
+         '        // APslicer : texte et fond, puis mode clair ou sombre, tout de suite\n        Update_dark_mode_flag();\n        force_colors_update();\n        init_label_colours();\n')])
+    for fichier in ('GLCanvas3D.cpp', 'Plater.cpp', 'PrivacyUpdateDialog.cpp', 'GLTexture.cpp', 'AboutDialog.cpp', 'GUI_Utils.cpp'):
+        patch('src/slic3r/GUI/' + fichier, [('wxGetApp().app_config->get("dark_color_mode") == "1"', 'wxGetApp().dark_mode()')])
+    patch('src/slic3r/GUI/TroubleshootDialog.cpp', [('app_config->get("dark_color_mode") == "1"', 'wxGetApp().dark_mode()')])
+    patch('src/slic3r/GUI/BitmapCache.cpp', [
+        ('    const std::string couleur = wxGetApp().dark_mode() ? ::aptheme::accent_sur_sombre() : std::string(::aptheme::shade(0));',
+         '    const std::string couleur = wxGetApp().dark_mode() ? ::aptheme::accent_sur_sombre() : ::aptheme::accent_sur_clair();'),
+        (re.compile(r'\A(?![\s\S]*dessins fins assombris)([\s\S]*?)' + re.escape('        replaces["#949494"] = "#7C8282"; // ORCA replace icon line color for light theme\n')),
+         lambda m: m.group(1) + '        replaces["#949494"] = "#7C8282"; // ORCA replace icon line color for light theme\n        if (bitmap_name.find("check") == std::string::npos && bitmap_name.find("toggle") == std::string::npos) { // APslicer : dessins fins assombris si la couleur est très claire\n            replaces["\\"#E8590C\\""] = "\\"" + ::aptheme::accent_sur_clair() + "\\"";\n            replaces[":#E8590C"]   = ":" + ::aptheme::accent_sur_clair();\n        }\n')])
+    patch('src/slic3r/GUI/Widgets/Button.cpp', [
+        ('std::pair(wxColour(focus_clr), (int) StateColor::Focused),\n                                    std::pair(wxColour(clr_arr[3]), (int) StateColor::Normal));',
+         'std::pair(wxColour(focus_clr), (int) StateColor::Focused),\n                                    std::pair(style == ButtonStyle::Confirm ? ::aptheme::accent_bord(is_dark) : wxColour(clr_arr[3]), (int) StateColor::Normal)); // APslicer : se détache du fond'),
+        # capture de la souris perdue : le geste est annulé, il ne vaut pas un clic, et le bouton ne reste pas enfoncé
+        ('    wxMouseEvent evt;\n    mouseReleased(evt);\n', '    pressedDown = false; // APslicer : geste annulé, pas un clic\n    state_handler.set_state(0, StateHandler::Pressed);\n')])
+    # Voile de survol qui reste (souris partie pendant un menu, une fenêtre ou une veille) : Windows n'envoie pas toujours la sortie
+    patch('src/slic3r/GUI/Widgets/StateHandler.cpp', [
+        (re.compile(r'\A(?![\s\S]*ApsVeille)([\s\S]*?)' + re.escape('StateHandler::StateHandler(wxWindow * owner)\n    : owner_(owner)\n')),
+         lambda m: m.group(1) + r"""// APslicer : tant qu'un élément se croit survolé ou enfoncé, vérifie que c'est vrai. Windows oublie parfois de signaler
+// la sortie de la souris (menu, autre fenêtre, veille) : l'élément gardait alors un voile clair.
+class ApsVeille : public wxTimer
+{
+public:
+    static ApsVeille& get() { static auto* v = new ApsVeille; return *v; } // jamais détruit : wx se ferme avant
+    void suivre(StateHandler* h)
+    {
+        if (std::find(m_suivis.begin(), m_suivis.end(), h) == m_suivis.end()) m_suivis.push_back(h);
+        if (!IsRunning()) Start(500);
+    }
+    void oublier(StateHandler* h)
+    {
+        m_suivis.erase(std::remove(m_suivis.begin(), m_suivis.end(), h), m_suivis.end());
+        if (m_suivis.empty() && IsRunning()) Stop();
+    }
+    void Notify() override
+    {
+        if (wxGetMouseState().LeftIsDown()) return; // geste en cours
+        wxPoint         ou;
+        const wxWindow* dessous = wxFindWindowAtPointer(ou);
+        const auto      copie   = m_suivis;
+        for (StateHandler* h : copie)
+            if (std::find(m_suivis.begin(), m_suivis.end(), h) != m_suivis.end() && h->aps_verifier(dessous)) oublier(h);
+    }
+
+private:
+    std::vector<StateHandler*> m_suivis;
+};
+
+bool StateHandler::aps_verifier(const wxWindow* dessous)
+{
+    while (dessous != nullptr && dessous != owner_) dessous = dessous->GetParent();
+    set_state(0, dessous == owner_ ? Pressed : (Pressed | Hovered));
+    return (states_ & Hovered) == 0;
+}
+
+StateHandler::StateHandler(wxWindow * owner)
+    : owner_(owner)
+"""),
+        ('StateHandler::~StateHandler() { owner_->RemoveEventHandler(this); }', 'StateHandler::~StateHandler()\n{\n    if (aps_suivi_) ApsVeille::get().oublier(this);\n    owner_->RemoveEventHandler(this);\n}'),
+        (re.compile(r'\A(?![\s\S]*aps_suivi_ = true)([\s\S]*?void StateHandler::changed\(wxEvent &event\)\n\{[\s\S]*?\n    \}\n)(    if \(old != states_ && )'),
+         r"""\1#ifdef __WXMSW__
+    if (states_ & (Hovered | Pressed)) { // APslicer
+        aps_suivi_ = true;
+        ApsVeille::get().suivre(this);
+    }
+#endif
+\2"""),
+        (re.compile(r'(#include <wx/window\.h>\n)(?!#include <wx/timer)'), r'\1#include <wx/timer.h>\n#include <wx/utils.h>\n'),
+    ])
+    patch('src/slic3r/GUI/Widgets/StateHandler.hpp', [
+        ('    void set_state(int state, int mask);\n\nprivate:', '    void set_state(int state, int mask);\n\n    // APslicer : efface un survol ou un appui qui n\'est plus vrai ; `dessous` = fenêtre sous la souris. Vrai si plus rien à suivre.\n    bool aps_verifier(const wxWindow* dessous);\n\nprivate:\n    bool aps_suivi_ = false; // APslicer\n')])
+    # PC modeste (carte graphique intégrée ou peu de cœurs) : réglages d'affichage allégés, une seule fois, modifiables
+    patch('src/slic3r/GUI/GUI_App.cpp', [
+        (re.compile(r'\A(?![\s\S]*aps_alleger_affichage)([\s\S]*?)' + re.escape('bool GUI_App::init_opengl()\n{\n')),
+         lambda m: m.group(1) + r"""// APslicer : au premier lancement, un PC modeste reçoit un affichage 3D plus léger. Seuls les réglages encore à leur
+// valeur d'origine changent, et une seule fois : la personne reste libre de tout remettre dans Paramètres > Graphismes.
+static void aps_alleger_affichage(AppConfig* config)
+{
+    if (config == nullptr || !config->get("apslicer_affichage_regle").empty()) return;
+    config->set("apslicer_affichage_regle", "1");
+    const std::string carte = OpenGLManager::get_gl_info().get_renderer();
+    bool              modeste = std::thread::hardware_concurrency() <= 4;
+    for (const char* nom : {"Intel(R) HD", "Intel(R) UHD", "HD Graphics", "llvmpipe", "Microsoft Basic", "GDI Generic"})
+        modeste = modeste || carte.find(nom) != std::string::npos;
+    BOOST_LOG_TRIVIAL(info) << "APslicer : affichage " << (modeste ? "allégé" : "normal") << ", carte " << carte;
+    if (!modeste) return;
+    if (config->get(SETTING_OPENGL_AA_SAMPLES) == "4") config->set(SETTING_OPENGL_AA_SAMPLES, "2");
+    if (config->get(SETTING_OPENGL_FPS_CAP) == "0") config->set(SETTING_OPENGL_FPS_CAP, "60");
+    if (config->get_bool(SETTING_OPENGL_REALISTIC_GLOSS)) config->set_bool(SETTING_OPENGL_REALISTIC_GLOSS, false);
+}
+
+bool GUI_App::init_opengl()
+{
+"""),
+        ('    bool status = m_opengl_mgr->init_gl();\n    if (status)\n        m_opengl_initialized = true;\n    return status;\n#else\n    return m_opengl_mgr->init_gl();\n#endif',
+         '    bool status = m_opengl_mgr->init_gl();\n    if (status) {\n        m_opengl_initialized = true;\n        aps_alleger_affichage(app_config); // APslicer\n    }\n    return status;\n#else\n    const bool status = m_opengl_mgr->init_gl();\n    if (status) aps_alleger_affichage(app_config); // APslicer\n    return status;\n#endif'),
+    ])
+    patch('src/slic3r/GUI/Widgets/StateColor.hpp', [
+        ('    static void SetDarkMode(bool dark);\n', '    static void SetDarkMode(bool dark);\n    static bool aps_sombre(); // APslicer\n') if 'aps_sombre' not in open('src/slic3r/GUI/Widgets/StateColor.hpp', encoding='utf-8').read() else ('\0', '\0')])
+    patch('src/slic3r/GUI/Widgets/StateColor.cpp', [
+        ('void StateColor::SetDarkMode(bool dark) { gDarkMode = dark; }\n', 'void StateColor::SetDarkMode(bool dark) { gDarkMode = dark; }\nbool StateColor::aps_sombre() { return gDarkMode; } // APslicer\n') if 'aps_sombre' not in open('src/slic3r/GUI/Widgets/StateColor.cpp', encoding='utf-8').read() else ('\0', '\0')])
+    patch('src/slic3r/GUI/Widgets/Button.cpp', [
+        ('bool is_dark = StateColor::darkModeColorFor("#FFFFFF") != wxColour("#FFFFFF");', 'bool is_dark = StateColor::aps_sombre(); // APslicer : juste même avec un fond choisi')])

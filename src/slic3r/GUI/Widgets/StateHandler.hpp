@@ -47,7 +47,12 @@ public:
 
     void set_state(int state, int mask);
 
+    // APslicer : efface un survol ou un appui qui n'est plus vrai ; `dessous` = fenêtre sous la souris. Vrai si plus rien à suivre.
+    bool aps_verifier(const wxWindow* dessous);
+
 private:
+    bool aps_suivi_ = false; // APslicer
+
     StateHandler(StateHandler * parent, wxWindow *owner);
 
     void changed(wxEvent &event);

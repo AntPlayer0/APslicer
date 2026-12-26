@@ -73,6 +73,7 @@ public:
             Refresh();
         });
         Bind(wxEVT_MOTION, [this](wxMouseEvent& e) {
+            if (m_glisse && !e.LeftIsDown()) lacher(); // bouton relâché ailleurs
             if (!m_glisse) return;
             const int y = CalcUnscrolledPosition(e.GetPosition()).y;
             deplacer(std::clamp(y / m_haut, 0, int(m_lignes.size()) - 1));
