@@ -1,0 +1,66 @@
+{
+    "type": "process",
+    "name": "0.20mm Standard @Infinity3D DEV-200 0.4 nozzle",
+    "inherits": "fdm_process_apslicer_common",
+    "from": "system",
+    "setting_id": "XmAYp2NFDcP3IzmS",
+    "instantiation": "true",
+    "bottom_shell_layers": "5",
+    "bridge_speed": [
+        "45",
+        "45",
+        "45"
+    ],
+    "gap_infill_speed": [
+        "20",
+        "20",
+        "20"
+    ],
+    "initial_layer_line_width": "0.45",
+    "inner_wall_line_width": "0.4",
+    "inner_wall_speed": [
+        "50",
+        "50",
+        "50"
+    ],
+    "internal_solid_infill_speed": [
+        "48",
+        "48",
+        "48"
+    ],
+    "line_width": "0.45",
+    "small_perimeter_speed": ["35", "35", "35"],
+    "sparse_infill_line_width": "0.4",
+    "sparse_infill_speed": [
+        "60",
+        "60",
+        "60"
+    ],
+    "support_interface_speed": [
+        "50",
+        "50",
+        "50"
+    ],
+    "support_line_width": "0.38",
+    "support_speed": [
+        "50",
+        "50",
+        "50"
+    ],
+    "top_shell_layers": "5",
+    "top_shell_thickness": "0",
+    "top_surface_speed": [
+        "28.8",
+        "28.8",
+        "28.8"
+    ],
+    "travel_speed": [
+        "70",
+        "70",
+        "70"
+    ],
+    "wall_loops": "2",
+    "compatible_printers": [
+        "Infinity3D DEV-200 0.4 nozzle"
+    ]
+}

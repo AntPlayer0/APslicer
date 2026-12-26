@@ -1,0 +1,107 @@
+{
+    "type": "process",
+    "name": "0.20mm Standard @V-Core 4.0 300x300 Hybrid 0.4 nozzle",
+    "inherits": "fdm_process_apslicer_common",
+    "from": "system",
+    "setting_id": "DhENQzIbyPKNyVG5",
+    "instantiation": "true",
+    "bottom_shell_thickness": "0.5",
+    "bridge_speed": [
+        "30",
+        "30",
+        "30"
+    ],
+    "default_acceleration": [
+        "10000",
+        "10000",
+        "10000"
+    ],
+    "gap_infill_speed": [
+        "170",
+        "170",
+        "170"
+    ],
+    "initial_layer_infill_speed": [
+        "40",
+        "40",
+        "40"
+    ],
+    "initial_layer_print_height": "0.3",
+    "initial_layer_speed": [
+        "40",
+        "40",
+        "40"
+    ],
+    "inner_wall_acceleration": [
+        "10000",
+        "10000",
+        "10000"
+    ],
+    "inner_wall_speed": [
+        "350",
+        "350",
+        "350"
+    ],
+    "internal_solid_infill_line_width": "0.45",
+    "internal_solid_infill_speed": [
+        "280",
+        "280",
+        "280"
+    ],
+    "line_width": "0.45",
+    "outer_wall_acceleration": [
+        "10000",
+        "10000",
+        "10000"
+    ],
+    "outer_wall_line_width": "0.45",
+    "outer_wall_speed": [
+        "280",
+        "280",
+        "280"
+    ],
+    "small_perimeter_speed": ["230", "230", "230"],
+    "sparse_infill_speed": [
+        "280",
+        "280",
+        "280"
+    ],
+    "support_interface_speed": [
+        "170",
+        "170",
+        "170"
+    ],
+    "support_line_width": "0.45",
+    "support_speed": [
+        "170",
+        "170",
+        "170"
+    ],
+    "top_shell_layers": "5",
+    "top_shell_thickness": "0.7",
+    "top_surface_acceleration": [
+        "3000",
+        "3000",
+        "3000"
+    ],
+    "top_surface_line_width": "0.42",
+    "top_surface_speed": [
+        "140",
+        "140",
+        "140"
+    ],
+    "travel_acceleration": [
+        "15000",
+        "15000",
+        "15000"
+    ],
+    "travel_speed": [
+        "400",
+        "400",
+        "400"
+    ],
+    "wall_loops": "4",
+    "compatible_printers": [
+        "V-Core 4.0 300x300 Hybrid 0.4 nozzle"
+    ]
+}

@@ -1,0 +1,61 @@
+{
+    "type": "process",
+    "name": "0.20mm Standard @Ultimaker S-line 0.4 nozzle",
+    "inherits": "fdm_process_apslicer_common",
+    "from": "system",
+    "setting_id": "J2XkbSJ7ieNYDTpj",
+    "instantiation": "true",
+    "bottom_shell_layers": "4",
+    "bridge_speed": [
+        "35",
+        "35",
+        "35"
+    ],
+    "elefant_foot_compensation": "0.08",
+    "gap_infill_speed": [
+        "20",
+        "20",
+        "20"
+    ],
+    "initial_layer_line_width": "0.4",
+    "inner_wall_line_width": "0.4",
+    "inner_wall_speed": [
+        "50",
+        "50",
+        "50"
+    ],
+    "internal_solid_infill_speed": [
+        "52.5",
+        "52.5",
+        "52.5"
+    ],
+    "outer_wall_speed": [
+        "25",
+        "25",
+        "25"
+    ],
+    "small_perimeter_speed": ["37.5", "37.5", "37.5"],
+    "sparse_infill_line_width": "0.4",
+    "sparse_infill_speed": [
+        "70",
+        "70",
+        "70"
+    ],
+    "support_interface_speed": [
+        "60",
+        "60",
+        "60"
+    ],
+    "support_line_width": "0.38",
+    "top_shell_layers": "5",
+    "top_shell_thickness": "0",
+    "top_surface_speed": [
+        "26.25",
+        "26.25",
+        "26.25"
+    ],
+    "wall_loops": "2",
+    "compatible_printers": [
+        "Ultimaker S-line 0.4 nozzle"
+    ]
+}
