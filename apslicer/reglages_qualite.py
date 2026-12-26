@@ -35,4 +35,9 @@ dossier = os.path.join(PROF, 'APslicer', 'process')
 n = ecrire(os.path.join(dossier, 'fdm_process_apslicer_common.json'), VALEURS)
 n += sum(ecrire(os.path.join(dossier, f), RAPIDE) for f in sorted(os.listdir(dossier)) if 'Rapide' in f)
 n += ecrire(os.path.join(PROF, 'BIQU', 'process', 'fdm_process_biqu_common.json'), {'elefant_foot_compensation': '0.1'})  # comme BIQU chez PrusaSlicer
+# Même valeur que le profil officiel Creality Print de l'imprimante (0 chez nous, 0,15 chez Creality)
+creality = os.path.join(PROF, 'Creality', 'process')
+OFFICIEL = [f for f in sorted(os.listdir(creality)) if f.endswith('@Creality Ender3V2.json') or f.endswith('@Creality CR-6 0.4.json')
+            or f == '0.20mm Standard @Creality Ender3V3SE 0.4.json']
+n += sum(ecrire(os.path.join(creality, f), {'elefant_foot_compensation': '0.15'}) for f in OFFICIEL)
 print(f'réglages de qualité : {n} profil(s) changé(s)')

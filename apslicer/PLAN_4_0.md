@@ -24,6 +24,15 @@ Mis à jour le 26/12/2026 à 15 h. ✅ fait et vu à l'écran · 🟡 codé, pas
 ## Version 3.3.10 (commencée ; à construire avec les prochains retours d'Antho, pour économiser)
 - 🟡 « Peser ma bobine » et les autres boutons des pages de réglages : jamais plus petits que leur texte
 
+- 🟡 Ender-3 V2, CR-6 SE et Ender-3 V3 SE : patte d'éléphant 0,15 comme chez Creality (elle était à 0)
+- Comparaison avec Creality Print (`comparer_officiel.py`, 26/12) : 43 modèles communs ; les 29 autres que ceux ci-dessous sont identiques
+  ou presque. 14 modèles plus anciens viennent d'OrcaSlicer et diffèrent (CR-10 SE, CR-6 SE, CR-M4, Ender-3, S1, S1 Plus, S1 Pro, V2, V3,
+  V3 KE, V3 Plus, V3 SE, Ender-5 Plus, Ender-5 S1) : les deux versions sont valables, ne pas changer sans essai réel
+- ❌ PROCHAIN POINT : donner leurs réglages officiels Creality aux modèles qui utilisent nos réglages communs (CR-30, Ender-3 V3 Mega,
+  V3 Neo, GS-01 à 04, mBox, Z2, K1C 2025, K1 Max 2025) et ajouter K3, SPARKX i8, Sermoon D3 Pro
+- ❌ Ensuite, même comparaison avec PrusaSlicer, Bambu Studio et les autres fabricants
+- Essais réels sur la K1 Max : dimanche 27 ou lundi 28 (Antho est chez ses grands-parents d'ici là). Cube 20 mm : photos du bas et d'un coin
+
 ## Version 3.3.9 (Windows et Linux réussis, livrée sur I:\CLAUDE\APslicer_test_3.3.9 le 26/12 à 15 h, à tester à l'écran)
 - Contrôle complet (run 51956040007) : 3493/3521 (99,2 %) ; les 53 Klipper sans plateau sont réglées. Restent 28 : KINARB (14),
   Snapmaker U1 et Prusa INDX (7), Kobra 3 (4), Ginger (3)
