@@ -7206,8 +7206,10 @@ void Sidebar::update_printer_thumbnail()
                 }
             }
         }
-        p->image_printer->SetBitmap(create_scaled_bitmap("printer_placeholder", this, PRINTER_THUMBNAIL_SIZE.GetHeight()));
-        printer_thumbnails[printer_type] = "printer_placeholder"; // Avoid unnecessary try
+        // APslicer : image d'après le nom quand le réglage n'a plus de modèle
+        const std::string aps_image = ApsListeImprimantes::image_de(from_u8(selected_preset.name));
+        p->image_printer->SetBitmap(create_scaled_bitmap(aps_image, this, PRINTER_THUMBNAIL_SIZE.GetHeight()));
+        if (!printer_type.empty()) printer_thumbnails[printer_type] = aps_image;
     }
 }
 

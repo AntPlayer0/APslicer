@@ -2198,6 +2198,14 @@ def appliquer_partage(patch):
 
 
 def appliquer_pages_reglages(patch):
+    patch('src/slic3r/GUI/Plater.cpp', [
+        (re.compile(r'(?<!modèle\n)        p->image_printer->SetBitmap\(create_scaled_bitmap\("printer_placeholder", this, PRINTER_THUMBNAIL_SIZE\.GetHeight\(\)\)\);\n        printer_thumbnails\[printer_type\] = "printer_placeholder";[^\n]*\n'),
+         r'''        // APslicer : image d'après le nom quand le réglage n'a plus de modèle
+        const std::string aps_image = ApsListeImprimantes::image_de(from_u8(selected_preset.name));
+        p->image_printer->SetBitmap(create_scaled_bitmap(aps_image, this, PRINTER_THUMBNAIL_SIZE.GetHeight()));
+        if (!printer_type.empty()) printer_thumbnails[printer_type] = aps_image;
+'''),
+    ])
     # Imprimantes et Filaments partagent la même zone : l'onglet quitté doit la vider, sinon ses réglages restent affichés
     patch('src/slic3r/GUI/MainFrame.cpp', [
         (re.compile(r'\{ m_param_dialog->panel\(\)->set_active_tab\(t\);'), r'{ m_param_dialog->panel()->aps_changer_onglet(t);'),
