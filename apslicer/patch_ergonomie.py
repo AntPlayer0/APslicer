@@ -2601,6 +2601,8 @@ def appliquer_340(patch):
     if (is_editor() && plater_ != nullptr && !plater_->only_gcode_mode() && !plater_->using_exported_file() &&
         (!plater_->model().objects.empty() || !plater_->model().cad_recipe.empty())) {
         aps_nom     = plater_->get_project_filename(".3mf");
+        if (aps_nom.empty() && !plater_->get_project_name().empty())
+            aps_nom = plater_->get_project_name() + ".3mf"; // jamais enregistré : on garde au moins le nom affiché
         aps_modifie = !plater_->up_to_date(false, false);
         aps_projet  = boost::filesystem::temp_directory_path() / boost::filesystem::unique_path("apslicer_%%%%%%%%.3mf");
         if (plater_->export_3mf(aps_projet, SaveStrategy::SplitModel | SaveStrategy::ShareMesh | SaveStrategy::Silence | SaveStrategy::FullPathSources) != 0 ||
@@ -2708,6 +2710,8 @@ void GUI_App::toggle_show_gcode_window()
 \1\2"""),
     ]) if 'mutable float m_aps_l' not in open('src/slic3r/GUI/GCodeViewer.hpp', encoding='utf-8').read() else None
     patch('src/slic3r/GUI/GCodeViewer.cpp', [
+        ('    static const ImVec4 LINE_NUMBER_COLOR    = ImGuiWrapper::COL_ORANGE_LIGHT;\n    static const ImVec4 SELECTION_RECT_COLOR = ImGuiWrapper::COL_ORANGE_DARK;\n',
+         '    const wxColour aps_couleur = ::aptheme::accent_texte(true); // APslicer : couleur principale, lisible sur ce fond sombre\n    const ImVec4 LINE_NUMBER_COLOR    = {aps_couleur.Red() / 255.f, aps_couleur.Green() / 255.f, aps_couleur.Blue() / 255.f, 1.0f};\n    const ImVec4 SELECTION_RECT_COLOR = LINE_NUMBER_COLOR;\n'),
         (re.compile(r'\A(?![\s\S]*APslicerApercu\.hpp)([\s\S]*?#include "slic3r/GUI/APslicerTheme\.hpp"\n)'), r'\1#include "slic3r/GUI/APslicerApercu.hpp"\n'),
         (re.compile(r'(    float legend_height = 0\.0f;\n)(    render_legend\(legend_height, canvas_width)'),
          r"""\1    // APslicer : petite ou grande vue ; le résumé replié ou ouvert est retenu pour chacune
