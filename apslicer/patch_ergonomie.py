@@ -2796,6 +2796,7 @@ static long aps_place_onglets()
         const bool etroit = GetClientSize().GetWidth() < FromDIP(1500);
         for (int i = 1; i < count; ++i)
             ctrl->SetCompact(size_t(i), etroit);
+        ctrl->aps_centrer(etroit);
         ctrl->InvalidateBestSize();
         m_tabpanel->SendSizeEvent();
         m_tabpanel->Refresh();
@@ -2807,7 +2808,7 @@ static long aps_place_onglets()
         ('(style & wxBK_BOTTOM) ? style : (style | wxBK_TOP))) // APslicer : onglets en bas possibles', '(style & wxBK_ALIGN_MASK) ? style : (style | wxBK_TOP))) // APslicer : onglets sur les quatre bords'),
         ('        m_bookctrl = new ButtonsListCtrl(this, side_tools);', '        m_bookctrl = new ButtonsListCtrl(this, side_tools, !IsVertical()); // APslicer : IsVertical() = barre en haut ou en bas'),
         ('            flags.CentreVertical();', '            flags.Expand(); // APslicer : la colonne prend toute la hauteur'),
-        ('    ButtonsListCtrl(wxWindow* parent, wxBoxSizer* side_tools = NULL);', '    ButtonsListCtrl(wxWindow* parent, wxBoxSizer* side_tools = NULL, bool aps_colonne = false);\n    bool aps_vertical() const { return m_aps_colonne; }'),
+        ('    ButtonsListCtrl(wxWindow* parent, wxBoxSizer* side_tools = NULL);', '    ButtonsListCtrl(wxWindow* parent, wxBoxSizer* side_tools = NULL, bool aps_colonne = false);\n    bool aps_vertical() const { return m_aps_colonne; }\n    void aps_centrer(bool centrer); // colonne : icônes seules au milieu, noms à gauche'),
         (re.compile(r'(private:\n)(    wxFlexGridSizer\*                m_buttons_sizer;)'), r'\1    bool                            m_aps_colonne{false}; // APslicer : onglets l un sous l autre\n\2'),
     ])
     patch('src/slic3r/GUI/Notebook.cpp', [
@@ -2822,6 +2823,23 @@ static long aps_place_onglets()
         ('            m_buttons_sizer->Add(m_pageButtons[i]);', '            m_buttons_sizer->Add(m_pageButtons[i], 0, m_aps_colonne ? wxEXPAND : 0);'),
         ('    m_buttons_sizer->SetCols(std::max(1, visibles));', '    m_buttons_sizer->SetCols(m_aps_colonne ? 1 : std::max(1, visibles));'),
     ])
+    patch('src/slic3r/GUI/Notebook.cpp', [
+        (re.compile(r'\A(?![\s\S]*ButtonsListCtrl::aps_centrer)([\s\S]*?)(void ButtonsListCtrl::aps_ranger\()'),
+         r"""\1void ButtonsListCtrl::aps_centrer(bool centrer)
+{
+    for (Button* btn : m_pageButtons) {
+        btn->SetCenter(centrer, FromDIP(12));
+        btn->Refresh();
+    }
+}
+
+\2""")])
+    patch('src/slic3r/GUI/Widgets/Button.hpp', [
+        (re.compile(r'(    bool isCenter    = true;\n)(?!    int  aps_marge)'), r'\1    int  aps_marge   = 0; // APslicer : espace à gauche quand le texte n est pas centré\n'),
+        ('    void SetCenter(bool isCenter);', '    void SetCenter(bool isCenter, int aps_marge = 0);')])
+    patch('src/slic3r/GUI/Widgets/Button.cpp', [
+        ('void Button::SetCenter(bool isCenter) { this->isCenter = isCenter; }', 'void Button::SetCenter(bool isCenter, int aps_marge) { this->isCenter = isCenter; this->aps_marge = aps_marge; } // APslicer'),
+        ('        rcContent.Deflate(offset.x, offset.y);\n    }\n', '        rcContent.Deflate(offset.x, offset.y);\n    } else\n        rcContent.x += aps_marge; // APslicer\n')])
     patch('src/slic3r/GUI/Operations/PreferenceOps.cpp', [
         ('{{"haut", L("At the top")}, {"bas", L("At the bottom")}},\n             {L("Where the bar', '{{"haut", L("At the top")}, {"bas", L("At the bottom")}, {"gauche", L("Left side")}, {"droite", L("Right side")}},\n             {L("Where the bar')])
     # 3) Outils de la barre : noms et enregistrement utilisables par la fenêtre « Déplacer les outils »

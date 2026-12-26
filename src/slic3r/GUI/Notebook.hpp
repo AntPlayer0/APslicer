@@ -34,6 +34,7 @@ public:
     // BBS
     ButtonsListCtrl(wxWindow* parent, wxBoxSizer* side_tools = NULL, bool aps_colonne = false);
     bool aps_vertical() const { return m_aps_colonne; }
+    void aps_centrer(bool centrer); // colonne : icônes seules au milieu, noms à gauche
     ~ButtonsListCtrl() {}
 
     void OnPaint(wxPaintEvent&);
