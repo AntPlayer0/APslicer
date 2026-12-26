@@ -463,6 +463,8 @@ public:
 
     float get_icons_size() { return m_layout.icons_size; }
     float get_width();
+    // APslicer : place (début, fin) de chaque outil visible, la barre commençant à x
+    void  aps_places(std::vector<std::pair<float, float>>& places, float x) const;
     float get_height();
 
     void select_item(const std::string& name);

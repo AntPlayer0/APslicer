@@ -715,6 +715,25 @@ void GLToolbar::calc_layout()
 }
 
 //BBS: GUI refactor: GLToolbar
+// APslicer : même calcul que get_width_horizontal
+void GLToolbar::aps_places(std::vector<std::pair<float, float>>& places, float x) const
+{
+    x += m_layout.border * m_layout.scale;
+    for (const GLToolbarItem* outil : m_items) {
+        if (!outil->is_visible())
+            continue;
+        float taille = outil->is_separator() ? m_layout.separator_size : (float) m_layout.icons_size;
+        if (!outil->is_separator()) {
+            if (outil->is_action_with_text())
+                taille += outil->get_extra_size_ratio() * m_layout.icons_size;
+            if (outil->is_action_with_text_image())
+                taille += m_layout.text_size;
+            places.emplace_back(x, x + taille * m_layout.scale);
+        }
+        x += (taille + m_layout.gap_size) * m_layout.scale;
+    }
+}
+
 float GLToolbar::get_width_horizontal() const
 {
     float size = 2.0f * m_layout.border;

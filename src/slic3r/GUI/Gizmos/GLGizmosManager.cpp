@@ -1581,6 +1581,13 @@ float GLGizmosManager::get_scaled_total_height() const
 #endif
 }
 
+void GLGizmosManager::aps_places(std::vector<std::pair<float, float>>& places, float x) const
+{
+    x += m_layout.scaled_border();
+    for (size_t i = get_selectable_idxs().size(); i > 0; --i, x += m_layout.scaled_stride_x())
+        places.emplace_back(x, x + m_layout.scaled_icons_size());
+}
+
 float GLGizmosManager::get_scaled_total_width() const
 {
 //BBS: GUI refactor: to support top layout
