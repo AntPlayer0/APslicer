@@ -35,7 +35,8 @@ Mis à jour le 26/12/2026 à 13 h 30. ✅ fait et vu à l'écran · 🟡 codé, 
   filament, impossible à deviner : préparer un guide de calibration simple, étape par étape
 - ❌ WEMAKE3D : patte d'éléphant de 1 mm dans le profil du fabricant, sans doute une erreur ; vérifier avant de toucher
 - ❌ Comparer automatiquement chaque imprimante au profil officiel (Creality Print, PrusaSlicer, Bambu…) et noter le niveau de confiance
-- ✅ ~~GitHub : README, sécurité, contribution, formulaires, étiquettes et notes de la 3.2.0 en français et en anglais (en ligne)~~
+- ✅ ~~GitHub : README, sécurité, contribution, formulaires et étiquettes en français et en anglais (en ligne)~~
+- ❌ Notes de la version 3.2.0 : l'anglais complet n'a pas pu être ajouté (Claude n'a pas le droit de modifier une version publiée)
 - Contrôle du 26/12 (run 51934770378) : 3440/3521 imprimantes sans problème ; restent ces 53, KINARB (14), Snapmaker U1 et INDX (7),
   Kobra 3 (4), Ginger (3)
 
