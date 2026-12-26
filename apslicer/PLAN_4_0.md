@@ -22,14 +22,20 @@ Mis à jour le 26/12/2026 à 15 h. ✅ fait et vu à l'écran · 🟡 codé, pas
 - 🟡 cloud rétabli sur les anciennes installations, flèches sans débordement, accueil avec raccourcis
 
 ## Version 3.4.0 (à venir)
-- ❌ Russe + police dyslexie : le choix « Expert » touche sa flèche ; élargir le cadre selon le texte
+- 🟡 GRAVE, trouvé en testant la 3.3.10 : changer le contraste, les couleurs, la police, la langue ou la place des onglets vidait le
+  projet non enregistré. Il est maintenant mis de côté puis rouvert (même nom, toujours marqué « non enregistré »)
+- 🟡 Résumé de l'aperçu : le coin ne répondait pas à la souris ; prise plus grande et plus visible
+- 🟡 Aperçu et vue 3D : curseurs, yeux et petites images suivent la couleur principale (ils restaient orange)
+- 🟡 Mode sombre : icônes fines, « Expert » et numéros de couche éclaircis si la couleur choisie est trop foncée
+- 🟡 « Éditer » : « Rétablir par défaut » remet aussi le panneau et la barre d'onglets ; liste des onglets sans défilement
+- 🟡 « Simple / Avancé / Expert » : cadre à la taille du texte (russe + police dyslexie)
 
 ## Version 3.3.10 (commencée ; à construire avec les prochains retours d'Antho, pour économiser)
-- 🟡 Bouton « Éditer » à côté de Paramètres (idée d'Antho) : ordre des onglets et des imprimantes en glissant, œil pour cacher un onglet,
+- ✅ Bouton « Éditer » à côté de Paramètres (idée d'Antho) : ordre des onglets et des imprimantes en glissant, œil pour cacher un onglet,
   choix des outils de la barre, côté du panneau, barre d'onglets en haut ou en bas ; tout de suite, sans fermer la fenêtre
-- 🟡 Barre d'outils : tirer une flèche (curseur ↔) pour l'élargir ou la réduire ; taille retenue
+- ✅ Barre d'outils : tirer une flèche (curseur ↔) pour l'élargir ou la réduire ; taille retenue
 - 🟡 Aperçu : le résumé (durée, grammes) s'agrandit ou se réduit par son coin en bas à gauche ; taille retenue
-- 🟡 Mode sombre : outils grisés, catégories de gauche, pointillés, traits et bords plus clairs ; plus de voile blanc au survol avec le contraste
+- ✅ Mode sombre : outils grisés, catégories de gauche, pointillés, traits et bords plus clairs ; plus de voile blanc au survol avec le contraste
 - ❌ « Éditer », étape 2 : déplacer directement dans l'interface (barres à gauche ou à droite, outils à côté du plateau), ordre des
   imprimantes dans l'onglet Appareil, ordre des filaments
 - 🟡 « Peser ma bobine » et les autres boutons des pages de réglages : jamais plus petits que leur texte

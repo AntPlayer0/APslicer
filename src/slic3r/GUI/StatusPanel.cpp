@@ -146,13 +146,13 @@ static const wxColour STATIC_BOX_LINE_COL = wxColour(238, 238, 238);
 static const wxColour BUTTON_NORMAL1_COL = wxColour(238, 238, 238);
 static const wxColour BUTTON_NORMAL2_COL = wxColour(206, 206, 206);
 static const wxColour BUTTON_PRESS_COL   = wxColour(172, 172, 172);
-static const wxColour BUTTON_HOVER_COL   = ::aptheme::accent();
+#define BUTTON_HOVER_COL ::aptheme::accent() // APslicer : lue à chaque usage
 
 static const wxColour DISCONNECT_TEXT_COL = wxColour(171, 172, 172);
 static const wxColour NORMAL_TEXT_COL     = wxColour(48,58,60);
 static const wxColour NORMAL_FAN_TEXT_COL = wxColour(107, 107, 107);
 static const wxColour WARNING_INFO_BG_COL = wxColour(255, 111, 0);
-static const wxColour STAGE_TEXT_COL      = ::aptheme::accent();
+#define STAGE_TEXT_COL ::aptheme::accent() // APslicer : lue à chaque usage
 
 static const wxColour GROUP_STATIC_LINE_COL = wxColour(206, 206, 206);
 

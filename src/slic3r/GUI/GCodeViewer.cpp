@@ -6324,29 +6324,27 @@ void GCodeViewer::render_legend(float &legend_height, int canvas_width, int canv
     legend_height = ImGui::GetCurrentWindow()->Size.y;
     const ImVec2 aps_pos = ImGui::GetWindowPos(), aps_taille = ImGui::GetWindowSize();
     imgui.end();
-    { // APslicer : prise dans le coin
-        const float cote = 16.f * m_scale;
-        ImGui::SetNextWindowPos(ImVec2(aps_pos.x, aps_pos.y + aps_taille.y - cote), ImGuiCond_Always);
-        ImGui::SetNextWindowSize(ImVec2(cote, cote), ImGuiCond_Always);
-        ImGui::PushStyleVar(ImGuiStyleVar_WindowMinSize, ImVec2(1.f, 1.f));
-        ImGui::PushStyleVar(ImGuiStyleVar_WindowBorderSize, 0.f);
-        ImGui::PushStyleColor(ImGuiCol_WindowBg, ImVec4(0.f, 0.f, 0.f, 0.f));
-        ImGui::Begin("##aps_coin_resume", nullptr, ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoSavedSettings | ImGuiWindowFlags_NoFocusOnAppearing);
-        ImGui::InvisibleButton("##coin", ImVec2(cote, cote));
-        const bool actif = ImGui::IsItemActive() || ImGui::IsItemHovered();
-        if (ImGui::IsItemActive() && ImGui::GetIO().MouseDelta.x != 0.f) {
-            m_aps_legende = std::clamp(m_aps_legende * (aps_taille.x - ImGui::GetIO().MouseDelta.x) / std::max(1.f, aps_taille.x), 0.6f, 1.6f);
+    { // APslicer : prise dans le coin. Zone lue directement : une fenêtre à part passerait derrière le résumé après un clic
+        const float  cote = 22.f * m_scale;
+        const ImVec2 coin(aps_pos.x, aps_pos.y + aps_taille.y);
+        const bool   survol = ImGui::IsMouseHoveringRect(ImVec2(coin.x, coin.y - cote), ImVec2(coin.x + cote, coin.y), false);
+        if (survol && ImGui::IsMouseClicked(ImGuiMouseButton_Left)) m_aps_prise = true;
+        if (m_aps_prise) {
+            if (ImGui::IsMouseDown(ImGuiMouseButton_Left)) {
+                // le coin suit la souris : la largeur du résumé est proportionnelle à la taille du texte
+                const float voulue = aps_pos.x + aps_taille.x - ImGui::GetMousePos().x;
+                m_aps_legende = std::clamp(m_aps_legende * std::max(1.f, voulue) / std::max(1.f, aps_taille.x), 0.6f, 1.6f);
+            } else {
+                m_aps_prise = false;
+                wxGetApp().app_config->set("apslicer_taille_resume", std::to_string(int(m_aps_legende * 100.f + 0.5f)));
+            }
             wxGetApp().plater()->get_current_canvas3D()->set_as_dirty();
             wxGetApp().plater()->get_current_canvas3D()->request_extra_frame();
         }
-        if (ImGui::IsItemDeactivated())
-            wxGetApp().app_config->set("apslicer_taille_resume", std::to_string(int(m_aps_legende * 100.f + 0.5f)));
-        const ImU32 trait = ImGui::GetColorU32(actif ? ImVec4(::aptheme::rf(), ::aptheme::gf(), ::aptheme::bf(), 1.f) : ImVec4(1.f, 1.f, 1.f, 0.6f));
-        for (const float d : {0.45f, 0.8f}) // petits traits en biais
-            ImGui::GetWindowDrawList()->AddLine(ImVec2(aps_pos.x + 0.15f * cote, aps_pos.y + aps_taille.y - d * cote), ImVec2(aps_pos.x + d * cote, aps_pos.y + aps_taille.y - 0.15f * cote), trait, 1.5f * m_scale);
-        ImGui::End();
-        ImGui::PopStyleColor();
-        ImGui::PopStyleVar(2);
+        const ImVec4 clair = m_is_dark ? ImVec4(1.f, 1.f, 1.f, 0.75f) : ImVec4(0.2f, 0.2f, 0.2f, 0.75f);
+        const ImU32  trait = ImGui::GetColorU32(survol || m_aps_prise ? ImVec4(::aptheme::rf(), ::aptheme::gf(), ::aptheme::bf(), 1.f) : clair);
+        for (const float d : {0.35f, 0.6f, 0.85f}) // petits traits en biais
+            ImGui::GetForegroundDrawList()->AddLine(ImVec2(coin.x + 0.12f * cote, coin.y - d * cote), ImVec2(coin.x + d * cote, coin.y - 0.12f * cote), trait, 1.5f * m_scale);
     }
     ImGui::PopStyleColor(7);
     ImGui::PopStyleVar(2);

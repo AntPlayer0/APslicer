@@ -55,7 +55,7 @@
 #define L_RAW_B_STR _L("Row B")
 
 static wxColour s_gray_clr("#B0B0B0");
-static wxColour s_hgreen_clr(::aptheme::accent_cstr()); // Orca: accent green
+#define s_hgreen_clr ::aptheme::accent() // APslicer : lue à chaque usage // Orca: accent green
 static wxColour s_red_clr("#D01B1B");
 
 // Orca: StateColor lacks these grey constants, so mirror the values here.
