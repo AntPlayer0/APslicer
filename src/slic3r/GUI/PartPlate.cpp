@@ -1781,7 +1781,7 @@ static Vec2d aps_place_icone(const BoundingBoxf& bed, int index, float size, flo
 void PartPlate::aps_ranger_icones()
 {
     if (m_plater == nullptr || m_shape.empty()) return;
-    const PresetBundle* preset = wxGetApp().preset_bundle;
+    PresetBundle* preset = wxGetApp().preset_bundle;
     const bool dual_bbl = preset->is_bbl_vendor() && preset->get_printer_extruder_count() == 2;
     GLCanvas3D* canvas = m_plater->get_view3D_canvas3D();
     if (canvas != nullptr)
