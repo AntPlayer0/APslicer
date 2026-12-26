@@ -40,7 +40,8 @@ cp -r "$T/APslicer" "$T/APslicer.json" "$T/OrcaFilamentLibrary" "$T/OrcaFilament
 python3 "$HERE/garde_fous.py" "$DEST"
 [ -d "$ANT_SRC/cura_meshes" ] && python3 "$HERE/plateaux_cura.py" "$DEST" "$ANT_SRC/cura/resources/definitions" "$ANT_SRC/cura_meshes/resources/meshes" "$HERE/printers_raw.json"
 python3 "$HERE/ajouts_imprimantes.py" "$DEST"   # imprimantes ajoutées à la main avec leur source ; machines sans plateau chauffant
-for c in update-index generate-id; do python3 "$O/scripts/orca_profile_tool.py" $c --vendor APslicer --profiles "$DEST" > /dev/null; done
+[ -d "$ANT_SRC/crealityprint" ] && python3 "$HERE/reglages_creality.py" "$DEST" "$ANT_SRC/crealityprint/resources/profiles"   # réglages officiels Creality
+for c in normalize update-index generate-id fix-variant; do python3 "$O/scripts/orca_profile_tool.py" $c --vendor APslicer --profiles "$DEST" > /dev/null; done
 python3 "$HERE/plateaux_generiques.py" "$DEST"
 python3 "$HERE/couture_proche.py" "$DEST"   # couture la plus proche pour toutes les marques
 python3 "$HERE/reglages_qualite.py" "$DEST"   # murs, 1re couche et patte d'éléphant alignés sur les profils des fabricants
