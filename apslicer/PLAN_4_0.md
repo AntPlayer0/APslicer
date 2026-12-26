@@ -13,7 +13,8 @@ Mis à jour le 26/12/2026 à 10 h 25. ✅ fait et vu à l'écran · 🟡 codé, 
 
 ## Méthode
 - Dépôt de travail : branche locale dev33 ; envoyée sur apslicer-2 (Windows, environ 75 min) et apslicer-langues (captures).
-- Envoyer d'abord sur apslicer-langues : si Linux compile et que les images sont bonnes, envoyer sur apslicer-2.
+- WINDOWS D'ABORD (décision d'Antho, 26/12) : envoyer sur apslicer-2 tout de suite. Linux ne sert qu'aux tests et aux captures,
+  en même temps. Aucune version Linux ni Mac à préparer pour l'instant.
 - Captures sans reconstruire : numéro du run dans apslicer/langues_run.txt.
 - Livraison : installateur coupé en morceaux de 24 Mo + .bat, dans I:\CLAUDE\APslicer_test_<version>.
 

@@ -23,7 +23,7 @@
 #include "format.hpp"
 #include "libslic3r/AppConfig.hpp"
 #include "libslic3r/PresetBundle.hpp"
-#include "libslic3r/libslic3r_version.h"
+#include "libslic3r_version.h"
 
 namespace Slic3r::GUI {
 
