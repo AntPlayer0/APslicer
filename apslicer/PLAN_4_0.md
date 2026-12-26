@@ -20,7 +20,9 @@ Mis à jour le 25/12/2026 à 23 h 20. ✅ fait et vu à l'écran · 🟡 codé, 
 ## Version 3.3.6 (en construction : langues 51851103392, Windows 51851103489)
 - 🟡 cloud rétabli sur les anciennes installations, flèches sans débordement, accueil avec raccourcis
 
-## Version 3.3.7 (Linux et captures : bons, vus dans 5 langues ; Windows en construction : 51868557878 ; puis livrer sur I: quand le PC est allumé)
+## Version 3.3.7 (PRÊTE : Windows réussi, run 51868557878, brouillon test-3.3.7)
+- Installateur vérifié et découpé dans /mnt/user-data/outputs/t337 : le copier dans I:\CLAUDE\APslicer_test_3.3.7 dès que le PC
+  est allumé, copier aussi ce plan, puis prévenir Antho par notification (après 9 h). Il lance l'installation lui-même.
 - 🟡 Peser ma bobine : neuve ou entamée, marque, poids de la bobine vide (82 marques, SpoolmanDB)
 - ✅ ~~Onglet Communauté « À venir »~~
 - ✅ ~~Bouton « i » dans la barre du haut : demandes et problèmes sur GitHub~~
@@ -73,6 +75,9 @@ Mis à jour le 25/12/2026 à 23 h 20. ✅ fait et vu à l'écran · 🟡 codé, 
 - Corrigé partout : ponts laissés sans support (Anycubic, SeeMeCNC, TwoTrees…), pointes trop fines sur grosses buses,
   réglage par défaut absent ou trop épais, extrusion relative sans remise à zéro, support demandé sur la 2e tête.
 - 🟡 Bornes agrandies dans le logiciel (Creality K2, SPARKX i7, SeeMeCNC 2 m) : à revérifier avec la version 3.3.7 compilée
+- 🟡 (3.3.8) Machines sans plateau chauffant : 121 réglages demandaient d'attendre un plateau qui ne chauffe pas (blocage possible).
+  Corrigé d'après Cura et Dagoma (`sans_plateau.json`). Le logiciel est corrigé aussi pour la 2e couche (Klipper) : à compiler,
+  puis relancer le test ; 53 erreurs « plateau » attendues tant que la nouvelle version Linux n'est pas utilisée.
 - ❌ KINARB : le départ du fabricant n'a pas de G28 ; la personne est prévenue. Chercher le vrai fichier
 - ❌ Snapmaker U1 et Prusa INDX : le test en ligne de commande s'arrête ; vérifier dans la vraie fenêtre
 - ❌ Anycubic Kobra 3 : zone interdite tout autour du plateau, voir si le test est trop sévère
@@ -114,10 +119,12 @@ Mis à jour le 25/12/2026 à 23 h 20. ✅ fait et vu à l'écran · 🟡 codé, 
 - Pour une autorisation ou une version prête : notification sur le téléphone. Pas la nuit (avant 9 h), il dort.
 
 ## Imprimantes vues par Antho sur Le Bon Coin et absentes du catalogue
-- ❌ Raise3D Pro2 et Pro2 Plus (305×305×300 et 305×305×605, 280 de large à 2 têtes, G-code accepté)
-- ❌ Dagoma Discovery200 (200×200×200, réglages dans dagoma3d/CuraByDagoma), EasyThreeD K10, FoldaRap, UP Box, UP Mini,
-  QIDI X-one2, Bresser Raptor, 3D Systems Cube / CubeX / CubePro, Totem / Sentry (nom à confirmer)
-- Fermées, à indiquer clairement au lieu de les cacher : Zortrax (fichiers .zcode) ; à vérifier pour Cube/CubeX et UP
+- 🟡 Ajoutées pour la 3.3.8 (`ajouts_imprimantes.py`) : Raise3D Pro2 et Pro2 Plus, Dagoma Discovery200, Bresser Raptor (à vérifier),
+  EasyThreeD K10 et QIDI X-one2 (une source). Images : illustrations.
+- Fermées, à dire clairement dans la recherche au lieu de ne rien afficher :
+  Zortrax (.zcode) ; 3D Systems Cube et CubePro (fichiers chiffrés ; un module Cura libre existe : mirdoc/Cura-CubePrinterPlugin,
+  à étudier) ; CubeX (accepte aussi le .bfb non chiffré) ; UP Box / UP Mini (G-code seulement en passant par UP Studio 2).
+- ❌ Sans source trouvée : FoldaRap, Totem / Sentry (nom à confirmer).
 - 13 modèles sans image
 
 ## Ensuite, dans cet ordre

@@ -5602,6 +5602,8 @@ void GCode::_print_first_layer_bed_temperature(GCodeOutputStream &file, Print &p
     // Is the bed temperature set by the provided custom G-code?
     int  temp_by_gcode     = -1;
     bool temp_set_by_gcode = custom_gcode_sets_temperature(gcode, 140, 190, false, temp_by_gcode);
+    if (wait) // machine start G-code
+        m_bed_off_by_start_gcode = temp_set_by_gcode && temp_by_gcode == 0;
     // BBS
 #if 0
     if (temp_set_by_gcode && temp_by_gcode >= 0 && temp_by_gcode < 1000)
@@ -5611,7 +5613,7 @@ void GCode::_print_first_layer_bed_temperature(GCodeOutputStream &file, Print &p
     // Always call m_writer.set_bed_temperature() so it will set the internal "current" state of the bed temp as if
     // the custom start G-code emited these.
     std::string set_temp_gcode = m_writer.set_bed_temperature(bed_temp, wait);
-    if (! temp_set_by_gcode)
+    if (! temp_set_by_gcode && ! m_bed_off_by_start_gcode)
         file.write(set_temp_gcode);
 }
 
@@ -7067,7 +7069,8 @@ LayerResult GCode::process_layer(
             bed_temp = get_highest_bed_temperature(false,print);
         else
             bed_temp = get_bed_temperature(first_extruder_id, false, m_config.curr_bed_type);
-        gcode += m_writer.set_bed_temperature(bed_temp);
+        if (! m_bed_off_by_start_gcode)
+            gcode += m_writer.set_bed_temperature(bed_temp);
         // Mark the temperature transition from 1st to 2nd layer to be finished.
         m_second_layer_things_done = true;
     }

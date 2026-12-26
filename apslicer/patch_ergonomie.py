@@ -128,6 +128,7 @@ def appliquer(patch):
     appliquer_securite_fichiers(patch)
     appliquer_securite_archives(patch)
     appliquer_confiance(patch)
+    appliquer_sans_plateau(patch)
     patch('src/slic3r/GUI/GUI_Utils.hpp', [
         (": P(parent, id, title, pos, size, style, name)\n    {\n        int dpi = get_dpi_for_window(this);",
          ": P(parent, id, title, pos, size,\n"
@@ -2037,4 +2038,20 @@ def appliquer_confiance(patch):
         (re.compile(r'(this->add\("extruder_printable_height", coFloats\);(?:\n    def->[^\n]*){4}\n    def->max      = )1000;'), r'\g<1>10000;'),
         # Creality K2 : 30 mm chez le fabricant ; 0 = non utilisé
         (re.compile(r'(this->add\("retraction_distances_when_cut",coFloats\);(?:\n    def->[^\n]*){3}\n    def->min = )10;\n    def->max = 18;'), r'\g<1>0;\n    def->max = 100;'),
+    ])
+
+
+def appliquer_sans_plateau(patch):
+    # Un G-code de départ qui coupe le plateau (« M140 S0 ») désigne une machine sans plateau chauffant : le slicer ne le
+    # rallume plus à la 2e couche. Sous Klipper, cette demande arrêtait l'impression.
+    patch('src/libslic3r/GCode.hpp', [
+        (re.compile(r'(\n    bool +m_second_layer_things_done[^\n]*\n)(?!    // APslicer: the start)'),
+         r'\1    // APslicer: the start G-code turns the bed off (M140 S0): the machine has no heated bed.\n    bool m_bed_off_by_start_gcode{ false };\n'),
+    ])
+    patch('src/libslic3r/GCode.cpp', [
+        (re.compile(r'(    bool temp_set_by_gcode = custom_gcode_sets_temperature\(gcode, 140, 190, false, temp_by_gcode\);\n)(?!    if \(wait\))'),
+         r'\1    if (wait) // machine start G-code\n        m_bed_off_by_start_gcode = temp_set_by_gcode && temp_by_gcode == 0;\n'),
+        (re.compile(r'(std::string set_temp_gcode = m_writer\.set_bed_temperature\(bed_temp, wait\);\n    if \(! temp_set_by_gcode)\)'), r'\1 && ! m_bed_off_by_start_gcode)'),
+        (re.compile(r'(\n        )(gcode \+= m_writer\.set_bed_temperature\(bed_temp\);\n        // Mark the temperature)'),
+         r'\1if (! m_bed_off_by_start_gcode)\1    \2'),
     ])

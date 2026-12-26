@@ -925,6 +925,8 @@ protected:
     bool                                m_brim_done;
     // Flag indicating whether the nozzle temperature changes from 1st to 2nd layer were performed.
     bool                                m_second_layer_things_done;
+    // APslicer: the start G-code turns the bed off (M140 S0): the machine has no heated bed.
+    bool m_bed_off_by_start_gcode{ false };
     // Index of a last object copy extruded.
     std::pair<const PrintObject*, Point> m_last_obj_copy;
 
