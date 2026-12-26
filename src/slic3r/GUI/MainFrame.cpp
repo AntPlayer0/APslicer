@@ -1932,7 +1932,7 @@ void MainFrame::fit_tab_labels()
 
     auto* ctrl  = m_tabpanel->GetBtnsListCtrl();
     auto* sizer = ctrl->GetBtnsSizer();
-    int   count = sizer->GetItemCount();
+    int   count = int(ctrl->aps_nombre()); // APslicer : des onglets peuvent être cachés
 
     // Restore all
     for (size_t i = 1; i < count; ++i)

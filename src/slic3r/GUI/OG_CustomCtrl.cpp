@@ -938,7 +938,7 @@ void OG_CustomCtrl::CtrlLine::render(wxDC& dc, wxCoord h_pos, wxCoord v_pos)
         // APslicer : pointillés du nom jusqu à la valeur, pour suivre la ligne des yeux
         if (const int debut = rect_label.GetRight() + ctrl->m_em_unit, fin = h_pos - ctrl->m_em_unit; fin - debut > 2 * ctrl->m_em_unit) {
             dc.SetPen(*wxTRANSPARENT_PEN);
-            dc.SetBrush(wxBrush(wxGetApp().dark_mode() ? wxColour(86, 86, 92) : wxColour(200, 200, 200)));
+            dc.SetBrush(wxBrush(wxGetApp().dark_mode() ? wxColour(140, 140, 146) : wxColour(150, 150, 150)));
             const int pas = std::max(5, ctrl->m_em_unit * 7 / 10), pt = std::max(1, ctrl->m_em_unit / 8);
             for (int x = fin - (fin - debut) / pas * pas; x <= fin; x += pas)
                 dc.DrawRectangle(x, v_pos + height / 2 + ctrl->m_em_unit / 3, pt, pt);

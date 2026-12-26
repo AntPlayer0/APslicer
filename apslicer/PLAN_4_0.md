@@ -22,6 +22,13 @@ Mis à jour le 26/12/2026 à 15 h. ✅ fait et vu à l'écran · 🟡 codé, pas
 - 🟡 cloud rétabli sur les anciennes installations, flèches sans débordement, accueil avec raccourcis
 
 ## Version 3.3.10 (commencée ; à construire avec les prochains retours d'Antho, pour économiser)
+- 🟡 Bouton « Éditer » à côté de Paramètres (idée d'Antho) : ordre des onglets et des imprimantes en glissant, œil pour cacher un onglet,
+  choix des outils de la barre, côté du panneau, barre d'onglets en haut ou en bas ; tout de suite, sans fermer la fenêtre
+- 🟡 Barre d'outils : tirer une flèche (curseur ↔) pour l'élargir ou la réduire ; taille retenue
+- 🟡 Aperçu : le résumé (durée, grammes) s'agrandit ou se réduit par son coin en bas à gauche ; taille retenue
+- 🟡 Mode sombre : outils grisés, catégories de gauche, pointillés, traits et bords plus clairs ; plus de voile blanc au survol avec le contraste
+- ❌ « Éditer », étape 2 : déplacer directement dans l'interface (barres à gauche ou à droite, outils à côté du plateau), ordre des
+  imprimantes dans l'onglet Appareil, ordre des filaments
 - 🟡 « Peser ma bobine » et les autres boutons des pages de réglages : jamais plus petits que leur texte
 
 - 🟡 Ender-3 V2, CR-6 SE et Ender-3 V3 SE : patte d'éléphant 0,15 comme chez Creality (elle était à 0)

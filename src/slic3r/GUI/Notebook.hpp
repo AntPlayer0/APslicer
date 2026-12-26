@@ -41,6 +41,9 @@ public:
     void Rescale();
     bool InsertPage(size_t n, const wxString &text, bool bSelect = false, const std::string &bmp_name = "", const wxBitmap &bmp = wxNullBitmap);
     void RemovePage(size_t n);
+    // APslicer : place les boutons dans cet ordre (numéros de page) ; ceux qui n'y sont pas sont cachés
+    void   aps_ranger(const std::vector<size_t>& ordre);
+    size_t aps_nombre() const { return m_pageButtons.size(); }
     bool SetPageImage(size_t n, const std::string& bmp_name) const;
     void SetPageText(size_t n, const wxString& strText);
     void SetCompact(size_t n, bool compact); // ORCA
@@ -197,6 +200,7 @@ public:
 
         m_pageNames.insert(m_pageNames.begin() + n, id);
         GetBtnsListCtrl()->InsertPage(n, text, bSelect, bmp_name, bmp);
+        aps_ranger_onglets(); // APslicer
 
         // wxBookCtrlBase::InsertPage() only inserts into the page list and sizes the new
         // page to the current page's rect — it never touches visibility, and a freshly
@@ -309,6 +313,10 @@ public:
     }
 
     ButtonsListCtrl* GetBtnsListCtrl() const { return static_cast<ButtonsListCtrl*>(m_bookctrl); }
+    // APslicer : ordre des onglets choisi dans « Éditer ». Les pages gardent leur numéro, seuls les boutons bougent.
+    static std::vector<std::string> aps_liste(const char* cle); // réglage « a|b|c »
+    std::vector<size_t>             aps_ordre() const;
+    void                            aps_ranger_onglets();
     void SetOverflowButton(wxWindow* button) { GetBtnsListCtrl()->SetOverflowButton(button); }
 
     // Insertion index just past the first of `ids` that is present, or the end of the bar
@@ -477,6 +485,7 @@ protected:
         {
             m_pageNames.erase(m_pageNames.begin() + page);
             GetBtnsListCtrl()->RemovePage(page);
+            aps_ranger_onglets(); // APslicer
             DoSetSelectionAfterRemoval(page);
         }
 

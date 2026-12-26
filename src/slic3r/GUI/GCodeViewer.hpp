@@ -411,6 +411,7 @@ private:
     void update_shell_wipe_tower(const Print& print, bool initialized);
 
     float m_legend_height;
+    float m_aps_legende{0.f}; // APslicer : taille du résumé de l aperçu (1 = normale, 0 = pas encore lue)
     PrintEstimatedStatistics m_print_statistics;
     std::array<float, 2> m_detected_point_sizes = { 0.0f, 0.0f };
     GCodeProcessorResult::SettingsIds m_settings_ids;

@@ -4796,6 +4796,12 @@ void GCodeViewer::render_legend(float &legend_height, int canvas_width, int canv
     const float child_height = 0.3333f * max_height;
     ImGui::SetNextWindowSizeConstraints({ 0.0f, 0.0f }, { -1.0f, max_height });
     imgui.begin(std::string("Legend"), ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoMove);
+    // APslicer : taille choisie en tirant le coin en bas à gauche
+    if (m_aps_legende <= 0.f) {
+        const std::string taille = wxGetApp().app_config->get("apslicer_taille_resume");
+        m_aps_legende = taille.empty() ? 1.f : std::clamp(float(std::atof(taille.c_str())) / 100.f, 0.6f, 1.6f);
+    }
+    ImGui::SetWindowFontScale(m_aps_legende);
 
     enum class EItemType : unsigned char
     {
@@ -6316,7 +6322,32 @@ void GCodeViewer::render_legend(float &legend_height, int canvas_width, int canv
 
 
     legend_height = ImGui::GetCurrentWindow()->Size.y;
+    const ImVec2 aps_pos = ImGui::GetWindowPos(), aps_taille = ImGui::GetWindowSize();
     imgui.end();
+    { // APslicer : prise dans le coin
+        const float cote = 16.f * m_scale;
+        ImGui::SetNextWindowPos(ImVec2(aps_pos.x, aps_pos.y + aps_taille.y - cote), ImGuiCond_Always);
+        ImGui::SetNextWindowSize(ImVec2(cote, cote), ImGuiCond_Always);
+        ImGui::PushStyleVar(ImGuiStyleVar_WindowMinSize, ImVec2(1.f, 1.f));
+        ImGui::PushStyleVar(ImGuiStyleVar_WindowBorderSize, 0.f);
+        ImGui::PushStyleColor(ImGuiCol_WindowBg, ImVec4(0.f, 0.f, 0.f, 0.f));
+        ImGui::Begin("##aps_coin_resume", nullptr, ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoSavedSettings | ImGuiWindowFlags_NoFocusOnAppearing);
+        ImGui::InvisibleButton("##coin", ImVec2(cote, cote));
+        const bool actif = ImGui::IsItemActive() || ImGui::IsItemHovered();
+        if (ImGui::IsItemActive() && ImGui::GetIO().MouseDelta.x != 0.f) {
+            m_aps_legende = std::clamp(m_aps_legende * (aps_taille.x - ImGui::GetIO().MouseDelta.x) / std::max(1.f, aps_taille.x), 0.6f, 1.6f);
+            wxGetApp().plater()->get_current_canvas3D()->set_as_dirty();
+            wxGetApp().plater()->get_current_canvas3D()->request_extra_frame();
+        }
+        if (ImGui::IsItemDeactivated())
+            wxGetApp().app_config->set("apslicer_taille_resume", std::to_string(int(m_aps_legende * 100.f + 0.5f)));
+        const ImU32 trait = ImGui::GetColorU32(actif ? ImVec4(::aptheme::rf(), ::aptheme::gf(), ::aptheme::bf(), 1.f) : ImVec4(1.f, 1.f, 1.f, 0.6f));
+        for (const float d : {0.45f, 0.8f}) // petits traits en biais
+            ImGui::GetWindowDrawList()->AddLine(ImVec2(aps_pos.x + 0.15f * cote, aps_pos.y + aps_taille.y - d * cote), ImVec2(aps_pos.x + d * cote, aps_pos.y + aps_taille.y - 0.15f * cote), trait, 1.5f * m_scale);
+        ImGui::End();
+        ImGui::PopStyleColor();
+        ImGui::PopStyleVar(2);
+    }
     ImGui::PopStyleColor(7);
     ImGui::PopStyleVar(2);
 }

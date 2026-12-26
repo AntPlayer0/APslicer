@@ -174,7 +174,7 @@ inline wxColour couleur_accessible(const wxColour& c, bool sombre)
     const int r = c.Red(), g = c.Green(), b = c.Blue(), mx = std::max({r, g, b}), mn = std::min({r, g, b}), ecart = mx - mn;
     if (a.contraste && ecart < 18) {
         if (!sombre && mx > 85 && mx < 180) return wxColour(0x33, 0x36, 0x3A);
-        if (sombre && mx > 110 && mx < 215) return wxColour(0xE9, 0xEA, 0xEB); // pas une couleur du tableau clair/sombre : elle ne doit pas être convertie deux fois
+        if (sombre && mx >= 128 && mx < 215) return wxColour(0xE9, 0xEA, 0xEB); // pas une couleur du tableau clair/sombre : elle ne doit pas être convertie deux fois
         if (sombre && mx >= 0x24 && mx < 0x42) return wxColour(r * 45 / 100, g * 45 / 100, b * 45 / 100); // fonds presque noirs
         return c;
     }

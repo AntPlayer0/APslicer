@@ -11606,7 +11606,7 @@ GLCanvas3D::ApsDefil GLCanvas3D::aps_defil() const
     ApsDefil    d;
     const float vue    = get_canvas_size().get_width();
     const float barre  = get_top_toolbar_width();
-    const float largeur = std::min(std::max(0.6f * vue, 12.f * get_top_toolbar_height()), vue - 2.f * get_collapse_toolbar_width());
+    const float largeur = std::min(std::max((m_aps_part > 0.f ? m_aps_part : 0.6f) * vue, 6.f * get_top_toolbar_height()), vue - 2.f * get_collapse_toolbar_width());
     d.gauche = 0.5f * (vue - largeur);
     d.droite = d.gauche + largeur;
     if (m_canvas_type == ECanvasType::CanvasView3D && m_main_toolbar.is_enabled() && barre > d.droite - d.gauche) {
@@ -11645,12 +11645,25 @@ GLCanvas3D::ApsDefil GLCanvas3D::aps_defil() const
 // APslicer : une flèche discrète de chaque côté ; au bout de la barre, on repart de l'autre côté
 void GLCanvas3D::aps_fleches_barre()
 {
-    const ApsDefil d = aps_defil();
-    if (d.maxi <= 0.f) {
-        m_aps_defil = 0.f;
-        return;
+    if (m_aps_part <= 0.f) {
+        const std::string part = wxGetApp().app_config->get("apslicer_largeur_barre");
+        m_aps_part = part.empty() ? 0.6f : std::clamp(float(std::atof(part.c_str())) / 100.f, 0.15f, 1.f);
     }
-    m_aps_defil = std::clamp(m_aps_defil, 0.f, d.maxi);
+    ApsDefil d = aps_defil();
+    // Tout est affiché : il reste une petite prise à chaque bout pour resserrer la barre
+    const bool entiere = d.maxi <= 0.f;
+    if (entiere) {
+        m_aps_defil = 0.f;
+        if (m_canvas_type != ECanvasType::CanvasView3D || !m_main_toolbar.is_enabled() || m_main_toolbar.get_width() == 0.f)
+            return;
+        d.fleche = 0.3f * get_top_toolbar_height();
+        d.debut  = float(get_main_toolbar_offset());
+        d.fin    = d.debut + get_top_toolbar_width();
+        d.gauche = d.debut - d.fleche;
+        d.droite = d.fin + d.fleche;
+    } else
+        m_aps_defil = std::clamp(m_aps_defil, 0.f, d.maxi);
+    bool curseur = m_aps_tire;
     const float  h    = get_top_toolbar_height();
     ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(0.f, 0.f));
     ImGui::PushStyleVar(ImGuiStyleVar_WindowBorderSize, 0.f);
@@ -11664,7 +11677,21 @@ void GLCanvas3D::aps_fleches_barre()
         ImGui::PushStyleColor(ImGuiCol_WindowBg, ImVec4(0.f, 0.f, 0.f, 0.f));
         ImGui::Begin(vers_droite ? "##aps_barre_suite" : "##aps_barre_debut", nullptr,
                      ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoSavedSettings | ImGuiWindowFlags_NoFocusOnAppearing);
-        if (ImGui::InvisibleButton("##fleche", ImVec2(cadre, h))) {
+        const bool clic = ImGui::InvisibleButton("##fleche", ImVec2(cadre, h));
+        curseur |= ImGui::IsItemHovered();
+        // Tirer une flèche change la largeur de la barre, qui reste centrée ; un simple clic montre la suite des outils
+        if (ImGui::IsItemActivated()) { m_aps_tire = true; m_aps_bouge = false; }
+        if (ImGui::IsItemActive() && (m_aps_bouge || std::abs(ImGui::GetMouseDragDelta(ImGuiMouseButton_Left, 0.f).x) > 5.f)) {
+            const float vue = float(get_canvas_size().get_width());
+            m_aps_bouge = true;
+            m_aps_part  = std::clamp(2.f * std::abs(ImGui::GetMousePos().x - 0.5f * vue) / std::max(1.f, vue), 0.15f, 1.f);
+            m_canvas->CallAfter([this]() { set_as_dirty(); request_extra_frame(); wxWakeUpIdle(); });
+        }
+        if (ImGui::IsItemDeactivated()) {
+            m_aps_tire = false;
+            if (m_aps_bouge) wxGetApp().app_config->set("apslicer_largeur_barre", std::to_string(int(m_aps_part * 100.f + 0.5f)));
+        }
+        if (clic && !m_aps_bouge && !entiere) {
             if (vers_droite)
                 m_aps_defil = m_aps_defil >= d.maxi - 1.f ? 0.f : d.suivant;
             else
@@ -11679,11 +11706,19 @@ void GLCanvas3D::aps_fleches_barre()
         const float  sens  = vers_droite ? 1.f : -1.f;
         const ImU32  trait = ImGui::IsItemHovered() ? IM_COL32(int(::aptheme::rf() * 255), int(::aptheme::gf() * 255), int(::aptheme::bf() * 255), 255) : (m_is_dark ? IM_COL32(220, 220, 220, 200) : IM_COL32(60, 66, 70, 200));
         const ImVec2 pts[3] = {ImVec2(cx - sens * 0.5f * t, cy - t), ImVec2(cx + sens * 0.5f * t, cy), ImVec2(cx - sens * 0.5f * t, cy + t)};
-        ImGui::GetWindowDrawList()->AddPolyline(pts, 3, trait, 0, std::max(1.5f, 0.09f * d.fleche));
+        if (entiere) // deux petits traits : la prise
+            for (const float dx : {-0.12f, 0.12f})
+                ImGui::GetWindowDrawList()->AddLine(ImVec2(cx + dx * d.fleche * 2.f, cy - 0.18f * h), ImVec2(cx + dx * d.fleche * 2.f, cy + 0.18f * h), trait, std::max(1.f, 0.03f * h));
+        else
+            ImGui::GetWindowDrawList()->AddPolyline(pts, 3, trait, 0, std::max(1.5f, 0.09f * d.fleche));
         ImGui::End();
         ImGui::PopStyleColor();
     }
     ImGui::PopStyleVar(4);
+    if (curseur != m_aps_curseur) { // double flèche ↔ : la barre se tire
+        m_aps_curseur = curseur;
+        m_canvas->SetCursor(curseur ? wxCursor(wxCURSOR_SIZEWE) : *wxSTANDARD_CURSOR);
+    }
 }
 
 int GLCanvas3D::get_main_toolbar_offset() const
