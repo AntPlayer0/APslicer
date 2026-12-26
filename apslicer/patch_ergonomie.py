@@ -2632,7 +2632,7 @@ def appliquer_340(patch):
 \2"""),
     ])
     patch('src/slic3r/GUI/Plater.cpp', [
-        (re.compile(r'(    auto check = \[&filename, this\] \(bool yes_or_no\) \{\n)(?!        if \(aps_reprise)'), r'\1        if (aps_reprise) return true;\n'),
+        ('    auto check = [&filename, this] (bool yes_or_no) {\n', '    auto check = [&filename, aps_reprise, this] (bool yes_or_no) {\n        if (aps_reprise) return true;\n'),
         (re.compile(r'(    auto filename = filename2;\n)(?!    const bool aps_reprise)(    auto check = )'),
          r'\1    const bool aps_reprise = originfile.StartsWith("<reprise"); // APslicer : projet remis en place après un changement d affichage\n\2'),
         ('    if (originfile == "<silence>") {\n        strategy = strategy | LoadStrategy::Silence;', '    if (originfile == "<silence>" || aps_reprise) {\n        strategy = strategy | LoadStrategy::Silence;'),
