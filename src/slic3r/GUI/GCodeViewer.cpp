@@ -1153,7 +1153,7 @@ void GCodeViewer::SequentialView::GCodeWindow::render(float top, float bottom, f
     const ImVec2 aps_pos = ImGui::GetWindowPos(), aps_taille = ImGui::GetWindowSize(); // APslicer
     imgui.end();
     { // APslicer : prise dans le coin
-        const auto etat = apsapercu::prise(ImVec2(aps_pos.x, aps_pos.y + aps_taille.y), 22.f * m_scale, m_aps_prise, ::aptheme::accent_texte(true), 2.f * m_scale);
+        const auto etat = apsapercu::prise(ImVec2(aps_pos.x, aps_pos.y + aps_taille.y), 15.f * m_scale, m_aps_prise, ::aptheme::accent_texte(true), 2.f * m_scale);
         if (etat == apsapercu::Prise::Tenue) {
             m_aps_l = std::max(90.f, (aps_pos.x + aps_taille.x - ImGui::GetMousePos().x) / m_scale);
             m_aps_h = std::max(50.f, (ImGui::GetMousePos().y - aps_pos.y) / m_scale);
