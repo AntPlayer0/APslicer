@@ -20,12 +20,12 @@ Mis à jour le 25/12/2026 à 23 h 20. ✅ fait et vu à l'écran · 🟡 codé, 
 ## Version 3.3.6 (en construction : langues 51851103392, Windows 51851103489)
 - 🟡 cloud rétabli sur les anciennes installations, flèches sans débordement, accueil avec raccourcis
 
-## Version 3.3.7 (langues en construction depuis le 25/12 à 23 h 50, puis pousser dev33 sur apslicer-2)
+## Version 3.3.7 (Linux et captures : bons, vus dans 5 langues ; Windows en construction : 51868557878 ; puis livrer sur I: quand le PC est allumé)
 - 🟡 Peser ma bobine : neuve ou entamée, marque, poids de la bobine vide (82 marques, SpoolmanDB)
-- 🟡 Onglet Communauté « À venir »
-- 🟡 Bouton « i » dans la barre du haut : demandes et problèmes sur GitHub
-- 🟡 Réglages : valeur plus près du nom, pointillés, listes assez larges
-- 🟡 Outils du plateau : barre courte et centrée, flèches
+- ✅ ~~Onglet Communauté « À venir »~~
+- ✅ ~~Bouton « i » dans la barre du haut : demandes et problèmes sur GitHub~~
+- ✅ ~~Réglages : valeur plus près du nom, pointillés, listes assez larges~~
+- ✅ ~~Outils du plateau : barre courte et centrée, flèches~~
 - 🟡 Images dans la liste des imprimantes
 - 🟡 Alerte et retrait des commandes cachées dans un projet 3MF
 - 🟡 Archive piégée refusée (3MF, AMF), coordonnées impossibles refusées (STL, OBJ…)
@@ -68,7 +68,7 @@ Mis à jour le 25/12/2026 à 23 h 20. ✅ fait et vu à l'écran · 🟡 codé, 
 
 ## Contrôle de TOUTES les imprimantes (nuit du 25 au 26/12)
 - ✅ `test_decoupe.py` passe maintenant sur les 3 515 imprimantes (73 marques) : cube + pont avec supports.
-  Départ : 3 208 bonnes (91 %). Après corrections : 3 458 (98,4 %). Relancer après chaque changement de réglages :
+  Départ : 3 208 bonnes (91 %). Le 26/12 à 1 h 12 : 3 468 (98,7 %), et 19 de plus attendues avec la version compilée.
   `gh workflow run apslicer_test_decoupe.yml --ref apslicer-reprise -f run_id=<run avec une version Linux>`
 - Corrigé partout : ponts laissés sans support (Anycubic, SeeMeCNC, TwoTrees…), pointes trop fines sur grosses buses,
   réglage par défaut absent ou trop épais, extrusion relative sans remise à zéro, support demandé sur la 2e tête.
