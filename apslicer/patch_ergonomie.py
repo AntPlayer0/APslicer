@@ -134,6 +134,7 @@ def appliquer(patch):
     appliquer_pages_reglages(patch)
     appliquer_marge_noms(patch)
     appliquer_grand_texte(patch)
+    appliquer_places_outils(patch)
     patch('src/slic3r/GUI/GUI_Utils.hpp', [
         (": P(parent, id, title, pos, size, style, name)\n    {\n        int dpi = get_dpi_for_window(this);",
          ": P(parent, id, title, pos, size,\n"
@@ -1595,7 +1596,7 @@ def appliquer_barre_outils_fleches(patch):
         (re.compile(r'(    int get_main_toolbar_offset\(\) const;\n)(?!    // APslicer)'),
          r'\1    // APslicer : barre d outils plus large que la vue = flèches de défilement\n'
          r'    float m_aps_defil{0.f};\n'
-         r'    struct ApsDefil { float gauche{0.f}, droite{0.f}, fleche{0.f}, maxi{0.f}; };\n'
+         r'    struct ApsDefil { float gauche{0.f}, droite{0.f}, fleche{0.f}, maxi{0.f}, debut{0.f}, fin{0.f}, suivant{0.f}, precedent{0.f}; };\n'
          r'    ApsDefil aps_defil() const;\n'
          r'    void     aps_fleches_barre();\n'),
     ])
@@ -1614,6 +1615,32 @@ GLCanvas3D::ApsDefil GLCanvas3D::aps_defil() const
     if (m_canvas_type == ECanvasType::CanvasView3D && m_main_toolbar.is_enabled() && barre > d.droite - d.gauche) {
         d.fleche = 0.6f * get_top_toolbar_height();
         d.maxi   = std::max(0.f, barre - (d.droite - d.gauche - 2.f * d.fleche));
+
+        // Seulement des outils entiers entre les flèches : celui qui serait coupé attend la page suivante
+        std::vector<std::pair<float, float>> outils;
+        float x = 0.f;
+        m_main_toolbar.aps_places(outils, x);
+        x += m_main_toolbar.get_width() + get_separator_toolbar_width(true);
+        m_gizmos.aps_places(outils, x);
+        x += m_gizmos.get_scaled_total_width() + get_separator_toolbar_width(false);
+        m_assemble_view_toolbar.aps_places(outils, x);
+        const float place = d.droite - d.gauche - 2.f * d.fleche, position = std::clamp(m_aps_defil, 0.f, d.maxi);
+        const float bord  = 0.06f * get_top_toolbar_height();
+        d.debut     = d.gauche + d.fleche;
+        d.fin       = d.droite - d.fleche;
+        d.suivant   = d.maxi;
+        d.precedent = 0.f;
+        const float origine = d.debut - position;
+        for (const auto& [debut, fin] : outils) {
+            if (debut < position - 0.5f) { // caché ou coupé à gauche
+                d.debut     = std::max(d.debut, origine + fin + bord);
+                d.precedent = std::max(0.f, fin + bord - place);
+            } else if (fin > position + place + 0.5f) { // caché ou coupé à droite
+                d.fin     = std::min(d.fin, origine + debut - bord);
+                d.suivant = std::clamp(debut - bord, 0.f, d.maxi);
+                break;
+            }
+        }
     }
     return d;
 }
@@ -1628,29 +1655,30 @@ void GLCanvas3D::aps_fleches_barre()
     }
     m_aps_defil = std::clamp(m_aps_defil, 0.f, d.maxi);
     const float  h    = get_top_toolbar_height();
-    const float  page = 0.8f * (d.droite - d.gauche - 2.f * d.fleche);
     ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(0.f, 0.f));
     ImGui::PushStyleVar(ImGuiStyleVar_WindowBorderSize, 0.f);
     ImGui::PushStyleVar(ImGuiStyleVar_WindowRounding, 0.f);
     ImGui::PushStyleVar(ImGuiStyleVar_WindowMinSize, ImVec2(1.f, 1.f));
     for (const bool vers_droite : {false, true}) {
-        ImGui::SetNextWindowPos(ImVec2(vers_droite ? d.droite - d.fleche : d.gauche, 0.f), ImGuiCond_Always);
-        ImGui::SetNextWindowSize(ImVec2(d.fleche, h), ImGuiCond_Always);
+        // Le fond de la flèche va jusqu'au premier outil entier
+        const float cadre = vers_droite ? d.droite - d.fin : d.debut - d.gauche;
+        ImGui::SetNextWindowPos(ImVec2(vers_droite ? d.fin : d.gauche, 0.f), ImGuiCond_Always);
+        ImGui::SetNextWindowSize(ImVec2(cadre, h), ImGuiCond_Always);
         ImGui::PushStyleColor(ImGuiCol_WindowBg, ImVec4(0.f, 0.f, 0.f, 0.f));
         ImGui::Begin(vers_droite ? "##aps_barre_suite" : "##aps_barre_debut", nullptr,
                      ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoSavedSettings | ImGuiWindowFlags_NoFocusOnAppearing);
-        if (ImGui::InvisibleButton("##fleche", ImVec2(d.fleche, h))) {
+        if (ImGui::InvisibleButton("##fleche", ImVec2(cadre, h))) {
             if (vers_droite)
-                m_aps_defil = m_aps_defil >= d.maxi - 1.f ? 0.f : std::min(m_aps_defil + page, d.maxi);
+                m_aps_defil = m_aps_defil >= d.maxi - 1.f ? 0.f : d.suivant;
             else
-                m_aps_defil = m_aps_defil <= 1.f ? d.maxi : std::max(m_aps_defil - page, 0.f);
+                m_aps_defil = m_aps_defil <= 1.f ? d.maxi : d.precedent;
             // Le GL de cette image est déjà décidé : redessiner juste après, sans attendre un mouvement de souris
             m_canvas->CallAfter([this]() { set_as_dirty(); request_extra_frame(); wxWakeUpIdle(); });
         }
         const ImVec2 p     = ImGui::GetWindowPos();
-        ImGui::GetWindowDrawList()->AddRectFilled(p, ImVec2(p.x + d.fleche, p.y + h), m_is_dark ? IM_COL32(46, 46, 49, 240) : IM_COL32(250, 250, 250, 240),
+        ImGui::GetWindowDrawList()->AddRectFilled(p, ImVec2(p.x + cadre, p.y + h), m_is_dark ? IM_COL32(46, 46, 49, 240) : IM_COL32(250, 250, 250, 240),
                                                   0.2f * h, vers_droite ? ImDrawFlags_RoundCornersBottomRight : ImDrawFlags_RoundCornersBottomLeft);
-        const float  cx    = p.x + 0.5f * d.fleche, cy = p.y + 0.5f * h, t = 0.22f * d.fleche;
+        const float  cx    = vers_droite ? p.x + cadre - 0.5f * d.fleche : p.x + 0.5f * d.fleche, cy = p.y + 0.5f * h, t = 0.22f * d.fleche;
         const float  sens  = vers_droite ? 1.f : -1.f;
         const ImU32  trait = ImGui::IsItemHovered() ? IM_COL32(int(::aptheme::rf() * 255), int(::aptheme::gf() * 255), int(::aptheme::bf() * 255), 255) : (m_is_dark ? IM_COL32(220, 220, 220, 200) : IM_COL32(60, 66, 70, 200));
         const ImVec2 pts[3] = {ImVec2(cx - sens * 0.5f * t, cy - t), ImVec2(cx + sens * 0.5f * t, cy), ImVec2(cx - sens * 0.5f * t, cy + t)};
@@ -1702,7 +1730,7 @@ def appliquer_retours_3_3_5(patch):
          r'        if (defil.maxi <= 0.f) return;\n'
          r'        if (actif) {\n'
          r'            glsafe(::glEnable(GL_SCISSOR_TEST));\n'
-         r'            glsafe(::glScissor(int(defil.gauche + defil.fleche), 0, int(defil.droite - defil.gauche - 2.f * defil.fleche), get_canvas_size().get_height()));\n'
+         r'            glsafe(::glScissor(int(defil.debut), 0, int(defil.fin - defil.debut), get_canvas_size().get_height()));\n'
          r'        } else\n'
          r'            glsafe(::glDisable(GL_SCISSOR_TEST));\n'
          r'    };\n'
@@ -1799,7 +1827,7 @@ def appliquer_retours_3_3_6(patch):
     ])
     patch('src/slic3r/GUI/GLCanvas3D.hpp', [
         (re.compile(r'(    ApsDefil aps_defil\(\) const;\n)(?!    bool     aps_hors_barre)'),
-         r'\1    bool     aps_hors_barre(double x) const { const ApsDefil d = aps_defil(); return d.maxi > 0.f && (x < d.gauche + d.fleche || x > d.droite - d.fleche); }\n'),
+         r'\1    bool     aps_hors_barre(double x) const { const ApsDefil d = aps_defil(); return d.maxi > 0.f && (x < d.debut || x > d.fin); }\n'),
         (re.compile(r'(    bool     aps_hors_barre\([^\n]+\n)(?!    bool     aps_barre_repli)'),
          r'\1    bool     aps_barre_repli(const GLToolbar* barre) const { return barre == &collapse_toolbar(); }\n'),
     ])
@@ -2274,4 +2302,52 @@ def appliquer_grand_texte(patch):
         wxFontEnumerator::InvalidateCache();
 #endif
 """),
+    ])
+
+
+def appliquer_places_outils(patch):
+    # Place de chaque outil de la barre, pour ne jamais en montrer un coupé par une flèche
+    patch('src/slic3r/GUI/GLToolbar.hpp', [
+        (re.compile(r'(    float get_width\(\)[^\n]*\n)(?!    // APslicer : place)'),
+         r"""\1    // APslicer : place (début, fin) de chaque outil visible, la barre commençant à x
+    void  aps_places(std::vector<std::pair<float, float>>& places, float x) const;
+"""),
+    ])
+    patch('src/slic3r/GUI/GLToolbar.cpp', [
+        (re.compile(r'\A(?![\s\S]*GLToolbar::aps_places)([\s\S]*?)(float GLToolbar::get_width_horizontal\(\) const\n)'),
+         r"""\1// APslicer : même calcul que get_width_horizontal
+void GLToolbar::aps_places(std::vector<std::pair<float, float>>& places, float x) const
+{
+    x += m_layout.border * m_layout.scale;
+    for (const GLToolbarItem* outil : m_items) {
+        if (!outil->is_visible())
+            continue;
+        float taille = outil->is_separator() ? m_layout.separator_size : (float) m_layout.icons_size;
+        if (!outil->is_separator()) {
+            if (outil->is_action_with_text())
+                taille += outil->get_extra_size_ratio() * m_layout.icons_size;
+            if (outil->is_action_with_text_image())
+                taille += m_layout.text_size;
+            places.emplace_back(x, x + taille * m_layout.scale);
+        }
+        x += (taille + m_layout.gap_size) * m_layout.scale;
+    }
+}
+
+\2"""),
+    ])
+    patch('src/slic3r/GUI/Gizmos/GLGizmosManager.hpp', [
+        (re.compile(r'(    float get_scaled_total_width\(\) const;\n)(?!    void  aps_places)'),
+         r'\1    void  aps_places(std::vector<std::pair<float, float>>& places, float x) const; // APslicer : place de chaque outil visible\n'),
+    ])
+    patch('src/slic3r/GUI/Gizmos/GLGizmosManager.cpp', [
+        (re.compile(r'\A(?![\s\S]*GLGizmosManager::aps_places)([\s\S]*?)(float GLGizmosManager::get_scaled_total_width\(\) const\n)'),
+         r"""\1void GLGizmosManager::aps_places(std::vector<std::pair<float, float>>& places, float x) const
+{
+    x += m_layout.scaled_border();
+    for (size_t i = get_selectable_idxs().size(); i > 0; --i, x += m_layout.scaled_stride_x())
+        places.emplace_back(x, x + m_layout.scaled_icons_size());
+}
+
+\2"""),
     ])

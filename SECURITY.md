@@ -1,47 +1,33 @@
-# Security Policy
+# Sécurité / Security policy
 
-At OrcaSlicer, we are committed to maintaining the security of our ecosystem. Our policy is to ensure that we do not introduce vulnerabilities and that any security issues are addressed promptly and responsibly. We appreciate your help in improving the security of OrcaSlicer and thank you for your responsible disclosure.
-Reporting Security Bugs
+## En français
 
-## To report a security bug, please follow these guidelines:
+**Tu as trouvé une faille de sécurité ?** Ne la publie pas dans une demande visible par tous.
 
-  * Email Security Bugs:
-        Send an email to the lead maintainer at softfeverever@gmail.com.
-        Include the word "SECURITY" in the subject line of your email.
+1. Ouvre [Signaler une faille en privé](https://github.com/AntPlayer0/APslicer/security/advisories/new) (un compte GitHub gratuit suffit). Seule l'équipe d'APslicer peut lire ton message.
+2. Explique le problème : la version d'APslicer, ton système (Windows, Linux ou Mac), les étapes pour le reproduire et, si possible, un fichier d'exemple.
+3. Laisse-nous le temps de corriger avant d'en parler publiquement.
 
-  * Response Times:
-        The lead maintainer will acknowledge receipt of your email within one week (7 days).
-        A detailed response will follow within 48 hours, outlining the next steps for handling your report.
-        After the initial reply, the security team will keep you informed about the progress toward a fix and any announcements.
+**Quelles versions sont corrigées ?** Seulement la dernière version publiée. Mets APslicer à jour avant de signaler un problème.
 
-  * Information and Collaboration:
-        We may request additional information or guidance as we work on addressing the issue.
+**Pour te protéger**
+- Télécharge APslicer seulement depuis [la page officielle](https://antplayer0.github.io/APslicer/) ou depuis [les versions publiées ici](https://github.com/AntPlayer0/APslicer/releases).
+- N'ouvre pas de projet 3MF venant d'une personne en qui tu n'as pas confiance.
 
-  * Handling the Report:
-        OrcaSlicer will confirm the problem and determine the affected versions.
-        We will audit the code to find any similar issues and prepare fixes for all releases still under maintenance.
-        Fixes will be released as quickly as possible.
+**Le problème touche aussi OrcaSlicer ?** APslicer est basé sur OrcaSlicer. Signale-le-nous, et aussi à [OrcaSlicer](https://github.com/OrcaSlicer/OrcaSlicer/security).
 
-  * Third-Party Modules:
-        Report security issues in third-party modules to the respective maintainer of those modules.
+## In English
 
-## Security Disclosure Guidelines
+**Found a security flaw?** Please do not post it in a public issue.
 
-When disclosing a vulnerability, please follow these steps to ensure your report is clear and actionable:
+1. Open [Report a vulnerability privately](https://github.com/AntPlayer0/APslicer/security/advisories/new) (a free GitHub account is enough). Only the APslicer team can read your message.
+2. Explain the problem: the APslicer version, your system (Windows, Linux or Mac), the steps to reproduce it and, if possible, a sample file.
+3. Give us time to fix it before talking about it publicly.
 
-  * Provide Detailed Information:
-        Scope: Clearly define the scope of the vulnerability.
-        Potential Impact: Let us know who could be affected by this exploit.
-        Reproduction Steps: Document detailed steps to reproduce the vulnerability.
+**Which versions are fixed?** Only the latest published version. Update APslicer before reporting a problem.
 
-    Reference OWASP Guidelines:
-        Follow the <a href="https://cheatsheetseries.owasp.org/cheatsheets/Vulnerability_Disclosure_Cheat_Sheet.html">OWASP Vulnerability Disclosure Cheat Sheet</a> for best practices in vulnerability disclosure.
+**To stay safe**
+- Download APslicer only from [the official page](https://antplayer0.github.io/APslicer/) or from [the releases published here](https://github.com/AntPlayer0/APslicer/releases).
+- Do not open a 3MF project from someone you do not trust.
 
-## Security Recommendations
-
-To enhance security when using OrcaSlicer, we recommend following these steps:
-
-  * SEE SOMETHING: If you notice anything suspicious or have concerns, please report it.
-  * SAY SOMETHING: If you have any doubts or need assistance, do not hesitate to contact us.
-
-### Thank you for your commitment to the security of OrcaSlicer. Your efforts help us maintain a safe and reliable ecosystem.
+**Does the problem also affect OrcaSlicer?** APslicer is based on OrcaSlicer. Report it to us, and to [OrcaSlicer](https://github.com/OrcaSlicer/OrcaSlicer/security) too.

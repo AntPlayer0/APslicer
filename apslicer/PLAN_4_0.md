@@ -1,6 +1,6 @@
 # APslicer : plan vers la 4.0 (à relire à chaque reprise)
 
-Mis à jour le 26/12/2026 à 12 h 45. ✅ fait et vu à l'écran · 🟡 codé, pas encore vu · ❌ à faire · ⏸️ plus tard
+Mis à jour le 26/12/2026 à 13 h 30. ✅ fait et vu à l'écran · 🟡 codé, pas encore vu · ❌ à faire · ⏸️ plus tard
 
 ## Règles à ne jamais oublier
 - Rien n'est rendu public (GitHub main, Microsoft Store) sans le « oui » d'Antho. Les versions de test restent privées.
@@ -25,16 +25,27 @@ Mis à jour le 26/12/2026 à 12 h 45. ✅ fait et vu à l'écran · 🟡 codé, 
 - 🟡 53 imprimantes Klipper sans plateau chauffant : la demande de chauffe du plateau est enfin retirée (elle ne l'était que hors Klipper)
 - 🟡 Espace plus grand entre le nom d'un réglage et sa case ; cadre « Variante », recherche et « Peser ma bobine » entiers en grand texte
 - 🟡 Linux : police dyslexie affichée partout (elle ne marchait que dans la vue 3D)
+- 🟡 Barre d'outils : plus aucun outil coupé par une flèche ; chaque clic montre une page d'outils entiers
+- 🟡 Contraste renforcé vraiment visible en mode sombre (fonds presque noirs, titres clairs)
+- 🟡 QUALITÉ D'ABORD (règle d'Antho, 26/12) : 2 320 variantes sans profil officiel allaient plus vite que chez les fabricants et sans
+  correction de patte d'éléphant. Alignées sur Creality Print et PrusaSlicer (`reglages_qualite.py`, sources dedans) :
+  mur extérieur 40 mm/s, intérieur 60, accélération des murs 500, 1re couche 20, patte d'éléphant 0,1 ; remplissage inchangé
+- ✅ ~~K1 Max comparée au profil officiel Creality Print : identique (vitesses, accélérations, patte d'éléphant 0,15)~~
+- ❌ Coins gonflés ou « pincés » : dépend du « Pressure Advance » (anticipation de la pression dans la buse), propre à chaque machine et
+  filament, impossible à deviner : préparer un guide de calibration simple, étape par étape
+- ❌ WEMAKE3D : patte d'éléphant de 1 mm dans le profil du fabricant, sans doute une erreur ; vérifier avant de toucher
+- ❌ Comparer automatiquement chaque imprimante au profil officiel (Creality Print, PrusaSlicer, Bambu…) et noter le niveau de confiance
+- ✅ ~~GitHub : README, sécurité, contribution, formulaires, étiquettes et notes de la 3.2.0 en français et en anglais (en ligne)~~
 - Contrôle du 26/12 (run 51934770378) : 3440/3521 imprimantes sans problème ; restent ces 53, KINARB (14), Snapmaker U1 et INDX (7),
   Kobra 3 (4), Ginger (3)
 
-## Version 3.3.8 (Windows réussi, livrée sur I:\CLAUDE\APslicer_test_3.3.8 le 26/12 à 12 h 45, à tester à l’écran)
-- 🟡 Accessibilité : police pour la dyslexie, police plus lisible, taille du texte, contraste, daltonisme (Paramètres > Général)
-- 🟡 Bouton « Partager mes réglages » (sans adresse, clés ni mots de passe) ; une clé remplace le crayon « imprimante modifiée »
-- 🟡 Bug vu chez Antho : passer d'Imprimantes à Filaments gardait les réglages de l'autre page. Corrigé
-- 🟡 Image générique sur sa « CR-X Pro v2 » : l'image est maintenant trouvée d'après le nom
-- 🟡 Nom d'un réglage qui touchait la case à cocher (capture d'Antho) : il passe à la ligne plus tôt, partout. À vérifier page par page
-- 🟡 « argent/kg » remplacé par « €/kg »
+## Version 3.3.8 (installée et testée chez Antho et à l’écran le 26/12)
+- ✅ Accessibilité : police pour la dyslexie, police plus lisible, taille du texte, contraste, daltonisme (Paramètres > Général)
+- ✅ Bouton « Partager mes réglages » (sans adresse, clés ni mots de passe) ; une clé remplace le crayon « imprimante modifiée »
+- ✅ Bug vu chez Antho : passer d'Imprimantes à Filaments gardait les réglages de l'autre page. Corrigé
+- ✅ Image générique sur sa « CR-X Pro v2 » : l'image est maintenant trouvée d'après le nom
+- ✅ Nom d'un réglage qui touchait la case à cocher (capture d'Antho) : il passe à la ligne plus tôt, partout. À vérifier page par page
+- ✅ « argent/kg » remplacé par « €/kg »
 
 ## Version 3.3.7 (installée et testée à l'écran chez Antho le 26/12)
 - ✅ ~~Peser ma bobine : neuve ou entamée, marque, poids de la bobine vide (82 marques, SpoolmanDB)~~

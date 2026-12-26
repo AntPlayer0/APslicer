@@ -11388,7 +11388,7 @@ void GLCanvas3D::_render_overlay_toolbars()
         if (defil.maxi <= 0.f) return;
         if (actif) {
             glsafe(::glEnable(GL_SCISSOR_TEST));
-            glsafe(::glScissor(int(defil.gauche + defil.fleche), 0, int(defil.droite - defil.gauche - 2.f * defil.fleche), get_canvas_size().get_height()));
+            glsafe(::glScissor(int(defil.debut), 0, int(defil.fin - defil.debut), get_canvas_size().get_height()));
         } else
             glsafe(::glDisable(GL_SCISSOR_TEST));
     };
@@ -11612,6 +11612,32 @@ GLCanvas3D::ApsDefil GLCanvas3D::aps_defil() const
     if (m_canvas_type == ECanvasType::CanvasView3D && m_main_toolbar.is_enabled() && barre > d.droite - d.gauche) {
         d.fleche = 0.6f * get_top_toolbar_height();
         d.maxi   = std::max(0.f, barre - (d.droite - d.gauche - 2.f * d.fleche));
+
+        // Seulement des outils entiers entre les flèches : celui qui serait coupé attend la page suivante
+        std::vector<std::pair<float, float>> outils;
+        float x = 0.f;
+        m_main_toolbar.aps_places(outils, x);
+        x += m_main_toolbar.get_width() + get_separator_toolbar_width(true);
+        m_gizmos.aps_places(outils, x);
+        x += m_gizmos.get_scaled_total_width() + get_separator_toolbar_width(false);
+        m_assemble_view_toolbar.aps_places(outils, x);
+        const float place = d.droite - d.gauche - 2.f * d.fleche, position = std::clamp(m_aps_defil, 0.f, d.maxi);
+        const float bord  = 0.06f * get_top_toolbar_height();
+        d.debut     = d.gauche + d.fleche;
+        d.fin       = d.droite - d.fleche;
+        d.suivant   = d.maxi;
+        d.precedent = 0.f;
+        const float origine = d.debut - position;
+        for (const auto& [debut, fin] : outils) {
+            if (debut < position - 0.5f) { // caché ou coupé à gauche
+                d.debut     = std::max(d.debut, origine + fin + bord);
+                d.precedent = std::max(0.f, fin + bord - place);
+            } else if (fin > position + place + 0.5f) { // caché ou coupé à droite
+                d.fin     = std::min(d.fin, origine + debut - bord);
+                d.suivant = std::clamp(debut - bord, 0.f, d.maxi);
+                break;
+            }
+        }
     }
     return d;
 }
@@ -11626,29 +11652,30 @@ void GLCanvas3D::aps_fleches_barre()
     }
     m_aps_defil = std::clamp(m_aps_defil, 0.f, d.maxi);
     const float  h    = get_top_toolbar_height();
-    const float  page = 0.8f * (d.droite - d.gauche - 2.f * d.fleche);
     ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(0.f, 0.f));
     ImGui::PushStyleVar(ImGuiStyleVar_WindowBorderSize, 0.f);
     ImGui::PushStyleVar(ImGuiStyleVar_WindowRounding, 0.f);
     ImGui::PushStyleVar(ImGuiStyleVar_WindowMinSize, ImVec2(1.f, 1.f));
     for (const bool vers_droite : {false, true}) {
-        ImGui::SetNextWindowPos(ImVec2(vers_droite ? d.droite - d.fleche : d.gauche, 0.f), ImGuiCond_Always);
-        ImGui::SetNextWindowSize(ImVec2(d.fleche, h), ImGuiCond_Always);
+        // Le fond de la flèche va jusqu'au premier outil entier
+        const float cadre = vers_droite ? d.droite - d.fin : d.debut - d.gauche;
+        ImGui::SetNextWindowPos(ImVec2(vers_droite ? d.fin : d.gauche, 0.f), ImGuiCond_Always);
+        ImGui::SetNextWindowSize(ImVec2(cadre, h), ImGuiCond_Always);
         ImGui::PushStyleColor(ImGuiCol_WindowBg, ImVec4(0.f, 0.f, 0.f, 0.f));
         ImGui::Begin(vers_droite ? "##aps_barre_suite" : "##aps_barre_debut", nullptr,
                      ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoSavedSettings | ImGuiWindowFlags_NoFocusOnAppearing);
-        if (ImGui::InvisibleButton("##fleche", ImVec2(d.fleche, h))) {
+        if (ImGui::InvisibleButton("##fleche", ImVec2(cadre, h))) {
             if (vers_droite)
-                m_aps_defil = m_aps_defil >= d.maxi - 1.f ? 0.f : std::min(m_aps_defil + page, d.maxi);
+                m_aps_defil = m_aps_defil >= d.maxi - 1.f ? 0.f : d.suivant;
             else
-                m_aps_defil = m_aps_defil <= 1.f ? d.maxi : std::max(m_aps_defil - page, 0.f);
+                m_aps_defil = m_aps_defil <= 1.f ? d.maxi : d.precedent;
             // Le GL de cette image est déjà décidé : redessiner juste après, sans attendre un mouvement de souris
             m_canvas->CallAfter([this]() { set_as_dirty(); request_extra_frame(); wxWakeUpIdle(); });
         }
         const ImVec2 p     = ImGui::GetWindowPos();
-        ImGui::GetWindowDrawList()->AddRectFilled(p, ImVec2(p.x + d.fleche, p.y + h), m_is_dark ? IM_COL32(46, 46, 49, 240) : IM_COL32(250, 250, 250, 240),
+        ImGui::GetWindowDrawList()->AddRectFilled(p, ImVec2(p.x + cadre, p.y + h), m_is_dark ? IM_COL32(46, 46, 49, 240) : IM_COL32(250, 250, 250, 240),
                                                   0.2f * h, vers_droite ? ImDrawFlags_RoundCornersBottomRight : ImDrawFlags_RoundCornersBottomLeft);
-        const float  cx    = p.x + 0.5f * d.fleche, cy = p.y + 0.5f * h, t = 0.22f * d.fleche;
+        const float  cx    = vers_droite ? p.x + cadre - 0.5f * d.fleche : p.x + 0.5f * d.fleche, cy = p.y + 0.5f * h, t = 0.22f * d.fleche;
         const float  sens  = vers_droite ? 1.f : -1.f;
         const ImU32  trait = ImGui::IsItemHovered() ? IM_COL32(int(::aptheme::rf() * 255), int(::aptheme::gf() * 255), int(::aptheme::bf() * 255), 255) : (m_is_dark ? IM_COL32(220, 220, 220, 200) : IM_COL32(60, 66, 70, 200));
         const ImVec2 pts[3] = {ImVec2(cx - sens * 0.5f * t, cy - t), ImVec2(cx + sens * 0.5f * t, cy), ImVec2(cx - sens * 0.5f * t, cy + t)};
