@@ -24,6 +24,9 @@
 #include <wx/stattext.h>
 #ifdef __linux__
 #include <fontconfig/fontconfig.h>
+#include <pango/pangocairo.h>
+#include <pango/pangofc-fontmap.h>
+#include <wx/fontenum.h>
 #endif
 
 
@@ -127,6 +130,12 @@ void Label::initSysFont()
         wxFont::AddPrivateFont(wxString::FromUTF8(resource_path + "/fonts/Sarabun-SemiBold.ttf"));
         for (const char* f : {"APslicer_Lecture_Regular", "APslicer_Lecture_Bold", "AtkinsonHyperlegibleNext_Regular", "AtkinsonHyperlegibleNext_Bold"})
             wxFont::AddPrivateFont(wxString::FromUTF8(resource_path + "/fonts/" + f + ".ttf"));
+#ifdef __linux__
+        // APslicer : Pango a lu la liste des polices dès le premier ajout, il faut la relire
+        if (PangoFontMap* polices = pango_cairo_font_map_get_default(); PANGO_IS_FC_FONT_MAP(polices))
+            pango_fc_font_map_config_changed(PANGO_FC_FONT_MAP(polices));
+        wxFontEnumerator::InvalidateCache();
+#endif
     }
 #endif
     polices_chargees = true;
