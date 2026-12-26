@@ -1,6 +1,6 @@
 {
 	"name": "APslicer",
-	"version": "01.2612.26.0005",
+	"version": "01.2612.26.0009",
 	"force_update": "0",
 	"description": "APslicer : imprimantes absentes d'OrcaSlicer (anciennes, grand format, nouveautés)",
 	"machine_model_list": [
@@ -1723,6 +1723,10 @@
 		{
 			"name": "Creality K1C 2025_CFS-C",
 			"sub_path": "machine/Creality K1C 2025_CFS-C.json"
+		},
+		{
+			"name": "Creality SPARKX i8",
+			"sub_path": "machine/Creality SPARKX i8.json"
 		},
 		{
 			"name": "Creality Sermoon-D1",
@@ -8655,28 +8659,212 @@
 			"sub_path": "process/fdm_process_apslicer_common.json"
 		},
 		{
+			"name": "0.06mm Standard @Creality GS-03 0.2 nozzle",
+			"sub_path": "process/0.06mm Standard @Creality GS-03 0.2 nozzle.json"
+		},
+		{
 			"name": "0.08mm Extra Fine @APslicer",
 			"sub_path": "process/0.08mm Extra Fine @APslicer.json"
+		},
+		{
+			"name": "0.08mm Extra Fine @Creality GS-02 0.4 nozzle",
+			"sub_path": "process/0.08mm Extra Fine @Creality GS-02 0.4 nozzle.json"
+		},
+		{
+			"name": "0.08mm HueForge @Creality GS-03 0.4 nozzle",
+			"sub_path": "process/0.08mm HueForge @Creality GS-03 0.4 nozzle.json"
+		},
+		{
+			"name": "0.08mm HueForge @Creality GS-04 0.4 nozzle",
+			"sub_path": "process/0.08mm HueForge @Creality GS-04 0.4 nozzle.json"
+		},
+		{
+			"name": "0.08mm HueForge @Creality Z2 0.4 nozzle",
+			"sub_path": "process/0.08mm HueForge @Creality Z2 0.4 nozzle.json"
+		},
+		{
+			"name": "0.08mm Standard @Creality GS-01 0.4 nozzle",
+			"sub_path": "process/0.08mm Standard @Creality GS-01 0.4 nozzle.json"
+		},
+		{
+			"name": "0.08mm Standard @Creality GS-03 0.2 nozzle",
+			"sub_path": "process/0.08mm Standard @Creality GS-03 0.2 nozzle.json"
+		},
+		{
+			"name": "0.08mm Standard @Creality GS-03 0.4 nozzle",
+			"sub_path": "process/0.08mm Standard @Creality GS-03 0.4 nozzle.json"
+		},
+		{
+			"name": "0.08mm Standard @Creality GS-04 0.4 nozzle",
+			"sub_path": "process/0.08mm Standard @Creality GS-04 0.4 nozzle.json"
+		},
+		{
+			"name": "0.08mm Standard @Creality K1 Max 2025_CFS-C 0.4 nozzle",
+			"sub_path": "process/0.08mm Standard @Creality K1 Max 2025_CFS-C 0.4 nozzle.json"
+		},
+		{
+			"name": "0.08mm Standard @Creality K1C 2025_CFS-C 0.4 nozzle",
+			"sub_path": "process/0.08mm Standard @Creality K1C 2025_CFS-C 0.4 nozzle.json"
+		},
+		{
+			"name": "0.08mm Standard @Creality SPARKX i8 0.4 nozzle",
+			"sub_path": "process/0.08mm Standard @Creality SPARKX i8 0.4 nozzle.json"
+		},
+		{
+			"name": "0.08mm Standard @Creality Z2 0.4 nozzle",
+			"sub_path": "process/0.08mm Standard @Creality Z2 0.4 nozzle.json"
+		},
+		{
+			"name": "0.10mm Standard @Creality GS-03 0.2 nozzle",
+			"sub_path": "process/0.10mm Standard @Creality GS-03 0.2 nozzle.json"
 		},
 		{
 			"name": "0.12mm Fine @APslicer",
 			"sub_path": "process/0.12mm Fine @APslicer.json"
 		},
 		{
+			"name": "0.12mm Standard @Creality Ender-3 V3 Mega 0.4 nozzle",
+			"sub_path": "process/0.12mm Standard @Creality Ender-3 V3 Mega 0.4 nozzle.json"
+		},
+		{
+			"name": "0.12mm Standard @Creality GS-03 0.2 nozzle",
+			"sub_path": "process/0.12mm Standard @Creality GS-03 0.2 nozzle.json"
+		},
+		{
+			"name": "0.12mm Standard @Creality GS-03 0.4 nozzle",
+			"sub_path": "process/0.12mm Standard @Creality GS-03 0.4 nozzle.json"
+		},
+		{
+			"name": "0.12mm Standard @Creality GS-04 0.4 nozzle",
+			"sub_path": "process/0.12mm Standard @Creality GS-04 0.4 nozzle.json"
+		},
+		{
+			"name": "0.12mm Standard @Creality SPARKX i8 0.4 nozzle",
+			"sub_path": "process/0.12mm Standard @Creality SPARKX i8 0.4 nozzle.json"
+		},
+		{
+			"name": "0.12mm Standard @Creality Z2 0.4 nozzle",
+			"sub_path": "process/0.12mm Standard @Creality Z2 0.4 nozzle.json"
+		},
+		{
+			"name": "0.14mm Standard @Creality GS-03 0.2 nozzle",
+			"sub_path": "process/0.14mm Standard @Creality GS-03 0.2 nozzle.json"
+		},
+		{
 			"name": "0.16mm Optimal @APslicer",
 			"sub_path": "process/0.16mm Optimal @APslicer.json"
+		},
+		{
+			"name": "0.16mm Optimal @Creality GS-02 0.4 nozzle",
+			"sub_path": "process/0.16mm Optimal @Creality GS-02 0.4 nozzle.json"
 		},
 		{
 			"name": "0.16mm Optimal Rapide @APslicer",
 			"sub_path": "process/0.16mm Optimal Rapide @APslicer.json"
 		},
 		{
+			"name": "0.16mm Standard @Creality Ender-3 V3 Mega 0.4 nozzle",
+			"sub_path": "process/0.16mm Standard @Creality Ender-3 V3 Mega 0.4 nozzle.json"
+		},
+		{
+			"name": "0.16mm Standard @Creality GS-01 0.4 nozzle",
+			"sub_path": "process/0.16mm Standard @Creality GS-01 0.4 nozzle.json"
+		},
+		{
+			"name": "0.16mm Standard @Creality GS-03 0.4 nozzle",
+			"sub_path": "process/0.16mm Standard @Creality GS-03 0.4 nozzle.json"
+		},
+		{
+			"name": "0.16mm Standard @Creality GS-04 0.4 nozzle",
+			"sub_path": "process/0.16mm Standard @Creality GS-04 0.4 nozzle.json"
+		},
+		{
+			"name": "0.16mm Standard @Creality K1 Max 2025_CFS-C 0.4 nozzle",
+			"sub_path": "process/0.16mm Standard @Creality K1 Max 2025_CFS-C 0.4 nozzle.json"
+		},
+		{
+			"name": "0.16mm Standard @Creality K1C 2025_CFS-C 0.4 nozzle",
+			"sub_path": "process/0.16mm Standard @Creality K1C 2025_CFS-C 0.4 nozzle.json"
+		},
+		{
+			"name": "0.16mm Standard @Creality SPARKX i8 0.4 nozzle",
+			"sub_path": "process/0.16mm Standard @Creality SPARKX i8 0.4 nozzle.json"
+		},
+		{
+			"name": "0.16mm Standard @Creality Z2 0.4 nozzle",
+			"sub_path": "process/0.16mm Standard @Creality Z2 0.4 nozzle.json"
+		},
+		{
+			"name": "0.18mm Standard @Creality GS-03 0.6 nozzle",
+			"sub_path": "process/0.18mm Standard @Creality GS-03 0.6 nozzle.json"
+		},
+		{
+			"name": "0.20mm High Quality @Creality GS-03 0.4 nozzle",
+			"sub_path": "process/0.20mm High Quality @Creality GS-03 0.4 nozzle.json"
+		},
+		{
+			"name": "0.20mm High Quality @Creality mBox 0.4 nozzle",
+			"sub_path": "process/0.20mm High Quality @Creality mBox 0.4 nozzle.json"
+		},
+		{
 			"name": "0.20mm Standard @APslicer",
 			"sub_path": "process/0.20mm Standard @APslicer.json"
 		},
 		{
+			"name": "0.20mm Standard @Creality CR-30 0.4 nozzle",
+			"sub_path": "process/0.20mm Standard @Creality CR-30 0.4 nozzle.json"
+		},
+		{
+			"name": "0.20mm Standard @Creality Ender-3 V3 Mega 0.4 nozzle",
+			"sub_path": "process/0.20mm Standard @Creality Ender-3 V3 Mega 0.4 nozzle.json"
+		},
+		{
+			"name": "0.20mm Standard @Creality Ender-3 V3 Neo 0.4 nozzle",
+			"sub_path": "process/0.20mm Standard @Creality Ender-3 V3 Neo 0.4 nozzle.json"
+		},
+		{
+			"name": "0.20mm Standard @Creality GS-01 0.4 nozzle",
+			"sub_path": "process/0.20mm Standard @Creality GS-01 0.4 nozzle.json"
+		},
+		{
+			"name": "0.20mm Standard @Creality GS-02 0.4 nozzle",
+			"sub_path": "process/0.20mm Standard @Creality GS-02 0.4 nozzle.json"
+		},
+		{
+			"name": "0.20mm Standard @Creality GS-03 0.4 nozzle",
+			"sub_path": "process/0.20mm Standard @Creality GS-03 0.4 nozzle.json"
+		},
+		{
+			"name": "0.20mm Standard @Creality GS-04 0.4 nozzle",
+			"sub_path": "process/0.20mm Standard @Creality GS-04 0.4 nozzle.json"
+		},
+		{
+			"name": "0.20mm Standard @Creality K1 Max 2025_CFS-C 0.4 nozzle",
+			"sub_path": "process/0.20mm Standard @Creality K1 Max 2025_CFS-C 0.4 nozzle.json"
+		},
+		{
+			"name": "0.20mm Standard @Creality K1C 2025_CFS-C 0.4 nozzle",
+			"sub_path": "process/0.20mm Standard @Creality K1C 2025_CFS-C 0.4 nozzle.json"
+		},
+		{
+			"name": "0.20mm Standard @Creality SPARKX i8 0.4 nozzle",
+			"sub_path": "process/0.20mm Standard @Creality SPARKX i8 0.4 nozzle.json"
+		},
+		{
+			"name": "0.20mm Standard @Creality Z2 0.4 nozzle",
+			"sub_path": "process/0.20mm Standard @Creality Z2 0.4 nozzle.json"
+		},
+		{
+			"name": "0.20mm Standard @Creality mBox 0.4 nozzle",
+			"sub_path": "process/0.20mm Standard @Creality mBox 0.4 nozzle.json"
+		},
+		{
 			"name": "0.20mm Standard Rapide @APslicer",
 			"sub_path": "process/0.20mm Standard Rapide @APslicer.json"
+		},
+		{
+			"name": "0.20mm Strength @Creality GS-03 0.4 nozzle",
+			"sub_path": "process/0.20mm Strength @Creality GS-03 0.4 nozzle.json"
 		},
 		{
 			"name": "0.24mm Draft @APslicer",
@@ -8687,20 +8875,144 @@
 			"sub_path": "process/0.24mm Draft Rapide @APslicer.json"
 		},
 		{
+			"name": "0.24mm Standard @Creality Ender-3 V3 Mega 0.4 nozzle",
+			"sub_path": "process/0.24mm Standard @Creality Ender-3 V3 Mega 0.4 nozzle.json"
+		},
+		{
+			"name": "0.24mm Standard @Creality GS-01 0.4 nozzle",
+			"sub_path": "process/0.24mm Standard @Creality GS-01 0.4 nozzle.json"
+		},
+		{
+			"name": "0.24mm Standard @Creality GS-02 0.4 nozzle",
+			"sub_path": "process/0.24mm Standard @Creality GS-02 0.4 nozzle.json"
+		},
+		{
+			"name": "0.24mm Standard @Creality GS-03 0.4 nozzle",
+			"sub_path": "process/0.24mm Standard @Creality GS-03 0.4 nozzle.json"
+		},
+		{
+			"name": "0.24mm Standard @Creality GS-03 0.6 nozzle",
+			"sub_path": "process/0.24mm Standard @Creality GS-03 0.6 nozzle.json"
+		},
+		{
+			"name": "0.24mm Standard @Creality GS-03 0.8 nozzle",
+			"sub_path": "process/0.24mm Standard @Creality GS-03 0.8 nozzle.json"
+		},
+		{
+			"name": "0.24mm Standard @Creality GS-04 0.4 nozzle",
+			"sub_path": "process/0.24mm Standard @Creality GS-04 0.4 nozzle.json"
+		},
+		{
+			"name": "0.24mm Standard @Creality K1 Max 2025_CFS-C 0.4 nozzle",
+			"sub_path": "process/0.24mm Standard @Creality K1 Max 2025_CFS-C 0.4 nozzle.json"
+		},
+		{
+			"name": "0.24mm Standard @Creality K1C 2025_CFS-C 0.4 nozzle",
+			"sub_path": "process/0.24mm Standard @Creality K1C 2025_CFS-C 0.4 nozzle.json"
+		},
+		{
+			"name": "0.24mm Standard @Creality SPARKX i8 0.4 nozzle",
+			"sub_path": "process/0.24mm Standard @Creality SPARKX i8 0.4 nozzle.json"
+		},
+		{
+			"name": "0.24mm Standard @Creality Z2 0.4 nozzle",
+			"sub_path": "process/0.24mm Standard @Creality Z2 0.4 nozzle.json"
+		},
+		{
 			"name": "0.28mm Extra Draft @APslicer",
 			"sub_path": "process/0.28mm Extra Draft @APslicer.json"
+		},
+		{
+			"name": "0.28mm Standard @Creality Ender-3 V3 Mega 0.4 nozzle",
+			"sub_path": "process/0.28mm Standard @Creality Ender-3 V3 Mega 0.4 nozzle.json"
+		},
+		{
+			"name": "0.28mm Standard @Creality GS-03 0.4 nozzle",
+			"sub_path": "process/0.28mm Standard @Creality GS-03 0.4 nozzle.json"
+		},
+		{
+			"name": "0.28mm Standard @Creality GS-04 0.4 nozzle",
+			"sub_path": "process/0.28mm Standard @Creality GS-04 0.4 nozzle.json"
+		},
+		{
+			"name": "0.28mm Standard @Creality SPARKX i8 0.4 nozzle",
+			"sub_path": "process/0.28mm Standard @Creality SPARKX i8 0.4 nozzle.json"
+		},
+		{
+			"name": "0.28mm Standard @Creality Z2 0.4 nozzle",
+			"sub_path": "process/0.28mm Standard @Creality Z2 0.4 nozzle.json"
 		},
 		{
 			"name": "0.30mm Standard @APslicer 0.6",
 			"sub_path": "process/0.30mm Standard @APslicer 0.6.json"
 		},
 		{
+			"name": "0.30mm Standard @Creality Ender-3 V3 Mega 0.6 nozzle",
+			"sub_path": "process/0.30mm Standard @Creality Ender-3 V3 Mega 0.6 nozzle.json"
+		},
+		{
+			"name": "0.30mm Standard @Creality Ender-3 V3 Neo 0.6 nozzle",
+			"sub_path": "process/0.30mm Standard @Creality Ender-3 V3 Neo 0.6 nozzle.json"
+		},
+		{
+			"name": "0.30mm Standard @Creality GS-03 0.6 nozzle",
+			"sub_path": "process/0.30mm Standard @Creality GS-03 0.6 nozzle.json"
+		},
+		{
+			"name": "0.30mm Standard @Creality Z2 0.6 nozzle",
+			"sub_path": "process/0.30mm Standard @Creality Z2 0.6 nozzle.json"
+		},
+		{
+			"name": "0.30mm Strength @Creality GS-03 0.6 nozzle",
+			"sub_path": "process/0.30mm Strength @Creality GS-03 0.6 nozzle.json"
+		},
+		{
+			"name": "0.32mm Standard @Creality GS-03 0.8 nozzle",
+			"sub_path": "process/0.32mm Standard @Creality GS-03 0.8 nozzle.json"
+		},
+		{
+			"name": "0.36mm Standard @Creality GS-03 0.6 nozzle",
+			"sub_path": "process/0.36mm Standard @Creality GS-03 0.6 nozzle.json"
+		},
+		{
 			"name": "0.40mm Standard @APslicer 0.8",
 			"sub_path": "process/0.40mm Standard @APslicer 0.8.json"
 		},
 		{
+			"name": "0.40mm Standard @Creality Ender-3 V3 Mega 0.8 nozzle",
+			"sub_path": "process/0.40mm Standard @Creality Ender-3 V3 Mega 0.8 nozzle.json"
+		},
+		{
+			"name": "0.40mm Standard @Creality Ender-3 V3 Neo 0.8 nozzle",
+			"sub_path": "process/0.40mm Standard @Creality Ender-3 V3 Neo 0.8 nozzle.json"
+		},
+		{
+			"name": "0.40mm Standard @Creality GS-03 0.8 nozzle",
+			"sub_path": "process/0.40mm Standard @Creality GS-03 0.8 nozzle.json"
+		},
+		{
+			"name": "0.40mm Standard @Creality Z2 0.8 nozzle",
+			"sub_path": "process/0.40mm Standard @Creality Z2 0.8 nozzle.json"
+		},
+		{
+			"name": "0.40mm Strength @Creality GS-03 0.8 nozzle",
+			"sub_path": "process/0.40mm Strength @Creality GS-03 0.8 nozzle.json"
+		},
+		{
+			"name": "0.42mm Standard @Creality GS-03 0.6 nozzle",
+			"sub_path": "process/0.42mm Standard @Creality GS-03 0.6 nozzle.json"
+		},
+		{
+			"name": "0.48mm Standard @Creality GS-03 0.8 nozzle",
+			"sub_path": "process/0.48mm Standard @Creality GS-03 0.8 nozzle.json"
+		},
+		{
 			"name": "0.50mm Standard @APslicer 1.0",
 			"sub_path": "process/0.50mm Standard @APslicer 1.0.json"
+		},
+		{
+			"name": "0.56mm Standard @Creality GS-03 0.8 nozzle",
+			"sub_path": "process/0.56mm Standard @Creality GS-03 0.8 nozzle.json"
 		}
 	],
 	"filament_list": [],
@@ -10566,8 +10878,24 @@
 			"sub_path": "machine/Creality Ender-3 V3 Mega 0.4 nozzle.json"
 		},
 		{
+			"name": "Creality Ender-3 V3 Mega 0.6 nozzle",
+			"sub_path": "machine/Creality Ender-3 V3 Mega 0.6 nozzle.json"
+		},
+		{
+			"name": "Creality Ender-3 V3 Mega 0.8 nozzle",
+			"sub_path": "machine/Creality Ender-3 V3 Mega 0.8 nozzle.json"
+		},
+		{
 			"name": "Creality Ender-3 V3 Neo 0.4 nozzle",
 			"sub_path": "machine/Creality Ender-3 V3 Neo 0.4 nozzle.json"
+		},
+		{
+			"name": "Creality Ender-3 V3 Neo 0.6 nozzle",
+			"sub_path": "machine/Creality Ender-3 V3 Neo 0.6 nozzle.json"
+		},
+		{
+			"name": "Creality Ender-3 V3 Neo 0.8 nozzle",
+			"sub_path": "machine/Creality Ender-3 V3 Neo 0.8 nozzle.json"
 		},
 		{
 			"name": "Creality Ender-4 0.4 nozzle",
@@ -10630,8 +10958,20 @@
 			"sub_path": "machine/Creality GS-02 0.4 nozzle.json"
 		},
 		{
+			"name": "Creality GS-03 0.2 nozzle",
+			"sub_path": "machine/Creality GS-03 0.2 nozzle.json"
+		},
+		{
 			"name": "Creality GS-03 0.4 nozzle",
 			"sub_path": "machine/Creality GS-03 0.4 nozzle.json"
+		},
+		{
+			"name": "Creality GS-03 0.6 nozzle",
+			"sub_path": "machine/Creality GS-03 0.6 nozzle.json"
+		},
+		{
+			"name": "Creality GS-03 0.8 nozzle",
+			"sub_path": "machine/Creality GS-03 0.8 nozzle.json"
 		},
 		{
 			"name": "Creality GS-04 0.4 nozzle",
@@ -10644,6 +10984,10 @@
 		{
 			"name": "Creality K1C 2025_CFS-C 0.4 nozzle",
 			"sub_path": "machine/Creality K1C 2025_CFS-C 0.4 nozzle.json"
+		},
+		{
+			"name": "Creality SPARKX i8 0.4 nozzle",
+			"sub_path": "machine/Creality SPARKX i8 0.4 nozzle.json"
 		},
 		{
 			"name": "Creality Sermoon-D1 0.4 nozzle",
@@ -10660,6 +11004,14 @@
 		{
 			"name": "Creality Z2 0.4 nozzle",
 			"sub_path": "machine/Creality Z2 0.4 nozzle.json"
+		},
+		{
+			"name": "Creality Z2 0.6 nozzle",
+			"sub_path": "machine/Creality Z2 0.6 nozzle.json"
+		},
+		{
+			"name": "Creality Z2 0.8 nozzle",
+			"sub_path": "machine/Creality Z2 0.8 nozzle.json"
 		},
 		{
 			"name": "Creality mBox 0.4 nozzle",

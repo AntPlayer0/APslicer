@@ -14,6 +14,9 @@ on:
       run_id:
         description: "Numéro de la compilation (Build all) dont on prend la version Linux"
         default: "48801232727"
+      filtre:
+        description: "Facultatif : motif de nom d'imprimante ; teste alors TOUS les réglages de ces imprimantes"
+        default: ""
 
 concurrency:
   group: apslicer-test-decoupe-${{ github.ref }}-${{ github.run_id }}
@@ -54,6 +57,8 @@ jobs:
           sudo apt-get update -q || true
           sudo apt-get install -y -q --no-install-recommends libopengl0 libgl1 libegl1 libwebkit2gtk-4.1-0
       - name: Découpe et contrôle
+        env:
+          FILTRE: ${{ inputs.filtre }}
         run: mkdir -p resultats && python3 apslicer/test_decoupe.py "$SLICER" resources/profiles resultats ${{ matrix.part }}/16 | tee resultats/journal_${{ matrix.part }}.txt
       - uses: actions/upload-artifact@v5
         if: always()

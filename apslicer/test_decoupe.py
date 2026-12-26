@@ -212,18 +212,26 @@ def cause(log):
 
 
 noms = sorted((n, v) for v, (mm, _) in CATALOGUE.items() for n, d in mm.items() if d.get('instantiation') == 'true')
+# FILTRE (facultatif) : seulement les imprimantes dont le nom contient ce motif, mais avec TOUS leurs réglages
+FILTRE = os.environ.get('FILTRE', '').strip()
+if FILTRE: noms = [x for x in noms if re.search(FILTRE, x[0], re.I)]
 noms = [n for i, n in enumerate(noms) if i % NPARTS == PART - 1]
 resultats = {}
 ponts_faits = set()
+travaux = []
 for n, marque in noms:
+    tous = sorted(k for k, d in CATALOGUE[marque][1].items() if n in (d.get('compatible_printers') or [])) if FILTRE else []
+    travaux += [(n, marque, k) for k in tous] or [(n, marque, None)]
+for n, marque, choisi in travaux:
     machines, process = CATALOGUE[marque]
     m = aplatit(n, machines)
-    pnom = m.get('default_print_profile') or '0.20mm Standard @APslicer'
+    pnom = choisi or m.get('default_print_profile') or '0.20mm Standard @APslicer'
     if pnom not in process:
         compatibles = sorted(k for k, d in process.items() if n in (d.get('compatible_printers') or []))
         pnom = compatibles[0] if compatibles else '0.20mm Standard @APslicer'
         if pnom not in process: process = CATALOGUE['APslicer'][1]
     p = aplatit(pnom, process)
+    if choisi: n = f'{n} | {pnom}'
     if len(m.get('nozzle_diameter') or []) > 1: p['enable_prime_tower'] = '0'  # une seule matière dans ce test
     p['compatible_printers'] = []; p['compatible_printers_condition'] = ''
     fil = dict(pla); fil['compatible_printers'] = []; fil['compatible_printers_condition'] = ''

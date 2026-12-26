@@ -38,8 +38,10 @@ Mis à jour le 26/12/2026 à 15 h. ✅ fait et vu à l'écran · 🟡 codé, pas
 - Comparaison avec Creality Print (`comparer_officiel.py`, 26/12) : 43 modèles communs ; les 29 autres que ceux ci-dessous sont identiques
   ou presque. 14 modèles plus anciens viennent d'OrcaSlicer et diffèrent (CR-10 SE, CR-6 SE, CR-M4, Ender-3, S1, S1 Plus, S1 Pro, V2, V3,
   V3 KE, V3 Plus, V3 SE, Ender-5 Plus, Ender-5 S1) : les deux versions sont valables, ne pas changer sans essai réel
-- ❌ PROCHAIN POINT : donner leurs réglages officiels Creality aux modèles qui utilisent nos réglages communs (CR-30, Ender-3 V3 Mega,
-  V3 Neo, GS-01 à 04, mBox, Z2, K1C 2025, K1 Max 2025) et ajouter K3, SPARKX i8, Sermoon D3 Pro
+- 🟡 (3.4.0, 26/12 au soir) Réglages officiels Creality (`reglages_creality.py`) : CR-30, Ender-3 V3 Mega et V3 Neo, GS-01 à 04, mBox, Z2,
+  K1C 2025, K1 Max 2025 : 77 réglages, 9 tailles de buse en plus, SPARKX i8 ajouté. Le Sermoon D3 Pro y était déjà. Test de découpe avec
+  l'option `filtre` (tous les réglages de ces imprimantes)
+- ❌ Creality K3 : 4 têtes avec des réglages différents selon la tête, à faire à part
 - ❌ Ensuite, même comparaison avec PrusaSlicer, Bambu Studio et les autres fabricants
 - Essais réels sur la K1 Max : dimanche 27 ou lundi 28 (Antho est chez ses grands-parents d'ici là). Cube 20 mm : photos du bas et d'un coin
 
