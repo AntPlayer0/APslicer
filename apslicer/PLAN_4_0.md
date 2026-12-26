@@ -1,6 +1,6 @@
 # APslicer : plan vers la 4.0 (à relire à chaque reprise)
 
-Mis à jour le 26/12/2026 à 10 h 25. ✅ fait et vu à l'écran · 🟡 codé, pas encore vu · ❌ à faire · ⏸️ plus tard
+Mis à jour le 26/12/2026 à 12 h 45. ✅ fait et vu à l'écran · 🟡 codé, pas encore vu · ❌ à faire · ⏸️ plus tard
 
 ## Règles à ne jamais oublier
 - Rien n'est rendu public (GitHub main, Microsoft Store) sans le « oui » d'Antho. Les versions de test restent privées.
@@ -28,7 +28,7 @@ Mis à jour le 26/12/2026 à 10 h 25. ✅ fait et vu à l'écran · 🟡 codé, 
 - Contrôle du 26/12 (run 51934770378) : 3440/3521 imprimantes sans problème ; restent ces 53, KINARB (14), Snapmaker U1 et INDX (7),
   Kobra 3 (4), Ginger (3)
 
-## Version 3.3.8 (en construction : apslicer-langues d'abord, puis Windows)
+## Version 3.3.8 (Windows réussi, livrée sur I:\CLAUDE\APslicer_test_3.3.8 le 26/12 à 12 h 45, à tester à l’écran)
 - 🟡 Accessibilité : police pour la dyslexie, police plus lisible, taille du texte, contraste, daltonisme (Paramètres > Général)
 - 🟡 Bouton « Partager mes réglages » (sans adresse, clés ni mots de passe) ; une clé remplace le crayon « imprimante modifiée »
 - 🟡 Bug vu chez Antho : passer d'Imprimantes à Filaments gardait les réglages de l'autre page. Corrigé
