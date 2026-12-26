@@ -13,9 +13,8 @@ Mis à jour le 26/12/2026 à 10 h 25. ✅ fait et vu à l'écran · 🟡 codé, 
 
 ## Méthode
 - Dépôt de travail : branche locale dev33 ; envoyée sur apslicer-2 (Windows, environ 75 min) et apslicer-langues (captures).
-- UNIQUEMENT WINDOWS pour l'instant (décision d'Antho, 26/12) : envoyer sur apslicer-2 seulement, il teste en conditions réelles.
-  Ne plus lancer apslicer-langues. Une fois Windows validé : construire Linux et Mac, corriger les derniers détails, et refaire
-  à ce moment-là les captures de toutes les langues et le test de découpe de toutes les imprimantes (ils utilisent Linux).
+- Décision d'Antho (26/12) : comme d'habitude. Windows (apslicer-2) pour ses essais, et Linux (apslicer-langues) en même temps
+  pour les contrôles : captures de toutes les langues, test de découpe. Mac et Linux publics : à la fin, une fois Windows validé.
 - Captures sans reconstruire : numéro du run dans apslicer/langues_run.txt.
 - Livraison : installateur coupé en morceaux de 24 Mo + .bat, dans I:\CLAUDE\APslicer_test_<version>.
 
