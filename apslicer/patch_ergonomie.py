@@ -132,6 +132,7 @@ def appliquer(patch):
     appliquer_accessibilite(patch)
     appliquer_partage(patch)
     appliquer_pages_reglages(patch)
+    appliquer_marge_noms(patch)
     patch('src/slic3r/GUI/GUI_Utils.hpp', [
         (": P(parent, id, title, pos, size, style, name)\n    {\n        int dpi = get_dpi_for_window(this);",
          ": P(parent, id, title, pos, size,\n"
@@ -2232,4 +2233,19 @@ def appliquer_pages_reglages(patch):
 }
 
 \2"""),
+    ])
+
+
+def appliquer_marge_noms(patch):
+    # Le nom d'un réglage passe à la ligne un peu avant la valeur : il ne touche plus jamais la case ou le champ
+    patch('src/slic3r/GUI/OG_CustomCtrl.cpp', [
+        ('int(opt_group->label_width * m_em_unit) ? 2 : 1)', 'int((opt_group->label_width - 1) * m_em_unit) ? 2 : 1)'),
+        ('int(ctrl->opt_group->label_width * ctrl->m_em_unit) ? 2 : 1)', 'int((ctrl->opt_group->label_width - 1) * ctrl->m_em_unit) ? 2 : 1)'),
+        ('auto add_label_width = [&h_pos, this](CtrlLine &ctrl_line, wxString const & label, int label_width) {',
+         'auto add_label_width = [&h_pos, this](CtrlLine &ctrl_line, wxString const & label, int label_width, int marge = 0) { // APslicer : marge avant la valeur'),
+        ('auto size = Label::split_lines(dc, label_width, label, multiline_text);', 'auto size = Label::split_lines(dc, label_width > marge ? label_width - marge : label_width, label, multiline_text);'),
+        ('add_label_width(ctrl_line, label, opt_group->label_width * m_em_unit);', 'add_label_width(ctrl_line, label, opt_group->label_width * m_em_unit, m_em_unit);'),
+        ('    auto size = Label::split_lines(dc, width, text, multiline_text);\n',
+         '    // APslicer : le nom garde un espace avant la case ou la valeur\n'
+         '    auto size = Label::split_lines(dc, is_main && width > ctrl->m_em_unit ? width - ctrl->m_em_unit : width, text, multiline_text);\n'),
     ])

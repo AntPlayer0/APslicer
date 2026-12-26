@@ -26,6 +26,7 @@ Mis à jour le 26/12/2026 à 10 h 25. ✅ fait et vu à l'écran · 🟡 codé, 
 - 🟡 Bouton « Partager mes réglages » (sans adresse, clés ni mots de passe) ; une clé remplace le crayon « imprimante modifiée »
 - 🟡 Bug vu chez Antho : passer d'Imprimantes à Filaments gardait les réglages de l'autre page. Corrigé
 - 🟡 Image générique sur sa « CR-X Pro v2 » : l'image est maintenant trouvée d'après le nom
+- 🟡 Nom d'un réglage qui touchait la case à cocher (capture d'Antho) : il passe à la ligne plus tôt, partout. À vérifier page par page
 - 🟡 « argent/kg » remplacé par « €/kg »
 
 ## Version 3.3.7 (installée et testée à l'écran chez Antho le 26/12)
