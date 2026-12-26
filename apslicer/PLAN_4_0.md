@@ -1,6 +1,6 @@
 # APslicer : plan vers la 4.0 (à relire à chaque reprise)
 
-Mis à jour le 26/12/2026 à 13 h 30. ✅ fait et vu à l'écran · 🟡 codé, pas encore vu · ❌ à faire · ⏸️ plus tard
+Mis à jour le 26/12/2026 à 15 h. ✅ fait et vu à l'écran · 🟡 codé, pas encore vu · ❌ à faire · ⏸️ plus tard
 
 ## Règles à ne jamais oublier
 - Rien n'est rendu public (GitHub main, Microsoft Store) sans le « oui » d'Antho. Les versions de test restent privées.
@@ -21,7 +21,13 @@ Mis à jour le 26/12/2026 à 13 h 30. ✅ fait et vu à l'écran · 🟡 codé, 
 ## Version 3.3.6 (en construction : langues 51851103392, Windows 51851103489)
 - 🟡 cloud rétabli sur les anciennes installations, flèches sans débordement, accueil avec raccourcis
 
-## Version 3.3.9 (codée le 26/12 à midi, contrôle Linux en cours ; envoyer sur apslicer-2 seulement APRÈS la livraison de la 3.3.8)
+## Version 3.3.10 (commencée ; à construire avec les prochains retours d'Antho, pour économiser)
+- 🟡 « Peser ma bobine » et les autres boutons des pages de réglages : jamais plus petits que leur texte
+
+## Version 3.3.9 (Windows et Linux réussis, livrée sur I:\CLAUDE\APslicer_test_3.3.9 le 26/12 à 15 h, à tester à l'écran)
+- Contrôle complet (run 51956040007) : 3493/3521 (99,2 %) ; les 53 Klipper sans plateau sont réglées. Restent 28 : KINARB (14),
+  Snapmaker U1 et Prusa INDX (7), Kobra 3 (4), Ginger (3)
+- À vérifier à l'écran : contraste renforcé en mode sombre (les captures Linux restent en clair, donc pas encore vu)
 - 🟡 53 imprimantes Klipper sans plateau chauffant : la demande de chauffe du plateau est enfin retirée (elle ne l'était que hors Klipper)
 - 🟡 Espace plus grand entre le nom d'un réglage et sa case ; cadre « Variante », recherche et « Peser ma bobine » entiers en grand texte
 - 🟡 Linux : police dyslexie affichée partout (elle ne marchait que dans la vue 3D)

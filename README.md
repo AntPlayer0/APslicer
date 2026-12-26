@@ -7,13 +7,13 @@
 **Le slicer gratuit et libre pour toutes les imprimantes 3D FDM.**
 *The free open-source slicer for every FDM 3D printer.*
 
-[**⬇️ Télécharger / Download**](https://antplayer0.github.io/APslicer/) · [Toutes les versions / All versions](https://github.com/AntPlayer0/APslicer/releases/latest) · [Imprimante manquante / Missing printer](https://github.com/AntPlayer0/APslicer/issues/new?template=imprimante_manquante.yml) · [Signaler un problème / Report a problem](https://github.com/AntPlayer0/APslicer/issues/new/choose)
+[**⬇️ Télécharger APslicer**](https://antplayer0.github.io/APslicer/) · [Toutes les versions](https://github.com/AntPlayer0/APslicer/releases/latest) · [Signaler une imprimante manquante](https://github.com/AntPlayer0/APslicer/issues/new?template=imprimante_manquante.yml) · [Signaler un problème](https://github.com/AntPlayer0/APslicer/issues/new/choose)
 
 </div>
 
 > [!IMPORTANT]
-> **Pour installer APslicer, clique sur « ⬇️ Télécharger / Download » ci-dessus (la page reconnaît ton ordinateur), pas sur le bouton vert « Code »** : « Code » ne donne que le code source, pas le logiciel.
-> *To install APslicer, click “⬇️ Télécharger / Download” above (the page detects your computer), not the green “Code” button (source code only).*
+> **Pour installer APslicer, clique sur « ⬇️ Télécharger APslicer » ci-dessus (la page reconnaît ton ordinateur), pas sur le bouton vert « Code »** : « Code » ne donne que le code source, pas le logiciel.
+> *To install APslicer, click “⬇️ Télécharger APslicer” above (the page detects your computer), not the green “Code” button (source code only).*
 
 ## Pourquoi APslicer ?
 
@@ -43,33 +43,9 @@ Ouvre une demande avec le formulaire [« Imprimante manquante »](https://github
 
 ## In English
 
-**Why APslicer?**
+APslicer is a free, open-source slicer for FDM 3D printers with ready-made, checked profiles for more than 2,500 printer models and 5,000 filaments, original printer pictures and beds where a free source exists, automatic updates and one-click installation of new versions. Download it from the [releases page](https://github.com/AntPlayer0/APslicer/releases/latest).
 
-- **More than 2,500 printer models**, from the oldest to the newest, with checked settings.
-- **More than 5,000 filament profiles**, usable with every printer.
-- **The real pictures and the real beds** of the printers, when a free source exists (the source is written in small print on each picture).
-- **Automatic updates**: new printers, new settings and new versions arrive by themselves. Updates install in one click.
-- **Backup of your settings** in a single file (File > Export > Back up my settings), offered before each update.
-- **Your colour**: main colour, bed colour, light or dark mode, in Settings.
-- **Readable settings**: a Simple / Advanced / Expert menu and the setting categories in a drop-down list.
-- **Fewer windows popping up**: your answers can be remembered in the Settings.
-- **100% free**, no ads, no subscription, no account required.
-
-**Install**
-
-| System | How |
-|---|---|
-| **Windows** | [Installer (.exe)](https://github.com/AntPlayer0/APslicer/releases/latest/download/APslicer_Windows_x64_Installateur.exe): double-click, then follow the steps (updates are offered automatically). Or the [portable version (.zip)](https://github.com/AntPlayer0/APslicer/releases/latest/download/APslicer_Windows_x64_portable.zip). |
-| **Linux** | AppImage or Flatpak (every distribution: Ubuntu, Mint, Debian, Kali, Fedora…), on [the download page](https://antplayer0.github.io/APslicer/). |
-| **Mac** | .dmg file (Apple and Intel chips), on [the download page](https://antplayer0.github.io/APslicer/). |
-
-A Microsoft Store version is coming soon.
-
-**Is your printer missing?** Open a request with the [“Missing printer” form](https://github.com/AntPlayer0/APslicer/issues/new?template=imprimante_manquante.yml): brand, model, bed size. It will be added in a future update.
-
-## Sources et licence / Sources and licence
+## Sources et licence
 
 - APslicer est basé sur [OrcaSlicer](https://github.com/OrcaSlicer/OrcaSlicer) et suit sa licence **[AGPL-3.0](LICENSE.txt)** : le code reste libre et public.
 - Les réglages d'imprimantes et de filaments viennent des profils libres des fabricants et des slicers libres. Les images d'imprimantes et leurs sources sont listées dans [apslicer/photos/CREDITS.md](apslicer/photos/CREDITS.md).
-
-*APslicer is based on [OrcaSlicer](https://github.com/OrcaSlicer/OrcaSlicer) and follows its [AGPL-3.0](LICENSE.txt) licence: the code stays free and public. Printer and filament settings come from the makers' free profiles and from free slicers. The printer pictures and their sources are listed in [apslicer/photos/CREDITS.md](apslicer/photos/CREDITS.md).*

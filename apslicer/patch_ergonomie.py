@@ -135,6 +135,7 @@ def appliquer(patch):
     appliquer_marge_noms(patch)
     appliquer_grand_texte(patch)
     appliquer_places_outils(patch)
+    appliquer_boutons_reglages(patch)
     patch('src/slic3r/GUI/GUI_Utils.hpp', [
         (": P(parent, id, title, pos, size, style, name)\n    {\n        int dpi = get_dpi_for_window(this);",
          ": P(parent, id, title, pos, size,\n"
@@ -2350,4 +2351,17 @@ void GLToolbar::aps_places(std::vector<std::pair<float, float>>& places, float x
 }
 
 \2"""),
+    ])
+
+
+def appliquer_boutons_reglages(patch):
+    # Boutons des pages de réglages : largeur fixe, mais jamais plus petite que leur texte (langues longues, grand texte)
+    patch('src/slic3r/GUI/Widgets/Button.cpp', [
+        (re.compile(r'        this->SetMinSize\(FromDIP\(wxSize\(120, 26\)\)\);\n        this->SetSize\(FromDIP\(wxSize\(120, 26\)\)\);\n(        this->SetCornerRadius\([^\n]*\n)        this->SetFont\(Label::Body_14\);\n'),
+         r"""        this->SetFont(Label::Body_14);
+        // APslicer : assez large pour le texte entier
+        const wxSize taille(std::max(FromDIP(120), GetTextExtent(GetLabel()).GetWidth() + FromDIP(24)), FromDIP(26));
+        this->SetMinSize(taille);
+        this->SetSize(taille);
+\1"""),
     ])
