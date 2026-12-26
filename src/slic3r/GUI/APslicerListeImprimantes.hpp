@@ -15,6 +15,7 @@
 #include "Widgets/StateColor.hpp"
 #include "Widgets/TextInput.hpp"
 #include "wxExtensions.hpp"
+#include "libslic3r/AppConfig.hpp"
 #include "libslic3r/PresetBundle.hpp"
 #include "libslic3r/Utils.hpp"
 #include "APslicerSupprimer.hpp"
@@ -27,9 +28,12 @@
 #include <wx/statbmp.h>
 #include <wx/stattext.h>
 
+#include <boost/algorithm/string/classification.hpp>
 #include <boost/algorithm/string/predicate.hpp>
+#include <boost/algorithm/string/split.hpp>
 #include <boost/filesystem.hpp>
 
+#include <algorithm>
 #include <functional>
 #include <string>
 #include <utility>
@@ -138,7 +142,31 @@ public:
         return "printer_placeholder";
     }
 
+    // Ordre choisi dans « Éditer » ; les imprimantes ajoutées depuis viennent après
+    template<class T, class Nom> static void ranger(std::vector<T>& v, Nom nom)
+    {
+        std::vector<std::string> ordre;
+        const std::string        texte = wxGetApp().app_config->get("apslicer_ordre_imprimantes");
+        if (texte.empty()) return;
+        boost::split(ordre, texte, boost::is_any_of("|"));
+        const auto rang = [&](const T& t) { return std::find(ordre.begin(), ordre.end(), nom(t)) - ordre.begin(); };
+        std::stable_sort(v.begin(), v.end(), [&](const T& a, const T& b) { return rang(a) < rang(b); });
+    }
+
+    // Noms affichés, dans leur ordre d'origine
+    static const std::vector<std::string>& noms() { return s_noms; }
+
 private:
+    // Sans l'étoile d'un réglage modifié
+    static std::string nom_simple(const wxString& libelle)
+    {
+        wxString n = libelle;
+        n.Replace("*", "");
+        return into_u8(n.Trim(true).Trim(false));
+    }
+
+    static inline std::vector<std::string> s_noms;
+
     bool est_imprimante(int i) const
     {
         const auto marker = reinterpret_cast<size_t>(m_combo->GetClientData(i));
@@ -149,7 +177,8 @@ private:
     {
         if (m_combo == nullptr) return;
         std::vector<int> index;
-        std::string      sig = std::to_string(m_combo->GetSelection()) + "|" + into_u8(m_filtre) + "|" + (wxGetApp().dark_mode() ? "d" : "c") + ::aptheme::accent_cstr();
+        std::string      sig = std::to_string(m_combo->GetSelection()) + "|" + into_u8(m_filtre) + "|" + (wxGetApp().dark_mode() ? "d" : "c") + ::aptheme::accent_cstr() +
+                                 wxGetApp().app_config->get("apslicer_ordre_imprimantes");
         int              total = 0;
         for (int i = 0; i < int(m_combo->GetCount()); ++i) {
             if (!est_imprimante(i)) continue;
@@ -160,6 +189,10 @@ private:
         }
         if (sig == m_signature) return;
         m_signature = sig;
+        s_noms.clear();
+        for (int i = 0; i < int(m_combo->GetCount()); ++i)
+            if (est_imprimante(i)) s_noms.push_back(nom_simple(m_combo->GetString(i)));
+        ranger(index, [this](int i) { return nom_simple(m_combo->GetString(i)); });
 
         Freeze();
         m_liste->DestroyChildren();

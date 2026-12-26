@@ -28,7 +28,8 @@ def appel(outil, **args):
 # « fr-dyslexie » : même langue, avec les réglages d'accessibilité
 ACCES = {'dyslexie': {'apslicer_police': 'dyslexie', 'apslicer_taille_texte': '110'},
          'vue': {'apslicer_police': 'lisible', 'apslicer_taille_texte': '120', 'apslicer_contraste': 'true', 'apslicer_vision': 'rouge_vert'},
-         'sombre': {'dark_color_mode': '1', 'apslicer_contraste': 'true'}}
+         'ordre': {'apslicer_ordre_onglets': 'apslicer_filament|home|prepare|preview|project', 'apslicer_onglets_caches': 'apslicer_models',
+                   'apslicer_largeur_barre': '35', 'apslicer_taille_resume': '80'}}
 
 for langue in langues:
     print('==', langue, flush=True)

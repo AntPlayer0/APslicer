@@ -114,7 +114,7 @@ void StaticLine::render(wxDC& dc)
         dc.DrawText(label, titleRect.x, (size.GetHeight() - textSize.GetHeight()) / 2);
         titleRect.x += textSize.GetWidth() + 5;
     }
-    dc.SetPen(wxPen(StateColor::darkModeColorFor(lineColor)));
+    dc.SetPen(wxPen(StateColor::darkModeColorFor(wxColour("#FFFFFF")) != wxColour("#FFFFFF") && lineColor == wxColour("#EEEEEE") ? wxColour(104, 104, 109) : StateColor::darkModeColorFor(lineColor))); // APslicer : trait visible
     if (vertical) {
         size.x /= 2;
         if (titleRect.y > 0) titleRect.y += 5;

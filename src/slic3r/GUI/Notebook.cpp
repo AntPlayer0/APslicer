@@ -22,6 +22,9 @@
 #include <wx/gdicmn.h>
 #include <wx/sizer.h>
 #include <wx/window.h>
+#include <boost/algorithm/string/classification.hpp>
+#include <boost/algorithm/string/split.hpp>
+#include "libslic3r/AppConfig.hpp"
 
 wxDEFINE_EVENT(wxCUSTOMEVT_NOTEBOOK_SEL_CHANGED, wxCommandEvent);
 
@@ -147,7 +150,7 @@ void ButtonsListCtrl::SetSelection(int sel)
     wxColour selected_btn_bg(::aptheme::accent_cstr());    // Gradient #E8590C
     if (m_selection >= 0 && m_selection < static_cast<int>(m_pageButtons.size())) {
         StateColor bg_color = StateColor(
-        std::pair{wxColour(107, 107, 107), (int) StateColor::Hovered},
+        std::pair{wxColour(82, 91, 94), (int) StateColor::Hovered},
         std::pair{wxColour(59, 68, 70), (int) StateColor::Normal});
         m_pageButtons[m_selection]->SetBackgroundColor(bg_color);
         StateColor text_color = StateColor(
@@ -200,7 +203,7 @@ bool ButtonsListCtrl::InsertPage(size_t n, const wxString &text, bool bSelect /*
     btn->SetMinSize({aps_largeur_onglet(btn, text, em), 36 * em / 10});
 
     StateColor bg_color = StateColor(
-        std::pair{wxColour(107, 107, 107), (int) StateColor::Hovered},
+        std::pair{wxColour(82, 91, 94), (int) StateColor::Hovered},
         std::pair{wxColour(59, 68, 70), (int) StateColor::Normal});
 
     btn->SetBackgroundColor(bg_color);
@@ -222,10 +225,62 @@ bool ButtonsListCtrl::InsertPage(size_t n, const wxString &text, bool bSelect /*
     m_pageButtons.insert(m_pageButtons.begin() + n, btn);
     m_pageLabels.insert(m_pageLabels.begin() + n, text); // ORCA
     m_pageIcons.insert(m_pageIcons.begin() + n, bmp_name);
-    m_buttons_sizer->Insert(n, new wxSizerItem(btn));
+    m_buttons_sizer->Insert(std::min(n, m_buttons_sizer->GetItemCount()), new wxSizerItem(btn)); // APslicer : des onglets peuvent être cachés
     m_buttons_sizer->SetCols(m_buttons_sizer->GetCols() + 1);
     m_sizer->Layout();
     return true;
+}
+
+void ButtonsListCtrl::aps_ranger(const std::vector<size_t>& ordre)
+{
+    m_buttons_sizer->Clear(false);
+    for (Button* btn : m_pageButtons)
+        btn->Hide();
+    int visibles = 0;
+    for (const size_t i : ordre)
+        if (i < m_pageButtons.size()) {
+            m_buttons_sizer->Add(m_pageButtons[i]);
+            m_pageButtons[i]->Show();
+            ++visibles;
+        }
+    m_buttons_sizer->SetCols(std::max(1, visibles));
+    m_sizer->Layout();
+}
+
+std::vector<std::string> Notebook::aps_liste(const char* cle)
+{
+    std::vector<std::string> r;
+    const std::string        texte = Slic3r::GUI::wxGetApp().app_config != nullptr ? Slic3r::GUI::wxGetApp().app_config->get(cle) : std::string();
+    if (!texte.empty())
+        boost::split(r, texte, boost::is_any_of("|"));
+    return r;
+}
+
+// Les onglets connus prennent, entre eux, l'ordre choisi ; un onglet inconnu (extension) garde sa place.
+std::vector<size_t> Notebook::aps_ordre() const
+{
+    const std::vector<std::string> choisi = aps_liste("apslicer_ordre_onglets");
+    std::vector<size_t>            places, ordre(m_pageNames.size());
+    for (size_t i = 0; i < ordre.size(); ++i)
+        ordre[i] = i;
+    for (const size_t i : ordre)
+        if (std::find(choisi.begin(), choisi.end(), std::string(m_pageNames[i].utf8_str())) != choisi.end())
+            places.push_back(i);
+    size_t rang = 0;
+    for (const std::string& id : choisi)
+        if (const int page = FindPageByName(wxString::FromUTF8(id)); page != wxNOT_FOUND && rang < places.size())
+            ordre[places[rang++]] = size_t(page);
+    return ordre;
+}
+
+void Notebook::aps_ranger_onglets()
+{
+    const std::vector<std::string> caches = aps_liste("apslicer_onglets_caches");
+    std::vector<size_t>            ordre  = aps_ordre();
+    ordre.erase(std::remove_if(ordre.begin(), ordre.end(), [&](size_t i) {
+        return std::find(caches.begin(), caches.end(), std::string(m_pageNames[i].utf8_str())) != caches.end();
+    }), ordre.end());
+    GetBtnsListCtrl()->aps_ranger(ordre);
 }
 
 void ButtonsListCtrl::RemovePage(size_t n)
@@ -242,7 +297,7 @@ void ButtonsListCtrl::RemovePage(size_t n)
     m_pageButtons.erase(m_pageButtons.begin() + n);
     m_pageLabels.erase(m_pageLabels.begin() + n); // ORCA
     m_pageIcons.erase(m_pageIcons.begin() + n);
-    m_buttons_sizer->Remove(n);
+    m_buttons_sizer->Detach(btn); // APslicer : l ordre affiché peut être différent
 #if __WXOSX__
     RemoveChild(btn);
 #else
