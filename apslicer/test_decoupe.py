@@ -105,6 +105,9 @@ def dedans(x, y, poly, marge=1.0):
 MAISON = re.compile(r'Flashforge|Chuanying|Raise3D|TiQ', re.I)
 
 
+SANS_PLATEAU = {x.lower() for x in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sans_plateau.json'), encoding='utf-8'))['modeles']}
+
+
 def analyse(gcode, m):
     poly = plateau(m)
     hmax = float(str(m.get('printable_height', 1e9)).split(',')[0])
@@ -140,6 +143,8 @@ def analyse(gcode, m):
             if extrude and poly and not dans_depart and not dedans(x, y, poly): hors += 1
             if extrude and z > hmax + 1: prob.append(f'hauteur Z {z:g} au-dessus du maximum {hmax:g}'); hmax = 1e9
     if MAISON.search(m.get('printer_model', '')): prob = [q for q in prob if 'mise à zéro' not in q]
+    if m.get('printer_model', '').replace(' Klipper', '').lower() in SANS_PLATEAU and re.search(r'^M(190|140) S0*[1-9]', gcode, re.M):
+        prob.append('demande de chauffer un plateau qui ne chauffe pas')
     if hors: prob.append(f'{hors} extrusions hors du plateau')
     if premiere: prob.append('aucune extrusion')
     return prob

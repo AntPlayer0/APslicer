@@ -39,6 +39,8 @@ cp -r "$T/APslicer" "$T/APslicer.json" "$T/OrcaFilamentLibrary" "$T/OrcaFilament
 # 6) une image pour chaque imprimante (photos rassemblées, sinon illustration originale) + vérification
 python3 "$HERE/garde_fous.py" "$DEST"
 [ -d "$ANT_SRC/cura_meshes" ] && python3 "$HERE/plateaux_cura.py" "$DEST" "$ANT_SRC/cura/resources/definitions" "$ANT_SRC/cura_meshes/resources/meshes" "$HERE/printers_raw.json"
+python3 "$HERE/ajouts_imprimantes.py" "$DEST"   # imprimantes ajoutées à la main avec leur source ; machines sans plateau chauffant
+for c in update-index generate-id; do python3 "$O/scripts/orca_profile_tool.py" $c --vendor APslicer --profiles "$DEST" > /dev/null; done
 python3 "$HERE/plateaux_generiques.py" "$DEST"
 python3 "$HERE/couture_proche.py" "$DEST"   # couture la plus proche pour toutes les marques
 python3 "$HERE/supports_faciles.py" "$DEST"  # supports arbres faciles à enlever (réglages validés par Antho) pour toutes les marques

@@ -74,7 +74,7 @@
     ],
     "printable_height": "175",
     "gcode_flavor": "marlin",
-    "machine_start_gcode": "G28 ; home all axes\nG1 Z15 F5000 ; lift nozzle\nG92 E0\nG1 F200 E3\n",
+    "machine_start_gcode": "M140 S0 ; pas de plateau chauffant\nG28 ; home all axes\nG1 Z15 F5000 ; lift nozzle\nG92 E0\nG1 F200 E3\n",
     "machine_end_gcode": "M104 S0 ; turn off temperature\nM105 S0;  \nG28 X0  ; home X axis\nM84     ; disable motors\n",
     "use_relative_e_distances": "0",
     "printer_structure": "undefine",

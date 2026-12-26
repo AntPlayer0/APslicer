@@ -1,0 +1,100 @@
+{
+    "type": "machine",
+    "name": "EasyThreeD K10 0.4 nozzle",
+    "inherits": "fdm_apslicer_common",
+    "from": "system",
+    "setting_id": "2m1Ry0Z9eAoZ9kbp",
+    "instantiation": "true",
+    "machine_max_speed_x": [
+        "40",
+        "40",
+        "40",
+        "40",
+        "40",
+        "40"
+    ],
+    "machine_max_speed_y": [
+        "40",
+        "40",
+        "40",
+        "40",
+        "40",
+        "40"
+    ],
+    "machine_max_speed_z": [
+        "5",
+        "5",
+        "5",
+        "5",
+        "5",
+        "5"
+    ],
+    "machine_max_speed_e": [
+        "170",
+        "170",
+        "170",
+        "170",
+        "170",
+        "170"
+    ],
+    "machine_max_acceleration_extruding": [
+        "500",
+        "500",
+        "500",
+        "500",
+        "500",
+        "500"
+    ],
+    "machine_max_acceleration_x": [
+        "500",
+        "500",
+        "500",
+        "500",
+        "500",
+        "500"
+    ],
+    "machine_max_acceleration_y": [
+        "500",
+        "500",
+        "500",
+        "500",
+        "500",
+        "500"
+    ],
+    "printer_model": "EasyThreeD K10",
+    "printer_variant": "0.4",
+    "nozzle_diameter": [
+        "0.4"
+    ],
+    "printable_area": [
+        "0x0",
+        "100x0",
+        "100x100",
+        "0x100"
+    ],
+    "printable_height": "100",
+    "gcode_flavor": "marlin",
+    "machine_start_gcode": "M140 S0 ; pas de plateau chauffant\nG90\nM82\nM104 S[nozzle_temperature_initial_layer]\nG28\nM109 S[nozzle_temperature_initial_layer]\nG92 E0\n; purge le long du bord avant\nG1 X10 Y2 Z0.3 F1200\nG1 X90 Y2 E9 F600\nG1 X90 Y3.5 F1200\nG1 X10 Y3.5 E18 F600\nG92 E0\nG1 Z1.0 F600",
+    "machine_end_gcode": "G91\nG1 E-1 F300\nG1 Z5 F600\nG90\nM104 S0\nM107\nG1 X0 Y95 F2000\nM84",
+    "use_relative_e_distances": "0",
+    "printer_structure": "undefine",
+    "max_layer_height": [
+        "0.3"
+    ],
+    "min_layer_height": [
+        "0.08"
+    ],
+    "printer_notes": "APslicer - Manuel du fabricant et réglages d'usine relus dans son fichier d'exemple (MoheyElbaz, licence MIT). PLA et TPU seulement. Confiance : une seule source. Vérifie la 1re couche et la rétraction avant une longue impression.",
+    "retraction_length": [
+        "4.5",
+        "4.5",
+        "4.5"
+    ],
+    "retraction_speed": [
+        "40",
+        "40",
+        "40"
+    ],
+    "default_print_profile": "0.20mm Standard @APslicer",
+    "before_layer_change_gcode": ";BEFORE_LAYER_CHANGE\n;[layer_z]\n"
+}
