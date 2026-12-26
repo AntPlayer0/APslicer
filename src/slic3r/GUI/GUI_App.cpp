@@ -5235,6 +5235,8 @@ void GUI_App::recreate_GUI(const wxString &msg_name)
     if (is_editor() && plater_ != nullptr && !plater_->only_gcode_mode() && !plater_->using_exported_file() &&
         (!plater_->model().objects.empty() || !plater_->model().cad_recipe.empty())) {
         aps_nom     = plater_->get_project_filename(".3mf");
+        if (aps_nom.empty() && !plater_->get_project_name().empty())
+            aps_nom = plater_->get_project_name() + ".3mf"; // jamais enregistré : on garde au moins le nom affiché
         aps_modifie = !plater_->up_to_date(false, false);
         aps_projet  = boost::filesystem::temp_directory_path() / boost::filesystem::unique_path("apslicer_%%%%%%%%.3mf");
         if (plater_->export_3mf(aps_projet, SaveStrategy::SplitModel | SaveStrategy::ShareMesh | SaveStrategy::Silence | SaveStrategy::FullPathSources) != 0 ||

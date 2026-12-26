@@ -21,7 +21,17 @@ Mis à jour le 26/12/2026 à 15 h. ✅ fait et vu à l'écran · 🟡 codé, pas
 ## Version 3.3.6 (en construction : langues 51851103392, Windows 51851103489)
 - 🟡 cloud rétabli sur les anciennes installations, flèches sans débordement, accueil avec raccourcis
 
-## Version 3.4.1 (retours d'Antho sur la 3.3.10, 26/12 à 19 h 13, photos sur un portable 15 pouces)
+## Version 3.4.2 (à construire avec les prochains retours, pour économiser)
+- 🟡 Onglets sur le côté : icônes centrées, noms avec une petite marge
+- 🟡 Fenêtre du G-code : numéros de ligne et ligne en cours à la couleur principale
+- 🟡 Nom du projet jamais enregistré gardé en haut quand l'affichage change
+
+## Oublis retrouvés en relisant les demandes depuis le 07/12 (26/12, 21 h)
+- ❌ Guide de connexion à l'imprimante avec images et flèches (« c'est là qu'il faut cliquer ») : vérifier et compléter
+- ❌ Remplacer peu à peu les illustrations d'imprimantes par de vraies photos libres ; réponses de MatterHackers, Wanhao, Tronxy, Modix
+- ❌ Réunir ce qui manque des autres slicers : menus clic droit, curseur des couches, résumé de l'aperçu, sans doublon
+
+## Version 3.4.1 (Linux réussi, projet gardé et aperçu compact VUS sur les captures, test de découpe 3503/3531 ; retours d'Antho sur la 3.3.10, 26/12 à 19 h 13, photos sur un portable 15 pouces)
 - 🟡 Aperçu étouffé sur petit écran : le modèle doit rester visible. Mêmes informations, mais compactes ; s'adapter à la taille de la
   fenêtre (10 à 27 pouces) ; le cadre du G-code doit aussi se redimensionner et se replier
 - 🟡 Prises pour redimensionner : à la couleur principale, bien visibles ; elles se bloquent après un moment (corrigé en 3.4.0 ? à vérifier)
