@@ -32,6 +32,7 @@
 
 #include <functional>
 #include <string>
+#include <utility>
 #include <vector>
 
 namespace Slic3r::GUI {
@@ -92,6 +93,7 @@ private:
     // Image de l'imprimante. Le menu montre le nom du modèle pour une imprimante d'origine, le nom du réglage pour une
     // imprimante à soi ; celle-ci peut avoir perdu son modèle : on remonte alors à l'imprimante dont elle vient, puis au
     // modèle dont le nom commence le sien (« Creality CR-X Pro v2 » → « Creality CR-X Pro »).
+public:
     static std::string image_de(wxString libelle)
     {
         PresetBundle* pb = wxGetApp().preset_bundle;
@@ -113,16 +115,30 @@ private:
             if (parent == pr) break;
             pr = parent;
         }
-        std::string meilleur;
-        for (const auto& [id, vendeur] : pb->vendors)
-            for (const auto& m : vendeur.models)
-                if (m.name.size() > meilleur.size() && m.name.size() >= 6 && boost::istarts_with(nom, m.name) &&
-                    (nom.size() == m.name.size() || nom[m.name.size()] == ' ') && !image_du_modele(*pb, m.name).empty())
-                    meilleur = m.name;
-        if (const std::string f = image_du_modele(*pb, meilleur); !f.empty()) return f;
+        // Toutes les images fournies, même celles des marques qui ne sont pas installées
+        static const std::vector<std::pair<std::string, std::string>> images = [] {
+            std::vector<std::pair<std::string, std::string>> r;
+            const std::string                               fin = "_cover.png";
+            boost::system::error_code                       ec;
+            for (boost::filesystem::directory_iterator marque(boost::filesystem::path(resources_dir()) / "profiles", ec), bout; !ec && marque != bout; marque.increment(ec)) {
+                boost::system::error_code e;
+                if (!boost::filesystem::is_directory(marque->path(), e)) continue;
+                for (boost::filesystem::directory_iterator f(marque->path(), e), bout_f; !e && f != bout_f; f.increment(e))
+                    if (const std::string n = f->path().filename().string(); boost::ends_with(n, fin))
+                        r.emplace_back(n.substr(0, n.size() - fin.size()), f->path().string());
+            }
+            return r;
+        }();
+        const std::pair<std::string, std::string>* meilleure = nullptr;
+        for (const auto& image : images)
+            if (const std::string& m = image.first; m.size() >= 6 && (meilleure == nullptr || m.size() > meilleure->first.size()) &&
+                                                    boost::istarts_with(nom, m) && (nom.size() == m.size() || nom[m.size()] == ' '))
+                meilleure = &image;
+        if (meilleure != nullptr) return meilleure->second;
         return "printer_placeholder";
     }
 
+private:
     bool est_imprimante(int i) const
     {
         const auto marker = reinterpret_cast<size_t>(m_combo->GetClientData(i));
