@@ -225,6 +225,12 @@ public:
         deux->Add(outils, 0, wxALIGN_CENTER_VERTICAL);
         grille->Add(new Label(this, _L("Plate toolbar")), 0, wxALIGN_CENTER_VERTICAL);
         grille->Add(deux, 0, wxALIGN_CENTER_VERTICAL);
+        m_colonne = choix(grille, _L("Plate toolbar position"), {_L("At the top"), _L("Left side"), _L("Right side")}, place("apslicer_place_outils", {"haut", "gauche", "droite"}));
+        m_colonne->Bind(wxEVT_COMBOBOX, [this](wxCommandEvent&) {
+            const int i = m_colonne->GetSelection();
+            wxGetApp().app_config->set("apslicer_place_outils", i == 1 ? "gauche" : i == 2 ? "droite" : "haut");
+            icones_plateau();
+        });
         m_icones = choix(grille, _L("Icons next to the plate"), {_L("Right side"), _L("Left side"), _L("At the top"), _L("At the bottom"), _L("Hidden")}, place("apslicer_icones_plateau", icones()));
         m_icones->Bind(wxEVT_COMBOBOX, [this](wxCommandEvent&) {
             wxGetApp().app_config->set("apslicer_icones_plateau", icones()[size_t(std::max(0, m_icones->GetSelection()))]);
@@ -257,6 +263,11 @@ public:
                 wxGetApp().app_config->set("aps_panneau", "droite");
                 m_panneau->SetSelection(0);
                 if (Plater* plater = wxGetApp().plater()) plater->apslicer_panneau_cote();
+            }
+            if (m_colonne->GetSelection() > 0) {
+                wxGetApp().app_config->set("apslicer_place_outils", "haut");
+                m_colonne->SetSelection(0);
+                icones_plateau();
             }
             if (!config("apslicer_icones_plateau").empty()) {
                 wxGetApp().app_config->set("apslicer_icones_plateau", "");
@@ -291,6 +302,7 @@ protected:
         m_panneau->Rescale();
         m_barre->Rescale();
         m_icones->Rescale();
+        m_colonne->Rescale();
         GetSizer()->SetSizeHints(this);
         Refresh();
     }
@@ -396,7 +408,7 @@ private:
     }
 
     ApsListeOrdre *m_onglets{nullptr}, *m_imprimantes{nullptr};
-    ::ComboBox    *m_panneau{nullptr}, *m_barre{nullptr}, *m_icones{nullptr};
+    ::ComboBox    *m_panneau{nullptr}, *m_barre{nullptr}, *m_icones{nullptr}, *m_colonne{nullptr};
 };
 
 inline void apslicer_personnaliser()

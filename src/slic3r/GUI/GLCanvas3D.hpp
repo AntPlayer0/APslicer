@@ -1302,9 +1302,12 @@ public:
     int   m_aps_molette{0};       // molette pas encore utilisée (pavé tactile : petits pas)
     struct ApsDefil { float gauche{0.f}, droite{0.f}, fleche{0.f}, maxi{0.f}, debut{0.f}, fin{0.f}, suivant{0.f}, precedent{0.f}, cran_suivant{0.f}, cran_precedent{0.f}; };
     ApsDefil aps_defil() const;
-    bool     aps_hors_barre(double x) const { const ApsDefil d = aps_defil(); return d.maxi > 0.f && (x < d.debut || x > d.fin); }
+    bool     aps_hors_barre(double x) const { if (aps_colonne() != 0) return true; const ApsDefil d = aps_defil(); return d.maxi > 0.f && (x < d.debut || x > d.fin); }
     bool     aps_barre_repli(const GLToolbar* barre) const { return barre == &collapse_toolbar(); }
     void     aps_fleches_barre();
+    int      aps_colonne() const; // APslicer : outils en colonne, -1 à gauche, 1 à droite, 0 = barre en haut
+    float    aps_colonne_fenetre_x(float x) const;
+    void     aps_colonne_outils();
     // ORCA the top toolbar row: main toolbar, separator, gizmo bar and assemble view toolbar (not the collapse toolbar)
     float get_top_toolbar_width() const;
     float get_top_toolbar_height() const;

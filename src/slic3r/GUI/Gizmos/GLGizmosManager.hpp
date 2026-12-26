@@ -407,6 +407,8 @@ public:
     float get_scaled_total_height() const;
     float get_scaled_total_width() const;
     void  aps_places(std::vector<std::pair<float, float>>& places, float x) const; // APslicer : place de chaque outil visible
+    std::vector<EType> aps_types_barre() const; // APslicer : outils de la barre, groupes compris
+    void  aps_places(std::vector<std::pair<float, float>>& places, float x) const; // APslicer : place de chaque outil visible
     GizmoObjectManipulation& get_object_manipulation() { return m_object_manipulation; }
     bool get_uniform_scaling() const { return m_object_manipulation.get_uniform_scaling();}
 

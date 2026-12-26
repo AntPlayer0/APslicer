@@ -822,7 +822,8 @@ void GLGizmosManager::render_overlay()
     if (m_icons_texture_dirty)
         generate_icons_texture();
 
-    do_render_overlay(true);
+    if (m_parent.aps_colonne() == 0) // APslicer : sinon les outils sont en colonne
+        do_render_overlay(true);
 }
 
 // The open gizmo's settings panel, ImGui.
@@ -1550,11 +1551,11 @@ void GLGizmosManager::do_render_overlay(bool draw_icons) const
             //1. no need to scale by camera zoom, set {0,0} at left-up corner for imgui
             //gizmo->render_input_window(width, 0.5f * cnv_h - zoomed_top_y * zoom, toolbar_top);
             if (!draw_icons)
-                m_gizmos[m_current]->render_input_window(0.5 * cnv_w + 0.5f * top_x * cnv_w, get_scaled_total_height(), cnv_h);
+                m_gizmos[m_current]->render_input_window(m_parent.aps_colonne_fenetre_x(0.5f * cnv_w + 0.5f * top_x * cnv_w), get_scaled_total_height(), cnv_h);
 
             is_render_current = true;
         }
-        if (const int group = group_of_slot(static_cast<EType>(idx), group_slots); group >= 0) {
+        if (const int group = group_of_slot(static_cast<EType>(idx), group_slots); group >= 0 && m_parent.aps_colonne() == 0) {
             const float left   = 0.5f * cnv_w + 0.5f * top_x * cnv_w;
             const float size   = m_layout.scaled_icons_size();
             const float border = m_layout.scaled_border();
@@ -1567,7 +1568,7 @@ void GLGizmosManager::do_render_overlay(bool draw_icons) const
 
     // BBS simplify gizmo is not a selected gizmo and need to render input window
     if (!draw_icons && !is_render_current && m_current != Undefined) {
-        m_gizmos[m_current]->render_input_window(0.5 * cnv_w + 0.5f * top_x * cnv_w, get_scaled_total_height(), cnv_h);
+        m_gizmos[m_current]->render_input_window(m_parent.aps_colonne_fenetre_x(0.5f * cnv_w + 0.5f * top_x * cnv_w), get_scaled_total_height(), cnv_h);
     }
 }
 
@@ -1579,6 +1580,14 @@ float GLGizmosManager::get_scaled_total_height() const
 #else
     return m_layout.scale * (2.0f * m_layout.border + (float)get_selectable_idxs().size() * m_layout.stride_y() - m_layout.gap_y);
 #endif
+}
+
+std::vector<GLGizmosManager::EType> GLGizmosManager::aps_types_barre() const
+{
+    std::vector<EType> types;
+    for (const EType type : m_bar_types)
+        if (static_cast<size_t>(type) < m_gizmos.size() && m_gizmos[type]->is_selectable()) types.push_back(type);
+    return types;
 }
 
 void GLGizmosManager::aps_places(std::vector<std::pair<float, float>>& places, float x) const

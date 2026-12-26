@@ -2965,3 +2965,46 @@ void PartPlateList::aps_ranger_icones()
     patch('src/slic3r/GUI/ParamsPanel.cpp', [
         (re.compile(r'\A(?![\s\S]*panneau\ étroit,\ le\ dessin)([\s\S]*?)' + re.escape('        m_mode_sizer->SetMinSize(-1, FromDIP(30));\n        m_top_panel->SetSizer(m_mode_sizer);\n')),
          lambda m: m.group(1) + '        m_mode_sizer->SetMinSize(-1, FromDIP(30));\n        m_top_panel->SetSizer(m_mode_sizer);\n        m_top_panel->Bind(wxEVT_SIZE, [this](wxSizeEvent& e) { // APslicer : panneau étroit, le dessin laisse sa place aux boutons\n            e.Skip();\n            if (m_mode_sizer == nullptr || m_process_icon == nullptr) return;\n            const int  image = m_process_icon->GetBestSize().GetWidth() + FromDIP(SidebarProps::TitlebarMargin());\n            const bool place = m_mode_sizer->CalcMin().GetWidth() + (m_process_icon->IsShown() ? 0 : image) <= e.GetSize().GetWidth();\n            if (place != m_process_icon->IsShown()) { m_process_icon->Show(place); m_mode_sizer->Layout(); }\n        });\n')])
+    # Version 3.4.3 : outils du plateau en colonne (APslicerColonne.cpp)
+    patch('src/slic3r/GUI/GLCanvas3D.hpp', [
+        (re.compile(r'\A(?![\s\S]*aps_colonne_outils)([\s\S]*?)' + re.escape('    void     aps_fleches_barre();\n')),
+         lambda m: m.group(1) + '    void     aps_fleches_barre();\n    int      aps_colonne() const; // APslicer : outils en colonne, -1 à gauche, 1 à droite, 0 = barre en haut\n    float    aps_colonne_fenetre_x(float x) const;\n    void     aps_colonne_outils();\n')])
+    patch('src/slic3r/GUI/GLCanvas3D.hpp', [
+        ('aps_hors_barre(double x) const { const',
+         'aps_hors_barre(double x) const { if (aps_colonne() != 0) return true; const')])
+    patch('src/slic3r/GUI/GLCanvas3D.cpp', [
+        (re.compile(r'\A(?![\s\S]*outils\ en\ colonne,\ dessinés\ avec)([\s\S]*?)' + re.escape('    // APslicer : dessin limité à la place entre les deux flèches\n')),
+         lambda m: m.group(1) + '    // APslicer : outils en colonne, dessinés avec les fenêtres\n    if (aps_colonne() != 0) {\n        m_gizmos.render_overlay(); // prépare seulement les images\n        _render_collapse_toolbar();\n        if (m_layers_editing.last_object_id >= 0 && m_layers_editing.object_max_z() > 0.0f)\n            m_layers_editing.render_overlay(*this);\n        return;\n    }\n\n    // APslicer : dessin limité à la place entre les deux flèches\n')])
+    patch('src/slic3r/GUI/GLCanvas3D.cpp', [
+        ('    aps_fleches_barre(); // APslicer\n',
+         '    if (aps_colonne() != 0) aps_colonne_outils(); else aps_fleches_barre(); // APslicer\n')])
+    patch('src/slic3r/GUI/GLCanvas3D.cpp', [
+        (re.compile(r'\A(?![\s\S]*APslicer\ :\ rien\ en\ haut)([\s\S]*?)' + re.escape('float GLCanvas3D::get_top_toolbar_width() const\n{\n')),
+         lambda m: m.group(1) + 'float GLCanvas3D::get_top_toolbar_width() const\n{\n    if (aps_colonne() != 0) return 0.f; // APslicer : rien en haut\n')])
+    patch('src/slic3r/GUI/GLCanvas3D.cpp', [
+        (re.compile(r'\A(?![\s\S]*int\(aps_colonne_fenetre_x)([\s\S]*?)' + re.escape('int GLCanvas3D::get_main_toolbar_offset() const\n{\n')),
+         lambda m: m.group(1) + 'int GLCanvas3D::get_main_toolbar_offset() const\n{\n    // APslicer : outils en colonne, puis barre qui défile\n    if (aps_colonne() != 0) return int(aps_colonne_fenetre_x(0.f));\n')])
+    patch('src/slic3r/GUI/Gizmos/GLGizmosManager.hpp', [
+        (re.compile(r'\A(?![\s\S]*aps_types_barre)([\s\S]*?)' + re.escape('    void  aps_places(')),
+         lambda m: m.group(1) + '    std::vector<EType> aps_types_barre() const; // APslicer : outils de la barre, groupes compris\n    void  aps_places(')])
+    patch('src/slic3r/GUI/Gizmos/GLGizmosManager.cpp', [
+        (re.compile(r'\A(?![\s\S]*::aps_types_barre)([\s\S]*?)' + re.escape('void GLGizmosManager::aps_places(')),
+         lambda m: m.group(1) + 'std::vector<GLGizmosManager::EType> GLGizmosManager::aps_types_barre() const\n{\n    std::vector<EType> types;\n    for (const EType type : m_bar_types)\n        if (static_cast<size_t>(type) < m_gizmos.size() && m_gizmos[type]->is_selectable()) types.push_back(type);\n    return types;\n}\n\nvoid GLGizmosManager::aps_places(')])
+    patch('src/slic3r/GUI/Gizmos/GLGizmosManager.cpp', [
+        ('        generate_icons_texture();\n\n    do_render_overlay(true);\n',
+         '        generate_icons_texture();\n\n    if (m_parent.aps_colonne() == 0) // APslicer : sinon les outils sont en colonne\n        do_render_overlay(true);\n')])
+    patch('src/slic3r/GUI/Gizmos/GLGizmosManager.cpp', [
+        ('render_input_window(0.5 * cnv_w + 0.5f * top_x * cnv_w, get',
+         'render_input_window(m_parent.aps_colonne_fenetre_x(0.5f * cnv_w + 0.5f * top_x * cnv_w), get')])
+    patch('src/slic3r/GUI/Gizmos/GLGizmosManager.cpp', [
+        ('idx), group_slots); group >= 0) {',
+         'idx), group_slots); group >= 0 && m_parent.aps_colonne() == 0) {')])
+    patch('src/slic3r/GUI/GLToolbar.cpp', [
+        ('false); render_group_marks(parent); break;',
+         'false); if (parent.aps_colonne() == 0) render_group_marks(parent); break;')])
+    patch('src/slic3r/GUI/GLToolbar.hpp', [
+        (re.compile(r'\A(?![\s\S]*bool\ aps_visible)([\s\S]*?)' + re.escape('    bool is_separator() const { return m_type == Separator; }\n')),
+         lambda m: m.group(1) + '    bool is_separator() const { return m_type == Separator; }\n    bool aps_visible() const { return m_data.visible; } // APslicer : sans tenir compte des groupes\n')])
+    patch('src/slic3r/CMakeLists.txt', [
+        (re.compile(r'\A(?![\s\S]*APslicerColonne)([\s\S]*?)' + re.escape('    GUI/ToolbarCustomizeDialog.cpp\n')),
+         lambda m: m.group(1) + '    GUI/APslicerColonne.cpp\n    GUI/ToolbarCustomizeDialog.cpp\n')])

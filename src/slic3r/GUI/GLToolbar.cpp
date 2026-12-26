@@ -580,7 +580,7 @@ void GLToolbar::render_item_windows(const GLCanvas3D& parent)
     switch (m_layout.type)
     {
     default:
-    case Layout::Horizontal: { render_horizontal(parent, GLToolbarItem::Action, false); render_group_marks(parent); break; }
+    case Layout::Horizontal: { render_horizontal(parent, GLToolbarItem::Action, false); if (parent.aps_colonne() == 0) render_group_marks(parent); break; }
     case Layout::Vertical:   { render_vertical(parent, false); break; }
     }
 }

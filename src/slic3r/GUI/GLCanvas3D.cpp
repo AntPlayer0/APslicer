@@ -11345,7 +11345,7 @@ void GLCanvas3D::_render_overlays()
     // BBS
     //_render_view_toolbar();
     _render_paint_toolbar();
-    aps_fleches_barre(); // APslicer
+    if (aps_colonne() != 0) aps_colonne_outils(); else aps_fleches_barre(); // APslicer
 
     // The options window of a pressed toolbar item (arrange). Placed here too: the GL half places it later in the frame.
     _place_main_toolbar();
@@ -11394,6 +11394,15 @@ void GLCanvas3D::_render_overlays()
 void GLCanvas3D::_render_overlay_toolbars()
 {
     glsafe(::glDisable(GL_DEPTH_TEST));
+
+    // APslicer : outils en colonne, dessinés avec les fenêtres
+    if (aps_colonne() != 0) {
+        m_gizmos.render_overlay(); // prépare seulement les images
+        _render_collapse_toolbar();
+        if (m_layers_editing.last_object_id >= 0 && m_layers_editing.object_max_z() > 0.0f)
+            m_layers_editing.render_overlay(*this);
+        return;
+    }
 
     // APslicer : dessin limité à la place entre les deux flèches
     const ApsDefil defil  = aps_defil();
@@ -11597,6 +11606,7 @@ void GLCanvas3D::_render_gizmos_overlay()
 
 float GLCanvas3D::get_top_toolbar_width() const
 {
+    if (aps_colonne() != 0) return 0.f; // APslicer : rien en haut
     return m_main_toolbar.get_width() + get_separator_toolbar_width(true) + m_gizmos.get_scaled_total_width() + get_separator_toolbar_width(false) +
            m_assemble_view_toolbar.get_width();
 }
@@ -11736,6 +11746,8 @@ void GLCanvas3D::aps_fleches_barre()
 
 int GLCanvas3D::get_main_toolbar_offset() const
 {
+    // APslicer : outils en colonne, puis barre qui défile
+    if (aps_colonne() != 0) return int(aps_colonne_fenetre_x(0.f));
     // APslicer : barre qui défile
     if (const ApsDefil d = aps_defil(); d.maxi > 0.f)
         return int(d.gauche + d.fleche - std::clamp(m_aps_defil, 0.f, d.maxi));

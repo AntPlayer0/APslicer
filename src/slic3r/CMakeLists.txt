@@ -340,6 +340,7 @@ set(SLIC3R_GUI_SOURCES
     GUI/GuiColor.cpp
     GUI/GuiColor.hpp
     GUI/GLToolbar.hpp
+    GUI/APslicerColonne.cpp
     GUI/ToolbarCustomizeDialog.cpp
     GUI/ToolbarCustomizeDialog.hpp
     GUI/ToolbarLayout.cpp

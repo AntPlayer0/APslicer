@@ -210,6 +210,7 @@ public:
     // Hidden by its visibility callback, or folded into its group's button.
     bool is_visible() const { return m_data.visible && !m_folded; }
     bool is_separator() const { return m_type == Separator; }
+    bool aps_visible() const { return m_data.visible; } // APslicer : sans tenir compte des groupes
 
     bool is_left_toggable() const { return m_data.left.toggable; }
     bool is_right_toggable() const { return m_data.right.toggable; }
