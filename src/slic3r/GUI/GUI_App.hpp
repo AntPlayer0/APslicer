@@ -472,7 +472,7 @@ public:
     void start_exit_watchdog();
     
     // SoftFever
-    bool show_gcode_window() const { return m_show_gcode_window; }
+    bool show_gcode_window() const; // APslicer : à part pour les petites vues
     void toggle_show_gcode_window();
 
     bool show_3d_navigator() const { return app_config->get_bool("show_3d_navigator"); }

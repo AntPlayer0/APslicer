@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 16:11+0100\n"
+"POT-Creation-Date: 2026-12-26 19:19+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Jakub Hencl\n"
 "Language-Team: \n"
@@ -2545,6 +2545,13 @@ msgstr ""
 "Konfigurační soubor APslicer může být poškozený a nelze jej načíst.\n"
 "APslicer se pokusil konfigurační soubor znovu vytvořit.\n"
 "Upozorňujeme, že nastavení aplikace budou ztracena, ale profily tiskáren zůstanou zachovány."
+
+msgid ""
+"Failed to save the project.\n"
+"Please check whether the folder exists online or if other programs have the project file open."
+msgstr ""
+"Nepodařilo se uložit projekt.\n"
+"Zkontrolujte, zda složka existuje online, nebo zda není projektový soubor otevřen v jiných programech."
 
 msgid "Rebuild"
 msgstr "Znovu sestavit"
@@ -7999,6 +8006,9 @@ msgstr "nad %1% mm"
 msgid "from %1% to %2% mm"
 msgstr "od %1% do %2% mm"
 
+msgid "Cost"
+msgstr "Náklady"
+
 msgid "Usage"
 msgstr "Využití"
 
@@ -8040,9 +8050,6 @@ msgstr "Výměny filamentu"
 
 msgid "Options"
 msgstr "Možnosti"
-
-msgid "Cost"
-msgstr "Náklady"
 
 msgid "Filament change times"
 msgstr "Počet výměn filamentu"
@@ -15122,13 +15129,6 @@ msgstr "Vytváření nového projektu"
 
 msgid "Load project"
 msgstr "Načíst projekt"
-
-msgid ""
-"Failed to save the project.\n"
-"Please check whether the folder exists online or if other programs have the project file open."
-msgstr ""
-"Nepodařilo se uložit projekt.\n"
-"Zkontrolujte, zda složka existuje online, nebo zda není projektový soubor otevřen v jiných programech."
 
 msgid "Save project"
 msgstr "Uložit projekt"
@@ -44655,12 +44655,32 @@ msgid "Choose the tools..."
 msgstr "Vybrat nástroje..."
 
 # AI Translated
+msgid "Move the tools..."
+msgstr "Přesunout nástroje..."
+
+# AI Translated
 msgid "Plate toolbar"
 msgstr "Panel nástrojů desky"
 
 # AI Translated
+msgid "Icons next to the plate"
+msgstr "Ikony vedle desky"
+
+# AI Translated
+msgid "Hidden"
+msgstr "Skryto"
+
+# AI Translated
 msgid "Applying the changes"
 msgstr "Použití změn"
+
+# AI Translated
+msgid "Move the tools"
+msgstr "Přesunout nástroje"
+
+# AI Translated
+msgid "Drag a tool to move it. Click a tool to hide or show it."
+msgstr "Nástroj přesunete tažením. Kliknutím na nástroj jej skryjete nebo zobrazíte."
 
 # AI Translated
 msgid "Choose what this button does: print, send or export"

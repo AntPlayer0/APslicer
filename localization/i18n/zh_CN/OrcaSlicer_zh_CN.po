@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Slic3rPE\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 16:11+0100\n"
+"POT-Creation-Date: 2026-12-26 19:19+0100\n"
 "PO-Revision-Date: 2026-06-11 12:37-0300\n"
 "Last-Translator: Handle <mail@bysb.net>\n"
 "Language-Team: \n"
@@ -2531,6 +2531,14 @@ msgstr ""
 "APslicer 配置文件无法解析，可能已经损坏。\n"
 "APslicer 已尝试重新创建配置文件。\n"
 "请注意，您的程序设置会丢失，但打印机配置文件不会受到影响。"
+
+# AI Translated
+msgid ""
+"Failed to save the project.\n"
+"Please check whether the folder exists online or if other programs have the project file open."
+msgstr ""
+"保存项目失败。\n"
+"请检查该文件夹是否存在，以及是否有其他程序打开了该项目文件。"
 
 msgid "Rebuild"
 msgstr "重新构建"
@@ -8007,6 +8015,9 @@ msgstr "高于 %1% mm"
 msgid "from %1% to %2% mm"
 msgstr "从 %1% mm 到 %2% mm"
 
+msgid "Cost"
+msgstr "成本"
+
 # AI Translated
 msgid "Usage"
 msgstr "用量"
@@ -8052,9 +8063,6 @@ msgstr "耗材丝更换"
 
 msgid "Options"
 msgstr "选项"
-
-msgid "Cost"
-msgstr "成本"
 
 msgid "Filament change times"
 msgstr "换料次数"
@@ -15176,14 +15184,6 @@ msgstr "创建新项目"
 
 msgid "Load project"
 msgstr "加载项目"
-
-# AI Translated
-msgid ""
-"Failed to save the project.\n"
-"Please check whether the folder exists online or if other programs have the project file open."
-msgstr ""
-"保存项目失败。\n"
-"请检查该文件夹是否存在，以及是否有其他程序打开了该项目文件。"
 
 msgid "Save project"
 msgstr "保存项目"
@@ -44895,12 +44895,32 @@ msgid "Choose the tools..."
 msgstr "选择工具..."
 
 # AI Translated
+msgid "Move the tools..."
+msgstr "移动工具..."
+
+# AI Translated
 msgid "Plate toolbar"
 msgstr "打印盘工具栏"
 
 # AI Translated
+msgid "Icons next to the plate"
+msgstr "打印盘旁的图标"
+
+# AI Translated
+msgid "Hidden"
+msgstr "已隐藏"
+
+# AI Translated
 msgid "Applying the changes"
 msgstr "正在应用更改"
+
+# AI Translated
+msgid "Move the tools"
+msgstr "移动工具"
+
+# AI Translated
+msgid "Drag a tool to move it. Click a tool to hide or show it."
+msgstr "拖动工具即可移动。点击工具可隐藏或显示。"
 
 # AI Translated
 msgid "Choose what this button does: print, send or export"

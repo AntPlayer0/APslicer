@@ -153,6 +153,9 @@ public:
             // current visible lines
             std::vector<Line> m_lines;
 
+            mutable float m_aps_l{-1.f}, m_aps_h{0.f}; // APslicer : taille choisie (0 = automatique, -1 = pas encore lue)
+            mutable bool  m_aps_prise{false};
+
         public:
             float m_scale = 1.0f;
             GCodeWindow() = default;
@@ -413,6 +416,7 @@ private:
     float m_legend_height;
     float m_aps_legende{0.f}; // APslicer : taille du résumé de l aperçu (1 = normale, 0 = pas encore lue)
     bool  m_aps_prise{false}; // coin du résumé tenu par la souris
+    int   m_aps_classe{-1};   // petite (1) ou grande (0) vue, pour retenir les choix à part
     PrintEstimatedStatistics m_print_statistics;
     std::array<float, 2> m_detected_point_sizes = { 0.0f, 0.0f };
     GCodeProcessorResult::SettingsIds m_settings_ids;

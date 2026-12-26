@@ -1,5 +1,6 @@
 #include "libslic3r/libslic3r.h"
 #include "slic3r/GUI/APslicerTheme.hpp"
+#include "slic3r/GUI/APslicerApercu.hpp"
 #include "GCodeViewer.hpp"
 
 #include "libslic3r/BuildVolume.hpp"
@@ -1006,8 +1007,16 @@ void GCodeViewer::SequentialView::GCodeWindow::render(float top, float bottom, f
     if (!wxGetApp().show_gcode_window() || m_filename.empty() || m_lines_ends.empty() || curr_line_id == 0)
         return;
 
+    // APslicer : hauteur et largeur choisies en tirant le coin ; sinon quelques lignes seulement sur une petite vue
+    if (m_aps_l < 0.f) {
+        const std::string taille = wxGetApp().app_config->get("apslicer_gcode_taille");
+        const size_t      barre  = taille.find('|');
+        m_aps_l = barre == std::string::npos ? 0.f : std::max(0.f, float(std::atof(taille.c_str())));
+        m_aps_h = barre == std::string::npos ? 0.f : std::max(0.f, float(std::atof(taille.c_str() + barre + 1)));
+    }
+    const float aps_haut = m_aps_h > 0.f ? m_aps_h * m_scale : apsapercu::petit() ? 130.f * m_scale : bottom - top;
     // window height
-    const float wnd_height = bottom - top;
+    const float wnd_height = std::min(bottom - top, std::max(aps_haut, 50.f * m_scale));
 
     // number of visible lines
     const float text_height = ImGui::CalcTextSize("0").y;
@@ -1068,6 +1077,8 @@ void GCodeViewer::SequentialView::GCodeWindow::render(float top, float bottom, f
 
         required_width = id_width + max_text_width;
     }
+    // APslicer
+    if (m_aps_l > 0.f) required_width = std::min(required_width, std::max(m_aps_l, 90.f) * m_scale);
 
     ImGuiWrapper& imgui = *wxGetApp().imgui();
 
@@ -1138,7 +1149,20 @@ void GCodeViewer::SequentialView::GCodeWindow::render(float top, float bottom, f
         }
     }
 
+    const ImVec2 aps_pos = ImGui::GetWindowPos(), aps_taille = ImGui::GetWindowSize(); // APslicer
     imgui.end();
+    { // APslicer : prise dans le coin
+        const auto etat = apsapercu::prise(ImVec2(aps_pos.x, aps_pos.y + aps_taille.y), 22.f * m_scale, m_aps_prise, ::aptheme::accent_texte(true), 2.f * m_scale);
+        if (etat == apsapercu::Prise::Tenue) {
+            m_aps_l = std::max(90.f, (aps_pos.x + aps_taille.x - ImGui::GetMousePos().x) / m_scale);
+            m_aps_h = std::max(50.f, (ImGui::GetMousePos().y - aps_pos.y) / m_scale);
+        } else if (etat == apsapercu::Prise::Lachee)
+            wxGetApp().app_config->set("apslicer_gcode_taille", std::to_string(int(m_aps_l)) + "|" + std::to_string(int(m_aps_h)));
+        if (etat != apsapercu::Prise::Libre) {
+            wxGetApp().plater()->get_current_canvas3D()->set_as_dirty();
+            wxGetApp().plater()->get_current_canvas3D()->request_extra_frame();
+        }
+    }
     ImGui::PopStyleVar();
 }
 
@@ -2794,6 +2818,14 @@ void GCodeViewer::render_overlay(int canvas_width, int canvas_height, int right_
         return;
 
     float legend_height = 0.0f;
+    // APslicer : petite ou grande vue ; le résumé replié ou ouvert est retenu pour chacune
+    apsapercu::set_taille(canvas_width, canvas_height, m_scale);
+    if (const int classe = apsapercu::petit() ? 1 : 0; classe != m_aps_classe) {
+        m_aps_classe  = classe;
+        m_aps_legende = 0.f;
+        const std::string etat = wxGetApp().app_config->get(apsapercu::cle("apslicer_resume"));
+        m_fold = etat.empty() ? apsapercu::petit() : etat == "replie";
+    }
     render_legend(legend_height, canvas_width, canvas_height, right_margin);
 
     if (m_user_mode != wxGetApp().get_mode()) {
@@ -4798,8 +4830,8 @@ void GCodeViewer::render_legend(float &legend_height, int canvas_width, int canv
     imgui.begin(std::string("Legend"), ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoMove);
     // APslicer : taille choisie en tirant le coin en bas à gauche
     if (m_aps_legende <= 0.f) {
-        const std::string taille = wxGetApp().app_config->get("apslicer_taille_resume");
-        m_aps_legende = taille.empty() ? 1.f : std::clamp(float(std::atof(taille.c_str())) / 100.f, 0.6f, 1.6f);
+        const std::string taille = wxGetApp().app_config->get(apsapercu::cle("apslicer_taille_resume"));
+        m_aps_legende = taille.empty() ? (apsapercu::petit() ? 0.85f : 1.f) : std::clamp(float(std::atof(taille.c_str())) / 100.f, 0.6f, 1.6f);
     }
     ImGui::SetWindowFontScale(m_aps_legende);
 
@@ -5140,6 +5172,7 @@ void GCodeViewer::render_legend(float &legend_height, int canvas_width, int canv
     const wchar_t foldIcon = m_fold ? ImGui::UnfoldButtonIcon : ImGui::FoldButtonIcon;
     if (imgui.glyph_button(foldIcon, ImVec2(16.f, 16.f) * m_scale)) {
         m_fold = !m_fold;
+        wxGetApp().app_config->set(apsapercu::cle("apslicer_resume"), m_fold ? "replie" : "ouvert"); // APslicer
     }
 
     ImGui::SameLine();
@@ -5183,6 +5216,23 @@ void GCodeViewer::render_legend(float &legend_height, int canvas_width, int canv
         legend_height = ImGui::GetFrameHeight() + window_padding * 4; // ORCA using 4 instead 2 gives correct toolbar margins while its folded
         ImGui::SameLine(window_width);                // ORCA use stored window width while folded. This prevents annoying position change on fold/expand button
         ImGui::Dummy({ 0, 0 });
+        { // APslicer : replié, l'essentiel reste écrit (durée, poids, longueur, coût)
+            const PrintStatistics& ps = wxGetApp().plater()->get_partplate_list().get_current_fff_print().print_statistics();
+            const bool             pouces = wxGetApp().app_config->get("use_inches") == "1";
+            const double           diviseur = pouces ? GizmoObjectManipulation::in_to_mm : 1000.0;
+            char                   nombres[64];
+            ::sprintf(nombres, pouces ? "%.2f in" : "%.2f m", ps.total_used_filament / diviseur);
+            std::string essentiel = short_time(get_time_dhms(total_estimated_time)) + "   " + format_compact_weight(ps.total_weight, pouces) + "   " + nombres;
+            if (ps.total_cost > 0.0) {
+                ::sprintf(nombres, "%.2f", ps.total_cost);
+                essentiel += "   " + _u8L("Cost") + " " + nombres;
+            }
+            ImGui::Dummy({ window_padding, window_padding });
+            ImGui::SameLine(window_padding * 3);
+            imgui.text(essentiel);
+            ImGui::Dummy({ window_padding, window_padding });
+            legend_height = ImGui::GetWindowSize().y;
+        }
         imgui.end();
         ImGui::PopStyleColor(7);
         ImGui::PopStyleVar(2);
@@ -6324,27 +6374,18 @@ void GCodeViewer::render_legend(float &legend_height, int canvas_width, int canv
     legend_height = ImGui::GetCurrentWindow()->Size.y;
     const ImVec2 aps_pos = ImGui::GetWindowPos(), aps_taille = ImGui::GetWindowSize();
     imgui.end();
-    { // APslicer : prise dans le coin. Zone lue directement : une fenêtre à part passerait derrière le résumé après un clic
-        const float  cote = 22.f * m_scale;
-        const ImVec2 coin(aps_pos.x, aps_pos.y + aps_taille.y);
-        const bool   survol = ImGui::IsMouseHoveringRect(ImVec2(coin.x, coin.y - cote), ImVec2(coin.x + cote, coin.y), false);
-        if (survol && ImGui::IsMouseClicked(ImGuiMouseButton_Left)) m_aps_prise = true;
-        if (m_aps_prise) {
-            if (ImGui::IsMouseDown(ImGuiMouseButton_Left)) {
-                // le coin suit la souris : la largeur du résumé est proportionnelle à la taille du texte
-                const float voulue = aps_pos.x + aps_taille.x - ImGui::GetMousePos().x;
-                m_aps_legende = std::clamp(m_aps_legende * std::max(1.f, voulue) / std::max(1.f, aps_taille.x), 0.6f, 1.6f);
-            } else {
-                m_aps_prise = false;
-                wxGetApp().app_config->set("apslicer_taille_resume", std::to_string(int(m_aps_legende * 100.f + 0.5f)));
-            }
+    { // APslicer : prise dans le coin
+        const wxColour couleur = ::aptheme::accent_texte(true); // le cadre est toujours foncé
+        const auto     etat    = apsapercu::prise(ImVec2(aps_pos.x, aps_pos.y + aps_taille.y), 22.f * m_scale, m_aps_prise, couleur, 2.f * m_scale);
+        if (etat == apsapercu::Prise::Tenue) { // le coin suit la souris : la largeur est proportionnelle à la taille du texte
+            const float voulue = aps_pos.x + aps_taille.x - ImGui::GetMousePos().x;
+            m_aps_legende = std::clamp(m_aps_legende * std::max(1.f, voulue) / std::max(1.f, aps_taille.x), 0.6f, 1.6f);
+        } else if (etat == apsapercu::Prise::Lachee)
+            wxGetApp().app_config->set(apsapercu::cle("apslicer_taille_resume"), std::to_string(int(m_aps_legende * 100.f + 0.5f)));
+        if (etat != apsapercu::Prise::Libre) {
             wxGetApp().plater()->get_current_canvas3D()->set_as_dirty();
             wxGetApp().plater()->get_current_canvas3D()->request_extra_frame();
         }
-        const ImVec4 clair = m_is_dark ? ImVec4(1.f, 1.f, 1.f, 0.75f) : ImVec4(0.2f, 0.2f, 0.2f, 0.75f);
-        const ImU32  trait = ImGui::GetColorU32(survol || m_aps_prise ? ImVec4(::aptheme::rf(), ::aptheme::gf(), ::aptheme::bf(), 1.f) : clair);
-        for (const float d : {0.35f, 0.6f, 0.85f}) // petits traits en biais
-            ImGui::GetForegroundDrawList()->AddLine(ImVec2(coin.x + 0.12f * cote, coin.y - d * cote), ImVec2(coin.x + d * cote, coin.y - 0.12f * cote), trait, 1.5f * m_scale);
     }
     ImGui::PopStyleColor(7);
     ImGui::PopStyleVar(2);

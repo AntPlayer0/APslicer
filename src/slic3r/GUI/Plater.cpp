@@ -5574,6 +5574,9 @@ void Sidebar::update_filaments_area_height()
     auto combo_sizer         = left_sizer->GetItem((size_t) 0)->GetSizer();
     int  preferred_rows      = std::ceil(0.5 * std::stoi(wxGetApp().app_config->get("filaments_area_preferred_count")));
     auto height_with_borders = combo_sizer->GetSize().GetHeight(); // gets height from sizer instead static numbers
+    // APslicer : au plus un cinquième de la hauteur du panneau, jamais moins de deux lignes
+    if (const int haut = GetClientSize().GetHeight(); haut > 0 && height_with_borders > 0)
+        preferred_rows = std::clamp(preferred_rows, 1, std::max(2, haut / 5 / height_with_borders));
     p->m_panel_filament_content->SetMaxSize(wxSize{-1, preferred_rows * height_with_borders});
 
     // fixes wxScrolledWindow not shrinks its height to content size

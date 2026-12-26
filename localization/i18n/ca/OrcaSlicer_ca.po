@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 16:11+0100\n"
+"POT-Creation-Date: 2026-12-26 19:19+0100\n"
 "PO-Revision-Date: 2025-03-15 10:55+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -2568,6 +2568,13 @@ msgstr ""
 "El fitxer de configuració d'APslicer podria estar corromput i no es pot analitzar.\n"
 "APslicer ha intentat tornar a crear el fitxer de configuració.\n"
 "Tingueu en compte que la configuració de l'aplicació es perdrà, però els perfils d'impressora no es veuran afectats."
+
+msgid ""
+"Failed to save the project.\n"
+"Please check whether the folder exists online or if other programs have the project file open."
+msgstr ""
+"No s'ha pogut guardar el projecte.\n"
+"Comproveu si la carpeta existeix en línia o si altres programes tenen obert el fitxer del projecte."
 
 msgid "Rebuild"
 msgstr "Reconstruint"
@@ -7995,6 +8002,10 @@ msgstr "per sobre de %1% mm"
 msgid "from %1% to %2% mm"
 msgstr "de %1% a %2% mm"
 
+# AI Translated
+msgid "Cost"
+msgstr "Cost"
+
 msgid "Usage"
 msgstr "Ús"
 
@@ -8037,10 +8048,6 @@ msgstr "Canvis de filaments"
 
 msgid "Options"
 msgstr "Opcions"
-
-# AI Translated
-msgid "Cost"
-msgstr "Cost"
 
 msgid "Filament change times"
 msgstr "Canvis de filament"
@@ -15108,13 +15115,6 @@ msgstr "Creant un nou projecte"
 
 msgid "Load project"
 msgstr "Carregar projecte"
-
-msgid ""
-"Failed to save the project.\n"
-"Please check whether the folder exists online or if other programs have the project file open."
-msgstr ""
-"No s'ha pogut guardar el projecte.\n"
-"Comproveu si la carpeta existeix en línia o si altres programes tenen obert el fitxer del projecte."
 
 msgid "Save project"
 msgstr "Desar projecte"
@@ -44474,12 +44474,32 @@ msgid "Choose the tools..."
 msgstr "Tria les eines..."
 
 # AI Translated
+msgid "Move the tools..."
+msgstr "Mou les eines..."
+
+# AI Translated
 msgid "Plate toolbar"
 msgstr "Barra d'eines de la placa"
 
 # AI Translated
+msgid "Icons next to the plate"
+msgstr "Icones al costat de la placa"
+
+# AI Translated
+msgid "Hidden"
+msgstr "Amagat"
+
+# AI Translated
 msgid "Applying the changes"
 msgstr "S'estan aplicant els canvis"
+
+# AI Translated
+msgid "Move the tools"
+msgstr "Mou les eines"
+
+# AI Translated
+msgid "Drag a tool to move it. Click a tool to hide or show it."
+msgstr "Arrossegueu una eina per moure-la. Feu clic en una eina per amagar-la o mostrar-la."
 
 # AI Translated
 msgid "Choose what this button does: print, send or export"

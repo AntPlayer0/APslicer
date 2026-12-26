@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 16:11+0100\n"
+"POT-Creation-Date: 2026-12-26 19:19+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -2717,6 +2717,13 @@ msgstr ""
 "Het configuratiebestand van APslicer is mogelijk beschadigd en kan niet worden gelezen.\n"
 "APslicer heeft geprobeerd het configuratiebestand opnieuw aan te maken.\n"
 "Let op: de applicatie-instellingen gaan verloren, maar de printerprofielen blijven ongewijzigd."
+
+msgid ""
+"Failed to save the project.\n"
+"Please check whether the folder exists online or if other programs have the project file open."
+msgstr ""
+"Het is niet gelukt om het project op te slaan.\n"
+"Controleer of de map online bestaat of dat het projectbestand in andere programma's is geopend."
 
 msgid "Rebuild"
 msgstr "Herbouwen"
@@ -8419,6 +8426,9 @@ msgstr "boven %1% mm"
 msgid "from %1% to %2% mm"
 msgstr "van %1% tot %2% mm"
 
+msgid "Cost"
+msgstr "Kosten"
+
 msgid "Usage"
 msgstr "Gebruik"
 
@@ -8462,9 +8472,6 @@ msgstr "Filament wisselingen"
 
 msgid "Options"
 msgstr "Opties"
-
-msgid "Cost"
-msgstr "Kosten"
 
 msgid "Filament change times"
 msgstr "Filamentwisseltijden"
@@ -15791,13 +15798,6 @@ msgstr "Start een nieuw project"
 
 msgid "Load project"
 msgstr "Project laden"
-
-msgid ""
-"Failed to save the project.\n"
-"Please check whether the folder exists online or if other programs have the project file open."
-msgstr ""
-"Het is niet gelukt om het project op te slaan.\n"
-"Controleer of de map online bestaat of dat het projectbestand in andere programma's is geopend."
 
 msgid "Save project"
 msgstr "Project opslaan"
@@ -46358,12 +46358,32 @@ msgid "Choose the tools..."
 msgstr "Gereedschappen kiezen..."
 
 # AI Translated
+msgid "Move the tools..."
+msgstr "Gereedschappen verplaatsen..."
+
+# AI Translated
 msgid "Plate toolbar"
 msgstr "Werkbalk van het printbed"
 
 # AI Translated
+msgid "Icons next to the plate"
+msgstr "Pictogrammen naast het printbed"
+
+# AI Translated
+msgid "Hidden"
+msgstr "Verborgen"
+
+# AI Translated
 msgid "Applying the changes"
 msgstr "Wijzigingen worden toegepast"
+
+# AI Translated
+msgid "Move the tools"
+msgstr "Gereedschappen verplaatsen"
+
+# AI Translated
+msgid "Drag a tool to move it. Click a tool to hide or show it."
+msgstr "Sleep een gereedschap om het te verplaatsen. Klik op een gereedschap om het te verbergen of te tonen."
 
 # AI Translated
 msgid "Choose what this button does: print, send or export"

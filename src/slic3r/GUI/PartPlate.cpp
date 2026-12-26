@@ -1765,6 +1765,44 @@ void PartPlate::calc_vertex_for_plate_name_edit_icon(GLTexture *texture, int ind
     init_raycaster_from_model(model);
 }
 
+// APslicer : côté du plateau où se mettent les icônes ; rend le coin en haut à gauche de l'icône
+static std::string aps_cote_icones() { return wxGetApp().app_config != nullptr ? wxGetApp().app_config->get("apslicer_icones_plateau") : std::string(); }
+static Vec2d aps_place_icone(const BoundingBoxf& bed, int index, float size, float gap_left, float gap_y, float gap_top)
+{
+    const std::string cote = aps_cote_icones();
+    const double      pas  = index * (size + gap_y) + gap_top;
+    if (cote == "gauche") return Vec2d(bed.min.x() - gap_left - size, bed.max.y() - pas);
+    if (cote == "haut")   return Vec2d(bed.min.x() + pas, bed.max.y() + gap_left + size);
+    if (cote == "bas")    return Vec2d(bed.min.x() + pas, bed.min.y() - 0.08 * bed.size().y());
+    return Vec2d(bed.max.x() + gap_left, bed.max.y() - pas);
+}
+
+// Les icônes changent de côté : leurs dessins et leurs zones de clic sont refaits
+void PartPlate::aps_ranger_icones()
+{
+    if (m_plater == nullptr || m_shape.empty()) return;
+    const PresetBundle* preset = wxGetApp().preset_bundle;
+    const bool dual_bbl = preset->is_bbl_vendor() && preset->get_printer_extruder_count() == 2;
+    GLCanvas3D* canvas = m_plater->get_view3D_canvas3D();
+    if (canvas != nullptr)
+        for (const int id : {0, 1, 2, 3, 4, 5, 7, int(PLATE_FILAMENT_MAP_ID), int(PLATE_IMEX_MODE_ID)})
+            canvas->remove_raycasters_for_picking(SceneRaycaster::EType::Bed, picking_id_component(id));
+    calc_vertex_for_icons(0, m_del_icon);
+    calc_vertex_for_icons(1, m_orient_icon);
+    calc_vertex_for_icons(2, m_arrange_icon);
+    calc_vertex_for_icons(3, m_lock_icon);
+    calc_vertex_for_icons(4, m_plate_settings_icon);
+    calc_vertex_for_icons(dual_bbl ? 5 : 6, m_plate_filament_map_icon);
+    calc_vertex_for_icons(dual_bbl ? 6 : 5, m_move_front_icon);
+    if (canvas != nullptr) register_raycasters_for_picking(*canvas);
+    refresh_imex_icon();
+}
+
+void PartPlateList::aps_ranger_icones()
+{
+    for (PartPlate* plate : m_plate_list) plate->aps_ranger_icones();
+}
+
 void PartPlate::calc_vertex_for_icons(int index, PickingModel &model)
 {
     model.reset();
@@ -1777,9 +1815,9 @@ void PartPlate::calc_vertex_for_icons(int index, PickingModel &model)
     float gap_left = PARTPLATE_ICON_GAP_LEFT * factor;
     float gap_y    = PARTPLATE_ICON_GAP_Y    * factor;
     float gap_top  = PARTPLATE_ICON_GAP_TOP  * factor;
-    p += Vec2d(gap_left,-1 * (index * (size + gap_y) + gap_top));
+    p = aps_place_icone(bed_ext, index, size, gap_left, gap_y, gap_top); // APslicer
 
-    if (m_plater && m_plater->get_build_volume_type() == BuildVolume_Type::Circle)
+    if (const std::string cote = aps_cote_icones(); cote != "haut" && cote != "bas" && m_plater && m_plater->get_build_volume_type() == BuildVolume_Type::Circle)
         p[1] -= std::max(0.0, (bed_ext.size()(1) - (size + gap_y) * 6 /* bed_icon_count */) / 2);
 
     poly.contour.append({ scale_(p(0))       , scale_(p(1) - size) });
@@ -1808,7 +1846,7 @@ void PartPlate::calc_vertex_for_imex_warn_badge(int imex_icon_index, GLModel &mo
     float gap_top  = PARTPLATE_ICON_GAP_TOP  * factor;
 
     // Centre of the IMEX mode icon (top-left corner = p after offset)
-    p += Vec2d(gap_left, -1 * (imex_icon_index * (size + gap_y) + gap_top));
+    p = aps_place_icone(bed_ext, imex_icon_index, size, gap_left, gap_y, gap_top); // APslicer
 
     // Badge is half the icon size, anchored to the bottom-right corner of the icon slot
     float badge = size * 0.55f;
@@ -2580,6 +2618,7 @@ void PartPlate::set_hover_tooltip(const std::string& tooltip)
 
 void PartPlate::render_icons(bool bottom, bool only_name, int hover_id)
 {
+    if (aps_cote_icones() == "cache") only_name = true; // APslicer
 	GLShaderProgram* shader = wxGetApp().get_shader("printbed");
 	if (shader != nullptr) {
 		shader->start_using();
@@ -3022,6 +3061,7 @@ static void register_model_for_picking(GLCanvas3D &canvas, PickingModel &model, 
 void PartPlate::register_raycasters_for_picking(GLCanvas3D &canvas)
 {
     register_model_for_picking(canvas, m_triangles, picking_id_component(0));
+    if (aps_cote_icones() == "cache") return; // APslicer : icônes cachées, rien à cliquer
     register_model_for_picking(canvas, m_del_icon, picking_id_component(1));
     register_model_for_picking(canvas, m_orient_icon, picking_id_component(2));
     register_model_for_picking(canvas, m_arrange_icon, picking_id_component(3));

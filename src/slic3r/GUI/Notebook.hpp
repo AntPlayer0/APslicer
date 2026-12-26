@@ -32,7 +32,8 @@ class ButtonsListCtrl : public wxControl
 {
 public:
     // BBS
-    ButtonsListCtrl(wxWindow* parent, wxBoxSizer* side_tools = NULL);
+    ButtonsListCtrl(wxWindow* parent, wxBoxSizer* side_tools = NULL, bool aps_colonne = false);
+    bool aps_vertical() const { return m_aps_colonne; }
     ~ButtonsListCtrl() {}
 
     void OnPaint(wxPaintEvent&);
@@ -63,6 +64,7 @@ public:
     wxWindow* GetOverflowButton() const { return m_overflow_button; }
 
 private:
+    bool                            m_aps_colonne{false}; // APslicer : onglets l un sous l autre
     wxFlexGridSizer*                m_buttons_sizer;
     wxBoxSizer*                     m_sizer;
     // BBS: use Button
@@ -98,10 +100,10 @@ public:
                 wxBoxSizer* side_tools = NULL,
                 long style = 0)
     {
-        if (!wxBookCtrlBase::Create(parent, winid, pos, size, (style & wxBK_BOTTOM) ? style : (style | wxBK_TOP))) // APslicer : onglets en bas possibles
+        if (!wxBookCtrlBase::Create(parent, winid, pos, size, (style & wxBK_ALIGN_MASK) ? style : (style | wxBK_TOP))) // APslicer : onglets sur les quatre bords
             return false;
 
-        m_bookctrl = new ButtonsListCtrl(this, side_tools);
+        m_bookctrl = new ButtonsListCtrl(this, side_tools, !IsVertical()); // APslicer : IsVertical() = barre en haut ou en bas
 
         wxSizer* mainSizer = new wxBoxSizer(IsVertical() ? wxVERTICAL : wxHORIZONTAL);
 
@@ -114,7 +116,7 @@ public:
         if (IsVertical())
             flags.Expand();
         else
-            flags.CentreVertical();
+            flags.Expand(); // APslicer : la colonne prend toute la hauteur
         mainSizer->Add(m_controlSizer, flags.Border(wxALL, m_controlMargin));
         SetSizer(mainSizer);
 

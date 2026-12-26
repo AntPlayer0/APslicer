@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 16:11+0100\n"
+"POT-Creation-Date: 2026-12-26 19:19+0100\n"
 "PO-Revision-Date: 2026-06-19 13:40+0700\n"
 "Last-Translator: Icezaza\n"
 "Language-Team: Thai\n"
@@ -2516,6 +2516,13 @@ msgstr ""
 "ไฟล์การกำหนดค่า APslicer อาจเสียหายและไม่สามารถแยกวิเคราะห์ได้\n"
 "APslicer พยายามสร้างไฟล์การกำหนดค่าใหม่\n"
 "โปรดทราบว่าการตั้งค่าแอปพลิเคชันจะหายไป แต่โปรไฟล์เครื่องพิมพ์จะไม่ได้รับผลกระทบ"
+
+msgid ""
+"Failed to save the project.\n"
+"Please check whether the folder exists online or if other programs have the project file open."
+msgstr ""
+"ไม่สามารถบันทึกโครงการ\n"
+"โปรดตรวจสอบว่าโฟลเดอร์ออนไลน์อยู่หรือมีโปรแกรมอื่นเปิดไฟล์โครงการหรือไม่"
 
 msgid "Rebuild"
 msgstr "สร้างใหม่"
@@ -7891,6 +7898,9 @@ msgstr "สูงกว่า %1% มม."
 msgid "from %1% to %2% mm"
 msgstr "จาก %1% ถึง %2% มม."
 
+msgid "Cost"
+msgstr "ต้นทุน"
+
 msgid "Usage"
 msgstr "การใช้งาน"
 
@@ -7932,9 +7942,6 @@ msgstr "การเปลี่ยนเส้นพลาสติก"
 
 msgid "Options"
 msgstr "ตัวเลือก"
-
-msgid "Cost"
-msgstr "ต้นทุน"
 
 msgid "Filament change times"
 msgstr "จำนวนครั้งที่เปลี่ยนเส้น"
@@ -14923,13 +14930,6 @@ msgstr "กำลังสร้างโปรเจกต์ใหม่"
 
 msgid "Load project"
 msgstr "โหลดโปรเจกต์"
-
-msgid ""
-"Failed to save the project.\n"
-"Please check whether the folder exists online or if other programs have the project file open."
-msgstr ""
-"ไม่สามารถบันทึกโครงการ\n"
-"โปรดตรวจสอบว่าโฟลเดอร์ออนไลน์อยู่หรือมีโปรแกรมอื่นเปิดไฟล์โครงการหรือไม่"
 
 msgid "Save project"
 msgstr "บันทึกโครงการ"
@@ -44099,12 +44099,32 @@ msgid "Choose the tools..."
 msgstr "เลือกเครื่องมือ..."
 
 # AI Translated
+msgid "Move the tools..."
+msgstr "ย้ายเครื่องมือ..."
+
+# AI Translated
 msgid "Plate toolbar"
 msgstr "แถบเครื่องมือของเพลต"
 
 # AI Translated
+msgid "Icons next to the plate"
+msgstr "ไอคอนข้างเพลต"
+
+# AI Translated
+msgid "Hidden"
+msgstr "ซ่อน"
+
+# AI Translated
 msgid "Applying the changes"
 msgstr "กำลังใช้การเปลี่ยนแปลง"
+
+# AI Translated
+msgid "Move the tools"
+msgstr "ย้ายเครื่องมือ"
+
+# AI Translated
+msgid "Drag a tool to move it. Click a tool to hide or show it."
+msgstr "ลากเครื่องมือเพื่อย้าย คลิกที่เครื่องมือเพื่อซ่อนหรือแสดง"
 
 # AI Translated
 msgid "Choose what this button does: print, send or export"

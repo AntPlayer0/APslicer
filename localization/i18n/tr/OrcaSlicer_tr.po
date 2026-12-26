@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 16:11+0100\n"
+"POT-Creation-Date: 2026-12-26 19:19+0100\n"
 "PO-Revision-Date: 2026-08-21 23:18+0300\n"
 "Last-Translator: GlauTech\n"
 "Language-Team: \n"
@@ -2530,6 +2530,13 @@ msgstr ""
 "APslicer konfigürasyon dosyası bozulmuş olabilir ve ayrıştırılamayabilir.\n"
 "APslicer, konfigürasyon dosyasını yeniden oluşturmayı denedi.\n"
 "Lütfen dikkat edin, uygulama ayarları kaybolacak, ancak yazıcı profilleri etkilenmeyecek."
+
+msgid ""
+"Failed to save the project.\n"
+"Please check whether the folder exists online or if other programs have the project file open."
+msgstr ""
+"Proje kaydedilemedi.\n"
+"Lütfen klasörün çevrimiçi olup olmadığını veya proje dosyasını başka programların açıp açmadığını kontrol edin."
 
 msgid "Rebuild"
 msgstr "Yeniden yükleniyor"
@@ -7811,6 +7818,9 @@ msgstr "%1% mm üzerinde"
 msgid "from %1% to %2% mm"
 msgstr "%1% mm ile %2% mm arasında"
 
+msgid "Cost"
+msgstr "Maliyet"
+
 msgid "Usage"
 msgstr "Kullan"
 
@@ -7853,9 +7863,6 @@ msgstr "Filament değişiklikleri"
 
 msgid "Options"
 msgstr "Seçenekler"
-
-msgid "Cost"
-msgstr "Maliyet"
 
 msgid "Filament change times"
 msgstr "Filament değişim süreleri"
@@ -14901,13 +14908,6 @@ msgstr "Yeni bir proje oluşturma"
 
 msgid "Load project"
 msgstr "Projeyi aç"
-
-msgid ""
-"Failed to save the project.\n"
-"Please check whether the folder exists online or if other programs have the project file open."
-msgstr ""
-"Proje kaydedilemedi.\n"
-"Lütfen klasörün çevrimiçi olup olmadığını veya proje dosyasını başka programların açıp açmadığını kontrol edin."
 
 msgid "Save project"
 msgstr "Projeyi kaydet"
@@ -44236,12 +44236,32 @@ msgid "Choose the tools..."
 msgstr "Araçları seç..."
 
 # AI Translated
+msgid "Move the tools..."
+msgstr "Araçları taşı..."
+
+# AI Translated
 msgid "Plate toolbar"
 msgstr "Plaka araç çubuğu"
 
 # AI Translated
+msgid "Icons next to the plate"
+msgstr "Plakanın yanındaki simgeler"
+
+# AI Translated
+msgid "Hidden"
+msgstr "Gizli"
+
+# AI Translated
 msgid "Applying the changes"
 msgstr "Değişiklikler uygulanıyor"
+
+# AI Translated
+msgid "Move the tools"
+msgstr "Araçları taşı"
+
+# AI Translated
+msgid "Drag a tool to move it. Click a tool to hide or show it."
+msgstr "Taşımak için bir aracı sürükleyin. Gizlemek veya göstermek için bir araca tıklayın."
 
 # AI Translated
 msgid "Choose what this button does: print, send or export"

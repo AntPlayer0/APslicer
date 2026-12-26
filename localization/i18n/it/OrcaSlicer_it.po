@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 16:11+0100\n"
+"POT-Creation-Date: 2026-12-26 19:19+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -2530,6 +2530,13 @@ msgstr ""
 "Il file di configurazione di APslicer potrebbe essere danneggiato e non può essere analizzato.\n"
 "APslicer ha tentato di ricreare il file di configurazione.\n"
 "Si noti che le impostazioni dell'applicazione andranno perse, ma i profili della stampante non saranno interessati."
+
+msgid ""
+"Failed to save the project.\n"
+"Please check whether the folder exists online or if other programs have the project file open."
+msgstr ""
+"Non è stato possibile salvare il progetto.\n"
+"Verificare se online la cartella esiste o se altri programmi hanno aperto il file del progetto."
 
 msgid "Rebuild"
 msgstr "Ricrea"
@@ -7909,6 +7916,9 @@ msgstr "sopra %1% mm"
 msgid "from %1% to %2% mm"
 msgstr "da %1% a %2% mm"
 
+msgid "Cost"
+msgstr "Costo"
+
 msgid "Usage"
 msgstr "Utilizzo"
 
@@ -7950,9 +7960,6 @@ msgstr "Cambi filamento"
 
 msgid "Options"
 msgstr "Opzioni"
-
-msgid "Cost"
-msgstr "Costo"
 
 msgid "Filament change times"
 msgstr "Tempi cambio filamento"
@@ -14991,13 +14998,6 @@ msgstr "Creazione nuovo progetto"
 
 msgid "Load project"
 msgstr "Carica progetto"
-
-msgid ""
-"Failed to save the project.\n"
-"Please check whether the folder exists online or if other programs have the project file open."
-msgstr ""
-"Non è stato possibile salvare il progetto.\n"
-"Verificare se online la cartella esiste o se altri programmi hanno aperto il file del progetto."
 
 msgid "Save project"
 msgstr "Salva progetto"
@@ -44176,12 +44176,32 @@ msgid "Choose the tools..."
 msgstr "Scegli gli strumenti..."
 
 # AI Translated
+msgid "Move the tools..."
+msgstr "Sposta gli strumenti..."
+
+# AI Translated
 msgid "Plate toolbar"
 msgstr "Barra degli strumenti del piatto"
 
 # AI Translated
+msgid "Icons next to the plate"
+msgstr "Icone accanto al piatto"
+
+# AI Translated
+msgid "Hidden"
+msgstr "Nascosto"
+
+# AI Translated
 msgid "Applying the changes"
 msgstr "Applicazione delle modifiche"
+
+# AI Translated
+msgid "Move the tools"
+msgstr "Sposta gli strumenti"
+
+# AI Translated
+msgid "Drag a tool to move it. Click a tool to hide or show it."
+msgstr "Trascina uno strumento per spostarlo. Fai clic su uno strumento per nasconderlo o mostrarlo."
 
 # AI Translated
 msgid "Choose what this button does: print, send or export"

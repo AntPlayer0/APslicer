@@ -8,6 +8,7 @@
 #include "GUI_App.hpp"
 #include "MainFrame.hpp"
 #include "Widgets/Button.hpp"
+#include "Widgets/StateColor.hpp"
 
 #include <wx/panel.h>
 #include <wx/sizer.h>
@@ -45,6 +46,13 @@ public:
         // libellé et état suivent ceux du haut (changés par le choix d'action, la découpe, etc.)
         Bind(wxEVT_IDLE, [this](wxIdleEvent& e) {
             e.Skip();
+            if (const int sombre = wxGetApp().dark_mode() ? 1 : 0; sombre != m_sombre) { // sinon des traits noirs restent en mode clair
+                m_sombre = sombre;
+                const wxColour fond = StateColor::darkModeColorFor(*wxWHITE);
+                SetBackgroundColour(fond);
+                for (wxWindow* w : GetChildren()) { w->SetBackgroundColour(fond); w->Refresh(); }
+                Refresh();
+            }
             MainFrame* mf = wxGetApp().mainframe;
             if (mf == nullptr) return;
             for (int k = 0; k < 2; ++k) {
@@ -66,6 +74,7 @@ public:
 private:
     Button* m_boutons[2]{nullptr, nullptr};
     Button* m_fleches[2]{nullptr, nullptr};
+    int     m_sombre{-1};
 };
 
 } // namespace Slic3r::GUI

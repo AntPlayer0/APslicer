@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 16:11+0100\n"
+"POT-Creation-Date: 2026-12-26 19:19+0100\n"
 "PO-Revision-Date: 2025-10-02 17:43+0700\n"
 "Last-Translator: \n"
 "Language-Team: hainguyen.ts13@gmail.com\n"
@@ -2605,6 +2605,13 @@ msgstr ""
 "File cấu hình APslicer có thể bị hỏng và không thể phân tích.\n"
 "APslicer đã cố gắng tạo lại file cấu hình.\n"
 "Lưu ý, cài đặt ứng dụng sẽ mất, nhưng hồ sơ máy in sẽ không bị ảnh hưởng."
+
+msgid ""
+"Failed to save the project.\n"
+"Please check whether the folder exists online or if other programs have the project file open."
+msgstr ""
+"Không thể lưu dự án.\n"
+"Vui lòng kiểm tra xem thư mục có tồn tại trực tuyến hoặc các chương trình khác có mở file dự án không."
 
 msgid "Rebuild"
 msgstr "Xây dựng lại"
@@ -8210,6 +8217,9 @@ msgstr "trên %1% mm"
 msgid "from %1% to %2% mm"
 msgstr "từ %1% đến %2% mm"
 
+msgid "Cost"
+msgstr "Chi phí"
+
 msgid "Usage"
 msgstr "Sử dụng"
 
@@ -8252,9 +8262,6 @@ msgstr "Thay filament"
 
 msgid "Options"
 msgstr "Tùy chọn"
-
-msgid "Cost"
-msgstr "Chi phí"
 
 msgid "Filament change times"
 msgstr "Số lần đổi filament"
@@ -15480,13 +15487,6 @@ msgstr "Đang tạo dự án mới"
 
 msgid "Load project"
 msgstr "Tải dự án"
-
-msgid ""
-"Failed to save the project.\n"
-"Please check whether the folder exists online or if other programs have the project file open."
-msgstr ""
-"Không thể lưu dự án.\n"
-"Vui lòng kiểm tra xem thư mục có tồn tại trực tuyến hoặc các chương trình khác có mở file dự án không."
 
 msgid "Save project"
 msgstr "Lưu dự án"
@@ -45067,12 +45067,32 @@ msgid "Choose the tools..."
 msgstr "Chọn công cụ..."
 
 # AI Translated
+msgid "Move the tools..."
+msgstr "Di chuyển công cụ..."
+
+# AI Translated
 msgid "Plate toolbar"
 msgstr "Thanh công cụ của khay"
 
 # AI Translated
+msgid "Icons next to the plate"
+msgstr "Biểu tượng cạnh khay"
+
+# AI Translated
+msgid "Hidden"
+msgstr "Ẩn"
+
+# AI Translated
 msgid "Applying the changes"
 msgstr "Đang áp dụng thay đổi"
+
+# AI Translated
+msgid "Move the tools"
+msgstr "Di chuyển công cụ"
+
+# AI Translated
+msgid "Drag a tool to move it. Click a tool to hide or show it."
+msgstr "Kéo một công cụ để di chuyển. Nhấp vào một công cụ để ẩn hoặc hiện."
 
 # AI Translated
 msgid "Choose what this button does: print, send or export"

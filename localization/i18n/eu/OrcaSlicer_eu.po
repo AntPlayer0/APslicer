@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 16:11+0100\n"
+"POT-Creation-Date: 2026-12-26 19:19+0100\n"
 "PO-Revision-Date: 2026-10-19 18:56+0200\n"
 "Last-Translator: Manu Goiogana <mgoiogana@gmail.com>\n"
 "Language-Team: \n"
@@ -2475,6 +2475,13 @@ msgstr ""
 "APslicer-en konfigurazio-fitxategia hondatuta egon daiteke eta ezin da analizatu.\n"
 "APslicer konfigurazio-fitxategia birsortzen saiatu da.\n"
 "Kontuan izan aplikazioaren ezarpenak galduko direla, baina inprimagailuaren profilek ez dutela ondoriorik jasango."
+
+msgid ""
+"Failed to save the project.\n"
+"Please check whether the folder exists online or if other programs have the project file open."
+msgstr ""
+"Ezin izan da proiektua gorde.\n"
+"Egiaztatu karpeta linean badagoen edo beste programa batek proiektu-fitxategia irekita duen."
 
 msgid "Rebuild"
 msgstr "Berreraiki"
@@ -7778,6 +7785,9 @@ msgstr "%1% mm-tik gora"
 msgid "from %1% to %2% mm"
 msgstr "%1% mm-tik %2% mm-ra"
 
+msgid "Cost"
+msgstr "Kostua"
+
 msgid "Usage"
 msgstr "Erabilera"
 
@@ -7819,9 +7829,6 @@ msgstr "Filamentu-aldaketak"
 
 msgid "Options"
 msgstr "Aukerak"
-
-msgid "Cost"
-msgstr "Kostua"
 
 msgid "Filament change times"
 msgstr "Filamentu aldaketaren denborak"
@@ -14791,13 +14798,6 @@ msgstr "Proiektu berria sortzen"
 
 msgid "Load project"
 msgstr "Kargatu proiektua"
-
-msgid ""
-"Failed to save the project.\n"
-"Please check whether the folder exists online or if other programs have the project file open."
-msgstr ""
-"Ezin izan da proiektua gorde.\n"
-"Egiaztatu karpeta linean badagoen edo beste programa batek proiektu-fitxategia irekita duen."
 
 msgid "Save project"
 msgstr "Gorde proiektua"
@@ -43691,12 +43691,32 @@ msgid "Choose the tools..."
 msgstr "Aukeratu tresnak..."
 
 # AI Translated
+msgid "Move the tools..."
+msgstr "Mugitu tresnak..."
+
+# AI Translated
 msgid "Plate toolbar"
 msgstr "Plakaren tresna-barra"
 
 # AI Translated
+msgid "Icons next to the plate"
+msgstr "Plakaren ondoko ikonoak"
+
+# AI Translated
+msgid "Hidden"
+msgstr "Ezkutatuta"
+
+# AI Translated
 msgid "Applying the changes"
 msgstr "Aldaketak aplikatzen"
+
+# AI Translated
+msgid "Move the tools"
+msgstr "Mugitu tresnak"
+
+# AI Translated
+msgid "Drag a tool to move it. Click a tool to hide or show it."
+msgstr "Arrastatu tresna bat mugitzeko. Egin klik tresna batean ezkutatzeko edo erakusteko."
 
 # AI Translated
 msgid "Choose what this button does: print, send or export"
