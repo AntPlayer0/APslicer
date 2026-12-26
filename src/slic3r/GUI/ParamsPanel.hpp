@@ -173,6 +173,7 @@ class ParamsPanel : public wxPanel
         // The settings page's prebuild task.
         LazyBase& settings_page_prebuild() { return m_settings_page_prebuild; }
         void set_active_tab(wxPanel*tab);
+        void aps_changer_onglet(wxPanel* tab); // APslicer : vide la zone de l onglet quitté, puis affiche tab
         bool is_active_and_shown_tab(wxPanel*tab);
         void update_mode();
         void msw_rescale();
