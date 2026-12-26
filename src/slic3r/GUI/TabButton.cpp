@@ -27,7 +27,7 @@ EVT_PAINT(TabButton::paintEvent)
 
 END_EVENT_TABLE()
 
-static wxColour BORDER_HOVER_COL = ::aptheme::accent();
+#define BORDER_HOVER_COL ::aptheme::accent() // APslicer : lue à chaque usage
 
 const static wxColour TAB_BUTTON_BG    = wxColour("#FEFFFF");
 const static wxColour TAB_BUTTON_SEL   = wxColour("#BFE1DE"); // ORCA

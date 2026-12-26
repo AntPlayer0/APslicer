@@ -2886,7 +2886,7 @@ std::vector<unsigned char> ImGuiWrapper::load_svg(const std::string& bitmap_name
 {
     std::vector<unsigned char> empty_vector;
 
-    NSVGimage* image = BitmapCache::nsvgParseFromFileWithReplace(Slic3r::var(bitmap_name + ".svg").c_str(), "px", 96.0f, { { "\"#808080\"", "\"#FFFFFF\"" } });
+    NSVGimage* image = BitmapCache::nsvgParseFromFileWithReplace(Slic3r::var(bitmap_name + ".svg").c_str(), "px", 96.0f, { { "\"#808080\"", "\"#FFFFFF\"" }, { ::aptheme::default_hex(), wxGetApp().dark_mode() ? ::aptheme::accent_sur_sombre() : std::string(::aptheme::shade(0)) } });
     if (image == nullptr)
         return empty_vector;
 
@@ -3890,7 +3890,7 @@ void ImGuiWrapper::sub_title(const std::string &label)
 
 bool IMTexture::load_from_svg_file(const std::string& filename, unsigned width, unsigned height, ImTextureID& texture_id)
 {
-    NSVGimage* image = nsvgParseFromFile(filename.c_str(), "px", 96.0f);
+    NSVGimage* image = BitmapCache::aps_svg(filename.c_str());
     if (image == nullptr) {
         return false;
     }

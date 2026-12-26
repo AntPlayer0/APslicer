@@ -23,7 +23,6 @@ StateColor blank_bg(StateColor(std::make_pair(wxColour("#FFFFFF"), (int)StateCol
 static const wxColour BUTTON_BG_COL = wxColour("#EEEEEE");
 static const wxColour BUTTON_IN_BG_COL = wxColour("#CECECE");
 
-static const wxColour bd = ::aptheme::accent();
 static const wxColour text_num_color   = wxColour("#898989");
 static const wxColour BUTTON_PRESS_COL = wxColour(172, 172, 172);
 static const double sqrt2 = std::sqrt(2);
@@ -56,7 +55,7 @@ AxisCtrlButton::AxisCtrlButton(wxWindow *parent, ScalableBitmap &icon, long stly
     m_icon = icon;
 	wxWindow::SetBackgroundColour(parent->GetBackgroundColour());
 
-    border_color.append(bd, StateColor::Hovered);
+    border_color.append(::aptheme::accent(), StateColor::Hovered);
 
     background_color.append(BUTTON_BG_COL, StateColor::Disabled);
     background_color.append(BUTTON_PRESS_COL, StateColor::Pressed);
