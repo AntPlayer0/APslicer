@@ -243,6 +243,16 @@ function FilterModelList(keyword) {
 		ModelHtml[strVendor] += CreatePrinterBlock(OneModel); // ORCA
 	}
 
+	// APslicer : rien trouvé, ou marque dont les imprimantes ne lisent que les fichiers de leur propre logiciel
+	const fermee = /^(zortrax.*|inkspire|3dsystems.*|cube(pro|x|3)?|cube[23]|(tiertime)?up(box|mini|plus).*)$/.test(kwTout);
+	if (kwTout && (fermee || Object.keys(ModelHtml).length == 0)) {
+		const note = document.createElement('div');
+		note.style.cssText = 'max-width:46em;margin:14px 4px;line-height:1.5';
+		note.textContent = fermee ? T("aps_closed_printer", "With its original electronics, this printer only reads files made by its manufacturer's software, so APslicer cannot prepare its prints. Save your model as an STL file and open it in that software.")
+		                          : T("aps_no_printer", "No printer found. Try typing only its brand, or create your own printer.");
+		$('#Content').prepend(note);
+	}
+
 	//Update Nozzel Html Append
 	for (let key in ModelHtml) {
 		let obj = $(".OneVendorBlock[vendor='" + key + "'] .PrinterArea");

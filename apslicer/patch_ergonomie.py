@@ -2198,6 +2198,12 @@ def appliquer_partage(patch):
 
 
 def appliquer_pages_reglages(patch):
+    patch('src/slic3r/GUI/WebGuideDialog.cpp', [
+        (re.compile(r'(        \{"all_vendors", _u8L\("All brands"\)\},\n)(?!        \{"aps_closed)'),
+         r'''\1        {"aps_closed_printer", _u8L("With its original electronics, this printer only reads files made by its manufacturer's software, so APslicer cannot prepare its prints. Save your model as an STL file and open it in that software.")},
+        {"aps_no_printer", _u8L("No printer found. Try typing only its brand, or create your own printer.")},
+'''),
+    ])
     patch('src/slic3r/GUI/Plater.cpp', [
         (re.compile(r'(?<!modèle\n)        p->image_printer->SetBitmap\(create_scaled_bitmap\("printer_placeholder", this, PRINTER_THUMBNAIL_SIZE\.GetHeight\(\)\)\);\n        printer_thumbnails\[printer_type\] = "printer_placeholder";[^\n]*\n'),
          r'''        // APslicer : image d'après le nom quand le réglage n'a plus de modèle

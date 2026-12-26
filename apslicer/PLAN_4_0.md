@@ -1,6 +1,6 @@
 # APslicer : plan vers la 4.0 (à relire à chaque reprise)
 
-Mis à jour le 25/12/2026 à 23 h 20. ✅ fait et vu à l'écran · 🟡 codé, pas encore vu · ❌ à faire · ⏸️ plus tard
+Mis à jour le 26/12/2026 à 10 h 25. ✅ fait et vu à l'écran · 🟡 codé, pas encore vu · ❌ à faire · ⏸️ plus tard
 
 ## Règles à ne jamais oublier
 - Rien n'est rendu public (GitHub main, Microsoft Store) sans le « oui » d'Antho. Les versions de test restent privées.
@@ -20,10 +20,15 @@ Mis à jour le 25/12/2026 à 23 h 20. ✅ fait et vu à l'écran · 🟡 codé, 
 ## Version 3.3.6 (en construction : langues 51851103392, Windows 51851103489)
 - 🟡 cloud rétabli sur les anciennes installations, flèches sans débordement, accueil avec raccourcis
 
-## Version 3.3.7 (PRÊTE : Windows réussi, run 51868557878, brouillon test-3.3.7)
-- Installateur vérifié et découpé dans /mnt/user-data/outputs/t337 : le copier dans I:\CLAUDE\APslicer_test_3.3.7 dès que le PC
-  est allumé, copier aussi ce plan, puis prévenir Antho par notification (après 9 h). Il lance l'installation lui-même.
-- 🟡 Peser ma bobine : neuve ou entamée, marque, poids de la bobine vide (82 marques, SpoolmanDB)
+## Version 3.3.8 (en construction : apslicer-langues d'abord, puis Windows)
+- 🟡 Accessibilité : police pour la dyslexie, police plus lisible, taille du texte, contraste, daltonisme (Paramètres > Général)
+- 🟡 Bouton « Partager mes réglages » (sans adresse, clés ni mots de passe) ; une clé remplace le crayon « imprimante modifiée »
+- 🟡 Bug vu chez Antho : passer d'Imprimantes à Filaments gardait les réglages de l'autre page. Corrigé
+- 🟡 Image générique sur sa « CR-X Pro v2 » : l'image est maintenant trouvée d'après le nom
+- 🟡 « argent/kg » remplacé par « €/kg »
+
+## Version 3.3.7 (installée et testée à l'écran chez Antho le 26/12)
+- ✅ ~~Peser ma bobine : neuve ou entamée, marque, poids de la bobine vide (82 marques, SpoolmanDB)~~
 - ✅ ~~Onglet Communauté « À venir »~~
 - ✅ ~~Bouton « i » dans la barre du haut : demandes et problèmes sur GitHub~~
 - ✅ ~~Réglages : valeur plus près du nom, pointillés, listes assez larges~~
@@ -34,7 +39,7 @@ Mis à jour le 25/12/2026 à 23 h 20. ✅ fait et vu à l'écran · 🟡 codé, 
 - 🟡 Mise à jour : fichier vérifié par son empreinte SHA-256 avant installation ; mise à jour Linux réparée (elle prenait le mauvais fichier)
 
 ## Aussi dans la 3.3.7
-- 🟡 Creality Cloud : l'onglet Modèles ouvrait une page 404, il ouvre maintenant l'accueil
+- ✅ ~~Creality Cloud : l'onglet Modèles ouvrait une page 404, il ouvre maintenant l'accueil~~
 - 🟡 Téléchargement de plusieurs pièces : « une plaque par pièce » ou « toutes ensemble » (rangement automatique)
 - 🟡 Liens « Ouvrir dans… » d'un navigateur : APslicer répond quand le logiciel demandé n'est pas installé (Windows ; à tester chez Antho)
 
