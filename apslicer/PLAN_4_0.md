@@ -89,6 +89,17 @@ Mis à jour le 25/12/2026 à 23 h 20. ✅ fait et vu à l'écran · 🟡 codé, 
 
 ## Communauté : cahier des charges d'Antho (26/12). Serveur prêté par son beau-père, à préparer avec lui
 - Compte : un seul, le plus simple possible. À vérifier : le cloud actuel de l'accueil est celui d'Orca, il ne nous appartient pas.
+- Connexion, au choix : compte APslicer, Google ou GitHub. Double vérification réglable dans les Paramètres : application
+  de codes (gratuit, le plus sûr) + codes de secours ; mail possible mais plus faible ; SMS payant à l'envoi, donc pas au début.
+  Exiger la double vérification pour les modérateurs. Mot de passe jamais gardé en clair.
+- Bouton « Partager » près de l'image et du nom de l'imprimante (à la place de l'ancien crayon ; vérifier le crayon encore
+  visible dans la barre « Imprimante » sur les captures). Au clic : partager quoi ? Imprimante / Impression / Filament / Tout.
+  Sans compte : proposer d'en créer un. Puis fiche : titre*, photo*, vidéo*, d'origine ou modifiée* (questions à choix,
+  « Autre » avec texte), description facultative mais recommandée.
+  ÉTAPE 1 SANS SERVEUR (3.3.8) : le bouton prépare le fichier des réglages (sans données personnelles : adresse IP,
+  clés, mots de passe) et ouvre le formulaire GitHub « Partager mes réglages » déjà rempli.
+- L'interface ne doit pas ressembler à WhatsApp : style propre à APslicer. Traduite partout, adaptée aux petits écrans,
+  panneaux que l'on peut agrandir ou réduire.
 - Partage de réglages : photo et vidéo obligatoires (étoile rouge). Contrôle automatique des valeurs (températures, vitesses,
   G-code, aucune commande cachée), essai de découpe, puis validation humaine avant d'être visible. Un détecteur d'images IA
   n'est pas fiable : demander une vidéo continue de la machine avec un code du jour écrit sur un papier.
