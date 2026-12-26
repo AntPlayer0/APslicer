@@ -1,0 +1,57 @@
+name: APslicer - endurance Windows
+
+# Ouvre une version de test sur un vrai Windows, s'en sert en boucle, puis la laisse ouverte sans y toucher, et mesure ce
+# qu'elle accumule (mémoire, objets de dessin GDI, fenêtres). Se lance en poussant la branche apslicer-endurance ; la
+# version testée est écrite dans apslicer/endurance_version.txt. Ne publie rien.
+on:
+  push:
+    branches: [apslicer-endurance]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: apslicer-endurance
+  cancel-in-progress: true
+
+jobs:
+  endurance:
+    runs-on: windows-2022
+    timeout-minutes: 120
+    permissions:
+      contents: write # GitHub ne montre une version encore en brouillon qu'avec ce droit ; ici, lecture seulement
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Version à tester et dessin 3D par le processeur
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          v=$(tr -d '\r\n ' < apslicer/endurance_version.txt)
+          mkdir -p /d/ap /d/mesa
+          id=$(gh api "repos/$GITHUB_REPOSITORY/releases" --jq ".[]|.assets[]|select(.name==\"APslicer_${v}_Windows_x64_portable.zip\")|.id" | head -1)
+          gh api -H "Accept: application/octet-stream" "repos/$GITHUB_REPOSITORY/releases/assets/$id" > /d/ap.zip
+          7z x -y -oD:/ap D:/ap.zip > /dev/null
+          gh release download -R pal1000/mesa-dist-win --pattern "mesa3d-*-release-msvc.7z" -D D:/mesa
+          7z x -y -oD:/mesa D:/mesa/*.7z > /dev/null
+          exe=$(find /d/ap -iname "apslicer.exe" | head -1)
+          cp /d/mesa/x64/opengl32.dll /d/mesa/x64/libgallium_wgl.dll "$(dirname "$exe")"/
+          echo "EXE=$(cygpath -w "$exe")" >> "$GITHUB_ENV"
+      - name: Endurance
+        shell: bash
+        env:
+          GALLIUM_DRIVER: llvmpipe
+          PYTHONIOENCODING: utf-8
+        run: python apslicer/endurance_windows.py "$EXE" 'D:\endu' 45 15
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: endurance
+          path: |
+            D:\endu\*.png
+            D:\endu\*.csv
+            D:\endu\donnees\log\*
+            D:\endu\donnees\mcp-launch.log
