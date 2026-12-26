@@ -78,16 +78,23 @@ for modele in MODELES:
         b = str(o['nozzle_diameter'][0]); buses.append(b); nom = f'{marque_nom} {b} nozzle'; machines[n] = nom
         p = os.path.join(MD, nom + '.json')
         if os.path.exists(p): continue
-        d = copy.deepcopy(base); d.pop('setting_id', None)
+        d = copy.deepcopy(base); d.pop('setting_id', None); repli = False
         for k, v in o.items():
             if k not in CM or k in IDENT or k in ('default_filament_profile', 'default_print_profile', 'printer_model', 'host_type', 'printer_notes'): continue
             if k in ('printer_extruder_id', 'printer_extruder_variant', 'extruder_type', 'default_nozzle_volume_type'): continue
             ref = d.get(k, commun_m.get(k))
             if k == 'printable_area' and isinstance(v, str): v = v.split(',')
             if k not in ('printable_area', 'bed_exclude_area', 'thumbnails', 'nozzle_diameter'): v = forme(v, ref)
+            if '_gcode' in k and 'multicolor_method' in str(v): repli = True; continue
+            if k == 'thumbnails_format' or k == 'thumbnails' and 'CR_PNG' in str(v): continue
             d[k] = v
         d.update(name=nom, printer_model=marque_nom, printer_variant=b, nozzle_diameter=[b])
-        d['printer_notes'] = 'APslicer - source : Creality Print. Confiance : profil officiel du fabricant. G-code d origine.'
+        # « multicolor_method » n'existe que dans Creality Print : on garde alors le G-code sûr de la buse 0,4, déjà adapté
+        if repli:
+            for k in ('machine_start_gcode', 'machine_end_gcode', 'change_filament_gcode', 'layer_change_gcode', 'before_layer_change_gcode'):
+                if k in base: d[k] = base[k]
+                else: d.pop(k, None)
+        else: d['printer_notes'] = 'APslicer - source : Creality Print. Confiance : profil officiel du fabricant. G-code d origine.'
         ecrire(p, d); ajoutees.append(nom)
     m = lire(fm); m['nozzle_diameter'] = ';'.join(sorted(set(buses), key=float)); ecrire(fm, m)
 

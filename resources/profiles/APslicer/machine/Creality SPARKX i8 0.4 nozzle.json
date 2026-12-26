@@ -288,11 +288,7 @@
     "printer_notes": "APslicer - source : Creality Print. Confiance : profil officiel du fabricant. G-code d origine.",
     "default_print_profile": "0.20mm Standard @Creality SPARKX i8 0.4 nozzle",
     "layer_change_gcode": "",
-    "nozzle_type": [
-        "hardened_steel",
-        "hardened_steel",
-        "hardened_steel"
-    ],
+    "nozzle_type": ["hardened_steel", "hardened_steel", "hardened_steel"],
     "adaptive_bed_mesh_margin": "0",
     "machine_tool_change_time": "0",
     "nozzle_height": "4",
@@ -302,9 +298,5 @@
     "support_multi_bed_types": "1",
     "thumbnails": "140x140/PNG, 260x260/PNG",
     "time_lapse_gcode": "{if !spiral_mode && print_sequence != \"by object\" && layer_num != 0}\n;don't support timelapse gcode in spiral_mode and by object sequence for I3 structure printer\n;time lapse begin\nM5001 G92 E0\nM5001 G17\nM5001 G2 Z{layer_z + 0.4} I0.86 J0.86 P1 F20000 ; spiral lift a little\nM5001 G1 X267 Y110 F24000 ; move to safe pos\nM5001 P15\nM5001 M400 P300\nM5001 G92 E0\n;time lapse end\n{endif}",
-    "travel_slope": [
-        "3",
-        "3",
-        "3"
-    ]
+    "travel_slope": ["3", "3", "3"]
 }
