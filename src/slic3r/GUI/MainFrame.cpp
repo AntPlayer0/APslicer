@@ -1944,6 +1944,7 @@ void MainFrame::fit_tab_labels()
         const bool etroit = GetClientSize().GetWidth() < FromDIP(1500);
         for (int i = 1; i < count; ++i)
             ctrl->SetCompact(size_t(i), etroit);
+        ctrl->aps_centrer(etroit);
         ctrl->InvalidateBestSize();
         m_tabpanel->SendSizeEvent();
         m_tabpanel->Refresh();

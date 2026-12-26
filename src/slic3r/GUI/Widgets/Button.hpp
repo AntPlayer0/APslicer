@@ -55,6 +55,7 @@ class Button : public StaticBox
     bool m_selected  = true;
     bool canFocus    = true;
     bool isCenter    = true;
+    int  aps_marge   = 0; // APslicer : espace à gauche quand le texte n est pas centré
     bool vertical    = false;
     bool m_show_indicator = false;
     wxColour m_indicator_color = ::aptheme::accent();
@@ -109,7 +110,7 @@ public:
 
     bool GetValue() const;
 
-    void SetCenter(bool isCenter);
+    void SetCenter(bool isCenter, int aps_marge = 0);
 
     void SetVertical(bool vertical = true);
 

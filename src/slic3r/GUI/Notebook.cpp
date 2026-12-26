@@ -233,6 +233,14 @@ bool ButtonsListCtrl::InsertPage(size_t n, const wxString &text, bool bSelect /*
     return true;
 }
 
+void ButtonsListCtrl::aps_centrer(bool centrer)
+{
+    for (Button* btn : m_pageButtons) {
+        btn->SetCenter(centrer, FromDIP(12));
+        btn->Refresh();
+    }
+}
+
 void ButtonsListCtrl::aps_ranger(const std::vector<size_t>& ordre)
 {
     m_buttons_sizer->Clear(false);

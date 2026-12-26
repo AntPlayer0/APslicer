@@ -277,7 +277,7 @@ void Button::SetValue(bool state)
 
 bool Button::GetValue() const { return state_handler.states() & StateHandler::Checked; }
 
-void Button::SetCenter(bool isCenter) { this->isCenter = isCenter; }
+void Button::SetCenter(bool isCenter, int aps_marge) { this->isCenter = isCenter; this->aps_marge = aps_marge; } // APslicer
 
 void Button::SetIndicator(bool on)
 {
@@ -470,7 +470,8 @@ void Button::render(wxDC& dc)
         if (offset.x < 0)
             offset.x = 0;
         rcContent.Deflate(offset.x, offset.y);
-    }
+    } else
+        rcContent.x += aps_marge; // APslicer
     // start draw
     wxPoint pt = rcContent.GetLeftTop();
     if (icon.bmp().IsOk()) {
