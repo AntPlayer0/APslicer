@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 19:19+0100\n"
+"POT-Creation-Date: 2026-12-26 22:02+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -9384,8 +9384,8 @@ msgid "VFA"
 msgstr "VFA"
 
 # AI Translated
-msgid "Calibration Guide"
-msgstr "キャリブレーションガイド"
+msgid "Improve my prints"
+msgstr "印刷をきれいにする"
 
 msgid "&Open G-code"
 msgstr "G-codeを開く"
@@ -9498,6 +9498,15 @@ msgstr ""
 msgid "%1% setting came from another slicer: it was attached to the closest APslicer preset for your printer, all its values are kept."
 msgid_plural "%1% settings came from another slicer: they were attached to the closest APslicer preset for your printer, all their values are kept."
 msgstr[0] "%1% 件の設定は他のスライサーから取り込まれました。お使いのプリンターに最も近い APslicer のプリセットに関連付けられ、値はすべて保持されています。"
+
+# AI Translated
+#, boost-format
+msgid ""
+"For your safety, commands that run a program on your computer were removed from these settings:\n"
+"%1%Add them again in the print settings only if you wrote them yourself."
+msgstr ""
+"安全のため、パソコンでプログラムを実行するコマンドをこの設定から削除しました：\n"
+"%1%ご自分で書いたコマンドの場合のみ、印刷設定にもう一度追加してください。"
 
 msgid "Import result"
 msgstr "インポート結果"
@@ -15066,6 +15075,15 @@ msgstr "このプロジェクトには、デザインタブで作成されたモ
 # AI Translated
 msgid "The invalid area has been removed, so please define it again using a valid polygon."
 msgstr "無効な領域は削除されました。有効な多角形で再定義してください。"
+
+# AI Translated
+#, boost-format
+msgid ""
+"Current size: %1%\n"
+"Reduced size: %2% (%3%%%)"
+msgstr ""
+"現在のサイズ：%1%\n"
+"縮小後のサイズ：%2%（%3%%%）"
 
 msgid "Your object appears to be too large, do you want to scale it down to fit the print bed automatically?"
 msgstr "オブジェクトが大きすぎのようです、ベッドに合わせてスケールしますか？"
@@ -31822,6 +31840,15 @@ msgstr "ホストは応答しましたが、Moonrakerではないようです (r
 msgid "Could not parse Moonraker server response: %s"
 msgstr "Moonrakerサーバーの応答を解析できませんでした: %s"
 
+# AI Translated
+#, boost-format
+msgid ""
+"The printer does not know the command %1%, used by the start G-code. The print was not started, because the printer would skip heating and homing.\n"
+"Add this macro to the printer, or replace the start G-code in the printer settings."
+msgstr ""
+"スタートG-codeが使うコマンド %1% をプリンターが認識しません。加熱と原点復帰が行われないため、印刷を開始しませんでした。\n"
+"このマクロをプリンターに追加するか、プリンター設定でスタートG-codeを変更してください。"
+
 msgid "Connection to OctoPrint is working correctly."
 msgstr "OctoPrintへの接続は正常に動作しています。"
 
@@ -45469,6 +45496,10 @@ msgid "Plate toolbar"
 msgstr "プレートのツールバー"
 
 # AI Translated
+msgid "Plate toolbar position"
+msgstr "プレートのツールバーの位置"
+
+# AI Translated
 msgid "Icons next to the plate"
 msgstr "プレート横のアイコン"
 
@@ -45479,6 +45510,62 @@ msgstr "非表示"
 # AI Translated
 msgid "Applying the changes"
 msgstr "変更を適用しています"
+
+# AI Translated
+msgid "Weak part, or melted details"
+msgstr "割れやすい、または細部が溶けている"
+
+# AI Translated
+msgid "Print the temperature tower. Keep the cleanest floor that you cannot break by hand."
+msgstr "温度タワーを印刷します。手で折れない階のうち、最もきれいな階を選びます。"
+
+# AI Translated
+msgid "Gaps between the lines, or a rough top"
+msgstr "線の間にすき間がある、または上面が粗い"
+
+# AI Translated
+msgid "Print the flow test. Keep the smoothest square."
+msgstr "流量テストを印刷します。最もなめらかな四角を選びます。"
+
+# AI Translated
+msgid "Swollen or rounded corners"
+msgstr "角がふくらむ、または丸くなる"
+
+# AI Translated
+msgid "Print the Pressure advance test. Keep the value that gives the sharpest corners."
+msgstr "Pressure advanceテストを印刷します。角が最もくっきりする値を選びます。"
+
+# AI Translated
+msgid "Thin strings between two parts"
+msgstr "2つの部品の間に細い糸が出る"
+
+# AI Translated
+msgid "Dry the filament first. If strings remain, print the retraction test and keep the shortest length without strings."
+msgstr "まずフィラメントを乾燥させます。糸が残る場合はリトラクションテストを印刷し、糸が出ない最短の長さを選びます。"
+
+# AI Translated
+msgid "Waves next to the corners"
+msgstr "角の横に波が出る"
+
+# AI Translated
+msgid "Tighten the belts first. Then print the vibration test, if your printer can correct vibrations."
+msgstr "まずベルトを張ります。プリンターが振動補正に対応していれば、次に振動テストを印刷します。"
+
+# AI Translated
+msgid "Bottom edge that sticks out"
+msgstr "底の縁がはみ出す"
+
+# AI Translated
+msgid "Raise the elephant foot compensation in the print settings, 0.05 mm at a time."
+msgstr "印刷設定でエレファントフット補正を0.05 mmずつ上げます。"
+
+# AI Translated
+msgid "What do you see on your print? Do one test at a time, from top to bottom."
+msgstr "印刷物に何が見えますか？テストは上から順に1つずつ行ってください。"
+
+# AI Translated
+msgid "Start the test"
+msgstr "テストを開始"
 
 # AI Translated
 msgid "Move the tools"

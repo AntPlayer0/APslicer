@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 19:19+0100\n"
+"POT-Creation-Date: 2026-12-26 22:02+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -9700,8 +9700,8 @@ msgid "VFA"
 msgstr "VFA"
 
 # AI Translated
-msgid "Calibration Guide"
-msgstr "Kalibratiehandleiding"
+msgid "Improve my prints"
+msgstr "Mijn prints verbeteren"
 
 # AI Translated
 msgid "&Open G-code"
@@ -9812,6 +9812,15 @@ msgid "%1% setting came from another slicer: it was attached to the closest APsl
 msgid_plural "%1% settings came from another slicer: they were attached to the closest APslicer preset for your printer, all their values are kept."
 msgstr[0] "%1% instelling kwam uit een andere slicer: deze is gekoppeld aan de best passende APslicer-voorinstelling voor uw printer, alle waarden blijven behouden."
 msgstr[1] "%1% instellingen kwamen uit een andere slicer: ze zijn gekoppeld aan de best passende APslicer-voorinstelling voor uw printer, alle waarden blijven behouden."
+
+# AI Translated
+#, boost-format
+msgid ""
+"For your safety, commands that run a program on your computer were removed from these settings:\n"
+"%1%Add them again in the print settings only if you wrote them yourself."
+msgstr ""
+"Voor uw veiligheid zijn opdrachten die een programma op uw computer starten uit deze instellingen verwijderd:\n"
+"%1%Voeg ze alleen opnieuw toe in de printinstellingen als u ze zelf hebt geschreven."
 
 msgid "Import result"
 msgstr "Importeer resultaat"
@@ -15533,6 +15542,15 @@ msgstr "Dit project bevat een model dat in het tabblad Ontwerp is gemaakt en gee
 # AI Translated
 msgid "The invalid area has been removed, so please define it again using a valid polygon."
 msgstr "Het ongeldige gebied is verwijderd; definieer het opnieuw met een geldige veelhoek."
+
+# AI Translated
+#, boost-format
+msgid ""
+"Current size: %1%\n"
+"Reduced size: %2% (%3%%%)"
+msgstr ""
+"Huidige grootte: %1%\n"
+"Verkleinde grootte: %2% (%3%%%)"
 
 msgid "Your object appears to be too large, do you want to scale it down to fit the print bed automatically?"
 msgstr "Uw object lijkt te groot. Wilt u het verkleinen zodat het automatisch op het printbed past?"
@@ -32508,6 +32526,15 @@ msgid "Could not parse Moonraker server response: %s"
 msgstr "Kan het antwoord van de Moonraker-server niet verwerken: %s"
 
 # AI Translated
+#, boost-format
+msgid ""
+"The printer does not know the command %1%, used by the start G-code. The print was not started, because the printer would skip heating and homing.\n"
+"Add this macro to the printer, or replace the start G-code in the printer settings."
+msgstr ""
+"De printer kent de opdracht %1% uit de start-G-code niet. De print is niet gestart, omdat de printer het opwarmen en het naar de beginpositie gaan zou overslaan.\n"
+"Voeg deze macro toe aan de printer of vervang de start-G-code in de printerinstellingen."
+
+# AI Translated
 msgid "Connection to OctoPrint is working correctly."
 msgstr "De verbinding met OctoPrint werkt correct."
 
@@ -46366,6 +46393,10 @@ msgid "Plate toolbar"
 msgstr "Werkbalk van het printbed"
 
 # AI Translated
+msgid "Plate toolbar position"
+msgstr "Positie van de werkbalk van de plaat"
+
+# AI Translated
 msgid "Icons next to the plate"
 msgstr "Pictogrammen naast het printbed"
 
@@ -46376,6 +46407,62 @@ msgstr "Verborgen"
 # AI Translated
 msgid "Applying the changes"
 msgstr "Wijzigingen worden toegepast"
+
+# AI Translated
+msgid "Weak part, or melted details"
+msgstr "Breekbaar onderdeel of gesmolten details"
+
+# AI Translated
+msgid "Print the temperature tower. Keep the cleanest floor that you cannot break by hand."
+msgstr "Print de temperatuurtoren. Kies de netste verdieping die u niet met de hand kunt breken."
+
+# AI Translated
+msgid "Gaps between the lines, or a rough top"
+msgstr "Gaten tussen de lijnen of een ruwe bovenkant"
+
+# AI Translated
+msgid "Print the flow test. Keep the smoothest square."
+msgstr "Print de flowtest. Kies het gladste vierkant."
+
+# AI Translated
+msgid "Swollen or rounded corners"
+msgstr "Opgezwollen of ronde hoeken"
+
+# AI Translated
+msgid "Print the Pressure advance test. Keep the value that gives the sharpest corners."
+msgstr "Print de Pressure advance-test. Kies de waarde met de scherpste hoeken."
+
+# AI Translated
+msgid "Thin strings between two parts"
+msgstr "Dunne draden tussen twee onderdelen"
+
+# AI Translated
+msgid "Dry the filament first. If strings remain, print the retraction test and keep the shortest length without strings."
+msgstr "Droog eerst het filament. Blijven er draden, print dan de retractietest en kies de kortste lengte zonder draden."
+
+# AI Translated
+msgid "Waves next to the corners"
+msgstr "Golven naast de hoeken"
+
+# AI Translated
+msgid "Tighten the belts first. Then print the vibration test, if your printer can correct vibrations."
+msgstr "Span eerst de riemen. Print daarna de trillingstest, als uw printer trillingen kan corrigeren."
+
+# AI Translated
+msgid "Bottom edge that sticks out"
+msgstr "Onderrand die uitsteekt"
+
+# AI Translated
+msgid "Raise the elephant foot compensation in the print settings, 0.05 mm at a time."
+msgstr "Verhoog de Elephant foot-compensatie in de printinstellingen met 0,05 mm per keer."
+
+# AI Translated
+msgid "What do you see on your print? Do one test at a time, from top to bottom."
+msgstr "Wat ziet u op uw print? Doe één test tegelijk, van boven naar beneden."
+
+# AI Translated
+msgid "Start the test"
+msgstr "Test starten"
 
 # AI Translated
 msgid "Move the tools"

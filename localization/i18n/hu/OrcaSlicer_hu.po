@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 19:19+0100\n"
+"POT-Creation-Date: 2026-12-26 22:02+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -9152,8 +9152,9 @@ msgstr "Rezgéskompenzáció"
 msgid "VFA"
 msgstr "VFA"
 
-msgid "Calibration Guide"
-msgstr "Kalibrálási útmutató"
+# AI Translated
+msgid "Improve my prints"
+msgstr "Nyomataim javítása"
 
 # AI Translated
 msgid "&Open G-code"
@@ -9261,6 +9262,15 @@ msgid "%1% setting came from another slicer: it was attached to the closest APsl
 msgid_plural "%1% settings came from another slicer: they were attached to the closest APslicer preset for your printer, all their values are kept."
 msgstr[0] "%1% beállítás másik szeletelőből származik: a nyomtatód legközelebbi APslicer-beállításához lett csatolva, minden értéke megmaradt."
 msgstr[1] "%1% beállítás másik szeletelőből származik: a nyomtatód legközelebbi APslicer-beállításához lett csatolva, minden értéke megmaradt."
+
+# AI Translated
+#, boost-format
+msgid ""
+"For your safety, commands that run a program on your computer were removed from these settings:\n"
+"%1%Add them again in the print settings only if you wrote them yourself."
+msgstr ""
+"Az Ön biztonsága érdekében eltávolítottuk ezekből a beállításokból a számítógépen programot indító parancsokat:\n"
+"%1%Csak akkor adja hozzá őket újra a nyomtatási beállításokban, ha Ön írta őket."
 
 msgid "Import result"
 msgstr "Importálás eredménye"
@@ -14775,6 +14785,15 @@ msgstr "Ez a projekt a Tervezés fülön készült modellt tartalmaz, más geome
 # AI Translated
 msgid "The invalid area has been removed, so please define it again using a valid polygon."
 msgstr "Az érvénytelen terület el lett távolítva, ezért határozd meg újra egy érvényes sokszöggel."
+
+# AI Translated
+#, boost-format
+msgid ""
+"Current size: %1%\n"
+"Reduced size: %2% (%3%%%)"
+msgstr ""
+"Jelenlegi méret: %1%\n"
+"Csökkentett méret: %2% (%3%%%)"
 
 msgid "Your object appears to be too large, do you want to scale it down to fit the print bed automatically?"
 msgstr "Úgy tűnik, hogy az objektum túl nagy. Szeretnéd átméretezni, hogy illeszkedjen a nyomtatótér méretéhez?"
@@ -30610,6 +30629,15 @@ msgstr "A kiszolgáló válaszolt, de úgy tűnik, nem Moonraker (hiányzik a re
 msgid "Could not parse Moonraker server response: %s"
 msgstr "Nem sikerült feldolgozni a Moonraker kiszolgáló válaszát: %s"
 
+# AI Translated
+#, boost-format
+msgid ""
+"The printer does not know the command %1%, used by the start G-code. The print was not started, because the printer would skip heating and homing.\n"
+"Add this macro to the printer, or replace the start G-code in the printer settings."
+msgstr ""
+"A nyomtató nem ismeri a kezdő G-code által használt %1% parancsot. A nyomtatás nem indult el, mert a nyomtató kihagyná a felfűtést és az alaphelyzetbe állást.\n"
+"Adja hozzá ezt a makrót a nyomtatóhoz, vagy cserélje le a kezdő G-code-ot a nyomtató beállításaiban."
+
 msgid "Connection to OctoPrint is working correctly."
 msgstr "Az OctoPrint kapcsolata megfelelően működik."
 
@@ -44349,6 +44377,10 @@ msgid "Plate toolbar"
 msgstr "Tálca eszköztára"
 
 # AI Translated
+msgid "Plate toolbar position"
+msgstr "A tálca eszköztárának helye"
+
+# AI Translated
 msgid "Icons next to the plate"
 msgstr "A tálca melletti ikonok"
 
@@ -44359,6 +44391,62 @@ msgstr "Rejtett"
 # AI Translated
 msgid "Applying the changes"
 msgstr "Módosítások alkalmazása"
+
+# AI Translated
+msgid "Weak part, or melted details"
+msgstr "Gyenge darab vagy megolvadt részletek"
+
+# AI Translated
+msgid "Print the temperature tower. Keep the cleanest floor that you cannot break by hand."
+msgstr "Nyomtassa ki a hőmérséklettornyot. Tartsa meg a legtisztább szintet, amelyet kézzel nem tud eltörni."
+
+# AI Translated
+msgid "Gaps between the lines, or a rough top"
+msgstr "Rések a vonalak között vagy érdes felső felület"
+
+# AI Translated
+msgid "Print the flow test. Keep the smoothest square."
+msgstr "Nyomtassa ki az áramlási tesztet. Tartsa meg a legsimább négyzetet."
+
+# AI Translated
+msgid "Swollen or rounded corners"
+msgstr "Kidudorodó vagy lekerekedett sarkok"
+
+# AI Translated
+msgid "Print the Pressure advance test. Keep the value that gives the sharpest corners."
+msgstr "Nyomtassa ki a Pressure advance tesztet. Tartsa meg a legélesebb sarkokat adó értéket."
+
+# AI Translated
+msgid "Thin strings between two parts"
+msgstr "Vékony szálak két darab között"
+
+# AI Translated
+msgid "Dry the filament first. If strings remain, print the retraction test and keep the shortest length without strings."
+msgstr "Először szárítsa ki a filamentet. Ha maradnak szálak, nyomtassa ki a visszahúzási tesztet, és tartsa meg a legrövidebb, szálmentes hosszt."
+
+# AI Translated
+msgid "Waves next to the corners"
+msgstr "Hullámok a sarkok mellett"
+
+# AI Translated
+msgid "Tighten the belts first. Then print the vibration test, if your printer can correct vibrations."
+msgstr "Először feszítse meg a szíjakat. Utána nyomtassa ki a rezgéstesztet, ha a nyomtató képes a rezgések javítására."
+
+# AI Translated
+msgid "Bottom edge that sticks out"
+msgstr "Kiálló alsó perem"
+
+# AI Translated
+msgid "Raise the elephant foot compensation in the print settings, 0.05 mm at a time."
+msgstr "Növelje az elefántláb-kompenzációt a nyomtatási beállításokban, egyszerre 0,05 mm-rel."
+
+# AI Translated
+msgid "What do you see on your print? Do one test at a time, from top to bottom."
+msgstr "Mit lát a nyomatán? Egyszerre csak egy tesztet végezzen, fentről lefelé."
+
+# AI Translated
+msgid "Start the test"
+msgstr "Teszt indítása"
 
 # AI Translated
 msgid "Move the tools"

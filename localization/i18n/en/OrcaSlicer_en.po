@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 19:19+0100\n"
+"POT-Creation-Date: 2026-12-26 22:02+0100\n"
 "PO-Revision-Date: 2026-06-17 15:44-0300\n"
 "Last-Translator: Alexandre Folle de Menezes\n"
 "Language-Team: \n"
@@ -8138,7 +8138,7 @@ msgstr ""
 msgid "VFA"
 msgstr ""
 
-msgid "Calibration Guide"
+msgid "Improve my prints"
 msgstr ""
 
 msgid "&Open G-code"
@@ -8239,6 +8239,12 @@ msgid "%1% setting came from another slicer: it was attached to the closest APsl
 msgid_plural "%1% settings came from another slicer: they were attached to the closest APslicer preset for your printer, all their values are kept."
 msgstr[0] ""
 msgstr[1] ""
+
+#, boost-format
+msgid ""
+"For your safety, commands that run a program on your computer were removed from these settings:\n"
+"%1%Add them again in the print settings only if you wrote them yourself."
+msgstr ""
 
 msgid "Import result"
 msgstr ""
@@ -12795,6 +12801,12 @@ msgid "This project contains a model made in the Design tab and no other geometr
 msgstr ""
 
 msgid "The invalid area has been removed, so please define it again using a valid polygon."
+msgstr ""
+
+#, boost-format
+msgid ""
+"Current size: %1%\n"
+"Reduced size: %2% (%3%%%)"
 msgstr ""
 
 msgid "Your object appears to be too large, do you want to scale it down to fit the print bed automatically?"
@@ -26137,6 +26149,12 @@ msgstr ""
 msgid "Could not parse Moonraker server response: %s"
 msgstr ""
 
+#, boost-format
+msgid ""
+"The printer does not know the command %1%, used by the start G-code. The print was not started, because the printer would skip heating and homing.\n"
+"Add this macro to the printer, or replace the start G-code in the printer settings."
+msgstr ""
+
 msgid "Connection to OctoPrint is working correctly."
 msgstr ""
 
@@ -36673,6 +36691,9 @@ msgstr ""
 msgid "Plate toolbar"
 msgstr ""
 
+msgid "Plate toolbar position"
+msgstr ""
+
 msgid "Icons next to the plate"
 msgstr ""
 
@@ -36680,6 +36701,48 @@ msgid "Hidden"
 msgstr ""
 
 msgid "Applying the changes"
+msgstr ""
+
+msgid "Weak part, or melted details"
+msgstr ""
+
+msgid "Print the temperature tower. Keep the cleanest floor that you cannot break by hand."
+msgstr ""
+
+msgid "Gaps between the lines, or a rough top"
+msgstr ""
+
+msgid "Print the flow test. Keep the smoothest square."
+msgstr ""
+
+msgid "Swollen or rounded corners"
+msgstr ""
+
+msgid "Print the Pressure advance test. Keep the value that gives the sharpest corners."
+msgstr ""
+
+msgid "Thin strings between two parts"
+msgstr ""
+
+msgid "Dry the filament first. If strings remain, print the retraction test and keep the shortest length without strings."
+msgstr ""
+
+msgid "Waves next to the corners"
+msgstr ""
+
+msgid "Tighten the belts first. Then print the vibration test, if your printer can correct vibrations."
+msgstr ""
+
+msgid "Bottom edge that sticks out"
+msgstr ""
+
+msgid "Raise the elephant foot compensation in the print settings, 0.05 mm at a time."
+msgstr ""
+
+msgid "What do you see on your print? Do one test at a time, from top to bottom."
+msgstr ""
+
+msgid "Start the test"
 msgstr ""
 
 msgid "Move the tools"

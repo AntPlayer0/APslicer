@@ -6,6 +6,7 @@
 #include "slic3r/GUI/APslicerTheme.hpp"
 #include "ToolbarCustomizeDialog.hpp"
 #include "slic3r/plugin/host/PluginPages.hpp"
+#include "APslicerGuide.hpp"
 
 #include <wx/event.h>
 #include "slic3r/GUI/Event.hpp"
@@ -4112,8 +4113,8 @@ void MainFrame::init_menubar_as_editor()
         [this]() {return m_plater->is_view3D_shown();; }, this);
 
     // help
-    append_menu_item(m_topbar->GetCalibMenu(), wxID_ANY, _L("Calibration Guide"), _L("Calibration Guide"), [](wxCommandEvent &)
-                     { wxLaunchDefaultBrowser("https://www.orcaslicer.com/wiki/calibration_guide", wxBROWSER_NEW_WINDOW); }, "", nullptr, [this]()
+    append_menu_item(m_topbar->GetCalibMenu(), wxID_ANY, _L("Improve my prints") + dots, _L("Improve my prints"), [](wxCommandEvent &)
+                     { aps_guide(wxGetApp().mainframe); }, "", nullptr, [this]()
                      {return m_plater->is_view3D_shown();; }, this);
 
 #else
@@ -4217,8 +4218,8 @@ void MainFrame::init_menubar_as_editor()
         [this](wxCommandEvent&) { run_calibration(CalibKind::VFA); }, "", nullptr,
         [this]() {return m_plater->is_view3D_shown();; }, this);
     // help
-    append_menu_item(calib_menu, wxID_ANY, _L("Calibration Guide"), _L("Calibration Guide"),
-        [](wxCommandEvent&) { wxLaunchDefaultBrowser("https://www.orcaslicer.com/wiki/calibration_guide", wxBROWSER_NEW_WINDOW); }, "", nullptr,
+    append_menu_item(calib_menu, wxID_ANY, _L("Improve my prints") + dots, _L("Improve my prints"),
+        [](wxCommandEvent&) { aps_guide(wxGetApp().mainframe); }, "", nullptr,
         [this]() {return m_plater->is_view3D_shown();; }, this);
 
     m_menubar->Append(calib_menu,wxString::Format("&%s", _L("Calibration")));
@@ -4456,6 +4457,7 @@ void MainFrame::load_config_file()
     int apslicer_rattaches = 0; // APslicer : réglages d un autre slicer dont le parent n existe pas ici
     cfiles = apimport::deplier_zips(cfiles, (boost::filesystem::path(data_dir()) / "apslicer_import").string()); // APslicer : ZIP d un autre slicer
     cfiles = apimport::rattacher_parents(cfiles, (boost::filesystem::path(data_dir()) / "apslicer_import").string(), *wxGetApp().preset_bundle, apslicer_rattaches);
+    wxGetApp().preset_bundle->aps_commandes_retirees.clear();
     cfiles = import_configs(cfiles, [this](std::string const & name) {
             ConfigsOverwriteConfirmDialog dlg(this, from_u8(name), false);
             int           res = dlg.ShowModal();
@@ -4469,6 +4471,11 @@ void MainFrame::load_config_file()
     if (apslicer_rattaches > 0) // APslicer
         msg += "\n" + format_wxstr(_L_PLURAL("%1% setting came from another slicer: it was attached to the closest APslicer preset for your printer, all its values are kept.",
                                 "%1% settings came from another slicer: they were attached to the closest APslicer preset for your printer, all their values are kept.", apslicer_rattaches), apslicer_rattaches);
+    if (const auto& retirees = wxGetApp().preset_bundle->aps_commandes_retirees; !retirees.empty()) { // APslicer
+        std::string liste;
+        for (const std::string& c : retirees) liste += c.substr(0, 300) + "\n";
+        msg += "\n\n" + format_wxstr(_L("For your safety, commands that run a program on your computer were removed from these settings:\n%1%Add them again in the print settings only if you wrote them yourself."), from_u8(liste));
+    }
     MessageDialog dlg2(this,msg ,
                         _L("Import result"), wxOK);
     dlg2.ShowModal();

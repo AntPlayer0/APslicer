@@ -30,7 +30,7 @@ ACCES = {'dyslexie': {'apslicer_police': 'dyslexie', 'apslicer_taille_texte': '1
          'vue': {'apslicer_police': 'lisible', 'apslicer_taille_texte': '120', 'apslicer_contraste': 'true', 'apslicer_vision': 'rouge_vert'},
          'ordre': {'apslicer_ordre_onglets': 'apslicer_filament|home|prepare|preview|project', 'apslicer_onglets_caches': 'apslicer_models',
                    'apslicer_largeur_barre': '35', 'apslicer_taille_resume': '80'},
-         'violet': {'apslicer_accent': '#7C3AED', 'dark_color_mode': '1', 'aps_onglets': 'droite', 'apslicer_icones_plateau': 'haut', 'apslicer_gcode_petit': 'oui',
+         'violet': {'apslicer_accent': '#7C3AED', 'dark_color_mode': '1', 'aps_onglets': 'droite', 'apslicer_icones_plateau': 'haut', 'apslicer_place_outils': 'gauche', 'apslicer_gcode_petit': 'oui',
                     'apslicer_gcode_taille': '260|120'}}
 
 for langue in langues:
@@ -88,6 +88,9 @@ for langue in langues:
         appel('view_set', tab='preview')
         capture('14_apercu', attente=8)
         appel('view_set', tab='prepare')
+        print(appel('widget_click', target={'menu': 'Calibration>Améliorer mes impressions...'})[:400], flush=True)
+        capture('15_guide', 'dialog')
+        appel('keyboard_press', keys='Escape')
     appel('window_open', window='about')
     capture('11_a_propos', 'dialog')
     appel('keyboard_press', keys='Escape')

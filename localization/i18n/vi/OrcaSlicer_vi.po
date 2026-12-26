@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 19:19+0100\n"
+"POT-Creation-Date: 2026-12-26 22:02+0100\n"
 "PO-Revision-Date: 2025-10-02 17:43+0700\n"
 "Last-Translator: \n"
 "Language-Team: hainguyen.ts13@gmail.com\n"
@@ -9463,8 +9463,8 @@ msgid "VFA"
 msgstr "VFA"
 
 # AI Translated
-msgid "Calibration Guide"
-msgstr "Hướng dẫn hiệu chỉnh"
+msgid "Improve my prints"
+msgstr "Cải thiện bản in của tôi"
 
 msgid "&Open G-code"
 msgstr "&Mở G-code"
@@ -9568,6 +9568,15 @@ msgstr ""
 msgid "%1% setting came from another slicer: it was attached to the closest APslicer preset for your printer, all its values are kept."
 msgid_plural "%1% settings came from another slicer: they were attached to the closest APslicer preset for your printer, all their values are kept."
 msgstr[0] "%1% cài đặt đến từ slicer khác: chúng đã được gắn vào cài đặt sẵn APslicer gần nhất cho máy in của bạn, mọi giá trị đều được giữ nguyên."
+
+# AI Translated
+#, boost-format
+msgid ""
+"For your safety, commands that run a program on your computer were removed from these settings:\n"
+"%1%Add them again in the print settings only if you wrote them yourself."
+msgstr ""
+"Để an toàn, các lệnh chạy chương trình trên máy tính của bạn đã được xóa khỏi các thiết lập này:\n"
+"%1%Chỉ thêm lại trong thiết lập in nếu chính bạn đã viết chúng."
 
 msgid "Import result"
 msgstr "Kết quả nhập"
@@ -15224,6 +15233,15 @@ msgstr "Dự án này chứa một mô hình được tạo trong tab Thiết k�
 # AI Translated
 msgid "The invalid area has been removed, so please define it again using a valid polygon."
 msgstr "Vùng không hợp lệ đã bị xóa, vui lòng xác định lại bằng một đa giác hợp lệ."
+
+# AI Translated
+#, boost-format
+msgid ""
+"Current size: %1%\n"
+"Reduced size: %2% (%3%%%)"
+msgstr ""
+"Kích thước hiện tại: %1%\n"
+"Kích thước thu nhỏ: %2% (%3%%%)"
 
 msgid "Your object appears to be too large, do you want to scale it down to fit the print bed automatically?"
 msgstr "Đối tượng của bạn có vẻ quá lớn, bạn có muốn thu nhỏ nó để vừa với bàn in tự động?"
@@ -31390,6 +31408,15 @@ msgstr "Máy chủ đã phản hồi nhưng có vẻ không phải Moonraker (th
 msgid "Could not parse Moonraker server response: %s"
 msgstr "Không phân tích được phản hồi từ máy chủ Moonraker: %s"
 
+# AI Translated
+#, boost-format
+msgid ""
+"The printer does not know the command %1%, used by the start G-code. The print was not started, because the printer would skip heating and homing.\n"
+"Add this macro to the printer, or replace the start G-code in the printer settings."
+msgstr ""
+"Máy in không biết lệnh %1% mà G-code khởi đầu sử dụng. Bản in chưa được bắt đầu vì máy in sẽ bỏ qua việc làm nóng và về gốc.\n"
+"Hãy thêm macro này vào máy in, hoặc thay G-code khởi đầu trong thiết lập máy in."
+
 msgid "Connection to OctoPrint is working correctly."
 msgstr "Kết nối với OctoPrint hoạt động chính xác."
 
@@ -45075,6 +45102,10 @@ msgid "Plate toolbar"
 msgstr "Thanh công cụ của khay"
 
 # AI Translated
+msgid "Plate toolbar position"
+msgstr "Vị trí thanh công cụ của khay"
+
+# AI Translated
 msgid "Icons next to the plate"
 msgstr "Biểu tượng cạnh khay"
 
@@ -45085,6 +45116,62 @@ msgstr "Ẩn"
 # AI Translated
 msgid "Applying the changes"
 msgstr "Đang áp dụng thay đổi"
+
+# AI Translated
+msgid "Weak part, or melted details"
+msgstr "Chi tiết giòn hoặc bị chảy"
+
+# AI Translated
+msgid "Print the temperature tower. Keep the cleanest floor that you cannot break by hand."
+msgstr "In tháp nhiệt độ. Chọn tầng sạch nhất mà bạn không bẻ gãy được bằng tay."
+
+# AI Translated
+msgid "Gaps between the lines, or a rough top"
+msgstr "Khe hở giữa các đường hoặc mặt trên thô ráp"
+
+# AI Translated
+msgid "Print the flow test. Keep the smoothest square."
+msgstr "In bài thử lưu lượng. Chọn ô vuông mịn nhất."
+
+# AI Translated
+msgid "Swollen or rounded corners"
+msgstr "Góc bị phồng hoặc tròn"
+
+# AI Translated
+msgid "Print the Pressure advance test. Keep the value that gives the sharpest corners."
+msgstr "In bài thử Pressure advance. Chọn giá trị cho góc sắc nét nhất."
+
+# AI Translated
+msgid "Thin strings between two parts"
+msgstr "Sợi mảnh giữa hai chi tiết"
+
+# AI Translated
+msgid "Dry the filament first. If strings remain, print the retraction test and keep the shortest length without strings."
+msgstr "Sấy khô sợi nhựa trước. Nếu vẫn còn sợi, hãy in bài thử rút nhựa và chọn độ dài ngắn nhất không có sợi."
+
+# AI Translated
+msgid "Waves next to the corners"
+msgstr "Gợn sóng cạnh các góc"
+
+# AI Translated
+msgid "Tighten the belts first. Then print the vibration test, if your printer can correct vibrations."
+msgstr "Căng dây đai trước. Sau đó in bài thử rung, nếu máy in có thể bù rung."
+
+# AI Translated
+msgid "Bottom edge that sticks out"
+msgstr "Mép dưới bị nhô ra"
+
+# AI Translated
+msgid "Raise the elephant foot compensation in the print settings, 0.05 mm at a time."
+msgstr "Tăng bù chân voi trong thiết lập in, mỗi lần 0,05 mm."
+
+# AI Translated
+msgid "What do you see on your print? Do one test at a time, from top to bottom."
+msgstr "Bạn thấy gì trên bản in? Làm từng bài thử một, từ trên xuống dưới."
+
+# AI Translated
+msgid "Start the test"
+msgstr "Bắt đầu thử"
 
 # AI Translated
 msgid "Move the tools"

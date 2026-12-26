@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 19:19+0100\n"
+"POT-Creation-Date: 2026-12-26 22:02+0100\n"
 "PO-Revision-Date: 2026-06-19 13:40+0700\n"
 "Last-Translator: Icezaza\n"
 "Language-Team: Thai\n"
@@ -9097,8 +9097,9 @@ msgstr "Input Shaping"
 msgid "VFA"
 msgstr "VFA"
 
-msgid "Calibration Guide"
-msgstr "คู่มือการสอบเทียบ"
+# AI Translated
+msgid "Improve my prints"
+msgstr "ปรับปรุงงานพิมพ์ของฉัน"
 
 # AI Translated
 msgid "&Open G-code"
@@ -9203,6 +9204,15 @@ msgstr ""
 msgid "%1% setting came from another slicer: it was attached to the closest APslicer preset for your printer, all its values are kept."
 msgid_plural "%1% settings came from another slicer: they were attached to the closest APslicer preset for your printer, all their values are kept."
 msgstr[0] "การตั้งค่า %1% รายการมาจากสไลเซอร์อื่น: ได้แนบไว้กับพรีเซ็ต APslicer ที่ใกล้เคียงที่สุดสำหรับเครื่องพิมพ์ของคุณ โดยคงค่าทั้งหมดไว้"
+
+# AI Translated
+#, boost-format
+msgid ""
+"For your safety, commands that run a program on your computer were removed from these settings:\n"
+"%1%Add them again in the print settings only if you wrote them yourself."
+msgstr ""
+"เพื่อความปลอดภัยของคุณ คำสั่งที่เรียกโปรแกรมบนคอมพิวเตอร์ถูกนำออกจากการตั้งค่านี้แล้ว:\n"
+"%1%เพิ่มกลับในการตั้งค่าการพิมพ์เฉพาะเมื่อคุณเขียนคำสั่งเหล่านั้นเอง"
 
 msgid "Import result"
 msgstr "นำเข้าผลลัพธ์"
@@ -14683,6 +14693,15 @@ msgstr "โปรเจกต์นี้มีโมเดลที่สร้
 # AI Translated
 msgid "The invalid area has been removed, so please define it again using a valid polygon."
 msgstr "พื้นที่ที่ไม่ถูกต้องถูกลบแล้ว กรุณากำหนดใหม่โดยใช้รูปหลายเหลี่ยมที่ถูกต้อง"
+
+# AI Translated
+#, boost-format
+msgid ""
+"Current size: %1%\n"
+"Reduced size: %2% (%3%%%)"
+msgstr ""
+"ขนาดปัจจุบัน: %1%\n"
+"ขนาดที่ลดแล้ว: %2% (%3%%%)"
 
 msgid "Your object appears to be too large, do you want to scale it down to fit the print bed automatically?"
 msgstr "วัตถุของคุณดูใหญ่เกินไป คุณต้องการย่อขนาดให้พอดีกับฐานพิมพ์โดยอัตโนมัติหรือไม่"
@@ -30550,6 +30569,15 @@ msgstr "โฮสต์ตอบสนองแต่ดูเหมือนไ
 msgid "Could not parse Moonraker server response: %s"
 msgstr "ไม่สามารถแยกวิเคราะห์การตอบสนองของเซิร์ฟเวอร์ Moonraker ได้: %s"
 
+# AI Translated
+#, boost-format
+msgid ""
+"The printer does not know the command %1%, used by the start G-code. The print was not started, because the printer would skip heating and homing.\n"
+"Add this macro to the printer, or replace the start G-code in the printer settings."
+msgstr ""
+"เครื่องพิมพ์ไม่รู้จักคำสั่ง %1% ที่ใช้ใน G-code เริ่มต้น งานพิมพ์ยังไม่เริ่ม เพราะเครื่องพิมพ์จะข้ามการทำความร้อนและการกลับจุดเริ่มต้น\n"
+"เพิ่มมาโครนี้ในเครื่องพิมพ์ หรือเปลี่ยน G-code เริ่มต้นในการตั้งค่าเครื่องพิมพ์"
+
 msgid "Connection to OctoPrint is working correctly."
 msgstr "การเชื่อมต่อกับ OctoPrint ทำงานอย่างถูกต้อง"
 
@@ -44107,6 +44135,10 @@ msgid "Plate toolbar"
 msgstr "แถบเครื่องมือของเพลต"
 
 # AI Translated
+msgid "Plate toolbar position"
+msgstr "ตำแหน่งแถบเครื่องมือของแผ่นพิมพ์"
+
+# AI Translated
 msgid "Icons next to the plate"
 msgstr "ไอคอนข้างเพลต"
 
@@ -44117,6 +44149,62 @@ msgstr "ซ่อน"
 # AI Translated
 msgid "Applying the changes"
 msgstr "กำลังใช้การเปลี่ยนแปลง"
+
+# AI Translated
+msgid "Weak part, or melted details"
+msgstr "ชิ้นงานเปราะ หรือรายละเอียดละลาย"
+
+# AI Translated
+msgid "Print the temperature tower. Keep the cleanest floor that you cannot break by hand."
+msgstr "พิมพ์หอทดสอบอุณหภูมิ เลือกชั้นที่สวยที่สุดซึ่งหักด้วยมือไม่ได้"
+
+# AI Translated
+msgid "Gaps between the lines, or a rough top"
+msgstr "มีช่องว่างระหว่างเส้น หรือผิวบนหยาบ"
+
+# AI Translated
+msgid "Print the flow test. Keep the smoothest square."
+msgstr "พิมพ์การทดสอบการไหล เลือกสี่เหลี่ยมที่เรียบที่สุด"
+
+# AI Translated
+msgid "Swollen or rounded corners"
+msgstr "มุมบวมหรือมน"
+
+# AI Translated
+msgid "Print the Pressure advance test. Keep the value that gives the sharpest corners."
+msgstr "พิมพ์การทดสอบ Pressure advance เลือกค่าที่ให้มุมคมที่สุด"
+
+# AI Translated
+msgid "Thin strings between two parts"
+msgstr "มีเส้นใยบางระหว่างชิ้นงานสองชิ้น"
+
+# AI Translated
+msgid "Dry the filament first. If strings remain, print the retraction test and keep the shortest length without strings."
+msgstr "อบฟิลาเมนต์ให้แห้งก่อน หากยังมีเส้นใย ให้พิมพ์การทดสอบการดึงกลับ แล้วเลือกความยาวสั้นที่สุดที่ไม่มีเส้นใย"
+
+# AI Translated
+msgid "Waves next to the corners"
+msgstr "มีคลื่นข้างมุม"
+
+# AI Translated
+msgid "Tighten the belts first. Then print the vibration test, if your printer can correct vibrations."
+msgstr "ปรับสายพานให้ตึงก่อน แล้วพิมพ์การทดสอบการสั่น หากเครื่องพิมพ์ชดเชยการสั่นได้"
+
+# AI Translated
+msgid "Bottom edge that sticks out"
+msgstr "ขอบล่างยื่นออกมา"
+
+# AI Translated
+msgid "Raise the elephant foot compensation in the print settings, 0.05 mm at a time."
+msgstr "เพิ่มการชดเชยฐานบานในการตั้งค่าการพิมพ์ ครั้งละ 0.05 มม."
+
+# AI Translated
+msgid "What do you see on your print? Do one test at a time, from top to bottom."
+msgstr "คุณเห็นอะไรบนชิ้นงาน? ทดสอบทีละอย่าง จากบนลงล่าง"
+
+# AI Translated
+msgid "Start the test"
+msgstr "เริ่มการทดสอบ"
 
 # AI Translated
 msgid "Move the tools"

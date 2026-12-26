@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 19:19+0100\n"
+"POT-Creation-Date: 2026-12-26 22:02+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: Guislain Cyril, Thomas Lété\n"
@@ -9004,8 +9004,9 @@ msgstr "Mise en forme du signal"
 msgid "VFA"
 msgstr "VFA"
 
-msgid "Calibration Guide"
-msgstr "Guide de calibration"
+# AI Translated
+msgid "Improve my prints"
+msgstr "Améliorer mes impressions"
 
 msgid "&Open G-code"
 msgstr "&Ouvrir G-code"
@@ -9111,6 +9112,15 @@ msgid "%1% setting came from another slicer: it was attached to the closest APsl
 msgid_plural "%1% settings came from another slicer: they were attached to the closest APslicer preset for your printer, all their values are kept."
 msgstr[0] "%1% réglage venait d'un autre slicer : il a été rattaché au réglage APslicer le plus proche pour ton imprimante, toutes ses valeurs sont gardées."
 msgstr[1] "%1% réglages venaient d'un autre slicer : ils ont été rattachés au réglage APslicer le plus proche pour ton imprimante, toutes leurs valeurs sont gardées."
+
+# AI Translated
+#, boost-format
+msgid ""
+"For your safety, commands that run a program on your computer were removed from these settings:\n"
+"%1%Add them again in the print settings only if you wrote them yourself."
+msgstr ""
+"Pour votre sécurité, des commandes qui lancent un programme sur l'ordinateur ont été retirées de ces réglages :\n"
+"%1%Remettez-les dans les réglages d'impression seulement si vous les avez écrites vous-même."
 
 msgid "Import result"
 msgstr "Importer le résultat"
@@ -14533,6 +14543,15 @@ msgstr "Ce projet contient un modèle créé dans l’onglet Conception et aucun
 # AI Translated
 msgid "The invalid area has been removed, so please define it again using a valid polygon."
 msgstr "La zone invalide a été supprimée : définissez-la à nouveau avec un polygone valide."
+
+# AI Translated
+#, boost-format
+msgid ""
+"Current size: %1%\n"
+"Reduced size: %2% (%3%%%)"
+msgstr ""
+"Taille actuelle : %1%\n"
+"Taille réduite : %2% (%3%%%)"
 
 msgid "Your object appears to be too large, do you want to scale it down to fit the print bed automatically?"
 msgstr "Votre objet semble trop grand. Voulez-vous le réduire pour l'adapter automatiquement au plateau d'impression ?"
@@ -30064,6 +30083,15 @@ msgstr "L’hôte a répondu mais ne semble pas être Moonraker (result.klippy_s
 msgid "Could not parse Moonraker server response: %s"
 msgstr "Impossible d’analyser la réponse du serveur Moonraker : %s"
 
+# AI Translated
+#, boost-format
+msgid ""
+"The printer does not know the command %1%, used by the start G-code. The print was not started, because the printer would skip heating and homing.\n"
+"Add this macro to the printer, or replace the start G-code in the printer settings."
+msgstr ""
+"L'imprimante ne connaît pas la commande %1%, utilisée par le G-code de départ. L'impression n'a pas été lancée, car l'imprimante sauterait la chauffe et la prise d'origine.\n"
+"Ajoutez cette macro à l'imprimante, ou remplacez le G-code de départ dans les réglages de l'imprimante."
+
 msgid "Connection to OctoPrint is working correctly."
 msgstr "La connexion à OctoPrint fonctionne correctement."
 
@@ -43390,6 +43418,10 @@ msgid "Plate toolbar"
 msgstr "Barre d'outils du plateau"
 
 # AI Translated
+msgid "Plate toolbar position"
+msgstr "Position de la barre d'outils du plateau"
+
+# AI Translated
 msgid "Icons next to the plate"
 msgstr "Icônes à côté de la plaque"
 
@@ -43400,6 +43432,62 @@ msgstr "Masqué"
 # AI Translated
 msgid "Applying the changes"
 msgstr "Application des changements"
+
+# AI Translated
+msgid "Weak part, or melted details"
+msgstr "Pièce fragile ou détails fondus"
+
+# AI Translated
+msgid "Print the temperature tower. Keep the cleanest floor that you cannot break by hand."
+msgstr "Imprimez la tour de température. Gardez l'étage le plus propre que vous n'arrivez pas à casser à la main."
+
+# AI Translated
+msgid "Gaps between the lines, or a rough top"
+msgstr "Trous entre les lignes, ou dessus rugueux"
+
+# AI Translated
+msgid "Print the flow test. Keep the smoothest square."
+msgstr "Imprimez le test de débit. Gardez le carré le plus lisse."
+
+# AI Translated
+msgid "Swollen or rounded corners"
+msgstr "Coins gonflés ou arrondis"
+
+# AI Translated
+msgid "Print the Pressure advance test. Keep the value that gives the sharpest corners."
+msgstr "Imprimez le test de Pressure Advance. Gardez la valeur qui donne les coins les plus nets."
+
+# AI Translated
+msgid "Thin strings between two parts"
+msgstr "Fils fins entre deux pièces"
+
+# AI Translated
+msgid "Dry the filament first. If strings remain, print the retraction test and keep the shortest length without strings."
+msgstr "Séchez d'abord le filament. S'il reste des fils, imprimez le test de rétraction et gardez la plus petite longueur sans fils."
+
+# AI Translated
+msgid "Waves next to the corners"
+msgstr "Vagues à côté des coins"
+
+# AI Translated
+msgid "Tighten the belts first. Then print the vibration test, if your printer can correct vibrations."
+msgstr "Tendez d'abord les courroies. Imprimez ensuite le test de vibrations, si votre imprimante sait les corriger."
+
+# AI Translated
+msgid "Bottom edge that sticks out"
+msgstr "Bord du bas qui dépasse"
+
+# AI Translated
+msgid "Raise the elephant foot compensation in the print settings, 0.05 mm at a time."
+msgstr "Augmentez la compensation de patte d'éléphant dans les réglages d'impression, 0,05 mm à la fois."
+
+# AI Translated
+msgid "What do you see on your print? Do one test at a time, from top to bottom."
+msgstr "Que voyez-vous sur votre pièce ? Faites un seul test à la fois, de haut en bas."
+
+# AI Translated
+msgid "Start the test"
+msgstr "Lancer le test"
 
 # AI Translated
 msgid "Move the tools"
@@ -43820,3 +43908,63 @@ msgstr "Plus d'options"
 # AI Translated
 msgid "Add or remove printers"
 msgstr "Ajouter ou enlever des imprimantes"
+
+# AI Translated
+#~ msgid "Plate colour (#RRGGBB)"
+#~ msgstr "Couleur du plateau (#RRGGBB)"
+
+# AI Translated
+#~ msgid "Main colour (#RRGGBB)"
+#~ msgstr "Couleur principale (#RRGGBB)"
+
+# AI Translated
+#~ msgid "Text colour (#RRGGBB)"
+#~ msgstr "Couleur du texte (#RRGGBB)"
+
+# AI Translated
+#~ msgid "Background colour (#RRGGBB)"
+#~ msgstr "Couleur du fond (#RRGGBB)"
+
+# AI Translated
+#~ msgid "Nozzle diameter: %1% mm"
+#~ msgstr "Diamètre de buse : %1% mm"
+
+# AI Translated
+#~ msgid "Is your printer modified (other extruder, Klipper firmware, levelling probe, other nozzle…)?"
+#~ msgstr "Ton imprimante est-elle modifiée (autre extrudeur, firmware Klipper, palpeur de nivellement, autre buse…) ?"
+
+# AI Translated
+#~ msgid "Extruder:"
+#~ msgstr "Extrudeur :"
+
+# AI Translated
+#~ msgid "Firmware:"
+#~ msgstr "Firmware :"
+
+# AI Translated
+#~ msgid "Automatic bed levelling probe (BLTouch, CR Touch…):"
+#~ msgstr "Palpeur de nivellement automatique (BLTouch, CR Touch…) :"
+
+# AI Translated
+#~ msgid "Nozzle diameter:"
+#~ msgstr "Diamètre de la buse :"
+
+# AI Translated
+#~ msgid "Second address (cable or Wi-Fi)"
+#~ msgstr "Deuxième adresse (câble ou Wi-Fi)"
+
+# AI Translated
+#~ msgid "Optional. Another address of the same printer, for example its cable (RJ45) address when the first one is Wi-Fi. If the first address does not answer, APslicer uses this one."
+#~ msgstr "Facultatif. Une autre adresse de la même imprimante, par exemple son adresse câble (RJ45) si la première est en Wi-Fi. Si la première adresse ne répond pas, APslicer utilise celle-ci."
+
+# AI Translated
+#~ msgid "Iso"
+#~ msgstr "Iso"
+
+# AI Translated
+#~ msgid "More options"
+#~ msgstr "Plus d'options"
+
+# AI Translated
+#~ msgid "Add or remove printers"
+#~ msgstr "Ajouter ou enlever des imprimantes"

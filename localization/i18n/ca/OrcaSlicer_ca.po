@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 19:19+0100\n"
+"POT-Creation-Date: 2026-12-26 22:02+0100\n"
 "PO-Revision-Date: 2025-03-15 10:55+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -9221,8 +9221,8 @@ msgid "VFA"
 msgstr "VFA"
 
 # AI Translated
-msgid "Calibration Guide"
-msgstr "Guia de calibratge"
+msgid "Improve my prints"
+msgstr "Millora les meves impressions"
 
 msgid "&Open G-code"
 msgstr "&Obrir G-code"
@@ -9328,6 +9328,15 @@ msgid "%1% setting came from another slicer: it was attached to the closest APsl
 msgid_plural "%1% settings came from another slicer: they were attached to the closest APslicer preset for your printer, all their values are kept."
 msgstr[0] "%1% paràmetre provenia d'un altre laminador: s'ha associat al perfil d'APslicer més proper per a la vostra impressora i se'n conserven tots els valors."
 msgstr[1] "%1% paràmetres provenien d'un altre laminador: s'han associat al perfil d'APslicer més proper per a la vostra impressora i se'n conserven tots els valors."
+
+# AI Translated
+#, boost-format
+msgid ""
+"For your safety, commands that run a program on your computer were removed from these settings:\n"
+"%1%Add them again in the print settings only if you wrote them yourself."
+msgstr ""
+"Per seguretat, s'han eliminat d'aquests ajustos les ordres que executen un programa a l'ordinador:\n"
+"%1%Torneu-les a afegir als ajustos d'impressió només si les heu escrit vosaltres."
 
 msgid "Import result"
 msgstr "Resultat de la importació"
@@ -14866,6 +14875,15 @@ msgstr "Aquest projecte conté un model creat a la pestanya Disseny i cap altra 
 # AI Translated
 msgid "The invalid area has been removed, so please define it again using a valid polygon."
 msgstr "S'ha eliminat l'àrea no vàlida; torneu-la a definir amb un polígon vàlid."
+
+# AI Translated
+#, boost-format
+msgid ""
+"Current size: %1%\n"
+"Reduced size: %2% (%3%%%)"
+msgstr ""
+"Mida actual: %1%\n"
+"Mida reduïda: %2% (%3%%%)"
 
 msgid "Your object appears to be too large, do you want to scale it down to fit the print bed automatically?"
 msgstr "El teu objecte sembla ser massa gran, Vols reduir-lo per adaptar-lo automàticament al llit?"
@@ -30761,6 +30779,15 @@ msgstr "L'amfitrió ha respost, però no sembla Moonraker (falta result.klippy_s
 msgid "Could not parse Moonraker server response: %s"
 msgstr "No s'ha pogut analitzar la resposta del servidor Moonraker: %s"
 
+# AI Translated
+#, boost-format
+msgid ""
+"The printer does not know the command %1%, used by the start G-code. The print was not started, because the printer would skip heating and homing.\n"
+"Add this macro to the printer, or replace the start G-code in the printer settings."
+msgstr ""
+"La impressora no coneix l'ordre %1%, que fa servir el G-code inicial. La impressió no s'ha iniciat perquè la impressora se saltaria l'escalfament i el retorn a l'origen.\n"
+"Afegiu aquesta macro a la impressora o substituïu el G-code inicial als ajustos de la impressora."
+
 msgid "Connection to OctoPrint is working correctly."
 msgstr "La connexió amb OctoPrint funciona correctament."
 
@@ -44482,6 +44509,10 @@ msgid "Plate toolbar"
 msgstr "Barra d'eines de la placa"
 
 # AI Translated
+msgid "Plate toolbar position"
+msgstr "Posició de la barra d'eines de la placa"
+
+# AI Translated
 msgid "Icons next to the plate"
 msgstr "Icones al costat de la placa"
 
@@ -44492,6 +44523,62 @@ msgstr "Amagat"
 # AI Translated
 msgid "Applying the changes"
 msgstr "S'estan aplicant els canvis"
+
+# AI Translated
+msgid "Weak part, or melted details"
+msgstr "Peça fràgil o detalls fosos"
+
+# AI Translated
+msgid "Print the temperature tower. Keep the cleanest floor that you cannot break by hand."
+msgstr "Imprimiu la torre de temperatura. Quedeu-vos amb el pis més net que no pugueu trencar amb la mà."
+
+# AI Translated
+msgid "Gaps between the lines, or a rough top"
+msgstr "Forats entre les línies o part superior rugosa"
+
+# AI Translated
+msgid "Print the flow test. Keep the smoothest square."
+msgstr "Imprimiu la prova de flux. Quedeu-vos amb el quadrat més llis."
+
+# AI Translated
+msgid "Swollen or rounded corners"
+msgstr "Cantonades inflades o arrodonides"
+
+# AI Translated
+msgid "Print the Pressure advance test. Keep the value that gives the sharpest corners."
+msgstr "Imprimiu la prova de Pressure advance. Quedeu-vos amb el valor que dona les cantonades més nítides."
+
+# AI Translated
+msgid "Thin strings between two parts"
+msgstr "Fils prims entre dues peces"
+
+# AI Translated
+msgid "Dry the filament first. If strings remain, print the retraction test and keep the shortest length without strings."
+msgstr "Assequeu primer el filament. Si queden fils, imprimiu la prova de retracció i quedeu-vos amb la longitud més curta sense fils."
+
+# AI Translated
+msgid "Waves next to the corners"
+msgstr "Ones al costat de les cantonades"
+
+# AI Translated
+msgid "Tighten the belts first. Then print the vibration test, if your printer can correct vibrations."
+msgstr "Tenseu primer les corretges. Després imprimiu la prova de vibració, si la impressora les pot corregir."
+
+# AI Translated
+msgid "Bottom edge that sticks out"
+msgstr "Vora inferior que sobresurt"
+
+# AI Translated
+msgid "Raise the elephant foot compensation in the print settings, 0.05 mm at a time."
+msgstr "Augmenteu la compensació de peu d'elefant als ajustos d'impressió, 0,05 mm cada vegada."
+
+# AI Translated
+msgid "What do you see on your print? Do one test at a time, from top to bottom."
+msgstr "Què veieu a la vostra peça? Feu una sola prova cada vegada, de dalt a baix."
+
+# AI Translated
+msgid "Start the test"
+msgstr "Inicia la prova"
 
 # AI Translated
 msgid "Move the tools"

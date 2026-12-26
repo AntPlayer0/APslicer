@@ -1,4 +1,5 @@
 #include "Moonraker.hpp"
+#include "APslicerMacros.hpp"
 
 #include <exception>
 #include <sstream>
@@ -227,6 +228,24 @@ bool Moonraker::upload(PrintHostUpload upload_data, ProgressFn progress_fn, Erro
     if (!test(test_msg)) {
         error_fn(std::move(test_msg));
         return false;
+    }
+
+    // APslicer : ne pas lancer une impression dont la macro de départ manque dans l'imprimante
+    if (upload_data.post_action == PrintHostPostUploadAction::StartPrint) {
+        const std::string macro = apsmacros::macro_absente(upload_data.source_path.string(), [this](const std::string& chemin, std::string& reponse) {
+            bool ok   = false;
+            auto http = Http::get(make_url(chemin));
+            set_auth(http);
+            http.timeout_connect(3).timeout_max(5)
+                .on_complete([&](std::string body, unsigned) { reponse = std::move(body); ok = true; })
+                .on_error([&](std::string, std::string, unsigned) {})
+                .perform_sync();
+            return ok;
+        });
+        if (!macro.empty()) {
+            error_fn(GUI::format_wxstr(_L("The printer does not know the command %1%, used by the start G-code. The print was not started, because the printer would skip heating and homing.\nAdd this macro to the printer, or replace the start G-code in the printer settings."), macro));
+            return false;
+        }
     }
 
     const char *name = get_name();

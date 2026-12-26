@@ -2965,6 +2965,53 @@ void PartPlateList::aps_ranger_icones()
     patch('src/slic3r/GUI/ParamsPanel.cpp', [
         (re.compile(r'\A(?![\s\S]*panneau\ étroit,\ le\ dessin)([\s\S]*?)' + re.escape('        m_mode_sizer->SetMinSize(-1, FromDIP(30));\n        m_top_panel->SetSizer(m_mode_sizer);\n')),
          lambda m: m.group(1) + '        m_mode_sizer->SetMinSize(-1, FromDIP(30));\n        m_top_panel->SetSizer(m_mode_sizer);\n        m_top_panel->Bind(wxEVT_SIZE, [this](wxSizeEvent& e) { // APslicer : panneau étroit, le dessin laisse sa place aux boutons\n            e.Skip();\n            if (m_mode_sizer == nullptr || m_process_icon == nullptr) return;\n            const int  image = m_process_icon->GetBestSize().GetWidth() + FromDIP(SidebarProps::TitlebarMargin());\n            const bool place = m_mode_sizer->CalcMin().GetWidth() + (m_process_icon->IsShown() ? 0 : image) <= e.GetSize().GetWidth();\n            if (place != m_process_icon->IsShown()) { m_process_icon->Show(place); m_mode_sizer->Layout(); }\n        });\n')])
+    # Version 3.4.3 : guide de calibration, commandes cachées dans un réglage importé, taille proposée
+    patch('src/slic3r/GUI/MainFrame.cpp', [
+        ('{ wxLaunchDefaultBrowser("https://www.orcaslicer.com/wiki/calibration_guide", wxBROWSER_NEW_WINDOW); }',
+         '{ aps_guide(wxGetApp().mainframe); }')])
+    patch('src/slic3r/GUI/MainFrame.cpp', [
+        ('_L("Calibration Guide"), _L("Calibration Guide")',
+         '_L("Improve my prints") + dots, _L("Improve my prints")')])
+    patch('src/slic3r/GUI/MainFrame.cpp', [
+        (re.compile(r'\A(?![\s\S]*APslicerGuide)([\s\S]*?)' + re.escape('#include "slic3r/plugin/host/PluginPages.hpp"\n')),
+         lambda m: m.group(1) + '#include "slic3r/plugin/host/PluginPages.hpp"\n#include "APslicerGuide.hpp"\n')])
+    patch('src/slic3r/GUI/MainFrame.cpp', [
+        (re.compile(r'\A(?![\s\S]*aps_commandes_retirees\.clear)([\s\S]*?)' + re.escape('    cfiles = import_configs(cfiles, [this](std::string const & name) {\n')),
+         lambda m: m.group(1) + '    wxGetApp().preset_bundle->aps_commandes_retirees.clear();\n    cfiles = import_configs(cfiles, [this](std::string const & name) {\n')])
+    patch('src/slic3r/GUI/MainFrame.cpp', [
+        (re.compile(r'\A(?![\s\S]*retirees\.empty\(\))([\s\S]*?)' + re.escape('    MessageDialog dlg2(this,msg ,\n')),
+         lambda m: m.group(1) + '    if (const auto& retirees = wxGetApp().preset_bundle->aps_commandes_retirees; !retirees.empty()) { // APslicer\n        std::string liste;\n        for (const std::string& c : retirees) liste += c.substr(0, 300) + "\\n";\n        msg += "\\n\\n" + format_wxstr(_L("For your safety, commands that run a program on your computer were removed from these settings:\\n%1%Add them again in the print settings only if you wrote them yourself."), from_u8(liste));\n    }\n    MessageDialog dlg2(this,msg ,\n')])
+    patch('src/libslic3r/PresetBundle.cpp', [
+        ('        if (!version) return false;\n\n        std::string type_subdir;',
+         '        if (!version) return false;\n\n        // APslicer : un réglage reçu de quelqu\'un ne doit pas pouvoir lancer un programme (script de post-traitement)\n        if (auto *scripts = config.option<ConfigOptionStrings>("post_process")) {\n            for (const std::string &commande : scripts->values)\n                if (!commande.empty()) aps_commandes_retirees.push_back(commande);\n            scripts->values.clear();\n        }\n\n        std::string type_subdir;')])
+    patch('src/libslic3r/PresetBundle.cpp', [
+        (re.compile(r'\A(?![\s\S]*if\ \(is_zip_bomb\(\&zip_archive\)\))([\s\S]*?)' + re.escape('                BOOST_LOG_TRIVIAL(info) << __FUNCTION__ << " Success to initialize reader ZIP archive";\n            }\n')),
+         lambda m: m.group(1) + '                BOOST_LOG_TRIVIAL(info) << __FUNCTION__ << " Success to initialize reader ZIP archive";\n            }\n            if (is_zip_bomb(&zip_archive)) { // APslicer : archive piégée\n                BOOST_LOG_TRIVIAL(error) << __FUNCTION__ << " Refusing an archive that expands abnormally: " << file;\n                mz_zip_reader_end(&zip_archive);\n                std::fclose(zipFile);\n                fs::remove_all(temp_folder, ec);\n                continue;\n            }\n')])
+    patch('src/libslic3r/PresetBundle.cpp', [
+        (re.compile(r'\A(?![\s\S]*miniz_extension)([\s\S]*?)' + re.escape('#include <miniz/miniz.h>\n')),
+         lambda m: m.group(1) + '#include <miniz/miniz.h>\n#include "miniz_extension.hpp"\n')])
+    patch('src/libslic3r/PresetBundle.hpp', [
+        (re.compile(r'\A(?![\s\S]*aps_commandes_retirees)([\s\S]*?)' + re.escape('    bool import_json_presets(')),
+         lambda m: m.group(1) + '    std::vector<std::string> aps_commandes_retirees; // APslicer : commandes enlevées au dernier import, pour prévenir la personne\n\n    bool import_json_presets(')])
+    patch('src/slic3r/GUI/Plater.cpp', [
+        ('MessageDialog dlg(q, _L("Your object appears to be too large, do you want to scale it down to fit the print bed automatically?"), _L("Object too large"),',
+         'MessageDialog dlg(q, _L("Your object appears to be too large, do you want to scale it down to fit the print bed automatically?") + "\\n\\n" + aps_tailles(size, max_ratio), _L("Object too large"),')])
+    patch('src/slic3r/GUI/Plater.cpp', [
+        (re.compile(r'\A(?![\s\S]*aps_tailles\ =\ )([\s\S]*?)' + re.escape('        //BBS: when the object is too large, let the user choose whether to scale it down\n')),
+         lambda m: m.group(1) + '        // APslicer : taille d\'origine et taille proposée, pour choisir en connaissance de cause\n        const auto aps_tailles = [](const Vec3d& taille, double rapport) {\n            const auto mm = [](const Vec3d& t) { return wxString::Format("%.1f x %.1f x %.1f mm", t.x(), t.y(), t.z()); };\n            return format_wxstr(_L("Current size: %1%\\nReduced size: %2% (%3%%%)"), mm(taille), mm(Vec3d(taille / rapport)), wxString::Format("%.1f", 100. / rapport));\n        };\n        //BBS: when the object is too large, let the user choose whether to scale it down\n')])
+    # Version 3.4.3 : macro de départ absente = impression Klipper pas lancée
+    patch('src/slic3r/Utils/Moonraker.cpp', [
+        (re.compile(r'\A(?![\s\S]*apsmacros::macro_absente)([\s\S]*?)' + re.escape('    const char *name = get_name();\n    const auto upload_filename = upload_data.upload_path.filename();\n')),
+         lambda m: m.group(1) + '    // APslicer : ne pas lancer une impression dont la macro de départ manque dans l\'imprimante\n    if (upload_data.post_action == PrintHostPostUploadAction::StartPrint) {\n        const std::string macro = apsmacros::macro_absente(upload_data.source_path.string(), [this](const std::string& chemin, std::string& reponse) {\n            bool ok   = false;\n            auto http = Http::get(make_url(chemin));\n            set_auth(http);\n            http.timeout_connect(3).timeout_max(5)\n                .on_complete([&](std::string body, unsigned) { reponse = std::move(body); ok = true; })\n                .on_error([&](std::string, std::string, unsigned) {})\n                .perform_sync();\n            return ok;\n        });\n        if (!macro.empty()) {\n            error_fn(GUI::format_wxstr(_L("The printer does not know the command %1%, used by the start G-code. The print was not started, because the printer would skip heating and homing.\\nAdd this macro to the printer, or replace the start G-code in the printer settings."), macro));\n            return false;\n        }\n    }\n\n    const char *name = get_name();\n    const auto upload_filename = upload_data.upload_path.filename();\n')])
+    patch('src/slic3r/Utils/OctoPrint.cpp', [
+        (re.compile(r'\A(?![\s\S]*apsmacros::macro_absente)([\s\S]*?)' + re.escape('bool OctoPrint::upload(PrintHostUpload upload_data, ProgressFn prorgess_fn, ErrorFn error_fn, InfoFn info_fn) const\n{\n')),
+         lambda m: m.group(1) + 'bool OctoPrint::upload(PrintHostUpload upload_data, ProgressFn prorgess_fn, ErrorFn error_fn, InfoFn info_fn) const\n{\n    // APslicer : ne pas lancer une impression dont la macro de départ manque dans l\'imprimante\n    if (upload_data.post_action == PrintHostPostUploadAction::StartPrint) {\n        const std::string macro = apsmacros::macro_absente(upload_data.source_path.string(), [this](const std::string& chemin, std::string& reponse) {\n            bool ok   = false;\n            auto http = Http::get(make_url(chemin));\n            set_auth(http);\n            http.timeout_connect(3).timeout_max(5)\n                .on_complete([&](std::string body, unsigned) { reponse = std::move(body); ok = true; })\n                .on_error([&](std::string, std::string, unsigned) {})\n                .perform_sync();\n            return ok;\n        });\n        if (!macro.empty()) {\n            error_fn(GUI::format_wxstr(_L("The printer does not know the command %1%, used by the start G-code. The print was not started, because the printer would skip heating and homing.\\nAdd this macro to the printer, or replace the start G-code in the printer settings."), macro));\n            return false;\n        }\n    }\n\n')])
+    patch('src/slic3r/Utils/Moonraker.cpp', [
+        (re.compile(r'\A(?![\s\S]*APslicerMacros)([\s\S]*?)' + re.escape('#include "Moonraker.hpp"\n')),
+         lambda m: m.group(1) + '#include "Moonraker.hpp"\n#include "APslicerMacros.hpp"\n')])
+    patch('src/slic3r/Utils/OctoPrint.cpp', [
+        (re.compile(r'\A(?![\s\S]*APslicerMacros)([\s\S]*?)' + re.escape('#include "OctoPrint.hpp"\n')),
+         lambda m: m.group(1) + '#include "OctoPrint.hpp"\n#include "APslicerMacros.hpp"\n')])
     # Version 3.4.3 : outils du plateau en colonne (APslicerColonne.cpp)
     patch('src/slic3r/GUI/GLCanvas3D.hpp', [
         (re.compile(r'\A(?![\s\S]*aps_colonne_outils)([\s\S]*?)' + re.escape('    void     aps_fleches_barre();\n')),

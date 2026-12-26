@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 19:19+0100\n"
+"POT-Creation-Date: 2026-12-26 22:02+0100\n"
 "PO-Revision-Date: 2026-07-02 14:13+0300\n"
 "Last-Translator: Gintaras Kučinskas <sharanchius@gmail.com>\n"
 "Language-Team: \n"
@@ -9173,8 +9173,9 @@ msgstr "Įvesties formavimas"
 msgid "VFA"
 msgstr "VFA (smulkūs vertikalūs artefaktai)"
 
-msgid "Calibration Guide"
-msgstr "Kalibravimo vadovas"
+# AI Translated
+msgid "Improve my prints"
+msgstr "Pagerinti mano spaudinius"
 
 # AI Translated
 msgid "&Open G-code"
@@ -9285,6 +9286,15 @@ msgid_plural "%1% settings came from another slicer: they were attached to the c
 msgstr[0] "%1% nustatymas gautas iš kitos pjaustyklės: jis priskirtas artimiausiam jūsų spausdintuvo APslicer profiliui, visos jo reikšmės išsaugotos."
 msgstr[1] "%1% nustatymai gauti iš kitos pjaustyklės: jie priskirti artimiausiam jūsų spausdintuvo APslicer profiliui, visos jų reikšmės išsaugotos."
 msgstr[2] "%1% nustatymų gauta iš kitos pjaustyklės: jie priskirti artimiausiam jūsų spausdintuvo APslicer profiliui, visos jų reikšmės išsaugotos."
+
+# AI Translated
+#, boost-format
+msgid ""
+"For your safety, commands that run a program on your computer were removed from these settings:\n"
+"%1%Add them again in the print settings only if you wrote them yourself."
+msgstr ""
+"Jūsų saugumui iš šių nustatymų pašalintos komandos, paleidžiančios programą kompiuteryje:\n"
+"%1%Vėl pridėkite jas spausdinimo nustatymuose tik tuo atveju, jei parašėte jas patys."
 
 msgid "Import result"
 msgstr "Importavimo rezultatas"
@@ -14780,6 +14790,15 @@ msgstr "Šiame projekte yra skirtuke „Projektavimas“ sukurtas modelis ir jok
 # AI Translated
 msgid "The invalid area has been removed, so please define it again using a valid polygon."
 msgstr "Netinkama sritis pašalinta, todėl apibrėžkite ją iš naujo tinkamu daugiakampiu."
+
+# AI Translated
+#, boost-format
+msgid ""
+"Current size: %1%\n"
+"Reduced size: %2% (%3%%%)"
+msgstr ""
+"Dabartinis dydis: %1%\n"
+"Sumažintas dydis: %2% (%3%%%)"
 
 msgid "Your object appears to be too large, do you want to scale it down to fit the print bed automatically?"
 msgstr "Jūsų objektas per didelis. Ar norite jį automatiškai sumažinti, kad tilptų ant spausdinimo pagrindo?"
@@ -30460,6 +30479,15 @@ msgstr "Pagrindinis kompiuteris atsakė, tačiau tai neatrodo kaip „Moonraker�
 msgid "Could not parse Moonraker server response: %s"
 msgstr "Nepavyko apdoroti Moonraker serverio atsakymo: %s"
 
+# AI Translated
+#, boost-format
+msgid ""
+"The printer does not know the command %1%, used by the start G-code. The print was not started, because the printer would skip heating and homing.\n"
+"Add this macro to the printer, or replace the start G-code in the printer settings."
+msgstr ""
+"Spausdintuvas nežino komandos %1%, kurią naudoja pradžios G-code. Spausdinimas nepradėtas, nes spausdintuvas praleistų kaitinimą ir grįžimą į pradinę padėtį.\n"
+"Pridėkite šią makrokomandą spausdintuve arba pakeiskite pradžios G-code spausdintuvo nustatymuose."
+
 msgid "Connection to OctoPrint is working correctly."
 msgstr "Prisijungimas prie OctoPrint veikia tinkamai."
 
@@ -44235,6 +44263,10 @@ msgid "Plate toolbar"
 msgstr "Plokštės įrankių juosta"
 
 # AI Translated
+msgid "Plate toolbar position"
+msgstr "Plokštės įrankių juostos padėtis"
+
+# AI Translated
 msgid "Icons next to the plate"
 msgstr "Piktogramos šalia plokštės"
 
@@ -44245,6 +44277,62 @@ msgstr "Paslėpta"
 # AI Translated
 msgid "Applying the changes"
 msgstr "Taikomi pakeitimai"
+
+# AI Translated
+msgid "Weak part, or melted details"
+msgstr "Trapi detalė arba išsilydžiusios smulkmenos"
+
+# AI Translated
+msgid "Print the temperature tower. Keep the cleanest floor that you cannot break by hand."
+msgstr "Išspausdinkite temperatūros bokštą. Pasirinkite švariausią aukštą, kurio negalite sulaužyti ranka."
+
+# AI Translated
+msgid "Gaps between the lines, or a rough top"
+msgstr "Tarpai tarp linijų arba šiurkštus viršus"
+
+# AI Translated
+msgid "Print the flow test. Keep the smoothest square."
+msgstr "Išspausdinkite srauto testą. Pasirinkite lygiausią kvadratą."
+
+# AI Translated
+msgid "Swollen or rounded corners"
+msgstr "Išsipūtę arba suapvalėję kampai"
+
+# AI Translated
+msgid "Print the Pressure advance test. Keep the value that gives the sharpest corners."
+msgstr "Išspausdinkite „Pressure advance“ testą. Pasirinkite vertę, kuri duoda ryškiausius kampus."
+
+# AI Translated
+msgid "Thin strings between two parts"
+msgstr "Ploni siūlai tarp dviejų detalių"
+
+# AI Translated
+msgid "Dry the filament first. If strings remain, print the retraction test and keep the shortest length without strings."
+msgstr "Pirmiausia išdžiovinkite giją. Jei siūlų lieka, išspausdinkite įtraukimo testą ir pasirinkite trumpiausią ilgį be siūlų."
+
+# AI Translated
+msgid "Waves next to the corners"
+msgstr "Bangos šalia kampų"
+
+# AI Translated
+msgid "Tighten the belts first. Then print the vibration test, if your printer can correct vibrations."
+msgstr "Pirmiausia įtempkite diržus. Tada išspausdinkite vibracijos testą, jei spausdintuvas gali jas koreguoti."
+
+# AI Translated
+msgid "Bottom edge that sticks out"
+msgstr "Išsikišęs apatinis kraštas"
+
+# AI Translated
+msgid "Raise the elephant foot compensation in the print settings, 0.05 mm at a time."
+msgstr "Spausdinimo nustatymuose didinkite dramblio pėdos kompensavimą po 0,05 mm."
+
+# AI Translated
+msgid "What do you see on your print? Do one test at a time, from top to bottom."
+msgstr "Ką matote ant savo spaudinio? Atlikite po vieną testą, iš viršaus į apačią."
+
+# AI Translated
+msgid "Start the test"
+msgstr "Pradėti testą"
 
 # AI Translated
 msgid "Move the tools"

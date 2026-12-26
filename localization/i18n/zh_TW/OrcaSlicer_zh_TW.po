@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 19:19+0100\n"
+"POT-Creation-Date: 2026-12-26 22:02+0100\n"
 "PO-Revision-Date: 2025-11-28 13:48-0600\n"
 "Last-Translator: tntchn <15895303+tntchn@users.noreply.github.com>\n"
 "Language-Team: \n"
@@ -9464,8 +9464,9 @@ msgstr "輸入整形"
 msgid "VFA"
 msgstr "VFA"
 
-msgid "Calibration Guide"
-msgstr "校正指南"
+# AI Translated
+msgid "Improve my prints"
+msgstr "改善我的列印效果"
 
 msgid "&Open G-code"
 msgstr "開啟 G-code"
@@ -9575,6 +9576,15 @@ msgstr ""
 msgid "%1% setting came from another slicer: it was attached to the closest APslicer preset for your printer, all its values are kept."
 msgid_plural "%1% settings came from another slicer: they were attached to the closest APslicer preset for your printer, all their values are kept."
 msgstr[0] "%1% 項設定來自其他切片軟體：它們已關聯到與您的列印裝置最接近的 APslicer 預設，所有值均已保留。"
+
+# AI Translated
+#, boost-format
+msgid ""
+"For your safety, commands that run a program on your computer were removed from these settings:\n"
+"%1%Add them again in the print settings only if you wrote them yourself."
+msgstr ""
+"為了您的安全，已從這些設定中移除會在電腦上執行程式的指令：\n"
+"%1%只有當這些指令是您自己撰寫的，才在列印設定中重新加入。"
 
 msgid "Import result"
 msgstr "匯入結果"
@@ -15165,6 +15175,15 @@ msgstr "此專案包含一個在「設計」分頁中建立的模型，且沒有
 # AI Translated
 msgid "The invalid area has been removed, so please define it again using a valid polygon."
 msgstr "無效區域已被移除，請使用有效的多邊形重新定義。"
+
+# AI Translated
+#, boost-format
+msgid ""
+"Current size: %1%\n"
+"Reduced size: %2% (%3%%%)"
+msgstr ""
+"目前尺寸：%1%\n"
+"縮小後的尺寸：%2%（%3%%%）"
 
 # AI Translated
 msgid "Your object appears to be too large, do you want to scale it down to fit the print bed automatically?"
@@ -31827,6 +31846,15 @@ msgstr "主機有回應，但看起來不像 Moonraker（缺少 result.klippy_st
 msgid "Could not parse Moonraker server response: %s"
 msgstr "無法解析 Moonraker 伺服器回應：%s"
 
+# AI Translated
+#, boost-format
+msgid ""
+"The printer does not know the command %1%, used by the start G-code. The print was not started, because the printer would skip heating and homing.\n"
+"Add this macro to the printer, or replace the start G-code in the printer settings."
+msgstr ""
+"印表機不認識起始 G-code 使用的指令 %1%。由於印表機會跳過加熱和歸零，列印沒有開始。\n"
+"請將此巨集加入印表機，或在印表機設定中更換起始 G-code。"
+
 msgid "Connection to OctoPrint is working correctly."
 msgstr "與 OctoPrint 的連線工作正常。"
 
@@ -45453,6 +45481,10 @@ msgid "Plate toolbar"
 msgstr "列印板工具列"
 
 # AI Translated
+msgid "Plate toolbar position"
+msgstr "列印板工具列的位置"
+
+# AI Translated
 msgid "Icons next to the plate"
 msgstr "列印板旁的圖示"
 
@@ -45463,6 +45495,62 @@ msgstr "已隱藏"
 # AI Translated
 msgid "Applying the changes"
 msgstr "正在套用變更"
+
+# AI Translated
+msgid "Weak part, or melted details"
+msgstr "零件易斷，或細節熔化"
+
+# AI Translated
+msgid "Print the temperature tower. Keep the cleanest floor that you cannot break by hand."
+msgstr "列印溫度塔。選擇用手折不斷的最乾淨的一層。"
+
+# AI Translated
+msgid "Gaps between the lines, or a rough top"
+msgstr "線條之間有縫隙，或頂面粗糙"
+
+# AI Translated
+msgid "Print the flow test. Keep the smoothest square."
+msgstr "列印流量測試。選擇最光滑的方塊。"
+
+# AI Translated
+msgid "Swollen or rounded corners"
+msgstr "轉角鼓起或變圓"
+
+# AI Translated
+msgid "Print the Pressure advance test. Keep the value that gives the sharpest corners."
+msgstr "列印 Pressure advance 測試。選擇轉角最清晰的數值。"
+
+# AI Translated
+msgid "Thin strings between two parts"
+msgstr "兩個零件之間有細絲"
+
+# AI Translated
+msgid "Dry the filament first. If strings remain, print the retraction test and keep the shortest length without strings."
+msgstr "先烘乾線材。如果仍有細絲，列印回抽測試，選擇沒有細絲的最短長度。"
+
+# AI Translated
+msgid "Waves next to the corners"
+msgstr "轉角旁邊有波紋"
+
+# AI Translated
+msgid "Tighten the belts first. Then print the vibration test, if your printer can correct vibrations."
+msgstr "先拉緊皮帶。如果印表機支援振動補償，再列印振動測試。"
+
+# AI Translated
+msgid "Bottom edge that sticks out"
+msgstr "底邊凸出"
+
+# AI Translated
+msgid "Raise the elephant foot compensation in the print settings, 0.05 mm at a time."
+msgstr "在列印設定中加大象腳補償，每次 0.05 公釐。"
+
+# AI Translated
+msgid "What do you see on your print? Do one test at a time, from top to bottom."
+msgstr "您在列印件上看到了什麼？由上到下，一次只做一項測試。"
+
+# AI Translated
+msgid "Start the test"
+msgstr "開始測試"
 
 # AI Translated
 msgid "Move the tools"

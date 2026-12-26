@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 19:19+0100\n"
+"POT-Creation-Date: 2026-12-26 22:02+0100\n"
 "PO-Revision-Date: 2026-10-19 18:56+0200\n"
 "Last-Translator: Manu Goiogana <mgoiogana@gmail.com>\n"
 "Language-Team: \n"
@@ -8982,8 +8982,9 @@ msgstr "Sarrera-moldaketa"
 msgid "VFA"
 msgstr "VFA"
 
-msgid "Calibration Guide"
-msgstr "Kalibrazio-gida"
+# AI Translated
+msgid "Improve my prints"
+msgstr "Hobetu nire inprimaketak"
 
 msgid "&Open G-code"
 msgstr "Ireki G-codea"
@@ -9089,6 +9090,15 @@ msgid "%1% setting came from another slicer: it was attached to the closest APsl
 msgid_plural "%1% settings came from another slicer: they were attached to the closest APslicer preset for your printer, all their values are kept."
 msgstr[0] "Ezarpen %1% beste xerratzaile batetik zetorren: zure inprimagailurako APslicer aurrezarpen hurbilenari lotu zaio, eta haren balio guztiak mantendu dira."
 msgstr[1] "%1% ezarpen beste xerratzaile batetik zetozen: zure inprimagailurako APslicer aurrezarpen hurbilenari lotu zaizkio, eta haien balio guztiak mantendu dira."
+
+# AI Translated
+#, boost-format
+msgid ""
+"For your safety, commands that run a program on your computer were removed from these settings:\n"
+"%1%Add them again in the print settings only if you wrote them yourself."
+msgstr ""
+"Zure segurtasunerako, ordenagailuan programa bat abiarazten duten aginduak kendu dira ezarpen hauetatik:\n"
+"%1%Gehitu berriro inprimatze-ezarpenetan zuk zeuk idatzi badituzu bakarrik."
 
 msgid "Import result"
 msgstr "Inportatu emaitzak"
@@ -14555,6 +14565,15 @@ msgstr "Proiektu honek Diseinua fitxan sortutako modelo bat dauka, eta ez du bes
 # AI Translated
 msgid "The invalid area has been removed, so please define it again using a valid polygon."
 msgstr "Eremu baliogabea kendu egin da; beraz, definitu berriro poligono baliozko bat erabiliz."
+
+# AI Translated
+#, boost-format
+msgid ""
+"Current size: %1%\n"
+"Reduced size: %2% (%3%%%)"
+msgstr ""
+"Uneko tamaina: %1%\n"
+"Tamaina txikitua: %2% (%%%3%)"
 
 msgid "Your object appears to be too large, do you want to scale it down to fit the print bed automatically?"
 msgstr "Zure objektua handiegia dela dirudi; automatikoki txikitu nahi duzu inprimatze-ohean kabitzeko?"
@@ -30066,6 +30085,15 @@ msgstr "Ostalariak erantzun du, baina ez dirudi Moonraker denik (result.klippy_s
 msgid "Could not parse Moonraker server response: %s"
 msgstr "Ezin izan da Moonraker zerbitzariaren erantzuna analizatu: %s"
 
+# AI Translated
+#, boost-format
+msgid ""
+"The printer does not know the command %1%, used by the start G-code. The print was not started, because the printer would skip heating and homing.\n"
+"Add this macro to the printer, or replace the start G-code in the printer settings."
+msgstr ""
+"Inprimagailuak ez du ezagutzen %1% agindua, hasierako G-code-ak erabiltzen duena. Inprimaketa ez da hasi, inprimagailuak berotzea eta jatorrira itzultzea saltatuko lituzkeelako.\n"
+"Gehitu makro hau inprimagailuari, edo ordeztu hasierako G-code-a inprimagailuaren ezarpenetan."
+
 msgid "Connection to OctoPrint is working correctly."
 msgstr "OctoPrint-erako konexioak ondo funtzionatzen du."
 
@@ -43699,6 +43727,10 @@ msgid "Plate toolbar"
 msgstr "Plakaren tresna-barra"
 
 # AI Translated
+msgid "Plate toolbar position"
+msgstr "Plakaren tresna-barraren kokapena"
+
+# AI Translated
 msgid "Icons next to the plate"
 msgstr "Plakaren ondoko ikonoak"
 
@@ -43709,6 +43741,62 @@ msgstr "Ezkutatuta"
 # AI Translated
 msgid "Applying the changes"
 msgstr "Aldaketak aplikatzen"
+
+# AI Translated
+msgid "Weak part, or melted details"
+msgstr "Pieza hauskorra edo xehetasun urtuak"
+
+# AI Translated
+msgid "Print the temperature tower. Keep the cleanest floor that you cannot break by hand."
+msgstr "Inprimatu tenperatura-dorrea. Gorde eskuz hautsi ezin duzun solairurik garbiena."
+
+# AI Translated
+msgid "Gaps between the lines, or a rough top"
+msgstr "Hutsuneak lerroen artean, edo goialde latza"
+
+# AI Translated
+msgid "Print the flow test. Keep the smoothest square."
+msgstr "Inprimatu fluxu-proba. Gorde karraturik leunena."
+
+# AI Translated
+msgid "Swollen or rounded corners"
+msgstr "Izkina puztuak edo biribilduak"
+
+# AI Translated
+msgid "Print the Pressure advance test. Keep the value that gives the sharpest corners."
+msgstr "Inprimatu Pressure advance proba. Gorde izkinarik zorrotzenak ematen dituen balioa."
+
+# AI Translated
+msgid "Thin strings between two parts"
+msgstr "Hari meheak bi piezaren artean"
+
+# AI Translated
+msgid "Dry the filament first. If strings remain, print the retraction test and keep the shortest length without strings."
+msgstr "Lehortu filamentua lehenik. Hariak geratzen badira, inprimatu atzeratze-proba eta gorde haririk gabeko luzerarik laburrena."
+
+# AI Translated
+msgid "Waves next to the corners"
+msgstr "Uhinak izkinen ondoan"
+
+# AI Translated
+msgid "Tighten the belts first. Then print the vibration test, if your printer can correct vibrations."
+msgstr "Tenkatu uhalak lehenik. Gero inprimatu bibrazio-proba, zure inprimagailuak zuzendu baditzake."
+
+# AI Translated
+msgid "Bottom edge that sticks out"
+msgstr "Beheko ertza irteten da"
+
+# AI Translated
+msgid "Raise the elephant foot compensation in the print settings, 0.05 mm at a time."
+msgstr "Handitu elefante-oinaren konpentsazioa inprimatze-ezarpenetan, 0,05 mm-ka."
+
+# AI Translated
+msgid "What do you see on your print? Do one test at a time, from top to bottom."
+msgstr "Zer ikusten duzu zure piezan? Egin proba bakarra aldi bakoitzean, goitik behera."
+
+# AI Translated
+msgid "Start the test"
+msgstr "Hasi proba"
 
 # AI Translated
 msgid "Move the tools"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 19:19+0100\n"
+"POT-Creation-Date: 2026-12-26 22:02+0100\n"
 "PO-Revision-Date: 2025-06-02 17:12+0900\n"
 "Last-Translator: crwusiz <crwusiz@gmail.com>\n"
 "Language-Team: \n"
@@ -9166,8 +9166,8 @@ msgid "VFA"
 msgstr "VFA"
 
 # AI Translated
-msgid "Calibration Guide"
-msgstr "교정 가이드"
+msgid "Improve my prints"
+msgstr "내 출력 품질 개선"
 
 # AI Translated
 msgid "&Open G-code"
@@ -9272,6 +9272,15 @@ msgstr ""
 msgid "%1% setting came from another slicer: it was attached to the closest APslicer preset for your printer, all its values are kept."
 msgid_plural "%1% settings came from another slicer: they were attached to the closest APslicer preset for your printer, all their values are kept."
 msgstr[0] "다른 슬라이서에서 가져온 설정 %1%개를 내 프린터에 가장 가까운 APslicer 사전 설정에 연결했으며, 모든 값이 유지됩니다."
+
+# AI Translated
+#, boost-format
+msgid ""
+"For your safety, commands that run a program on your computer were removed from these settings:\n"
+"%1%Add them again in the print settings only if you wrote them yourself."
+msgstr ""
+"안전을 위해 컴퓨터에서 프로그램을 실행하는 명령을 이 설정에서 제거했습니다:\n"
+"%1%직접 작성한 명령인 경우에만 출력 설정에 다시 추가하세요."
 
 msgid "Import result"
 msgstr "결과 가져오기"
@@ -14847,6 +14856,15 @@ msgstr "이 프로젝트에는 디자인 탭에서 만든 모델만 있고 다�
 # AI Translated
 msgid "The invalid area has been removed, so please define it again using a valid polygon."
 msgstr "잘못된 영역이 제거되었습니다. 올바른 다각형으로 다시 정의하세요."
+
+# AI Translated
+#, boost-format
+msgid ""
+"Current size: %1%\n"
+"Reduced size: %2% (%3%%%)"
+msgstr ""
+"현재 크기: %1%\n"
+"줄인 크기: %2% (%3%%%)"
 
 msgid "Your object appears to be too large, do you want to scale it down to fit the print bed automatically?"
 msgstr "객체가 너무 큽니다. 자동으로 고온 베드에 맞게 크기를 줄이시겠습니까?"
@@ -30972,6 +30990,15 @@ msgstr "호스트가 응답했지만 Moonraker로 보이지 않습니다(result.
 msgid "Could not parse Moonraker server response: %s"
 msgstr "Moonraker 서버 응답을 구문 분석할 수 없습니다: %s"
 
+# AI Translated
+#, boost-format
+msgid ""
+"The printer does not know the command %1%, used by the start G-code. The print was not started, because the printer would skip heating and homing.\n"
+"Add this macro to the printer, or replace the start G-code in the printer settings."
+msgstr ""
+"프린터가 시작 G-code에 사용된 %1% 명령을 알지 못합니다. 가열과 원점 복귀를 건너뛰게 되므로 출력을 시작하지 않았습니다.\n"
+"이 매크로를 프린터에 추가하거나 프린터 설정에서 시작 G-code를 바꾸세요."
+
 msgid "Connection to OctoPrint is working correctly."
 msgstr "OctoPrint에 대한 연결이 올바르게 작동합니다."
 
@@ -44627,6 +44654,10 @@ msgid "Plate toolbar"
 msgstr "플레이트 도구 모음"
 
 # AI Translated
+msgid "Plate toolbar position"
+msgstr "플레이트 도구 모음 위치"
+
+# AI Translated
 msgid "Icons next to the plate"
 msgstr "플레이트 옆 아이콘"
 
@@ -44637,6 +44668,62 @@ msgstr "숨김"
 # AI Translated
 msgid "Applying the changes"
 msgstr "변경 사항 적용 중"
+
+# AI Translated
+msgid "Weak part, or melted details"
+msgstr "약한 부품 또는 녹은 세부 형상"
+
+# AI Translated
+msgid "Print the temperature tower. Keep the cleanest floor that you cannot break by hand."
+msgstr "온도 타워를 출력하세요. 손으로 부러지지 않는 층 중 가장 깨끗한 층을 고르세요."
+
+# AI Translated
+msgid "Gaps between the lines, or a rough top"
+msgstr "선 사이의 틈 또는 거친 윗면"
+
+# AI Translated
+msgid "Print the flow test. Keep the smoothest square."
+msgstr "유량 테스트를 출력하세요. 가장 매끄러운 사각형을 고르세요."
+
+# AI Translated
+msgid "Swollen or rounded corners"
+msgstr "부풀거나 둥글어진 모서리"
+
+# AI Translated
+msgid "Print the Pressure advance test. Keep the value that gives the sharpest corners."
+msgstr "Pressure advance 테스트를 출력하세요. 모서리가 가장 날카로운 값을 고르세요."
+
+# AI Translated
+msgid "Thin strings between two parts"
+msgstr "두 부품 사이의 가는 실"
+
+# AI Translated
+msgid "Dry the filament first. If strings remain, print the retraction test and keep the shortest length without strings."
+msgstr "먼저 필라멘트를 건조하세요. 실이 남으면 리트랙션 테스트를 출력하고 실이 없는 가장 짧은 길이를 고르세요."
+
+# AI Translated
+msgid "Waves next to the corners"
+msgstr "모서리 옆의 물결무늬"
+
+# AI Translated
+msgid "Tighten the belts first. Then print the vibration test, if your printer can correct vibrations."
+msgstr "먼저 벨트를 조이세요. 프린터가 진동을 보정할 수 있으면 진동 테스트를 출력하세요."
+
+# AI Translated
+msgid "Bottom edge that sticks out"
+msgstr "튀어나온 아래쪽 가장자리"
+
+# AI Translated
+msgid "Raise the elephant foot compensation in the print settings, 0.05 mm at a time."
+msgstr "출력 설정에서 코끼리 발 보정을 0.05 mm씩 올리세요."
+
+# AI Translated
+msgid "What do you see on your print? Do one test at a time, from top to bottom."
+msgstr "출력물에서 무엇이 보이나요? 위에서 아래로 한 번에 하나씩 테스트하세요."
+
+# AI Translated
+msgid "Start the test"
+msgstr "테스트 시작"
 
 # AI Translated
 msgid "Move the tools"

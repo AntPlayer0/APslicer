@@ -83,6 +83,7 @@
 #include <boost/uuid/uuid_io.hpp>
 #include <boost/format.hpp>
 #include <miniz/miniz.h>
+#include "miniz_extension.hpp"
 #include <tbb/blocked_range.h>
 #include <tbb/parallel_for.h>
 #include <tbb/task_group.h>
@@ -2433,6 +2434,13 @@ PresetsConfigSubstitutions PresetBundle::import_presets(std::vector<std::string>
             } else {
                 BOOST_LOG_TRIVIAL(info) << __FUNCTION__ << " Success to initialize reader ZIP archive";
             }
+            if (is_zip_bomb(&zip_archive)) { // APslicer : archive piégée
+                BOOST_LOG_TRIVIAL(error) << __FUNCTION__ << " Refusing an archive that expands abnormally: " << file;
+                mz_zip_reader_end(&zip_archive);
+                std::fclose(zipFile);
+                fs::remove_all(temp_folder, ec);
+                continue;
+            }
 
             // First, extract bundle_structure.json to get the bundle_id
             // Track whether bundle_structure.json exists to determine routing
@@ -2603,6 +2611,13 @@ bool PresetBundle::import_json_presets(PresetsConfigSubstitutions &            s
         std::string                        version_str          = key_values[BBL_JSON_KEY_VERSION];
         boost::optional<Semver>            version              = Semver::parse(version_str);
         if (!version) return false;
+
+        // APslicer : un réglage reçu de quelqu'un ne doit pas pouvoir lancer un programme (script de post-traitement)
+        if (auto *scripts = config.option<ConfigOptionStrings>("post_process")) {
+            for (const std::string &commande : scripts->values)
+                if (!commande.empty()) aps_commandes_retirees.push_back(commande);
+            scripts->values.clear();
+        }
 
         std::string type_subdir;    // also note the type subdir for bundles
         PresetCollection *collection = nullptr;

@@ -322,6 +322,8 @@ public:
                                               ForwardCompatibilitySubstitutionRule rule,
                                               AppConfig& config);
 
+    std::vector<std::string> aps_commandes_retirees; // APslicer : commandes enlevées au dernier import, pour prévenir la personne
+
     bool import_json_presets(PresetsConfigSubstitutions& substitutions,
                              std::string& file,
                              std::function<int(std::string const&)> override_confirm,

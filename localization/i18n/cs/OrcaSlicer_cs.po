@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 19:19+0100\n"
+"POT-Creation-Date: 2026-12-26 22:02+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Jakub Hencl\n"
 "Language-Team: \n"
@@ -9229,8 +9229,9 @@ msgstr "Input Shaping"
 msgid "VFA"
 msgstr "VFA"
 
-msgid "Calibration Guide"
-msgstr "Průvodce kalibrací"
+# AI Translated
+msgid "Improve my prints"
+msgstr "Zlepšit mé tisky"
 
 # AI Translated
 msgid "&Open G-code"
@@ -9340,6 +9341,15 @@ msgid_plural "%1% settings came from another slicer: they were attached to the c
 msgstr[0] "%1% nastavení pochází z jiného sliceru: bylo připojeno k nejbližší předvolbě APsliceru pro vaši tiskárnu, všechny jeho hodnoty zůstaly zachovány."
 msgstr[1] "%1% nastavení pocházejí z jiného sliceru: byla připojena k nejbližší předvolbě APsliceru pro vaši tiskárnu, všechny jejich hodnoty zůstaly zachovány."
 msgstr[2] "%1% nastavení pochází z jiného sliceru: byla připojena k nejbližší předvolbě APsliceru pro vaši tiskárnu, všechny jejich hodnoty zůstaly zachovány."
+
+# AI Translated
+#, boost-format
+msgid ""
+"For your safety, commands that run a program on your computer were removed from these settings:\n"
+"%1%Add them again in the print settings only if you wrote them yourself."
+msgstr ""
+"Pro vaši bezpečnost byly z tohoto nastavení odstraněny příkazy, které na počítači spouštějí program:\n"
+"%1%Přidejte je zpět do nastavení tisku, jen pokud jste je napsali sami."
 
 msgid "Import result"
 msgstr "Výsledek importu"
@@ -14881,6 +14891,15 @@ msgstr "Tento projekt obsahuje model vytvořený na kartě Návrh a žádnou jin
 # AI Translated
 msgid "The invalid area has been removed, so please define it again using a valid polygon."
 msgstr "Neplatná oblast byla odstraněna, definujte ji prosím znovu pomocí platného mnohoúhelníku."
+
+# AI Translated
+#, boost-format
+msgid ""
+"Current size: %1%\n"
+"Reduced size: %2% (%3%%%)"
+msgstr ""
+"Aktuální velikost: %1%\n"
+"Zmenšená velikost: %2% (%3%%%)"
 
 msgid "Your object appears to be too large, do you want to scale it down to fit the print bed automatically?"
 msgstr "Váš objekt je příliš velký. Chcete jej automaticky zmenšit, aby se vešel na tiskovou podložku?"
@@ -30760,6 +30779,15 @@ msgstr "Hostitel odpověděl, ale nevypadá jako Moonraker (chybí result.klippy
 msgid "Could not parse Moonraker server response: %s"
 msgstr "Nepodařilo se zpracovat odpověď serveru Moonraker: %s"
 
+# AI Translated
+#, boost-format
+msgid ""
+"The printer does not know the command %1%, used by the start G-code. The print was not started, because the printer would skip heating and homing.\n"
+"Add this macro to the printer, or replace the start G-code in the printer settings."
+msgstr ""
+"Tiskárna nezná příkaz %1%, který používá startovní G-code. Tisk nebyl spuštěn, protože by tiskárna přeskočila zahřátí a návrat do výchozí polohy.\n"
+"Přidejte toto makro do tiskárny nebo nahraďte startovní G-code v nastavení tiskárny."
+
 msgid "Connection to OctoPrint is working correctly."
 msgstr "Připojení k OctoPrint funguje správně."
 
@@ -44663,6 +44691,10 @@ msgid "Plate toolbar"
 msgstr "Panel nástrojů desky"
 
 # AI Translated
+msgid "Plate toolbar position"
+msgstr "Umístění panelu nástrojů podložky"
+
+# AI Translated
 msgid "Icons next to the plate"
 msgstr "Ikony vedle desky"
 
@@ -44673,6 +44705,62 @@ msgstr "Skryto"
 # AI Translated
 msgid "Applying the changes"
 msgstr "Použití změn"
+
+# AI Translated
+msgid "Weak part, or melted details"
+msgstr "Křehký díl nebo roztavené detaily"
+
+# AI Translated
+msgid "Print the temperature tower. Keep the cleanest floor that you cannot break by hand."
+msgstr "Vytiskněte teplotní věž. Vyberte nejčistší patro, které rukou nezlomíte."
+
+# AI Translated
+msgid "Gaps between the lines, or a rough top"
+msgstr "Mezery mezi čarami nebo hrubý vršek"
+
+# AI Translated
+msgid "Print the flow test. Keep the smoothest square."
+msgstr "Vytiskněte test průtoku. Vyberte nejhladší čtverec."
+
+# AI Translated
+msgid "Swollen or rounded corners"
+msgstr "Nafouklé nebo zaoblené rohy"
+
+# AI Translated
+msgid "Print the Pressure advance test. Keep the value that gives the sharpest corners."
+msgstr "Vytiskněte test Pressure advance. Vyberte hodnotu s nejostřejšími rohy."
+
+# AI Translated
+msgid "Thin strings between two parts"
+msgstr "Tenká vlákna mezi dvěma díly"
+
+# AI Translated
+msgid "Dry the filament first. If strings remain, print the retraction test and keep the shortest length without strings."
+msgstr "Nejprve vysušte filament. Pokud vlákna zůstanou, vytiskněte test retrakce a vyberte nejkratší délku bez vláken."
+
+# AI Translated
+msgid "Waves next to the corners"
+msgstr "Vlny vedle rohů"
+
+# AI Translated
+msgid "Tighten the belts first. Then print the vibration test, if your printer can correct vibrations."
+msgstr "Nejprve napněte řemeny. Pak vytiskněte test vibrací, pokud je vaše tiskárna umí korigovat."
+
+# AI Translated
+msgid "Bottom edge that sticks out"
+msgstr "Vyčnívající spodní okraj"
+
+# AI Translated
+msgid "Raise the elephant foot compensation in the print settings, 0.05 mm at a time."
+msgstr "Zvyšujte kompenzaci sloní nohy v nastavení tisku po 0,05 mm."
+
+# AI Translated
+msgid "What do you see on your print? Do one test at a time, from top to bottom."
+msgstr "Co vidíte na svém výtisku? Dělejte vždy jen jeden test, odshora dolů."
+
+# AI Translated
+msgid "Start the test"
+msgstr "Spustit test"
 
 # AI Translated
 msgid "Move the tools"
