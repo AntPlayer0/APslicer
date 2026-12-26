@@ -19,6 +19,11 @@ def premier(v, defaut=0.0):
     except ValueError: return defaut
 
 
+def texte(v):
+    # certains fabricants rangent leur G-code dans une liste
+    return '\n'.join(map(str, v)) if isinstance(v, list) else str(v or '')
+
+
 for marque in sorted(os.listdir(dest)):
     base = os.path.join(dest, marque)
     if not os.path.isdir(os.path.join(base, 'machine')): continue
@@ -80,7 +85,7 @@ for marque in sorted(os.listdir(dest)):
         # 3. extrusion relative : le compteur doit repartir de zéro à chaque couche, sinon le slicer refuse de découper
         relatif = val(machines, m, 'use_relative_e_distances')
         relatif = relatif is None or premier(relatif) != 0
-        avant, apres = (str(val(machines, m, c) or '') for c in ('before_layer_change_gcode', 'layer_change_gcode'))
+        avant, apres = (texte(val(machines, m, c)) for c in ('before_layer_change_gcode', 'layer_change_gcode'))
         marlin = str(val(machines, m, 'gcode_flavor') or 'marlin') in ('marlin', 'marlin2')  # seul cas où le slicer l'exige
         if relatif and marlin and not re.search(r'^\s*G92 E0', avant + '\n' + apres, re.M) and 'bambu' not in marque.lower() and marque != 'BBL':
             d['before_layer_change_gcode'] = avant.rstrip('\n') + ('\n' if avant else '') + 'G92 E0\n'
@@ -88,7 +93,7 @@ for marque in sorted(os.listdir(dest)):
         elif not relatif and re.search(r'^G92 E0', avant, re.M):
             d['before_layer_change_gcode'] = re.sub(r'^G92 E0[^\n]*\n?', '', avant, flags=re.M)
             modifies.add(('machine', m)); bilan['remise à zéro retirée (extrusion absolue)'] += 1
-        depart = str(val(machines, m, 'machine_start_gcode') or '')
+        depart = texte(val(machines, m, 'machine_start_gcode'))
         if marque == 'Pragostroj' and 'G28' not in depart and 'Confiance' not in str(d.get('printer_notes', '')):
             d['printer_notes'] = 'APslicer - Confiance : À VÉRIFIER. Le G-code de départ du fabricant ne contient pas la mise à zéro (G28).'
             modifies.add(('machine', m)); bilan['à vérifier signalé'] += 1
