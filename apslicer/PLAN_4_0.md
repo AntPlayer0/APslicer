@@ -197,3 +197,13 @@ Mis à jour le 26/12/2026 à 15 h. ✅ fait et vu à l'écran · 🟡 codé, pas
 7. ❌ Catégories trop longues en allemand, espagnol, ukrainien ; message de l'installateur encore en anglais.
 8. ❌ À tester chez lui sur la K1 Max : filament restant, vidéo accélérée et son téléchargement.
 9. ⏸️ Communauté complète (serveur, modération, connexion), IA, appli téléphone, Microsoft Store, contrôle à distance.
+
+## Idées d'Antho du 26/12, 16 h 24 (après la 4.0, sauf la veille)
+- ❌ Veille automatique : un robot GitHub qui repère les nouvelles imprimantes (2026, 2027, 2028…) dans les slicers officiels, prépare
+  leurs réglages et leur source ; rien n'entre dans APslicer sans contrôle
+- ❌ « Envoyer vers l'application du fabricant » selon l'imprimante choisie, pour éviter une application mobile à nous :
+  - Bambu Lab : seulement par Bambu Connect (voie autorisée, lien d'ouverture du fichier). Ne JAMAIS contourner leur cloud : un
+    dérivé d'OrcaSlicer a dû être retiré en mai 2026 après une pression de Bambu Lab
+  - Creality Cloud : pas de porte officielle trouvée pour un autre slicer ; leur site accepte l'import de G-code. Piste : exporter,
+    puis ouvrir la page d'import de la personne. Demander l'autorisation à Creality pour un envoi direct
+- Communauté : à voir avec le beau-père dimanche soir ou lundi
