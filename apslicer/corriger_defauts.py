@@ -100,8 +100,8 @@ for marque in sorted(os.listdir(dest)):
         # 3 bis. bord interdit dessiné en anneau (Kobra 3) : le slicer le prend pour le plateau entier et refuse toute pièce.
         # Mêmes 2 mm de bord, en quatre bandes.
         zone = [tuple(map(float, q.split('x'))) for q in (val(machines, m, 'bed_exclude_area') or []) if re.fullmatch(r'-?[\d.]+x-?[\d.]+', str(q))]
-        pts = [tuple(map(float, q.split('x'))) for q in (val(machines, m, 'printable_area') or [])]
-        if len(zone) == 10 and zone[:4] == pts[:4] and zone[4] == zone[0] and zone[5] == zone[9]:
+        pts = [tuple(map(float, q.split('x'))) for q in (val(machines, m, 'printable_area') or []) if re.fullmatch(r'-?[\d.]+x-?[\d.]+', str(q))]
+        if len(zone) == 10 and len(pts) >= 4 and zone[:4] == pts[:4] and zone[4] == zone[0] and zone[5] == zone[9]:
             (gx, gy), (dx, dy) = pts[0], pts[2]; xs, ys = sorted({q[0] for q in zone[5:]}), sorted({q[1] for q in zone[5:]})
             rect = lambda a, b, c, e: f'{a:g}x{b:g},{c:g}x{b:g},{c:g}x{e:g},{a:g}x{e:g}'
             d['bed_exclude_area'] = []

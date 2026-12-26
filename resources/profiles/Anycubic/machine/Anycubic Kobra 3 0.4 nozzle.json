@@ -34,18 +34,7 @@
 	"bbl_use_printhost": "0",
 	"bed_custom_model": "",
 	"bed_custom_texture": "",
-	"bed_exclude_area": [
-		"0x0",
-		"255x0",
-		"255x255",
-		"0x255",
-		"0x0",
-		"2x2",
-		"2x253",
-		"253x253",
-		"253x2",
-		"2x2"
-	],
+	"bed_exclude_area": [],
 	"bed_mesh_max": "0,0",
 	"bed_mesh_min": "0,0",
 	"bed_mesh_probe_distance": "0,0",
@@ -232,5 +221,6 @@
 	"z_hop_types": [
 		"Auto Lift"
 	],
-	"z_offset": "0"
+	"z_offset": "0",
+	"bed_exclude_volumes": "0x0,255x0,255x2,0x2|0x253,255x253,255x255,0x255|0x0,2x0,2x255,0x255|253x0,255x0,255x255,253x255"
 }
