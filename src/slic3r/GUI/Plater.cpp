@@ -5581,8 +5581,12 @@ void Sidebar::update_filaments_area_height()
 
     // fixes wxScrolledWindow not shrinks its height to content size
     auto min_size = p->m_panel_filament_content->GetSizer()->GetMinSize();
-    if (min_size.y > p->m_panel_filament_content->GetMaxHeight())
+    const bool aps_defile = min_size.y > p->m_panel_filament_content->GetMaxHeight() + FromDIP(8); // APslicer : sinon tout tient
+    if (aps_defile)
         min_size.y = p->m_panel_filament_content->GetMaxHeight();
+    else
+        p->m_panel_filament_content->SetMaxSize(wxDefaultSize);
+    p->m_panel_filament_content->SetScrollRate(0, aps_defile ? FromDIP(20) : 0);
     p->m_panel_filament_content->SetMinSize({-1, min_size.y});
 
     update_filaments_counter();

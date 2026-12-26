@@ -1602,7 +1602,7 @@ def appliquer_barre_outils_fleches(patch):
         (re.compile(r'(    int get_main_toolbar_offset\(\) const;\n)(?!    // APslicer)'),
          r'\1    // APslicer : barre d outils plus large que la vue = flèches de défilement\n'
          r'    float m_aps_defil{0.f};\n'
-         r'    struct ApsDefil { float gauche{0.f}, droite{0.f}, fleche{0.f}, maxi{0.f}, debut{0.f}, fin{0.f}, suivant{0.f}, precedent{0.f}; };\n'
+         r'    struct ApsDefil { float gauche{0.f}, droite{0.f}, fleche{0.f}, maxi{0.f}, debut{0.f}, fin{0.f}, suivant{0.f}, precedent{0.f}, cran_suivant{0.f}, cran_precedent{0.f}; };\n'
          r'    ApsDefil aps_defil() const;\n'
          r'    void     aps_fleches_barre();\n'),
     ])
@@ -1636,6 +1636,12 @@ GLCanvas3D::ApsDefil GLCanvas3D::aps_defil() const
         d.fin       = d.droite - d.fleche;
         d.suivant   = d.maxi;
         d.precedent = 0.f;
+        d.cran_suivant   = d.maxi;
+        for (const auto& [debut, fin] : outils) { // un outil de plus ou de moins, pour la molette
+            const float cran = std::clamp(debut - bord, 0.f, d.maxi);
+            if (cran < position - 0.5f) d.cran_precedent = cran;
+            if (cran > position + 0.5f) { d.cran_suivant = cran; break; }
+        }
         const float origine = d.debut - position;
         for (const auto& [debut, fin] : outils) {
             if (debut < position - 0.5f) { // caché ou coupé à gauche
@@ -2501,6 +2507,7 @@ def appliquer_tailles(patch):
         (re.compile(r'(    float m_aps_defil\{0\.f\};[^\n]*\n)(?!    float m_aps_part)'),
          r"""\1    float m_aps_part{0.f};        // part de la vue donnée à la barre d'outils (0 = pas encore lue)
     bool  m_aps_tire{false}, m_aps_bouge{false}, m_aps_curseur{false};
+    int   m_aps_molette{0};       // molette pas encore utilisée (pavé tactile : petits pas)
 """),
     ])
     patch('src/slic3r/GUI/GLCanvas3D.cpp', [
@@ -2572,13 +2579,16 @@ def appliquer_tailles(patch):
 """),
         (re.compile(r'(    legend_height = ImGui::GetCurrentWindow\(\)->Size\.y;\n)    imgui\.end\(\);\n'),
          r"""\1    const ImVec2 aps_pos = ImGui::GetWindowPos(), aps_taille = ImGui::GetWindowSize();
+    apsapercu::largeur_legende() = aps_taille.x;
     imgui.end();
     { // APslicer : prise dans le coin
         const wxColour couleur = ::aptheme::accent_texte(true); // le cadre est toujours foncé
         const auto     etat    = apsapercu::prise(ImVec2(aps_pos.x, aps_pos.y + aps_taille.y), 22.f * m_scale, m_aps_prise, couleur, 2.f * m_scale);
         if (etat == apsapercu::Prise::Tenue) { // le coin suit la souris : la largeur est proportionnelle à la taille du texte
-            const float voulue = aps_pos.x + aps_taille.x - ImGui::GetMousePos().x;
-            m_aps_legende = std::clamp(m_aps_legende * std::max(1.f, voulue) / std::max(1.f, aps_taille.x), 0.6f, 1.6f);
+            // Tout part du début du geste : la taille affichée a une image de retard, s'en servir ferait trembler le cadre
+            static float debut_souris = 0.f, debut_largeur = 1.f, debut_taille = 1.f;
+            if (ImGui::IsMouseClicked(ImGuiMouseButton_Left)) { debut_souris = ImGui::GetMousePos().x; debut_largeur = std::max(1.f, aps_taille.x); debut_taille = m_aps_legende; }
+            m_aps_legende = std::clamp(debut_taille * (debut_largeur + debut_souris - ImGui::GetMousePos().x) / debut_largeur, 0.6f, 1.6f);
         } else if (etat == apsapercu::Prise::Lachee)
             wxGetApp().app_config->set(apsapercu::cle("apslicer_taille_resume"), std::to_string(int(m_aps_legende * 100.f + 0.5f)));
         if (etat != apsapercu::Prise::Libre) {
@@ -2691,8 +2701,8 @@ def appliquer_341(patch):
     patch('src/slic3r/GUI/GUI_App.cpp', [
         (re.compile(r'\A(?![\s\S]*APslicerApercu\.hpp)([\s\S]*?#include "slic3r/GUI/APslicerTheme\.hpp"\n)'), r'\1#include "slic3r/GUI/APslicerApercu.hpp"\n'),
         ('void GUI_App::toggle_show_gcode_window()\n{\n    m_show',
-         """// APslicer : sur une petite vue, le G-code reste caché tant qu'on ne le demande pas
-bool GUI_App::show_gcode_window() const { return apsapercu::petit() ? app_config->get("apslicer_gcode_petit") == "oui" : m_show_gcode_window; }
+         """// APslicer : le choix est retenu à part pour les petites vues
+bool GUI_App::show_gcode_window() const { return apsapercu::petit() ? app_config->get("apslicer_gcode_petit") != "non" : m_show_gcode_window; }
 
 void GUI_App::toggle_show_gcode_window()
 {
@@ -2933,3 +2943,25 @@ void PartPlateList::aps_ranger_icones()
         preferred_rows = std::clamp(preferred_rows, 1, std::max(2, haut / 5 / height_with_borders));
 """),
     ])
+    # Version 3.4.2 : retours d'Antho sur la 3.4.1
+    patch('src/slic3r/GUI/GCodeViewer.cpp', [
+        ('        render_legend_color_arr_recommen(window_padding);\n\n\n    legend_height =',
+         '        render_legend_color_arr_recommen(window_padding);\n    ImGui::Dummy({ window_padding, 14.f * m_scale }); // APslicer : place pour le coin à tirer, sans cacher le texte\n\n    legend_height =')])
+    patch('src/slic3r/GUI/GCodeViewer.cpp', [
+        ('        gcode_window.render(legend_height + 2, std::max(10.f, (float)canvas_height - 40), (float)canvas_width - (float)right_margin, gcode_id);\n',
+         "    { // APslicer : sous le résumé s'il reste de la place, sinon à sa gauche\n        const float bas = std::max(10.f, (float)canvas_height - 40);\n        const bool  cote = bas - legend_height < 150.f * gcode_window.m_scale;\n        gcode_window.render(cote ? 0.f : legend_height + 2, bas, (float)canvas_width - (float)right_margin - (cote ? apsapercu::largeur_legende() + 6.f : 0.f), gcode_id);\n    }\n")])
+    patch('src/slic3r/GUI/GLCanvas3D.cpp', [
+        (re.compile(r'\A(?![\s\S]*m_aps_molette\ \+=\ )([\s\S]*?)' + re.escape("    // A marker's details move with the view, so zooming can bring them")),
+         lambda m: m.group(1) + "    // APslicer : la molette au-dessus de la barre fait défiler les outils, un par un\n    if (const ApsDefil d = aps_defil(); d.maxi > 0.f && evt.GetY() < get_top_toolbar_height() && evt.GetX() >= d.gauche && evt.GetX() <= d.droite) {\n        m_aps_molette += evt.GetWheelRotation();\n        for (const int cran = std::max(1, evt.GetWheelDelta()); std::abs(m_aps_molette) >= cran; m_aps_molette -= m_aps_molette > 0 ? cran : -cran) {\n            const ApsDefil ici = aps_defil();\n            m_aps_defil = m_aps_molette < 0 ? ici.cran_suivant : ici.cran_precedent;\n        }\n        set_as_dirty();\n        request_extra_frame();\n        wxWakeUpIdle();\n        return;\n    }\n\n    // A marker's details move with the view, so zooming can bring them")])
+    patch('src/slic3r/GUI/Widgets/StateColor.cpp', [
+        ('    if (!gDarkMode)\n        return ::aptheme::user_colour_for(color);\n',
+         '    if (!gDarkMode) {\n        static const wxColour bord("#DBDBDB"), bord_net("#8E9196"); // cadres et cases : assez foncés pour se voir sur du blanc\n        return color == bord ? bord_net : ::aptheme::user_colour_for(color);\n    }\n')])
+    patch('src/slic3r/GUI/BitmapCache.cpp', [
+        (re.compile(r'\A(?![\s\S]*cases\ visibles\ sur\ du\ blanc)([\s\S]*?)' + re.escape('        replaces["#949494"] = "#7C8282"; // ORCA replace icon line color for light theme\n')),
+         lambda m: m.group(1) + '        replaces["#949494"] = "#7C8282"; // ORCA replace icon line color for light theme\n        if (bitmap_name.find("check_") != std::string::npos || bitmap_name.find("radio_") != std::string::npos) replaces["#DBDBDB"] = "#8E9196"; // APslicer : cases visibles sur du blanc\n')])
+    patch('src/slic3r/GUI/Plater.cpp', [
+        ('    if (min_size.y > p->m_panel_filament_content->GetMaxHeight())\n        min_size.y = p->m_panel_filament_content->GetMaxHeight();\n',
+         '    const bool aps_defile = min_size.y > p->m_panel_filament_content->GetMaxHeight() + FromDIP(8); // APslicer : sinon tout tient\n    if (aps_defile)\n        min_size.y = p->m_panel_filament_content->GetMaxHeight();\n    else\n        p->m_panel_filament_content->SetMaxSize(wxDefaultSize);\n    p->m_panel_filament_content->SetScrollRate(0, aps_defile ? FromDIP(20) : 0);\n')])
+    patch('src/slic3r/GUI/ParamsPanel.cpp', [
+        (re.compile(r'\A(?![\s\S]*panneau\ étroit,\ le\ dessin)([\s\S]*?)' + re.escape('        m_mode_sizer->SetMinSize(-1, FromDIP(30));\n        m_top_panel->SetSizer(m_mode_sizer);\n')),
+         lambda m: m.group(1) + '        m_mode_sizer->SetMinSize(-1, FromDIP(30));\n        m_top_panel->SetSizer(m_mode_sizer);\n        m_top_panel->Bind(wxEVT_SIZE, [this](wxSizeEvent& e) { // APslicer : panneau étroit, le dessin laisse sa place aux boutons\n            e.Skip();\n            if (m_mode_sizer == nullptr || m_process_icon == nullptr) return;\n            const int  image = m_process_icon->GetBestSize().GetWidth() + FromDIP(SidebarProps::TitlebarMargin());\n            const bool place = m_mode_sizer->CalcMin().GetWidth() + (m_process_icon->IsShown() ? 0 : image) <= e.GetSize().GetWidth();\n            if (place != m_process_icon->IsShown()) { m_process_icon->Show(place); m_mode_sizer->Layout(); }\n        });\n')])

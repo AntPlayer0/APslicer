@@ -1198,7 +1198,11 @@ void GCodeViewer::SequentialView::render_overlay(const bool has_render_path, flo
         bottom -= wxGetApp().plater()->get_view_toolbar().get_height();
 #endif
     if (has_render_path)
-        gcode_window.render(legend_height + 2, std::max(10.f, (float)canvas_height - 40), (float)canvas_width - (float)right_margin, gcode_id);
+    { // APslicer : sous le résumé s'il reste de la place, sinon à sa gauche
+        const float bas = std::max(10.f, (float)canvas_height - 40);
+        const bool  cote = bas - legend_height < 150.f * gcode_window.m_scale;
+        gcode_window.render(cote ? 0.f : legend_height + 2, bas, (float)canvas_width - (float)right_margin - (cote ? apsapercu::largeur_legende() + 6.f : 0.f), gcode_id);
+    }
 }
 
 GCodeViewer::GCodeViewer()
@@ -6370,17 +6374,20 @@ void GCodeViewer::render_legend(float &legend_height, int canvas_width, int canv
     ImGui::Dummy({ window_padding, window_padding });
     if (m_nozzle_nums > 1 && (m_viewer.get_view_type() == libvgcode::EViewType::Summary || m_viewer.get_view_type() == libvgcode::EViewType::ColorPrint)) // ORCA show only on summary and filament tab
         render_legend_color_arr_recommen(window_padding);
-
+    ImGui::Dummy({ window_padding, 14.f * m_scale }); // APslicer : place pour le coin à tirer, sans cacher le texte
 
     legend_height = ImGui::GetCurrentWindow()->Size.y;
     const ImVec2 aps_pos = ImGui::GetWindowPos(), aps_taille = ImGui::GetWindowSize();
+    apsapercu::largeur_legende() = aps_taille.x;
     imgui.end();
     { // APslicer : prise dans le coin
         const wxColour couleur = ::aptheme::accent_texte(true); // le cadre est toujours foncé
         const auto     etat    = apsapercu::prise(ImVec2(aps_pos.x, aps_pos.y + aps_taille.y), 22.f * m_scale, m_aps_prise, couleur, 2.f * m_scale);
         if (etat == apsapercu::Prise::Tenue) { // le coin suit la souris : la largeur est proportionnelle à la taille du texte
-            const float voulue = aps_pos.x + aps_taille.x - ImGui::GetMousePos().x;
-            m_aps_legende = std::clamp(m_aps_legende * std::max(1.f, voulue) / std::max(1.f, aps_taille.x), 0.6f, 1.6f);
+            // Tout part du début du geste : la taille affichée a une image de retard, s'en servir ferait trembler le cadre
+            static float debut_souris = 0.f, debut_largeur = 1.f, debut_taille = 1.f;
+            if (ImGui::IsMouseClicked(ImGuiMouseButton_Left)) { debut_souris = ImGui::GetMousePos().x; debut_largeur = std::max(1.f, aps_taille.x); debut_taille = m_aps_legende; }
+            m_aps_legende = std::clamp(debut_taille * (debut_largeur + debut_souris - ImGui::GetMousePos().x) / debut_largeur, 0.6f, 1.6f);
         } else if (etat == apsapercu::Prise::Lachee)
             wxGetApp().app_config->set(apsapercu::cle("apslicer_taille_resume"), std::to_string(int(m_aps_legende * 100.f + 0.5f)));
         if (etat != apsapercu::Prise::Libre) {

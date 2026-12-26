@@ -5324,6 +5324,19 @@ void GLCanvas3D::on_mouse_wheel(wxMouseEvent& evt)
     evt.SetY(evt.GetY() * scale);
 #endif
 
+    // APslicer : la molette au-dessus de la barre fait défiler les outils, un par un
+    if (const ApsDefil d = aps_defil(); d.maxi > 0.f && evt.GetY() < get_top_toolbar_height() && evt.GetX() >= d.gauche && evt.GetX() <= d.droite) {
+        m_aps_molette += evt.GetWheelRotation();
+        for (const int cran = std::max(1, evt.GetWheelDelta()); std::abs(m_aps_molette) >= cran; m_aps_molette -= m_aps_molette > 0 ? cran : -cran) {
+            const ApsDefil ici = aps_defil();
+            m_aps_defil = m_aps_molette < 0 ? ici.cran_suivant : ici.cran_precedent;
+        }
+        set_as_dirty();
+        request_extra_frame();
+        wxWakeUpIdle();
+        return;
+    }
+
     // A marker's details move with the view, so zooming can bring them under the mouse, where the wheel keeps zooming.
     if (wxGetApp().imgui()->update_mouse_data(evt) && !m_center_of_mass.details_hovered()) {
         if (m_canvas_type == CanvasPreview) {

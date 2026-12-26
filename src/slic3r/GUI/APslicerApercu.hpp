@@ -48,4 +48,11 @@ inline Prise prise(const ImVec2& coin, float cote, bool& tenue, const wxColour& 
     return etat;
 }
 
+// Largeur du résumé, pour poser le G-code à côté quand il n'y a plus de place dessous
+inline float& largeur_legende()
+{
+    static float l = 0.f;
+    return l;
+}
+
 } // namespace apsapercu

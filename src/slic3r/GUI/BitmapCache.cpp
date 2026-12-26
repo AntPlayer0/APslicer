@@ -378,6 +378,7 @@ wxBitmap* BitmapCache::load_svg(const std::string &bitmap_name, unsigned target_
         replaces["#262E30"] = "#EFEFF0"; // ORCA
     } else {
         replaces["#949494"] = "#7C8282"; // ORCA replace icon line color for light theme
+        if (bitmap_name.find("check_") != std::string::npos || bitmap_name.find("radio_") != std::string::npos) replaces["#DBDBDB"] = "#8E9196"; // APslicer : cases visibles sur du blanc
     }
 
     if (strstr(bitmap_name.c_str(), "toggle_on") != NULL && dark_mode) // ORCA only replace color of toggle button

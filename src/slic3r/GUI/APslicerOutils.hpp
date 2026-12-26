@@ -186,8 +186,8 @@ public:
         SetFont(Label::Body_14);
         const int m     = FromDIP(12);
         auto*     sizer = new wxBoxSizer(wxVERTICAL);
-        auto*     aide  = new Label(this, _L("Drag a tool to move it. Click a tool to hide or show it."), LB_AUTO_WRAP);
-        aide->SetMinSize(wxSize(FromDIP(480), -1));
+        auto*     aide  = new Label(this, _L("Drag a tool to move it. Click a tool to hide or show it."));
+        aide->Wrap(FromDIP(480)); // coupé avant de mesurer la fenêtre, sinon les boutons du bas sont écrasés
         sizer->Add(aide, 0, wxEXPAND | wxALL, m);
         m_grilles[0] = new ApsGrilleOutils(this, m_travail.main);
         m_grilles[1] = new ApsGrilleOutils(this, m_travail.gizmos);

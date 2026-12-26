@@ -1299,7 +1299,8 @@ public:
     float m_aps_defil{0.f};
     float m_aps_part{0.f};        // part de la vue donnée à la barre d'outils (0 = pas encore lue)
     bool  m_aps_tire{false}, m_aps_bouge{false}, m_aps_curseur{false};
-    struct ApsDefil { float gauche{0.f}, droite{0.f}, fleche{0.f}, maxi{0.f}, debut{0.f}, fin{0.f}, suivant{0.f}, precedent{0.f}; };
+    int   m_aps_molette{0};       // molette pas encore utilisée (pavé tactile : petits pas)
+    struct ApsDefil { float gauche{0.f}, droite{0.f}, fleche{0.f}, maxi{0.f}, debut{0.f}, fin{0.f}, suivant{0.f}, precedent{0.f}, cran_suivant{0.f}, cran_precedent{0.f}; };
     ApsDefil aps_defil() const;
     bool     aps_hors_barre(double x) const { const ApsDefil d = aps_defil(); return d.maxi > 0.f && (x < d.debut || x > d.fin); }
     bool     aps_barre_repli(const GLToolbar* barre) const { return barre == &collapse_toolbar(); }

@@ -452,6 +452,13 @@ void ParamsPanel::create_layout()
         //m_mode_sizer->AddSpacer(16);
         m_mode_sizer->SetMinSize(-1, FromDIP(30));
         m_top_panel->SetSizer(m_mode_sizer);
+        m_top_panel->Bind(wxEVT_SIZE, [this](wxSizeEvent& e) { // APslicer : panneau étroit, le dessin laisse sa place aux boutons
+            e.Skip();
+            if (m_mode_sizer == nullptr || m_process_icon == nullptr) return;
+            const int  image = m_process_icon->GetBestSize().GetWidth() + FromDIP(SidebarProps::TitlebarMargin());
+            const bool place = m_mode_sizer->CalcMin().GetWidth() + (m_process_icon->IsShown() ? 0 : image) <= e.GetSize().GetWidth();
+            if (place != m_process_icon->IsShown()) { m_process_icon->Show(place); m_mode_sizer->Layout(); }
+        });
         //m_left_sizer->Add( m_top_panel, 0, wxEXPAND );
     }
 

@@ -982,8 +982,8 @@ static void generic_exception_handle()
 //#endif
 }
 
-// APslicer : sur une petite vue, le G-code reste caché tant qu'on ne le demande pas
-bool GUI_App::show_gcode_window() const { return apsapercu::petit() ? app_config->get("apslicer_gcode_petit") == "oui" : m_show_gcode_window; }
+// APslicer : le choix est retenu à part pour les petites vues
+bool GUI_App::show_gcode_window() const { return apsapercu::petit() ? app_config->get("apslicer_gcode_petit") != "non" : m_show_gcode_window; }
 
 void GUI_App::toggle_show_gcode_window()
 {
