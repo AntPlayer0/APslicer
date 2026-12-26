@@ -133,6 +133,7 @@ def appliquer(patch):
     appliquer_partage(patch)
     appliquer_pages_reglages(patch)
     appliquer_marge_noms(patch)
+    appliquer_grand_texte(patch)
     patch('src/slic3r/GUI/GUI_Utils.hpp', [
         (": P(parent, id, title, pos, size, style, name)\n    {\n        int dpi = get_dpi_for_window(this);",
          ": P(parent, id, title, pos, size,\n"
@@ -2053,8 +2054,11 @@ def appliquer_sans_plateau(patch):
          r'\1    // APslicer: the start G-code turns the bed off (M140 S0): the machine has no heated bed.\n    bool m_bed_off_by_start_gcode{ false };\n'),
     ])
     patch('src/libslic3r/GCode.cpp', [
-        (re.compile(r'(    bool temp_set_by_gcode = custom_gcode_sets_temperature\(gcode, 140, 190, false, temp_by_gcode\);\n)(?!    if \(wait\))'),
-         r'\1    if (wait) // machine start G-code\n        m_bed_off_by_start_gcode = temp_set_by_gcode && temp_by_gcode == 0;\n'),
+        (re.compile(r'(initial_extruder_id\);\n)(    if \(print\.config\(\)\.gcode_flavor != gcfKlipper\) \{\n        // Set bed temperature if)'),
+         r"""\1    // APslicer: a start G-code that turns the bed off ("M140 S0") belongs to a printer without a heated bed, Klipper included.
+    int start_bed_temp = -1;
+    m_bed_off_by_start_gcode = custom_gcode_sets_temperature(machine_start_gcode, 140, 190, false, start_bed_temp) && start_bed_temp == 0;
+\2"""),
         (re.compile(r'(std::string set_temp_gcode = m_writer\.set_bed_temperature\(bed_temp, wait\);\n    if \(! temp_set_by_gcode)\)'), r'\1 && ! m_bed_off_by_start_gcode)'),
         (re.compile(r'(\n        )(gcode \+= m_writer\.set_bed_temperature\(bed_temp\);\n        // Mark the temperature)'),
          r'\1if (! m_bed_off_by_start_gcode)\1    \2'),
@@ -2239,13 +2243,35 @@ def appliquer_pages_reglages(patch):
 def appliquer_marge_noms(patch):
     # Le nom d'un réglage passe à la ligne un peu avant la valeur : il ne touche plus jamais la case ou le champ
     patch('src/slic3r/GUI/OG_CustomCtrl.cpp', [
-        ('int(opt_group->label_width * m_em_unit) ? 2 : 1)', 'int((opt_group->label_width - 1) * m_em_unit) ? 2 : 1)'),
-        ('int(ctrl->opt_group->label_width * ctrl->m_em_unit) ? 2 : 1)', 'int((ctrl->opt_group->label_width - 1) * ctrl->m_em_unit) ? 2 : 1)'),
+        ('int(opt_group->label_width * m_em_unit) ? 2 : 1)', 'int((opt_group->label_width - 2) * m_em_unit) ? 2 : 1)'),
+        ('int(ctrl->opt_group->label_width * ctrl->m_em_unit) ? 2 : 1)', 'int((ctrl->opt_group->label_width - 2) * ctrl->m_em_unit) ? 2 : 1)'),
         ('auto add_label_width = [&h_pos, this](CtrlLine &ctrl_line, wxString const & label, int label_width) {',
          'auto add_label_width = [&h_pos, this](CtrlLine &ctrl_line, wxString const & label, int label_width, int marge = 0) { // APslicer : marge avant la valeur'),
         ('auto size = Label::split_lines(dc, label_width, label, multiline_text);', 'auto size = Label::split_lines(dc, label_width > marge ? label_width - marge : label_width, label, multiline_text);'),
-        ('add_label_width(ctrl_line, label, opt_group->label_width * m_em_unit);', 'add_label_width(ctrl_line, label, opt_group->label_width * m_em_unit, m_em_unit);'),
+        ('add_label_width(ctrl_line, label, opt_group->label_width * m_em_unit);', 'add_label_width(ctrl_line, label, opt_group->label_width * m_em_unit, 2 * m_em_unit);'),
         ('    auto size = Label::split_lines(dc, width, text, multiline_text);\n',
          '    // APslicer : le nom garde un espace avant la case ou la valeur\n'
-         '    auto size = Label::split_lines(dc, is_main && width > ctrl->m_em_unit ? width - ctrl->m_em_unit : width, text, multiline_text);\n'),
+         '    auto size = Label::split_lines(dc, is_main && width > 2 * ctrl->m_em_unit ? width - 2 * ctrl->m_em_unit : width, text, multiline_text);\n'),
+    ])
+
+
+def appliquer_grand_texte(patch):
+    # Texte agrandi ou police adaptée : les cadres suivent
+    patch('src/slic3r/GUI/Plater.cpp', [
+        ('#define PRINTER_PANEL_SIZE (    wxSize(70, 60)) // ORCA',
+         '#define PRINTER_PANEL_SIZE (wxSize(70 * ::aptheme::accessibilite().taille / 100, 60 * ::aptheme::accessibilite().taille / 100 + (*::aptheme::police_nom() ? 8 : 0))) // ORCA, APslicer : suit la taille du texte'),
+        ('text_ctrl->SetSize(wxSize(-1, FromDIP(16))); // Centers text vertically\n\n    text_ctrl->Bind(wxEVT_SET_FOCUS, [this](wxFocusEvent& e) {\n        if (p->dia',
+         'text_ctrl->SetSize(wxSize(-1, std::max(FromDIP(16), text_ctrl->GetCharHeight()))); // Centers text vertically\n\n    text_ctrl->Bind(wxEVT_SET_FOCUS, [this](wxFocusEvent& e) {\n        if (p->dia'),
+    ])
+    # Linux : Pango lit la liste des polices dès le premier ajout ; sans ce rappel, il ignore les suivantes
+    patch('src/slic3r/GUI/Widgets/Label.cpp', [
+        (re.compile(r'(#include <fontconfig/fontconfig\.h>\n)(?!#include <pango)'), r'\1#include <pango/pangocairo.h>\n#include <pango/pangofc-fontmap.h>\n#include <wx/fontenum.h>\n'),
+        (re.compile(r'(\+ f \+ "\.ttf"\)\);\n)(?!#ifdef __linux__)'),
+         r"""\1#ifdef __linux__
+        // APslicer : Pango a lu la liste des polices dès le premier ajout, il faut la relire
+        if (PangoFontMap* polices = pango_cairo_font_map_get_default(); PANGO_IS_FC_FONT_MAP(polices))
+            pango_fc_font_map_config_changed(PANGO_FC_FONT_MAP(polices));
+        wxFontEnumerator::InvalidateCache();
+#endif
+"""),
     ])

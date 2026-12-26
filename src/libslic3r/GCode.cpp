@@ -4402,6 +4402,9 @@ void GCode::_do_export(Print& print, GCodeOutputStream &file, ThumbnailsGenerato
     }
 
     std::string machine_start_gcode = this->placeholder_parser_process("machine_start_gcode", print.config().machine_start_gcode.value, initial_extruder_id);
+    // APslicer: a start G-code that turns the bed off ("M140 S0") belongs to a printer without a heated bed, Klipper included.
+    int start_bed_temp = -1;
+    m_bed_off_by_start_gcode = custom_gcode_sets_temperature(machine_start_gcode, 140, 190, false, start_bed_temp) && start_bed_temp == 0;
     if (print.config().gcode_flavor != gcfKlipper) {
         // Set bed temperature if the start G-code does not contain any bed temp control G-codes.
         this->_print_first_layer_bed_temperature(file, print, machine_start_gcode, initial_extruder_id, true);
@@ -5602,8 +5605,6 @@ void GCode::_print_first_layer_bed_temperature(GCodeOutputStream &file, Print &p
     // Is the bed temperature set by the provided custom G-code?
     int  temp_by_gcode     = -1;
     bool temp_set_by_gcode = custom_gcode_sets_temperature(gcode, 140, 190, false, temp_by_gcode);
-    if (wait) // machine start G-code
-        m_bed_off_by_start_gcode = temp_set_by_gcode && temp_by_gcode == 0;
     // BBS
 #if 0
     if (temp_set_by_gcode && temp_by_gcode >= 0 && temp_by_gcode < 1000)

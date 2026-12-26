@@ -126,9 +126,9 @@ void OG_CustomCtrl::init_ctrl_lines()
                 if (option_set.size() > 1) // BBS
                     height = (label_sz.y + m_v_gap2) * option_set.size() + m_v_gap - m_v_gap2;
                 else
-                    height = label_sz.y * (label_sz.GetWidth() > int((opt_group->label_width - 1) * m_em_unit) ? 2 : 1) + m_v_gap;
+                    height = label_sz.y * (label_sz.GetWidth() > int((opt_group->label_width - 2) * m_em_unit) ? 2 : 1) + m_v_gap;
             } else {
-                height = label_sz.y * (label_sz.GetWidth() > int((opt_group->label_width - 1) * m_em_unit) ? 2 : 1) + m_v_gap;
+                height = label_sz.y * (label_sz.GetWidth() > int((opt_group->label_width - 2) * m_em_unit) ? 2 : 1) + m_v_gap;
             }
             ctrl_lines.emplace_back(CtrlLine(height, this, line, false, opt_group->staticbox));
         }
@@ -222,7 +222,7 @@ wxPoint OG_CustomCtrl::get_pos(const Line& line, Field* field_in/* = nullptr*/)
 
             wxString label = line.label;
             if (opt_group->label_width != 0)
-                add_label_width(ctrl_line, label, opt_group->label_width * m_em_unit, m_em_unit);
+                add_label_width(ctrl_line, label, opt_group->label_width * m_em_unit, 2 * m_em_unit);
 
             if (line.widget) {
 #ifndef DISABLE_BLINKING
@@ -784,9 +784,9 @@ void OG_CustomCtrl::CtrlLine::msw_rescale()
             if (option_set.size() > 1)
                 height = (label_sz.y + ctrl->m_v_gap2) * option_set.size() + ctrl->m_v_gap - ctrl->m_v_gap2;
             else
-                height = label_sz.y * (label_sz.GetWidth() > int((ctrl->opt_group->label_width - 1) * ctrl->m_em_unit) ? 2 : 1) + ctrl->m_v_gap;
+                height = label_sz.y * (label_sz.GetWidth() > int((ctrl->opt_group->label_width - 2) * ctrl->m_em_unit) ? 2 : 1) + ctrl->m_v_gap;
         } else {
-            height = label_sz.y * (label_sz.GetWidth() > int((ctrl->opt_group->label_width - 1) * ctrl->m_em_unit) ? 2 : 1) + ctrl->m_v_gap;
+            height = label_sz.y * (label_sz.GetWidth() > int((ctrl->opt_group->label_width - 2) * ctrl->m_em_unit) ? 2 : 1) + ctrl->m_v_gap;
         }
     }
 
@@ -1071,7 +1071,7 @@ wxCoord OG_CustomCtrl::CtrlLine::draw_text(wxDC &dc, wxPoint pos, const wxString
 {
     wxString multiline_text;
     // APslicer : le nom garde un espace avant la case ou la valeur
-    auto size = Label::split_lines(dc, is_main && width > ctrl->m_em_unit ? width - ctrl->m_em_unit : width, text, multiline_text);
+    auto size = Label::split_lines(dc, is_main && width > 2 * ctrl->m_em_unit ? width - 2 * ctrl->m_em_unit : width, text, multiline_text);
 
     if (!text.IsEmpty()) {
         const wxString& out_text = multiline_text.IsEmpty() ? text : multiline_text;

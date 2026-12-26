@@ -392,7 +392,7 @@ wxDEFINE_EVENT(EVT_ADD_CUSTOM_FILAMENT, ColorEvent);
 wxDEFINE_EVENT(EVT_NOTICE_CHILDE_SIZE_CHANGED, SimpleEvent);
 wxDEFINE_EVENT(EVT_NOTICE_FULL_SCREEN_CHANGED, IntEvent);
 #define PRINTER_THUMBNAIL_SIZE (wxSize(40, 40)) // ORCA
-#define PRINTER_PANEL_SIZE (    wxSize(70, 60)) // ORCA
+#define PRINTER_PANEL_SIZE (wxSize(70 * ::aptheme::accessibilite().taille / 100, 60 * ::aptheme::accessibilite().taille / 100 + (*::aptheme::police_nom() ? 8 : 0))) // ORCA, APslicer : suit la taille du texte
 #define PRINTER_PANEL_RADIUS (6) // ORCA
 #define BTN_SYNC_SIZE (wxSize(FromDIP(96), FromDIP(98)))
 
@@ -3684,7 +3684,7 @@ Sidebar::Sidebar(Plater *parent)
     text_ctrl->SetHint(_L("Search plate, object and part."));
     text_ctrl->SetForegroundColour(wxColour("#262E30"));
     text_ctrl->SetFont(Label::Body_13);
-    text_ctrl->SetSize(wxSize(-1, FromDIP(16))); // Centers text vertically
+    text_ctrl->SetSize(wxSize(-1, std::max(FromDIP(16), text_ctrl->GetCharHeight()))); // Centers text vertically
 
     text_ctrl->Bind(wxEVT_SET_FOCUS, [this](wxFocusEvent& e) {
         if (p->dia->IsShown()) {

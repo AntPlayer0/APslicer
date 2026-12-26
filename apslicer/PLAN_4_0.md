@@ -21,6 +21,13 @@ Mis à jour le 26/12/2026 à 10 h 25. ✅ fait et vu à l'écran · 🟡 codé, 
 ## Version 3.3.6 (en construction : langues 51851103392, Windows 51851103489)
 - 🟡 cloud rétabli sur les anciennes installations, flèches sans débordement, accueil avec raccourcis
 
+## Version 3.3.9 (codée le 26/12 à midi, contrôle Linux en cours ; envoyer sur apslicer-2 seulement APRÈS la livraison de la 3.3.8)
+- 🟡 53 imprimantes Klipper sans plateau chauffant : la demande de chauffe du plateau est enfin retirée (elle ne l'était que hors Klipper)
+- 🟡 Espace plus grand entre le nom d'un réglage et sa case ; cadre « Variante », recherche et « Peser ma bobine » entiers en grand texte
+- 🟡 Linux : police dyslexie affichée partout (elle ne marchait que dans la vue 3D)
+- Contrôle du 26/12 (run 51934770378) : 3440/3521 imprimantes sans problème ; restent ces 53, KINARB (14), Snapmaker U1 et INDX (7),
+  Kobra 3 (4), Ginger (3)
+
 ## Version 3.3.8 (en construction : apslicer-langues d'abord, puis Windows)
 - 🟡 Accessibilité : police pour la dyslexie, police plus lisible, taille du texte, contraste, daltonisme (Paramètres > Général)
 - 🟡 Bouton « Partager mes réglages » (sans adresse, clés ni mots de passe) ; une clé remplace le crayon « imprimante modifiée »

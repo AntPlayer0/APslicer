@@ -219,7 +219,9 @@ inline wxSizer* apslicer_bouton_bobine(wxWindow* parent)
     auto* b = new Button(parent, _L("Weigh my spool"));
     b->SetStyle(ButtonStyle::Regular, ButtonType::Parameter);
     // Ce style a une largeur fixe : on l'élargit au texte, plus long en allemand ou en russe
-    const wxSize taille(std::max(b->GetMinSize().GetWidth(), b->GetTextExtent(b->GetLabel()).GetWidth() + parent->FromDIP(24)), b->GetMinSize().GetHeight());
+    int largeur = 0, hauteur = 0;
+    b->GetTextExtent(b->GetLabel(), &largeur, &hauteur, nullptr, nullptr, &Label::Body_14);
+    const wxSize taille(std::max(b->GetMinSize().GetWidth(), largeur + parent->FromDIP(24)), b->GetMinSize().GetHeight());
     b->SetMinSize(taille);
     b->SetMaxSize(taille);
     b->Bind(wxEVT_BUTTON, [](wxCommandEvent&) {
