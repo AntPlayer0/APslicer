@@ -32,7 +32,7 @@ static const wxColour BgNormalColor = wxColour("#FFFFFF");
 static const wxColour BgSelectColor = wxColour("#E5F0EE");
 
 static const wxColour BorderNormalColor   = wxColour("#CECECE");
-static const wxColour BorderSelectedColor = ::aptheme::accent();
+#define BorderSelectedColor ::aptheme::accent() // APslicer : lue à chaque usage
 
 static const wxColour TextNormalBlackColor = wxColour("#262E30");
 static const wxColour TextNormalGreyColor  = wxColour("#6B6B6B");

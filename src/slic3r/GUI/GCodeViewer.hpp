@@ -412,6 +412,7 @@ private:
 
     float m_legend_height;
     float m_aps_legende{0.f}; // APslicer : taille du résumé de l aperçu (1 = normale, 0 = pas encore lue)
+    bool  m_aps_prise{false}; // coin du résumé tenu par la souris
     PrintEstimatedStatistics m_print_statistics;
     std::array<float, 2> m_detected_point_sizes = { 0.0f, 0.0f };
     GCodeProcessorResult::SettingsIds m_settings_ids;

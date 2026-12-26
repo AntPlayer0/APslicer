@@ -41,7 +41,7 @@
 namespace Slic3r {
 namespace GUI {
 
-static const wxColour COLOR_BRAND(::aptheme::accent_cstr());
+#define COLOR_BRAND ::aptheme::accent() // APslicer : lue à chaque usage
 static const wxColour COLOR_BORDER_NORMAL("#EEEEEE");
 static const wxColour COLOR_BG_CARD("#F8F8F8");
 static const wxColour COLOR_LABEL_GREY("#363636");

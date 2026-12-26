@@ -5220,6 +5220,22 @@ void release_window_pools();
 void GUI_App::recreate_GUI(const wxString &msg_name)
 {
     BOOST_LOG_TRIVIAL(info) << __FUNCTION__ << "recreate_GUI enter";
+    // APslicer : la fenêtre est refaite, le projet en cours est mis de côté puis rouvert
+    boost::filesystem::path aps_projet;
+    wxString                aps_nom;
+    bool                    aps_modifie = false;
+    if (is_editor() && plater_ != nullptr && !plater_->only_gcode_mode() && !plater_->using_exported_file() &&
+        (!plater_->model().objects.empty() || !plater_->model().cad_recipe.empty())) {
+        aps_nom     = plater_->get_project_filename(".3mf");
+        aps_modifie = !plater_->up_to_date(false, false);
+        aps_projet  = boost::filesystem::temp_directory_path() / boost::filesystem::unique_path("apslicer_%%%%%%%%.3mf");
+        if (plater_->export_3mf(aps_projet, SaveStrategy::SplitModel | SaveStrategy::ShareMesh | SaveStrategy::Silence | SaveStrategy::FullPathSources) != 0 ||
+            !boost::filesystem::exists(aps_projet)) {
+            BOOST_LOG_TRIVIAL(error) << "APslicer : projet non mis de côté, la fenêtre n'est pas refaite";
+            show_error(mainframe, _L("Failed to save the project.\nPlease check whether the folder exists online or if other programs have the project file open."));
+            return; // les réglages choisis s'appliqueront au prochain lancement
+        }
+    }
     m_is_recreating_gui = true;
 
     // The Speed Dial injects its translated strings once, at creation; drop the cached dialog so the
@@ -5272,6 +5288,15 @@ void GUI_App::recreate_GUI(const wxString &msg_name)
 
     //BBS: trigger restore project logic here, and skip confirm
     plater_->trigger_restore_project(1);
+    if (!aps_projet.empty())
+        plater_->CallAfter([this, aps_projet, aps_nom, aps_modifie]() { // après la remise à zéro demandée juste au-dessus
+            plater_->load_project(from_path(aps_projet), aps_modifie ? wxString("<reprise>") : wxString("<reprise_propre>"));
+            if (!aps_nom.empty()) plater_->set_project_filename(aps_nom);
+            if (!plater_->model().objects.empty() || !plater_->model().cad_recipe.empty()) {
+                boost::system::error_code ec;
+                boost::filesystem::remove(aps_projet, ec);
+            }
+        });
     mainframe->prebuild_pages_when_idle();
 
     // #ys_FIXME_delete_after_testing  Do we still need this  ?

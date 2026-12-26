@@ -38,7 +38,7 @@
 namespace Slic3r {
 namespace GUI {
 
-static const wxColour TEXT_NORMAL_CLR = ::aptheme::accent();
+#define TEXT_NORMAL_CLR ::aptheme::accent() // APslicer : lue à chaque usage
 static const wxColour TEXT_FAILED_CLR = wxColour(255, 111, 0);
 
 static const std::unordered_map<wxString, wxString> ACCESSORY_DISPLAY_STR = {

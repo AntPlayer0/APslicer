@@ -89,6 +89,26 @@ inline unsigned long hexl(int i)
     std::sscanf(shade(i) + 1, "%02x%02x%02x", &r, &g, &b);
     return (r << 16) | (g << 8) | b;
 }
+// Couleur principale éclaircie juste ce qu'il faut pour se lire sur un fond sombre (écart de contraste demandé, règle
+// WCAG : 3 pour un dessin, 4,5 pour un texte). Une couleur déjà assez claire n'est pas changée.
+inline std::string accent_sur_sombre(double contraste = 3.2)
+{
+    auto lum = [](int r, int g, int b) {
+        auto l = [](int v) { const double x = v / 255.0; return x <= 0.03928 ? x / 12.92 : std::pow((x + 0.055) / 1.055, 2.4); };
+        return 0.2126 * l(r) + 0.7152 * l(g) + 0.0722 * l(b);
+    };
+    const Palette& p    = palette();
+    const double   fond = lum(0x36, 0x36, 0x3C);
+    for (double t = 0.0; t < 1.0; t += 0.04) {
+        const std::string h = mix_hex(p.r, p.g, p.b, 255, 255, 255, t);
+        unsigned r = 0, g = 0, b = 0;
+        std::sscanf(h.c_str() + 1, "%02x%02x%02x", &r, &g, &b);
+        if ((lum(int(r), int(g), int(b)) + 0.05) / (fond + 0.05) >= contraste) return h;
+    }
+    return "#FFFFFF";
+}
+inline wxColour accent_texte(bool sombre) { return sombre ? wxColour(accent_sur_sombre(4.5)) : accent(); }
+
 // Mode sombre : les teintes claires de la couleur principale (fond d'un élément choisi, d'un champ actif…)
 // deviennent une teinte sombre de cette couleur, pour que le texte clair reste lisible. Marche avec
 // n'importe quelle couleur principale, même choisie après le lancement.

@@ -5,6 +5,7 @@
 #include "../Utils/MacDarkMode.hpp"
 #include "GUI.hpp"
 #include "GUI_Utils.hpp"
+#include "GUI_App.hpp"
 
 #include <algorithm>
 #include <boost/algorithm/string/replace.hpp>
@@ -327,6 +328,14 @@ error:
     return NULL;
 }
 
+NSVGimage* BitmapCache::aps_svg(const char* filename)
+{
+    const std::string couleur = wxGetApp().dark_mode() ? ::aptheme::accent_sur_sombre() : std::string(::aptheme::shade(0));
+    if (couleur == ::aptheme::default_hex())
+        return nsvgParseFromFile(filename, "px", 96.0f);
+    return nsvgParseFromFileWithReplace(filename, "px", 96.0f, {{::aptheme::default_hex(), couleur}});
+}
+
 wxBitmap* BitmapCache::load_svg(const std::string &bitmap_name, unsigned target_width, unsigned target_height, 
     const bool grayscale/* = false*/, const bool dark_mode/* = false*/, const std::string& new_color /*= ""*/, const float scale_in_center/* = 0*/)
 {
@@ -350,6 +359,9 @@ wxBitmap* BitmapCache::load_svg(const std::string &bitmap_name, unsigned target_
     replaces[":#E8590C"] = std::string(":") + ::aptheme::shade(0);
     replaces["\"#00FF00\""] = "\"#52c7b8\"";
     if (dark_mode) {
+        // APslicer : une case cochée garde un fond foncé ; les dessins fins doivent se voir
+        const bool        aps_fond   = bitmap_name.find("check") != std::string::npos || bitmap_name.find("toggle") != std::string::npos || bitmap_name.find("radio") != std::string::npos;
+        const std::string aps_sombre = aps_fond ? std::string(::aptheme::shade(1)) : ::aptheme::accent_sur_sombre();
         replaces["\"#262E30\""] = "\"#EFEFF0\"";
         replaces["\"#323A3D\""] = "\"#B3B3B5\"";
         replaces["\"#808080\""] = "\"#818183\"";
@@ -358,8 +370,8 @@ wxBitmap* BitmapCache::load_svg(const std::string &bitmap_name, unsigned target_
         replaces["\"#6B6B6B\""] = "\"#818182\"";
         replaces["\"#909090\""] = "\"#FFFFFF\"";
         replaces["\"#00FF00\""] = "\"#FF0000\"";
-        replaces["\"#E8590C\""] = std::string("\"") + ::aptheme::shade(1) + "\"";
-        replaces[":#E8590C"] = std::string(":") + ::aptheme::shade(1);
+        replaces["\"#E8590C\""] = std::string("\"") + aps_sombre + "\"";
+        replaces[":#E8590C"] = std::string(":") + aps_sombre;
         replaces["\"#F1F1F1\""] = "\"#36363B\"";
         replaces["#DBDBDB"] = "#4A4A51"; // ORCA border color
         replaces["#F0F0F1"] = "#333337"; // ORCA disabled background color

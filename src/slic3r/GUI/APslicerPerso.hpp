@@ -103,7 +103,7 @@ public:
         m_barre  = create_scaled_bitmap("aps_oeil_barre", this, 16);
         SetScrollRate(0, m_haut);
         SetVirtualSize(-1, m_haut * int(m_lignes.size()));
-        SetMinSize(wxSize(FromDIP(260), m_haut * std::clamp(int(m_lignes.size()), 3, 10)));
+        SetMinSize(wxSize(FromDIP(260), m_haut * std::clamp(int(m_lignes.size()), 3, 12) + FromDIP(2)));
     }
 
 private:
@@ -237,6 +237,15 @@ public:
             appliquer_onglets();
             m_onglets->set_lignes(lignes_onglets());
             m_imprimantes->set_lignes(lignes_imprimantes(true));
+            if (config("aps_panneau") == "gauche") {
+                wxGetApp().app_config->set("aps_panneau", "droite");
+                m_panneau->SetSelection(0);
+                if (Plater* plater = wxGetApp().plater()) plater->apslicer_panneau_cote();
+            }
+            if (config("aps_onglets") == "bas") {
+                wxGetApp().app_config->set("aps_onglets", "haut");
+                wxGetApp().CallAfter([] { wxGetApp().recreate_GUI(_L("Applying the changes")); });
+            }
         });
         auto* fermer = new Button(this, _L("Close"));
         fermer->SetStyle(ButtonStyle::Confirm, ButtonType::Choice);
