@@ -322,10 +322,12 @@ void Button::SetStyle(const ButtonStyle style, const ButtonType type)
         this->SetCornerRadius(this->FromDIP(4));
         this->SetFont(Label::Body_14);
     } else if (type == ButtonType::Parameter) {
-        this->SetMinSize(FromDIP(wxSize(120, 26)));
-        this->SetSize(FromDIP(wxSize(120, 26)));
-        this->SetCornerRadius(this->FromDIP(4));
         this->SetFont(Label::Body_14);
+        // APslicer : assez large pour le texte entier
+        const wxSize taille(std::max(FromDIP(120), GetTextExtent(GetLabel()).GetWidth() + FromDIP(24)), FromDIP(26));
+        this->SetMinSize(taille);
+        this->SetSize(taille);
+        this->SetCornerRadius(this->FromDIP(4));
     } else if (type == ButtonType::Icon) {
         this->SetPaddingSize(FromDIP(wxSize(5, 5)));
         this->SetMinSize(FromDIP(wxSize(26, 26)));
