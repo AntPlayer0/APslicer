@@ -16986,7 +16986,7 @@ void Plater::load_project(wxString const& filename2,
     BOOST_LOG_TRIVIAL(info) << __FUNCTION__;
     auto filename = filename2;
     const bool aps_reprise = originfile.StartsWith("<reprise"); // APslicer : projet remis en place après un changement d affichage
-    auto check = [&filename, this] (bool yes_or_no) {
+    auto check = [&filename, aps_reprise, this] (bool yes_or_no) {
         if (aps_reprise) return true;
         if (!yes_or_no && !wxGetApp().check_and_save_current_preset_changes(_L("Load project"),
                 _L("Some presets are modified.")))
