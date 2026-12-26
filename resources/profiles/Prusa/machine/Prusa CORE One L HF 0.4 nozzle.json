@@ -5,7 +5,9 @@
 	"from": "system",
 	"setting_id": "PNUQhbJlsTsoM6GD",
 	"instantiation": "true",
-	"before_layer_change_gcode": "[';BEFORE_LAYER_CHANGE\\nG92 E0.0\\n;[layer_z]\\n{if layer_z > 150}\\nM201 X{interpolate_table(layer_z, (0,6000), (150,6000), (200,4000), (331,2000))} Y{interpolate_table(layer_z, (0,6000), (150,6000), (200,4000), (331,2000))}\\n{endif}\\n']\nG92 E0\n",
+	"before_layer_change_gcode": [
+		";BEFORE_LAYER_CHANGE\nG92 E0.0\n;[layer_z]\n{if layer_z > 150}\nM201 X{interpolate_table(layer_z, (0,6000), (150,6000), (200,4000), (331,2000))} Y{interpolate_table(layer_z, (0,6000), (150,6000), (200,4000), (331,2000))}\n{endif}\n"
+	],
 	"change_filament_gcode": [
 		"M600\nG1 E0.3 F1500 ; prime after color change"
 	],
