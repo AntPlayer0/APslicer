@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 00:11+0100\n"
+"POT-Creation-Date: 2026-12-26 10:07+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -13170,6 +13170,66 @@ msgstr "Rendera med det diskreta grafikkortet"
 msgid "On a computer with two GPUs, run OrcaSlicer on the discrete GPU instead of the one that drives the display. Some Wayland systems cannot show frames rendered on the other GPU, or fail to open the window at all. Turn this off if the 3D view stays empty; if OrcaSlicer no longer starts, start it once with DRI_PRIME=0 in the environment to get back here."
 msgstr "På en dator med två grafikkort körs APslicer på det diskreta grafikkortet i stället för på det som driver bildskärmen. Vissa Wayland-system kan inte visa bildrutor som renderats på det andra grafikkortet, eller kan inte öppna fönstret alls. Stäng av detta om 3D-vyn förblir tom; om APslicer inte längre startar, starta det en gång med DRI_PRIME=0 i miljön för att komma tillbaka hit."
 
+# AI Translated
+msgid "Accessibility"
+msgstr "Tillgänglighet"
+
+# AI Translated
+msgid "Dyslexia-friendly"
+msgstr "Anpassat för dyslexi"
+
+# AI Translated
+msgid "Easier to read"
+msgstr "Lättare att läsa"
+
+# AI Translated
+msgid "Dyslexia-friendly: heavier bottoms and more space between the letters. Easier to read: letters and digits that cannot be confused."
+msgstr "Anpassat för dyslexi: bokstäver med kraftigare nederdel och mer mellanrum. Lättare att läsa: bokstäver och siffror som inte kan förväxlas."
+
+# AI Translated
+msgid "Text size"
+msgstr "Textstorlek"
+
+# AI Translated
+msgid "Standard size"
+msgstr "Normal storlek"
+
+# AI Translated
+msgid "Large"
+msgstr "Stor"
+
+# AI Translated
+msgid "Very large"
+msgstr "Mycket stor"
+
+# AI Translated
+msgid "Stronger contrast"
+msgstr "Starkare kontrast"
+
+# AI Translated
+msgid "Pale texts and lines become darker, or lighter in dark mode."
+msgstr "Bleka texter och linjer blir mörkare, eller ljusare i mörkt läge."
+
+# AI Translated
+msgid "Colour blindness"
+msgstr "Färgblindhet"
+
+# AI Translated
+msgid "Default colours"
+msgstr "Standardfärger"
+
+# AI Translated
+msgid "Red and green"
+msgstr "Rött och grönt"
+
+# AI Translated
+msgid "Blue and yellow"
+msgstr "Blått och gult"
+
+# AI Translated
+msgid "Changes the colours that carry a meaning, such as green for good and red for a problem, and the colours of the sliced preview."
+msgstr "Ändrar färger som har en betydelse, till exempel grönt för bra och rött för problem, samt färgerna i förhandsvisningen av beredningen."
+
 msgid "Features"
 msgstr "Funktioner"
 
@@ -15190,6 +15250,10 @@ msgstr "Det finns nozzeltyper som inte är angivna. Ange nozzeltyp för alla ext
 # AI Translated
 msgid "Sync extruder infomation"
 msgstr "Synkronisera extruderinformation"
+
+# AI Translated
+msgid "Share my settings"
+msgstr "Dela mina inställningar"
 
 # AI Translated
 msgid "Delete this printer"
@@ -46446,6 +46510,24 @@ msgstr "Häng med oss på Discord så länge"
 # AI Translated
 msgid "The settings of this printer have not been confirmed yet. Print a small test piece first and watch the first layer."
 msgstr "Inställningarna för den här skrivaren har ännu inte bekräftats. Skriv först ut en liten testdel och håll ett öga på det första lagret."
+
+# AI Translated
+msgid "Save the settings to share"
+msgstr "Spara inställningarna som ska delas"
+
+# AI Translated
+msgid "The file could not be saved."
+msgstr "Filen kunde inte sparas."
+
+# AI Translated
+msgid ""
+"The file is ready, without your private information such as the address of your printer.\n"
+"\n"
+"The sharing form now opens in your browser (a GitHub account is needed). Drop the file there, with a photo and a video of your print."
+msgstr ""
+"Filen är klar, utan dina privata uppgifter som skrivarens adress.\n"
+"\n"
+"Delningsformuläret öppnas nu i webbläsaren (ett GitHub-konto krävs). Släpp filen där, tillsammans med ett foto och en video av din utskrift."
 
 # AI Translated
 msgid "Choose what this button does: print, send or export"

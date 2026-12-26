@@ -42,7 +42,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        langues: ["fr en de es", "it pt_BR nl ca", "eu sv pl cs", "ru uk hu lt", "tr vi th ja", "ko zh_CN zh_TW"]
+        langues: ["fr fr-dyslexie fr-vue ru-dyslexie en de es", "it pt_BR nl ca", "eu sv pl cs", "ru uk hu lt", "tr vi th ja", "ko zh_CN zh_TW"]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8

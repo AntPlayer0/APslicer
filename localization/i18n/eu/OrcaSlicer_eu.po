@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 00:11+0100\n"
+"POT-Creation-Date: 2026-12-26 10:07+0100\n"
 "PO-Revision-Date: 2026-10-19 18:56+0200\n"
 "Last-Translator: Manu Goiogana <mgoiogana@gmail.com>\n"
 "Language-Team: \n"
@@ -12251,6 +12251,66 @@ msgstr "Errendatu GPU dedikatuan"
 msgid "On a computer with two GPUs, run OrcaSlicer on the discrete GPU instead of the one that drives the display. Some Wayland systems cannot show frames rendered on the other GPU, or fail to open the window at all. Turn this off if the 3D view stays empty; if OrcaSlicer no longer starts, start it once with DRI_PRIME=0 in the environment to get back here."
 msgstr "Bi GPU dituen ordenagailu batean, exekutatu APslicer GPU dedikatuan, pantaila kudeatzen duenaren ordez. Wayland sistema batzuek ezin dituzte beste GPUan errendatutako fotogramak erakutsi, edo ez dute leihoa irekitzen ere. Desgaitu aukera hau 3D ikuspegia hutsik geratzen bada; APslicer jada abiarazten ez bada, abiarazi behin DRI_PRIME=0 ingurunean ezarrita hona itzultzeko."
 
+# AI Translated
+msgid "Accessibility"
+msgstr "Irisgarritasuna"
+
+# AI Translated
+msgid "Dyslexia-friendly"
+msgstr "Dislexiarako egokitua"
+
+# AI Translated
+msgid "Easier to read"
+msgstr "Irakurtzeko errazagoa"
+
+# AI Translated
+msgid "Dyslexia-friendly: heavier bottoms and more space between the letters. Easier to read: letters and digits that cannot be confused."
+msgstr "Dislexiarako egokitua: letren behealdea lodiagoa eta tarte handiagoa haien artean. Irakurtzeko errazagoa: nahasi ezin diren letrak eta zifrak."
+
+# AI Translated
+msgid "Text size"
+msgstr "Testuaren tamaina"
+
+# AI Translated
+msgid "Standard size"
+msgstr "Tamaina arrunta"
+
+# AI Translated
+msgid "Large"
+msgstr "Handia"
+
+# AI Translated
+msgid "Very large"
+msgstr "Oso handia"
+
+# AI Translated
+msgid "Stronger contrast"
+msgstr "Kontraste handiagoa"
+
+# AI Translated
+msgid "Pale texts and lines become darker, or lighter in dark mode."
+msgstr "Testu eta lerro argiak ilunago bihurtzen dira, edo argiago modu ilunean."
+
+# AI Translated
+msgid "Colour blindness"
+msgstr "Daltonismoa"
+
+# AI Translated
+msgid "Default colours"
+msgstr "Kolore lehenetsiak"
+
+# AI Translated
+msgid "Red and green"
+msgstr "Gorria eta berdea"
+
+# AI Translated
+msgid "Blue and yellow"
+msgstr "Urdina eta horia"
+
+# AI Translated
+msgid "Changes the colours that carry a meaning, such as green for good and red for a problem, and the colours of the sliced preview."
+msgstr "Esanahia duten koloreak aldatzen ditu, hala nola berdea ondo dagoenerako eta gorria arazoetarako, baita xerraketaren aurrebistaren koloreak ere."
+
 msgid "Features"
 msgstr "Ezaugarriak"
 
@@ -14125,6 +14185,10 @@ msgstr "Pita mota batzuk ez daude ezarrita. Ezarri estrusore guztien pita motak 
 
 msgid "Sync extruder infomation"
 msgstr "Sinkronizatu estrusorearen informazioa"
+
+# AI Translated
+msgid "Share my settings"
+msgstr "Partekatu nire ezarpenak"
 
 # AI Translated
 msgid "Delete this printer"
@@ -43574,6 +43638,24 @@ msgstr "Bitartean, etorri gurekin Discord-era"
 # AI Translated
 msgid "The settings of this printer have not been confirmed yet. Print a small test piece first and watch the first layer."
 msgstr "Inprimagailu honen ezarpenak oraindik ez dira berretsi. Inprimatu lehenik probako pieza txiki bat eta zaindu lehen geruza."
+
+# AI Translated
+msgid "Save the settings to share"
+msgstr "Gorde partekatzeko ezarpenak"
+
+# AI Translated
+msgid "The file could not be saved."
+msgstr "Ezin izan da fitxategia gorde."
+
+# AI Translated
+msgid ""
+"The file is ready, without your private information such as the address of your printer.\n"
+"\n"
+"The sharing form now opens in your browser (a GitHub account is needed). Drop the file there, with a photo and a video of your print."
+msgstr ""
+"Fitxategia prest dago, zure informazio pribaturik gabe, hala nola inprimagailuaren helbidea.\n"
+"\n"
+"Partekatzeko formularioa nabigatzailean irekiko da orain (GitHub kontu bat behar da). Utzi han fitxategia, zure inprimaketaren argazki eta bideo batekin."
 
 # AI Translated
 msgid "Choose what this button does: print, send or export"

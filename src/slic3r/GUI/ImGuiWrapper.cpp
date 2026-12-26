@@ -584,6 +584,11 @@ void ImGuiWrapper::new_frame()
         return;
     }
 
+    // APslicer : la police a changé dans les Paramètres
+    if (static int vue = 0; vue != ::aptheme::accessibilite().generation) {
+        vue = ::aptheme::accessibilite().generation;
+        destroy_font();
+    }
     if (m_font_texture == 0) {
         init_font(true);
     }
@@ -3220,6 +3225,13 @@ void ImGuiWrapper::init_font(bool compress)
         font_name_bold = "Sarabun-SemiBold.ttf";
         needs_glyph_fallback = true;
     }
+    // APslicer : police choisie dans Accessibilité ; la police d'origine complète les signes absents
+    const std::string aps_normale = ::aptheme::police_fichier(false), aps_grasse = ::aptheme::police_fichier(true);
+    if (!aps_normale.empty()) {
+        font_name_regular    = aps_normale.c_str();
+        font_name_bold       = aps_grasse.c_str();
+        needs_glyph_fallback = true;
+    }
     default_font = io.Fonts->AddFontFromFileTTF((Slic3r::resources_dir() + "/fonts/" + font_name_regular).c_str(), m_font_size, &cfg, ranges.Data);
     if (default_font == nullptr) {
         default_font = io.Fonts->AddFontDefault();
@@ -3252,6 +3264,10 @@ void ImGuiWrapper::init_font(bool compress)
         default_font->Scale *= 1.25f;
         bold_font->Scale *= 1.25f;
     }
+
+    // APslicer : taille du texte de la vue 3D
+    default_font->Scale *= ::aptheme::accessibilite().taille / 100.f;
+    bold_font->Scale *= ::aptheme::accessibilite().taille / 100.f;
 
 #ifdef _WIN32
     // Render the text a bit larger (see GLCanvas3D::_resize() and issue #3401), but only if the scale factor

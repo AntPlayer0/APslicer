@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: orcaslicerua\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 00:11+0100\n"
+"POT-Creation-Date: 2026-12-26 10:07+0100\n"
 "PO-Revision-Date: 2026-07-17 16:25+0300\n"
 "Last-Translator: Andrij Mizyk <andm1zyk@proton.me>\n"
 "Language-Team: Ukrainian\n"
@@ -12495,6 +12495,67 @@ msgstr "Рендеринг на дискретному GPU"
 msgid "On a computer with two GPUs, run OrcaSlicer on the discrete GPU instead of the one that drives the display. Some Wayland systems cannot show frames rendered on the other GPU, or fail to open the window at all. Turn this off if the 3D view stays empty; if OrcaSlicer no longer starts, start it once with DRI_PRIME=0 in the environment to get back here."
 msgstr "На компʼютері з двома GPU запускати APslicer на дискретному GPU замість того, що керує дисплеєм. Деякі системи Wayland не можуть показувати кадри, відрендерені на іншому GPU, або взагалі не відкривають вікно. Вимкніть цей параметр, якщо 3D-вигляд залишається порожнім; якщо APslicer більше не запускається, запустіть його один раз зі змінною середовища DRI_PRIME=0, щоб повернутися сюди."
 
+# AI Translated
+msgid "Accessibility"
+msgstr "Спеціальні можливості"
+
+# AI Translated
+msgid "Dyslexia-friendly"
+msgstr "Для людей із дислексією"
+
+# AI Translated
+msgid "Easier to read"
+msgstr "Легше читати"
+
+# AI Translated
+msgid "Dyslexia-friendly: heavier bottoms and more space between the letters. Easier to read: letters and digits that cannot be confused."
+msgstr "Для людей із дислексією: товстіший низ літер і більше місця між ними. Легше читати: літери та цифри, які неможливо сплутати."
+
+# AI Translated
+msgid "Text size"
+msgstr "Розмір тексту"
+
+# AI Translated
+msgid "Standard size"
+msgstr "Звичайний розмір"
+
+# AI Translated
+msgid "Large"
+msgstr "Великий"
+
+# AI Translated
+msgid "Very large"
+msgstr "Дуже великий"
+
+# AI Translated
+msgid "Stronger contrast"
+msgstr "Посилений контраст"
+
+# AI Translated
+msgid "Pale texts and lines become darker, or lighter in dark mode."
+msgstr "Бліді тексти й лінії стають темнішими, а в темному режимі світлішими."
+
+# AI Translated
+msgid "Colour blindness"
+msgstr "Дальтонізм"
+
+# AI Translated
+# Needs human review: Rewrote a person's translation: plural colours, several values
+msgid "Default colours"
+msgstr "Типові кольори"
+
+# AI Translated
+msgid "Red and green"
+msgstr "Червоний і зелений"
+
+# AI Translated
+msgid "Blue and yellow"
+msgstr "Синій і жовтий"
+
+# AI Translated
+msgid "Changes the colours that carry a meaning, such as green for good and red for a problem, and the colours of the sliced preview."
+msgstr "Змінює кольори, що мають значення, наприклад зелений, коли все добре, і червоний у разі проблеми, а також кольори попереднього перегляду нарізки."
+
 msgid "Features"
 msgstr "Можливості"
 
@@ -14420,6 +14481,10 @@ msgstr "Є невстановлені типи сопел. Установіть 
 
 msgid "Sync extruder infomation"
 msgstr "Синхронізувати інформацію про еструдер"
+
+# AI Translated
+msgid "Share my settings"
+msgstr "Поділитися моїми налаштуваннями"
 
 # AI Translated
 msgid "Delete this printer"
@@ -44799,6 +44864,24 @@ msgstr "А поки приєднуйтеся до нас у Discord"
 # AI Translated
 msgid "The settings of this printer have not been confirmed yet. Print a small test piece first and watch the first layer."
 msgstr "Налаштування цього принтера ще не підтверджено. Спочатку надрукуйте невелику тестову деталь і стежте за першим шаром."
+
+# AI Translated
+msgid "Save the settings to share"
+msgstr "Зберегти налаштування для поширення"
+
+# AI Translated
+msgid "The file could not be saved."
+msgstr "Не вдалося зберегти файл."
+
+# AI Translated
+msgid ""
+"The file is ready, without your private information such as the address of your printer.\n"
+"\n"
+"The sharing form now opens in your browser (a GitHub account is needed). Drop the file there, with a photo and a video of your print."
+msgstr ""
+"Файл готовий, без ваших приватних даних, як-от адреси принтера.\n"
+"\n"
+"Зараз у браузері відкриється форма для поширення (потрібен обліковий запис GitHub). Перетягніть туди файл разом із фото та відео вашого друку."
 
 # AI Translated
 msgid "Choose what this button does: print, send or export"

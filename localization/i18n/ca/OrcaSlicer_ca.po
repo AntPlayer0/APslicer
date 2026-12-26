@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 00:11+0100\n"
+"POT-Creation-Date: 2026-12-26 10:07+0100\n"
 "PO-Revision-Date: 2025-03-15 10:55+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -12509,6 +12509,66 @@ msgstr "Renderitzar a la GPU dedicada"
 msgid "On a computer with two GPUs, run OrcaSlicer on the discrete GPU instead of the one that drives the display. Some Wayland systems cannot show frames rendered on the other GPU, or fail to open the window at all. Turn this off if the 3D view stays empty; if OrcaSlicer no longer starts, start it once with DRI_PRIME=0 in the environment to get back here."
 msgstr "En un ordinador amb dues GPU, executa APslicer a la GPU dedicada en lloc de la que controla la pantalla. Alguns sistemes Wayland no poden mostrar els fotogrames renderitzats a l'altra GPU, o ni tan sols aconsegueixen obrir la finestra. Desactiveu-ho si la vista 3D es queda buida; si APslicer ja no s'inicia, inicieu-lo una vegada amb DRI_PRIME=0 a l'entorn per tornar aquí."
 
+# AI Translated
+msgid "Accessibility"
+msgstr "Accessibilitat"
+
+# AI Translated
+msgid "Dyslexia-friendly"
+msgstr "Adaptada a la dislèxia"
+
+# AI Translated
+msgid "Easier to read"
+msgstr "Més fàcil de llegir"
+
+# AI Translated
+msgid "Dyslexia-friendly: heavier bottoms and more space between the letters. Easier to read: letters and digits that cannot be confused."
+msgstr "Adaptada a la dislèxia: part inferior de les lletres més gruixuda i més espai entre elles. Més fàcil de llegir: lletres i xifres que no es poden confondre."
+
+# AI Translated
+msgid "Text size"
+msgstr "Mida del text"
+
+# AI Translated
+msgid "Standard size"
+msgstr "Mida normal"
+
+# AI Translated
+msgid "Large"
+msgstr "Gran"
+
+# AI Translated
+msgid "Very large"
+msgstr "Molt gran"
+
+# AI Translated
+msgid "Stronger contrast"
+msgstr "Contrast reforçat"
+
+# AI Translated
+msgid "Pale texts and lines become darker, or lighter in dark mode."
+msgstr "Els textos i les línies pàl·lids es tornen més foscos, o més clars en mode fosc."
+
+# AI Translated
+msgid "Colour blindness"
+msgstr "Daltonisme"
+
+# AI Translated
+msgid "Default colours"
+msgstr "Colors predeterminats"
+
+# AI Translated
+msgid "Red and green"
+msgstr "Vermell i verd"
+
+# AI Translated
+msgid "Blue and yellow"
+msgstr "Blau i groc"
+
+# AI Translated
+msgid "Changes the colours that carry a meaning, such as green for good and red for a problem, and the colours of the sliced preview."
+msgstr "Canvia els colors que tenen un significat, com el verd per al que és correcte i el vermell per a un problema, i els colors de la previsualització del laminat."
+
 msgid "Features"
 msgstr "Funcionalitats"
 
@@ -14429,6 +14489,10 @@ msgstr "Hi ha tipus de broquet sense establir. Establiu els tipus de broquet de 
 
 msgid "Sync extruder infomation"
 msgstr "Sincronitza la informació de l'extrusor"
+
+# AI Translated
+msgid "Share my settings"
+msgstr "Compartir els meus ajustos"
 
 # AI Translated
 msgid "Delete this printer"
@@ -44357,6 +44421,24 @@ msgstr "Mentrestant, uniu-vos a nosaltres a Discord"
 # AI Translated
 msgid "The settings of this printer have not been confirmed yet. Print a small test piece first and watch the first layer."
 msgstr "Els ajustos d'aquesta impressora encara no s'han confirmat. Imprimiu primer una peça petita de prova i vigileu la primera capa."
+
+# AI Translated
+msgid "Save the settings to share"
+msgstr "Desar els ajustos per compartir"
+
+# AI Translated
+msgid "The file could not be saved."
+msgstr "No s'ha pogut desar el fitxer."
+
+# AI Translated
+msgid ""
+"The file is ready, without your private information such as the address of your printer.\n"
+"\n"
+"The sharing form now opens in your browser (a GitHub account is needed). Drop the file there, with a photo and a video of your print."
+msgstr ""
+"El fitxer està a punt, sense la vostra informació privada, com l'adreça de la impressora.\n"
+"\n"
+"El formulari per compartir s'obrirà ara al navegador (cal un compte de GitHub). Deixeu-hi el fitxer, amb una foto i un vídeo de la vostra impressió."
 
 # AI Translated
 msgid "Choose what this button does: print, send or export"

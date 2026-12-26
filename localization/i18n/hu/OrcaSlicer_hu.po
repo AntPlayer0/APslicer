@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 00:11+0100\n"
+"POT-Creation-Date: 2026-12-26 10:07+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -12441,6 +12441,66 @@ msgstr "Renderelés a dedikált GPU-n"
 msgid "On a computer with two GPUs, run OrcaSlicer on the discrete GPU instead of the one that drives the display. Some Wayland systems cannot show frames rendered on the other GPU, or fail to open the window at all. Turn this off if the 3D view stays empty; if OrcaSlicer no longer starts, start it once with DRI_PRIME=0 in the environment to get back here."
 msgstr "Két GPU-val rendelkező számítógépen az APslicer a kijelzőt meghajtó GPU helyett a dedikált GPU-n fut. Egyes Wayland-rendszerek nem tudják megjeleníteni a másik GPU-n renderelt képkockákat, vagy egyáltalán nem nyitják meg az ablakot. Kapcsold ki, ha a 3D nézet üres marad; ha az APslicer már el sem indul, indítsd el egyszer DRI_PRIME=0 környezeti változóval, hogy visszajuss ide."
 
+# AI Translated
+msgid "Accessibility"
+msgstr "Akadálymentesség"
+
+# AI Translated
+msgid "Dyslexia-friendly"
+msgstr "Diszlexiabarát"
+
+# AI Translated
+msgid "Easier to read"
+msgstr "Könnyebben olvasható"
+
+# AI Translated
+msgid "Dyslexia-friendly: heavier bottoms and more space between the letters. Easier to read: letters and digits that cannot be confused."
+msgstr "Diszlexiabarát: vastagabb betűtalpak és nagyobb betűköz. Könnyebben olvasható: összetéveszthetetlen betűk és számjegyek."
+
+# AI Translated
+msgid "Text size"
+msgstr "Szövegméret"
+
+# AI Translated
+msgid "Standard size"
+msgstr "Normál méret"
+
+# AI Translated
+msgid "Large"
+msgstr "Nagy"
+
+# AI Translated
+msgid "Very large"
+msgstr "Nagyon nagy"
+
+# AI Translated
+msgid "Stronger contrast"
+msgstr "Erősebb kontraszt"
+
+# AI Translated
+msgid "Pale texts and lines become darker, or lighter in dark mode."
+msgstr "A halvány szövegek és vonalak sötétebbek lesznek, sötét módban pedig világosabbak."
+
+# AI Translated
+msgid "Colour blindness"
+msgstr "Színtévesztés"
+
+# AI Translated
+msgid "Default colours"
+msgstr "Alapértelmezett színek"
+
+# AI Translated
+msgid "Red and green"
+msgstr "Piros és zöld"
+
+# AI Translated
+msgid "Blue and yellow"
+msgstr "Kék és sárga"
+
+# AI Translated
+msgid "Changes the colours that carry a meaning, such as green for good and red for a problem, and the colours of the sliced preview."
+msgstr "Megváltoztatja a jelentéssel bíró színeket, például a jót jelző zöldet és a problémát jelző pirosat, valamint a szeletelési előnézet színeit."
+
 msgid "Features"
 msgstr "Funkciók"
 
@@ -14338,6 +14398,10 @@ msgstr "Néhány fúvókatípus nincs beállítva. Állítsd be az összes extru
 
 msgid "Sync extruder infomation"
 msgstr "Extruder információk szinkronizálása"
+
+# AI Translated
+msgid "Share my settings"
+msgstr "Beállításaim megosztása"
 
 # AI Translated
 msgid "Delete this printer"
@@ -44224,6 +44288,24 @@ msgstr "Addig is csatlakozz hozzánk a Discordon"
 # AI Translated
 msgid "The settings of this printer have not been confirmed yet. Print a small test piece first and watch the first layer."
 msgstr "A nyomtató beállításai még nincsenek megerősítve. Először nyomtasson egy kis tesztdarabot, és figyelje az első réteget."
+
+# AI Translated
+msgid "Save the settings to share"
+msgstr "Megosztandó beállítások mentése"
+
+# AI Translated
+msgid "The file could not be saved."
+msgstr "A fájlt nem sikerült menteni."
+
+# AI Translated
+msgid ""
+"The file is ready, without your private information such as the address of your printer.\n"
+"\n"
+"The sharing form now opens in your browser (a GitHub account is needed). Drop the file there, with a photo and a video of your print."
+msgstr ""
+"A fájl elkészült, személyes adatok, például a nyomtató címe nélkül.\n"
+"\n"
+"A megosztási űrlap most megnyílik a böngészőben (GitHub-fiók szükséges). Húzza oda a fájlt a nyomatáról készült fotóval és videóval együtt."
 
 # AI Translated
 msgid "Choose what this button does: print, send or export"

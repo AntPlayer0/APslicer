@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OrcaSlicer 2.3.0-rc\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 00:11+0100\n"
+"POT-Creation-Date: 2026-12-26 10:07+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Krzysztof Morga <<tlumaczeniebs@gmail.com>>\n"
 "Language-Team: \n"
@@ -12596,6 +12596,67 @@ msgid "On a computer with two GPUs, run OrcaSlicer on the discrete GPU instead o
 msgstr "Na komputerze z dwoma GPU uruchamiaj APslicer na dedykowanym GPU zamiast na tym, który obsługuje wyświetlacz. Niektóre systemy Wayland nie potrafią wyświetlić klatek renderowanych na drugim GPU albo w ogóle nie otwierają okna. Wyłącz tę opcję, jeśli widok 3D pozostaje pusty; jeśli APslicer przestanie się uruchamiać, uruchom go raz z DRI_PRIME=0 w środowisku, aby tu wrócić."
 
 # AI Translated
+msgid "Accessibility"
+msgstr "Ułatwienia dostępu"
+
+# AI Translated
+msgid "Dyslexia-friendly"
+msgstr "Dla osób z dysleksją"
+
+# AI Translated
+msgid "Easier to read"
+msgstr "Łatwiejsza do czytania"
+
+# AI Translated
+msgid "Dyslexia-friendly: heavier bottoms and more space between the letters. Easier to read: letters and digits that cannot be confused."
+msgstr "Dla osób z dysleksją: grubszy dół liter i większe odstępy między nimi. Łatwiejsza do czytania: litery i cyfry, których nie da się pomylić."
+
+# AI Translated
+msgid "Text size"
+msgstr "Rozmiar tekstu"
+
+# AI Translated
+msgid "Standard size"
+msgstr "Zwykły rozmiar"
+
+# AI Translated
+msgid "Large"
+msgstr "Duży"
+
+# AI Translated
+msgid "Very large"
+msgstr "Bardzo duży"
+
+# AI Translated
+msgid "Stronger contrast"
+msgstr "Większy kontrast"
+
+# AI Translated
+msgid "Pale texts and lines become darker, or lighter in dark mode."
+msgstr "Blade teksty i linie stają się ciemniejsze, a w trybie ciemnym jaśniejsze."
+
+# AI Translated
+msgid "Colour blindness"
+msgstr "Daltonizm"
+
+# AI Translated
+# Needs human review: Rewrote a person's translation: plural colours, several values
+msgid "Default colours"
+msgstr "Kolory domyślne"
+
+# AI Translated
+msgid "Red and green"
+msgstr "Czerwony i zielony"
+
+# AI Translated
+msgid "Blue and yellow"
+msgstr "Niebieski i żółty"
+
+# AI Translated
+msgid "Changes the colours that carry a meaning, such as green for good and red for a problem, and the colours of the sliced preview."
+msgstr "Zmienia kolory, które mają znaczenie, np. zielony, gdy jest dobrze, i czerwony przy problemie, oraz kolory podglądu cięcia."
+
+# AI Translated
 msgid "Features"
 msgstr "Funkcje"
 
@@ -14549,6 +14610,10 @@ msgstr "Istnieją niezdefiniowane typy dysz. Przed synchronizacją należy ustaw
 
 msgid "Sync extruder infomation"
 msgstr "Synchronizacja informacji o ekstruderze"
+
+# AI Translated
+msgid "Share my settings"
+msgstr "Udostępnij moje ustawienia"
 
 # AI Translated
 msgid "Delete this printer"
@@ -44704,6 +44769,24 @@ msgstr "Tymczasem dołącz do nas na Discordzie"
 # AI Translated
 msgid "The settings of this printer have not been confirmed yet. Print a small test piece first and watch the first layer."
 msgstr "Ustawienia tej drukarki nie zostały jeszcze potwierdzone. Najpierw wydrukuj mały element testowy i obserwuj pierwszą warstwę."
+
+# AI Translated
+msgid "Save the settings to share"
+msgstr "Zapisz ustawienia do udostępnienia"
+
+# AI Translated
+msgid "The file could not be saved."
+msgstr "Nie udało się zapisać pliku."
+
+# AI Translated
+msgid ""
+"The file is ready, without your private information such as the address of your printer.\n"
+"\n"
+"The sharing form now opens in your browser (a GitHub account is needed). Drop the file there, with a photo and a video of your print."
+msgstr ""
+"Plik jest gotowy i nie zawiera prywatnych informacji, takich jak adres drukarki.\n"
+"\n"
+"Formularz udostępniania otworzy się teraz w przeglądarce (potrzebne jest konto GitHub). Upuść tam plik razem ze zdjęciem i filmem wydruku."
 
 # AI Translated
 msgid "Choose what this button does: print, send or export"

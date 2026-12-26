@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 00:11+0100\n"
+"POT-Creation-Date: 2026-12-26 10:07+0100\n"
 "PO-Revision-Date: 2025-11-28 13:48-0600\n"
 "Last-Translator: tntchn <15895303+tntchn@users.noreply.github.com>\n"
 "Language-Team: \n"
@@ -12796,6 +12796,66 @@ msgstr "使用獨立顯示卡渲染"
 msgid "On a computer with two GPUs, run OrcaSlicer on the discrete GPU instead of the one that drives the display. Some Wayland systems cannot show frames rendered on the other GPU, or fail to open the window at all. Turn this off if the 3D view stays empty; if OrcaSlicer no longer starts, start it once with DRI_PRIME=0 in the environment to get back here."
 msgstr "在有兩張顯示卡的電腦上，使用獨立顯示卡而非負責顯示輸出的顯示卡執行 APslicer。部分 Wayland 系統無法顯示另一張顯示卡渲染的畫面，甚至無法開啟視窗。若 3D 視圖一直空白，請關閉此選項；若 APslicer 無法再啟動，請在環境變數中設定 DRI_PRIME=0 啟動一次，即可回到此處。"
 
+# AI Translated
+msgid "Accessibility"
+msgstr "協助工具"
+
+# AI Translated
+msgid "Dyslexia-friendly"
+msgstr "適合閱讀障礙者"
+
+# AI Translated
+msgid "Easier to read"
+msgstr "更易閱讀"
+
+# AI Translated
+msgid "Dyslexia-friendly: heavier bottoms and more space between the letters. Easier to read: letters and digits that cannot be confused."
+msgstr "適合閱讀障礙者：字母底部較粗，字母間距較大。更易閱讀：字母和數字不會混淆。"
+
+# AI Translated
+msgid "Text size"
+msgstr "文字大小"
+
+# AI Translated
+msgid "Standard size"
+msgstr "標準大小"
+
+# AI Translated
+msgid "Large"
+msgstr "大"
+
+# AI Translated
+msgid "Very large"
+msgstr "特大"
+
+# AI Translated
+msgid "Stronger contrast"
+msgstr "加強對比"
+
+# AI Translated
+msgid "Pale texts and lines become darker, or lighter in dark mode."
+msgstr "淺色的文字和線條會變深，在深色模式下則變亮。"
+
+# AI Translated
+msgid "Colour blindness"
+msgstr "色盲"
+
+# AI Translated
+msgid "Default colours"
+msgstr "預設顏色"
+
+# AI Translated
+msgid "Red and green"
+msgstr "紅色和綠色"
+
+# AI Translated
+msgid "Blue and yellow"
+msgstr "藍色和黃色"
+
+# AI Translated
+msgid "Changes the colours that carry a meaning, such as green for good and red for a problem, and the colours of the sliced preview."
+msgstr "變更帶有意義的顏色，例如表示正常的綠色和表示問題的紅色，以及切片預覽的顏色。"
+
 msgid "Features"
 msgstr "功能"
 
@@ -14715,6 +14775,10 @@ msgstr "有未設定的噴嘴類型。請在同步前設定所有擠出機的噴
 
 msgid "Sync extruder infomation"
 msgstr "同步擠出機資訊"
+
+# AI Translated
+msgid "Share my settings"
+msgstr "分享我的設定"
 
 # AI Translated
 msgid "Delete this printer"
@@ -45328,6 +45392,24 @@ msgstr "在此期間，歡迎加入我們的 Discord"
 # AI Translated
 msgid "The settings of this printer have not been confirmed yet. Print a small test piece first and watch the first layer."
 msgstr "此列印機的設定尚未確認。請先列印一個小測試件，並觀察首層。"
+
+# AI Translated
+msgid "Save the settings to share"
+msgstr "儲存要分享的設定"
+
+# AI Translated
+msgid "The file could not be saved."
+msgstr "無法儲存檔案。"
+
+# AI Translated
+msgid ""
+"The file is ready, without your private information such as the address of your printer.\n"
+"\n"
+"The sharing form now opens in your browser (a GitHub account is needed). Drop the file there, with a photo and a video of your print."
+msgstr ""
+"檔案已準備好，不包含列印機位址等您的隱私資訊。\n"
+"\n"
+"現在將在瀏覽器中開啟分享表單（需要 GitHub 帳號）。請將檔案連同列印成品的照片和影片一起拖放到表單中。"
 
 # AI Translated
 msgid "Choose what this button does: print, send or export"

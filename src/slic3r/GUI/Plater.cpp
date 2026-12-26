@@ -5,6 +5,7 @@
 #include "APslicerCreality.hpp"
 #include "APslicerSupprimer.hpp"
 #include "APslicerConfiance.hpp"
+#include "APslicerPartage.hpp"
 #include "slic3r/GUI/APslicerTheme.hpp"
 #include "LazyPage.hpp"
 #include "../Utils/NetworkAgent.hpp"
@@ -2891,12 +2892,17 @@ Sidebar::Sidebar(Plater *parent)
         });
 
         // APslicer : « Mon imprimante est modifiée » (extrudeur, firmware, palpeur, buse)
-        auto* apsl_mods = new ScalableButton(p->m_panel_printer_title, wxID_ANY, "edit");
+        auto* apsl_mods = new ScalableButton(p->m_panel_printer_title, wxID_ANY, "aps_cle");
         apsl_mods->SetToolTip(_L("My printer is modified"));
         apsl_mods->Bind(wxEVT_BUTTON, [this](wxCommandEvent&) {
             ApslicerModsDialog dlg(this->GetParent());
             dlg.ShowModal();
         });
+
+        // APslicer : partager ses réglages
+        auto* apsl_partage = new ScalableButton(p->m_panel_printer_title, wxID_ANY, "aps_partage");
+        apsl_partage->SetToolTip(_L("Share my settings"));
+        apsl_partage->Bind(wxEVT_BUTTON, [apsl_partage](wxCommandEvent&) { apslicer_menu_partager(apsl_partage); });
 
         // APslicer : supprimer l'imprimante choisie
         auto* apsl_suppr = new ScalableButton(p->m_panel_printer_title, wxID_ANY, "aps_trash");
@@ -2931,6 +2937,7 @@ Sidebar::Sidebar(Plater *parent)
         h_sizer_title->Add(p->m_text_printer_settings, 1, wxALIGN_CENTER | wxRIGHT, FromDIP(SidebarProps::WideSpacing()));
         //h_sizer_title->AddStretchSpacer();
         h_sizer_title->Add(apsl_mods, 0, wxALIGN_CENTER | wxRIGHT, FromDIP(SidebarProps::WideSpacing())); // APslicer
+        h_sizer_title->Add(apsl_partage, 0, wxALIGN_CENTER | wxRIGHT, FromDIP(SidebarProps::WideSpacing())); // APslicer
         h_sizer_title->Add(apsl_suppr, 0, wxALIGN_CENTER | wxRIGHT, FromDIP(SidebarProps::WideSpacing())); // APslicer
         h_sizer_title->Add(p->m_printer_connect , 0, wxALIGN_CENTER | wxRIGHT, FromDIP(SidebarProps::WideSpacing())); // used larger margin to prevent accidental clicks
         h_sizer_title->Add(p->m_printer_bbl_sync, 0, wxALIGN_CENTER | wxRIGHT, FromDIP(SidebarProps::WideSpacing())); // used larger margin to prevent accidental clicks

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 00:11+0100\n"
+"POT-Creation-Date: 2026-12-26 10:07+0100\n"
 "PO-Revision-Date: 2026-10-30 19:59-0300\n"
 "Last-Translator: Alexandre Folle de Menezes\n"
 "Language-Team: Portuguese, Brazilian\n"
@@ -11906,6 +11906,66 @@ msgstr "Renderizar na GPU dedicada"
 msgid "On a computer with two GPUs, run OrcaSlicer on the discrete GPU instead of the one that drives the display. Some Wayland systems cannot show frames rendered on the other GPU, or fail to open the window at all. Turn this off if the 3D view stays empty; if OrcaSlicer no longer starts, start it once with DRI_PRIME=0 in the environment to get back here."
 msgstr "Em um computador com duas GPUs, executa o APslicer na GPU dedicada em vez da que controla a tela. Alguns sistemas Wayland não conseguem exibir quadros renderizados na outra GPU, ou nem conseguem abrir a janela. Desative esta opção se a visualização 3D ficar vazia; se o APslicer não iniciar mais, inicie-o uma vez com DRI_PRIME=0 no ambiente para voltar aqui."
 
+# AI Translated
+msgid "Accessibility"
+msgstr "Acessibilidade"
+
+# AI Translated
+msgid "Dyslexia-friendly"
+msgstr "Adaptada à dislexia"
+
+# AI Translated
+msgid "Easier to read"
+msgstr "Mais fácil de ler"
+
+# AI Translated
+msgid "Dyslexia-friendly: heavier bottoms and more space between the letters. Easier to read: letters and digits that cannot be confused."
+msgstr "Adaptada à dislexia: parte de baixo das letras mais grossa e mais espaço entre elas. Mais fácil de ler: letras e números que não se confundem."
+
+# AI Translated
+msgid "Text size"
+msgstr "Tamanho do texto"
+
+# AI Translated
+msgid "Standard size"
+msgstr "Tamanho normal"
+
+# AI Translated
+msgid "Large"
+msgstr "Grande"
+
+# AI Translated
+msgid "Very large"
+msgstr "Muito grande"
+
+# AI Translated
+msgid "Stronger contrast"
+msgstr "Contraste mais forte"
+
+# AI Translated
+msgid "Pale texts and lines become darker, or lighter in dark mode."
+msgstr "Textos e linhas claros ficam mais escuros, ou mais claros no modo escuro."
+
+# AI Translated
+msgid "Colour blindness"
+msgstr "Daltonismo"
+
+# AI Translated
+msgid "Default colours"
+msgstr "Cores padrão"
+
+# AI Translated
+msgid "Red and green"
+msgstr "Vermelho e verde"
+
+# AI Translated
+msgid "Blue and yellow"
+msgstr "Azul e amarelo"
+
+# AI Translated
+msgid "Changes the colours that carry a meaning, such as green for good and red for a problem, and the colours of the sliced preview."
+msgstr "Muda as cores que têm um significado, como verde para o que está certo e vermelho para um problema, e as cores da pré-visualização do fatiamento."
+
 msgid "Features"
 msgstr "Recursos"
 
@@ -13695,6 +13755,10 @@ msgstr "Existem tipos de bico não configurados. Configure os tipos de bico de t
 
 msgid "Sync extruder infomation"
 msgstr "Sincronizar informações da extrusora"
+
+# AI Translated
+msgid "Share my settings"
+msgstr "Compartilhar minhas configurações"
 
 # AI Translated
 msgid "Delete this printer"
@@ -42105,6 +42169,24 @@ msgstr "Enquanto isso, junte-se a nós no Discord"
 # AI Translated
 msgid "The settings of this printer have not been confirmed yet. Print a small test piece first and watch the first layer."
 msgstr "As configurações desta impressora ainda não foram confirmadas. Imprima primeiro uma pequena peça de teste e observe a primeira camada."
+
+# AI Translated
+msgid "Save the settings to share"
+msgstr "Salvar as configurações para compartilhar"
+
+# AI Translated
+msgid "The file could not be saved."
+msgstr "Não foi possível salvar o arquivo."
+
+# AI Translated
+msgid ""
+"The file is ready, without your private information such as the address of your printer.\n"
+"\n"
+"The sharing form now opens in your browser (a GitHub account is needed). Drop the file there, with a photo and a video of your print."
+msgstr ""
+"O arquivo está pronto, sem suas informações privadas, como o endereço da impressora.\n"
+"\n"
+"O formulário de compartilhamento será aberto no navegador (é preciso ter uma conta do GitHub). Solte o arquivo lá, com uma foto e um vídeo da sua impressão."
 
 # AI Translated
 msgid "Choose what this button does: print, send or export"

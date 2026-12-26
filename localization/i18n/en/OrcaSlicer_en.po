@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 00:11+0100\n"
+"POT-Creation-Date: 2026-12-26 10:07+0100\n"
 "PO-Revision-Date: 2026-06-17 15:44-0300\n"
 "Last-Translator: Alexandre Folle de Menezes\n"
 "Language-Team: \n"
@@ -10873,6 +10873,51 @@ msgstr ""
 msgid "On a computer with two GPUs, run OrcaSlicer on the discrete GPU instead of the one that drives the display. Some Wayland systems cannot show frames rendered on the other GPU, or fail to open the window at all. Turn this off if the 3D view stays empty; if OrcaSlicer no longer starts, start it once with DRI_PRIME=0 in the environment to get back here."
 msgstr "On a computer with two GPUs, run APslicer on the discrete GPU instead of the one that drives the display. Some Wayland systems cannot show frames rendered on the other GPU, or fail to open the window at all. Turn this off if the 3D view stays empty; if APslicer no longer starts, start it once with DRI_PRIME=0 in the environment to get back here."
 
+msgid "Accessibility"
+msgstr ""
+
+msgid "Dyslexia-friendly"
+msgstr ""
+
+msgid "Easier to read"
+msgstr ""
+
+msgid "Dyslexia-friendly: heavier bottoms and more space between the letters. Easier to read: letters and digits that cannot be confused."
+msgstr ""
+
+msgid "Text size"
+msgstr ""
+
+msgid "Standard size"
+msgstr ""
+
+msgid "Large"
+msgstr ""
+
+msgid "Very large"
+msgstr ""
+
+msgid "Stronger contrast"
+msgstr ""
+
+msgid "Pale texts and lines become darker, or lighter in dark mode."
+msgstr ""
+
+msgid "Colour blindness"
+msgstr ""
+
+msgid "Default colours"
+msgstr ""
+
+msgid "Red and green"
+msgstr ""
+
+msgid "Blue and yellow"
+msgstr ""
+
+msgid "Changes the colours that carry a meaning, such as green for good and red for a problem, and the colours of the sliced preview."
+msgstr ""
+
 msgid "Features"
 msgstr ""
 
@@ -12425,6 +12470,9 @@ msgid "There are unset nozzle types. Please set the nozzle types of all extruder
 msgstr ""
 
 msgid "Sync extruder infomation"
+msgstr ""
+
+msgid "Share my settings"
 msgstr ""
 
 msgid "Delete this printer"
@@ -36580,6 +36628,18 @@ msgid "Meanwhile, join us on Discord"
 msgstr ""
 
 msgid "The settings of this printer have not been confirmed yet. Print a small test piece first and watch the first layer."
+msgstr ""
+
+msgid "Save the settings to share"
+msgstr ""
+
+msgid "The file could not be saved."
+msgstr ""
+
+msgid ""
+"The file is ready, without your private information such as the address of your printer.\n"
+"\n"
+"The sharing form now opens in your browser (a GitHub account is needed). Drop the file there, with a photo and a video of your print."
 msgstr ""
 
 msgid "Choose what this button does: print, send or export"

@@ -43,6 +43,11 @@ wxFont Label::sysFont(int size, bool bold)
         face = "NanumGothic";
     }
 
+    // APslicer : police et taille choisies dans Accessibilité
+    if (*::aptheme::police_nom() != 0)
+        face = ::aptheme::police_nom();
+    size = (size * ::aptheme::accessibilite().taille + 50) / 100;
+
     wxFont font{size, wxFONTFAMILY_SWISS, wxFONTSTYLE_NORMAL, bold ? wxFONTWEIGHT_BOLD : wxFONTWEIGHT_NORMAL, false, face};
     font.SetFaceName(face);
     if (!font.IsOk()) {
@@ -102,14 +107,15 @@ static bool fc_font_available(const char *family_name)
 
 void Label::initSysFont()
 {
+    static bool polices_chargees = false; // APslicer : rappelée quand la police change
 #if defined(__linux__) || defined(_WIN32)
     // On Linux, skip AddPrivateFont for fonts already known to fontconfig
     // (e.g. installed system-wide in a Flatpak).  Calling AddPrivateFont
     // triggers a Pango crash in ensure_faces() on Pango >= 1.48 (GNOME 49+),
     // because FcConfigAppFontAddFile invalidates Pango's cached font map.
-    bool load_fonts = true;
+    bool load_fonts = !polices_chargees;
 #ifdef __linux__
-    load_fonts = !fc_font_available("HarmonyOS Sans SC") || !fc_font_available("NanumGothic") || !fc_font_available("Sarabun");
+    load_fonts = load_fonts && (!fc_font_available("HarmonyOS Sans SC") || !fc_font_available("NanumGothic") || !fc_font_available("Sarabun") || !fc_font_available("APslicer Lecture"));
 #endif
     if (load_fonts) {
         const std::string &resource_path = Slic3r::resources_dir();
@@ -119,8 +125,11 @@ void Label::initSysFont()
         wxFont::AddPrivateFont(wxString::FromUTF8(resource_path + "/fonts/NanumGothic-Bold.ttf"));
         wxFont::AddPrivateFont(wxString::FromUTF8(resource_path + "/fonts/Sarabun-Medium.ttf"));
         wxFont::AddPrivateFont(wxString::FromUTF8(resource_path + "/fonts/Sarabun-SemiBold.ttf"));
+        for (const char* f : {"APslicer_Lecture_Regular", "APslicer_Lecture_Bold", "AtkinsonHyperlegibleNext_Regular", "AtkinsonHyperlegibleNext_Bold"})
+            wxFont::AddPrivateFont(wxString::FromUTF8(resource_path + "/fonts/" + f + ".ttf"));
     }
 #endif
+    polices_chargees = true;
     Head_48 = Label::sysFont(48, true);
     Head_32 = Label::sysFont(32, true);
     Head_24 = Label::sysFont(24, true);
