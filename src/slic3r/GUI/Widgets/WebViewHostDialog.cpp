@@ -1,5 +1,9 @@
 #include "WebViewHostDialog.hpp"
 #include "slic3r/GUI/APslicerTheme.hpp"
+#include <iterator>
+#include <boost/nowide/fstream.hpp>
+#include <wx/base64.h>
+#include "libslic3r/Utils.hpp"
 
 #include "WebView.hpp"
 #include "slic3r/GUI/GUI.hpp"
@@ -82,6 +86,20 @@ std::string host_theme_vars_css()
     s += std::string("html:root[data-orca-theme=\"light\"],html:root:not([data-orca-theme]){")
          + "--checked-bg:" + ::aptheme::shade(6) + ";--focus-bg:" + ::aptheme::shade(8) + ";}";
     s += std::string("html:root[data-orca-theme=\"dark\"]{--main-color:") + ::aptheme::shade(1) + ";}";
+    // APslicer : accessibilité des pages web. Le navigateur intégré ne voit pas nos polices : elle est jointe à la page.
+    if (const std::string fichier = ::aptheme::police_fichier(false); !fichier.empty()) {
+        static std::string nom, donnees;
+        if (nom != fichier) {
+            boost::nowide::ifstream f(resources_dir() + "/fonts/" + fichier, std::ios::binary);
+            const std::string octets((std::istreambuf_iterator<char>(f)), std::istreambuf_iterator<char>());
+            donnees = wxBase64Encode(octets.data(), octets.size()).ToStdString();
+            nom     = fichier;
+        }
+        s += "@font-face{font-family:'APslicer Page';src:url(data:font/ttf;base64," + donnees + ");}";
+        s += "body,body *{font-family:'APslicer Page',system-ui,sans-serif !important;}";
+    }
+    if (::aptheme::accessibilite().taille != 100)
+        s += "body{zoom:" + std::to_string(::aptheme::accessibilite().taille) + "%;}";
     return s;
 }
 

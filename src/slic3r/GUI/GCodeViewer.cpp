@@ -1716,6 +1716,23 @@ void GCodeViewer::load_as_gcode(const GCodeProcessorResult& gcode_result, const 
 
     // send data to the viewer
     m_viewer.reset_default_extrusion_roles_colors();
+    // APslicer : aperçu lisible par les daltoniens (clarté différente pour chaque type de ligne, dégradé « cividis »)
+    if (!::aptheme::accessibilite().vision.empty()) {
+        using R = libvgcode::EGCodeExtrusionRole;
+        const std::vector<std::pair<R, libvgcode::Color>> roles = {
+            {R::Perimeter, {230, 159, 0}}, {R::ExternalPerimeter, {213, 94, 0}}, {R::OverhangPerimeter, {0, 58, 125}},
+            {R::InternalInfill, {86, 180, 233}}, {R::SolidInfill, {204, 121, 167}}, {R::TopSolidInfill, {240, 228, 66}},
+            {R::Ironing, {255, 244, 180}}, {R::BridgeInfill, {0, 114, 178}}, {R::InternalBridgeInfill, {120, 150, 215}},
+            {R::BottomSurface, {130, 60, 105}}, {R::Skirt, {130, 130, 130}}, {R::Brim, {85, 85, 85}},
+            {R::SupportMaterial, {0, 158, 115}}, {R::SupportMaterialInterface, {165, 225, 200}}, {R::SupportTransition, {0, 90, 66}},
+            {R::WipeTower, {195, 195, 195}}};
+        for (const auto& [role, couleur] : roles)
+            m_viewer.set_extrusion_role_color(role, couleur);
+        const libvgcode::Palette degrade = {{0, 34, 78}, {18, 53, 112}, {59, 73, 108}, {87, 93, 109}, {112, 113, 115}, {138, 134, 120},
+                                            {165, 156, 116}, {195, 179, 105}, {225, 204, 85}, {254, 232, 56}};
+        for (int vue = int(libvgcode::EViewType::Speed); vue <= int(libvgcode::EViewType::Jerk); ++vue)
+            m_viewer.set_color_range_palette(libvgcode::EViewType(vue), degrade);
+    }
     m_viewer.load(std::move(data));
 
     // Belt printers: libvgcode labels a layer with the height of its toolpaths, which

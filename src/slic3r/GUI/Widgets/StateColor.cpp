@@ -193,7 +193,12 @@ std::map<wxColour, wxColour> const & StateColor::GetDarkMap()
 
 void StateColor::SetDarkMode(bool dark) { gDarkMode = dark; }
 
-inline wxColour darkModeColorFor2(wxColour const &color)
+static wxColour couleur_du_mode(wxColour const &color);
+
+// APslicer : contraste renforcé et daltonisme, par-dessus les couleurs du mode
+inline wxColour darkModeColorFor2(wxColour const &color) { return ::aptheme::couleur_accessible(couleur_du_mode(color), gDarkMode); }
+
+static wxColour couleur_du_mode(wxColour const &color)
 {
     // APslicer texte et fond : la couleur choisie par l'utilisateur remplace celle d'origine
     if (!gDarkMode)

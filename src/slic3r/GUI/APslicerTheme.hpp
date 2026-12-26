@@ -122,6 +122,74 @@ inline bool dark_light_tint(const wxColour& c, wxColour& out)
     return true;
 }
 
+// Accessibilité (Paramètres > Général > Accessibilité) : police, taille du texte, contraste et daltonisme.
+struct Accessibilite
+{
+    std::string police;          // vide = d'origine, « dyslexie », « lisible »
+    int         taille = 100;    // en %
+    bool        contraste = false;
+    std::string vision;          // vide, « rouge_vert » (deutan et protan) ou « bleu_jaune » (tritan)
+    int         generation = 0;  // augmente à chaque changement : la vue 3D recharge alors sa police
+};
+
+inline Accessibilite& accessibilite()
+{
+    static Accessibilite a;
+    return a;
+}
+
+// Le chinois, le japonais, le coréen et le thaï gardent leur police : les polices adaptées n'ont pas ces écritures.
+inline void set_accessibilite(const std::string& police, const std::string& taille, bool contraste, const std::string& vision, const std::string& langue)
+{
+    Accessibilite& a = accessibilite();
+    const std::string l = langue.substr(0, 2);
+    a.police    = l == "zh" || l == "ja" || l == "ko" || l == "th" ? std::string() : police;
+    a.taille    = taille == "110" ? 110 : taille == "120" ? 120 : 100;
+    a.contraste = contraste;
+    a.vision    = vision;
+    ++a.generation;
+    ++generation();
+}
+
+inline const char* police_nom()
+{
+    const std::string& p = accessibilite().police;
+    return p == "dyslexie" ? "APslicer Lecture" : p == "lisible" ? "Atkinson Hyperlegible Next" : "";
+}
+
+inline std::string police_fichier(bool gras)
+{
+    const std::string& p = accessibilite().police;
+    return p == "dyslexie" ? (gras ? "APslicer_Lecture_Bold.ttf" : "APslicer_Lecture_Regular.ttf") :
+           p == "lisible"  ? (gras ? "AtkinsonHyperlegibleNext_Bold.ttf" : "AtkinsonHyperlegibleNext_Regular.ttf") : "";
+}
+
+// Couleurs qui portent un sens (vert = bon, rouge = problème) : bleu et orange pour qui confond le rouge et le vert,
+// rouge et bleu-vert francs pour qui confond le bleu et le jaune. Couleurs d'Okabe et Ito, faites pour cela.
+// Contraste renforcé : les gris moyens deviennent nets.
+inline wxColour couleur_accessible(const wxColour& c, bool sombre)
+{
+    const Accessibilite& a = accessibilite();
+    if (!c.IsOk() || c.Alpha() != wxALPHA_OPAQUE || (!a.contraste && a.vision.empty())) return c;
+    const int r = c.Red(), g = c.Green(), b = c.Blue(), mx = std::max({r, g, b}), mn = std::min({r, g, b}), ecart = mx - mn;
+    if (a.contraste && ecart < 18) {
+        if (!sombre && mx > 85 && mx < 180) return wxColour(0x33, 0x36, 0x3A);
+        if (sombre && mx > 110 && mx < 215) return wxColour(0xE8, 0xE8, 0xE8);
+        return c;
+    }
+    if (a.vision.empty() || ecart < 90) return c;
+    if (const wxColour principale = accent(); principale == c) return c; // couleur choisie par la personne
+    const double teinte = mx == r ? 60. * (g - b) / ecart : mx == g ? 120. + 60. * (b - r) / ecart : 240. + 60. * (r - g) / ecart;
+    if (a.vision == "rouge_vert") {
+        if (teinte > 80. && teinte < 172.) return sombre ? wxColour(0x56, 0xB4, 0xE9) : wxColour(0x00, 0x72, 0xB2);
+        if (teinte > -20. && teinte < 12.) return sombre ? wxColour(0xE6, 0x9F, 0x00) : wxColour(0xD5, 0x5E, 0x00);
+    } else {
+        if (teinte > 80. && teinte < 172.) return wxColour(0x00, 0x9E, 0x73);
+        if (teinte > 40. && teinte <= 65.) return wxColour(0xCC, 0x79, 0xA7);
+    }
+    return c;
+}
+
 // Couleurs du texte et du fond choisies par l'utilisateur (Préférences > Apparence).
 // Vide = couleurs d'origine. Elles remplacent les teintes de texte et de fond de fenêtre
 // des deux modes (clair et sombre) partout où l'interface passe par StateColor.

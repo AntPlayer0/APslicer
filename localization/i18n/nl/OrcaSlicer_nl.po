@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 00:11+0100\n"
+"POT-Creation-Date: 2026-12-26 10:07+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -13066,6 +13066,66 @@ msgstr "Renderen op de discrete GPU"
 msgid "On a computer with two GPUs, run OrcaSlicer on the discrete GPU instead of the one that drives the display. Some Wayland systems cannot show frames rendered on the other GPU, or fail to open the window at all. Turn this off if the 3D view stays empty; if OrcaSlicer no longer starts, start it once with DRI_PRIME=0 in the environment to get back here."
 msgstr "Laat APslicer op een computer met twee GPU's draaien op de discrete GPU in plaats van op de GPU die het beeldscherm aanstuurt. Sommige Wayland-systemen kunnen beelden die op de andere GPU zijn gerenderd niet weergeven, of openen het venster helemaal niet. Schakel dit uit als de 3D-weergave leeg blijft; start APslicer, als het niet meer opstart, eenmaal met DRI_PRIME=0 in de omgeving om hier terug te komen."
 
+# AI Translated
+msgid "Accessibility"
+msgstr "Toegankelijkheid"
+
+# AI Translated
+msgid "Dyslexia-friendly"
+msgstr "Geschikt voor dyslexie"
+
+# AI Translated
+msgid "Easier to read"
+msgstr "Makkelijker leesbaar"
+
+# AI Translated
+msgid "Dyslexia-friendly: heavier bottoms and more space between the letters. Easier to read: letters and digits that cannot be confused."
+msgstr "Geschikt voor dyslexie: letters met een dikkere onderkant en meer ruimte ertussen. Makkelijker leesbaar: letters en cijfers die je niet kunt verwarren."
+
+# AI Translated
+msgid "Text size"
+msgstr "Tekstgrootte"
+
+# AI Translated
+msgid "Standard size"
+msgstr "Normale grootte"
+
+# AI Translated
+msgid "Large"
+msgstr "Groot"
+
+# AI Translated
+msgid "Very large"
+msgstr "Zeer groot"
+
+# AI Translated
+msgid "Stronger contrast"
+msgstr "Sterker contrast"
+
+# AI Translated
+msgid "Pale texts and lines become darker, or lighter in dark mode."
+msgstr "Lichte teksten en lijnen worden donkerder, of lichter in de donkere modus."
+
+# AI Translated
+msgid "Colour blindness"
+msgstr "Kleurenblindheid"
+
+# AI Translated
+msgid "Default colours"
+msgstr "Standaardkleuren"
+
+# AI Translated
+msgid "Red and green"
+msgstr "Rood en groen"
+
+# AI Translated
+msgid "Blue and yellow"
+msgstr "Blauw en geel"
+
+# AI Translated
+msgid "Changes the colours that carry a meaning, such as green for good and red for a problem, and the colours of the sliced preview."
+msgstr "Wijzigt kleuren met een betekenis, zoals groen voor goed en rood voor een probleem, en de kleuren van het slicevoorbeeld."
+
 msgid "Features"
 msgstr "Functies"
 
@@ -15079,6 +15139,10 @@ msgstr "Er zijn mondstuktypes die niet zijn ingesteld. Stel de mondstuktypes van
 # AI Translated
 msgid "Sync extruder infomation"
 msgstr "Extruderinformatie synchroniseren"
+
+# AI Translated
+msgid "Share my settings"
+msgstr "Mijn instellingen delen"
 
 # AI Translated
 msgid "Delete this printer"
@@ -46241,6 +46305,24 @@ msgstr "Kom ondertussen bij ons op Discord"
 # AI Translated
 msgid "The settings of this printer have not been confirmed yet. Print a small test piece first and watch the first layer."
 msgstr "De instellingen van deze printer zijn nog niet bevestigd. Print eerst een klein teststuk en let op de eerste laag."
+
+# AI Translated
+msgid "Save the settings to share"
+msgstr "Te delen instellingen opslaan"
+
+# AI Translated
+msgid "The file could not be saved."
+msgstr "Het bestand kon niet worden opgeslagen."
+
+# AI Translated
+msgid ""
+"The file is ready, without your private information such as the address of your printer.\n"
+"\n"
+"The sharing form now opens in your browser (a GitHub account is needed). Drop the file there, with a photo and a video of your print."
+msgstr ""
+"Het bestand is klaar, zonder je privégegevens zoals het adres van je printer.\n"
+"\n"
+"Het deelformulier opent nu in je browser (een GitHub-account is nodig). Zet het bestand daar neer, met een foto en een video van je print."
 
 # AI Translated
 msgid "Choose what this button does: print, send or export"

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 00:11+0100\n"
+"POT-Creation-Date: 2026-12-26 10:07+0100\n"
 "PO-Revision-Date: 2026-08-21 23:18+0300\n"
 "Last-Translator: GlauTech\n"
 "Language-Team: \n"
@@ -12310,6 +12310,66 @@ msgstr "Harici GPU'da işle"
 msgid "On a computer with two GPUs, run OrcaSlicer on the discrete GPU instead of the one that drives the display. Some Wayland systems cannot show frames rendered on the other GPU, or fail to open the window at all. Turn this off if the 3D view stays empty; if OrcaSlicer no longer starts, start it once with DRI_PRIME=0 in the environment to get back here."
 msgstr "İki GPU'lu bir bilgisayarda APslicer'ı ekranı süren GPU yerine harici GPU'da çalıştırır. Bazı Wayland sistemleri diğer GPU'da işlenen kareleri gösteremez ya da pencereyi hiç açamaz. 3D görünüm boş kalırsa bunu kapatın; APslicer artık açılmıyorsa buraya geri dönebilmek için onu bir kez DRI_PRIME=0 ortam değişkeniyle başlatın."
 
+# AI Translated
+msgid "Accessibility"
+msgstr "Erişilebilirlik"
+
+# AI Translated
+msgid "Dyslexia-friendly"
+msgstr "Disleksiye uygun"
+
+# AI Translated
+msgid "Easier to read"
+msgstr "Okuması daha kolay"
+
+# AI Translated
+msgid "Dyslexia-friendly: heavier bottoms and more space between the letters. Easier to read: letters and digits that cannot be confused."
+msgstr "Disleksiye uygun: harflerin alt kısmı daha kalın, araları daha geniş. Okuması daha kolay: birbirine karıştırılamayan harfler ve rakamlar."
+
+# AI Translated
+msgid "Text size"
+msgstr "Metin boyutu"
+
+# AI Translated
+msgid "Standard size"
+msgstr "Normal boyut"
+
+# AI Translated
+msgid "Large"
+msgstr "Büyük"
+
+# AI Translated
+msgid "Very large"
+msgstr "Çok büyük"
+
+# AI Translated
+msgid "Stronger contrast"
+msgstr "Daha güçlü kontrast"
+
+# AI Translated
+msgid "Pale texts and lines become darker, or lighter in dark mode."
+msgstr "Soluk metinler ve çizgiler koyulaşır, karanlık modda ise açılır."
+
+# AI Translated
+msgid "Colour blindness"
+msgstr "Renk körlüğü"
+
+# AI Translated
+msgid "Default colours"
+msgstr "Varsayılan renkler"
+
+# AI Translated
+msgid "Red and green"
+msgstr "Kırmızı ve yeşil"
+
+# AI Translated
+msgid "Blue and yellow"
+msgstr "Mavi ve sarı"
+
+# AI Translated
+msgid "Changes the colours that carry a meaning, such as green for good and red for a problem, and the colours of the sliced preview."
+msgstr "İyi için yeşil, sorun için kırmızı gibi anlam taşıyan renkleri ve dilimleme önizlemesinin renklerini değiştirir."
+
 msgid "Features"
 msgstr "Özellikler"
 
@@ -14225,6 +14285,10 @@ msgstr "Ayarlanmamış nozul tipleri vardır. Lütfen senkronizasyondan önce t�
 
 msgid "Sync extruder infomation"
 msgstr "Ekstruder bilgilerini senkronize et"
+
+# AI Translated
+msgid "Share my settings"
+msgstr "Ayarlarımı paylaş"
 
 # AI Translated
 msgid "Delete this printer"
@@ -44119,6 +44183,24 @@ msgstr "Bu arada Discord'da bize katılın"
 # AI Translated
 msgid "The settings of this printer have not been confirmed yet. Print a small test piece first and watch the first layer."
 msgstr "Bu yazıcının ayarları henüz doğrulanmadı. Önce küçük bir test parçası yazdırın ve ilk katmanı izleyin."
+
+# AI Translated
+msgid "Save the settings to share"
+msgstr "Paylaşılacak ayarları kaydet"
+
+# AI Translated
+msgid "The file could not be saved."
+msgstr "Dosya kaydedilemedi."
+
+# AI Translated
+msgid ""
+"The file is ready, without your private information such as the address of your printer.\n"
+"\n"
+"The sharing form now opens in your browser (a GitHub account is needed). Drop the file there, with a photo and a video of your print."
+msgstr ""
+"Dosya hazır; yazıcınızın adresi gibi özel bilgileriniz içinde yok.\n"
+"\n"
+"Paylaşım formu şimdi tarayıcınızda açılacak (GitHub hesabı gerekir). Dosyayı, baskınızın bir fotoğrafı ve videosuyla birlikte oraya bırakın."
 
 # AI Translated
 msgid "Choose what this button does: print, send or export"

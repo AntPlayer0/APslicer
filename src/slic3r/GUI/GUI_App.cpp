@@ -3327,7 +3327,10 @@ bool GUI_App::on_init_inner()
     wxLog::SetLogLevel(wxLOG_Message);
 #endif
 
-    ::Label::initSysFont();
+    if (app_config != nullptr) // APslicer : accessibilité
+        ::aptheme::set_accessibilite(app_config->get("apslicer_police"), app_config->get("apslicer_taille_texte"),
+                                      app_config->get_bool("apslicer_contraste"), app_config->get("apslicer_vision"), app_config->get("language"));
+    ::Label::initSysFont(); 
 
     // Register wxInspector plugins for Orca custom controls
     RegisterOrcaInspectorPlugins();
@@ -9564,7 +9567,8 @@ void GUI_App::open_preferences(PreferencesTab tab, const std::string& highlight_
         // or sometimes the application crashes into wxDialogBase() destructor
         // so we put it into an inner scope
         // APslicer couleurs : on retient les couleurs avant, pour les appliquer tout de suite si elles changent
-        const std::vector<std::string> apsl_cles = {"apslicer_accent", "apslicer_plate_color", "apslicer_text_color", "apslicer_bg_color", "apslicer_scene_color"};
+        const std::vector<std::string> apsl_cles = {"apslicer_accent", "apslicer_plate_color", "apslicer_text_color", "apslicer_bg_color", "apslicer_scene_color",
+                                                    "apslicer_police", "apslicer_taille_texte", "apslicer_contraste", "apslicer_vision"};
         std::vector<std::string> apsl_avant;
         for (const std::string& k : apsl_cles) apsl_avant.push_back(app_config->get(k));
         PreferencesDialog dlg(mainframe);
@@ -9647,6 +9651,11 @@ void GUI_App::open_preferences(PreferencesTab tab, const std::string& highlight_
         ::aptheme::set_user_colours(app_config->get("apslicer_text_color"), app_config->get("apslicer_bg_color"));
         // APslicer : texte et fond tout de suite
         init_label_colours();
+        // APslicer : police, taille, contraste, daltonisme
+        ::aptheme::set_accessibilite(app_config->get("apslicer_police"), app_config->get("apslicer_taille_texte"),
+                                      app_config->get_bool("apslicer_contraste"), app_config->get("apslicer_vision"), app_config->get("language"));
+        ::Label::initSysFont();
+        init_fonts();
         recreate_GUI(_L("Applying the colours"));
     }
 }

@@ -129,6 +129,8 @@ def appliquer(patch):
     appliquer_securite_archives(patch)
     appliquer_confiance(patch)
     appliquer_sans_plateau(patch)
+    appliquer_accessibilite(patch)
+    appliquer_partage(patch)
     patch('src/slic3r/GUI/GUI_Utils.hpp', [
         (": P(parent, id, title, pos, size, style, name)\n    {\n        int dpi = get_dpi_for_window(this);",
          ": P(parent, id, title, pos, size,\n"
@@ -2054,4 +2056,141 @@ def appliquer_sans_plateau(patch):
         (re.compile(r'(std::string set_temp_gcode = m_writer\.set_bed_temperature\(bed_temp, wait\);\n    if \(! temp_set_by_gcode)\)'), r'\1 && ! m_bed_off_by_start_gcode)'),
         (re.compile(r'(\n        )(gcode \+= m_writer\.set_bed_temperature\(bed_temp\);\n        // Mark the temperature)'),
          r'\1if (! m_bed_off_by_start_gcode)\1    \2'),
+    ])
+
+
+def appliquer_accessibilite(patch):
+    # Dyslexie, vue, daltonisme : réglages appliqués tout de suite (APslicerTheme.hpp)
+    patch('src/slic3r/GUI/Widgets/Label.cpp', [
+        (re.compile(r'(        face = "NanumGothic";\n    \}\n)(?!\n    // APslicer : police)'),
+         r"""\1
+    // APslicer : police et taille choisies dans Accessibilité
+    if (*::aptheme::police_nom() != 0)
+        face = ::aptheme::police_nom();
+    size = (size * ::aptheme::accessibilite().taille + 50) / 100;
+"""),
+        (re.compile(r'(void Label::initSysFont\(\)\n\{\n)(?!    static bool polices)'), r'\1    static bool polices_chargees = false; // APslicer : rappelée quand la police change\n'),
+        ('    bool load_fonts = true;\n#ifdef __linux__\n    load_fonts = !fc', '    bool load_fonts = !polices_chargees;\n#ifdef __linux__\n    load_fonts = load_fonts && (!fc'),
+        (re.compile(r'(load_fonts = load_fonts && \([^;]*fc_font_available\("Sarabun"\));'), r'\1 || !fc_font_available("APslicer Lecture"));'),
+        (re.compile(r'(        wxFont::AddPrivateFont\(wxString::FromUTF8\(resource_path \+ "/fonts/Sarabun-SemiBold\.ttf"\)\);\n)(?!        for)'),
+         r"""\1        for (const char* f : {"APslicer_Lecture_Regular", "APslicer_Lecture_Bold", "AtkinsonHyperlegibleNext_Regular", "AtkinsonHyperlegibleNext_Bold"})
+            wxFont::AddPrivateFont(wxString::FromUTF8(resource_path + "/fonts/" + f + ".ttf"));
+"""),
+        (re.compile(r'(#endif\n)(    Head_48 = )'), r'\1    polices_chargees = true;\n\2'),
+    ])
+    patch('src/slic3r/GUI/Widgets/StateColor.cpp', [
+        (re.compile(r'inline wxColour darkModeColorFor2\(wxColour const &color\)\n\{\n(    // APslicer texte et fond)'),
+         r"""static wxColour couleur_du_mode(wxColour const &color);
+
+// APslicer : contraste renforcé et daltonisme, par-dessus les couleurs du mode
+inline wxColour darkModeColorFor2(wxColour const &color) { return ::aptheme::couleur_accessible(couleur_du_mode(color), gDarkMode); }
+
+static wxColour couleur_du_mode(wxColour const &color)
+{
+\1"""),
+    ])
+    lire = ('::aptheme::set_accessibilite(app_config->get("apslicer_police"), app_config->get("apslicer_taille_texte"),\n'
+            '                                      app_config->get_bool("apslicer_contraste"), app_config->get("apslicer_vision"), app_config->get("language"));')
+    patch('src/slic3r/GUI/GUI_App.cpp', [
+        (re.compile(r'\n    ::Label::initSysFont\(\);\n(?=\n    // Register wxInspector)(?<!APSL)'),
+         '\n    if (app_config != nullptr) // APslicer : accessibilité\n        ' + lire.replace('\\', '\\\\') + '\n    ::Label::initSysFont(); \n'),
+        ('"apslicer_bg_color", "apslicer_scene_color"};', '"apslicer_bg_color", "apslicer_scene_color",\n                                                    "apslicer_police", "apslicer_taille_texte", "apslicer_contraste", "apslicer_vision"};'),
+        (re.compile(r'(        init_label_colours\(\);\n)(        recreate_GUI\(_L\("Applying the colours"\)\);)'),
+         lambda m: m.group(1) + '        // APslicer : police, taille, contraste, daltonisme\n        ' + lire + '\n        ::Label::initSysFont();\n        init_fonts();\n' + m.group(2)),
+    ])
+    patch('src/slic3r/GUI/ImGuiWrapper.cpp', [
+        (re.compile(r'\A(?![\s\S]*APslicer : police choisie dans Accessibilité)([\s\S]*?)(    default_font = io\.Fonts->AddFontFromFileTTF\()'),
+         r"""\1    // APslicer : police choisie dans Accessibilité ; la police d'origine complète les signes absents
+    const std::string aps_normale = ::aptheme::police_fichier(false), aps_grasse = ::aptheme::police_fichier(true);
+    if (!aps_normale.empty()) {
+        font_name_regular    = aps_normale.c_str();
+        font_name_bold       = aps_grasse.c_str();
+        needs_glyph_fallback = true;
+    }
+\2"""),
+        (re.compile(r'\A(?![\s\S]*APslicer : la police a changé)([\s\S]*?\n)(    if \(m_font_texture == 0\) ?\{?\n)'),
+         r"""\1    // APslicer : la police a changé dans les Paramètres
+    if (static int vue = 0; vue != ::aptheme::accessibilite().generation) {
+        vue = ::aptheme::accessibilite().generation;
+        destroy_font();
+    }
+\2"""),
+        (re.compile(r'\A(?![\s\S]*APslicer : taille du texte de la vue 3D)([\s\S]*?)(\n#ifdef _WIN32\n    // Render the text a bit larger)'),
+         r"""\1
+    // APslicer : taille du texte de la vue 3D
+    default_font->Scale *= ::aptheme::accessibilite().taille / 100.f;
+    bold_font->Scale *= ::aptheme::accessibilite().taille / 100.f;
+\2"""),
+    ])
+    patch('src/slic3r/GUI/GCodeViewer.cpp', [
+        (re.compile(r'(    m_viewer\.reset_default_extrusion_roles_colors\(\);\n)(    m_viewer\.load\(std::move\(data\)\);)'),
+         r"""\1    // APslicer : aperçu lisible par les daltoniens (clarté différente pour chaque type de ligne, dégradé « cividis »)
+    if (!::aptheme::accessibilite().vision.empty()) {
+        using R = libvgcode::EGCodeExtrusionRole;
+        const std::vector<std::pair<R, libvgcode::Color>> roles = {
+            {R::Perimeter, {230, 159, 0}}, {R::ExternalPerimeter, {213, 94, 0}}, {R::OverhangPerimeter, {0, 58, 125}},
+            {R::InternalInfill, {86, 180, 233}}, {R::SolidInfill, {204, 121, 167}}, {R::TopSolidInfill, {240, 228, 66}},
+            {R::Ironing, {255, 244, 180}}, {R::BridgeInfill, {0, 114, 178}}, {R::InternalBridgeInfill, {120, 150, 215}},
+            {R::BottomSurface, {130, 60, 105}}, {R::Skirt, {130, 130, 130}}, {R::Brim, {85, 85, 85}},
+            {R::SupportMaterial, {0, 158, 115}}, {R::SupportMaterialInterface, {165, 225, 200}}, {R::SupportTransition, {0, 90, 66}},
+            {R::WipeTower, {195, 195, 195}}};
+        for (const auto& [role, couleur] : roles)
+            m_viewer.set_extrusion_role_color(role, couleur);
+        const libvgcode::Palette degrade = {{0, 34, 78}, {18, 53, 112}, {59, 73, 108}, {87, 93, 109}, {112, 113, 115}, {138, 134, 120},
+                                            {165, 156, 116}, {195, 179, 105}, {225, 204, 85}, {254, 232, 56}};
+        for (int vue = int(libvgcode::EViewType::Speed); vue <= int(libvgcode::EViewType::Jerk); ++vue)
+            m_viewer.set_color_range_palette(libvgcode::EViewType(vue), degrade);
+    }
+\2"""),
+    ])
+    patch('src/slic3r/GUI/Widgets/WebViewHostDialog.cpp', [
+        (re.compile(r'\A(?![\s\S]*APslicer : accessibilité des pages web)([\s\S]*?"--main-color:"\) \+ ::aptheme::shade\(1\) \+ ";\}";\n|[\s\S]*?\{--main-color:"\) \+ ::aptheme::shade\(1\) \+ ";\}";\n)'),
+         r"""\1    // APslicer : accessibilité des pages web. Le navigateur intégré ne voit pas nos polices : elle est jointe à la page.
+    if (const std::string fichier = ::aptheme::police_fichier(false); !fichier.empty()) {
+        static std::string nom, donnees;
+        if (nom != fichier) {
+            boost::nowide::ifstream f(resources_dir() + "/fonts/" + fichier, std::ios::binary);
+            const std::string octets((std::istreambuf_iterator<char>(f)), std::istreambuf_iterator<char>());
+            donnees = wxBase64Encode(octets.data(), octets.size()).ToStdString();
+            nom     = fichier;
+        }
+        s += "@font-face{font-family:'APslicer Page';src:url(data:font/ttf;base64," + donnees + ");}";
+        s += "body,body *{font-family:'APslicer Page',system-ui,sans-serif !important;}";
+    }
+    if (::aptheme::accessibilite().taille != 100)
+        s += "body{zoom:" + std::to_string(::aptheme::accessibilite().taille) + "%;}";
+"""),
+        (re.compile(r'\A(?![\s\S]*#include <wx/base64\.h>)([\s\S]*?#include "slic3r/GUI/APslicerTheme\.hpp"\n)'),
+         r'\1#include <iterator>\n#include <boost/nowide/fstream.hpp>\n#include <wx/base64.h>\n#include "libslic3r/Utils.hpp"\n'),
+    ])
+    patch('src/slic3r/GUI/Operations/PreferenceOps.cpp', [
+        (re.compile(r'(?<!accessibilité\n)(    t\.section\(kGeneral, L\("Features"\)\);)'),
+         r"""    t.section(kGeneral, L("Accessibility")); // APslicer
+    t.choice("apslicer_police", L("Font"),
+             {{"", L("Default font")}, {"dyslexie", L("Dyslexia-friendly")}, {"lisible", L("Easier to read")}},
+             {L("Dyslexia-friendly: heavier bottoms and more space between the letters. Easier to read: letters and digits that cannot be confused.")});
+    t.choice("apslicer_taille_texte", L("Text size"), {{"100", L("Standard size")}, {"110", L("Large")}, {"120", L("Very large")}});
+    t.checkbox("apslicer_contraste", L("Stronger contrast"), {L("Pale texts and lines become darker, or lighter in dark mode.")});
+    t.choice("apslicer_vision", L("Colour blindness"),
+             {{"", L("Default colours")}, {"rouge_vert", L("Red and green")}, {"bleu_jaune", L("Blue and yellow")}},
+             {L("Changes the colours that carry a meaning, such as green for good and red for a problem, and the colours of the sliced preview.")});
+    // fin accessibilité
+\1"""),
+    ])
+
+
+def appliquer_partage(patch):
+    # Bouton « Partager mes réglages » ; « Mon imprimante est modifiée » a une clé au lieu du crayon
+    patch('src/slic3r/GUI/Plater.cpp', [
+        (re.compile(r'(#include "APslicerConfiance\.hpp"\n)(?!#include "APslicerPartage)'), r'\1#include "APslicerPartage.hpp"\n'),
+        (re.compile(r'(auto\* apsl_mods = new ScalableButton\(p->m_panel_printer_title, wxID_ANY, )"edit"'), r'\1"aps_cle"'),
+        (re.compile(r"\A(?![\s\S]*auto\* apsl_partage)([\s\S]*?)(        // APslicer : supprimer l'imprimante choisie\n)"),
+         r"""\1        // APslicer : partager ses réglages
+        auto* apsl_partage = new ScalableButton(p->m_panel_printer_title, wxID_ANY, "aps_partage");
+        apsl_partage->SetToolTip(_L("Share my settings"));
+        apsl_partage->Bind(wxEVT_BUTTON, [apsl_partage](wxCommandEvent&) { apslicer_menu_partager(apsl_partage); });
+
+\2"""),
+        (re.compile(r'(        h_sizer_title->Add\(apsl_mods, [^\n]*\n)(?!        h_sizer_title->Add\(apsl_partage)'),
+         r'\1        h_sizer_title->Add(apsl_partage, 0, wxALIGN_CENTER | wxRIGHT, FromDIP(SidebarProps::WideSpacing())); // APslicer\n'),
     ])

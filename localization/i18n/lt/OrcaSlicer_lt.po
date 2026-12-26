@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 00:11+0100\n"
+"POT-Creation-Date: 2026-12-26 10:07+0100\n"
 "PO-Revision-Date: 2026-07-02 14:13+0300\n"
 "Last-Translator: Gintaras Kučinskas <sharanchius@gmail.com>\n"
 "Language-Team: \n"
@@ -12465,6 +12465,67 @@ msgstr "Atvaizduoti naudojant diskrečiąją vaizdo plokštę"
 msgid "On a computer with two GPUs, run OrcaSlicer on the discrete GPU instead of the one that drives the display. Some Wayland systems cannot show frames rendered on the other GPU, or fail to open the window at all. Turn this off if the 3D view stays empty; if OrcaSlicer no longer starts, start it once with DRI_PRIME=0 in the environment to get back here."
 msgstr "Kompiuteryje su dviem vaizdo plokštėmis „APslicer“ paleidžiama diskrečiojoje vaizdo plokštėje, o ne toje, kuri valdo ekraną. Kai kurios Wayland sistemos negali parodyti kitoje vaizdo plokštėje atvaizduotų kadrų arba visai neatidaro lango. Išjunkite šią parinktį, jei 3D vaizdas lieka tuščias; jei „APslicer“ nebepasileidžia, vieną kartą paleiskite jį su aplinkos kintamuoju DRI_PRIME=0, kad galėtumėte grįžti čia."
 
+# AI Translated
+msgid "Accessibility"
+msgstr "Prieinamumas"
+
+# AI Translated
+msgid "Dyslexia-friendly"
+msgstr "Pritaikytas disleksijai"
+
+# AI Translated
+msgid "Easier to read"
+msgstr "Lengviau skaitomas"
+
+# AI Translated
+msgid "Dyslexia-friendly: heavier bottoms and more space between the letters. Easier to read: letters and digits that cannot be confused."
+msgstr "Pritaikytas disleksijai: storesnė raidžių apačia ir didesni tarpai tarp jų. Lengviau skaitomas: raidės ir skaitmenys, kurių neįmanoma supainioti."
+
+# AI Translated
+msgid "Text size"
+msgstr "Teksto dydis"
+
+# AI Translated
+msgid "Standard size"
+msgstr "Įprastas dydis"
+
+# AI Translated
+msgid "Large"
+msgstr "Didelis"
+
+# AI Translated
+msgid "Very large"
+msgstr "Labai didelis"
+
+# AI Translated
+msgid "Stronger contrast"
+msgstr "Stipresnis kontrastas"
+
+# AI Translated
+msgid "Pale texts and lines become darker, or lighter in dark mode."
+msgstr "Blyškūs tekstai ir linijos tampa tamsesni, o tamsiuoju režimu – šviesesni."
+
+# AI Translated
+msgid "Colour blindness"
+msgstr "Daltonizmas"
+
+# AI Translated
+# Needs human review: Rewrote a person's translation: plural colours, several values
+msgid "Default colours"
+msgstr "Numatytosios spalvos"
+
+# AI Translated
+msgid "Red and green"
+msgstr "Raudona ir žalia"
+
+# AI Translated
+msgid "Blue and yellow"
+msgstr "Mėlyna ir geltona"
+
+# AI Translated
+msgid "Changes the colours that carry a meaning, such as green for good and red for a problem, and the colours of the sliced preview."
+msgstr "Pakeičia reikšmę turinčias spalvas, pavyzdžiui, žalią, kai viskas gerai, ir raudoną, kai yra problema, taip pat sluoksniavimo peržiūros spalvas."
+
 msgid "Features"
 msgstr "Funkcijos"
 
@@ -14344,6 +14405,10 @@ msgstr "Yra nenustatytų purkštukų tipų. Prieš sinchronizuodami nustatykite 
 
 msgid "Sync extruder infomation"
 msgstr "Sinchronizuoti ekstruderio informaciją"
+
+# AI Translated
+msgid "Share my settings"
+msgstr "Bendrinti mano nustatymus"
 
 # AI Translated
 msgid "Delete this printer"
@@ -44109,6 +44174,24 @@ msgstr "Kol kas prisijunkite prie mūsų Discord"
 # AI Translated
 msgid "The settings of this printer have not been confirmed yet. Print a small test piece first and watch the first layer."
 msgstr "Šio spausdintuvo nustatymai dar nepatvirtinti. Pirmiausia atspausdinkite mažą bandomąją detalę ir stebėkite pirmąjį sluoksnį."
+
+# AI Translated
+msgid "Save the settings to share"
+msgstr "Įrašyti bendrintinus nustatymus"
+
+# AI Translated
+msgid "The file could not be saved."
+msgstr "Failo įrašyti nepavyko."
+
+# AI Translated
+msgid ""
+"The file is ready, without your private information such as the address of your printer.\n"
+"\n"
+"The sharing form now opens in your browser (a GitHub account is needed). Drop the file there, with a photo and a video of your print."
+msgstr ""
+"Failas paruoštas, jame nėra jūsų privačios informacijos, pavyzdžiui, spausdintuvo adreso.\n"
+"\n"
+"Dabar naršyklėje atsidarys bendrinimo forma (reikia „GitHub“ paskyros). Įkelkite ten failą kartu su spaudinio nuotrauka ir vaizdo įrašu."
 
 # AI Translated
 msgid "Choose what this button does: print, send or export"

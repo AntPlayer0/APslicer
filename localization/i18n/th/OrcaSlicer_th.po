@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 00:11+0100\n"
+"POT-Creation-Date: 2026-12-26 10:07+0100\n"
 "PO-Revision-Date: 2026-06-19 13:40+0700\n"
 "Last-Translator: Icezaza\n"
 "Language-Team: Thai\n"
@@ -12366,6 +12366,66 @@ msgstr "เรนเดอร์บน GPU แยก"
 msgid "On a computer with two GPUs, run OrcaSlicer on the discrete GPU instead of the one that drives the display. Some Wayland systems cannot show frames rendered on the other GPU, or fail to open the window at all. Turn this off if the 3D view stays empty; if OrcaSlicer no longer starts, start it once with DRI_PRIME=0 in the environment to get back here."
 msgstr "บนคอมพิวเตอร์ที่มี GPU สองตัว ให้รัน APslicer บน GPU แยกแทน GPU ที่ใช้แสดงผลหน้าจอ ระบบ Wayland บางระบบไม่สามารถแสดงเฟรมที่เรนเดอร์บน GPU อีกตัวได้ หรือเปิดหน้าต่างไม่ได้เลย ให้ปิดตัวเลือกนี้หากมุมมอง 3 มิติว่างเปล่า หาก APslicer เปิดไม่ขึ้นอีก ให้เริ่มโปรแกรมหนึ่งครั้งโดยตั้งค่า DRI_PRIME=0 ในตัวแปรสภาพแวดล้อม เพื่อกลับมาที่หน้านี้"
 
+# AI Translated
+msgid "Accessibility"
+msgstr "การช่วยการเข้าถึง"
+
+# AI Translated
+msgid "Dyslexia-friendly"
+msgstr "เหมาะกับผู้มีภาวะอ่านยาก"
+
+# AI Translated
+msgid "Easier to read"
+msgstr "อ่านง่ายขึ้น"
+
+# AI Translated
+msgid "Dyslexia-friendly: heavier bottoms and more space between the letters. Easier to read: letters and digits that cannot be confused."
+msgstr "เหมาะกับผู้มีภาวะอ่านยาก: ส่วนล่างของตัวอักษรหนาขึ้นและเว้นระยะมากขึ้น อ่านง่ายขึ้น: ตัวอักษรและตัวเลขที่ไม่ทำให้สับสน"
+
+# AI Translated
+msgid "Text size"
+msgstr "ขนาดข้อความ"
+
+# AI Translated
+msgid "Standard size"
+msgstr "ขนาดมาตรฐาน"
+
+# AI Translated
+msgid "Large"
+msgstr "ใหญ่"
+
+# AI Translated
+msgid "Very large"
+msgstr "ใหญ่มาก"
+
+# AI Translated
+msgid "Stronger contrast"
+msgstr "เพิ่มความคมชัด"
+
+# AI Translated
+msgid "Pale texts and lines become darker, or lighter in dark mode."
+msgstr "ข้อความและเส้นสีจางจะเข้มขึ้น หรือสว่างขึ้นในโหมดมืด"
+
+# AI Translated
+msgid "Colour blindness"
+msgstr "ตาบอดสี"
+
+# AI Translated
+msgid "Default colours"
+msgstr "สีเริ่มต้น"
+
+# AI Translated
+msgid "Red and green"
+msgstr "แดงและเขียว"
+
+# AI Translated
+msgid "Blue and yellow"
+msgstr "น้ำเงินและเหลือง"
+
+# AI Translated
+msgid "Changes the colours that carry a meaning, such as green for good and red for a problem, and the colours of the sliced preview."
+msgstr "เปลี่ยนสีที่มีความหมาย เช่น สีเขียวคือปกติและสีแดงคือมีปัญหา รวมถึงสีของตัวอย่างการสไลซ์"
+
 msgid "Features"
 msgstr "คุณสมบัติ"
 
@@ -14252,6 +14312,10 @@ msgstr "มีประเภทหัวฉีดที่ไม่ได้ต
 
 msgid "Sync extruder infomation"
 msgstr "ซิงค์ข้อมูลชุดดันเส้น"
+
+# AI Translated
+msgid "Share my settings"
+msgstr "แชร์การตั้งค่าของฉัน"
 
 # AI Translated
 msgid "Delete this printer"
@@ -43982,6 +44046,24 @@ msgstr "ระหว่างนี้ เข้าร่วมกับเร�
 # AI Translated
 msgid "The settings of this printer have not been confirmed yet. Print a small test piece first and watch the first layer."
 msgstr "การตั้งค่าของเครื่องพิมพ์นี้ยังไม่ได้รับการยืนยัน โปรดพิมพ์ชิ้นทดสอบขนาดเล็กก่อนและเฝ้าดูเลเยอร์แรก"
+
+# AI Translated
+msgid "Save the settings to share"
+msgstr "บันทึกการตั้งค่าที่จะแชร์"
+
+# AI Translated
+msgid "The file could not be saved."
+msgstr "ไม่สามารถบันทึกไฟล์ได้"
+
+# AI Translated
+msgid ""
+"The file is ready, without your private information such as the address of your printer.\n"
+"\n"
+"The sharing form now opens in your browser (a GitHub account is needed). Drop the file there, with a photo and a video of your print."
+msgstr ""
+"ไฟล์พร้อมแล้ว โดยไม่มีข้อมูลส่วนตัวของคุณ เช่น ที่อยู่ของเครื่องพิมพ์\n"
+"\n"
+"แบบฟอร์มการแชร์จะเปิดในเบราว์เซอร์ (ต้องมีบัญชี GitHub) วางไฟล์ลงในนั้นพร้อมรูปถ่ายและวิดีโองานพิมพ์ของคุณ"
 
 # AI Translated
 msgid "Choose what this button does: print, send or export"

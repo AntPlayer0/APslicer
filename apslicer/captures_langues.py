@@ -25,6 +25,10 @@ def appel(outil, **args):
     return mcp('call', outil, json.dumps(args))
 
 
+# « fr-dyslexie » : même langue, avec les réglages d'accessibilité
+ACCES = {'dyslexie': {'apslicer_police': 'dyslexie', 'apslicer_taille_texte': '110'},
+         'vue': {'apslicer_police': 'lisible', 'apslicer_taille_texte': '120', 'apslicer_contraste': 'true', 'apslicer_vision': 'rouge_vert'}}
+
 for langue in langues:
     print('==', langue, flush=True)
     donnees = tempfile.mkdtemp(prefix=f'ap_{langue}_')
@@ -43,7 +47,8 @@ for langue in langues:
     conf = os.path.join(donnees, 'APslicer.conf')
     texte = open(conf, encoding='utf-8').read()
     reglages, _ = json.JSONDecoder().raw_decode(texte)
-    reglages.setdefault('app', {})['language'] = CODES[langue]
+    reglages.setdefault('app', {})['language'] = CODES[langue.split('-')[0]]
+    reglages['app'].update(ACCES.get(langue.partition('-')[2], {}))
     with open(conf, 'w', encoding='utf-8') as f:
         json.dump(reglages, f, indent=2, ensure_ascii=False)
         f.write('\n')

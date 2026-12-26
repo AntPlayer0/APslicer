@@ -181,6 +181,16 @@ std::vector<Preference> build_table()
 #endif
 
     //// GENERAL > Features
+    t.section(kGeneral, L("Accessibility")); // APslicer
+    t.choice("apslicer_police", L("Font"),
+             {{"", L("Default font")}, {"dyslexie", L("Dyslexia-friendly")}, {"lisible", L("Easier to read")}},
+             {L("Dyslexia-friendly: heavier bottoms and more space between the letters. Easier to read: letters and digits that cannot be confused.")});
+    t.choice("apslicer_taille_texte", L("Text size"), {{"100", L("Standard size")}, {"110", L("Large")}, {"120", L("Very large")}});
+    t.checkbox("apslicer_contraste", L("Stronger contrast"), {L("Pale texts and lines become darker, or lighter in dark mode.")});
+    t.choice("apslicer_vision", L("Colour blindness"),
+             {{"", L("Default colours")}, {"rouge_vert", L("Red and green")}, {"bleu_jaune", L("Blue and yellow")}},
+             {L("Changes the colours that carry a meaning, such as green for good and red for a problem, and the colours of the sliced preview.")});
+    // fin accessibilité
     t.section(kGeneral, L("Features"));
     // APslicer popups : réponse retenue au lieu d une fenêtre à chaque fois
     t.choice("apslicer_split_floating", L("Split an object with floating parts"),

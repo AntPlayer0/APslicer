@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 00:11+0100\n"
+"POT-Creation-Date: 2026-12-26 10:07+0100\n"
 "PO-Revision-Date: 2025-10-02 17:43+0700\n"
 "Last-Translator: \n"
 "Language-Team: hainguyen.ts13@gmail.com\n"
@@ -12793,6 +12793,66 @@ msgid "On a computer with two GPUs, run OrcaSlicer on the discrete GPU instead o
 msgstr "Trên máy tính có hai GPU, chạy APslicer trên GPU rời thay vì GPU điều khiển màn hình. Một số hệ thống Wayland không thể hiển thị khung hình được kết xuất trên GPU còn lại, hoặc hoàn toàn không mở được cửa sổ. Hãy tắt tùy chọn này nếu khung nhìn 3D vẫn trống; nếu APslicer không còn khởi động được, hãy khởi động nó một lần với DRI_PRIME=0 trong biến môi trường để quay lại đây."
 
 # AI Translated
+msgid "Accessibility"
+msgstr "Trợ năng"
+
+# AI Translated
+msgid "Dyslexia-friendly"
+msgstr "Phù hợp với người khó đọc"
+
+# AI Translated
+msgid "Easier to read"
+msgstr "Dễ đọc hơn"
+
+# AI Translated
+msgid "Dyslexia-friendly: heavier bottoms and more space between the letters. Easier to read: letters and digits that cannot be confused."
+msgstr "Phù hợp với người khó đọc: phần dưới của chữ đậm hơn và khoảng cách giữa các chữ rộng hơn. Dễ đọc hơn: chữ cái và chữ số không thể nhầm lẫn."
+
+# AI Translated
+msgid "Text size"
+msgstr "Cỡ chữ"
+
+# AI Translated
+msgid "Standard size"
+msgstr "Cỡ thường"
+
+# AI Translated
+msgid "Large"
+msgstr "Lớn"
+
+# AI Translated
+msgid "Very large"
+msgstr "Rất lớn"
+
+# AI Translated
+msgid "Stronger contrast"
+msgstr "Độ tương phản mạnh hơn"
+
+# AI Translated
+msgid "Pale texts and lines become darker, or lighter in dark mode."
+msgstr "Chữ và đường nét nhạt trở nên đậm hơn, hoặc sáng hơn ở chế độ tối."
+
+# AI Translated
+msgid "Colour blindness"
+msgstr "Mù màu"
+
+# AI Translated
+msgid "Default colours"
+msgstr "Màu mặc định"
+
+# AI Translated
+msgid "Red and green"
+msgstr "Đỏ và xanh lá"
+
+# AI Translated
+msgid "Blue and yellow"
+msgstr "Xanh dương và vàng"
+
+# AI Translated
+msgid "Changes the colours that carry a meaning, such as green for good and red for a problem, and the colours of the sliced preview."
+msgstr "Thay đổi các màu mang ý nghĩa, như xanh lá là tốt và đỏ là có vấn đề, cùng các màu của bản xem trước khi cắt lớp."
+
+# AI Translated
 msgid "Features"
 msgstr "Tính năng"
 
@@ -14781,6 +14841,10 @@ msgstr "Có những loại đầu phun chưa được đặt. Vui lòng đặt l
 # AI Translated
 msgid "Sync extruder infomation"
 msgstr "Đồng bộ thông tin extruder"
+
+# AI Translated
+msgid "Share my settings"
+msgstr "Chia sẻ cài đặt của tôi"
 
 # AI Translated
 msgid "Delete this printer"
@@ -44950,6 +45014,24 @@ msgstr "Trong lúc chờ, hãy tham gia Discord cùng chúng tôi"
 # AI Translated
 msgid "The settings of this printer have not been confirmed yet. Print a small test piece first and watch the first layer."
 msgstr "Cài đặt của máy in này chưa được xác nhận. Hãy in thử một mẫu nhỏ trước và theo dõi lớp đầu tiên."
+
+# AI Translated
+msgid "Save the settings to share"
+msgstr "Lưu cài đặt để chia sẻ"
+
+# AI Translated
+msgid "The file could not be saved."
+msgstr "Không thể lưu tệp."
+
+# AI Translated
+msgid ""
+"The file is ready, without your private information such as the address of your printer.\n"
+"\n"
+"The sharing form now opens in your browser (a GitHub account is needed). Drop the file there, with a photo and a video of your print."
+msgstr ""
+"Tệp đã sẵn sàng, không chứa thông tin riêng tư của bạn như địa chỉ máy in.\n"
+"\n"
+"Biểu mẫu chia sẻ sẽ mở trong trình duyệt (cần có tài khoản GitHub). Hãy thả tệp vào đó, kèm ảnh và video bản in của bạn."
 
 # AI Translated
 msgid "Choose what this button does: print, send or export"
