@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 16:11+0100\n"
+"POT-Creation-Date: 2026-12-26 19:19+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -2804,6 +2804,13 @@ msgstr ""
 "APslicers konfigurationsfil kan vara skadad och går inte att tolka.\n"
 "APslicer har försökt återskapa konfigurationsfilen.\n"
 "Observera att programinställningarna går förlorade, men skrivarprofilerna påverkas inte."
+
+msgid ""
+"Failed to save the project.\n"
+"Please check whether the folder exists online or if other programs have the project file open."
+msgstr ""
+"Det gick inte att spara projektet.\n"
+"Kontrollera om mappen finns online eller om andra program har projektfilen öppen."
 
 msgid "Rebuild"
 msgstr "Återskapa"
@@ -8501,6 +8508,9 @@ msgstr "över %1% mm"
 msgid "from %1% to %2% mm"
 msgstr "från %1% till %2% mm"
 
+msgid "Cost"
+msgstr "Kostnad"
+
 msgid "Usage"
 msgstr "Användning"
 
@@ -8544,9 +8554,6 @@ msgstr "Filament byten"
 
 msgid "Options"
 msgstr "Val"
-
-msgid "Cost"
-msgstr "Kostnad"
 
 msgid "Filament change times"
 msgstr "Filament bytes tider"
@@ -15901,13 +15908,6 @@ msgstr "Skapar nytt projekt"
 
 msgid "Load project"
 msgstr "Ladda projekt"
-
-msgid ""
-"Failed to save the project.\n"
-"Please check whether the folder exists online or if other programs have the project file open."
-msgstr ""
-"Det gick inte att spara projektet.\n"
-"Kontrollera om mappen finns online eller om andra program har projektfilen öppen."
 
 msgid "Save project"
 msgstr "Spara projekt"
@@ -46563,12 +46563,32 @@ msgid "Choose the tools..."
 msgstr "Välj verktyg..."
 
 # AI Translated
+msgid "Move the tools..."
+msgstr "Flytta verktygen..."
+
+# AI Translated
 msgid "Plate toolbar"
 msgstr "Plattans verktygsfält"
 
 # AI Translated
+msgid "Icons next to the plate"
+msgstr "Ikoner bredvid plattan"
+
+# AI Translated
+msgid "Hidden"
+msgstr "Dold"
+
+# AI Translated
 msgid "Applying the changes"
 msgstr "Tillämpar ändringarna"
+
+# AI Translated
+msgid "Move the tools"
+msgstr "Flytta verktygen"
+
+# AI Translated
+msgid "Drag a tool to move it. Click a tool to hide or show it."
+msgstr "Dra ett verktyg för att flytta det. Klicka på ett verktyg för att dölja eller visa det."
 
 # AI Translated
 msgid "Choose what this button does: print, send or export"

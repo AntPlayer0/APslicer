@@ -2,6 +2,7 @@
 
 // APslicer : réglages rapides du panneau Préparer, comme dans PrusaSlicer (supports, remplissage, bordure).
 // Ils modifient le profil d'impression en cours, exactement comme la page « Réglages d'impression ».
+#include "APslicerTheme.hpp"
 #include "GUI_App.hpp"
 #include "I18N.hpp"
 #include "Plater.hpp"
@@ -9,6 +10,7 @@
 #include "Widgets/CheckBox.hpp"
 #include "Widgets/ComboBox.hpp"
 #include "Widgets/Label.hpp"
+#include "Widgets/StateColor.hpp"
 #include "libslic3r/PrintConfig.hpp"
 
 #include <wx/panel.h>
@@ -70,6 +72,9 @@ public:
             change([on](DynamicPrintConfig& c) { c.set_key_value("brim_type", new ConfigOptionEnum<BrimType>(on ? btAutoBrim : btNoBrim)); });
             e.Skip();
         });
+        // passage du mode sombre au mode clair : textes et fond suivent tout de suite
+        Bind(wxEVT_IDLE, [this](wxIdleEvent& e) { e.Skip(); couleurs(); });
+        couleurs();
         // le profil peut changer ailleurs (page des réglages, autre préréglage) : on suit
         m_timer.SetOwner(this);
         Bind(wxEVT_TIMER, [this](wxTimerEvent&) { if (IsShownOnScreen()) refresh(); });
@@ -89,6 +94,21 @@ private:
             tab->reload_config();
         }
         if (wxGetApp().plater() != nullptr) wxGetApp().plater()->update();
+    }
+
+    void couleurs()
+    {
+        const int g = ::aptheme::generation() * 2 + (wxGetApp().dark_mode() ? 1 : 0);
+        if (g == m_couleurs) return;
+        m_couleurs = g;
+        const wxColour fond = StateColor::darkModeColorFor(*wxWHITE), texte = StateColor::darkModeColorFor("#262E30");
+        SetBackgroundColour(fond);
+        for (wxWindow* w : GetChildren())
+            if (auto* t = dynamic_cast<wxStaticText*>(w)) {
+                t->SetBackgroundColour(fond);
+                t->SetForegroundColour(texte);
+            }
+        Refresh();
     }
 
     void refresh()
@@ -112,6 +132,7 @@ private:
     ::ComboBox* m_supports = nullptr;
     ::ComboBox* m_infill   = nullptr;
     ::CheckBox* m_brim     = nullptr;
+    int         m_couleurs = -1;
     wxTimer     m_timer;
 };
 

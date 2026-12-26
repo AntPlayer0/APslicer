@@ -4,6 +4,7 @@
 #include "PartPlate.hpp"
 #include "APslicerBackup.hpp"
 #include "slic3r/GUI/APslicerTheme.hpp"
+#include "slic3r/GUI/APslicerApercu.hpp"
 #include "CloudProvider.hpp"
 #include "ExportPresetBundleDialog.hpp"
 #include "ICloudServiceAgent.hpp"
@@ -981,8 +982,15 @@ static void generic_exception_handle()
 //#endif
 }
 
+// APslicer : sur une petite vue, le G-code reste caché tant qu'on ne le demande pas
+bool GUI_App::show_gcode_window() const { return apsapercu::petit() ? app_config->get("apslicer_gcode_petit") == "oui" : m_show_gcode_window; }
+
 void GUI_App::toggle_show_gcode_window()
 {
+    if (apsapercu::petit()) {
+        app_config->set("apslicer_gcode_petit", show_gcode_window() ? "non" : "oui");
+        return;
+    }
     m_show_gcode_window = !m_show_gcode_window;
     app_config->set_bool("show_gcode_window", m_show_gcode_window);
 }

@@ -262,6 +262,7 @@ private:
     void calc_vertex_for_number(int index, bool one_number, GLModel &buffer);
     void calc_vertex_for_plate_name_edit_icon(GLTexture *texture, int index, PickingModel &model);
     void calc_vertex_for_icons(int index, PickingModel &model);
+    void aps_ranger_icones(); // APslicer
     void calc_vertex_for_imex_warn_badge(int imex_icon_index, GLModel &model);
     // void calc_vertex_for_icons_background(int icon_count, GLModel &buffer);
     void render_background(bool force_default_color = false);
@@ -874,6 +875,7 @@ class PartPlateList : public ObjectBase
 
 public:
     void set_default_wipe_tower_pos_for_plate(int plate_idx, bool init_pos = false);
+    void aps_ranger_icones(); // APslicer
     class BedTextureInfo {
     public:
         class TexturePart {

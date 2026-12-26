@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 16:11+0100\n"
+"POT-Creation-Date: 2026-12-26 19:19+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -2524,6 +2524,13 @@ msgstr ""
 "Az APslicer konfigurációs fájlja sérült lehet, ezért nem dolgozható fel.\n"
 "Az APslicer megpróbálta újralétrehozni a konfigurációs fájlt.\n"
 "Fontos: az alkalmazásbeállítások elvesznek, de a nyomtatóprofilok nem érintettek."
+
+msgid ""
+"Failed to save the project.\n"
+"Please check whether the folder exists online or if other programs have the project file open."
+msgstr ""
+"Nem sikerült elmenteni a projektet.\n"
+"Ellenőrizd, hogy a mappa létezik-e online, vagy más programokban meg van-e nyitva a projektfájl."
 
 msgid "Rebuild"
 msgstr "Újraindítás"
@@ -7935,6 +7942,9 @@ msgstr "%1% mm felett"
 msgid "from %1% to %2% mm"
 msgstr "%1% mm-től %2% mm-ig"
 
+msgid "Cost"
+msgstr "Költség"
+
 msgid "Usage"
 msgstr "Használat"
 
@@ -7976,9 +7986,6 @@ msgstr "Filamentcserék"
 
 msgid "Options"
 msgstr "Opciók"
-
-msgid "Cost"
-msgstr "Költség"
 
 msgid "Filament change times"
 msgstr "Filamentcserék száma"
@@ -15016,13 +15023,6 @@ msgstr "Új projekt létrehozása"
 
 msgid "Load project"
 msgstr "Projekt betöltése"
-
-msgid ""
-"Failed to save the project.\n"
-"Please check whether the folder exists online or if other programs have the project file open."
-msgstr ""
-"Nem sikerült elmenteni a projektet.\n"
-"Ellenőrizd, hogy a mappa létezik-e online, vagy más programokban meg van-e nyitva a projektfájl."
 
 msgid "Save project"
 msgstr "Projekt mentése"
@@ -44341,12 +44341,32 @@ msgid "Choose the tools..."
 msgstr "Eszközök kiválasztása..."
 
 # AI Translated
+msgid "Move the tools..."
+msgstr "Eszközök áthelyezése..."
+
+# AI Translated
 msgid "Plate toolbar"
 msgstr "Tálca eszköztára"
 
 # AI Translated
+msgid "Icons next to the plate"
+msgstr "A tálca melletti ikonok"
+
+# AI Translated
+msgid "Hidden"
+msgstr "Rejtett"
+
+# AI Translated
 msgid "Applying the changes"
 msgstr "Módosítások alkalmazása"
+
+# AI Translated
+msgid "Move the tools"
+msgstr "Eszközök áthelyezése"
+
+# AI Translated
+msgid "Drag a tool to move it. Click a tool to hide or show it."
+msgstr "Húzzon egy eszközt az áthelyezéséhez. Kattintson egy eszközre az elrejtéséhez vagy megjelenítéséhez."
 
 # AI Translated
 msgid "Choose what this button does: print, send or export"

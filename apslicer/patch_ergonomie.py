@@ -140,6 +140,7 @@ def appliquer(patch):
     appliquer_lisible(patch)
     appliquer_tailles(patch)
     appliquer_340(patch)
+    appliquer_341(patch)
     patch('src/slic3r/GUI/GUI_Utils.hpp', [
         (": P(parent, id, title, pos, size, style, name)\n    {\n        int dpi = get_dpi_for_window(this);",
          ": P(parent, id, title, pos, size,\n"
@@ -2558,41 +2559,32 @@ def appliquer_tailles(patch):
 \2"""),
     ])
     patch('src/slic3r/GUI/GCodeViewer.hpp', [
-        (re.compile(r'(    float m_legend_height;\n)(?!    float m_aps)'), r'\1    float m_aps_legende{0.f}; // APslicer : taille du résumé de l aperçu (1 = normale, 0 = pas encore lue)\n    bool  m_aps_prise{false}; // coin du résumé tenu par la souris\n'),
+        (re.compile(r'(    float m_legend_height;\n)(?!    float m_aps)'), r'\1    float m_aps_legende{0.f}; // APslicer : taille du résumé de l aperçu (1 = normale, 0 = pas encore lue)\n    bool  m_aps_prise{false}; // coin du résumé tenu par la souris\n    int   m_aps_classe{-1};   // petite (1) ou grande (0) vue, pour retenir les choix à part\n'),
     ])
     patch('src/slic3r/GUI/GCodeViewer.cpp', [
         (re.compile(r'(    imgui\.begin\(std::string\("Legend"\), [^\n]*\n)(?!    // APslicer)'),
          r"""\1    // APslicer : taille choisie en tirant le coin en bas à gauche
     if (m_aps_legende <= 0.f) {
-        const std::string taille = wxGetApp().app_config->get("apslicer_taille_resume");
-        m_aps_legende = taille.empty() ? 1.f : std::clamp(float(std::atof(taille.c_str())) / 100.f, 0.6f, 1.6f);
+        const std::string taille = wxGetApp().app_config->get(apsapercu::cle("apslicer_taille_resume"));
+        m_aps_legende = taille.empty() ? (apsapercu::petit() ? 0.85f : 1.f) : std::clamp(float(std::atof(taille.c_str())) / 100.f, 0.6f, 1.6f);
     }
     ImGui::SetWindowFontScale(m_aps_legende);
 """),
         (re.compile(r'(    legend_height = ImGui::GetCurrentWindow\(\)->Size\.y;\n)    imgui\.end\(\);\n'),
          r"""\1    const ImVec2 aps_pos = ImGui::GetWindowPos(), aps_taille = ImGui::GetWindowSize();
     imgui.end();
-    { // APslicer : prise dans le coin. Zone lue directement : une fenêtre à part passerait derrière le résumé après un clic
-        const float  cote = 22.f * m_scale;
-        const ImVec2 coin(aps_pos.x, aps_pos.y + aps_taille.y);
-        const bool   survol = ImGui::IsMouseHoveringRect(ImVec2(coin.x, coin.y - cote), ImVec2(coin.x + cote, coin.y), false);
-        if (survol && ImGui::IsMouseClicked(ImGuiMouseButton_Left)) m_aps_prise = true;
-        if (m_aps_prise) {
-            if (ImGui::IsMouseDown(ImGuiMouseButton_Left)) {
-                // le coin suit la souris : la largeur du résumé est proportionnelle à la taille du texte
-                const float voulue = aps_pos.x + aps_taille.x - ImGui::GetMousePos().x;
-                m_aps_legende = std::clamp(m_aps_legende * std::max(1.f, voulue) / std::max(1.f, aps_taille.x), 0.6f, 1.6f);
-            } else {
-                m_aps_prise = false;
-                wxGetApp().app_config->set("apslicer_taille_resume", std::to_string(int(m_aps_legende * 100.f + 0.5f)));
-            }
+    { // APslicer : prise dans le coin
+        const wxColour couleur = ::aptheme::accent_texte(true); // le cadre est toujours foncé
+        const auto     etat    = apsapercu::prise(ImVec2(aps_pos.x, aps_pos.y + aps_taille.y), 22.f * m_scale, m_aps_prise, couleur, 2.f * m_scale);
+        if (etat == apsapercu::Prise::Tenue) { // le coin suit la souris : la largeur est proportionnelle à la taille du texte
+            const float voulue = aps_pos.x + aps_taille.x - ImGui::GetMousePos().x;
+            m_aps_legende = std::clamp(m_aps_legende * std::max(1.f, voulue) / std::max(1.f, aps_taille.x), 0.6f, 1.6f);
+        } else if (etat == apsapercu::Prise::Lachee)
+            wxGetApp().app_config->set(apsapercu::cle("apslicer_taille_resume"), std::to_string(int(m_aps_legende * 100.f + 0.5f)));
+        if (etat != apsapercu::Prise::Libre) {
             wxGetApp().plater()->get_current_canvas3D()->set_as_dirty();
             wxGetApp().plater()->get_current_canvas3D()->request_extra_frame();
         }
-        const ImVec4 clair = m_is_dark ? ImVec4(1.f, 1.f, 1.f, 0.75f) : ImVec4(0.2f, 0.2f, 0.2f, 0.75f);
-        const ImU32  trait = ImGui::GetColorU32(survol || m_aps_prise ? ImVec4(::aptheme::rf(), ::aptheme::gf(), ::aptheme::bf(), 1.f) : clair);
-        for (const float d : {0.35f, 0.6f, 0.85f}) // petits traits en biais
-            ImGui::GetForegroundDrawList()->AddLine(ImVec2(coin.x + 0.12f * cote, coin.y - d * cote), ImVec2(coin.x + d * cote, coin.y - 0.12f * cote), trait, 1.5f * m_scale);
     }
 """),
     ])
@@ -2689,3 +2681,233 @@ def appliquer_340(patch):
          '    wxSize button_size = FromDIP(wxSize(104, 22)); // APslicer : place pour « Avancé ▾ »\n'
          '    for (const wxString& nom : {_L("Simple"), _L("Advanced"), _L("Expert")}) // toutes les langues et polices\n'
          '        button_size.x = std::max(button_size.x, GetTextExtent(nom).x + FromDIP(30));')])
+
+
+def appliquer_341(patch):
+    # 1) Aperçu : petite vue = l'essentiel d'abord ; cadre du G-code à la taille voulue
+    patch('src/slic3r/GUI/GUI_App.hpp', [('    bool show_gcode_window() const { return m_show_gcode_window; }', '    bool show_gcode_window() const; // APslicer : à part pour les petites vues')])
+    patch('src/slic3r/GUI/GUI_App.cpp', [
+        (re.compile(r'\A(?![\s\S]*APslicerApercu\.hpp)([\s\S]*?#include "slic3r/GUI/APslicerTheme\.hpp"\n)'), r'\1#include "slic3r/GUI/APslicerApercu.hpp"\n'),
+        ('void GUI_App::toggle_show_gcode_window()\n{\n    m_show',
+         """// APslicer : sur une petite vue, le G-code reste caché tant qu'on ne le demande pas
+bool GUI_App::show_gcode_window() const { return apsapercu::petit() ? app_config->get("apslicer_gcode_petit") == "oui" : m_show_gcode_window; }
+
+void GUI_App::toggle_show_gcode_window()
+{
+    if (apsapercu::petit()) {
+        app_config->set("apslicer_gcode_petit", show_gcode_window() ? "non" : "oui");
+        return;
+    }
+    m_show"""),
+    ])
+    patch('src/slic3r/GUI/GCodeViewer.hpp', [
+        (re.compile(r'(        public:\n)(            float m_scale = 1\.0f;\n            GCodeWindow\(\) = default;)'),
+         r"""            mutable float m_aps_l{-1.f}, m_aps_h{0.f}; // APslicer : taille choisie (0 = automatique, -1 = pas encore lue)
+            mutable bool  m_aps_prise{false};
+
+\1\2"""),
+    ]) if 'mutable float m_aps_l' not in open('src/slic3r/GUI/GCodeViewer.hpp', encoding='utf-8').read() else None
+    patch('src/slic3r/GUI/GCodeViewer.cpp', [
+        (re.compile(r'\A(?![\s\S]*APslicerApercu\.hpp)([\s\S]*?#include "slic3r/GUI/APslicerTheme\.hpp"\n)'), r'\1#include "slic3r/GUI/APslicerApercu.hpp"\n'),
+        (re.compile(r'(    float legend_height = 0\.0f;\n)(    render_legend\(legend_height, canvas_width)'),
+         r"""\1    // APslicer : petite ou grande vue ; le résumé replié ou ouvert est retenu pour chacune
+    apsapercu::set_taille(canvas_width, canvas_height, m_scale);
+    if (const int classe = apsapercu::petit() ? 1 : 0; classe != m_aps_classe) {
+        m_aps_classe  = classe;
+        m_aps_legende = 0.f;
+        const std::string etat = wxGetApp().app_config->get(apsapercu::cle("apslicer_resume"));
+        m_fold = etat.empty() ? apsapercu::petit() : etat == "replie";
+    }
+\2"""),
+        ('        m_fold = !m_fold;\n    }', '        m_fold = !m_fold;\n        wxGetApp().app_config->set(apsapercu::cle("apslicer_resume"), m_fold ? "replie" : "ouvert"); // APslicer\n    }'),
+        ("""        ImGui::Dummy({ 0, 0 });
+        imgui.end();
+        ImGui::PopStyleColor(7);
+        ImGui::PopStyleVar(2);
+        return;""", """        ImGui::Dummy({ 0, 0 });
+        { // APslicer : replié, l'essentiel reste écrit (durée, poids, longueur, coût)
+            const PrintStatistics& ps = wxGetApp().plater()->get_partplate_list().get_current_fff_print().print_statistics();
+            const bool             pouces = wxGetApp().app_config->get("use_inches") == "1";
+            const double           diviseur = pouces ? GizmoObjectManipulation::in_to_mm : 1000.0;
+            char                   nombres[64];
+            ::sprintf(nombres, pouces ? "%.2f in" : "%.2f m", ps.total_used_filament / diviseur);
+            std::string essentiel = short_time(get_time_dhms(total_estimated_time)) + "   " + format_compact_weight(ps.total_weight, pouces) + "   " + nombres;
+            if (ps.total_cost > 0.0) {
+                ::sprintf(nombres, "%.2f", ps.total_cost);
+                essentiel += "   " + _u8L("Cost") + " " + nombres;
+            }
+            ImGui::Dummy({ window_padding, window_padding });
+            ImGui::SameLine(window_padding * 3);
+            imgui.text(essentiel);
+            ImGui::Dummy({ window_padding, window_padding });
+            legend_height = ImGui::GetWindowSize().y;
+        }
+        imgui.end();
+        ImGui::PopStyleColor(7);
+        ImGui::PopStyleVar(2);
+        return;"""),
+        ("""    // window height
+    const float wnd_height = bottom - top;
+""", """    // APslicer : hauteur et largeur choisies en tirant le coin ; sinon quelques lignes seulement sur une petite vue
+    if (m_aps_l < 0.f) {
+        const std::string taille = wxGetApp().app_config->get("apslicer_gcode_taille");
+        const size_t      barre  = taille.find('|');
+        m_aps_l = barre == std::string::npos ? 0.f : std::max(0.f, float(std::atof(taille.c_str())));
+        m_aps_h = barre == std::string::npos ? 0.f : std::max(0.f, float(std::atof(taille.c_str() + barre + 1)));
+    }
+    const float aps_haut = m_aps_h > 0.f ? m_aps_h * m_scale : apsapercu::petit() ? 130.f * m_scale : bottom - top;
+    // window height
+    const float wnd_height = std::min(bottom - top, std::max(aps_haut, 50.f * m_scale));
+"""),
+        (re.compile(r'(        required_width = id_width \+ max_text_width;\n    \}\n)(?!    // APslicer)'),
+         r"""\1    // APslicer
+    if (m_aps_l > 0.f) required_width = std::min(required_width, std::max(m_aps_l, 90.f) * m_scale);
+"""),
+        (re.compile(r'(    imgui\.end\(\);\n)(    ImGui::PopStyleVar\(\);\n\}\n\nvoid GCodeViewer::SequentialView::GCodeWindow::stop_mapping_file)'),
+         r"""    const ImVec2 aps_pos = ImGui::GetWindowPos(), aps_taille = ImGui::GetWindowSize(); // APslicer
+\1    { // APslicer : prise dans le coin
+        const auto etat = apsapercu::prise(ImVec2(aps_pos.x, aps_pos.y + aps_taille.y), 22.f * m_scale, m_aps_prise, ::aptheme::accent_texte(true), 2.f * m_scale);
+        if (etat == apsapercu::Prise::Tenue) {
+            m_aps_l = std::max(90.f, (aps_pos.x + aps_taille.x - ImGui::GetMousePos().x) / m_scale);
+            m_aps_h = std::max(50.f, (ImGui::GetMousePos().y - aps_pos.y) / m_scale);
+        } else if (etat == apsapercu::Prise::Lachee)
+            wxGetApp().app_config->set("apslicer_gcode_taille", std::to_string(int(m_aps_l)) + "|" + std::to_string(int(m_aps_h)));
+        if (etat != apsapercu::Prise::Libre) {
+            wxGetApp().plater()->get_current_canvas3D()->set_as_dirty();
+            wxGetApp().plater()->get_current_canvas3D()->request_extra_frame();
+        }
+    }
+\2"""),
+    ])
+    # 2) Barre des onglets à gauche ou à droite : une colonne au bord de la fenêtre, contre le panneau s'il est du même côté
+    patch('src/slic3r/GUI/MainFrame.cpp', [
+        ('(wxGetApp().app_config->get("aps_onglets") == "bas" ? wxNB_BOTTOM : wxNB_TOP) | wxTAB_TRAVERSAL', 'aps_place_onglets() | wxTAB_TRAVERSAL'),
+        (re.compile(r'\A(?![\s\S]*static long aps_place_onglets)([\s\S]*?\n)(void MainFrame::init_tabpanel\(\) \{)'),
+         r"""\1// APslicer : bord de la fenêtre où se met la barre des onglets
+static long aps_place_onglets()
+{
+    const std::string ou = wxGetApp().app_config->get("aps_onglets");
+    return ou == "bas" ? wxNB_BOTTOM : ou == "gauche" ? wxNB_LEFT : ou == "droite" ? wxNB_RIGHT : wxNB_TOP;
+}
+
+\2"""),
+        (re.compile(r'(    int   count = int\(ctrl->aps_nombre\(\)\); // APslicer[^\n]*\n)(?!    if \(ctrl->aps_vertical)'),
+         r"""\1    if (ctrl->aps_vertical()) { // en colonne : le nom si la fenêtre est large, sinon l'icône seule (nom en bulle)
+        const bool etroit = GetClientSize().GetWidth() < FromDIP(1500);
+        for (int i = 1; i < count; ++i)
+            ctrl->SetCompact(size_t(i), etroit);
+        ctrl->InvalidateBestSize();
+        m_tabpanel->SendSizeEvent();
+        m_tabpanel->Refresh();
+        return;
+    }
+"""),
+    ])
+    patch('src/slic3r/GUI/Notebook.hpp', [
+        ('(style & wxBK_BOTTOM) ? style : (style | wxBK_TOP))) // APslicer : onglets en bas possibles', '(style & wxBK_ALIGN_MASK) ? style : (style | wxBK_TOP))) // APslicer : onglets sur les quatre bords'),
+        ('        m_bookctrl = new ButtonsListCtrl(this, side_tools);', '        m_bookctrl = new ButtonsListCtrl(this, side_tools, !IsVertical()); // APslicer : IsVertical() = barre en haut ou en bas'),
+        ('            flags.CentreVertical();', '            flags.Expand(); // APslicer : la colonne prend toute la hauteur'),
+        ('    ButtonsListCtrl(wxWindow* parent, wxBoxSizer* side_tools = NULL);', '    ButtonsListCtrl(wxWindow* parent, wxBoxSizer* side_tools = NULL, bool aps_colonne = false);\n    bool aps_vertical() const { return m_aps_colonne; }'),
+        (re.compile(r'(private:\n)(    wxFlexGridSizer\*                m_buttons_sizer;)'), r'\1    bool                            m_aps_colonne{false}; // APslicer : onglets l un sous l autre\n\2'),
+    ])
+    patch('src/slic3r/GUI/Notebook.cpp', [
+        ('ButtonsListCtrl::ButtonsListCtrl(wxWindow *parent, wxBoxSizer* side_tools) :\n    wxControl(parent, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxBORDER_NONE | wxTAB_TRAVERSAL)\n',
+         'ButtonsListCtrl::ButtonsListCtrl(wxWindow *parent, wxBoxSizer* side_tools, bool aps_colonne) :\n    wxControl(parent, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxBORDER_NONE | wxTAB_TRAVERSAL), m_aps_colonne(aps_colonne)\n'),
+        ('    m_sizer = new wxBoxSizer(wxHORIZONTAL);\n    this->SetSizer(m_sizer);', '    m_sizer = new wxBoxSizer(m_aps_colonne ? wxVERTICAL : wxHORIZONTAL); // APslicer\n    this->SetSizer(m_sizer);'),
+        ('    m_sizer->Add(m_buttons_sizer, 0, wxALIGN_CENTER_VERTICAL | wxLEFT | wxBOTTOM, m_btn_margin);', '    if (m_aps_colonne) m_buttons_sizer->AddGrowableCol(0);\n    m_sizer->Add(m_buttons_sizer, 0, m_aps_colonne ? wxEXPAND : wxALIGN_CENTER_VERTICAL | wxLEFT | wxBOTTOM, m_btn_margin); // APslicer'),
+        ('        m_sizer->Add(side_tools, 0, wxALIGN_CENTER_VERTICAL | wxRIGHT | wxBOTTOM, m_btn_margin);', '        m_sizer->Add(side_tools, 0, m_aps_colonne ? wxALIGN_CENTER_HORIZONTAL : wxALIGN_CENTER_VERTICAL | wxRIGHT | wxBOTTOM, m_btn_margin); // APslicer'),
+        ('        m_sizer->Insert(1, m_overflow_button, 0, wxALIGN_CENTER_VERTICAL | wxLEFT | wxBOTTOM, m_btn_margin);', '        m_sizer->Insert(1, m_overflow_button, 0, m_aps_colonne ? wxALIGN_CENTER_HORIZONTAL : wxALIGN_CENTER_VERTICAL | wxLEFT | wxBOTTOM, m_btn_margin); // APslicer'),
+        ('new wxSizerItem(btn)); // APslicer', 'new wxSizerItem(btn, 0, m_aps_colonne ? wxEXPAND : 0)); // APslicer'),
+        ('    m_buttons_sizer->SetCols(m_buttons_sizer->GetCols() + 1);', '    if (m_aps_colonne) btn->SetCenter(false); // noms alignés à gauche\n    else m_buttons_sizer->SetCols(m_buttons_sizer->GetCols() + 1);'),
+        ('            m_buttons_sizer->Add(m_pageButtons[i]);', '            m_buttons_sizer->Add(m_pageButtons[i], 0, m_aps_colonne ? wxEXPAND : 0);'),
+        ('    m_buttons_sizer->SetCols(std::max(1, visibles));', '    m_buttons_sizer->SetCols(m_aps_colonne ? 1 : std::max(1, visibles));'),
+    ])
+    patch('src/slic3r/GUI/Operations/PreferenceOps.cpp', [
+        ('{{"haut", L("At the top")}, {"bas", L("At the bottom")}},\n             {L("Where the bar', '{{"haut", L("At the top")}, {"bas", L("At the bottom")}, {"gauche", L("Left side")}, {"droite", L("Right side")}},\n             {L("Where the bar')])
+    # 3) Outils de la barre : noms et enregistrement utilisables par la fenêtre « Déplacer les outils »
+    patch('src/slic3r/GUI/ToolbarCustomizeDialog.hpp', [
+        (re.compile(r'(ToolbarLayout load_toolbar_layout\(\);\n)(?!// APslicer)'), r'\1// APslicer : enregistre et montre un nouvel ordre ; nom d un outil dans la langue choisie\nvoid     save_toolbar_layout(const ToolbarLayout& layout);\nwxString toolbar_tool_name(const std::string& id);\n'),
+        (re.compile(r'(#include "ToolbarLayout\.hpp"\n\n)(?!#include)'), r'\1#include <string>\n#include <wx/string.h>\n\n')])
+    patch('src/slic3r/GUI/ToolbarCustomizeDialog.cpp', [
+        (re.compile(r'\A(?![\s\S]*void save_toolbar_layout)([\s\S]*?\n)(void show_toolbar_customize_dialog\(wxWindow\* parent\)\n\{)'),
+         r"""\1wxString toolbar_tool_name(const std::string& id) { return toolbar_item_name(id); }
+
+void save_toolbar_layout(const ToolbarLayout& layout) // APslicer
+{
+    GLCanvas3D* canvas = wxGetApp().plater() != nullptr ? wxGetApp().plater()->get_view3D_canvas3D() : nullptr;
+    if (canvas != nullptr)
+        canvas->close_toolbar_group_lists();
+    const std::string value = serialize_toolbar_layout(layout);
+    if (value.empty())
+        wxGetApp().app_config->erase("toolbar", "layout");
+    else
+        wxGetApp().app_config->set("toolbar", "layout", value);
+    if (canvas != nullptr)
+        canvas->apply_toolbar_layout();
+}
+
+\2"""),
+    ])
+    # 4) Icônes à côté du plateau : à droite, à gauche, au-dessus, en dessous ou cachées
+    patch('src/slic3r/GUI/PartPlate.hpp', [
+        (re.compile(r'(    void calc_vertex_for_icons\(int index, PickingModel &model\);\n)(?!    void aps)'), r'\1    void aps_ranger_icones(); // APslicer\n'),
+        (re.compile(r'(    void set_default_wipe_tower_pos_for_plate\(int plate_idx, bool init_pos = false\);\n)(?!    void aps)(?=    class BedTextureInfo)'), r'\1    void aps_ranger_icones(); // APslicer\n'),
+    ])
+    patch('src/slic3r/GUI/PartPlate.cpp', [
+        (re.compile(r'\A(?![\s\S]*static Vec2d aps_place_icone)([\s\S]*?\n)(void PartPlate::calc_vertex_for_icons\(int index, PickingModel &model\)\n)'),
+         r"""\1// APslicer : côté du plateau où se mettent les icônes ; rend le coin en haut à gauche de l'icône
+static std::string aps_cote_icones() { return wxGetApp().app_config != nullptr ? wxGetApp().app_config->get("apslicer_icones_plateau") : std::string(); }
+static Vec2d aps_place_icone(const BoundingBoxf& bed, int index, float size, float gap_left, float gap_y, float gap_top)
+{
+    const std::string cote = aps_cote_icones();
+    const double      pas  = index * (size + gap_y) + gap_top;
+    if (cote == "gauche") return Vec2d(bed.min.x() - gap_left - size, bed.max.y() - pas);
+    if (cote == "haut")   return Vec2d(bed.min.x() + pas, bed.max.y() + gap_left + size);
+    if (cote == "bas")    return Vec2d(bed.min.x() + pas, bed.min.y() - 0.08 * bed.size().y());
+    return Vec2d(bed.max.x() + gap_left, bed.max.y() - pas);
+}
+
+// Les icônes changent de côté : leurs dessins et leurs zones de clic sont refaits
+void PartPlate::aps_ranger_icones()
+{
+    if (m_plater == nullptr || m_shape.empty()) return;
+    const PresetBundle* preset = wxGetApp().preset_bundle;
+    const bool dual_bbl = preset->is_bbl_vendor() && preset->get_printer_extruder_count() == 2;
+    GLCanvas3D* canvas = m_plater->get_view3D_canvas3D();
+    if (canvas != nullptr)
+        for (const int id : {0, 1, 2, 3, 4, 5, 7, int(PLATE_FILAMENT_MAP_ID), int(PLATE_IMEX_MODE_ID)})
+            canvas->remove_raycasters_for_picking(SceneRaycaster::EType::Bed, picking_id_component(id));
+    calc_vertex_for_icons(0, m_del_icon);
+    calc_vertex_for_icons(1, m_orient_icon);
+    calc_vertex_for_icons(2, m_arrange_icon);
+    calc_vertex_for_icons(3, m_lock_icon);
+    calc_vertex_for_icons(4, m_plate_settings_icon);
+    calc_vertex_for_icons(dual_bbl ? 5 : 6, m_plate_filament_map_icon);
+    calc_vertex_for_icons(dual_bbl ? 6 : 5, m_move_front_icon);
+    if (canvas != nullptr) register_raycasters_for_picking(*canvas);
+    refresh_imex_icon();
+}
+
+void PartPlateList::aps_ranger_icones()
+{
+    for (PartPlate* plate : m_plate_list) plate->aps_ranger_icones();
+}
+
+\2"""),
+        ('    p += Vec2d(gap_left,-1 * (index * (size + gap_y) + gap_top));\n\n    if (m_plater && m_plater->get_build_volume_type() == BuildVolume_Type::Circle)',
+         '    p = aps_place_icone(bed_ext, index, size, gap_left, gap_y, gap_top); // APslicer\n\n    if (const std::string cote = aps_cote_icones(); cote != "haut" && cote != "bas" && m_plater && m_plater->get_build_volume_type() == BuildVolume_Type::Circle)'),
+        ('    p += Vec2d(gap_left, -1 * (imex_icon_index * (size + gap_y) + gap_top));', '    p = aps_place_icone(bed_ext, imex_icon_index, size, gap_left, gap_y, gap_top); // APslicer'),
+        (re.compile(r'(void PartPlate::render_icons\(bool bottom, bool only_name, int hover_id\)\n\{\n)(?!    if \(aps)'), r'\1    if (aps_cote_icones() == "cache") only_name = true; // APslicer\n'),
+        (re.compile(r'(    register_model_for_picking\(canvas, m_triangles, picking_id_component\(0\)\);\n)(?!    if \(aps)'), r'\1    if (aps_cote_icones() == "cache") return; // APslicer : icônes cachées, rien à cliquer\n'),
+    ])
+    # 5) Mode clair : pointillés plus nets ; ligne choisie de la liste des objets à la couleur principale
+    patch('src/slic3r/GUI/OG_CustomCtrl.cpp', [('wxColour(140, 140, 146) : wxColour(150, 150, 150)', 'wxColour(140, 140, 146) : wxColour(110, 110, 114)')])
+    patch('src/slic3r/GUI/GUI_ObjectList.cpp', [('StateColor::darkModeColorFor(wxColour("#BFE1DE"))', 'StateColor::darkModeColorFor(wxColour(::aptheme::shade(6)))')])
+    # 6) Beaucoup de bobines : la liste défile plus tôt quand le panneau est court, les objets restent visibles
+    patch('src/slic3r/GUI/Plater.cpp', [
+        (re.compile(r'(    auto height_with_borders = combo_sizer->GetSize\(\)\.GetHeight\(\);[^\n]*\n)(?!    // APslicer)'),
+         r"""\1    // APslicer : au plus un cinquième de la hauteur du panneau, jamais moins de deux lignes
+    if (const int haut = GetClientSize().GetHeight(); haut > 0 && height_with_borders > 0)
+        preferred_rows = std::clamp(preferred_rows, 1, std::max(2, haut / 5 / height_with_borders));
+"""),
+    ])

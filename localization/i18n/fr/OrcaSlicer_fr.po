@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 16:11+0100\n"
+"POT-Creation-Date: 2026-12-26 19:19+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: Guislain Cyril, Thomas Lété\n"
@@ -2493,6 +2493,13 @@ msgstr ""
 "Le fichier de configuration d'APslicer peut être corrompu et ne peut pas être analysé.\n"
 "APslicer a tenté de recréer le fichier de configuration.\n"
 "Veuillez noter que les paramètres de l'application seront perdus, mais que les profils d'imprimante ne seront pas affectés."
+
+msgid ""
+"Failed to save the project.\n"
+"Please check whether the folder exists online or if other programs have the project file open."
+msgstr ""
+"Impossible d'enregistrer le projet.\n"
+"Vérifiez si le dossier existe en ligne ou si le fichier de projet est ouvert dans d'autres programmes."
 
 msgid "Rebuild"
 msgstr "Reconstruire"
@@ -7799,6 +7806,9 @@ msgstr "au-dessus de %1% mm"
 msgid "from %1% to %2% mm"
 msgstr "de %1% à %2% mm"
 
+msgid "Cost"
+msgstr "Coût"
+
 msgid "Usage"
 msgstr "Utilisation"
 
@@ -7840,9 +7850,6 @@ msgstr "Changements de filaments"
 
 msgid "Options"
 msgstr "Options"
-
-msgid "Cost"
-msgstr "Coût"
 
 msgid "Filament change times"
 msgstr "Temps de changement de filament"
@@ -14770,13 +14777,6 @@ msgstr "Créer un nouveau projet"
 
 msgid "Load project"
 msgstr "Charger le projet"
-
-msgid ""
-"Failed to save the project.\n"
-"Please check whether the folder exists online or if other programs have the project file open."
-msgstr ""
-"Impossible d'enregistrer le projet.\n"
-"Vérifiez si le dossier existe en ligne ou si le fichier de projet est ouvert dans d'autres programmes."
 
 msgid "Save project"
 msgstr "Enregistrer le projet"
@@ -43382,12 +43382,32 @@ msgid "Choose the tools..."
 msgstr "Choisir les outils..."
 
 # AI Translated
+msgid "Move the tools..."
+msgstr "Déplacer les outils..."
+
+# AI Translated
 msgid "Plate toolbar"
 msgstr "Barre d'outils du plateau"
 
 # AI Translated
+msgid "Icons next to the plate"
+msgstr "Icônes à côté de la plaque"
+
+# AI Translated
+msgid "Hidden"
+msgstr "Masqué"
+
+# AI Translated
 msgid "Applying the changes"
 msgstr "Application des changements"
+
+# AI Translated
+msgid "Move the tools"
+msgstr "Déplacer les outils"
+
+# AI Translated
+msgid "Drag a tool to move it. Click a tool to hide or show it."
+msgstr "Glissez un outil pour le déplacer. Cliquez sur un outil pour le masquer ou l'afficher."
 
 # AI Translated
 msgid "Choose what this button does: print, send or export"

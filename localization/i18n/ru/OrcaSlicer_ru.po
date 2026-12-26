@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OrcaSlicer V2.5.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 16:11+0100\n"
+"POT-Creation-Date: 2026-12-26 19:19+0100\n"
 "PO-Revision-Date: 2026-02-25 13:38+0300\n"
 "Last-Translator: Felix14_v2\n"
 "Language-Team: Felix14_v2 (ДС/ТГ: @felix14_v2, почта: aleks111001@list.ru), Andylg <andylg@yandex.ru>\n"
@@ -2464,6 +2464,13 @@ msgstr ""
 "Не удалось прочитать файл настроек APslicer из-за возможного повреждения.\n"
 "Осуществлена попытка восстановить файл конфигурации.\n"
 "Внимание: настройки программы будут потеряны, однако профили принтеров это не затронет."
+
+msgid ""
+"Failed to save the project.\n"
+"Please check whether the folder exists online or if other programs have the project file open."
+msgstr ""
+"Не удалось сохранить проект.\n"
+"Убедитесь, что папка существует и что файл проекта не открыт в другой программе."
 
 msgid "Rebuild"
 msgstr "Пересоздание"
@@ -7799,6 +7806,9 @@ msgstr "выше %1% мм"
 msgid "from %1% to %2% mm"
 msgstr "от %1% до %2% мм"
 
+msgid "Cost"
+msgstr "Стоимость"
+
 msgid "Usage"
 msgstr "Расход"
 
@@ -7840,9 +7850,6 @@ msgstr "Смена прутка"
 
 msgid "Options"
 msgstr "Параметры"
-
-msgid "Cost"
-msgstr "Стоимость"
 
 msgid "Filament change times"
 msgstr "Смен прутка"
@@ -14660,13 +14667,6 @@ msgstr "Создание нового проекта"
 
 msgid "Load project"
 msgstr "Загрузка проекта"
-
-msgid ""
-"Failed to save the project.\n"
-"Please check whether the folder exists online or if other programs have the project file open."
-msgstr ""
-"Не удалось сохранить проект.\n"
-"Убедитесь, что папка существует и что файл проекта не открыт в другой программе."
 
 msgid "Save project"
 msgstr "Сохранение проекта"
@@ -43781,12 +43781,32 @@ msgid "Choose the tools..."
 msgstr "Выбрать инструменты..."
 
 # AI Translated
+msgid "Move the tools..."
+msgstr "Переместить инструменты..."
+
+# AI Translated
 msgid "Plate toolbar"
 msgstr "Панель инструментов стола"
 
 # AI Translated
+msgid "Icons next to the plate"
+msgstr "Значки рядом со столом"
+
+# AI Translated
+msgid "Hidden"
+msgstr "Скрыто"
+
+# AI Translated
 msgid "Applying the changes"
 msgstr "Применение изменений"
+
+# AI Translated
+msgid "Move the tools"
+msgstr "Переместить инструменты"
+
+# AI Translated
+msgid "Drag a tool to move it. Click a tool to hide or show it."
+msgstr "Перетащите инструмент, чтобы переместить его. Нажмите на инструмент, чтобы скрыть или показать его."
 
 # AI Translated
 msgid "Choose what this button does: print, send or export"

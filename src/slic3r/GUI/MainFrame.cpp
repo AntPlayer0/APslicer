@@ -1603,13 +1603,20 @@ DesignPanel* MainFrame::shown_design_panel() const
 }
 #endif
 
+// APslicer : bord de la fenêtre où se met la barre des onglets
+static long aps_place_onglets()
+{
+    const std::string ou = wxGetApp().app_config->get("aps_onglets");
+    return ou == "bas" ? wxNB_BOTTOM : ou == "gauche" ? wxNB_LEFT : ou == "droite" ? wxNB_RIGHT : wxNB_TOP;
+}
+
 void MainFrame::init_tabpanel() {
     // wxNB_NOPAGETHEME: Disable Windows Vista theme for the Notebook background. The theme performance is terrible on
     // Windows 10 with multiple high resolution displays connected.
     // BBS
     wxBoxSizer *side_tools = create_side_tools();
     m_tabpanel = new Notebook(this, wxID_ANY, wxDefaultPosition, wxDefaultSize, side_tools,
-                              (wxGetApp().app_config->get("aps_onglets") == "bas" ? wxNB_BOTTOM : wxNB_TOP) | wxTAB_TRAVERSAL | wxNB_NOPAGETHEME); // APslicer
+                              aps_place_onglets() | wxTAB_TRAVERSAL | wxNB_NOPAGETHEME); // APslicer
     m_tabpanel->SetBackgroundColour(*wxWHITE);
 
 #ifndef __WXOSX__ // Don't call SetFont under OSX to avoid name cutting in ObjectList
@@ -1933,6 +1940,15 @@ void MainFrame::fit_tab_labels()
     auto* ctrl  = m_tabpanel->GetBtnsListCtrl();
     auto* sizer = ctrl->GetBtnsSizer();
     int   count = int(ctrl->aps_nombre()); // APslicer : des onglets peuvent être cachés
+    if (ctrl->aps_vertical()) { // en colonne : le nom si la fenêtre est large, sinon l'icône seule (nom en bulle)
+        const bool etroit = GetClientSize().GetWidth() < FromDIP(1500);
+        for (int i = 1; i < count; ++i)
+            ctrl->SetCompact(size_t(i), etroit);
+        ctrl->InvalidateBestSize();
+        m_tabpanel->SendSizeEvent();
+        m_tabpanel->Refresh();
+        return;
+    }
 
     // Restore all
     for (size_t i = 1; i < count; ++i)

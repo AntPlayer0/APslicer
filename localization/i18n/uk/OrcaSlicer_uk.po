@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: orcaslicerua\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 16:11+0100\n"
+"POT-Creation-Date: 2026-12-26 19:19+0100\n"
 "PO-Revision-Date: 2026-07-17 16:25+0300\n"
 "Last-Translator: Andrij Mizyk <andm1zyk@proton.me>\n"
 "Language-Team: Ukrainian\n"
@@ -2508,6 +2508,14 @@ msgstr ""
 "Можливо, файл конфігурації APslicer пошкоджений і не може бути оброблений.\n"
 "APslicer спробував відтворити конфігураційний файл.\n"
 "Зверніть увагу, що налаштування програми будуть втрачені, але профілі принтера не торкнуться."
+
+# AI Translated
+msgid ""
+"Failed to save the project.\n"
+"Please check whether the folder exists online or if other programs have the project file open."
+msgstr ""
+"Не вдалося зберегти проект.\n"
+"Будь ласка, перевірте, чи існує папка в мережі та чи не відкрито файл проекту іншими програмами."
 
 msgid "Rebuild"
 msgstr "Відновлення"
@@ -7962,6 +7970,9 @@ msgstr "вище %1% мм"
 msgid "from %1% to %2% mm"
 msgstr "від %1% до %2% мм"
 
+msgid "Cost"
+msgstr "Ціна"
+
 msgid "Usage"
 msgstr "Використання"
 
@@ -8003,9 +8014,6 @@ msgstr "Зміни філаменту"
 
 msgid "Options"
 msgstr "Параметри"
-
-msgid "Cost"
-msgstr "Ціна"
 
 msgid "Filament change times"
 msgstr "Час зміни філаменту"
@@ -15113,14 +15121,6 @@ msgstr "Створення нового проєкту"
 
 msgid "Load project"
 msgstr "Завантажити проект"
-
-# AI Translated
-msgid ""
-"Failed to save the project.\n"
-"Please check whether the folder exists online or if other programs have the project file open."
-msgstr ""
-"Не вдалося зберегти проект.\n"
-"Будь ласка, перевірте, чи існує папка в мережі та чи не відкрито файл проекту іншими програмами."
 
 msgid "Save project"
 msgstr "Зберегти проект"
@@ -44917,12 +44917,32 @@ msgid "Choose the tools..."
 msgstr "Вибрати інструменти..."
 
 # AI Translated
+msgid "Move the tools..."
+msgstr "Перемістити інструменти..."
+
+# AI Translated
 msgid "Plate toolbar"
 msgstr "Панель інструментів пластини"
 
 # AI Translated
+msgid "Icons next to the plate"
+msgstr "Значки поруч із пластиною"
+
+# AI Translated
+msgid "Hidden"
+msgstr "Приховано"
+
+# AI Translated
 msgid "Applying the changes"
 msgstr "Застосування змін"
+
+# AI Translated
+msgid "Move the tools"
+msgstr "Перемістити інструменти"
+
+# AI Translated
+msgid "Drag a tool to move it. Click a tool to hide or show it."
+msgstr "Перетягніть інструмент, щоб перемістити його. Натисніть на інструмент, щоб приховати або показати його."
 
 # AI Translated
 msgid "Choose what this button does: print, send or export"

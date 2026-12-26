@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 16:11+0100\n"
+"POT-Creation-Date: 2026-12-26 19:19+0100\n"
 "PO-Revision-Date: 2025-11-28 13:48-0600\n"
 "Last-Translator: tntchn <15895303+tntchn@users.noreply.github.com>\n"
 "Language-Team: \n"
@@ -2628,6 +2628,14 @@ msgstr ""
 "APslicer 的設定檔可能已損壞，無法解析。\n"
 "APslicer 已嘗試重新建立設定檔。\n"
 "請注意，應用程式設定將會遺失，但列印裝置設定檔不會受到影響。"
+
+# AI Translated
+msgid ""
+"Failed to save the project.\n"
+"Please check whether the folder exists online or if other programs have the project file open."
+msgstr ""
+"無法儲存專案。\n"
+"請檢查該資料夾是否在線上可用，以及是否有其他程式開啟了該專案檔案。"
 
 msgid "Rebuild"
 msgstr "重新建構"
@@ -8192,6 +8200,9 @@ msgstr "高於 %1% mm"
 msgid "from %1% to %2% mm"
 msgstr "從 %1% mm 到 %2% mm"
 
+msgid "Cost"
+msgstr "成本"
+
 msgid "Usage"
 msgstr "使用情況"
 
@@ -8237,9 +8248,6 @@ msgstr "換料"
 
 msgid "Options"
 msgstr "選項"
-
-msgid "Cost"
-msgstr "成本"
 
 # AI Translated
 msgid "Filament change times"
@@ -15413,14 +15421,6 @@ msgstr "建立新專案"
 
 msgid "Load project"
 msgstr "載入專案"
-
-# AI Translated
-msgid ""
-"Failed to save the project.\n"
-"Please check whether the folder exists online or if other programs have the project file open."
-msgstr ""
-"無法儲存專案。\n"
-"請檢查該資料夾是否在線上可用，以及是否有其他程式開啟了該專案檔案。"
 
 msgid "Save project"
 msgstr "儲存專案"
@@ -45445,12 +45445,32 @@ msgid "Choose the tools..."
 msgstr "選擇工具..."
 
 # AI Translated
+msgid "Move the tools..."
+msgstr "移動工具..."
+
+# AI Translated
 msgid "Plate toolbar"
 msgstr "列印板工具列"
 
 # AI Translated
+msgid "Icons next to the plate"
+msgstr "列印板旁的圖示"
+
+# AI Translated
+msgid "Hidden"
+msgstr "已隱藏"
+
+# AI Translated
 msgid "Applying the changes"
 msgstr "正在套用變更"
+
+# AI Translated
+msgid "Move the tools"
+msgstr "移動工具"
+
+# AI Translated
+msgid "Drag a tool to move it. Click a tool to hide or show it."
+msgstr "拖曳工具即可移動。點選工具可隱藏或顯示。"
 
 # AI Translated
 msgid "Choose what this button does: print, send or export"

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 16:11+0100\n"
+"POT-Creation-Date: 2026-12-26 19:19+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -2631,6 +2631,14 @@ msgstr ""
 "APslicerの設定ファイルが破損して解析できません。\n"
 "APslicerは設定ファイルの再作成を試みました。\n"
 "アプリケーション設定は失われますが、プリンタープロファイルには影響しません。"
+
+# AI Translated
+msgid ""
+"Failed to save the project.\n"
+"Please check whether the folder exists online or if other programs have the project file open."
+msgstr ""
+"プロジェクトを保存できませんでした。\n"
+"フォルダーがオンライン上にないか、他のプログラムがプロジェクトファイルを開いていないかをご確認ください。"
 
 msgid "Rebuild"
 msgstr "再構築"
@@ -8146,6 +8154,9 @@ msgstr "%1% mm 以上"
 msgid "from %1% to %2% mm"
 msgstr "%1% mm から %2% mm まで"
 
+msgid "Cost"
+msgstr "コスト"
+
 msgid "Usage"
 msgstr "使用量"
 
@@ -8190,9 +8201,6 @@ msgstr "フィラメント交換"
 
 msgid "Options"
 msgstr "オプション"
-
-msgid "Cost"
-msgstr "コスト"
 
 msgid "Filament change times"
 msgstr "フィラメント交換回数"
@@ -15310,14 +15318,6 @@ msgstr "新規プロジェクトを作成"
 
 msgid "Load project"
 msgstr "プロジェクトを読み込む"
-
-# AI Translated
-msgid ""
-"Failed to save the project.\n"
-"Please check whether the folder exists online or if other programs have the project file open."
-msgstr ""
-"プロジェクトを保存できませんでした。\n"
-"フォルダーがオンライン上にないか、他のプログラムがプロジェクトファイルを開いていないかをご確認ください。"
 
 msgid "Save project"
 msgstr "プロジェクトを保存"
@@ -45461,12 +45461,32 @@ msgid "Choose the tools..."
 msgstr "ツールを選択..."
 
 # AI Translated
+msgid "Move the tools..."
+msgstr "ツールを移動..."
+
+# AI Translated
 msgid "Plate toolbar"
 msgstr "プレートのツールバー"
 
 # AI Translated
+msgid "Icons next to the plate"
+msgstr "プレート横のアイコン"
+
+# AI Translated
+msgid "Hidden"
+msgstr "非表示"
+
+# AI Translated
 msgid "Applying the changes"
 msgstr "変更を適用しています"
+
+# AI Translated
+msgid "Move the tools"
+msgstr "ツールを移動"
+
+# AI Translated
+msgid "Drag a tool to move it. Click a tool to hide or show it."
+msgstr "ツールをドラッグすると移動できます。クリックすると表示／非表示を切り替えます。"
 
 # AI Translated
 msgid "Choose what this button does: print, send or export"

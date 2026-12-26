@@ -21,6 +21,20 @@ Mis à jour le 26/12/2026 à 15 h. ✅ fait et vu à l'écran · 🟡 codé, pas
 ## Version 3.3.6 (en construction : langues 51851103392, Windows 51851103489)
 - 🟡 cloud rétabli sur les anciennes installations, flèches sans débordement, accueil avec raccourcis
 
+## Version 3.4.1 (retours d'Antho sur la 3.3.10, 26/12 à 19 h 13, photos sur un portable 15 pouces)
+- 🟡 Aperçu étouffé sur petit écran : le modèle doit rester visible. Mêmes informations, mais compactes ; s'adapter à la taille de la
+  fenêtre (10 à 27 pouces) ; le cadre du G-code doit aussi se redimensionner et se replier
+- 🟡 Prises pour redimensionner : à la couleur principale, bien visibles ; elles se bloquent après un moment (corrigé en 3.4.0 ? à vérifier)
+- 🟡 Barre d'onglets aussi à gauche ou à droite, collée contre le panneau des réglages quand il est du même côté (pas derrière)
+- 🟡 Outils de la barre : bouton « Modifier » ; déplacer les outils en les glissant, comme de vraies icônes ; garder l'autre fenêtre
+- 🟡 Icônes à côté du plateau : les cacher (œil) ou les mettre à droite, à gauche, au-dessus ou en dessous
+- 🟡 Passage du sombre au clair : « Supports », « Remplissage », « Bordure » presque invisibles, traits noirs autour de « Découper » ;
+  pointillés trop pâles en clair. Vérifier clair et sombre avec toutes les couleurs
+- 🟡 Liste des filaments : au-delà de 5, faire défiler dans son cadre, comme pour les imprimantes ; la liste des objets reste utilisable
+- 🟡 Coche de « Découpe terminée » à la couleur principale (corrigé en 3.4.0 ? à vérifier)
+- ❌ « Préparer » long à s'afficher la première fois : mesurer
+- ✅ ~~Il aime : la barre d'outils au-dessus du plateau, Découper et Exporter qui remontent quand le panneau est replié~~
+
 ## Version 3.4.0 (à venir)
 - 🟡 GRAVE, trouvé en testant la 3.3.10 : changer le contraste, les couleurs, la police, la langue ou la place des onglets vidait le
   projet non enregistré. Il est maintenant mis de côté puis rouvert (même nom, toujours marqué « non enregistré »)

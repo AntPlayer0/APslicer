@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 16:11+0100\n"
+"POT-Creation-Date: 2026-12-26 19:19+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -2307,6 +2307,11 @@ msgid ""
 "The OrcaSlicer configuration file may be corrupted and cannot be parsed.\n"
 "OrcaSlicer has attempted to recreate the configuration file.\n"
 "Please note, application settings will be lost, but printer profiles will not be affected."
+msgstr ""
+
+msgid ""
+"Failed to save the project.\n"
+"Please check whether the folder exists online or if other programs have the project file open."
 msgstr ""
 
 msgid "Rebuild"
@@ -7000,6 +7005,9 @@ msgstr ""
 msgid "from %1% to %2% mm"
 msgstr ""
 
+msgid "Cost"
+msgstr ""
+
 msgid "Usage"
 msgstr ""
 
@@ -7040,9 +7048,6 @@ msgid "Filament changes"
 msgstr ""
 
 msgid "Options"
-msgstr ""
-
-msgid "Cost"
 msgstr ""
 
 msgid "Filament change times"
@@ -12955,11 +12960,6 @@ msgid "Creating a new project"
 msgstr ""
 
 msgid "Load project"
-msgstr ""
-
-msgid ""
-"Failed to save the project.\n"
-"Please check whether the folder exists online or if other programs have the project file open."
 msgstr ""
 
 msgid "Save project"
@@ -36559,10 +36559,25 @@ msgstr ""
 msgid "Choose the tools..."
 msgstr ""
 
+msgid "Move the tools..."
+msgstr ""
+
 msgid "Plate toolbar"
 msgstr ""
 
+msgid "Icons next to the plate"
+msgstr ""
+
+msgid "Hidden"
+msgstr ""
+
 msgid "Applying the changes"
+msgstr ""
+
+msgid "Move the tools"
+msgstr ""
+
+msgid "Drag a tool to move it. Click a tool to hide or show it."
 msgstr ""
 
 msgid "Choose what this button does: print, send or export"

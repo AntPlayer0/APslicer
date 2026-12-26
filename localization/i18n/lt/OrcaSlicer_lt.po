@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 16:11+0100\n"
+"POT-Creation-Date: 2026-12-26 19:19+0100\n"
 "PO-Revision-Date: 2026-07-02 14:13+0300\n"
 "Last-Translator: Gintaras Kučinskas <sharanchius@gmail.com>\n"
 "Language-Team: \n"
@@ -2530,6 +2530,13 @@ msgstr ""
 "„APslicer“ konfigūracijos failas gali būti sugadintas, jo nepavyksta apdoroti.\n"
 "„APslicer“ bandė sukurti konfigūracijos failą iš naujo.\n"
 "Atkreipkite dėmesį, kad programos nustatymai bus prarasti, tačiau tai neturės įtakos spausdintuvo profiliams."
+
+msgid ""
+"Failed to save the project.\n"
+"Please check whether the folder exists online or if other programs have the project file open."
+msgstr ""
+"Nepavyko išsaugoti projekto.\n"
+"Prašome patikrinti, ar nurodytas katalogas egzistuoja tinkle ir ar kitos programos nenaudoja projekto failo."
 
 msgid "Rebuild"
 msgstr "Perkurti"
@@ -7957,6 +7964,9 @@ msgstr "virš %1% mm"
 msgid "from %1% to %2% mm"
 msgstr "nuo %1% iki %2% mm"
 
+msgid "Cost"
+msgstr "Kaina"
+
 msgid "Usage"
 msgstr "Naudojimas"
 
@@ -7998,9 +8008,6 @@ msgstr "Gijos keitimai"
 
 msgid "Options"
 msgstr "Parinktys"
-
-msgid "Cost"
-msgstr "Kaina"
 
 msgid "Filament change times"
 msgstr "Gijų keitimo laikai"
@@ -15021,13 +15028,6 @@ msgstr "Naujo projekto kūrimas"
 
 msgid "Load project"
 msgstr "Įkelti projektą"
-
-msgid ""
-"Failed to save the project.\n"
-"Please check whether the folder exists online or if other programs have the project file open."
-msgstr ""
-"Nepavyko išsaugoti projekto.\n"
-"Prašome patikrinti, ar nurodytas katalogas egzistuoja tinkle ir ar kitos programos nenaudoja projekto failo."
 
 msgid "Save project"
 msgstr "Išsaugoti projektą"
@@ -44227,12 +44227,32 @@ msgid "Choose the tools..."
 msgstr "Pasirinkti įrankius..."
 
 # AI Translated
+msgid "Move the tools..."
+msgstr "Perkelti įrankius..."
+
+# AI Translated
 msgid "Plate toolbar"
 msgstr "Plokštės įrankių juosta"
 
 # AI Translated
+msgid "Icons next to the plate"
+msgstr "Piktogramos šalia plokštės"
+
+# AI Translated
+msgid "Hidden"
+msgstr "Paslėpta"
+
+# AI Translated
 msgid "Applying the changes"
 msgstr "Taikomi pakeitimai"
+
+# AI Translated
+msgid "Move the tools"
+msgstr "Perkelti įrankius"
+
+# AI Translated
+msgid "Drag a tool to move it. Click a tool to hide or show it."
+msgstr "Vilkite įrankį, kad jį perkeltumėte. Spustelėkite įrankį, kad jį paslėptumėte arba parodytumėte."
 
 # AI Translated
 msgid "Choose what this button does: print, send or export"

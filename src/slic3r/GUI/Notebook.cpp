@@ -28,8 +28,8 @@
 
 wxDEFINE_EVENT(wxCUSTOMEVT_NOTEBOOK_SEL_CHANGED, wxCommandEvent);
 
-ButtonsListCtrl::ButtonsListCtrl(wxWindow *parent, wxBoxSizer* side_tools) :
-    wxControl(parent, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxBORDER_NONE | wxTAB_TRAVERSAL)
+ButtonsListCtrl::ButtonsListCtrl(wxWindow *parent, wxBoxSizer* side_tools, bool aps_colonne) :
+    wxControl(parent, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxBORDER_NONE | wxTAB_TRAVERSAL), m_aps_colonne(aps_colonne)
 {
 #ifdef __WINDOWS__
     SetDoubleBuffered(true);
@@ -50,11 +50,12 @@ ButtonsListCtrl::ButtonsListCtrl(wxWindow *parent, wxBoxSizer* side_tools) :
     m_btn_margin = 0; // std::lround(0.3 * em);
     m_line_margin = std::lround(0.1 * em);
 
-    m_sizer = new wxBoxSizer(wxHORIZONTAL);
+    m_sizer = new wxBoxSizer(m_aps_colonne ? wxVERTICAL : wxHORIZONTAL); // APslicer
     this->SetSizer(m_sizer);
 
     m_buttons_sizer = new wxFlexGridSizer(1, m_btn_margin, m_btn_margin);
-    m_sizer->Add(m_buttons_sizer, 0, wxALIGN_CENTER_VERTICAL | wxLEFT | wxBOTTOM, m_btn_margin);
+    if (m_aps_colonne) m_buttons_sizer->AddGrowableCol(0);
+    m_sizer->Add(m_buttons_sizer, 0, m_aps_colonne ? wxEXPAND : wxALIGN_CENTER_VERTICAL | wxLEFT | wxBOTTOM, m_btn_margin); // APslicer
 
     if (side_tools != NULL) {
         m_sizer->AddStretchSpacer(1);
@@ -65,7 +66,7 @@ ButtonsListCtrl::ButtonsListCtrl(wxWindow *parent, wxBoxSizer* side_tools) :
                 item_win->Reparent(this);
             }
         }
-        m_sizer->Add(side_tools, 0, wxALIGN_CENTER_VERTICAL | wxRIGHT | wxBOTTOM, m_btn_margin);
+        m_sizer->Add(side_tools, 0, m_aps_colonne ? wxALIGN_CENTER_HORIZONTAL : wxALIGN_CENTER_VERTICAL | wxRIGHT | wxBOTTOM, m_btn_margin); // APslicer
     }
 
     // BBS: disable custom paint
@@ -225,8 +226,9 @@ bool ButtonsListCtrl::InsertPage(size_t n, const wxString &text, bool bSelect /*
     m_pageButtons.insert(m_pageButtons.begin() + n, btn);
     m_pageLabels.insert(m_pageLabels.begin() + n, text); // ORCA
     m_pageIcons.insert(m_pageIcons.begin() + n, bmp_name);
-    m_buttons_sizer->Insert(std::min(n, m_buttons_sizer->GetItemCount()), new wxSizerItem(btn)); // APslicer : des onglets peuvent être cachés
-    m_buttons_sizer->SetCols(m_buttons_sizer->GetCols() + 1);
+    m_buttons_sizer->Insert(std::min(n, m_buttons_sizer->GetItemCount()), new wxSizerItem(btn, 0, m_aps_colonne ? wxEXPAND : 0)); // APslicer : des onglets peuvent être cachés
+    if (m_aps_colonne) btn->SetCenter(false); // noms alignés à gauche
+    else m_buttons_sizer->SetCols(m_buttons_sizer->GetCols() + 1);
     m_sizer->Layout();
     return true;
 }
@@ -239,11 +241,11 @@ void ButtonsListCtrl::aps_ranger(const std::vector<size_t>& ordre)
     int visibles = 0;
     for (const size_t i : ordre)
         if (i < m_pageButtons.size()) {
-            m_buttons_sizer->Add(m_pageButtons[i]);
+            m_buttons_sizer->Add(m_pageButtons[i], 0, m_aps_colonne ? wxEXPAND : 0);
             m_pageButtons[i]->Show();
             ++visibles;
         }
-    m_buttons_sizer->SetCols(std::max(1, visibles));
+    m_buttons_sizer->SetCols(m_aps_colonne ? 1 : std::max(1, visibles));
     m_sizer->Layout();
 }
 
@@ -362,7 +364,7 @@ void ButtonsListCtrl::SetOverflowButton(wxWindow* button)
 
     if (m_overflow_button != nullptr)
         // Right after the tab buttons (index 0), ahead of any stretch spacer / side_tools.
-        m_sizer->Insert(1, m_overflow_button, 0, wxALIGN_CENTER_VERTICAL | wxLEFT | wxBOTTOM, m_btn_margin);
+        m_sizer->Insert(1, m_overflow_button, 0, m_aps_colonne ? wxALIGN_CENTER_HORIZONTAL : wxALIGN_CENTER_VERTICAL | wxLEFT | wxBOTTOM, m_btn_margin); // APslicer
 
     m_sizer->Layout();
 }

@@ -867,6 +867,22 @@ private:
 
 ToolbarLayout load_toolbar_layout() { return parse_toolbar_layout(wxGetApp().app_config->get("toolbar", "layout")); }
 
+wxString toolbar_tool_name(const std::string& id) { return toolbar_item_name(id); }
+
+void save_toolbar_layout(const ToolbarLayout& layout) // APslicer
+{
+    GLCanvas3D* canvas = wxGetApp().plater() != nullptr ? wxGetApp().plater()->get_view3D_canvas3D() : nullptr;
+    if (canvas != nullptr)
+        canvas->close_toolbar_group_lists();
+    const std::string value = serialize_toolbar_layout(layout);
+    if (value.empty())
+        wxGetApp().app_config->erase("toolbar", "layout");
+    else
+        wxGetApp().app_config->set("toolbar", "layout", value);
+    if (canvas != nullptr)
+        canvas->apply_toolbar_layout();
+}
+
 void show_toolbar_customize_dialog(wxWindow* parent)
 {
     GLCanvas3D* canvas = wxGetApp().plater() != nullptr ? wxGetApp().plater()->get_view3D_canvas3D() : nullptr;

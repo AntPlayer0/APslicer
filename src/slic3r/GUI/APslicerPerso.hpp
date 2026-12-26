@@ -16,13 +16,16 @@
 #include <wx/weakref.h>
 
 #include "APslicerListeImprimantes.hpp"
+#include "APslicerOutils.hpp"
 #include "APslicerPoignee.hpp"
 #include "APslicerTheme.hpp"
+#include "GLCanvas3D.hpp"
 #include "GUI_App.hpp"
 #include "GUI_Utils.hpp"
 #include "I18N.hpp"
 #include "MainFrame.hpp"
 #include "Notebook.hpp"
+#include "PartPlate.hpp"
 #include "Plater.hpp"
 #include "ToolbarCustomizeDialog.hpp"
 #include "Widgets/Button.hpp"
@@ -213,15 +216,28 @@ public:
         auto* outils = new Button(this, _L("Choose the tools..."));
         outils->SetStyle(ButtonStyle::Regular, ButtonType::Parameter);
         outils->Bind(wxEVT_BUTTON, [this](wxCommandEvent&) { CallAfter([this] { show_toolbar_customize_dialog(this); }); });
-        ligne(grille, _L("Plate toolbar"), outils);
+        // Le plus simple d'abord : glisser les icônes ; l'autre fenêtre garde les groupes et les noms
+        auto* deplacer = new Button(this, _L("Move the tools..."));
+        deplacer->SetStyle(ButtonStyle::Regular, ButtonType::Parameter);
+        deplacer->Bind(wxEVT_BUTTON, [this](wxCommandEvent&) { CallAfter([this] { aps_deplacer_outils(this); }); });
+        auto* deux = new wxBoxSizer(wxHORIZONTAL);
+        deux->Add(deplacer, 0, wxALIGN_CENTER_VERTICAL | wxRIGHT, FromDIP(8));
+        deux->Add(outils, 0, wxALIGN_CENTER_VERTICAL);
+        grille->Add(new Label(this, _L("Plate toolbar")), 0, wxALIGN_CENTER_VERTICAL);
+        grille->Add(deux, 0, wxALIGN_CENTER_VERTICAL);
+        m_icones = choix(grille, _L("Icons next to the plate"), {_L("Right side"), _L("Left side"), _L("At the top"), _L("At the bottom"), _L("Hidden")}, place("apslicer_icones_plateau", icones()));
+        m_icones->Bind(wxEVT_COMBOBOX, [this](wxCommandEvent&) {
+            wxGetApp().app_config->set("apslicer_icones_plateau", icones()[size_t(std::max(0, m_icones->GetSelection()))]);
+            icones_plateau();
+        });
         m_panneau = choix(grille, _L("Settings panel side"), {_L("Right side"), _L("Left side")}, config("aps_panneau") == "gauche");
         m_panneau->Bind(wxEVT_COMBOBOX, [this](wxCommandEvent&) {
             wxGetApp().app_config->set("aps_panneau", m_panneau->GetSelection() == 1 ? "gauche" : "droite");
             if (Plater* plater = wxGetApp().plater()) plater->apslicer_panneau_cote();
         });
-        m_barre = choix(grille, _L("Tab bar position"), {_L("At the top"), _L("At the bottom")}, config("aps_onglets") == "bas");
+        m_barre = choix(grille, _L("Tab bar position"), {_L("At the top"), _L("At the bottom"), _L("Left side"), _L("Right side")}, place("aps_onglets", barres()));
         m_barre->Bind(wxEVT_COMBOBOX, [this](wxCommandEvent&) {
-            const std::string valeur = m_barre->GetSelection() == 1 ? "bas" : "haut";
+            const std::string valeur = barres()[size_t(std::max(0, m_barre->GetSelection()))];
             if (valeur == config("aps_onglets") || (valeur == "haut" && config("aps_onglets").empty())) return;
             wxGetApp().app_config->set("aps_onglets", valeur);
             wxGetApp().CallAfter([] { wxGetApp().recreate_GUI(_L("Applying the changes")); }); // la barre se place à la création
@@ -242,7 +258,12 @@ public:
                 m_panneau->SetSelection(0);
                 if (Plater* plater = wxGetApp().plater()) plater->apslicer_panneau_cote();
             }
-            if (config("aps_onglets") == "bas") {
+            if (!config("apslicer_icones_plateau").empty()) {
+                wxGetApp().app_config->set("apslicer_icones_plateau", "");
+                m_icones->SetSelection(0);
+                icones_plateau();
+            }
+            if (place("aps_onglets", barres()) != 0) {
                 wxGetApp().app_config->set("aps_onglets", "haut");
                 wxGetApp().CallAfter([] { wxGetApp().recreate_GUI(_L("Applying the changes")); });
             }
@@ -269,6 +290,7 @@ protected:
         m_imprimantes->rescale();
         m_panneau->Rescale();
         m_barre->Rescale();
+        m_icones->Rescale();
         GetSizer()->SetSizeHints(this);
         Refresh();
     }
@@ -291,13 +313,30 @@ private:
         grille->Add(w, 0, wxALIGN_CENTER_VERTICAL);
     }
 
-    ::ComboBox* choix(wxFlexGridSizer* grille, const wxString& nom, const std::vector<wxString>& valeurs, bool second)
+    ::ComboBox* choix(wxFlexGridSizer* grille, const wxString& nom, const std::vector<wxString>& valeurs, int choisi)
     {
         auto* c = new ::ComboBox(this, wxID_ANY, wxEmptyString, wxDefaultPosition, wxSize(FromDIP(200), -1), 0, nullptr, wxCB_READONLY);
         for (const wxString& v : valeurs) c->Append(v);
-        c->SetSelection(second ? 1 : 0);
+        c->SetSelection(choisi);
         ligne(grille, nom, c);
         return c;
+    }
+
+    static const std::vector<std::string>& barres() { static const std::vector<std::string> v{"haut", "bas", "gauche", "droite"}; return v; }
+    static const std::vector<std::string>& icones() { static const std::vector<std::string> v{"droite", "gauche", "haut", "bas", "cache"}; return v; }
+
+    static int place(const char* cle, const std::vector<std::string>& valeurs)
+    {
+        const auto it = std::find(valeurs.begin(), valeurs.end(), config(cle));
+        return it == valeurs.end() ? 0 : int(it - valeurs.begin());
+    }
+
+    static void icones_plateau()
+    {
+        Plater* plater = wxGetApp().plater();
+        if (plater == nullptr) return;
+        plater->get_partplate_list().aps_ranger_icones();
+        if (GLCanvas3D* vue = plater->get_view3D_canvas3D()) { vue->set_as_dirty(); vue->request_extra_frame(); }
     }
 
     static std::vector<ApsListeOrdre::Ligne> lignes_onglets()
@@ -357,7 +396,7 @@ private:
     }
 
     ApsListeOrdre *m_onglets{nullptr}, *m_imprimantes{nullptr};
-    ::ComboBox    *m_panneau{nullptr}, *m_barre{nullptr};
+    ::ComboBox    *m_panneau{nullptr}, *m_barre{nullptr}, *m_icones{nullptr};
 };
 
 inline void apslicer_personnaliser()
