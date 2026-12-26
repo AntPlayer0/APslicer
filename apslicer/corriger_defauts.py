@@ -97,6 +97,16 @@ for marque in sorted(os.listdir(dest)):
         if marque == 'Pragostroj' and 'G28' not in depart and 'Confiance' not in str(d.get('printer_notes', '')):
             d['printer_notes'] = 'APslicer - Confiance : À VÉRIFIER. Le G-code de départ du fabricant ne contient pas la mise à zéro (G28).'
             modifies.add(('machine', m)); bilan['à vérifier signalé'] += 1
+        # 3 bis. bord interdit dessiné en anneau (Kobra 3) : le slicer le prend pour le plateau entier et refuse toute pièce.
+        # Mêmes 2 mm de bord, en quatre bandes.
+        zone = [tuple(map(float, q.split('x'))) for q in (val(machines, m, 'bed_exclude_area') or []) if re.fullmatch(r'-?[\d.]+x-?[\d.]+', str(q))]
+        pts = [tuple(map(float, q.split('x'))) for q in (val(machines, m, 'printable_area') or [])]
+        if len(zone) == 10 and zone[:4] == pts[:4] and zone[4] == zone[0] and zone[5] == zone[9]:
+            (gx, gy), (dx, dy) = pts[0], pts[2]; xs, ys = sorted({q[0] for q in zone[5:]}), sorted({q[1] for q in zone[5:]})
+            rect = lambda a, b, c, e: f'{a:g}x{b:g},{c:g}x{b:g},{c:g}x{e:g},{a:g}x{e:g}'
+            d['bed_exclude_area'] = []
+            d['bed_exclude_volumes'] = '|'.join([rect(gx, gy, dx, ys[0]), rect(gx, ys[1], dx, dy), rect(gx, gy, xs[0], dy), rect(xs[1], gy, dx, dy)])
+            modifies.add(('machine', m)); bilan['bord interdit réparé'] += 1
         # 4. réglage par défaut trop épais pour la buse
         buse = premier(val(machines, m, 'nozzle_diameter')); defaut = val(machines, m, 'default_print_profile')
         limite = premier(val(machines, m, 'max_layer_height')) or 0.75 * buse
