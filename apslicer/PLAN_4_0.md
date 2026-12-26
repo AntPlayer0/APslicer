@@ -199,8 +199,9 @@ Mis à jour le 26/12/2026 à 15 h. ✅ fait et vu à l'écran · 🟡 codé, pas
 9. ⏸️ Communauté complète (serveur, modération, connexion), IA, appli téléphone, Microsoft Store, contrôle à distance.
 
 ## Idées d'Antho du 26/12, 16 h 24 (après la 4.0, sauf la veille)
-- ❌ Veille automatique : un robot GitHub qui repère les nouvelles imprimantes (2026, 2027, 2028…) dans les slicers officiels, prépare
-  leurs réglages et leur source ; rien n'entre dans APslicer sans contrôle
+- 🟡 Veille automatique : le robot passe chaque lundi dans les slicers officiels. Ses 2 passages du 21/12 ont échoué à la fin (GitHub
+  refusait l'envoi) : corrigé, à confirmer au prochain passage. Sur la version de test, les nouveautés attendent sur la branche
+  `apslicer-nouveautes` et sont contrôlées avant d'entrer
 - ❌ « Envoyer vers l'application du fabricant » selon l'imprimante choisie, pour éviter une application mobile à nous :
   - Bambu Lab : seulement par Bambu Connect (voie autorisée, lien d'ouverture du fichier). Ne JAMAIS contourner leur cloud : un
     dérivé d'OrcaSlicer a dû être retiré en mai 2026 après une pression de Bambu Lab

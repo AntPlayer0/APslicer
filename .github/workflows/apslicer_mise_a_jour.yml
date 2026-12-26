@@ -83,10 +83,16 @@ jobs:
 
       - name: Nouvelle version si quelque chose a change
         run: |
+          # GitHub interdit à un robot de modifier les fichiers de .github/workflows : on garde les nôtres et on ne fait
+          # qu'un seul enregistrement à partir de la branche en ligne (sinon l'envoi est refusé)
+          git reset -q --soft "origin/${GITHUB_REF_NAME}"
+          git reset -q -- .github && git checkout -q -- .github && git clean -fdq .github
           git add -A resources/profiles version.inc src CMakeLists.txt scripts resources apslicer
-          if git diff --cached --quiet && [ "$(git rev-list --count HEAD ^origin/${GITHUB_REF_NAME})" = "0" ]; then
+          if git diff --cached --quiet; then
             echo "Rien de nouveau cette semaine."; exit 0
           fi
+          { echo "## Nouvelles imprimantes et nouveaux filaments"
+            git diff --cached --name-only --diff-filter=A -- 'resources/profiles/*/machine/*.json' 'resources/profiles/*/filament/*.json' | head -300; } >> "$GITHUB_STEP_SUMMARY"
           V=$(cat apslicer/VERSION); IFS=. read -r A B C <<< "$V"; NV="$A.$B.$((C+1))"
           # APslicer 2 (version de test) : même numéro, le brouillon est mis à jour
           [ "${GITHUB_REF_NAME}" = "apslicer-2" ] && NV="$V"
@@ -94,19 +100,19 @@ jobs:
           python apslicer/rebrand.py
           git add -A resources/profiles version.inc src CMakeLists.txt scripts resources apslicer
           git commit -m "APslicer $NV : mise a jour automatique (OrcaSlicer, imprimantes, filaments)"
-          git push origin HEAD:${GITHUB_REF_NAME}
+          # Version de test : les nouveautés attendent sur leur propre branche, rien n'entre dans APslicer sans contrôle
+          if [ "${GITHUB_REF_NAME}" = "apslicer-2" ]; then
+            git push --force origin HEAD:refs/heads/apslicer-nouveautes
+          else
+            git push origin HEAD:${GITHUB_REF_NAME}
+          fi
 
       - name: Lancer la compilation (Windows, Linux, Mac)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          # APslicer 2 : version de test Windows (compilation, tests, découpe de toutes les imprimantes) ;
-          # si tout réussit, le brouillon de la version est mis à jour tout seul
-          if [ "${GITHUB_REF_NAME}" = "apslicer-2" ]; then
-            gh workflow run apslicer_windows_rapide.yml -R ${{ github.repository }} --ref apslicer-2
-          else
-            gh workflow run build_all.yml -R ${{ github.repository }} --ref ${GITHUB_REF_NAME}
-          fi
+          # Version de test : pas de compilation, les nouveautés sont d'abord contrôlées
+          [ "${GITHUB_REF_NAME}" = "apslicer-2" ] || gh workflow run build_all.yml -R ${{ github.repository }} --ref ${GITHUB_REF_NAME}
 
   # Chaque lundi, la même mise à jour est faite aussi sur APslicer 2 (les lancements programmés ne partent que de main)
   apslicer2:
