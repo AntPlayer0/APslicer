@@ -131,6 +131,7 @@ def appliquer(patch):
     appliquer_sans_plateau(patch)
     appliquer_accessibilite(patch)
     appliquer_partage(patch)
+    appliquer_pages_reglages(patch)
     patch('src/slic3r/GUI/GUI_Utils.hpp', [
         (": P(parent, id, title, pos, size, style, name)\n    {\n        int dpi = get_dpi_for_window(this);",
          ": P(parent, id, title, pos, size,\n"
@@ -2193,4 +2194,28 @@ def appliquer_partage(patch):
 \2"""),
         (re.compile(r'(        h_sizer_title->Add\(apsl_mods, [^\n]*\n)(?!        h_sizer_title->Add\(apsl_partage)'),
          r'\1        h_sizer_title->Add(apsl_partage, 0, wxALIGN_CENTER | wxRIGHT, FromDIP(SidebarProps::WideSpacing())); // APslicer\n'),
+    ])
+
+
+def appliquer_pages_reglages(patch):
+    # Imprimantes et Filaments partagent la même zone : l'onglet quitté doit la vider, sinon ses réglages restent affichés
+    patch('src/slic3r/GUI/MainFrame.cpp', [
+        (re.compile(r'\{ m_param_dialog->panel\(\)->set_active_tab\(t\);'), r'{ m_param_dialog->panel()->aps_changer_onglet(t);'),
+        (re.compile(r'\{ m_param_panel->set_active_tab\(tp\);'), r'{ m_param_panel->aps_changer_onglet(tp);'),
+    ])
+    patch('src/slic3r/GUI/ParamsPanel.hpp', [
+        (re.compile(r'( +void set_active_tab\(wxPanel ?\* ?tab\);\n)(?! +void aps_changer)'), r'\1        void aps_changer_onglet(wxPanel* tab); // APslicer : vide la zone de l onglet quitté, puis affiche tab\n'),
+    ])
+    patch('src/slic3r/GUI/ParamsPanel.cpp', [
+        (re.compile(r'\A(?![\s\S]*::aps_changer_onglet)([\s\S]*?)(// This is special, DO NOT call it from outer except from Tab\n)'),
+         r"""\1void ParamsPanel::aps_changer_onglet(wxPanel* tab)
+{
+    if (Tab* avant = dynamic_cast<Tab*>(m_current_tab); avant != nullptr && m_current_tab != tab) {
+        avant->clear_pages();
+        avant->unselect_tree_item();
+    }
+    set_active_tab(tab);
+}
+
+\2"""),
     ])

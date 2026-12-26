@@ -629,6 +629,15 @@ void ParamsPanel::OnToggled(wxCommandEvent& event)
     event.Skip();
 }
 
+void ParamsPanel::aps_changer_onglet(wxPanel* tab)
+{
+    if (Tab* avant = dynamic_cast<Tab*>(m_current_tab); avant != nullptr && m_current_tab != tab) {
+        avant->clear_pages();
+        avant->unselect_tree_item();
+    }
+    set_active_tab(tab);
+}
+
 // This is special, DO NOT call it from outer except from Tab
 void ParamsPanel::set_active_tab(wxPanel* tab)
 {
