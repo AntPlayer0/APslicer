@@ -21,6 +21,9 @@ Mis à jour le 26/12/2026 à 15 h. ✅ fait et vu à l'écran · 🟡 codé, pas
 ## Version 3.3.6 (en construction : langues 51851103392, Windows 51851103489)
 - 🟡 cloud rétabli sur les anciennes installations, flèches sans débordement, accueil avec raccourcis
 
+## Version 3.4.0 (à venir)
+- ❌ Russe + police dyslexie : le choix « Expert » touche sa flèche ; élargir le cadre selon le texte
+
 ## Version 3.3.10 (commencée ; à construire avec les prochains retours d'Antho, pour économiser)
 - 🟡 Bouton « Éditer » à côté de Paramètres (idée d'Antho) : ordre des onglets et des imprimantes en glissant, œil pour cacher un onglet,
   choix des outils de la barre, côté du panneau, barre d'onglets en haut ou en bas ; tout de suite, sans fermer la fenêtre
