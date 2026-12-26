@@ -2676,7 +2676,7 @@ def appliquer_340(patch):
         (re.compile(r'(replaces\[":#E8590C"\] = std::string\(":"\) \+ )::aptheme::shade\(1\)'), r'\1aps_sombre'),
         (re.compile(r'(    if \(dark_mode\) \{\n)(?=        replaces\["\\"#262E30\\""\])'),
          r"""\1        // APslicer : une case cochée garde un fond foncé ; les dessins fins doivent se voir
-        const bool        aps_fond   = bitmap_name.find("check") != std::string::npos || bitmap_name.find("toggle") != std::string::npos || bitmap_name.find("radio") != std::string::npos;
+        const bool        aps_fond   = (bitmap_name.find("check") != std::string::npos || bitmap_name.find("toggle") != std::string::npos || bitmap_name.find("radio") != std::string::npos) && bitmap_name.find("_off") == std::string::npos;
         const std::string aps_sombre = aps_fond ? std::string(::aptheme::shade(1)) : ::aptheme::accent_sur_sombre();
 """),
     ])
@@ -3032,8 +3032,8 @@ void PartPlateList::aps_ranger_icones()
         (re.compile(r'\A(?![\s\S]*int\(aps_colonne_fenetre_x)([\s\S]*?)' + re.escape('int GLCanvas3D::get_main_toolbar_offset() const\n{\n')),
          lambda m: m.group(1) + 'int GLCanvas3D::get_main_toolbar_offset() const\n{\n    // APslicer : outils en colonne, puis barre qui défile\n    if (aps_colonne() != 0) return int(aps_colonne_fenetre_x(0.f));\n')])
     patch('src/slic3r/GUI/Gizmos/GLGizmosManager.hpp', [
-        (re.compile(r'\A(?![\s\S]*aps_types_barre)([\s\S]*?)' + re.escape('    void  aps_places(')),
-         lambda m: m.group(1) + '    std::vector<EType> aps_types_barre() const; // APslicer : outils de la barre, groupes compris\n    void  aps_places(')])
+        (re.compile(r'\A(?![\s\S]*aps_types_barre)([\s\S]*?)' + re.escape('    GizmoObjectManipulation& get_object_manipulation() { return m_object_manipulation; }\n')),
+         lambda m: m.group(1) + '    std::vector<EType> aps_types_barre() const; // APslicer : outils de la barre, groupes compris\n    GizmoObjectManipulation& get_object_manipulation() { return m_object_manipulation; }\n')])
     patch('src/slic3r/GUI/Gizmos/GLGizmosManager.cpp', [
         (re.compile(r'\A(?![\s\S]*::aps_types_barre)([\s\S]*?)' + re.escape('void GLGizmosManager::aps_places(')),
          lambda m: m.group(1) + 'std::vector<GLGizmosManager::EType> GLGizmosManager::aps_types_barre() const\n{\n    std::vector<EType> types;\n    for (const EType type : m_bar_types)\n        if (static_cast<size_t>(type) < m_gizmos.size() && m_gizmos[type]->is_selectable()) types.push_back(type);\n    return types;\n}\n\nvoid GLGizmosManager::aps_places(')])

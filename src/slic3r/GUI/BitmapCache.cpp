@@ -360,7 +360,7 @@ wxBitmap* BitmapCache::load_svg(const std::string &bitmap_name, unsigned target_
     replaces["\"#00FF00\""] = "\"#52c7b8\"";
     if (dark_mode) {
         // APslicer : une case cochée garde un fond foncé ; les dessins fins doivent se voir
-        const bool        aps_fond   = bitmap_name.find("check") != std::string::npos || bitmap_name.find("toggle") != std::string::npos || bitmap_name.find("radio") != std::string::npos;
+        const bool        aps_fond   = (bitmap_name.find("check") != std::string::npos || bitmap_name.find("toggle") != std::string::npos || bitmap_name.find("radio") != std::string::npos) && bitmap_name.find("_off") == std::string::npos;
         const std::string aps_sombre = aps_fond ? std::string(::aptheme::shade(1)) : ::aptheme::accent_sur_sombre();
         replaces["\"#262E30\""] = "\"#EFEFF0\"";
         replaces["\"#323A3D\""] = "\"#B3B3B5\"";
