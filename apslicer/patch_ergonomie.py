@@ -139,6 +139,7 @@ def appliquer(patch):
     appliquer_editer(patch)
     appliquer_lisible(patch)
     appliquer_tailles(patch)
+    appliquer_340(patch)
     patch('src/slic3r/GUI/GUI_Utils.hpp', [
         (": P(parent, id, title, pos, size, style, name)\n    {\n        int dpi = get_dpi_for_window(this);",
          ": P(parent, id, title, pos, size,\n"
@@ -2557,7 +2558,7 @@ def appliquer_tailles(patch):
 \2"""),
     ])
     patch('src/slic3r/GUI/GCodeViewer.hpp', [
-        (re.compile(r'(    float m_legend_height;\n)(?!    float m_aps)'), r'\1    float m_aps_legende{0.f}; // APslicer : taille du résumé de l aperçu (1 = normale, 0 = pas encore lue)\n'),
+        (re.compile(r'(    float m_legend_height;\n)(?!    float m_aps)'), r'\1    float m_aps_legende{0.f}; // APslicer : taille du résumé de l aperçu (1 = normale, 0 = pas encore lue)\n    bool  m_aps_prise{false}; // coin du résumé tenu par la souris\n'),
     ])
     patch('src/slic3r/GUI/GCodeViewer.cpp', [
         (re.compile(r'(    imgui\.begin\(std::string\("Legend"\), [^\n]*\n)(?!    // APslicer)'),
@@ -2571,29 +2572,120 @@ def appliquer_tailles(patch):
         (re.compile(r'(    legend_height = ImGui::GetCurrentWindow\(\)->Size\.y;\n)    imgui\.end\(\);\n'),
          r"""\1    const ImVec2 aps_pos = ImGui::GetWindowPos(), aps_taille = ImGui::GetWindowSize();
     imgui.end();
-    { // APslicer : prise dans le coin
-        const float cote = 16.f * m_scale;
-        ImGui::SetNextWindowPos(ImVec2(aps_pos.x, aps_pos.y + aps_taille.y - cote), ImGuiCond_Always);
-        ImGui::SetNextWindowSize(ImVec2(cote, cote), ImGuiCond_Always);
-        ImGui::PushStyleVar(ImGuiStyleVar_WindowMinSize, ImVec2(1.f, 1.f));
-        ImGui::PushStyleVar(ImGuiStyleVar_WindowBorderSize, 0.f);
-        ImGui::PushStyleColor(ImGuiCol_WindowBg, ImVec4(0.f, 0.f, 0.f, 0.f));
-        ImGui::Begin("##aps_coin_resume", nullptr, ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoSavedSettings | ImGuiWindowFlags_NoFocusOnAppearing);
-        ImGui::InvisibleButton("##coin", ImVec2(cote, cote));
-        const bool actif = ImGui::IsItemActive() || ImGui::IsItemHovered();
-        if (ImGui::IsItemActive() && ImGui::GetIO().MouseDelta.x != 0.f) {
-            m_aps_legende = std::clamp(m_aps_legende * (aps_taille.x - ImGui::GetIO().MouseDelta.x) / std::max(1.f, aps_taille.x), 0.6f, 1.6f);
+    { // APslicer : prise dans le coin. Zone lue directement : une fenêtre à part passerait derrière le résumé après un clic
+        const float  cote = 22.f * m_scale;
+        const ImVec2 coin(aps_pos.x, aps_pos.y + aps_taille.y);
+        const bool   survol = ImGui::IsMouseHoveringRect(ImVec2(coin.x, coin.y - cote), ImVec2(coin.x + cote, coin.y), false);
+        if (survol && ImGui::IsMouseClicked(ImGuiMouseButton_Left)) m_aps_prise = true;
+        if (m_aps_prise) {
+            if (ImGui::IsMouseDown(ImGuiMouseButton_Left)) {
+                // le coin suit la souris : la largeur du résumé est proportionnelle à la taille du texte
+                const float voulue = aps_pos.x + aps_taille.x - ImGui::GetMousePos().x;
+                m_aps_legende = std::clamp(m_aps_legende * std::max(1.f, voulue) / std::max(1.f, aps_taille.x), 0.6f, 1.6f);
+            } else {
+                m_aps_prise = false;
+                wxGetApp().app_config->set("apslicer_taille_resume", std::to_string(int(m_aps_legende * 100.f + 0.5f)));
+            }
             wxGetApp().plater()->get_current_canvas3D()->set_as_dirty();
             wxGetApp().plater()->get_current_canvas3D()->request_extra_frame();
         }
-        if (ImGui::IsItemDeactivated())
-            wxGetApp().app_config->set("apslicer_taille_resume", std::to_string(int(m_aps_legende * 100.f + 0.5f)));
-        const ImU32 trait = ImGui::GetColorU32(actif ? ImVec4(::aptheme::rf(), ::aptheme::gf(), ::aptheme::bf(), 1.f) : ImVec4(1.f, 1.f, 1.f, 0.6f));
-        for (const float d : {0.45f, 0.8f}) // petits traits en biais
-            ImGui::GetWindowDrawList()->AddLine(ImVec2(aps_pos.x + 0.15f * cote, aps_pos.y + aps_taille.y - d * cote), ImVec2(aps_pos.x + d * cote, aps_pos.y + aps_taille.y - 0.15f * cote), trait, 1.5f * m_scale);
-        ImGui::End();
-        ImGui::PopStyleColor();
-        ImGui::PopStyleVar(2);
+        const ImVec4 clair = m_is_dark ? ImVec4(1.f, 1.f, 1.f, 0.75f) : ImVec4(0.2f, 0.2f, 0.2f, 0.75f);
+        const ImU32  trait = ImGui::GetColorU32(survol || m_aps_prise ? ImVec4(::aptheme::rf(), ::aptheme::gf(), ::aptheme::bf(), 1.f) : clair);
+        for (const float d : {0.35f, 0.6f, 0.85f}) // petits traits en biais
+            ImGui::GetForegroundDrawList()->AddLine(ImVec2(coin.x + 0.12f * cote, coin.y - d * cote), ImVec2(coin.x + d * cote, coin.y - 0.12f * cote), trait, 1.5f * m_scale);
     }
 """),
     ])
+
+
+def appliquer_340(patch):
+    # 1) Changer les couleurs, la langue ou la place des onglets refait la fenêtre : le projet en cours est gardé
+    patch('src/slic3r/GUI/GUI_App.cpp', [
+        (re.compile(r'(__FUNCTION__ << "recreate_GUI enter";\n)(?!    // APslicer)'),
+         r"""\1    // APslicer : la fenêtre est refaite, le projet en cours est mis de côté puis rouvert
+    boost::filesystem::path aps_projet;
+    wxString                aps_nom;
+    bool                    aps_modifie = false;
+    if (is_editor() && plater_ != nullptr && !plater_->only_gcode_mode() && !plater_->using_exported_file() &&
+        (!plater_->model().objects.empty() || !plater_->model().cad_recipe.empty())) {
+        aps_nom     = plater_->get_project_filename(".3mf");
+        aps_modifie = !plater_->up_to_date(false, false);
+        aps_projet  = boost::filesystem::temp_directory_path() / boost::filesystem::unique_path("apslicer_%%%%%%%%.3mf");
+        if (plater_->export_3mf(aps_projet, SaveStrategy::SplitModel | SaveStrategy::ShareMesh | SaveStrategy::Silence | SaveStrategy::FullPathSources) != 0 ||
+            !boost::filesystem::exists(aps_projet)) {
+            BOOST_LOG_TRIVIAL(error) << "APslicer : projet non mis de côté, la fenêtre n'est pas refaite";
+            show_error(mainframe, _L("Failed to save the project.\\nPlease check whether the folder exists online or if other programs have the project file open."));
+            return; // les réglages choisis s'appliqueront au prochain lancement
+        }
+    }
+"""),
+        (re.compile(r'(    plater_->trigger_restore_project\(1\);\n)(?!    if \(!aps_projet)(    mainframe->prebuild_pages_when_idle)'),
+         r"""\1    if (!aps_projet.empty())
+        plater_->CallAfter([this, aps_projet, aps_nom, aps_modifie]() { // après la remise à zéro demandée juste au-dessus
+            plater_->load_project(from_path(aps_projet), aps_modifie ? wxString("<reprise>") : wxString("<reprise_propre>"));
+            if (!aps_nom.empty()) plater_->set_project_filename(aps_nom);
+            if (!plater_->model().objects.empty() || !plater_->model().cad_recipe.empty()) {
+                boost::system::error_code ec;
+                boost::filesystem::remove(aps_projet, ec);
+            }
+        });
+\2"""),
+    ])
+    patch('src/slic3r/GUI/Plater.cpp', [
+        (re.compile(r'(    auto check = \[&filename, this\] \(bool yes_or_no\) \{\n)(?!        if \(aps_reprise)'), r'\1        if (aps_reprise) return true;\n'),
+        (re.compile(r'(    auto filename = filename2;\n)(?!    const bool aps_reprise)(    auto check = )'),
+         r'\1    const bool aps_reprise = originfile.StartsWith("<reprise"); // APslicer : projet remis en place après un changement d affichage\n\2'),
+        ('    if (originfile == "<silence>") {\n        strategy = strategy | LoadStrategy::Silence;', '    if (originfile == "<silence>" || aps_reprise) {\n        strategy = strategy | LoadStrategy::Silence;'),
+        ('    if (!load_restore)\n        up_to_date(true, false);\n    else\n        p->dirty_state', '    if (!load_restore && originfile != "<reprise>")\n        up_to_date(true, false);\n    else\n        p->dirty_state'),
+    ])
+    # 2) Couleur principale : des couleurs étaient lues avant le choix de la personne (elles restaient orange)
+    for f, nom in (('UpgradePanel', 'TEXT_NORMAL_CLR'), ('PurgeModeDialog', 'BorderSelectedColor'), ('StatusPanel', 'BUTTON_HOVER_COL'), ('StatusPanel', 'STAGE_TEXT_COL'),
+                   ('FilamentMapPanel', 'BorderSelectedColor'), ('ColorDecomposeDialog', 'COLOR_BRAND'), ('CapsuleButton', 'BorderSelectColor'),
+                   ('TabButton', 'BORDER_HOVER_COL'), ('Widgets/ImageSwitchButton', 'DEFAULT_HOVER_COL'),
+                   ('DeviceTab/wgtDeviceNozzleSelect', 's_hgreen_clr'), ('DeviceTab/wgtDeviceNozzleRack', 's_hgreen_clr')):
+        patch(f'src/slic3r/GUI/{f}.cpp', [(re.compile(r'^static (?:const )?wxColour ' + nom + r'(?: *= *::aptheme::accent\(\)|\(::aptheme::accent_cstr\(\)\));', re.M), f'#define {nom} ::aptheme::accent() // APslicer : lue à chaque usage')])
+    patch('src/slic3r/GUI/Widgets/AxisCtrlButton.cpp', [
+        (re.compile(r'^static const wxColour bd = ::aptheme::accent\(\);\n', re.M), ''),
+        ('border_color.append(bd, StateColor::Hovered);', 'border_color.append(::aptheme::accent(), StateColor::Hovered);')])
+    patch('src/slic3r/GUI/IMSlider.cpp', [
+        (re.compile(r'^static const ImU32 BRAND_COLOR +=( IM_COL32\([^\n]*\));', re.M), r'#define BRAND_COLOR\1 // APslicer : lue à chaque usage'),
+        ('ImGui::PushStyleColor(ImGuiCol_::ImGuiCol_Text, ImGuiWrapper::COL_ORCA); // ORCA: Use orca color for slider value text',
+         'const wxColour aps_texte = ::aptheme::accent_texte(m_is_dark); // APslicer : lisible sur le fond sombre\n'
+         '    ImGui::PushStyleColor(ImGuiCol_::ImGuiCol_Text, ImVec4(aps_texte.Red() / 255.f, aps_texte.Green() / 255.f, aps_texte.Blue() / 255.f, 1.f));')])
+    # 3) Images de la vue 3D et de l'aperçu : couleur principale ; icônes sombres : couleur assez claire pour se voir
+    patch('src/slic3r/GUI/BitmapCache.hpp', [
+        (re.compile(r'(\tstatic NSVGimage\* nsvgParseFromFileWithReplace\([^\n]*\n)(?!\t// APslicer)'),
+         r'\1\t// APslicer : dessin de la vue 3D, à la couleur principale choisie\n\tstatic NSVGimage* aps_svg(const char* filename);\n')])
+    patch('src/slic3r/GUI/BitmapCache.cpp', [
+        (re.compile(r'(#include "GUI_Utils\.hpp"\n)(?!#include "GUI_App)'), r'\1#include "GUI_App.hpp"\n'),
+        (re.compile(r'\A(?![\s\S]*BitmapCache::aps_svg)([\s\S]*?\n)(wxBitmap\* BitmapCache::load_svg\()'),
+         r"""\1NSVGimage* BitmapCache::aps_svg(const char* filename)
+{
+    const std::string couleur = wxGetApp().dark_mode() ? ::aptheme::accent_sur_sombre() : std::string(::aptheme::shade(0));
+    if (couleur == ::aptheme::default_hex())
+        return nsvgParseFromFile(filename, "px", 96.0f);
+    return nsvgParseFromFileWithReplace(filename, "px", 96.0f, {{::aptheme::default_hex(), couleur}});
+}
+
+\2"""),
+        (re.compile(r'(replaces\["\\"#E8590C\\""\] = std::string\("\\""\) \+ )::aptheme::shade\(1\)'), r'\1aps_sombre'),
+        (re.compile(r'(replaces\[":#E8590C"\] = std::string\(":"\) \+ )::aptheme::shade\(1\)'), r'\1aps_sombre'),
+        (re.compile(r'(    if \(dark_mode\) \{\n)(?=        replaces\["\\"#262E30\\""\])'),
+         r"""\1        // APslicer : une case cochée garde un fond foncé ; les dessins fins doivent se voir
+        const bool        aps_fond   = bitmap_name.find("check") != std::string::npos || bitmap_name.find("toggle") != std::string::npos || bitmap_name.find("radio") != std::string::npos;
+        const std::string aps_sombre = aps_fond ? std::string(::aptheme::shade(1)) : ::aptheme::accent_sur_sombre();
+"""),
+    ])
+    patch('src/slic3r/GUI/GLTexture.cpp', [
+        (re.compile(r'\A(?![\s\S]*#include "BitmapCache\.hpp")([\s\S]*?#include "GLTexture\.hpp"\n)'), r'\1#include "BitmapCache.hpp"\n'),
+        (re.compile(r'nsvgParseFromFile\(filename\.c_str\(\), "px", 96\.0f\)'), 'BitmapCache::aps_svg(filename.c_str())')])
+    patch('src/slic3r/GUI/ImGuiWrapper.cpp', [
+        ('    NSVGimage* image = nsvgParseFromFile(filename.c_str(), "px", 96.0f);', '    NSVGimage* image = BitmapCache::aps_svg(filename.c_str());'),
+        ('{ { "\\"#808080\\"", "\\"#FFFFFF\\"" } });', '{ { "\\"#808080\\"", "\\"#FFFFFF\\"" }, { ::aptheme::default_hex(), wxGetApp().dark_mode() ? ::aptheme::accent_sur_sombre() : std::string(::aptheme::shade(0)) } });')])
+    # 4) « Simple / Avancé / Expert » : texte lisible en sombre, cadre à la taille du texte
+    patch('src/slic3r/GUI/Widgets/SwitchButton.cpp', [
+        ('        dc.SetTextForeground(::aptheme::accent());\n        const wxSize ts', '        dc.SetTextForeground(::aptheme::accent_texte(Slic3r::GUI::wxGetApp().dark_mode()));\n        const wxSize ts'),
+        ('    const wxSize button_size = FromDIP(wxSize(104, 22)); // APslicer : place pour « Avancé ▾ »',
+         '    wxSize button_size = FromDIP(wxSize(104, 22)); // APslicer : place pour « Avancé ▾ »\n'
+         '    for (const wxString& nom : {_L("Simple"), _L("Advanced"), _L("Expert")}) // toutes les langues et polices\n'
+         '        button_size.x = std::max(button_size.x, GetTextExtent(nom).x + FromDIP(30));')])

@@ -330,7 +330,9 @@ void ModeSwitchButton::SelectAndNotify(int selection)
 
 void ModeSwitchButton::Rescale()
 {
-    const wxSize button_size = FromDIP(wxSize(104, 22)); // APslicer : place pour « Avancé ▾ »
+    wxSize button_size = FromDIP(wxSize(104, 22)); // APslicer : place pour « Avancé ▾ »
+    for (const wxString& nom : {_L("Simple"), _L("Advanced"), _L("Expert")}) // toutes les langues et polices
+        button_size.x = std::max(button_size.x, GetTextExtent(nom).x + FromDIP(30));
     SetMinSize(button_size);
     SetMaxSize(button_size);
     SetSize(button_size);
@@ -384,7 +386,7 @@ void ModeSwitchButton::doRender(wxDC& dc)
         dc.SetBrush(wxBrush(GetBackgroundColour()));
         dc.DrawRoundedRectangle(bounds, FromDIP(4));
         dc.SetFont(GetFont());
-        dc.SetTextForeground(::aptheme::accent());
+        dc.SetTextForeground(::aptheme::accent_texte(Slic3r::GUI::wxGetApp().dark_mode()));
         const wxSize ts = dc.GetTextExtent(names[m_selection]);
         dc.DrawText(names[m_selection], bounds.x + FromDIP(8), bounds.y + (bounds.height - ts.y) / 2);
         const int ax = bounds.GetRight() - FromDIP(14), ay = bounds.y + bounds.height / 2 - FromDIP(2);

@@ -29,7 +29,8 @@ def appel(outil, **args):
 ACCES = {'dyslexie': {'apslicer_police': 'dyslexie', 'apslicer_taille_texte': '110'},
          'vue': {'apslicer_police': 'lisible', 'apslicer_taille_texte': '120', 'apslicer_contraste': 'true', 'apslicer_vision': 'rouge_vert'},
          'ordre': {'apslicer_ordre_onglets': 'apslicer_filament|home|prepare|preview|project', 'apslicer_onglets_caches': 'apslicer_models',
-                   'apslicer_largeur_barre': '35', 'apslicer_taille_resume': '80'}}
+                   'apslicer_largeur_barre': '35', 'apslicer_taille_resume': '80'},
+         'violet': {'apslicer_accent': '#7C3AED', 'dark_color_mode': '1', 'apslicer_taille_resume': '120'}}
 
 for langue in langues:
     print('==', langue, flush=True)
@@ -78,4 +79,15 @@ for langue in langues:
     appel('keyboard_press', keys='Escape')
     appel('window_open', window='setup_wizard')
     capture('12_assistant', 'dialog', 8)
+    if langue.endswith(('-violet', '-ordre')):
+        # le projet doit rester là quand l'affichage change, et l'aperçu suivre la couleur principale
+        appel('keyboard_press', keys='Escape')
+        appel('dialog_answer', answer='close')
+        appel('window_open', window='preferences', tab='general')
+        print(appel('preferences_set', values={'apslicer_contraste': True}), flush=True)
+        print(appel('dialog_answer', answer='close'), flush=True)
+        capture('13_projet_garde', attente=25)
+        print(mcp('call', 'plate_slice', '{}', '--wait'), flush=True)
+        appel('view_set', tab='preview')
+        capture('14_apercu', attente=8)
     mcp('stop')

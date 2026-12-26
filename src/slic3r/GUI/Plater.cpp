@@ -16985,7 +16985,9 @@ void Plater::load_project(wxString const& filename2,
     BOOST_LOG_TRIVIAL(info) << __FUNCTION__ << "filename is: " << filename2 << "and originfile is: " << originfile;
     BOOST_LOG_TRIVIAL(info) << __FUNCTION__;
     auto filename = filename2;
+    const bool aps_reprise = originfile.StartsWith("<reprise"); // APslicer : projet remis en place après un changement d affichage
     auto check = [&filename, this] (bool yes_or_no) {
+        if (aps_reprise) return true;
         if (!yes_or_no && !wxGetApp().check_and_save_current_preset_changes(_L("Load project"),
                 _L("Some presets are modified.")))
             return false;
@@ -17018,7 +17020,7 @@ void Plater::load_project(wxString const& filename2,
     auto path     = into_path(filename);
 
     auto strategy = LoadStrategy::LoadModel | LoadStrategy::LoadConfig;
-    if (originfile == "<silence>") {
+    if (originfile == "<silence>" || aps_reprise) {
         strategy = strategy | LoadStrategy::Silence;
     } else if (originfile == "<loadall>") {
         // Do nothing
@@ -17131,7 +17133,7 @@ void Plater::load_project(wxString const& filename2,
         wxGetApp().app_config->update_config_dir(into_path(originfile).parent_path().string());
     }
 
-    if (!load_restore)
+    if (!load_restore && originfile != "<reprise>")
         up_to_date(true, false);
     else
         p->dirty_state.update_from_undo_redo_stack(true);
