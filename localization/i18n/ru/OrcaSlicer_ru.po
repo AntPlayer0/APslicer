@@ -12882,7 +12882,7 @@ msgid "Remember printer configuration"
 msgstr "Запоминать выбранные профили"
 
 msgid "If enabled, Orca will remember and switch filament/process configuration for each printer automatically. A saved project, or one that uses a filament other than the first, keeps its filaments."
-msgstr ""
+msgstr "If enabled, APslicer will remember and switch filament/process configuration for each printer automatically. A saved project, or one that uses a filament other than the first, keeps its filaments."
 
 msgid "Group user filament presets"
 msgstr "Группировка пользов. материалов"
@@ -13152,6 +13152,9 @@ msgid ""
 "Requires Phong shading, and looks best with Smooth normals on.\n"
 "To add your own images, copy them to the env_maps folder inside the configuration folder (Help > Show Configuration Folder) and restart OrcaSlicer. Use equirectangular PNG or JPG images, ideally about twice as wide as they are high, with the sky at the top and left and right edges that meet."
 msgstr ""
+"Reflects a studio environment on the objects in realistic view, which shows the curvature and finish of their surfaces. The environment stays fixed in the scene, so the reflections move as the camera turns.\n"
+"Requires Phong shading, and looks best with Smooth normals on.\n"
+"To add your own images, copy them to the env_maps folder inside the configuration folder (Help > Show Configuration Folder) and restart APslicer. Use equirectangular PNG or JPG images, ideally about twice as wide as they are high, with the sky at the top and left and right edges that meet."
 
 # AI Translated
 msgid "Glossy toolpaths"
@@ -21199,7 +21202,7 @@ msgid "Intra-layer order"
 msgstr "Очерёдность моделей"
 
 # До 2.5.0 было легко и просто, теперь взяли и кучу подкапотных алгоритмов на пользователя вывалили... Упростил, насколько это возможно без потери смысла, чтобы всем угодить. Контекст: в 2.5.0 настройку переработали, чтобы все алгоритмы создавали цикличный маршрут, при котором конечная точка была бы максимально близко к началу (предположительно, следующего слоя). Цикличный маршрут позволяет избежать перемещений над уже напечатанным на слое, что убирает необходимость в Z-hop для простых моделей. PR: https://github.com/OrcaSlicer/OrcaSlicer/pull/13578
-#
+# 
 # Примечания: Default использует алгоритм Greedy, 2-opt – алгоритм устранения самопересечений. Кратчайший путь проверяет всего 2 стратегии, остальные уже удалены как неэффективные и медленные.
 msgid ""
 "Order in which object instances are visited within a single layer, which controls how much travel is spent moving between them.\n"
@@ -22948,7 +22951,7 @@ msgid "Full fan speed at layer"
 msgstr "Восстанавливать обдув на"
 
 # Ну Andy и намудрил тут, конечно... настройка же простая, описывается максимально лаконично :)
-#
+# 
 # Адаптировал к настройке принудительного обдува на первых слоях (заменил "повышать" на "равномерно менять").
 msgid "Fan speed will be ramped up linearly from zero at layer \"close_fan_the_first_x_layers\" to maximum at layer \"full_fan_speed_layer\". \"full_fan_speed_layer\" will be ignored if lower than \"close_fan_the_first_x_layers\", in which case the fan will be running at maximum allowed speed at layer \"close_fan_the_first_x_layers\" + 1."
 msgstr "Интенсивность охлаждения будет равномерно меняться для перехода к требуемым условиям обдува детали. Если активна настройка «Не обдувать первые N слоёв» – с учётом этих слоёв. Примечание: если слоёв с заблокированным обдувом больше, чем указано здесь, то восстановление происходит моментально на первом доступном слое."
@@ -23158,7 +23161,7 @@ msgid "Fuzzy Skin Noise Octaves"
 msgstr "Количество слоёв шума"
 
 # Andy: Чем больше октав, тем сложнее и «естественнее» выглядит шероховатость. Октавы - это количество кривых Перлина, которые отвечают за неоднородность шума.
-#
+# 
 # Felix: Не совсем за "неоднородность", скорее за проявление мелких деталей поверх предыдущей октавы. Грубо говоря, в процедурной генерации 1 октава – горы и основной ландшафт, 2 октава – бугры и расщелины, 3 октава – отдельные камни и микрорельеф, 4 октава – неровная фактура камней. Короче, уберу про неоднородность.
 msgid "The number of octaves of coherent noise to use. Higher values increase the detail of the noise, but also increase computation time."
 msgstr "Количество октав когерентного шума. Чем больше октав, тем выше время вычислений и детализация шума от смешивания его слоёв."
@@ -41850,7 +41853,7 @@ msgid "A cloud keeps a copy of your settings on the Internet. Each one belongs t
 msgstr ""
 
 msgid "The online service of OrcaSlicer. It keeps your printer, filament and print settings, and finds them again on another computer."
-msgstr ""
+msgstr "The online service of APslicer. It keeps your printer, filament and print settings, and finds them again on another computer."
 
 msgid "The service of Bambu Lab, for its own printers: remote printing and settings."
 msgstr ""
@@ -44231,8 +44234,7 @@ msgstr ""
 "Распределение печатаемого на другие столы\n"
 "Знаете ли вы, что модель, состоящую из большого количества частей, можно распределить на несколько столов? Это упрощает процесс отслеживания всех деталей при печати."
 
-#: resources/data/hints.ini: [hint:Speed up your print with Adaptive Layer
-#: Height]
+#: resources/data/hints.ini: [hint:Speed up your print with Adaptive Layer Height]
 msgid ""
 "Speed up your print with Adaptive Layer Height\n"
 "Did you know that you can print a model even faster by using the Adaptive Layer Height option? Check it out!"
@@ -44304,8 +44306,7 @@ msgstr ""
 "Увеличение прочности\n"
 "Знаете ли вы, что для повышения прочности модели можно увеличить количество периметров и плотность заполнения?"
 
-#: resources/data/hints.ini: [hint:When do you need to print with the printer
-#: door opened]
+#: resources/data/hints.ini: [hint:When do you need to print with the printer door opened]
 msgid ""
 "When do you need to print with the printer door opened?\n"
 "Did you know that opening the printer door can reduce the probability of extruder/hotend clogging when printing lower temperature filament with a higher enclosure temperature? There is more info about this in the Wiki."

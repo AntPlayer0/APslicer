@@ -1569,8 +1569,6 @@ void MainFrame::update_title_colour_after_set_title()
 
 void MainFrame::apslicer_option_haut() { show_option(m_aps_option_voulue); }
 
-void MainFrame::apslicer_option_haut() { show_option(m_aps_option_voulue); }
-
 void MainFrame::show_option(bool show)
 {
     // APslicer : en bas du panneau de gauche, les mêmes boutons ; ceux du haut servent quand le panneau est caché
@@ -1579,10 +1577,6 @@ void MainFrame::show_option(bool show)
     if (m_plater != nullptr && m_plater->is_sidebar_enabled() && !m_plater->is_sidebar_collapsed()) show = false;
     if (m_filament_group_btn && update_filament_group_btn(show)) // ORCA
         Layout();
-    // APslicer : en bas du panneau de gauche, les mêmes boutons ; ceux du haut servent quand le panneau est caché
-    m_aps_option_voulue = show;
-    if (m_slice_btn == nullptr || m_print_btn == nullptr || m_slice_option_btn == nullptr || m_print_option_btn == nullptr) return;
-    if (m_plater != nullptr && m_plater->is_sidebar_enabled() && !m_plater->is_sidebar_collapsed()) show = false;
     if (!show) {
         if (m_slice_btn->IsShown()) {
             m_slice_btn->Hide();

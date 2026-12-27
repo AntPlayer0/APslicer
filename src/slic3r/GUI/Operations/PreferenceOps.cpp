@@ -167,16 +167,6 @@ std::vector<Preference> build_table()
                {L("If this is enabled, when starting OrcaSlicer and another instance of the same OrcaSlicer is already running, that "
                   "instance will be reactivated instead.")});
 #endif
-    // APslicer : côté du panneau des réglages, à côté du plateau
-    t.choice("aps_panneau", L("Settings panel side"), {{"droite", L("Right side")}, {"gauche", L("Left side")}},
-             {L("Side of the plater where the printer, filament and print settings panel is shown.")});
-    // APslicer : mode tactile (PC hybrides)
-    t.choice("aps_tactile", L("Touch mode"), {{"auto", L("Automatic (tablet mode)")}, {"oui", L("Always")}, {"non", L("Never")}},
-             {L("Bigger toolbar icons on the plate, for fingers. Automatic: on when a hybrid PC switches to tablet mode.")});
-    // APslicer : barre des onglets en haut ou en bas de la fenêtre
-    t.choice("aps_onglets", L("Tab bar position"), {{"haut", L("At the top")}, {"bas", L("At the bottom")}, {"gauche", L("Left side")}, {"droite", L("Right side")}},
-             {L("Where the bar with Prepare, Preview, Device… is shown.")});
-    table.back().restart_needed = true;
 #ifdef __linux__
     t.checkbox("prefer_discrete_gpu",
                // TRN "GPU" is the graphics card; the option only matters on computers that have two of them.
@@ -204,6 +194,13 @@ std::vector<Preference> build_table()
     // APslicer : côté du panneau des réglages, à côté du plateau
     t.choice("aps_panneau", L("Settings panel side"), {{"droite", L("Right side")}, {"gauche", L("Left side")}},
              {L("Side of the plater where the printer, filament and print settings panel is shown.")});
+    // APslicer : mode tactile (PC hybrides)
+    t.choice("aps_tactile", L("Touch mode"), {{"auto", L("Automatic (tablet mode)")}, {"oui", L("Always")}, {"non", L("Never")}},
+             {L("Bigger toolbar icons on the plate, for fingers. Automatic: on when a hybrid PC switches to tablet mode.")});
+    // APslicer : barre des onglets en haut ou en bas de la fenêtre
+    t.choice("aps_onglets", L("Tab bar position"), {{"haut", L("At the top")}, {"bas", L("At the bottom")}, {"gauche", L("Left side")}, {"droite", L("Right side")}},
+             {L("Where the bar with Prepare, Preview, Device… is shown.")});
+    table.back().restart_needed = true;
 #ifdef __linux__
     t.checkbox("window_buttons_on_left", L("Use window buttons on left side")).note = L("(Requires restart)");
     table.back().restart_needed = true;

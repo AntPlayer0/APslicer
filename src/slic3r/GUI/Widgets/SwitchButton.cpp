@@ -608,7 +608,7 @@ void SwitchBoard::doRender(wxDC &dc)
     wxColour disabled_fg   = StateColor::darkModeColorFor(wxColour("#6B6A6A"));
     wxColour text_color    = StateColor::darkModeColorFor(wxColour("#363636"));
     wxColour active_btn_bg = StateColor::darkModeColorFor(::aptheme::accent());
-    wxColour active_btn_fg = wxColour("#FEFEFE");
+    wxColour active_btn_fg = ::aptheme::texte_lisible(*wxWHITE, ::aptheme::accent());
 
     int border_w = FromDIP(1);
     int radius   = GetSize().y / 2;

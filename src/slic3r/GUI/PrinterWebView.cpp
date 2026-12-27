@@ -556,8 +556,6 @@ void PrinterWebView::OnScriptMessage(wxWebViewEvent& evt)
     step_zoom(int(step));
     return;
   }
-  if (apslicer_pont([this]() { return m_browser; }, evt.GetString(), m_vivant)) // APslicer : demandes des pages locales
-    return;
   if (m_handler != nullptr)
     m_handler->on_script_message(evt);
 }

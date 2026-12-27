@@ -12925,7 +12925,7 @@ msgid "Remember printer configuration"
 msgstr "Mémoriser la configuration de l’imprimante"
 
 msgid "If enabled, Orca will remember and switch filament/process configuration for each printer automatically. A saved project, or one that uses a filament other than the first, keeps its filaments."
-msgstr ""
+msgstr "If enabled, APslicer will remember and switch filament/process configuration for each printer automatically. A saved project, or one that uses a filament other than the first, keeps its filaments."
 
 msgid "Group user filament presets"
 msgstr "Regrouper les préréglages de filament utilisateur"
@@ -13196,6 +13196,9 @@ msgid ""
 "Requires Phong shading, and looks best with Smooth normals on.\n"
 "To add your own images, copy them to the env_maps folder inside the configuration folder (Help > Show Configuration Folder) and restart OrcaSlicer. Use equirectangular PNG or JPG images, ideally about twice as wide as they are high, with the sky at the top and left and right edges that meet."
 msgstr ""
+"Reflects a studio environment on the objects in realistic view, which shows the curvature and finish of their surfaces. The environment stays fixed in the scene, so the reflections move as the camera turns.\n"
+"Requires Phong shading, and looks best with Smooth normals on.\n"
+"To add your own images, copy them to the env_maps folder inside the configuration folder (Help > Show Configuration Folder) and restart APslicer. Use equirectangular PNG or JPG images, ideally about twice as wide as they are high, with the sky at the top and left and right edges that meet."
 
 # AI Translated
 msgid "Glossy toolpaths"
@@ -41512,7 +41515,7 @@ msgid "A cloud keeps a copy of your settings on the Internet. Each one belongs t
 msgstr ""
 
 msgid "The online service of OrcaSlicer. It keeps your printer, filament and print settings, and finds them again on another computer."
-msgstr ""
+msgstr "The online service of APslicer. It keeps your printer, filament and print settings, and finds them again on another computer."
 
 msgid "The service of Bambu Lab, for its own printers: remote printing and settings."
 msgstr ""
@@ -43835,8 +43838,7 @@ msgstr ""
 "Divisez vos impressions en plaques\n"
 "Saviez-vous que vous pouvez diviser un modèle comportant de nombreuses pièces en plaques individuelles prêts à être imprimés ? Cela simplifie le processus de suivi de toutes les pièces."
 
-#: resources/data/hints.ini: [hint:Speed up your print with Adaptive Layer
-#: Height]
+#: resources/data/hints.ini: [hint:Speed up your print with Adaptive Layer Height]
 msgid ""
 "Speed up your print with Adaptive Layer Height\n"
 "Did you know that you can print a model even faster by using the Adaptive Layer Height option? Check it out!"
@@ -43908,8 +43910,7 @@ msgstr ""
 "Améliorer la solidité\n"
 "Saviez-vous que vous pouvez définir un plus grand nombre de parois et une densité de remplissage plus élevée pour améliorer la résistance du modèle ?"
 
-#: resources/data/hints.ini: [hint:When do you need to print with the printer
-#: door opened]
+#: resources/data/hints.ini: [hint:When do you need to print with the printer door opened]
 msgid ""
 "When do you need to print with the printer door opened?\n"
 "Did you know that opening the printer door can reduce the probability of extruder/hotend clogging when printing lower temperature filament with a higher enclosure temperature? There is more info about this in the Wiki."
@@ -43924,6 +43925,66 @@ msgid ""
 msgstr ""
 "Éviter la déformation\n"
 "Saviez-vous que lors de l’impression de matériaux susceptibles de se déformer, tels que l’ABS, une augmentation appropriée de la température du plateau chauffant peut réduire la probabilité de déformation?"
+
+# AI Translated
+msgid "Plate colour (#RRGGBB)"
+msgstr "Couleur du plateau (#RRGGBB)"
+
+# AI Translated
+msgid "Main colour (#RRGGBB)"
+msgstr "Couleur principale (#RRGGBB)"
+
+# AI Translated
+msgid "Text colour (#RRGGBB)"
+msgstr "Couleur du texte (#RRGGBB)"
+
+# AI Translated
+msgid "Background colour (#RRGGBB)"
+msgstr "Couleur du fond (#RRGGBB)"
+
+# AI Translated
+msgid "Nozzle diameter: %1% mm"
+msgstr "Diamètre de buse : %1% mm"
+
+# AI Translated
+msgid "Is your printer modified (other extruder, Klipper firmware, levelling probe, other nozzle…)?"
+msgstr "Ton imprimante est-elle modifiée (autre extrudeur, firmware Klipper, palpeur de nivellement, autre buse…) ?"
+
+# AI Translated
+msgid "Extruder:"
+msgstr "Extrudeur :"
+
+# AI Translated
+msgid "Firmware:"
+msgstr "Firmware :"
+
+# AI Translated
+msgid "Automatic bed levelling probe (BLTouch, CR Touch…):"
+msgstr "Palpeur de nivellement automatique (BLTouch, CR Touch…) :"
+
+# AI Translated
+msgid "Nozzle diameter:"
+msgstr "Diamètre de la buse :"
+
+# AI Translated
+msgid "Second address (cable or Wi-Fi)"
+msgstr "Deuxième adresse (câble ou Wi-Fi)"
+
+# AI Translated
+msgid "Optional. Another address of the same printer, for example its cable (RJ45) address when the first one is Wi-Fi. If the first address does not answer, APslicer uses this one."
+msgstr "Facultatif. Une autre adresse de la même imprimante, par exemple son adresse câble (RJ45) si la première est en Wi-Fi. Si la première adresse ne répond pas, APslicer utilise celle-ci."
+
+# AI Translated
+msgid "Iso"
+msgstr "Iso"
+
+# AI Translated
+msgid "More options"
+msgstr "Plus d'options"
+
+# AI Translated
+msgid "Add or remove printers"
+msgstr "Ajouter ou enlever des imprimantes"
 
 # AI Translated
 #~ msgid "Use a top shell with nonzero surface density and the Concentric, Spiral Inset, Archimedean Chords or Octagram Spiral surface pattern."

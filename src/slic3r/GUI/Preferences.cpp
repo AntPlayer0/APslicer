@@ -513,7 +513,6 @@ wxBoxSizer *PreferencesDialog::create_item_language_combobox(wxString title, wxS
         wxLANGUAGE_POLISH,
         wxLANGUAGE_CATALAN,
         wxLANGUAGE_BASQUE,
-        wxLANGUAGE_GALICIAN,
         wxLANGUAGE_PORTUGUESE_BRAZILIAN,
         wxLANGUAGE_LITHUANIAN,
         wxLANGUAGE_VIETNAMESE,

@@ -3569,3 +3569,12 @@ static int aps_largeur_liste(wxWindow* w)
   .aps-etape svg text { fill: var(--fg-color-text); stroke: none; font-size: 11px; text-anchor: middle; }
 ''')])
 
+    # Couleur d'accent lue au moment du dessin (une variable globale garderait celle du démarrage)
+    patch('src/slic3r/GUI/LaneFeedsDialog.cpp', [
+        (re.compile(r'static const wxColour ACCENT_COLOR\([^\n]*\);\n'), lambda m: '#define ACCENT_COLOR wxColour(::aptheme::accent_cstr())\n'),
+    ])
+    patch('src/slic3r/GUI/Widgets/SwitchButton.cpp', [
+        ('    wxColour active_btn_fg = wxColour("#FEFEFE");\n', '    wxColour active_btn_fg = ::aptheme::texte_lisible(*wxWHITE, ::aptheme::accent());\n'),
+    ])
+    # Galicien (nouveau chez OrcaSlicer) : pas proposé tant que nos phrases ne sont pas toutes traduites
+    patch('src/slic3r/GUI/Preferences.cpp', [('        wxLANGUAGE_GALICIAN,\n', '')])

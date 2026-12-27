@@ -37,7 +37,7 @@ inline void apslicer_supprimer_imprimante()
                           _L("Delete this printer"), wxYES_NO | wxICON_QUESTION).ShowModal() != wxID_YES)
             return;
         bundle->physical_printers.delete_selected_printer();
-        wxGetApp().get_tab(Preset::TYPE_PRINTER)->update_preset_choice();
+        wxGetApp().get_tab(Preset::TYPE_PRINTER)->update_tab_ui();
         wxGetApp().plater()->sidebar().update_presets(Preset::TYPE_PRINTER);
         return;
     }

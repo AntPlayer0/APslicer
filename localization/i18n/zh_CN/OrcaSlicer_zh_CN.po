@@ -13281,7 +13281,7 @@ msgid "Remember printer configuration"
 msgstr "记住打印机选项"
 
 msgid "If enabled, Orca will remember and switch filament/process configuration for each printer automatically. A saved project, or one that uses a filament other than the first, keeps its filaments."
-msgstr ""
+msgstr "If enabled, APslicer will remember and switch filament/process configuration for each printer automatically. A saved project, or one that uses a filament other than the first, keeps its filaments."
 
 # AI Translated
 msgid "Group user filament presets"
@@ -13566,6 +13566,9 @@ msgid ""
 "Requires Phong shading, and looks best with Smooth normals on.\n"
 "To add your own images, copy them to the env_maps folder inside the configuration folder (Help > Show Configuration Folder) and restart OrcaSlicer. Use equirectangular PNG or JPG images, ideally about twice as wide as they are high, with the sky at the top and left and right edges that meet."
 msgstr ""
+"Reflects a studio environment on the objects in realistic view, which shows the curvature and finish of their surfaces. The environment stays fixed in the scene, so the reflections move as the camera turns.\n"
+"Requires Phong shading, and looks best with Smooth normals on.\n"
+"To add your own images, copy them to the env_maps folder inside the configuration folder (Help > Show Configuration Folder) and restart APslicer. Use equirectangular PNG or JPG images, ideally about twice as wide as they are high, with the sky at the top and left and right edges that meet."
 
 # AI Translated
 msgid "Glossy toolpaths"
@@ -43072,7 +43075,7 @@ msgid "A cloud keeps a copy of your settings on the Internet. Each one belongs t
 msgstr ""
 
 msgid "The online service of OrcaSlicer. It keeps your printer, filament and print settings, and finds them again on another computer."
-msgstr ""
+msgstr "The online service of APslicer. It keeps your printer, filament and print settings, and finds them again on another computer."
 
 msgid "The service of Bambu Lab, for its own printers: remote printing and settings."
 msgstr ""
@@ -45349,8 +45352,7 @@ msgstr ""
 "您知道吗，您可以把一个有很多零件的模型安排到多个独立的分盘，然后打印出来，这将简化对所有零件的管理。"
 
 # AI Translated
-#: resources/data/hints.ini: [hint:Speed up your print with Adaptive Layer
-#: Height]
+#: resources/data/hints.ini: [hint:Speed up your print with Adaptive Layer Height]
 msgid ""
 "Speed up your print with Adaptive Layer Height\n"
 "Did you know that you can print a model even faster by using the Adaptive Layer Height option? Check it out!"
@@ -45429,8 +45431,7 @@ msgstr ""
 "您知道吗？您可以使用更多的墙层数和更高的稀疏填充密度来提高模型的强度。"
 
 # AI Translated
-#: resources/data/hints.ini: [hint:When do you need to print with the printer
-#: door opened]
+#: resources/data/hints.ini: [hint:When do you need to print with the printer door opened]
 msgid ""
 "When do you need to print with the printer door opened?\n"
 "Did you know that opening the printer door can reduce the probability of extruder/hotend clogging when printing lower temperature filament with a higher enclosure temperature? There is more info about this in the Wiki."
