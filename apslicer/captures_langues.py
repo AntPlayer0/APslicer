@@ -97,6 +97,27 @@ for langue in langues:
         print(appel('widget_click', target={'menu': 'Calibration>Améliorer mes impressions...'})[:400], flush=True)
         capture('15_guide', 'dialog')
         appel('keyboard_press', keys='Escape')
+    if langue.split('-')[0] in ('fr', 'en', 'de', 'ja', 'ru'):  # nouveautés de la 3.4.4
+        try:
+            import polib
+            po = polib.pofile(f"localization/i18n/{langue.split('-')[0]}/OrcaSlicer_{langue.split('-')[0]}.po")
+            T = lambda s: (po.find(s) and po.find(s).msgstr) or s
+        except ImportError:
+            T = lambda s: s
+        appel('view_set', tab='home')
+        time.sleep(3)
+        print(appel('widget_click', target={'label': T('My clouds')})[:300], flush=True)
+        capture('16_clouds', attente=3)
+        appel('view_set', tab='monitor')
+        capture('17_connexion', attente=6)
+        appel('view_set', tab='apslicer_printer')
+        time.sleep(2)
+        r = appel('widget_list')
+        print('\n'.join(l for l in r.splitlines() if T('Reserved edge') in l or 'Set' in l)[:600], flush=True)
+        print(appel('widget_click', target={'label': T('Reserved edge')})[:300], flush=True)
+        capture('18_bord', 'dialog')
+        appel('keyboard_press', keys='Escape')
+        appel('view_set', tab='prepare')
     appel('window_open', window='about')
     capture('11_a_propos', 'dialog')
     appel('keyboard_press', keys='Escape')

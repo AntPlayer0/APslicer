@@ -57,6 +57,7 @@ jobs:
           sudo apt-get install -y --no-install-recommends xvfb openbox dbus gettext locales-all \
             fonts-noto-cjk fonts-thai-tlwg fonts-noto-core \
             libopengl0 libgl1 libegl1 libgl1-mesa-dri libwebkit2gtk-4.1-0
+          python3 -m pip install --break-system-packages -q polib
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - name: Extraire, puis mettre les textes et pages du dépôt
         run: |
