@@ -270,7 +270,8 @@ void NotificationManager::PopNotification::use_bbl_theme()
 
 	m_WindowBkgColor = m_is_dark ? ImVec4(45 / 255.f, 45 / 255.f, 49 / 255.f, 1.f) : ImVec4(1, 1, 1, 1);
 	m_TextColor = m_is_dark ? ImVec4(224 / 255.f, 224 / 255.f, 224 / 255.f, 1.f) : ImVec4(.2f, .2f, .2f, 1.0f);
-	m_HyperTextColor = m_is_dark ? ImVec4(0, 0.588, 0.533, 1) : ImVec4(0, 0.588, 0.533, 1);
+	const wxColour aps_lien = ::aptheme::accent_texte(m_is_dark); // APslicer
+	m_HyperTextColor = ImVec4(aps_lien.Red() / 255.f, aps_lien.Green() / 255.f, aps_lien.Blue() / 255.f, 1.f);
 	m_HyperTextColorHover = ImGuiWrapper::COL_ORCA_HOVER; // APslicer couleur //#26A69A / #008172;
 
 	m_is_dark ? push_style_color(ImGuiCol_Border, {62 / 255.f, 62 / 255.f, 69 / 255.f, 1.f}, true, m_current_fade_opacity) : push_style_color(ImGuiCol_Border, m_CurrentColor, true, m_current_fade_opacity);

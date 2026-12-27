@@ -3343,3 +3343,14 @@ bool GUI_App::init_opengl()
     # Bouton choisi au clavier : cadre à la couleur principale (il restait bleu-vert) ; noir ou blanc sur un bouton rempli
     patch('src/slic3r/GUI/Widgets/Button.cpp', [
         ('wxColour focus_clr = clr_arr[is_dark ? 8 : 9];', 'wxColour focus_clr = style == ButtonStyle::Confirm ? wxColour(is_dark ? "#FFFFFF" : "#262E30") : ::aptheme::accent_texte(is_dark); // APslicer')])
+    # Retour d'Antho (27/12, 22 h 37) : le nom « Cube » écrit sur l'objet. Ctrl+E l'allumait par erreur et il restait allumé pour toujours :
+    # éteint à chaque démarrage, on peut toujours l'allumer pour la séance (menu d'affichage de la vue 3D).
+    patch('src/slic3r/GUI/GLCanvas3D.cpp', [
+        ('m_labels.show(wxGetApp().app_config->get_bool("show_labels"));', 'm_labels.show(false); // APslicer : jamais allumé tout seul')])
+    # Liens des notifications : à la couleur principale et lisibles (bleu-vert foncé sur gris foncé)
+    patch('src/slic3r/GUI/NotificationManager.cpp', [
+        ('	m_HyperTextColor = m_is_dark ? ImVec4(0, 0.588, 0.533, 1) : ImVec4(0, 0.588, 0.533, 1);',
+         '	const wxColour aps_lien = ::aptheme::accent_texte(m_is_dark); // APslicer\n	m_HyperTextColor = ImVec4(aps_lien.Red() / 255.f, aps_lien.Green() / 255.f, aps_lien.Blue() / 255.f, 1.f);')])
+
+    # Accueil : petit texte sous « Nouveau projet », « Imprimantes »… presque invisible en mode sombre
+    patch('resources/web/homepage/css/home.css', [('.MenuDesc\n{\n\tcolor: var(--fg-color-disabled);', '.MenuDesc\n{\n\tcolor: var(--fg-color-label);')])

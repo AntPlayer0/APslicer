@@ -2309,7 +2309,7 @@ bool GLCanvas3D::init()
     m_show_world_axes = wxGetApp().app_config->get("show_axes") == "true";
     
     // Controls the display of object names directly over the object
-    m_labels.show(wxGetApp().app_config->get_bool("show_labels"));
+    m_labels.show(false); // APslicer : jamais allumé tout seul
     // Controls the color coding of overhang surfaces
     m_slope.globalUse(wxGetApp().app_config->get_bool("show_overhang"));
 
