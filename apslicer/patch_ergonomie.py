@@ -3578,3 +3578,7 @@ static int aps_largeur_liste(wxWindow* w)
     ])
     # Galicien (nouveau chez OrcaSlicer) : pas proposé tant que nos phrases ne sont pas toutes traduites
     patch('src/slic3r/GUI/Preferences.cpp', [('        wxLANGUAGE_GALICIAN,\n', '')])
+    patch('src/slic3r/GUI/WebGuideDialog.cpp', [
+        (re.compile(r'(        \{"aps_mods_no", _u8L\("No, it is original"\)\},\n)(?!        \{"aps_mods_doubt")'),
+         lambda m: m[1] + '        {"aps_mods_doubt", _u8L("Not sure? Choose “No, it is original”.")},\n'),
+    ])

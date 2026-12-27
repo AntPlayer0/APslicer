@@ -101,6 +101,7 @@ static json guide_strings()
         {"aps_mods_title", _u8L("Is your printer modified?")},
         {"aps_mods_help", _u8L("For example another extruder, Klipper firmware, a levelling probe or another nozzle. APslicer then adapts the settings.")},
         {"aps_mods_no", _u8L("No, it is original")},
+        {"aps_mods_doubt", _u8L("Not sure? Choose “No, it is original”.")},
         {"aps_mods_yes", _u8L("Yes, it is modified")},
         {"aps_extruder", _u8L("Extruder")},
         {"aps_extruder_help", _u8L("Direct drive: the motor sits on the print head. Bowden: the motor is on the frame and pushes the filament through a tube.")},

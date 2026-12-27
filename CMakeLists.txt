@@ -1468,4 +1468,5 @@ endif ()
 
 set(CPACK_WIX_UPGRADE_GUID "058245e8-20e0-4a95-9ab7-1acfe17ad511")
 set(CPACK_GENERATOR NSIS)
+include(APslicerInstalleur) # APslicer : question de l'installateur dans la langue de Windows
 include(CPack)

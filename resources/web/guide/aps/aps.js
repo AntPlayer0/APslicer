@@ -12,6 +12,7 @@ function etapes() {
 	var l = [
 		{ cle: "modifiee", titre: T("aps_mods_title", "Is your printer modified?"),
 		  aide: T("aps_mods_help", "For example another extruder, Klipper firmware, a levelling probe or another nozzle. APslicer then adapts the settings."),
+		  doute: T("aps_mods_doubt", "Not sure? Choose “No, it is original”."),
 		  options: [T("aps_mods_no", "No, it is original"), T("aps_mods_yes", "Yes, it is modified")] },
 		{ cle: "extruder", texte: true, titre: T("aps_extruder", "Extruder"),
 		  aide: T("aps_extruder_help", "Direct drive: the motor sits on the print head. Bowden: the motor is on the frame and pushes the filament through a tube."),
@@ -59,6 +60,7 @@ function Afficher() {
 	$("#ApsTitre").text(e.titre);
 	$("#ApsEtape").text(etape === 0 ? "" : T("aps_step", "Step %s of %s", etape, liste.length - 1));
 	$("#ApsAide").text(e.aide);
+	if (e.doute) $("#ApsAide").append($("<br>"), $("<b>").text(e.doute));
 	var zone = $("#ApsChoix").empty();
 	e.options.forEach(function (texte, i) {
 		var ligne = $('<label class="ApsChoix"><input type="radio" name="aps"></label>');
