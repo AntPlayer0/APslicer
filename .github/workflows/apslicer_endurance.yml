@@ -45,7 +45,7 @@ jobs:
         env:
           GALLIUM_DRIVER: llvmpipe
           PYTHONIOENCODING: utf-8
-        run: python apslicer/endurance_windows.py "$EXE" 'D:\endu' 40 4
+        run: python apslicer/endurance_bulles.py "$EXE" 'D:\endu'
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
