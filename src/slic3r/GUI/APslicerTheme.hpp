@@ -269,7 +269,7 @@ inline std::string accent_web(bool sombre)
 {
     const Palette& p = palette();
     const wxColour page(0x2D, 0x2D, 0x31);
-    auto bonne = [&](const wxColour& c) { return contraste(*wxWHITE, c) >= 3.0 && (!sombre || contraste(c, page) >= 2.0); };
+    auto bonne = [&](const wxColour& c) { return contraste(*wxWHITE, c) >= 3.0 && (!sombre || contraste(c, page) >= 2.9); };
     if (bonne(accent())) return p.hex;
     const int vers = contraste(*wxWHITE, accent()) < 3.0 ? 0 : 255;
     for (double t = 0.04; t < 1.0; t += 0.02)
@@ -296,6 +296,7 @@ inline void set_user_colours(const std::string& text, const std::string& bg, boo
     // Fond choisi sans couleur de texte : le texte se règle tout seul pour rester lisible (clair sur fond sombre,
     // foncé sur fond clair).
     if (u.has_bg && !u.has_text) {
+        if (u.bg == *wxBLACK) u.bg = wxColour(1, 1, 1); // le noir pur sert aussi de couleur de texte : il serait converti en blanc
         const bool fonce = mode_du_fond(bg) == 1;
         u.has_text = true;
         u.text     = fonce ? wxColour(0xE5, 0xE5, 0xE5) : wxColour(0x26, 0x2E, 0x30);

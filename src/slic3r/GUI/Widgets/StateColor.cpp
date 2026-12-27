@@ -197,7 +197,12 @@ bool StateColor::aps_sombre() { return gDarkMode; } // APslicer
 static wxColour couleur_du_mode(wxColour const &color);
 
 // APslicer : contraste renforcé et daltonisme, par-dessus les couleurs du mode
-inline wxColour darkModeColorFor2(wxColour const &color) { return ::aptheme::couleur_accessible(couleur_du_mode(color), gDarkMode); }
+inline wxColour darkModeColorFor2(wxColour const &color)
+{
+    const wxColour c = couleur_du_mode(color);
+    if (const auto& u = ::aptheme::user_colours(); u.has_bg && c == u.bg) return c; // fond choisi : pas foncé en plus par le contraste renforcé
+    return ::aptheme::couleur_accessible(c, gDarkMode);
+}
 
 static wxColour couleur_du_mode(wxColour const &color)
 {
@@ -208,6 +213,7 @@ static wxColour couleur_du_mode(wxColour const &color)
         static const wxColour bord("#DBDBDB"), bord_net("#8E9196"); // cadres et cases : assez foncés pour se voir sur du blanc
         return color == bord ? bord_net : ::aptheme::user_colour_for(color);
     }
+    if (const auto& u = ::aptheme::user_colours(); u.has_bg && color == u.bg) return color; // APslicer : déjà converti
     if (wxColour teinte; ::aptheme::dark_accent_shade(color, teinte)) return ::aptheme::user_colour_for(teinte); // APslicer
     auto iter = gDarkColors.find(color);
     if (iter != gDarkColors.end()) return ::aptheme::user_colour_for(iter->second);

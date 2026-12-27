@@ -1,4 +1,5 @@
 #include "GUI.hpp"
+#include <wx/app.h>
 #include "slic3r/GUI/APslicerTheme.hpp"
 #include "GUI_App.hpp"
 #include "I18N.hpp"
@@ -934,6 +935,8 @@ void free_window(wxWindow *win)
     win->Reparent(wxGetApp().mainframe);
     if (win->GetClientData())
         reinterpret_cast<std::deque<wxWindow *>*>(win->GetClientData())->push_back(win);
+    else if (!wxPendingDelete.Member(win))
+        wxPendingDelete.Append(win); // APslicer : pas de réserve pour ce champ, il est détruit au prochain repos
 #else
     delete win;
 #endif

@@ -3246,3 +3246,14 @@ bool GUI_App::init_opengl()
     patch('src/slic3r/GUI/Widgets/TextInput.cpp', [
         ('dc.SetTextForeground(label_color.colorForStates(states));',
          'dc.SetTextForeground((states & StateColor::Enabled) && background_color.count() > 0 ? ::aptheme::texte_lisible(label_color.colorForStates(states), background_color.colorForStates(states)) : label_color.colorForStates(states)); // APslicer')])
+
+    patch('src/slic3r/GUI/Widgets/StateColor.cpp', [
+        ('inline wxColour darkModeColorFor2(wxColour const &color) { return ::aptheme::couleur_accessible(couleur_du_mode(color), gDarkMode); }',
+         'inline wxColour darkModeColorFor2(wxColour const &color)\n{\n    const wxColour c = couleur_du_mode(color);\n    if (const auto& u = ::aptheme::user_colours(); u.has_bg && c == u.bg) return c; // fond choisi : pas foncé en plus par le contraste renforcé\n    return ::aptheme::couleur_accessible(c, gDarkMode);\n}'),
+        ('    if (wxColour teinte; ::aptheme::dark_accent_shade(color, teinte)) return',
+         '    if (const auto& u = ::aptheme::user_colours(); u.has_bg && color == u.bg) return color; // APslicer : déjà converti\n    if (wxColour teinte; ::aptheme::dark_accent_shade(color, teinte)) return') if 'déjà converti' not in open('src/slic3r/GUI/Widgets/StateColor.cpp', encoding='utf-8').read() else ('\0', '\0')])
+    # Windows : un champ créé hors réserve (X et Y d'une position) restait caché pour toujours à chaque visite de la page
+    patch('src/slic3r/GUI/Field.cpp', [
+        ('        reinterpret_cast<std::deque<wxWindow *>*>(win->GetClientData())->push_back(win);\n#else',
+         '        reinterpret_cast<std::deque<wxWindow *>*>(win->GetClientData())->push_back(win);\n    else if (!wxPendingDelete.Member(win))\n        wxPendingDelete.Append(win); // APslicer : pas de réserve pour ce champ, il est détruit au prochain repos\n#else'),
+        (re.compile(r'\A(?![\s\S]*#include <wx/app\.h>)(#include "GUI\.hpp"[^\n]*\n)'), r'\1#include <wx/app.h>\n')])
