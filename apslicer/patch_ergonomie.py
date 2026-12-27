@@ -3257,3 +3257,6 @@ bool GUI_App::init_opengl()
         ('        reinterpret_cast<std::deque<wxWindow *>*>(win->GetClientData())->push_back(win);\n#else',
          '        reinterpret_cast<std::deque<wxWindow *>*>(win->GetClientData())->push_back(win);\n    else if (!wxPendingDelete.Member(win))\n        wxPendingDelete.Append(win); // APslicer : pas de réserve pour ce champ, il est détruit au prochain repos\n#else'),
         (re.compile(r'\A(?![\s\S]*#include <wx/app\.h>)(#include "GUI\.hpp"[^\n]*\n)'), r'\1#include <wx/app.h>\n')])
+    # À propos : l'histoire d'OrcaSlicer garde son nom (sinon APslicer se vante d'être « le plus utilisé »)
+    patch('src/slic3r/GUI/AboutDialog.cpp', [
+        (re.compile(r'_L\(("(?:OrcaSlicer began in|Today, OrcaSlicer is)[^\n]*")\)\);'), r'wxGetTranslation(wxString::FromUTF8(L(\1))));')])
