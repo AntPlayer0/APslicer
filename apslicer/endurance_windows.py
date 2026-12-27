@@ -56,6 +56,7 @@ def mesure(etape):
 
 def faire(outil, attendre=True, **args):
     t = time.time()
+    cle_t = outil + ' ' + str(args.get('tab', ''))
     try:
         r = orca.call(outil, **args)
         return orca.await_job(r) if attendre and isinstance(r, dict) else r
@@ -63,6 +64,7 @@ def faire(outil, attendre=True, **args):
         cle = f'{outil} {str(e)[:160]}'
         echecs[cle] = echecs.get(cle, 0) + 1
     finally:
+        temps.setdefault(cle_t, []).append(time.time() - t)
         if time.time() - t > 30: print('  lent :', outil, round(time.time() - t), 's', flush=True)
 
 
@@ -75,6 +77,9 @@ def image(nom):
 
 
 par_onglet = {}
+
+
+temps = {}
 
 
 def onglets():
@@ -110,9 +115,9 @@ while time.time() - debut < usage * 60:
     tour += 1
     detail = {}
     for f in (onglets, tailles, parametres, decoupe, souris):
-        g, x = u.GetGuiResources(h, 0), u.GetGuiResources(h, 1)
-        f(); time.sleep(.5)
-        detail[f.__name__] = (u.GetGuiResources(h, 0) - g, u.GetGuiResources(h, 1) - x)
+        g, x, t0 = u.GetGuiResources(h, 0), u.GetGuiResources(h, 1), time.time()
+        f(); dt = time.time() - t0; time.sleep(.5)
+        detail[f.__name__] = (u.GetGuiResources(h, 0) - g, u.GetGuiResources(h, 1) - x, round(dt, 1))
     print('  tour', tour, detail, flush=True)
     mesure(f'tour {tour}')
 image('1_apres_usage')
@@ -128,3 +133,25 @@ if len(tours) > 6:
     n = max(1, tours.index(b) - tours.index(a))
     print('PAR TOUR, une fois chaud :', {c: round((b[c] - a[c]) / n, 2) for c in ('gdi', 'fenetres', 'prive_mo', 'handles')}, 'sur', n, 'tours')
 print('PAR ONGLET (fois, GDI, fenêtres, Mo) :', {o: [p[0]] + [round(v / max(1, p[0]), 2) for v in p[1:]] for o, p in par_onglet.items()})
+print('DURÉES (s), 10 premières puis 10 dernières fois :', flush=True)
+for c, v in temps.items():
+    if len(v) > 24: print('  %-32s %.2f -> %.2f' % (c, sum(v[4:14]) / 10, sum(v[-10:]) / 10))
+
+# Journal d'APslicer : ce qui revient de plus en plus souvent, ou prend de plus en plus de temps
+import collections, datetime as d, glob, re
+for j in glob.glob(os.path.join(donnees, 'log', 'debug*')):
+    ev = []
+    for l in open(j, errors='replace'):
+        m = re.match(r'\[\w+\]\s+(\S+ \S{15})\s*(.*)', l)
+        if m: ev.append((d.datetime.strptime(m[1], '%Y-%m-%d %H:%M:%S.%f'), re.sub(r'0x\w+|\d+', 'N', re.sub(r'\[Thread \w+\]', '', m[2]))[:100]))
+    if len(ev) < 1000: continue
+    def part(a, b):
+        n, s = collections.Counter(), collections.Counter()
+        for (t1, x), (t2, _) in zip(ev, ev[1:]):
+            k0 = (t1 - ev[0][0]).total_seconds() / 60
+            if a <= k0 < b: n[x] += 1; s[x] += (t2 - t1).total_seconds()
+        return n, s
+    (n1, s1), (n2, s2) = part(5, 12), part(31, 38)
+    print('JOURNAL', os.path.basename(j), len(ev), 'lignes')
+    for x in sorted(s2, key=lambda x: s1[x] - s2[x])[:14]: print('  temps %5.1f -> %5.1f s, nombre %d -> %d : %s' % (s1[x], s2[x], n1[x], n2[x], x))
+    for x in sorted(n2, key=lambda x: -(n2[x] / (n1[x] + 1)))[:8]: print('  nombre %d -> %d : %s' % (n1[x], n2[x], x))
