@@ -17,6 +17,10 @@ on:
       filtre:
         description: "Facultatif : motif de nom d'imprimante ; teste alors TOUS les réglages de ces imprimantes"
         default: ""
+      trace:
+        description: "Montrer où le logiciel s'arrête quand il plante"
+        type: boolean
+        default: false
 
 concurrency:
   group: apslicer-test-decoupe-${{ github.ref }}-${{ github.run_id }}
@@ -55,10 +59,11 @@ jobs:
           echo "SLICER=$PWD/squashfs-root/AppRun" >> "$GITHUB_ENV"
           sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list
           sudo apt-get update -q || true
-          sudo apt-get install -y -q --no-install-recommends libopengl0 libgl1 libegl1 libwebkit2gtk-4.1-0
+          sudo apt-get install -y -q --no-install-recommends libopengl0 libgl1 libegl1 libwebkit2gtk-4.1-0 ${{ inputs.trace && 'gdb' || '' }}
       - name: Découpe et contrôle
         env:
           FILTRE: ${{ inputs.filtre }}
+          TRACE: ${{ inputs.trace && '1' || '' }}
         run: mkdir -p resultats && python3 apslicer/test_decoupe.py "$SLICER" resources/profiles resultats ${{ matrix.part }}/16 | tee resultats/journal_${{ matrix.part }}.txt
       - uses: actions/upload-artifact@v5
         if: always()

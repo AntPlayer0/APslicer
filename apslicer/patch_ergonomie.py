@@ -3394,3 +3394,178 @@ bool GUI_App::init_opengl()
     # « Ajouter des modèles » se répétait dans ce menu après un changement de langue ou de couleurs
     patch('src/slic3r/GUI/GUI_Factories.cpp', [
         ('_L("Add Primitive") , _L("Add Handy models"), _L("Paste"), _L("Show Labels")', '_L("Add Primitive") , _L("Add Handy models"), _L("Add Models"), _L("Paste"), _L("Show Labels")')])
+    appliquer_3_4_4(patch)
+
+
+def appliquer_3_4_4(patch):
+    # --- Accueil : page « Mes clouds » (Orca Cloud, Bambu Cloud, Creality Cloud, chacun avec son vrai nom) ---
+    patch('src/slic3r/GUI/WebViewDialog.cpp', [
+        ('        {"aps_modeles_aide", _u8L("Download Models")},\n    };',
+         '''        {"aps_modeles_aide", _u8L("Download Models")},
+        {"aps_clouds", _u8L("My clouds")}, // APslicer : page « Mes clouds »
+        {"aps_clouds_intro", _u8L("A cloud keeps a copy of your settings on the Internet. Each one belongs to its own company, with its own account. None is required: APslicer works without an account.")},
+        {"aps_cloud_orca", _u8L("The online service of OrcaSlicer. It keeps your printer, filament and print settings, and finds them again on another computer.")},
+        {"aps_cloud_bambu", _u8L("The service of Bambu Lab, for its own printers: remote printing and settings.")},
+        {"aps_cloud_creality", _u8L("The website of Creality: 3D models to download. It opens in the Models tab.")},
+        {"aps_cloud_connecte", _u8L("Connected")},
+        {"aps_cloud_ouvrir", _u8L("Open")},
+        {"aps_cloud_seconnecter", _u8L("Log in")},
+        {"aps_cloud_module", _u8L("Install the network plug-in")},
+    };''')])
+    patch('src/slic3r/GUI/GUI_App.cpp', [
+        (re.compile(r'(            else if \(command_str\.compare\("aps_accueil_modeles"\) == 0\) \{\n[^\n]*\n            \}\n)(?!            else if \(command_str\.compare\("aps_accueil_creality)'),
+         lambda m: m.group(1) + '''            else if (command_str.compare("aps_accueil_creality") == 0) {
+                CallAfter([this] {
+                    if (mainframe == nullptr) return;
+                    ::aptheme::site_modeles_demande() = "Creality Cloud";
+                    mainframe->select_tab(wxString("apslicer_models"));
+                });
+            }
+''')])
+    patch('resources/web/homepage/index.html', [
+        (re.compile(r'''		<div menu="orca_cloud" class="BtnItem" onClick="GotoCloud\(\)">
+			<div>(?:Orca ?)?Cloud</div>'''),
+         '''		<div menu="aps_clouds" class="BtnItem" onClick="GotoMenu('aps_clouds')">
+			<div data-i18n="aps_clouds">My clouds</div>'''),
+        (re.compile(r'(<div id="RightBoard">\n)(?!<!-- APslicer : Mes clouds)'),
+         lambda m: m.group(1) + '''<!-- APslicer : Mes clouds -->
+<div class="thin-scroll ApsClouds" board="aps_clouds" style="display:none">
+	<div class="Content-Title TextS1" data-i18n="aps_clouds">My clouds</div>
+	<div class="ApsCloudIntro" data-i18n="aps_clouds_intro">A cloud keeps a copy of your settings on the Internet.</div>
+	<div class="ApsCloud" id="ApsCloudOrca">
+		<div class="ApsCloudTexte">
+			<div class="TextS1">Orca Cloud</div>
+			<div class="MenuDesc" data-i18n="aps_cloud_orca">The online service of OrcaSlicer.</div>
+			<div class="ApsCloudEtat"><span data-i18n="aps_cloud_connecte">Connected</span> <b></b></div>
+		</div>
+		<div class="ButtonStyleConfirm ButtonTypeChoice ApsHors" role="button" tabindex="0" onClick="SendSimpleCommand('homepage_orca_login_or_register')" data-i18n="aps_cloud_seconnecter">Log in</div>
+		<div class="ButtonStyleRegular ButtonTypeChoice ApsDans" role="button" tabindex="0" onClick="GotoCloud()" data-i18n="aps_cloud_ouvrir">Open</div>
+	</div>
+	<div class="ApsCloud" id="ApsCloudBambu">
+		<div class="ApsCloudTexte">
+			<div class="TextS1">Bambu Cloud</div>
+			<div class="MenuDesc" data-i18n="aps_cloud_bambu">The service of Bambu Lab, for its own printers.</div>
+			<div class="ApsCloudEtat"><span data-i18n="aps_cloud_connecte">Connected</span> <b></b></div>
+		</div>
+		<div class="ButtonStyleConfirm ButtonTypeChoice ApsHors ApsAvecModule" role="button" tabindex="0" onClick="SendSimpleCommand('homepage_bambu_login_or_register')" data-i18n="aps_cloud_seconnecter">Log in</div>
+		<div class="ButtonStyleRegular ButtonTypeChoice ApsHors ApsSansModule" role="button" tabindex="0" onClick="BeginDownloadNetworkPlugin()" data-i18n="aps_cloud_module">Install the network plug-in</div>
+	</div>
+	<div class="ApsCloud">
+		<div class="ApsCloudTexte">
+			<div class="TextS1">Creality Cloud</div>
+			<div class="MenuDesc" data-i18n="aps_cloud_creality">The website of Creality: 3D models to download.</div>
+		</div>
+		<div class="ButtonStyleRegular ButtonTypeChoice" role="button" tabindex="0" onClick="ApsRaccourci('creality')" data-i18n="aps_cloud_ouvrir">Open</div>
+	</div>
+</div>
+''')])
+    patch('resources/web/homepage/js/home.js', [
+        (re.compile(r'\A(?![\s\S]*function ApsCloudEtat)([\s\S]*?)(function SetAccountSignedOut\(strProvider\) \{\n  var account = AccountRows\[strProvider\];\n)'),
+         lambda m: m.group(1) + '''// APslicer : la page « Mes clouds » montre le même état que la barre de gauche
+function ApsCloudEtat(strProvider, strName) {
+  var carte = $(strProvider === "orca" ? "#ApsCloudOrca" : "#ApsCloudBambu");
+  carte.toggleClass("ApsConnecte", strName !== null);
+  carte.find(".ApsCloudEtat b").text(strName || "");
+}
+
+''' + m.group(2) + '  ApsCloudEtat(strProvider, null);\n'),
+        (re.compile(r'(function SetAccountSignedIn\(strProvider, strAvatar, strName, strHandle\) \{\n  var account = AccountRows\[strProvider\];\n)(?!  ApsCloudEtat)'),
+         r'\1  ApsCloudEtat(strProvider, strName);\n'),
+        ("""|| [];
+
+    if (providers.indexOf("bbl") >= 0) {
+      $("#BambuCloudSection").show();
+""", """|| [];
+
+    $("#ApsCloudBambu").toggle(providers.indexOf("bbl") >= 0); // APslicer
+    if (providers.indexOf("bbl") >= 0) {
+      $("#BambuCloudSection").show();
+"""),
+        ("""    $("#NoPluginTip").css("display", bMissing ? "block" : "none");
+    $("#BambuAccount")""", """    $("#NoPluginTip").css("display", bMissing ? "block" : "none");
+    $("#ApsCloudBambu").toggleClass("ApsManque", bMissing); // APslicer
+    $("#BambuAccount")"""),
+        ("addClass(\"BtnItemSelected\");\n\t}\n}\n\nfunction GotoCloud", "addClass(\"BtnItemSelected\");\n\t\t$(\".BtnItem[menu='aps_clouds']\").addClass(\"BtnItemSelected\"); // APslicer\n\t}\n}\n\nfunction GotoCloud"),
+    ])
+    patch('resources/web/homepage/css/home.css', [
+        (re.compile(r'\A(?![\s\S]*\.ApsCloud\b)([\s\S]*)\Z'), lambda m: m.group(1).rstrip('\n') + '''
+
+/* APslicer : page « Mes clouds » */
+.ApsClouds { flex: 1 1 auto; box-sizing: border-box; height: 100%; padding: 28px 24px; overflow-y: auto; }
+.ApsCloudIntro { max-width: 760px; margin: 10px 0 20px; line-height: 1.5; color: var(--fg-color-label); }
+.ApsCloud { display: flex; align-items: center; gap: 24px; max-width: 760px; box-sizing: border-box; padding: 16px 18px; margin-bottom: 12px;
+	border: 1px solid var(--border-color); border-radius: 8px; }
+.ApsCloudTexte { flex: 1 1 auto; min-width: 0; line-height: 1.45; }
+.ApsCloud .ButtonTypeChoice { flex: 0 0 auto; }
+.ApsCloudEtat { display: none; margin-top: 4px; color: var(--main-color-fixed); overflow-wrap: anywhere; }
+.ApsConnecte .ApsCloudEtat { display: block; }
+.ApsConnecte .ApsHors, .ApsCloud:not(.ApsConnecte) .ApsDans, .ApsManque .ApsAvecModule, .ApsCloud:not(.ApsManque) .ApsSansModule { display: none; }
+''')])
+    # --- Bord réservé : une ligne simple au-dessus de la zone exclue du plateau ---
+    patch('src/slic3r/GUI/Tab.cpp', [
+        (re.compile(r'(#include "APslicerBobine\.hpp"\n)(?!#include "APslicerBord)'), r'\1#include "APslicerBord.hpp"\n'),
+        (re.compile(r'(        optgroup->append_single_option_line\("parallel_printheads_count"\);\n)(?!        \{ // APslicer : bord)'),
+         lambda m: m.group(1) + '''        { // APslicer : bord réservé (ligne de purge de la machine)
+            Line bord{L("Reserved edge"), L("Width to keep free on each side of the bed, for example when the printer draws its own purge line there.")};
+            bord.widget = apslicer_bouton_bord;
+            optgroup->append_line(bord);
+        }
+''')])
+    patch('localization/i18n/list.txt', [
+        (re.compile(r'(src/slic3r/GUI/APslicerBobine\.hpp\n)(?!src/slic3r/GUI/APslicerBord)'), r'\1src/slic3r/GUI/APslicerBord.hpp\n')])
+    # --- Paramètres avec la police dyslexie : fenêtre et listes assez larges pour leurs textes ---
+    patch('src/slic3r/GUI/Preferences.cpp', [
+        ('    m_pref_tabs->SelectItem(0);\n\n    m_sizer_body->Add(m_pref_tabs',
+         '    m_pref_tabs->SelectItem(0);\n'
+         '    if (const int aps_large = m_pref_tabs->GetFullSize() + int(m_pref_tabs->GetCount()) * 16 + FromDIP(20); aps_large > GetMinSize().x)\n'
+         '        SetMinSize(wxSize(aps_large, GetMinSize().y)); // APslicer : dernier onglet entier\n\n    m_sizer_body->Add(m_pref_tabs'),
+        ('wxDefaultPosition, wxSize(FromDIP(250), -1), 0, nullptr, wxCB_READONLY);', 'wxDefaultPosition, wxSize(aps_largeur_liste(m_parent), -1), 0, nullptr, wxCB_READONLY);'),
+        (re.compile(r'\A(?![\s\S]*static int aps_largeur_liste)([\s\S]*?)(PreferencesDialog::PreferencesDialog\(|wxBoxSizer \*PreferencesDialog::create_item_title)'),
+         lambda m: m.group(1) + '''// APslicer : 250 de large, plus si la police choisie est plus large (police dyslexie, grand texte)
+static int aps_largeur_liste(wxWindow* w)
+{
+    int t = 0;
+    w->GetTextExtent("Automatique (mode tablette)", &t, nullptr, nullptr, nullptr, &Label::Body_14);
+    return std::clamp(t + w->FromDIP(48), w->FromDIP(250), w->FromDIP(330));
+}
+
+''' + m.group(2))])
+    # --- Connexion : trois étapes en images, dans la langue du logiciel (le bouton restait en anglais hors français) ---
+    patch('src/slic3r/GUI/PrinterWebView.cpp', [
+        (re.compile(r'(        \{"aps_conn_delay", [^\n]*\n)(?!        \{"aps_conn_bouton")'),
+         lambda m: m.group(1) + '''        {"aps_conn_bouton", _u8L("Connect a printer")},
+        {"aps_conn_img1", _u8L("On the printer's screen, open the network or Wi-Fi settings and note the IP address, for example 192.168.1.42.")},
+        {"aps_conn_img2", _u8L("The computer and the printer must be on the same network (same box or router).")},
+        {"aps_conn_img3", _u8L("Click the button below and type the address. APslicer finds the type of printer by itself.")},
+''')])
+    patch('resources/web/orca/missing_connection.html', [
+        ('id="ApsConnecter" onclick="ApsConnecter()">+ Connect a printer</button>', 'onclick="ApsConnecter()">+ <span data-i18n="aps_conn_bouton">Connect a printer</span></button>'),
+        ("""  if ((navigator.language || "").toLowerCase().indexOf("fr") === 0)
+    document.getElementById("ApsConnecter").textContent = "+ Connecter une imprimante";
+""", ""),
+        ('<div class="container" style="max-width:640px;', '<div class="container" style="max-width:820px;'),
+        ('        <p data-i18n="aps_conn_step2">Enter the printer\'s IP address: Wi-Fi, cable (RJ45), or both. APslicer uses whichever answers.</p>\n',
+         '''        <div class="aps-etapes">
+            <div class="aps-etape"><b>1</b>
+                <svg viewBox="0 0 160 110"><rect x="22" y="10" width="116" height="90" rx="6"/><path d="M66 38a20 20 0 0 1 28 0M72 45a11 11 0 0 1 16 0"/><circle class="p" cx="80" cy="52" r="2.500"/><rect class="v" x="38" y="66" width="84" height="20" rx="4"/><text x="80" y="80">192.168.1.42</text></svg>
+                <div data-i18n="aps_conn_img1">On the printer's screen, open the network or Wi-Fi settings and note the IP address.</div></div>
+            <div class="aps-etape"><b>2</b>
+                <svg viewBox="0 0 160 110"><rect x="8" y="34" width="48" height="32" rx="3"/><path d="M2 74h60M56 50h12M92 50h12"/><rect class="v" x="68" y="42" width="24" height="16" rx="3"/><path d="M74 42V28M86 42V28"/><path d="M104 22h44v58h-44zM104 34h44M120 34v8l6 6 6-6v-8M112 70h28"/></svg>
+                <div data-i18n="aps_conn_img2">The computer and the printer must be on the same network.</div></div>
+            <div class="aps-etape"><b>3</b>
+                <svg viewBox="0 0 160 110"><rect x="14" y="16" width="132" height="78" rx="6"/><path d="M14 32h132"/><rect class="v" x="28" y="44" width="104" height="18" rx="4"/><text x="80" y="57">192.168.1.42</text><path d="M66 78l9 8 18-16"/></svg>
+                <div data-i18n="aps_conn_img3">Click the button below and type the address.</div></div>
+        </div>
+'''),
+        ('        <div class="aps-note" data-i18n="aps_conn_step2_help">The IP address is shown on the printer\'s screen, in its network or Wi-Fi settings.</div>\n', ''),
+        ("  .aps-note { color: #888; margin-top: 10px; line-height: 1.5; }\n", '''  .aps-note { color: var(--fg-color-label); margin-top: 10px; line-height: 1.5; }
+  .aps-etapes { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 22px; }
+  .aps-etape { flex: 1 1 210px; max-width: 250px; box-sizing: border-box; padding: 14px; border: 1px solid var(--border-color); border-radius: 8px;
+               line-height: 1.45; text-align: center; color: var(--fg-color-text); }
+  .aps-etape b { display: block; font-size: 18px; color: var(--main-color-fixed); }
+  .aps-etape svg { width: 100%; max-width: 190px; margin: 6px 0 10px; fill: none; stroke: var(--fg-color-label); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .aps-etape svg .v { stroke: var(--main-color-fixed); }
+  .aps-etape svg .p { fill: var(--fg-color-label); }
+  .aps-etape svg text { fill: var(--fg-color-text); stroke: none; font-size: 11px; text-anchor: middle; }
+''')])
+

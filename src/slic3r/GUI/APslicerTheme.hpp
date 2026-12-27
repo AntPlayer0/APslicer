@@ -355,6 +355,9 @@ inline void recolour_tree(wxWindow* w)
         recolour_tree(child);
 }
 
+// Site à ouvrir la prochaine fois que l'onglet Modèles s'affiche (vide = aucun)
+inline std::string& site_modeles_demande() { static std::string s; return s; }
+
 inline float        rf() { return palette().r / 255.f; }
 inline float        gf() { return palette().g / 255.f; }
 inline float        bf() { return palette().b / 255.f; }

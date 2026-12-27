@@ -16,6 +16,7 @@
 #include "Search.hpp"
 #include "OG_CustomCtrl.hpp"
 #include "APslicerBobine.hpp"
+#include "APslicerBord.hpp"
 #include <wx/dcclient.h>
 
 #include "libslic3r/Config.hpp"
@@ -6024,6 +6025,11 @@ void TabPrinter::build_fff()
            return 	create_bed_shape_widget(parent);
         });
         optgroup->append_single_option_line("parallel_printheads_count");
+        { // APslicer : bord réservé (ligne de purge de la machine)
+            Line bord{L("Reserved edge"), L("Width to keep free on each side of the bed, for example when the printer draws its own purge line there.")};
+            bord.widget = apslicer_bouton_bord;
+            optgroup->append_line(bord);
+        }
         Option option = optgroup->get_option("bed_exclude_area");
         option.opt.full_width = true;
         optgroup->append_single_option_line(option, "printer_basic_information_printable_space#excluded-bed-area");

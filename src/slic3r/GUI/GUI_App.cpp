@@ -5943,6 +5943,13 @@ std::string GUI_App::handle_web_request(std::string cmd)
             else if (command_str.compare("aps_accueil_modeles") == 0) {
                 CallAfter([this] { if (mainframe != nullptr) mainframe->select_tab(wxString("apslicer_models")); });
             }
+            else if (command_str.compare("aps_accueil_creality") == 0) {
+                CallAfter([this] {
+                    if (mainframe == nullptr) return;
+                    ::aptheme::site_modeles_demande() = "Creality Cloud";
+                    mainframe->select_tab(wxString("apslicer_models"));
+                });
+            }
             else if (command_str.compare("homepage_open_cloud") == 0) {
                 this->open_orca_cloud();
             }

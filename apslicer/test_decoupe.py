@@ -197,6 +197,9 @@ def tranche(m, p, fil, piece, t, nom):
            '--load-filaments', ';'.join([f'{t}/f.json'] * max(1, len(m.get('nozzle_diameter') or [0]))), '--outputdir', sortie, piece]
     try:
         r = subprocess.run(cmd, capture_output=True, text=True, timeout=240)
+        if r.returncode < 0 and os.environ.get('TRACE'):  # où ça s'arrête, pour corriger le logiciel
+            g = subprocess.run(['gdb', '-batch', '-ex', 'run', '-ex', 'bt 25', '--args', '/bin/bash', *cmd], capture_output=True, text=True, timeout=600)
+            print('TRACE', nom, '\n' + '\n'.join(l[:300] for l in g.stdout.splitlines() if l.startswith('#')), flush=True)
         code, log = r.returncode, (r.stdout + r.stderr)[-20000:]
     except subprocess.TimeoutExpired:
         code, log = 'timeout', ''

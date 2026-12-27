@@ -97,6 +97,15 @@ static json home_page_strings()
         {"aps_filaments_aide", _u8L("Add other filaments (brands and types)")},
         {"aps_modeles", _u8L("3D Models")},
         {"aps_modeles_aide", _u8L("Download Models")},
+        {"aps_clouds", _u8L("My clouds")}, // APslicer : page « Mes clouds »
+        {"aps_clouds_intro", _u8L("A cloud keeps a copy of your settings on the Internet. Each one belongs to its own company, with its own account. None is required: APslicer works without an account.")},
+        {"aps_cloud_orca", _u8L("The online service of OrcaSlicer. It keeps your printer, filament and print settings, and finds them again on another computer.")},
+        {"aps_cloud_bambu", _u8L("The service of Bambu Lab, for its own printers: remote printing and settings.")},
+        {"aps_cloud_creality", _u8L("The website of Creality: 3D models to download. It opens in the Models tab.")},
+        {"aps_cloud_connecte", _u8L("Connected")},
+        {"aps_cloud_ouvrir", _u8L("Open")},
+        {"aps_cloud_seconnecter", _u8L("Log in")},
+        {"aps_cloud_module", _u8L("Install the network plug-in")},
     };
 }
 

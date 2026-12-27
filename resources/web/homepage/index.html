@@ -89,8 +89,8 @@
 			<div data-i18n="recent">Recent</div>
 			<div class="NavArrow icon16"></div>
 		</div>
-		<div menu="orca_cloud" class="BtnItem" onClick="GotoCloud()">
-			<div>Orca Cloud</div>
+		<div menu="aps_clouds" class="BtnItem" onClick="GotoMenu('aps_clouds')">
+			<div data-i18n="aps_clouds">My clouds</div>
 			<div class="NavArrow icon16"></div>
 		</div>
 		<div class="BtnItem" onClick="OpenUrlInLocalBrowser('https://orcaslicer.com/wiki')">
@@ -101,6 +101,36 @@
 </div>
 
 <div id="RightBoard">
+<!-- APslicer : Mes clouds -->
+<div class="thin-scroll ApsClouds" board="aps_clouds" style="display:none">
+	<div class="Content-Title TextS1" data-i18n="aps_clouds">My clouds</div>
+	<div class="ApsCloudIntro" data-i18n="aps_clouds_intro">A cloud keeps a copy of your settings on the Internet.</div>
+	<div class="ApsCloud" id="ApsCloudOrca">
+		<div class="ApsCloudTexte">
+			<div class="TextS1">Orca Cloud</div>
+			<div class="MenuDesc" data-i18n="aps_cloud_orca">The online service of OrcaSlicer.</div>
+			<div class="ApsCloudEtat"><span data-i18n="aps_cloud_connecte">Connected</span> <b></b></div>
+		</div>
+		<div class="ButtonStyleConfirm ButtonTypeChoice ApsHors" role="button" tabindex="0" onClick="SendSimpleCommand('homepage_orca_login_or_register')" data-i18n="aps_cloud_seconnecter">Log in</div>
+		<div class="ButtonStyleRegular ButtonTypeChoice ApsDans" role="button" tabindex="0" onClick="GotoCloud()" data-i18n="aps_cloud_ouvrir">Open</div>
+	</div>
+	<div class="ApsCloud" id="ApsCloudBambu">
+		<div class="ApsCloudTexte">
+			<div class="TextS1">Bambu Cloud</div>
+			<div class="MenuDesc" data-i18n="aps_cloud_bambu">The service of Bambu Lab, for its own printers.</div>
+			<div class="ApsCloudEtat"><span data-i18n="aps_cloud_connecte">Connected</span> <b></b></div>
+		</div>
+		<div class="ButtonStyleConfirm ButtonTypeChoice ApsHors ApsAvecModule" role="button" tabindex="0" onClick="SendSimpleCommand('homepage_bambu_login_or_register')" data-i18n="aps_cloud_seconnecter">Log in</div>
+		<div class="ButtonStyleRegular ButtonTypeChoice ApsHors ApsSansModule" role="button" tabindex="0" onClick="BeginDownloadNetworkPlugin()" data-i18n="aps_cloud_module">Install the network plug-in</div>
+	</div>
+	<div class="ApsCloud">
+		<div class="ApsCloudTexte">
+			<div class="TextS1">Creality Cloud</div>
+			<div class="MenuDesc" data-i18n="aps_cloud_creality">The website of Creality: 3D models to download.</div>
+		</div>
+		<div class="ButtonStyleRegular ButtonTypeChoice" role="button" tabindex="0" onClick="ApsRaccourci('creality')" data-i18n="aps_cloud_ouvrir">Open</div>
+	</div>
+</div>
 <div id="ContentBoard" class="thin-scroll" board="recent">
     <div style="height: 14px;"></div>	
 	<div id="MenuArea">

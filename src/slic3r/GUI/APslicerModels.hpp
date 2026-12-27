@@ -57,6 +57,7 @@
 #include <memory>
 #include <set>
 #include <string>
+#include <utility>
 #include <vector>
 
 #ifdef _WIN32
@@ -156,6 +157,16 @@ public:
                 return;
             }
             if (m_web) WebView::LoadUrl(m_web, sites()[i].second);
+        });
+        Bind(wxEVT_SHOW, [this](wxShowEvent& e) { // demandé par la page « Mes clouds » de l'accueil
+            e.Skip();
+            if (!e.IsShown()) return;
+            const std::string site = std::exchange(::aptheme::site_modeles_demande(), std::string());
+            for (int i = 0; !site.empty() && i < int(sites().size()); ++i)
+                if (into_u8(sites()[i].first) == site) {
+                    m_sites->SetSelection(i);
+                    if (m_web) CallAfter([this, i] { WebView::LoadUrl(m_web, sites()[i].second); });
+                }
         });
         if (m_web) {
             m_web->Bind(wxEVT_WEBVIEW_NAVIGATING, [this](wxWebViewEvent& e) {

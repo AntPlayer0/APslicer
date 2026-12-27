@@ -128,6 +128,7 @@ function HandleStudio( pVal )
   } else if (strCmd == "cloud_providers_info") {
     var providers = (pVal["data"] && pVal["data"]["providers"]) || [];
 
+    $("#ApsCloudBambu").toggle(providers.indexOf("bbl") >= 0); // APslicer
     if (providers.indexOf("bbl") >= 0) {
       $("#BambuCloudSection").show();
     } else {
@@ -145,6 +146,7 @@ function HandleStudio( pVal )
     let bMissing = pVal["show"] * 1 == 1;
 
     $("#NoPluginTip").css("display", bMissing ? "block" : "none");
+    $("#ApsCloudBambu").toggleClass("ApsManque", bMissing); // APslicer
     $("#BambuAccount").toggleClass("Disabled", bMissing).attr("aria-disabled", bMissing ? "true" : null);
     if (bMissing) SetBambuSectionExpanded(true, false);
   } else if (strCmd == "modelmall_model_advise_get") {
@@ -179,6 +181,7 @@ function SetCloudMode( bOn )
 	{
 		$(".BtnItem").removeClass("BtnItemSelected");
 		$(".BtnItem[menu='orca_cloud']").addClass("BtnItemSelected");
+		$(".BtnItem[menu='aps_clouds']").addClass("BtnItemSelected"); // APslicer
 	}
 }
 
@@ -244,6 +247,7 @@ function OnAvatarLoadError(img) {
 
 function SetAccountSignedIn(strProvider, strAvatar, strName, strHandle) {
   var account = AccountRows[strProvider];
+  ApsCloudEtat(strProvider, strName);
 
   $(account.name).text(strName).attr("title", strName);  /*----long names are ellipsized----*/
   SetAccountAvatar(account.avatar, strAvatar);
@@ -254,8 +258,16 @@ function SetAccountSignedIn(strProvider, strAvatar, strName, strHandle) {
   if (m_OpenAccountMenu === strProvider) OpenAccountMenu(strProvider);
 }
 
+// APslicer : la page « Mes clouds » montre le même état que la barre de gauche
+function ApsCloudEtat(strProvider, strName) {
+  var carte = $(strProvider === "orca" ? "#ApsCloudOrca" : "#ApsCloudBambu");
+  carte.toggleClass("ApsConnecte", strName !== null);
+  carte.find(".ApsCloudEtat b").text(strName || "");
+}
+
 function SetAccountSignedOut(strProvider) {
   var account = AccountRows[strProvider];
+  ApsCloudEtat(strProvider, null);
 
   if (m_OpenAccountMenu === strProvider) CloseAccountMenu();
   $(account.name).text('').removeAttr("title");
