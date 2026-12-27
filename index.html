@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Télécharger APslicer — slicer gratuit pour imprimantes 3D</title>
-<meta name="description" content="APslicer : slicer gratuit et libre pour imprimantes 3D (basé sur OrcaSlicer). Téléchargement pour Windows, Linux et Mac. Free open-source 3D printing slicer.">
+<title>APslicer — en développement, bientôt disponible / coming soon</title>
+<meta name="description" content="APslicer : slicer gratuit et libre pour imprimantes 3D (basé sur OrcaSlicer). En développement, bientôt disponible. Coming soon. Free open-source 3D printing slicer.">
 <link rel="icon" href="logo_128.png">
 <style>
   :root { --fond: #16181c; --carte: #1f2227; --bord: #30343b; --texte: #e8e8e8; --doux: #a0a4ab; --accent: #E8590C; }
@@ -48,14 +48,14 @@
     <div id="choix"></div>
   </section>
 
-  <details>
+  <details id="blocTous">
     <summary id="tousTitre">Tous les téléchargements</summary>
     <div class="liste" id="tous"></div>
   </details>
 
   <footer>
     <span id="version"></span>
-    <a href="https://github.com/AntPlayer0/APslicer" id="lienCode">Code source</a> ·
+    <a href="https://github.com/AntPlayer0/APslicer" id="lienCode">Code source</a>
     <a href="https://github.com/AntPlayer0/APslicer/releases" id="lienVersions">Toutes les versions</a>
   </footer>
 </main>
@@ -106,6 +106,8 @@ document.getElementById("tousTitre").textContent = T.tous;
 document.getElementById("lienCode").textContent = T.code;
 document.getElementById("lienVersions").textContent = T.versions;
 
+// true : téléchargements cachés, message « bientôt disponible ». Remettre false à la sortie de la version officielle.
+var EN_DEVELOPPEMENT = true;
 var DEPOT = "AntPlayer0/APslicer";
 var BASE = "https://github.com/" + DEPOT + "/releases/latest/download/";
 
@@ -163,12 +165,22 @@ function afficher(fichiers) {
     tous.appendChild(l);
   });
 }
+if (EN_DEVELOPPEMENT) {
+  document.getElementById("systeme").textContent = FR ? "En développement" : "In development";
+  var zoneB = document.getElementById("choix"), titreB = document.createElement("h2");
+  titreB.style.margin = "0"; titreB.textContent = FR ? "Bientôt disponible" : "Coming soon";
+  zoneB.appendChild(titreB);
+  zoneB.appendChild(texte(FR ? "La prochaine version d'APslicer est en préparation. Les téléchargements reviendront ici dès qu'elle sera prête." : "The next version of APslicer is being prepared. Downloads will be back here as soon as it is ready."));
+  document.getElementById("blocTous").style.display = "none";
+  document.getElementById("lienVersions").style.display = "none";
+} else {
 afficher(null);
 fetch("https://api.github.com/repos/" + DEPOT + "/releases/latest").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
   if (!d || !d.assets) return;
   document.getElementById("version").textContent = T.version.replace("%s", (d.tag_name || "").replace(/^v/, "")) + " · ";
   afficher(d.assets.map(function (x) { return x.name; }));
 }).catch(function () {});
+}
 </script>
 </body>
 </html>
