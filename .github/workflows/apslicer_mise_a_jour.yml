@@ -16,8 +16,10 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # EN PAUSE sur main jusqu'à la sortie de la 4.0 : sinon ce robot publierait tout seul une nouvelle version.
+  # Le travail « apslicer2 » plus bas continue chaque lundi sur la version de test.
   mise_a_jour:
-    if: github.repository != 'OrcaSlicer/OrcaSlicer'
+    if: github.repository != 'OrcaSlicer/OrcaSlicer' && github.ref_name != 'main'
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
