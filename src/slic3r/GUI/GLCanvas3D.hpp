@@ -860,6 +860,7 @@ private:
     // see request_extra_frame()
     bool m_extra_frame_requested;
     bool m_event_handlers_bound{ false };
+    bool m_aps_liaisons{false}; // APslicer : liaisons faites une seule fois
 
     GLVolumeCollection m_volumes;
     GCodeViewer m_gcode_viewer;

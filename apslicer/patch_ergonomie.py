@@ -3260,3 +3260,11 @@ bool GUI_App::init_opengl()
     # À propos : l'histoire d'OrcaSlicer garde son nom (sinon APslicer se vante d'être « le plus utilisé »)
     patch('src/slic3r/GUI/AboutDialog.cpp', [
         (re.compile(r'_L\(("(?:OrcaSlicer began in|Today, OrcaSlicer is)[^\n]*")\)\);'), r'wxGetTranslation(wxString::FromUTF8(L(\1))));')])
+    # Ralentissement à force de passer de Préparer à Aperçu : ces quatre liaisons étaient ajoutées à chaque passage et jamais
+    # retirées ; chaque perte du clavier (menu, fenêtre, autre champ) redessinait alors la vue 3D autant de fois. Une seule fois suffit.
+    patch('src/slic3r/GUI/GLCanvas3D.hpp', [
+        (re.compile(r'\A(?![\s\S]*m_aps_liaisons)([\s\S]*?\n)(\s*bool m_event_handlers_bound[^\n]*\n)'), r'\1\2    bool m_aps_liaisons{false}; // APslicer : liaisons faites une seule fois\n')])
+    patch('src/slic3r/GUI/GLCanvas3D.cpp', [
+        (re.compile(r'\n        m_canvas->Bind\((EVT_GLCANVAS_TOOLBAR_HIGHLIGHTER_TIMER|EVT_GLCANVAS_GIZMO_HIGHLIGHTER_TIMER|wxEVT_KILL_FOCUS|wxEVT_MOUSE_CAPTURE_LOST), \[this\]'),
+         r'\n        if (!m_aps_liaisons) m_canvas->Bind(\1, [this]'),
+        ('        m_event_handlers_bound = true;\n\n', '        m_event_handlers_bound = true;\n        m_aps_liaisons = true;\n\n')])
