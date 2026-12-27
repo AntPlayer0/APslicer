@@ -13,16 +13,19 @@ import glob, os, re, sys
 
 import polib
 
-# Du plus précis au plus général. « Orca Cloud » est le service en ligne d'OrcaSlicer :
-# on l'appelle simplement « Cloud » plutôt que de le présenter comme un service APslicer.
+# Du plus précis au plus général. « Orca Cloud » garde son nom : c'est le service en ligne d'OrcaSlicer, pas le nôtre,
+# et la personne doit savoir à qui elle confie son compte et ses réglages.
+CLOUD = re.compile(r'(?<![A-Za-z])Orca ?Cloud')
+CLOUD_SEUL = re.compile(r'(?<![A-Za-z])(?<!Bambu )(?<!Orca )(?<!Creality )(?<!Bambu Lab )(?:(?:APslicer|OrcaSlicer) )?Cloud(?=[a-záéíóöőúüű]*\b)|APslicerSloud')
+# Phrases qui parlent de l'histoire ou d'une vieille version d'OrcaSlicer : fausses si on y met APslicer.
+HISTOIRE = re.compile(r'OrcaSlicer began in|Today, OrcaSlicer is the most|OrcaSlicer 2\.5\.0 restructured|Since version 2\.4\.0|OrcaSlicer 2\.3\.1-alpha|OrcaSlicer Pte Ltd')
 REMPLACEMENTS = [
     (re.compile(r'(?<![A-Za-z])Orca[ -]?Slicer', re.I), 'APslicer'),   # aussi « OrcaSlicerrel », « OrcaSlicer가 »…
-    (re.compile(r'(?<![A-Za-z])Orca ?Cloud'), 'Cloud'),
     (re.compile(r'(?<![A-Za-z])OrcaSliced'), 'APslicer'),
     (re.compile(r'(?<![A-Za-z])Orca YOLO'), 'YOLO'),
     # « Orca » seul, y compris collé à un suffixe ou à du chinois/japonais/coréen,
     # mais pas OrcaFilamentLibrary, OrcaArena, orca_xxx ou un nom de fichier.
-    (re.compile(r'(?<![A-Za-z])Orca(?![-_ ]?(Filament|Arena)|_|\.\w)'), 'APslicer'),
+    (re.compile(r'(?<![A-Za-z])Orca(?![-_ ]?(Filament|Arena|Cloud)|_|\.\w)'), 'APslicer'),
     # reste d'un ancien remplacement : « Orca Slicer » était devenu « APslicer Slicer »
     (re.compile(r'APslicer[ -]Slicer', re.I), 'APslicer'),
 ]
@@ -36,6 +39,7 @@ def nettoie(texte):
     for m in morceaux + [None]:
         fin = m.start() if m else len(texte)
         bout = texte[pos:fin]
+        bout = CLOUD.sub('Orca Cloud', bout)
         for motif, nouveau in REMPLACEMENTS:
             bout = motif.sub(nouveau, bout)
         out.append(bout)
@@ -44,22 +48,40 @@ def nettoie(texte):
     return ''.join(out)
 
 
+def verite(msgid, texte):
+    """Rend leur vrai nom à OrcaSlicer et à Orca Cloud dans les phrases qui parlent d'eux."""
+    if HISTOIRE.search(msgid):
+        texte = CLOUD_SEUL.sub('Orca Cloud', CLOUD.sub('Orca Cloud', texte)) if CLOUD.search(msgid) else texte
+        return texte.replace('APslicer', 'OrcaSlicer')
+    texte = nettoie(texte)
+    return CLOUD_SEUL.sub('Orca Cloud', texte) if CLOUD.search(msgid) else texte
+
+
+# Français : « de APslicer » -> « d'APslicer », « sur le Orca Cloud » -> « sur Orca Cloud »
+FRANCAIS = [(re.compile(r"\b([Dd])e (?=APslicer|OrcaSlicer|Orca Cloud)"), r"\1'"), (re.compile(r"\bque (?=APslicer|OrcaSlicer|Orca Cloud)"), "qu'"),
+            (re.compile(r"\b(sur|dans|vers) le (?=Orca Cloud|APslicer)"), r"\1 "), (re.compile(r"\bAPslicer Test \(GitHub\)"), "Test GitHub"),
+            (re.compile(r"à (l'équipe APslicer|notre équipe)"), "à APslicer")]
+
+
 def traite(po_path, anglais):
     po = polib.pofile(po_path, wrapwidth=0)
-    change = 0
+    change, fr = 0, os.sep + 'fr' + os.sep in po_path
     for e in po:
         if e.obsolete or 'Orca' not in (e.msgid + e.msgid_plural + e.msgstr + ''.join(e.msgstr_plural.values())):
             continue
         if e.msgid_plural:
             for i in list(e.msgstr_plural) or [0, 1]:
                 src = e.msgstr_plural.get(i) or (e.msgid if i == 0 else e.msgid_plural)
-                nouveau = nettoie(src)
+                nouveau = verite(e.msgid, src)
                 if nouveau != e.msgstr_plural.get(i):
                     e.msgstr_plural[i] = nouveau; change += 1
         else:
             # Phrase non traduite (ou anglais) : on part de l'anglais, sinon de la traduction.
             src = e.msgstr if (e.msgstr and not anglais) else e.msgid
-            nouveau = nettoie(src)
+            nouveau = verite(e.msgid, src)
+            if fr:
+                for motif, bon in FRANCAIS:
+                    nouveau = motif.sub(bon, nouveau)
             if nouveau != e.msgstr and (nouveau != e.msgid or e.msgstr):
                 e.msgstr = nouveau; change += 1
         if 'fuzzy' in e.flags and change:
@@ -72,24 +94,24 @@ def traite(po_path, anglais):
 # Phrases ajoutées par APslicer (msgid anglais -> traduction française)
 AJOUTS_FR = {
     'Plate colour (#RRGGBB)': 'Couleur du plateau (#RRGGBB)',
-    'Colour of the print plate in the 3D view, for example #3A3A3A. Leave empty for the default colour.': "Couleur du plateau d'impression dans la vue 3D, par exemple #3A3A3A. Laisse vide pour la couleur d'origine.",
+    'Colour of the print plate in the 3D view, for example #3A3A3A. Leave empty for the default colour.': "Couleur du plateau d'impression dans la vue 3D, par exemple #3A3A3A. Laissez vide pour la couleur d'origine.",
     'Show the plate name': 'Afficher le nom du plateau',
     'Show the name of each plate above it, with the button to rename it.': 'Affiche le nom de chaque plateau au-dessus de lui, avec le bouton pour le renommer.',
     'Preferences': 'Paramètres',
     'Open Preferences': 'Ouvrir les Paramètres',
-    'Choose where to save the backup of your settings': 'Choisis où enregistrer la sauvegarde de tes réglages',
+    'Choose where to save the backup of your settings': 'Choisissez où enregistrer la sauvegarde de vos réglages',
     'The backup could not be written in this folder.': "La sauvegarde n'a pas pu être écrite dans ce dossier.",
     'Back up my settings': 'Sauvegarder mes réglages',
-    'Your settings are saved in:\n%1%': 'Tes réglages sont enregistrés ici :\n%1%',
+    'Your settings are saved in:\n%1%': 'Vos réglages sont enregistrés ici :\n%1%',
     'Do you want to save a backup of your printers, filaments, profiles and settings before updating? If something goes wrong, you can restore them with File > Import > Restore my settings.':
-        "Veux-tu sauvegarder tes imprimantes, filaments, profils et réglages avant la mise à jour ? En cas de problème, tu pourras tout remettre avec Fichier > Importer > Restaurer mes réglages.",
+        "Voulez-vous sauvegarder vos imprimantes, filaments, profils et réglages avant la mise à jour ? En cas de problème, vous pourrez tout remettre avec Fichier > Importer > Restaurer mes réglages.",
     'Back up': 'Sauvegarder',
     'Update without backup': 'Mettre à jour sans sauvegarde',
-    'Choose a backup of your settings': 'Choisis une sauvegarde de tes réglages',
-    'Your current printers, filaments, profiles and settings will be replaced by the backup. Continue?': 'Tes imprimantes, filaments, profils et réglages actuels vont être remplacés par la sauvegarde. Continuer ?',
+    'Choose a backup of your settings': 'Choisissez une sauvegarde de vos réglages',
+    'Your current printers, filaments, profiles and settings will be replaced by the backup. Continue?': 'Vos imprimantes, filaments, profils et réglages actuels vont être remplacés par la sauvegarde. Continuer ?',
     'Restore my settings': 'Restaurer mes réglages',
     'The backup could not be restored.': "La sauvegarde n'a pas pu être restaurée.",
-    'Your settings are restored. APslicer will now close: start it again to use them.': 'Tes réglages sont restaurés. APslicer va se fermer : relance-le pour les utiliser.',
+    'Your settings are restored. APslicer will now close: start it again to use them.': 'Vos réglages sont restaurés. APslicer va se fermer : relancez-le pour les utiliser.',
     'Restore printers, filaments, profiles and settings from a backup': 'Remettre les imprimantes, filaments, profils et réglages depuis une sauvegarde',
     'Save printers, filaments, profiles and settings in one file': 'Enregistrer les imprimantes, filaments, profils et réglages dans un seul fichier',
     'Split an object with floating parts': 'Séparer un objet aux parties flottantes',
@@ -100,12 +122,12 @@ AJOUTS_FR = {
     'Main colour (#RRGGBB)': 'Couleur principale (#RRGGBB)',
     'Text colour (#RRGGBB)': 'Couleur du texte (#RRGGBB)',
     'Colour of the text in the windows and panels, for example #1E1E1E. Leave empty for the default colour.':
-        "Couleur du texte dans les fenêtres et les panneaux, par exemple #1E1E1E. Laisse vide pour la couleur d'origine.",
+        "Couleur du texte dans les fenêtres et les panneaux, par exemple #1E1E1E. Laissez vide pour la couleur d'origine.",
     'Background colour (#RRGGBB)': 'Couleur du fond (#RRGGBB)',
     'Colour of the background of the windows and panels, for example #FAF7F2. Leave empty for the default colour.':
-        "Couleur du fond des fenêtres et des panneaux, par exemple #FAF7F2. Laisse vide pour la couleur d'origine.",
+        "Couleur du fond des fenêtres et des panneaux, par exemple #FAF7F2. Laissez vide pour la couleur d'origine.",
     'Colour of the buttons, highlights and icons, for example #E8590C (orange), #7C3AED (purple) or #16A34A (green). Leave empty for the default colour.':
-        'Couleur des boutons, des surlignages et des icônes, par exemple #E8590C (orange), #7C3AED (violet) ou #16A34A (vert). Laisse vide pour la couleur d\'origine.',
+        'Couleur des boutons, des surlignages et des icônes, par exemple #E8590C (orange), #7C3AED (violet) ou #16A34A (vert). Laissez vide pour la couleur d\'origine.',
 }
 
 
@@ -138,8 +160,8 @@ except ImportError:
 PLURIELS_NOUVEAUX = {
     '%1% setting came from another slicer: it was attached to the closest APslicer preset for your printer, all its values are kept.': (
         '%1% settings came from another slicer: they were attached to the closest APslicer preset for your printer, all their values are kept.',
-        "%1% réglage venait d'un autre slicer : il a été rattaché au réglage APslicer le plus proche pour ton imprimante, toutes ses valeurs sont gardées.",
-        "%1% réglages venaient d'un autre slicer : ils ont été rattachés au réglage APslicer le plus proche pour ton imprimante, toutes leurs valeurs sont gardées."),
+        "%1% réglage venait d'un autre slicer : il a été rattaché au réglage APslicer le plus proche pour votre imprimante, toutes ses valeurs sont gardées.",
+        "%1% réglages venaient d'un autre slicer : ils ont été rattachés au réglage APslicer le plus proche pour votre imprimante, toutes leurs valeurs sont gardées."),
 }
 
 # phrases avec pluriel (singulier, pluriel)

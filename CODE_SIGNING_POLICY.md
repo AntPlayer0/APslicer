@@ -1,13 +1,17 @@
 # Code signing policy / Règles de signature
 
-Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org).
+APslicer files are **not signed yet**: Windows may show an "unknown publisher" warning. Each version is published with its SHA-256 fingerprint so you can check your file.
+
+Les fichiers d'APslicer **ne sont pas encore signés** : Windows peut afficher « éditeur inconnu ». Chaque version est publiée avec son empreinte SHA-256 pour vérifier ton fichier.
+
+The rules below will apply once a free certificate has been granted. / Les règles ci-dessous s'appliqueront quand un certificat gratuit aura été obtenu.
 
 ## Scope / Fichiers signés
 
 Only the Windows release files of APslicer built by GitHub Actions from this public repository
-(`AntPlayer0/APslicer`) are signed: `APslicer.exe`, the installer and the portable package.
+(`AntPlayer0/APslicer`) will be signed: `APslicer.exe`, the installer and the portable package.
 
-Seuls les fichiers Windows d'APslicer fabriqués par GitHub Actions à partir de ce dépôt public sont signés.
+Seuls les fichiers Windows d'APslicer fabriqués par GitHub Actions à partir de ce dépôt public seront signés.
 
 ## Team roles / Rôles
 
@@ -16,7 +20,7 @@ Seuls les fichiers Windows d'APslicer fabriqués par GitHub Actions à partir de
 | Committer and reviewer | [AntPlayer0](https://github.com/AntPlayer0) |
 | Approver (signing requests) | [AntPlayer0](https://github.com/AntPlayer0) |
 
-All members use multi-factor authentication on GitHub and on SignPath.
+Multi-factor authentication is required on every account involved. / La double vérification est obligatoire sur chaque compte concerné.
 
 ## Privacy / Vie privée
 

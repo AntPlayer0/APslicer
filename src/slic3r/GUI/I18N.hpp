@@ -49,10 +49,11 @@ namespace I18N {
 	{
 	    if (s.Find("Orca") == wxNOT_FOUND && s.Find("orca Cloud") == wxNOT_FOUND)
 	        return s;
+	    // phrases sur l'histoire ou une vieille version d'OrcaSlicer : fausses avec notre nom
+	    for (const char* vrai : {"2.3.1-alpha", "2.4.0", "OrcaSlicer 2.5.0"})
+	        if (s.Find(vrai) != wxNOT_FOUND) return s;
 	    s.Replace("Orca Slicer", "APslicer");
-	    s.Replace("Orca Cloud", "Cloud");
-	    s.Replace("orca Cloud", "Cloud");
-	    s.Replace("OrcaCloud", "Cloud");
+	    s.Replace("OrcaCloud", "Orca Cloud"); // le service en ligne d'OrcaSlicer garde son nom
 	    s.Replace("Orca Palette", "APslicer Palette");
 	    for (size_t i = s.find("OrcaSlicer"); i != wxString::npos; i = s.find("OrcaSlicer", i + 1)) {
 	        const size_t e = i + 10;

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 22:02+0100\n"
+"POT-Creation-Date: 2026-12-27 09:28+0100\n"
 "PO-Revision-Date: 2026-08-21 23:18+0300\n"
 "Last-Translator: GlauTech\n"
 "Language-Team: \n"
@@ -2397,9 +2397,9 @@ msgid ""
 "\n"
 "If you did not use Bambu Cloud to sync profiles, this change does not affect you and you can safely ignore this message."
 msgstr ""
-"APslicer, 2.4.0 sürümünden itibaren kullanıcı profillerini Bambu Cloud yerine Cloud üzerinden senkronize eder.\n"
+"OrcaSlicer, 2.4.0 sürümünden itibaren kullanıcı profillerini Bambu Cloud yerine Orca Cloud üzerinden senkronize eder.\n"
 "\n"
-"Mevcut profillerinizi taşımak için Cloud'da oturum açın; profilleriniz otomatik olarak aktarılacaktır. APslicer'ın profillerinizi nasıl depolayıp senkronize ettiği hakkında daha fazla bilgi edinmek veya ön ayarlarınızı elle taşımak için wiki'mize göz atın.\n"
+"Mevcut profillerinizi taşımak için Orca Cloud'da oturum açın; profilleriniz otomatik olarak aktarılacaktır. OrcaSlicer'ın profillerinizi nasıl depolayıp senkronize ettiği hakkında daha fazla bilgi edinmek veya ön ayarlarınızı elle taşımak için wiki'mize göz atın.\n"
 "\n"
 "Profilleri senkronize etmek için Bambu Cloud kullanmadıysanız bu değişiklik sizi etkilemez ve bu mesajı güvenle yoksayabilirsiniz."
 
@@ -2611,7 +2611,7 @@ msgid ""
 "This preset has a newer version in OrcaCloud.\n"
 "Pull downloads the cloud copy. Force push overwrites it with your local preset."
 msgstr ""
-"Bu ön ayarın Cloud'da daha yeni bir sürümü var.\n"
+"Bu ön ayarın Orca Cloud'da daha yeni bir sürümü var.\n"
 "Çek, bulut kopyasını indirir. Zorla gönder, bulut kopyasının üzerine yerel ön ayarınızı yazar."
 
 # AI Translated
@@ -2619,7 +2619,7 @@ msgid ""
 "A preset with this name already exists in OrcaCloud.\n"
 "Pull downloads the cloud copy. Force push overwrites it with your local preset."
 msgstr ""
-"Cloud'da bu ada sahip bir ön ayar zaten var.\n"
+"Orca Cloud'da bu ada sahip bir ön ayar zaten var.\n"
 "Çek, bulut kopyasını indirir. Zorla gönder, bulut kopyasının üzerine yerel ön ayarınızı yazar."
 
 # AI Translated
@@ -2727,7 +2727,7 @@ msgid ""
 "\n"
 "Add those printers back to your presets now? Your presets are backed up first. You can also do this later from Help > Migrate Filament Presets."
 msgstr ""
-"APslicer 2.5.0, hatalı profilleri düzeltmek ve gelecekteki özelliklere hazırlanmak için birçok sistem filament ön ayarını yeniden yapılandırdı. Bunun sonucunda aşağıdaki ön ayarlar, oluşturuldukları bazı yazıcılarda artık görünmüyor. Verdiğimiz rahatsızlık için özür dileriz; bu tek seferlik bir düzeltmedir.\n"
+"OrcaSlicer 2.5.0, hatalı profilleri düzeltmek ve gelecekteki özelliklere hazırlanmak için birçok sistem filament ön ayarını yeniden yapılandırdı. Bunun sonucunda aşağıdaki ön ayarlar, oluşturuldukları bazı yazıcılarda artık görünmüyor. Verdiğimiz rahatsızlık için özür dileriz; bu tek seferlik bir düzeltmedir.\n"
 "\n"
 "Bu yazıcılar şimdi ön ayarlarınıza geri eklensin mi? Ön ayarlarınızın önce yedeği alınır. Bunu daha sonra Yardım > Filament Ön Ayarlarını Taşı menüsünden de yapabilirsiniz."
 
@@ -2776,7 +2776,7 @@ msgstr "Bu ön ayarlar taşınamadı:"
 # AI Translated
 #, c-format, boost-format
 msgid "your Orca Cloud profile (user ID: \"%s\")"
-msgstr "orca Cloud profiliniz (Kullanıcı ID: \"%s\")"
+msgstr "orca Orca Cloud profiliniz (Kullanıcı ID: \"%s\")"
 
 # AI Translated
 msgid "your default profile"
@@ -2795,7 +2795,7 @@ msgid ""
 "This will copy your presets so they are available under your new account."
 msgstr ""
 "%s içinde mevcut kullanıcı ön ayarları bulundu.\n"
-"Bunları Cloud profilinize taşımak istiyor musunuz?\n"
+"Bunları Orca Cloud profilinize taşımak istiyor musunuz?\n"
 "Bu işlem, yeni hesabınız altında kullanılabilmeleri için ön ayarlarınızı kopyalar."
 
 # AI Translated
@@ -4903,9 +4903,6 @@ msgstr "APslicer Dilimleyici şu lisansa sahiptir: "
 msgid "GNU Affero General Public License, version 3"
 msgstr "GNU Affero Genel Kamu Lisansı, sürüm 3"
 
-msgid "Orca Slicer is based on PrusaSlicer and BambuStudio"
-msgstr "APslicer, PrusaSlicer ve BambuStudio’yu temel alır"
-
 msgid "Libraries"
 msgstr "Kütüphaneler"
 
@@ -4933,19 +4930,11 @@ msgstr "Açık kaynaklı dilimleme, iş birliği ve emeğe saygı geleneği üze
 
 # AI Translated
 msgid "OrcaSlicer began in that same spirit, drawing from PrusaSlicer, BambuStudio, SuperSlicer, and CuraSlicer. But it has since grown far beyond its origins — introducing advanced calibration tools, precise wall and seam control and hundreds of other features."
-msgstr "APslicer da aynı ruhla, PrusaSlicer, BambuStudio, SuperSlicer ve CuraSlicer'dan yararlanarak yola çıktı. Ancak o zamandan bu yana kökenlerinin çok ötesine geçti — gelişmiş kalibrasyon araçları, hassas duvar ve dikiş denetimi ve yüzlerce başka özellik sundu."
-
-# AI Translated
-msgid "Today, OrcaSlicer is the most widely used and actively developed open-source slicer in the 3D printing community. Many of its innovations have been adopted by other slicers, making it a driving force for the entire industry."
-msgstr "Bugün APslicer, 3D baskı topluluğunda en yaygın kullanılan ve en etkin geliştirilen açık kaynaklı dilimleyicidir. Yeniliklerinin birçoğu diğer dilimleyiciler tarafından da benimsendi ve bu da onu tüm sektör için itici bir güç haline getirdi."
+msgstr "OrcaSlicer da aynı ruhla, PrusaSlicer, BambuStudio, SuperSlicer ve CuraSlicer'dan yararlanarak yola çıktı. Ancak o zamandan bu yana kökenlerinin çok ötesine geçti — gelişmiş kalibrasyon araçları, hassas duvar ve dikiş denetimi ve yüzlerce başka özellik sundu."
 
 # AI Translated
 msgid "Follow APslicer and its creator AntPlayer:"
 msgstr "APslicer'ı ve yaratıcısı AntPlayer'ı takip edin:"
-
-# AI Translated
-msgid "Copyright(C) 2026 OrcaSlicer Pte Ltd All Rights Reserved"
-msgstr "Telif Hakkı (C) 2026 APslicer Pte Ltd. Tüm hakları saklıdır."
 
 # AI Translated
 msgid "Script plugin skipped."
@@ -6386,12 +6375,12 @@ msgstr "Yatak modelini içe aktarmak için bir STL dosyası seçin:"
 # AI Translated
 # Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "No installed printer asset pack has a bed model (.stl). Subscribe to a Resource printer assets plugin on Orca Cloud first."
-msgstr "Yüklü hiçbir yazıcı varlık paketinde yatak modeli (.stl) yok. Önce Cloud'da bir kaynak yazıcı varlıkları eklentisine abone olun."
+msgstr "Yüklü hiçbir yazıcı varlık paketinde yatak modeli (.stl) yok. Önce Orca Cloud'da bir kaynak yazıcı varlıkları eklentisine abone olun."
 
 # AI Translated
 # Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "No installed printer asset pack has a bed texture (.png or .svg). Subscribe to a Resource printer assets plugin on Orca Cloud first."
-msgstr "Yüklü hiçbir yazıcı varlık paketinde yatak dokusu (.png veya .svg) yok. Önce Cloud'da bir kaynak yazıcı varlıkları eklentisine abone olun."
+msgstr "Yüklü hiçbir yazıcı varlık paketinde yatak dokusu (.png veya .svg) yok. Önce Orca Cloud'da bir kaynak yazıcı varlıkları eklentisine abone olun."
 
 # AI Translated
 msgid "From asset pack"
@@ -8976,7 +8965,7 @@ msgstr "Ön ayarları eşitle"
 
 # AI Translated
 msgid "Pull and apply the latest presets from OrcaCloud"
-msgstr "En son ön ayarları Cloud'dan çekip uygula"
+msgstr "En son ön ayarları Orca Cloud'dan çekip uygula"
 
 # AI Translated
 msgid "You must be logged in to sync presets from cloud."
@@ -9165,7 +9154,7 @@ msgid ""
 "2. The Filament presets\n"
 "3. The Printer presets"
 msgstr ""
-"Kişisel verilerinizi Cloud'dan eşitlemek istiyor musunuz?\n"
+"Kişisel verilerinizi Orca Cloud'dan eşitlemek istiyor musunuz?\n"
 "Aşağıdaki bilgileri içerir:\n"
 "1. İşlem ön ayarları\n"
 "2. Filament ön ayarları\n"
@@ -10559,7 +10548,7 @@ msgstr "Lütfen yazıcının bağlı olup olmadığını onaylayın."
 
 # AI Translated
 msgid "Sign in to OrcaCloud to view the camera."
-msgstr "Kamerayı görüntülemek için Cloud'da oturum açın."
+msgstr "Kamerayı görüntülemek için Orca Cloud'da oturum açın."
 
 msgid "Initializing..."
 msgstr "Başlatılıyor..."
@@ -11477,7 +11466,7 @@ msgstr "Detaylar"
 
 # AI Translated
 msgid "Updates are available for your OrcaCloud plugins."
-msgstr "Cloud eklentileriniz için güncellemeler mevcut."
+msgstr "Orca Cloud eklentileriniz için güncellemeler mevcut."
 
 msgid "New printer config available."
 msgstr "Yeni yazıcı yapılandırması mevcut."
@@ -13257,9 +13246,9 @@ msgid ""
 "\n"
 "Note: When Stealth Mode is enabled, your user profiles will not be backed up to Orca Cloud."
 msgstr ""
-"Bu, Cloud profil eşitlemesi dahil tüm bulut özelliklerini devre dışı bırakır. Tamamen çevrimdışı çalışmayı tercih eden kullanıcılar bu seçeneği etkinleştirebilir.\n"
+"Bu, Orca Cloud profil eşitlemesi dahil tüm bulut özelliklerini devre dışı bırakır. Tamamen çevrimdışı çalışmayı tercih eden kullanıcılar bu seçeneği etkinleştirebilir.\n"
 "\n"
-"Not: Gizli Mod etkinken kullanıcı profilleriniz Cloud'a yedeklenmez."
+"Not: Gizli Mod etkinken kullanıcı profilleriniz Orca Cloud'a yedeklenmez."
 
 # AI Translated
 msgid "Hide login side panel"
@@ -14535,7 +14524,7 @@ msgid "The 3MF file has no project settings that OrcaSlicer can import."
 msgstr "3MF dosyasında APslicer'ın içe aktarabileceği proje ayarı yok."
 
 msgid "This project was created with an OrcaSlicer 2.3.1-alpha and uses infill rotation template settings that may not work properly with your current infill pattern. This could result in weak support or print quality issues."
-msgstr "Bu proje APslicer 2.3.1-alpha ile oluşturulmuştur ve geçerli dolgu (infill) deseninizle doğru çalışmayabilecek dolgu döndürme şablon ayarlarını kullanmaktadır. Bu durum, zayıf destek veya baskı kalitesi sorunlarına yol açabilir."
+msgstr "Bu proje OrcaSlicer 2.3.1-alpha ile oluşturulmuştur ve geçerli dolgu (infill) deseninizle doğru çalışmayabilecek dolgu döndürme şablon ayarlarını kullanmaktadır. Bu durum, zayıf destek veya baskı kalitesi sorunlarına yol açabilir."
 
 msgid "Would you like OrcaSlicer to automatically fix this by clearing the rotation template settings?"
 msgstr "APslicer’ın, döndürme şablonu ayarlarını temizleyerek otomatik olarak düzeltmesini ister misiniz?"
@@ -15210,7 +15199,7 @@ msgstr "AMS Filament Bilgilerini Senkronize Etme"
 
 # AI Translated
 msgid "OrcaCloud plugins required by the current preset are not installed:"
-msgstr "Geçerli ön ayarın gerektirdiği Cloud eklentileri yüklü değil:"
+msgstr "Geçerli ön ayarın gerektirdiği Orca Cloud eklentileri yüklü değil:"
 
 # AI Translated
 msgid "Install Plugins"
@@ -15222,7 +15211,7 @@ msgstr "Geçerli ön ayarın gerektirdiği yerel eklentiler eksik:"
 
 # AI Translated
 msgid "Find on OrcaCloud"
-msgstr "Cloud'da bul"
+msgstr "Orca Cloud'da bul"
 
 # AI Translated
 msgid "Plugins required by the current preset are not activated:"
@@ -15689,7 +15678,7 @@ msgstr "Bambu Cloud'u etkinleştir"
 
 # AI Translated
 msgid "Allow logging into Bambu Cloud alongside Orca Cloud. When enabled, a Bambu login section appears on the homepage."
-msgstr "Cloud'un yanı sıra Bambu Cloud'a giriş yapılmasına izin verir. Etkinleştirildiğinde ana sayfada bir Bambu giriş bölümü görünür."
+msgstr "Orca Cloud'un yanı sıra Bambu Cloud'a giriş yapılmasına izin verir. Etkinleştirildiğinde ana sayfada bir Bambu giriş bölümü görünür."
 
 msgid "Sync settings"
 msgstr "Ayarları senkronize et"
@@ -18758,10 +18747,10 @@ msgid "Do you want to use the default filament?"
 msgstr "Varsayılan filamenti kullanmak ister misiniz ?"
 
 msgid "This disables all cloud features, including Orca Cloud profile syncing. Users who prefer to work entirely offline can enable this option."
-msgstr "Bu, Cloud profil eşitlemesi dahil tüm bulut özelliklerini devre dışı bırakır. Tamamen çevrimdışı çalışmayı tercih eden kullanıcılar bu seçeneği etkinleştirebilir."
+msgstr "Bu, Orca Cloud profil eşitlemesi dahil tüm bulut özelliklerini devre dışı bırakır. Tamamen çevrimdışı çalışmayı tercih eden kullanıcılar bu seçeneği etkinleştirebilir."
 
 msgid "Note: When Stealth Mode is enabled, your user profiles will not be backed up to Orca Cloud."
-msgstr "Not: Gizli Mod etkinken kullanıcı profilleriniz Cloud'a yedeklenmez."
+msgstr "Not: Gizli Mod etkinken kullanıcı profilleriniz Orca Cloud'a yedeklenmez."
 
 msgid "Enable Stealth Mode."
 msgstr "Gizli Modu etkinleştirin."
@@ -31462,7 +31451,7 @@ msgstr "ExportPresetBundle"
 
 # AI Translated
 msgid "Export to OrcaCloud"
-msgstr "Cloud'a dışa aktar"
+msgstr "Orca Cloud'a dışa aktar"
 
 # AI Translated
 msgid "Export to folder"
@@ -39515,7 +39504,7 @@ msgstr "Daha fazla doku kütüphanesi keşfedin"
 
 # AI Translated
 msgid "Opens OrcaCloud in the Home page to browse for plugins."
-msgstr "Eklentilere göz atmak için Cloud'u Ana sayfada açar."
+msgstr "Eklentilere göz atmak için Orca Cloud'u Ana sayfada açar."
 
 # AI Translated
 msgid "Import your own image as a height map. It is converted to the format the slicer bakes from and saved to your personal texture folder, kept separate from the textures shipped with OrcaSlicer."
@@ -41418,7 +41407,7 @@ msgstr "Yeteneklerini yapılandırmak için bu eklentiyi etkinleştirin"
 
 # AI Translated
 msgid "View on OrcaCloud <a>here</a>"
-msgstr "Cloud'da <a>buradan</a> görüntüleyin"
+msgstr "Orca Cloud'da <a>buradan</a> görüntüleyin"
 
 # AI Translated
 msgid "Activated"
@@ -41458,7 +41447,7 @@ msgstr "Durumunu ve ayrıntılarını görüntülemek için bir eklenti seçin."
 
 # AI Translated
 msgid "Orphaned: This plugin is no longer subscribed or available in OrcaCloud. The local copy remains installed and can still be used."
-msgstr "Sahipsiz: Bu eklentiye artık abone olunmuyor veya eklenti artık Cloud'da mevcut değil. Yerel kopya yüklü kalır ve kullanılmaya devam edilebilir."
+msgstr "Sahipsiz: Bu eklentiye artık abone olunmuyor veya eklenti artık Orca Cloud'da mevcut değil. Yerel kopya yüklü kalır ve kullanılmaya devam edilebilir."
 
 # AI Translated
 msgid "A newer plugin version is available."
@@ -43353,11 +43342,11 @@ msgstr "Eklentiler buluttan alınamadı. Ayrıntılar için günlüklere bakın.
 
 # AI Translated
 msgid "Sign in to OrcaCloud to install this plugin."
-msgstr "Bu eklentiyi yüklemek için Cloud'da oturum açın."
+msgstr "Bu eklentiyi yüklemek için Orca Cloud'da oturum açın."
 
 # AI Translated
 msgid "Subscribed cloud plugin was not returned by OrcaCloud."
-msgstr "Abone olunan bulut eklentisi Cloud tarafından döndürülmedi."
+msgstr "Abone olunan bulut eklentisi Orca Cloud tarafından döndürülmedi."
 
 # AI Translated
 msgid "Failed to install cloud plugin."
@@ -43382,7 +43371,7 @@ msgstr "Bu eklenti için güncelleme yok."
 # AI Translated
 # Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Sign in to OrcaCloud to update this plugin."
-msgstr "Bu eklentiyi güncellemek için Cloud'da oturum açın."
+msgstr "Bu eklentiyi güncellemek için Orca Cloud'da oturum açın."
 
 # AI Translated
 #, boost-format

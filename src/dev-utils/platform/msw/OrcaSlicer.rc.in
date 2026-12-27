@@ -12,7 +12,7 @@ PRODUCTVERSION @SLIC3R_VERSION@
    VALUE "ProductName", "@SLIC3R_APP_NAME@"
    VALUE "ProductVersion", "@SLIC3R_BUILD_ID@"
    VALUE "InternalName", "@SLIC3R_APP_NAME@"
-   VALUE "LegalCopyright", ""
+   VALUE "LegalCopyright", "@SLIC3R_APP_NAME@ (C) 2026 AntPlayer. Based on OrcaSlicer (C) OrcaSlicer Pte Ltd. GNU AGPL v3"
    VALUE "OriginalFilename", "APslicer.exe"
   }
  }

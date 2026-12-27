@@ -102,13 +102,15 @@ CopyrightsDialog::CopyrightsDialog()
 void CopyrightsDialog::fill_entries()
 {
     m_entries = {
+        { "OrcaSlicer", "", "https://github.com/OrcaSlicer/OrcaSlicer" },
+        { "Bambu Studio", "", "https://github.com/bambulab/BambuStudio" },
         { "Admesh",                                         "",      "https://admesh.readthedocs.io/" },
         { "Anti-Grain Geometry",                            "",      "http://antigrain.com" },
         { "ArcWelderLib",                                   "",      "https://plugins.octoprint.org/plugins/arc_welder" },
         { "Boost",                                          "",      "http://www.boost.org" },
         { "Cereal",                                         "",      "http://uscilab.github.io/cereal" },
         { "CGAL",                                           "",      "https://www.cgal.org" },
-        { "Clipper",                                        "",      "http://www.angusj.co" },
+        { "Clipper",                                        "",      "https://www.angusj.com" },
         { "libcurl",                                        "",      "https://curl.se/libcurl" },
         { "Draco",                                          "",      "https://google.github.io/draco/" },
         { "Eigen3",                                         "",      "http://eigen.tuxfamily.org" },
@@ -130,14 +132,42 @@ void CopyrightsDialog::fill_entries()
         { "Open Cascade",                                   "",      "https://www.opencascade.com" },
         { "OpenGL",                                         "",      "https://www.opengl.org" },
         { "PoEdit",                                         "",      "https://poedit.net" },
-        { "PrusaSlicer",                                    "",      "https://www.prusa3d.com" },
+        { "PrusaSlicer",                                    "",      "https://github.com/prusa3d/PrusaSlicer" },
         { "Real-Time DXT1/DXT5 C compression library",      "",      "https://github.com/Cyan4973/RygsDXTc" },
         { "SemVer",                                         "",      "https://semver.org" },
-        { "Shinyprofiler",                                  "",      "https://code.google.com/p/shinyprofiler" },
+        { "Shinyprofiler",                                  "",      "https://sourceforge.net/projects/shinyprofiler" },
         { "SuperSlicer",                                    "",      "https://github.com/supermerill/SuperSlicer" },
-        { "TBB",                                            "",      "https://www.intel.cn/content/www/cn/zh/developer/tools/oneapi/onetbb.html" },
+        { "TBB",                                            "",      "https://github.com/uxlfoundation/oneTBB" },
         { "wxWidgets",                                      "",      "https://www.wxwidgets.org" },
         { "zlib",                                           "",      "http://zlib.net" },
+        { "Ace", "", "https://github.com/ajaxorg/ace" },
+        { "AsyncMqtt", "", "https://github.com/redboltz/async_mqtt" },
+        { "Assimp", "", "https://github.com/assimp/assimp" },
+        { "Blosc", "", "https://github.com/Blosc/c-blosc" },
+        { "FFmpeg", "", "https://github.com/FFmpeg/FFmpeg" },
+        { "GMP", "", "https://gmplib.org" },
+        { "hidapi", "", "https://github.com/libusb/hidapi" },
+        { "jQuery", "", "https://jquery.com" },
+        { "libdatachannel", "", "https://github.com/paullouisageneau/libdatachannel" },
+        { "libjpeg-turbo", "", "https://github.com/libjpeg-turbo/libjpeg-turbo" },
+        { "libnoise", "", "https://github.com/SoftFever/Orca-deps-libnoise" },
+        { "libpng", "", "https://github.com/glennrp/libpng" },
+        { "mcut", "", "https://github.com/cutdigital/mcut" },
+        { "md4c", "", "https://github.com/mity/md4c" },
+        { "MPFR", "", "https://www.mpfr.org" },
+        { "NLopt", "", "https://github.com/stevengj/nlopt" },
+        { "OpenCV", "", "https://github.com/opencv/opencv" },
+        { "OpenEXR", "", "https://github.com/AcademySoftwareFoundation/openexr" },
+        { "OpenSSL", "", "https://www.openssl.org" },
+        { "OpenVDB", "", "https://github.com/AcademySoftwareFoundation/openvdb" },
+        { "pybind11", "", "https://github.com/pybind/pybind11" },
+        { "Python", "", "https://www.python.org" },
+        { "SolveSpace", "", "https://github.com/solvespace/solvespace" },
+        { "SpoolmanDB", "", "https://github.com/Donkie/SpoolmanDB" },
+        { "Swiper", "", "https://github.com/nolimits4web/swiper" },
+        { "three.js", "", "https://github.com/mrdoob/three.js" },
+        { "wxInspector", "", "https://github.com/Noisyfox/wxInspector" },
+        { "xterm.js", "", "https://github.com/xtermjs/xterm.js" },
 
     };
 }
@@ -159,7 +189,7 @@ wxString CopyrightsDialog::get_html_text()
                 "<font size=\"5\">%s</font><br/>"
                 "<font size=\"5\">%s</font>"
                 "<a href=\"%s\">%s.</a><br/>"
-                "<font size=\"5\">%s.</font><br/>"
+                "<font size=\"5\">%s</font><br/>"
                 "<br /><br />"
                 "<font size=\"5\">%s</font><br/>"
                 "<font size=\"5\">%s:</font><br/>"
@@ -169,7 +199,7 @@ wxString CopyrightsDialog::get_html_text()
         _L("License"),
         _L("Orca Slicer is licensed under "),
         "https://www.gnu.org/licenses/agpl-3.0.html",_L("GNU Affero General Public License, version 3"),
-        _L("Orca Slicer is based on PrusaSlicer and BambuStudio"),
+        format_wxstr(_L("Based on %1%, itself based on Bambu Studio, PrusaSlicer and Slic3r by Alessandro Ranellucci and the RepRap community."), "OrcaSlicer"),
         _L("Libraries"),
         _L("This software uses open source components whose copyright and other proprietary rights belong to their respective owners"));
 
@@ -291,7 +321,6 @@ AboutDialog::AboutDialog()
     text_list.push_back(format_wxstr(_L("APslicer is based on %1%, a free and open-source slicer. Thanks to its authors and contributors."), "OrcaSlicer"));
     text_list.push_back(_L("Open-source slicing stands on a tradition of collaboration and attribution. Slic3r, created by Alessandro Ranellucci and the RepRap community, laid the foundation. PrusaSlicer by Prusa Research built on that work, Bambu Studio forked from PrusaSlicer, and SuperSlicer extended it with community-driven enhancements. Each project carried the work of its predecessors forward, crediting those who came before."));
     text_list.push_back(wxGetTranslation(wxString::FromUTF8(L("OrcaSlicer began in that same spirit, drawing from PrusaSlicer, BambuStudio, SuperSlicer, and CuraSlicer. But it has since grown far beyond its origins — introducing advanced calibration tools, precise wall and seam control and hundreds of other features."))));
-    text_list.push_back(wxGetTranslation(wxString::FromUTF8(L("Today, OrcaSlicer is the most widely used and actively developed open-source slicer in the 3D printing community. Many of its innovations have been adopted by other slicers, making it a driving force for the entire industry."))));
 
     text_sizer->Add( 0, 0, 0, wxTOP, FromDIP(33));
     bool is_zh = wxGetApp().app_config->get("language") == "zh_CN";

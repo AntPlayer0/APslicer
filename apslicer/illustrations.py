@@ -37,7 +37,7 @@ def forme(nom, r):
     if s in ('i3', 'corexy', 'delta'): return s
     n = nom.lower()
     if re.search(r'delta|kossel|rostock|flsun (q|qq|sr|v400|t1|s1)|deltacomb|tinyboy delta|predator|anycubic predator|kossel', n): return 'delta'
-    if re.search(r'voron|ratrig|rat rig|vz ?bot|k1|k2|x1|p1|qidi|x-max|x-plus|x-cf|core ?xy|corexy|bambu|hypercube|blv|zav|raise3d|ultimaker|bcn3d|makerbot|flashforge|adventurer|dremel|zortrax|up |tiertime|sermoon|enclosed|box', n): return 'corexy'
+    if re.search(r'voron|ratrig|rat rig|vz ?bot|\bk1|\bk2|\bx1|\bp1|qidi|x-max|x-plus|x-cf|core ?xy|corexy|bambu|hypercube|blv|zav|raise3d|ultimaker|bcn3d|makerbot|flashforge|adventurer|dremel|zortrax|up |tiertime|sermoon|enclosed|box', n): return 'corexy'
     return 'i3'
 
 def dims(r):

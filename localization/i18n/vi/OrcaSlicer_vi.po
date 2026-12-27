@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 22:02+0100\n"
+"POT-Creation-Date: 2026-12-27 09:28+0100\n"
 "PO-Revision-Date: 2025-10-02 17:43+0700\n"
 "Last-Translator: \n"
 "Language-Team: hainguyen.ts13@gmail.com\n"
@@ -2471,9 +2471,9 @@ msgid ""
 "\n"
 "If you did not use Bambu Cloud to sync profiles, this change does not affect you and you can safely ignore this message."
 msgstr ""
-"Kể từ phiên bản 2.4.0, APslicer đồng bộ hồ sơ người dùng thông qua Cloud thay vì Bambu Cloud.\n"
+"Kể từ phiên bản 2.4.0, OrcaSlicer đồng bộ hồ sơ người dùng thông qua Orca Cloud thay vì Bambu Cloud.\n"
 "\n"
-"Để di chuyển các hồ sơ hiện có của bạn, hãy đăng nhập vào Cloud và chúng sẽ được chuyển tự động. Để tìm hiểu thêm về cách APslicer lưu trữ và đồng bộ hồ sơ của bạn, hoặc để di chuyển các cài đặt sẵn theo cách thủ công, hãy xem wiki của chúng tôi.\n"
+"Để di chuyển các hồ sơ hiện có của bạn, hãy đăng nhập vào Orca Cloud và chúng sẽ được chuyển tự động. Để tìm hiểu thêm về cách OrcaSlicer lưu trữ và đồng bộ hồ sơ của bạn, hoặc để di chuyển các cài đặt sẵn theo cách thủ công, hãy xem wiki của chúng tôi.\n"
 "\n"
 "Nếu bạn không sử dụng Bambu Cloud để đồng bộ hồ sơ, thay đổi này không ảnh hưởng đến bạn và bạn có thể bỏ qua thông báo này."
 
@@ -2684,7 +2684,7 @@ msgid ""
 "This preset has a newer version in OrcaCloud.\n"
 "Pull downloads the cloud copy. Force push overwrites it with your local preset."
 msgstr ""
-"Cài đặt sẵn này có phiên bản mới hơn trên Cloud.\n"
+"Cài đặt sẵn này có phiên bản mới hơn trên Orca Cloud.\n"
 "Kéo về sẽ tải bản trên cloud. Đẩy ép buộc sẽ ghi đè bản đó bằng cài đặt sẵn cục bộ của bạn."
 
 # AI Translated
@@ -2692,7 +2692,7 @@ msgid ""
 "A preset with this name already exists in OrcaCloud.\n"
 "Pull downloads the cloud copy. Force push overwrites it with your local preset."
 msgstr ""
-"Đã có một cài đặt sẵn trùng tên trên Cloud.\n"
+"Đã có một cài đặt sẵn trùng tên trên Orca Cloud.\n"
 "Kéo về sẽ tải bản trên cloud. Đẩy ép buộc sẽ ghi đè bản đó bằng cài đặt sẵn cục bộ của bạn."
 
 # AI Translated
@@ -2807,7 +2807,7 @@ msgid ""
 "\n"
 "Add those printers back to your presets now? Your presets are backed up first. You can also do this later from Help > Migrate Filament Presets."
 msgstr ""
-"APslicer 2.5.0 đã tái cấu trúc nhiều cài đặt sẵn filament hệ thống để sửa các hồ sơ không chính xác và chuẩn bị cho các tính năng trong tương lai. Do đó, các cài đặt sẵn bên dưới không còn hiển thị trên một số máy in mà chúng được tạo ra. Rất tiếc vì sự bất tiện này; đây là bản sửa lỗi một lần duy nhất.\n"
+"OrcaSlicer 2.5.0 đã tái cấu trúc nhiều cài đặt sẵn filament hệ thống để sửa các hồ sơ không chính xác và chuẩn bị cho các tính năng trong tương lai. Do đó, các cài đặt sẵn bên dưới không còn hiển thị trên một số máy in mà chúng được tạo ra. Rất tiếc vì sự bất tiện này; đây là bản sửa lỗi một lần duy nhất.\n"
 "\n"
 "Thêm lại các máy in đó vào cài đặt sẵn của bạn ngay bây giờ? Cài đặt sẵn của bạn sẽ được sao lưu trước. Bạn cũng có thể thực hiện việc này sau từ Trợ giúp > Di chuyển cài đặt sẵn filament."
 
@@ -2857,7 +2857,7 @@ msgstr "Không thể di chuyển các cài đặt sẵn này:"
 # AI Translated
 #, c-format, boost-format
 msgid "your Orca Cloud profile (user ID: \"%s\")"
-msgstr "hồ sơ Cloud của bạn (ID người dùng: \"%s\")"
+msgstr "hồ sơ Orca Cloud của bạn (ID người dùng: \"%s\")"
 
 # AI Translated
 msgid "your default profile"
@@ -2876,7 +2876,7 @@ msgid ""
 "This will copy your presets so they are available under your new account."
 msgstr ""
 "Đã tìm thấy cài đặt sẵn người dùng trong %s.\n"
-"Bạn có muốn di chuyển chúng sang hồ sơ Cloud của mình không?\n"
+"Bạn có muốn di chuyển chúng sang hồ sơ Orca Cloud của mình không?\n"
 "Thao tác này sẽ sao chép các cài đặt sẵn của bạn để chúng khả dụng dưới tài khoản mới."
 
 # AI Translated
@@ -5068,9 +5068,6 @@ msgstr "APslicer được cấp phép theo "
 msgid "GNU Affero General Public License, version 3"
 msgstr "GNU Affero General Public License, phiên bản 3"
 
-msgid "Orca Slicer is based on PrusaSlicer and BambuStudio"
-msgstr "APslicer dựa trên PrusaSlicer và BambuStudio"
-
 msgid "Libraries"
 msgstr "Thư viện"
 
@@ -5098,19 +5095,11 @@ msgstr "Phần mềm slice mã nguồn mở dựa trên truyền thống hợp t
 
 # AI Translated
 msgid "OrcaSlicer began in that same spirit, drawing from PrusaSlicer, BambuStudio, SuperSlicer, and CuraSlicer. But it has since grown far beyond its origins — introducing advanced calibration tools, precise wall and seam control and hundreds of other features."
-msgstr "APslicer khởi đầu với cùng tinh thần đó, kế thừa từ PrusaSlicer, BambuStudio, SuperSlicer và CuraSlicer. Nhưng kể từ đó nó đã vươn xa hơn nhiều so với nguồn gốc của mình — mang đến các công cụ hiệu chỉnh nâng cao, khả năng kiểm soát wall và đường nối chính xác cùng hàng trăm tính năng khác."
-
-# AI Translated
-msgid "Today, OrcaSlicer is the most widely used and actively developed open-source slicer in the 3D printing community. Many of its innovations have been adopted by other slicers, making it a driving force for the entire industry."
-msgstr "Ngày nay, APslicer là phần mềm slice mã nguồn mở được sử dụng rộng rãi nhất và phát triển tích cực nhất trong cộng đồng in 3D. Nhiều đổi mới của nó đã được các phần mềm slice khác áp dụng, khiến nó trở thành động lực thúc đẩy cả ngành."
+msgstr "OrcaSlicer khởi đầu với cùng tinh thần đó, kế thừa từ PrusaSlicer, BambuStudio, SuperSlicer và CuraSlicer. Nhưng kể từ đó nó đã vươn xa hơn nhiều so với nguồn gốc của mình — mang đến các công cụ hiệu chỉnh nâng cao, khả năng kiểm soát wall và đường nối chính xác cùng hàng trăm tính năng khác."
 
 # AI Translated
 msgid "Follow APslicer and its creator AntPlayer:"
 msgstr "Theo dõi APslicer và tác giả AntPlayer:"
-
-# AI Translated
-msgid "Copyright(C) 2026 OrcaSlicer Pte Ltd All Rights Reserved"
-msgstr "Bản quyền (C) 2026 APslicer Pte Ltd. Bảo lưu mọi quyền."
 
 # AI Translated
 msgid "Script plugin skipped."
@@ -6570,12 +6559,12 @@ msgstr "Chọn file STL để nhập model bàn in từ:"
 # AI Translated
 # Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "No installed printer asset pack has a bed model (.stl). Subscribe to a Resource printer assets plugin on Orca Cloud first."
-msgstr "Không có gói tài nguyên máy in nào đã cài có mô hình bàn in (.stl). Hãy đăng ký một plugin tài nguyên máy in trên Cloud trước."
+msgstr "Không có gói tài nguyên máy in nào đã cài có mô hình bàn in (.stl). Hãy đăng ký một plugin tài nguyên máy in trên Orca Cloud trước."
 
 # AI Translated
 # Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "No installed printer asset pack has a bed texture (.png or .svg). Subscribe to a Resource printer assets plugin on Orca Cloud first."
-msgstr "Không có gói tài nguyên máy in nào đã cài có kết cấu bàn in (.png hoặc .svg). Hãy đăng ký một plugin tài nguyên máy in trên Cloud trước."
+msgstr "Không có gói tài nguyên máy in nào đã cài có kết cấu bàn in (.png hoặc .svg). Hãy đăng ký một plugin tài nguyên máy in trên Orca Cloud trước."
 
 # AI Translated
 msgid "From asset pack"
@@ -9411,7 +9400,7 @@ msgstr "Đồng bộ cài đặt sẵn"
 
 # AI Translated
 msgid "Pull and apply the latest presets from OrcaCloud"
-msgstr "Kéo về và áp dụng các cài đặt sẵn mới nhất từ Cloud"
+msgstr "Kéo về và áp dụng các cài đặt sẵn mới nhất từ Orca Cloud"
 
 # AI Translated
 msgid "You must be logged in to sync presets from cloud."
@@ -9599,7 +9588,7 @@ msgid ""
 "2. The Filament presets\n"
 "3. The Printer presets"
 msgstr ""
-"Bạn có muốn đồng bộ dữ liệu cá nhân từ Cloud không?\n"
+"Bạn có muốn đồng bộ dữ liệu cá nhân từ Orca Cloud không?\n"
 "Dữ liệu bao gồm các thông tin sau:\n"
 "1. Cài đặt sẵn Process\n"
 "2. Cài đặt sẵn Filament\n"
@@ -10994,7 +10983,7 @@ msgstr "Vui lòng xác nhận xem máy in đã kết nối chưa."
 
 # AI Translated
 msgid "Sign in to OrcaCloud to view the camera."
-msgstr "Đăng nhập Cloud để xem camera."
+msgstr "Đăng nhập Orca Cloud để xem camera."
 
 msgid "Initializing..."
 msgstr "Đang khởi tạo..."
@@ -11956,7 +11945,7 @@ msgstr "Chi tiết"
 
 # AI Translated
 msgid "Updates are available for your OrcaCloud plugins."
-msgstr "Đã có bản cập nhật cho các plugin Cloud của bạn."
+msgstr "Đã có bản cập nhật cho các plugin Orca Cloud của bạn."
 
 msgid "New printer config available."
 msgstr "Có cấu hình máy in mới."
@@ -13767,9 +13756,9 @@ msgid ""
 "\n"
 "Note: When Stealth Mode is enabled, your user profiles will not be backed up to Orca Cloud."
 msgstr ""
-"Tùy chọn này tắt toàn bộ tính năng cloud, bao gồm cả đồng bộ hồ sơ Cloud. Người dùng muốn làm việc hoàn toàn ngoại tuyến có thể bật tùy chọn này.\n"
+"Tùy chọn này tắt toàn bộ tính năng cloud, bao gồm cả đồng bộ hồ sơ Orca Cloud. Người dùng muốn làm việc hoàn toàn ngoại tuyến có thể bật tùy chọn này.\n"
 "\n"
-"Lưu ý: Khi Chế độ ẩn danh được bật, hồ sơ người dùng của bạn sẽ không được sao lưu lên Cloud."
+"Lưu ý: Khi Chế độ ẩn danh được bật, hồ sơ người dùng của bạn sẽ không được sao lưu lên Orca Cloud."
 
 # AI Translated
 msgid "Hide login side panel"
@@ -15097,7 +15086,7 @@ msgid "The 3MF file has no project settings that OrcaSlicer can import."
 msgstr "File 3MF không có cài đặt dự án nào mà APslicer có thể nhập."
 
 msgid "This project was created with an OrcaSlicer 2.3.1-alpha and uses infill rotation template settings that may not work properly with your current infill pattern. This could result in weak support or print quality issues."
-msgstr "Dự án này được tạo với APslicer 2.3.1-alpha và sử dụng cài đặt mẫu xoay infill có thể không hoạt động đúng với mẫu infill hiện tại của bạn. Điều này có thể dẫn đến support yếu hoặc vấn đề chất lượng in."
+msgstr "Dự án này được tạo với OrcaSlicer 2.3.1-alpha và sử dụng cài đặt mẫu xoay infill có thể không hoạt động đúng với mẫu infill hiện tại của bạn. Điều này có thể dẫn đến support yếu hoặc vấn đề chất lượng in."
 
 msgid "Would you like OrcaSlicer to automatically fix this by clearing the rotation template settings?"
 msgstr "Bạn có muốn APslicer tự động sửa lỗi này bằng cách xóa cài đặt mẫu xoay không?"
@@ -15794,7 +15783,7 @@ msgstr "Đồng bộ thông tin filament trong AMS"
 
 # AI Translated
 msgid "OrcaCloud plugins required by the current preset are not installed:"
-msgstr "Các plugin Cloud mà cài đặt sẵn hiện tại yêu cầu chưa được cài đặt:"
+msgstr "Các plugin Orca Cloud mà cài đặt sẵn hiện tại yêu cầu chưa được cài đặt:"
 
 # AI Translated
 msgid "Install Plugins"
@@ -15806,7 +15795,7 @@ msgstr "Thiếu các plugin cục bộ mà cài đặt sẵn hiện tại yêu c
 
 # AI Translated
 msgid "Find on OrcaCloud"
-msgstr "Tìm trên Cloud"
+msgstr "Tìm trên Orca Cloud"
 
 # AI Translated
 msgid "Plugins required by the current preset are not activated:"
@@ -16301,7 +16290,7 @@ msgstr "Bật Bambu Cloud"
 
 # AI Translated
 msgid "Allow logging into Bambu Cloud alongside Orca Cloud. When enabled, a Bambu login section appears on the homepage."
-msgstr "Cho phép đăng nhập Bambu Cloud song song với Cloud. Khi bật, một mục đăng nhập Bambu sẽ xuất hiện trên trang chủ."
+msgstr "Cho phép đăng nhập Bambu Cloud song song với Orca Cloud. Khi bật, một mục đăng nhập Bambu sẽ xuất hiện trên trang chủ."
 
 msgid "Sync settings"
 msgstr "Cài đặt đồng bộ"
@@ -19530,10 +19519,10 @@ msgid "Do you want to use the default filament?"
 msgstr "Bạn có muốn dùng filament mặc định không?"
 
 msgid "This disables all cloud features, including Orca Cloud profile syncing. Users who prefer to work entirely offline can enable this option."
-msgstr "Tùy chọn này tắt toàn bộ tính năng cloud, bao gồm cả đồng bộ hồ sơ Cloud. Người dùng muốn làm việc hoàn toàn ngoại tuyến có thể bật tùy chọn này."
+msgstr "Tùy chọn này tắt toàn bộ tính năng cloud, bao gồm cả đồng bộ hồ sơ Orca Cloud. Người dùng muốn làm việc hoàn toàn ngoại tuyến có thể bật tùy chọn này."
 
 msgid "Note: When Stealth Mode is enabled, your user profiles will not be backed up to Orca Cloud."
-msgstr "Lưu ý: Khi Chế độ ẩn danh được bật, hồ sơ người dùng của bạn sẽ không được sao lưu lên Cloud."
+msgstr "Lưu ý: Khi Chế độ ẩn danh được bật, hồ sơ người dùng của bạn sẽ không được sao lưu lên Orca Cloud."
 
 # AI Translated
 msgid "Enable Stealth Mode."
@@ -32402,7 +32391,7 @@ msgstr "ExportPresetBundle"
 
 # AI Translated
 msgid "Export to OrcaCloud"
-msgstr "Xuất lên Cloud"
+msgstr "Xuất lên Orca Cloud"
 
 # AI Translated
 msgid "Export to folder"
@@ -40411,7 +40400,7 @@ msgstr "Khám phá thêm thư viện kết cấu"
 
 # AI Translated
 msgid "Opens OrcaCloud in the Home page to browse for plugins."
-msgstr "Mở Cloud trong trang chủ để duyệt plugin."
+msgstr "Mở Orca Cloud trong trang chủ để duyệt plugin."
 
 # AI Translated
 msgid "Import your own image as a height map. It is converted to the format the slicer bakes from and saved to your personal texture folder, kept separate from the textures shipped with OrcaSlicer."
@@ -42300,7 +42289,7 @@ msgstr "Kích hoạt plugin này để cấu hình các khả năng của nó"
 
 # AI Translated
 msgid "View on OrcaCloud <a>here</a>"
-msgstr "Xem trên Cloud <a>tại đây</a>"
+msgstr "Xem trên Orca Cloud <a>tại đây</a>"
 
 # AI Translated
 msgid "Activated"
@@ -42340,7 +42329,7 @@ msgstr "Chọn một plugin để xem trạng thái và chi tiết của nó."
 
 # AI Translated
 msgid "Orphaned: This plugin is no longer subscribed or available in OrcaCloud. The local copy remains installed and can still be used."
-msgstr "Mồ côi: Plugin này không còn được đăng ký hoặc không còn khả dụng trên Cloud. Bản cục bộ vẫn được cài đặt và vẫn có thể sử dụng."
+msgstr "Mồ côi: Plugin này không còn được đăng ký hoặc không còn khả dụng trên Orca Cloud. Bản cục bộ vẫn được cài đặt và vẫn có thể sử dụng."
 
 # AI Translated
 msgid "A newer plugin version is available."
@@ -44184,11 +44173,11 @@ msgstr "Không lấy được plugin từ đám mây. Xem nhật ký để biế
 
 # AI Translated
 msgid "Sign in to OrcaCloud to install this plugin."
-msgstr "Đăng nhập Cloud để cài đặt plugin này."
+msgstr "Đăng nhập Orca Cloud để cài đặt plugin này."
 
 # AI Translated
 msgid "Subscribed cloud plugin was not returned by OrcaCloud."
-msgstr "Cloud không trả về plugin đám mây đã đăng ký."
+msgstr "Orca Cloud không trả về plugin đám mây đã đăng ký."
 
 # AI Translated
 msgid "Failed to install cloud plugin."
@@ -44213,7 +44202,7 @@ msgstr "Không có bản cập nhật nào cho plugin này."
 # AI Translated
 # Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Sign in to OrcaCloud to update this plugin."
-msgstr "Đăng nhập Cloud để cập nhật plugin này."
+msgstr "Đăng nhập Orca Cloud để cập nhật plugin này."
 
 # AI Translated
 #, boost-format

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 22:02+0100\n"
+"POT-Creation-Date: 2026-12-27 09:28+0100\n"
 "PO-Revision-Date: 2025-06-02 17:12+0900\n"
 "Last-Translator: crwusiz <crwusiz@gmail.com>\n"
 "Language-Team: \n"
@@ -2394,9 +2394,9 @@ msgid ""
 "\n"
 "If you did not use Bambu Cloud to sync profiles, this change does not affect you and you can safely ignore this message."
 msgstr ""
-"버전 2.4.0부터 APslicer는 사용자 프로파일을 Bambu Cloud 대신 APslicer Cloud를 통해 동기화합니다.\n"
+"버전 2.4.0부터 OrcaSlicer는 사용자 프로파일을 Bambu Cloud 대신 OrcaSlicer Orca Cloud를 통해 동기화합니다.\n"
 "\n"
-"기존 프로파일을 이전하려면 APslicer Cloud에 로그인하세요. 자동으로 전송됩니다. APslicer가 프로파일을 저장하고 동기화하는 방식에 대해 자세히 알아보거나 사전 설정을 수동으로 이전하려면 위키를 참조하세요.\n"
+"기존 프로파일을 이전하려면 OrcaSlicer Orca Cloud에 로그인하세요. 자동으로 전송됩니다. OrcaSlicer가 프로파일을 저장하고 동기화하는 방식에 대해 자세히 알아보거나 사전 설정을 수동으로 이전하려면 위키를 참조하세요.\n"
 "\n"
 "프로파일 동기화에 Bambu Cloud를 사용하지 않았다면 이 변경 사항은 영향을 주지 않으므로 이 메시지를 무시해도 됩니다."
 
@@ -2605,7 +2605,7 @@ msgid ""
 "This preset has a newer version in OrcaCloud.\n"
 "Pull downloads the cloud copy. Force push overwrites it with your local preset."
 msgstr ""
-"이 사전 설정은 Cloud에 더 최신 버전이 있습니다.\n"
+"이 사전 설정은 Orca Cloud에 더 최신 버전이 있습니다.\n"
 "가져오기는 클라우드 사본을 다운로드합니다. 강제 푸시는 로컬 사전 설정으로 클라우드 사본을 덮어씁니다."
 
 # AI Translated
@@ -2613,7 +2613,7 @@ msgid ""
 "A preset with this name already exists in OrcaCloud.\n"
 "Pull downloads the cloud copy. Force push overwrites it with your local preset."
 msgstr ""
-"같은 이름의 사전 설정이 이미 Cloud에 있습니다.\n"
+"같은 이름의 사전 설정이 이미 Orca Cloud에 있습니다.\n"
 "가져오기는 클라우드 사본을 다운로드합니다. 강제 푸시는 로컬 사전 설정으로 클라우드 사본을 덮어씁니다."
 
 # AI Translated
@@ -2721,7 +2721,7 @@ msgid ""
 "\n"
 "Add those printers back to your presets now? Your presets are backed up first. You can also do this later from Help > Migrate Filament Presets."
 msgstr ""
-"APslicer 2.5.0에서는 잘못된 프로파일을 바로잡고 향후 기능에 대비하기 위해 많은 시스템 필라멘트 사전 설정의 구조를 개편했습니다. 그 결과 아래 사전 설정이 원래 대상이었던 일부 프린터에 더 이상 표시되지 않습니다. 불편을 드려 죄송합니다. 이는 한 번만 적용되는 수정입니다.\n"
+"OrcaSlicer 2.5.0에서는 잘못된 프로파일을 바로잡고 향후 기능에 대비하기 위해 많은 시스템 필라멘트 사전 설정의 구조를 개편했습니다. 그 결과 아래 사전 설정이 원래 대상이었던 일부 프린터에 더 이상 표시되지 않습니다. 불편을 드려 죄송합니다. 이는 한 번만 적용되는 수정입니다.\n"
 "\n"
 "지금 해당 프린터를 사전 설정에 다시 추가하시겠습니까? 사전 설정은 먼저 백업됩니다. 나중에 도움말 > 필라멘트 사전 설정 이전 메뉴에서도 할 수 있습니다."
 
@@ -2770,7 +2770,7 @@ msgstr "다음 사전 설정을 이전하지 못했습니다:"
 # AI Translated
 #, c-format, boost-format
 msgid "your Orca Cloud profile (user ID: \"%s\")"
-msgstr "Cloud 프로필(사용자 ID: \"%s\")"
+msgstr "Orca Cloud 프로필(사용자 ID: \"%s\")"
 
 # AI Translated
 msgid "your default profile"
@@ -2789,7 +2789,7 @@ msgid ""
 "This will copy your presets so they are available under your new account."
 msgstr ""
 "%s에서 기존 사용자 사전 설정을 찾았습니다.\n"
-"Cloud 프로필로 이전하시겠습니까?\n"
+"Orca Cloud 프로필로 이전하시겠습니까?\n"
 "사전 설정이 복사되어 새 계정에서도 사용할 수 있게 됩니다."
 
 # AI Translated
@@ -4895,9 +4895,6 @@ msgstr "APslicer의 라이선스는 다음과 같습니다 "
 msgid "GNU Affero General Public License, version 3"
 msgstr "GNU Affero 일반 공용 라이선스, 버전 3"
 
-msgid "Orca Slicer is based on PrusaSlicer and BambuStudio"
-msgstr "APslicer는 PrusaSlicer와 BambuStudio를 기반으로 합니다"
-
 msgid "Libraries"
 msgstr "라이브러리"
 
@@ -4925,19 +4922,11 @@ msgstr "오픈 소스 슬라이싱은 협업과 출처 표기의 전통 위에 �
 
 # AI Translated
 msgid "OrcaSlicer began in that same spirit, drawing from PrusaSlicer, BambuStudio, SuperSlicer, and CuraSlicer. But it has since grown far beyond its origins — introducing advanced calibration tools, precise wall and seam control and hundreds of other features."
-msgstr "APslicer도 같은 정신으로 시작하여 PrusaSlicer, BambuStudio, SuperSlicer, CuraSlicer에서 많은 것을 받아들였습니다. 그러나 이후 고급 교정 도구, 정밀한 벽 및 재봉선 제어를 비롯한 수백 가지 기능을 도입하며 그 출발점을 훨씬 뛰어넘어 성장했습니다."
-
-# AI Translated
-msgid "Today, OrcaSlicer is the most widely used and actively developed open-source slicer in the 3D printing community. Many of its innovations have been adopted by other slicers, making it a driving force for the entire industry."
-msgstr "오늘날 APslicer는 3D 프린팅 커뮤니티에서 가장 널리 사용되고 가장 활발하게 개발되는 오픈 소스 슬라이서입니다. 그 혁신 가운데 다수가 다른 슬라이서에도 채택되어 업계 전체를 이끄는 원동력이 되고 있습니다."
+msgstr "OrcaSlicer도 같은 정신으로 시작하여 PrusaSlicer, BambuStudio, SuperSlicer, CuraSlicer에서 많은 것을 받아들였습니다. 그러나 이후 고급 교정 도구, 정밀한 벽 및 재봉선 제어를 비롯한 수백 가지 기능을 도입하며 그 출발점을 훨씬 뛰어넘어 성장했습니다."
 
 # AI Translated
 msgid "Follow APslicer and its creator AntPlayer:"
 msgstr "APslicer와 제작자 AntPlayer를 팔로우하세요:"
-
-# AI Translated
-msgid "Copyright(C) 2026 OrcaSlicer Pte Ltd All Rights Reserved"
-msgstr "Copyright(C) 2026 APslicer Pte Ltd 모든 권리 보유"
 
 # AI Translated
 msgid "Script plugin skipped."
@@ -6384,12 +6373,12 @@ msgstr "베드 모델을 가져올 STL 파일 선택:"
 # AI Translated
 # Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "No installed printer asset pack has a bed model (.stl). Subscribe to a Resource printer assets plugin on Orca Cloud first."
-msgstr "설치된 프린터 에셋 팩 중 베드 모델(.stl)이 있는 것이 없습니다. 먼저 Cloud에서 리소스 프린터 에셋 플러그인을 구독하세요."
+msgstr "설치된 프린터 에셋 팩 중 베드 모델(.stl)이 있는 것이 없습니다. 먼저 Orca Cloud에서 리소스 프린터 에셋 플러그인을 구독하세요."
 
 # AI Translated
 # Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "No installed printer asset pack has a bed texture (.png or .svg). Subscribe to a Resource printer assets plugin on Orca Cloud first."
-msgstr "설치된 프린터 에셋 팩 중 베드 텍스처(.png 또는 .svg)가 있는 것이 없습니다. 먼저 Cloud에서 리소스 프린터 에셋 플러그인을 구독하세요."
+msgstr "설치된 프린터 에셋 팩 중 베드 텍스처(.png 또는 .svg)가 있는 것이 없습니다. 먼저 Orca Cloud에서 리소스 프린터 에셋 플러그인을 구독하세요."
 
 # AI Translated
 msgid "From asset pack"
@@ -9116,7 +9105,7 @@ msgstr "사전 설정 동기화"
 
 # AI Translated
 msgid "Pull and apply the latest presets from OrcaCloud"
-msgstr "Cloud에서 최신 사전 설정을 가져와 적용합니다"
+msgstr "Orca Cloud에서 최신 사전 설정을 가져와 적용합니다"
 
 # AI Translated
 msgid "You must be logged in to sync presets from cloud."
@@ -9303,7 +9292,7 @@ msgid ""
 "2. The Filament presets\n"
 "3. The Printer presets"
 msgstr ""
-"APslicer Cloud에서 개인 데이터를 동기화하시겠습니까?\n"
+"APslicer Orca Cloud에서 개인 데이터를 동기화하시겠습니까?\n"
 "다음 정보가 포함됩니다:\n"
 "1. 프로세스 사전 설정\n"
 "2. 필라멘트 사전 설정\n"
@@ -10696,7 +10685,7 @@ msgstr "프린터가 연결되어 있는지 확인하세요."
 
 # AI Translated
 msgid "Sign in to OrcaCloud to view the camera."
-msgstr "카메라를 보려면 Cloud에 로그인하십시오."
+msgstr "카메라를 보려면 Orca Cloud에 로그인하십시오."
 
 msgid "Initializing..."
 msgstr "초기화 중..."
@@ -11610,7 +11599,7 @@ msgstr "세부 사항"
 
 # AI Translated
 msgid "Updates are available for your OrcaCloud plugins."
-msgstr "Cloud 플러그인 업데이트가 있습니다."
+msgstr "Orca Cloud 플러그인 업데이트가 있습니다."
 
 msgid "New printer config available."
 msgstr "새로운 프린터 구성을 사용할 수 있습니다."
@@ -13418,9 +13407,9 @@ msgid ""
 "\n"
 "Note: When Stealth Mode is enabled, your user profiles will not be backed up to Orca Cloud."
 msgstr ""
-"이 옵션은 Cloud 프로필 동기화를 포함한 모든 클라우드 기능을 비활성화합니다. 완전히 오프라인으로 작업하려는 사용자는 이 옵션을 활성화할 수 있습니다.\n"
+"이 옵션은 Orca Cloud 프로필 동기화를 포함한 모든 클라우드 기능을 비활성화합니다. 완전히 오프라인으로 작업하려는 사용자는 이 옵션을 활성화할 수 있습니다.\n"
 "\n"
-"참고: 스텔스 모드를 활성화하면 사용자 프로필이 APslicer Cloud에 백업되지 않습니다."
+"참고: 스텔스 모드를 활성화하면 사용자 프로필이 APslicer Orca Cloud에 백업되지 않습니다."
 
 # AI Translated
 msgid "Hide login side panel"
@@ -14714,7 +14703,7 @@ msgstr "이 3MF 파일에는 APslicer에서 가져올 수 있는 프로젝트 �
 
 # AI Translated
 msgid "This project was created with an OrcaSlicer 2.3.1-alpha and uses infill rotation template settings that may not work properly with your current infill pattern. This could result in weak support or print quality issues."
-msgstr "이 프로젝트는 APslicer 2.3.1-alpha로 생성되었으며, 현재 채우기 패턴에서는 제대로 작동하지 않을 수 있는 채우기 회전 템플릿 설정을 사용합니다. 그 결과 지지력이 약해지거나 출력 품질 문제가 발생할 수 있습니다."
+msgstr "이 프로젝트는 OrcaSlicer 2.3.1-alpha로 생성되었으며, 현재 채우기 패턴에서는 제대로 작동하지 않을 수 있는 채우기 회전 템플릿 설정을 사용합니다. 그 결과 지지력이 약해지거나 출력 품질 문제가 발생할 수 있습니다."
 
 # AI Translated
 msgid "Would you like OrcaSlicer to automatically fix this by clearing the rotation template settings?"
@@ -15419,7 +15408,7 @@ msgstr "AMS 필라멘트 정보 동기화"
 
 # AI Translated
 msgid "OrcaCloud plugins required by the current preset are not installed:"
-msgstr "현재 사전 설정에 필요한 Cloud 플러그인이 설치되어 있지 않습니다:"
+msgstr "현재 사전 설정에 필요한 Orca Cloud 플러그인이 설치되어 있지 않습니다:"
 
 # AI Translated
 msgid "Install Plugins"
@@ -15431,7 +15420,7 @@ msgstr "현재 사전 설정에 필요한 로컬 플러그인이 없습니다:"
 
 # AI Translated
 msgid "Find on OrcaCloud"
-msgstr "Cloud에서 찾기"
+msgstr "Orca Cloud에서 찾기"
 
 # AI Translated
 msgid "Plugins required by the current preset are not activated:"
@@ -15914,7 +15903,7 @@ msgstr "Bambu Cloud 활성화"
 
 # AI Translated
 msgid "Allow logging into Bambu Cloud alongside Orca Cloud. When enabled, a Bambu login section appears on the homepage."
-msgstr "APslicer Cloud와 함께 Bambu Cloud에도 로그인할 수 있도록 허용합니다. 활성화하면 홈 화면에 Bambu 로그인 영역이 표시됩니다."
+msgstr "APslicer Orca Cloud와 함께 Bambu Cloud에도 로그인할 수 있도록 허용합니다. 활성화하면 홈 화면에 Bambu 로그인 영역이 표시됩니다."
 
 msgid "Sync settings"
 msgstr "동기화 설정"
@@ -19077,10 +19066,10 @@ msgid "Do you want to use the default filament?"
 msgstr "기본 필라멘트를 사용하시겠습니까?"
 
 msgid "This disables all cloud features, including Orca Cloud profile syncing. Users who prefer to work entirely offline can enable this option."
-msgstr "이 옵션은 Cloud 프로필 동기화를 포함한 모든 클라우드 기능을 비활성화합니다. 완전히 오프라인으로 작업하려는 사용자는 이 옵션을 활성화할 수 있습니다."
+msgstr "이 옵션은 Orca Cloud 프로필 동기화를 포함한 모든 클라우드 기능을 비활성화합니다. 완전히 오프라인으로 작업하려는 사용자는 이 옵션을 활성화할 수 있습니다."
 
 msgid "Note: When Stealth Mode is enabled, your user profiles will not be backed up to Orca Cloud."
-msgstr "참고: 스텔스 모드를 활성화하면 사용자 프로필이 APslicer Cloud에 백업되지 않습니다."
+msgstr "참고: 스텔스 모드를 활성화하면 사용자 프로필이 APslicer Orca Cloud에 백업되지 않습니다."
 
 # AI Translated
 msgid "Enable Stealth Mode."
@@ -31952,7 +31941,7 @@ msgstr "ExportPresetBundle"
 
 # AI Translated
 msgid "Export to OrcaCloud"
-msgstr "Cloud로 내보내기"
+msgstr "Orca Cloud로 내보내기"
 
 # AI Translated
 msgid "Export to folder"
@@ -39960,7 +39949,7 @@ msgstr "더 많은 텍스처 라이브러리 둘러보기"
 
 # AI Translated
 msgid "Opens OrcaCloud in the Home page to browse for plugins."
-msgstr "홈 페이지에서 Cloud를 열어 플러그인을 찾아봅니다."
+msgstr "홈 페이지에서 Orca Cloud를 열어 플러그인을 찾아봅니다."
 
 # AI Translated
 msgid "Import your own image as a height map. It is converted to the format the slicer bakes from and saved to your personal texture folder, kept separate from the textures shipped with OrcaSlicer."
@@ -41851,7 +41840,7 @@ msgstr "기능을 구성하려면 이 플러그인을 활성화하세요"
 
 # AI Translated
 msgid "View on OrcaCloud <a>here</a>"
-msgstr "<a>여기</a>를 클릭하여 Cloud에서 보기"
+msgstr "<a>여기</a>를 클릭하여 Orca Cloud에서 보기"
 
 # AI Translated
 msgid "Activated"
@@ -41891,7 +41880,7 @@ msgstr "상태와 세부 정보를 보려면 플러그인을 선택하세요."
 
 # AI Translated
 msgid "Orphaned: This plugin is no longer subscribed or available in OrcaCloud. The local copy remains installed and can still be used."
-msgstr "분리됨: 이 플러그인은 더 이상 구독되어 있지 않거나 Cloud에서 사용할 수 없습니다. 로컬 사본은 설치된 상태로 남아 있으며 계속 사용할 수 있습니다."
+msgstr "분리됨: 이 플러그인은 더 이상 구독되어 있지 않거나 Orca Cloud에서 사용할 수 없습니다. 로컬 사본은 설치된 상태로 남아 있으며 계속 사용할 수 있습니다."
 
 # AI Translated
 msgid "A newer plugin version is available."
@@ -43736,11 +43725,11 @@ msgstr "클라우드에서 플러그인을 가져오지 못했습니다. 자세�
 
 # AI Translated
 msgid "Sign in to OrcaCloud to install this plugin."
-msgstr "이 플러그인을 설치하려면 Cloud에 로그인하세요."
+msgstr "이 플러그인을 설치하려면 Orca Cloud에 로그인하세요."
 
 # AI Translated
 msgid "Subscribed cloud plugin was not returned by OrcaCloud."
-msgstr "구독한 클라우드 플러그인이 Cloud에서 반환되지 않았습니다."
+msgstr "구독한 클라우드 플러그인이 Orca Cloud에서 반환되지 않았습니다."
 
 # AI Translated
 msgid "Failed to install cloud plugin."
@@ -43765,7 +43754,7 @@ msgstr "이 플러그인에 사용할 수 있는 업데이트가 없습니다."
 # AI Translated
 # Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Sign in to OrcaCloud to update this plugin."
-msgstr "이 플러그인을 업데이트하려면 Cloud에 로그인하세요."
+msgstr "이 플러그인을 업데이트하려면 Orca Cloud에 로그인하세요."
 
 # AI Translated
 #, boost-format

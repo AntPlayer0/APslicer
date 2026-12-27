@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: orcaslicerua\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 22:02+0100\n"
+"POT-Creation-Date: 2026-12-27 09:28+0100\n"
 "PO-Revision-Date: 2026-07-17 16:25+0300\n"
 "Last-Translator: Andrij Mizyk <andm1zyk@proton.me>\n"
 "Language-Team: Ukrainian\n"
@@ -2382,9 +2382,9 @@ msgid ""
 "\n"
 "If you did not use Bambu Cloud to sync profiles, this change does not affect you and you can safely ignore this message."
 msgstr ""
-"Починаючи з версії 2.4.0, APslicer синхронізує профілі користувача через Cloud замість Bambu Cloud.\n"
+"Починаючи з версії 2.4.0, OrcaSlicer синхронізує профілі користувача через Orca Cloud замість Bambu Cloud.\n"
 "\n"
-"Щоб перенести наявні профілі, увійдіть до Cloud, і вони будуть перенесені автоматично. Щоб дізнатися більше про те, як APslicer зберігає та синхронізує ваші профілі, або щоб перенести свої шаблони вручну, перегляньте нашу вікі.\n"
+"Щоб перенести наявні профілі, увійдіть до Orca Cloud, і вони будуть перенесені автоматично. Щоб дізнатися більше про те, як OrcaSlicer зберігає та синхронізує ваші профілі, або щоб перенести свої шаблони вручну, перегляньте нашу вікі.\n"
 "\n"
 "Якщо ви не використовували Bambu Cloud для синхронізації профілів, ця зміна вас не стосується, і ви можете сміливо проігнорувати це повідомлення."
 
@@ -2583,7 +2583,7 @@ msgid ""
 "This preset has a newer version in OrcaCloud.\n"
 "Pull downloads the cloud copy. Force push overwrites it with your local preset."
 msgstr ""
-"Цей пресет має новішу версію в Cloud.\n"
+"Цей пресет має новішу версію в Orca Cloud.\n"
 "«Отримати» завантажує хмарну копію. «Примусово надіслати» перезаписує її вашим локальним пресетом."
 
 # AI Translated
@@ -2591,7 +2591,7 @@ msgid ""
 "A preset with this name already exists in OrcaCloud.\n"
 "Pull downloads the cloud copy. Force push overwrites it with your local preset."
 msgstr ""
-"Пресет із такою назвою вже існує в Cloud.\n"
+"Пресет із такою назвою вже існує в Orca Cloud.\n"
 "«Отримати» завантажує хмарну копію. «Примусово надіслати» перезаписує її вашим локальним пресетом."
 
 # AI Translated
@@ -2698,7 +2698,7 @@ msgid ""
 "\n"
 "Add those printers back to your presets now? Your presets are backed up first. You can also do this later from Help > Migrate Filament Presets."
 msgstr ""
-"APslicer 2.5.0 змінив структуру багатьох системних пресетів філаменту, щоб виправити некоректні профілі та підготуватися до майбутніх функцій. Через це наведені нижче пресети більше не відображаються на деяких принтерах, для яких вони були створені. Вибачте за незручності: це одноразове виправлення.\n"
+"OrcaSlicer 2.5.0 змінив структуру багатьох системних пресетів філаменту, щоб виправити некоректні профілі та підготуватися до майбутніх функцій. Через це наведені нижче пресети більше не відображаються на деяких принтерах, для яких вони були створені. Вибачте за незручності: це одноразове виправлення.\n"
 "\n"
 "Додати ці принтери назад до ваших пресетів зараз? Спочатку буде створено резервну копію ваших пресетів. Це також можна зробити пізніше через Допомога > Переміщення пресетів філаменту."
 
@@ -2746,7 +2746,7 @@ msgstr "Не вдалося перемістити ці пресети:"
 
 #, c-format, boost-format
 msgid "your Orca Cloud profile (user ID: \"%s\")"
-msgstr "ваш профіль Cloud (ІД користувача: \"%s\")"
+msgstr "ваш профіль Orca Cloud (ІД користувача: \"%s\")"
 
 msgid "your default profile"
 msgstr "ваш типовий профіль"
@@ -2763,7 +2763,7 @@ msgid ""
 "This will copy your presets so they are available under your new account."
 msgstr ""
 "У %s знайдено наявні пресети користувача.\n"
-"Бажаєте перенести їх до вашого профілю Cloud?\n"
+"Бажаєте перенести їх до вашого профілю Orca Cloud?\n"
 "Це скопіює ваші пресети, щоб вони були доступні під вашим новим обліковим записом."
 
 msgid "Migrate User Presets"
@@ -4835,9 +4835,6 @@ msgstr "APslicer знаходиться під ліцензією "
 msgid "GNU Affero General Public License, version 3"
 msgstr "Стандартна громадська ліцензія GNU Affero, версія 3"
 
-msgid "Orca Slicer is based on PrusaSlicer and BambuStudio"
-msgstr "APslicer базується на PrusaSlicer та BambuStudio"
-
 msgid "Libraries"
 msgstr "Бібліотеки"
 
@@ -4865,19 +4862,11 @@ msgstr "Нарізка з відкритим кодом спирається н�
 
 # AI Translated
 msgid "OrcaSlicer began in that same spirit, drawing from PrusaSlicer, BambuStudio, SuperSlicer, and CuraSlicer. But it has since grown far beyond its origins — introducing advanced calibration tools, precise wall and seam control and hundreds of other features."
-msgstr "APslicer народився в тому ж дусі, спираючись на PrusaSlicer, BambuStudio, SuperSlicer і CuraSlicer. Але відтоді він далеко переріс своє походження — з'явилися розширені інструменти калібрування, точне керування стінками та швами й сотні інших функцій."
-
-# AI Translated
-msgid "Today, OrcaSlicer is the most widely used and actively developed open-source slicer in the 3D printing community. Many of its innovations have been adopted by other slicers, making it a driving force for the entire industry."
-msgstr "Сьогодні APslicer — це найпоширеніший і найактивніше розвинений слайсер з відкритим кодом у спільноті 3D-друку. Багато його нововведень перейняли інші слайсери, що робить його рушійною силою для всієї галузі."
+msgstr "OrcaSlicer народився в тому ж дусі, спираючись на PrusaSlicer, BambuStudio, SuperSlicer і CuraSlicer. Але відтоді він далеко переріс своє походження — з'явилися розширені інструменти калібрування, точне керування стінками та швами й сотні інших функцій."
 
 # AI Translated
 msgid "Follow APslicer and its creator AntPlayer:"
 msgstr "Стежте за APslicer і його автором AntPlayer:"
-
-# AI Translated
-msgid "Copyright(C) 2026 OrcaSlicer Pte Ltd All Rights Reserved"
-msgstr "Copyright(C) 2026 APslicer Pte Ltd. Усі права захищено."
 
 # AI Translated
 msgid "Script plugin skipped."
@@ -6347,12 +6336,12 @@ msgstr "Виберіть файл STL для імпорту моделі сто�
 # AI Translated
 # Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "No installed printer asset pack has a bed model (.stl). Subscribe to a Resource printer assets plugin on Orca Cloud first."
-msgstr "Жоден встановлений пакет ресурсів принтера не містить моделі столу (.stl). Спершу підпишіться на плагін ресурсів принтера в Cloud."
+msgstr "Жоден встановлений пакет ресурсів принтера не містить моделі столу (.stl). Спершу підпишіться на плагін ресурсів принтера в Orca Cloud."
 
 # AI Translated
 # Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "No installed printer asset pack has a bed texture (.png or .svg). Subscribe to a Resource printer assets plugin on Orca Cloud first."
-msgstr "Жоден встановлений пакет ресурсів принтера не містить текстури столу (.png або .svg). Спершу підпишіться на плагін ресурсів принтера в Cloud."
+msgstr "Жоден встановлений пакет ресурсів принтера не містить текстури столу (.png або .svg). Спершу підпишіться на плагін ресурсів принтера в Orca Cloud."
 
 # AI Translated
 msgid "From asset pack"
@@ -9138,7 +9127,7 @@ msgid "Sync Presets"
 msgstr "Синхронізувати пресети"
 
 msgid "Pull and apply the latest presets from OrcaCloud"
-msgstr "Завантажте і застосуйте останні пресети з Cloud"
+msgstr "Завантажте і застосуйте останні пресети з Orca Cloud"
 
 msgid "You must be logged in to sync presets from cloud."
 msgstr "Вам потрібно ввійти в синхронізацію пресетів з хмари."
@@ -9334,7 +9323,7 @@ msgid ""
 "2. The Filament presets\n"
 "3. The Printer presets"
 msgstr ""
-"Бажаєте синхронізувати свої персональні дані з Cloud?\n"
+"Бажаєте синхронізувати свої персональні дані з Orca Cloud?\n"
 "Вони містять наступну інформацію:\n"
 "1. Пресети процесу\n"
 "2. Пресети філаменту\n"
@@ -10731,7 +10720,7 @@ msgstr "Будь ласка, підтвердіть, чи принтер під�
 
 # AI Translated
 msgid "Sign in to OrcaCloud to view the camera."
-msgstr "Увійдіть в Cloud, щоб переглянути камеру."
+msgstr "Увійдіть в Orca Cloud, щоб переглянути камеру."
 
 msgid "Initializing..."
 msgstr "Ініціалізація..."
@@ -11651,7 +11640,7 @@ msgstr "Подробиці"
 
 # AI Translated
 msgid "Updates are available for your OrcaCloud plugins."
-msgstr "Доступні оновлення для ваших плагінів Cloud."
+msgstr "Доступні оновлення для ваших плагінів Orca Cloud."
 
 msgid "New printer config available."
 msgstr "Доступна нова конфігурація принтера."
@@ -13444,9 +13433,9 @@ msgid ""
 "\n"
 "Note: When Stealth Mode is enabled, your user profiles will not be backed up to Orca Cloud."
 msgstr ""
-"Це вимикає всі хмарні функції, зокрема синхронізацію профілів Cloud. Користувачі, які надають перевагу повністю автономній роботі, можуть увімкнути цю опцію.\n"
+"Це вимикає всі хмарні функції, зокрема синхронізацію профілів Orca Cloud. Користувачі, які надають перевагу повністю автономній роботі, можуть увімкнути цю опцію.\n"
 "\n"
-"Примітка: коли увімкнено прихований режим, ваші профілі користувача не резервуватимуться в Cloud."
+"Примітка: коли увімкнено прихований режим, ваші профілі користувача не резервуватимуться в Orca Cloud."
 
 msgid "Hide login side panel"
 msgstr "Сховати логін на бічній панелі"
@@ -14744,7 +14733,7 @@ msgstr "Файл 3MF не містить налаштувань проєкту, 
 
 # AI Translated
 msgid "This project was created with an OrcaSlicer 2.3.1-alpha and uses infill rotation template settings that may not work properly with your current infill pattern. This could result in weak support or print quality issues."
-msgstr "Цей проєкт було створено в APslicer 2.3.1-alpha, і він використовує налаштування шаблону обертання заповнення, які можуть некоректно працювати з вашим поточним шаблоном заповнення. Це може призвести до слабкої підтримки або проблем з якістю друку."
+msgstr "Цей проєкт було створено в OrcaSlicer 2.3.1-alpha, і він використовує налаштування шаблону обертання заповнення, які можуть некоректно працювати з вашим поточним шаблоном заповнення. Це може призвести до слабкої підтримки або проблем з якістю друку."
 
 # AI Translated
 msgid "Would you like OrcaSlicer to automatically fix this by clearing the rotation template settings?"
@@ -15426,7 +15415,7 @@ msgstr "Синхронізувати інформацію про філамен�
 
 # AI Translated
 msgid "OrcaCloud plugins required by the current preset are not installed:"
-msgstr "Плагіни Cloud, потрібні для поточного пресету, не встановлено:"
+msgstr "Плагіни Orca Cloud, потрібні для поточного пресету, не встановлено:"
 
 # AI Translated
 msgid "Install Plugins"
@@ -15438,7 +15427,7 @@ msgstr "Локальні плагіни, потрібні для поточно�
 
 # AI Translated
 msgid "Find on OrcaCloud"
-msgstr "Знайти в Cloud"
+msgstr "Знайти в Orca Cloud"
 
 # AI Translated
 msgid "Plugins required by the current preset are not activated:"
@@ -15907,7 +15896,7 @@ msgstr "Дозволити Bambu Cloud"
 
 # AI Translated
 msgid "Allow logging into Bambu Cloud alongside Orca Cloud. When enabled, a Bambu login section appears on the homepage."
-msgstr "Дозволити вхід у Bambu Cloud поряд з Cloud. Якщо увімкнено, на головній сторінці зʼявляється розділ входу Bambu."
+msgstr "Дозволити вхід у Bambu Cloud поряд з Orca Cloud. Якщо увімкнено, на головній сторінці зʼявляється розділ входу Bambu."
 
 msgid "Sync settings"
 msgstr "Налаштування синхронізації"
@@ -19127,10 +19116,10 @@ msgid "Do you want to use the default filament?"
 msgstr "Бажаєте використати філамент за замовчуванням?"
 
 msgid "This disables all cloud features, including Orca Cloud profile syncing. Users who prefer to work entirely offline can enable this option."
-msgstr "Це вимикає всі хмарні функції, зокрема синхронізацію профілів Cloud. Користувачі, які надають перевагу повністю автономній роботі, можуть увімкнути цю опцію."
+msgstr "Це вимикає всі хмарні функції, зокрема синхронізацію профілів Orca Cloud. Користувачі, які надають перевагу повністю автономній роботі, можуть увімкнути цю опцію."
 
 msgid "Note: When Stealth Mode is enabled, your user profiles will not be backed up to Orca Cloud."
-msgstr "Примітка: коли увімкнено прихований режим, ваші профілі користувача не резервуватимуться в Cloud."
+msgstr "Примітка: коли увімкнено прихований режим, ваші профілі користувача не резервуватимуться в Orca Cloud."
 
 # AI Translated
 msgid "Enable Stealth Mode."
@@ -31922,7 +31911,7 @@ msgstr "ExportPresetBundle"
 
 # AI Translated
 msgid "Export to OrcaCloud"
-msgstr "Експортувати в Cloud"
+msgstr "Експортувати в Orca Cloud"
 
 # AI Translated
 msgid "Export to folder"
@@ -40025,7 +40014,7 @@ msgstr "Знайти інші бібліотеки текстур"
 
 # AI Translated
 msgid "Opens OrcaCloud in the Home page to browse for plugins."
-msgstr "Відкриває Cloud на домашній сторінці для перегляду плагінів."
+msgstr "Відкриває Orca Cloud на домашній сторінці для перегляду плагінів."
 
 # AI Translated
 msgid "Import your own image as a height map. It is converted to the format the slicer bakes from and saved to your personal texture folder, kept separate from the textures shipped with OrcaSlicer."
@@ -41946,7 +41935,7 @@ msgstr "Активуйте цей плагін, щоб налаштувати й
 
 # AI Translated
 msgid "View on OrcaCloud <a>here</a>"
-msgstr "Переглянути в Cloud <a>тут</a>"
+msgstr "Переглянути в Orca Cloud <a>тут</a>"
 
 # AI Translated
 msgid "Activated"
@@ -41986,7 +41975,7 @@ msgstr "Виберіть плагін, щоб переглянути його с
 
 # AI Translated
 msgid "Orphaned: This plugin is no longer subscribed or available in OrcaCloud. The local copy remains installed and can still be used."
-msgstr "Осиротілий: підписка на цей плагін більше не діє або він більше не доступний в Cloud. Локальна копія залишається встановленою, і нею можна користуватися далі."
+msgstr "Осиротілий: підписка на цей плагін більше не діє або він більше не доступний в Orca Cloud. Локальна копія залишається встановленою, і нею можна користуватися далі."
 
 # AI Translated
 msgid "A newer plugin version is available."
@@ -44035,11 +44024,11 @@ msgstr "Не вдалося отримати плагіни з хмари. По�
 
 # AI Translated
 msgid "Sign in to OrcaCloud to install this plugin."
-msgstr "Увійдіть в Cloud, щоб установити цей плагін."
+msgstr "Увійдіть в Orca Cloud, щоб установити цей плагін."
 
 # AI Translated
 msgid "Subscribed cloud plugin was not returned by OrcaCloud."
-msgstr "Cloud не повернув плагін, на який оформлено підписку."
+msgstr "Orca Cloud не повернув плагін, на який оформлено підписку."
 
 # AI Translated
 msgid "Failed to install cloud plugin."
@@ -44064,7 +44053,7 @@ msgstr "Для цього плагіна немає оновлень."
 # AI Translated
 # Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Sign in to OrcaCloud to update this plugin."
-msgstr "Увійдіть в Cloud, щоб оновити цей плагін."
+msgstr "Увійдіть в Orca Cloud, щоб оновити цей плагін."
 
 # AI Translated
 #, boost-format

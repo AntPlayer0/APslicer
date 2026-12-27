@@ -351,10 +351,11 @@ APNOM = """\t// APslicer : remplace le nom Orca par APslicer dans les textes aff
 \t{
 \t    if (s.Find("Orca") == wxNOT_FOUND && s.Find("orca Cloud") == wxNOT_FOUND)
 \t        return s;
+\t    // phrases sur l'histoire ou une vieille version d'OrcaSlicer : fausses avec notre nom
+\t    for (const char* vrai : {"2.3.1-alpha", "2.4.0", "OrcaSlicer 2.5.0"})
+\t        if (s.Find(vrai) != wxNOT_FOUND) return s;
 \t    s.Replace("Orca Slicer", "APslicer");
-\t    s.Replace("Orca Cloud", "Cloud");
-\t    s.Replace("orca Cloud", "Cloud");
-\t    s.Replace("OrcaCloud", "Cloud");
+\t    s.Replace("OrcaCloud", "Orca Cloud"); // le service en ligne d'OrcaSlicer garde son nom
 \t    s.Replace("Orca Palette", "APslicer Palette");
 \t    for (size_t i = s.find("OrcaSlicer"); i != wxString::npos; i = s.find("OrcaSlicer", i + 1)) {
 \t        const size_t e = i + 10;
@@ -372,6 +373,12 @@ patch('src/slic3r/GUI/I18N.hpp', [
     (re.compile(r'(\n#define _wxGetTranslation_ctx\(S, CTX\) )wxGetTranslation\(\(S\), wxEmptyString, \(CTX\)\)'),
      r'\1::Slic3r::GUI::I18N::apnom(wxGetTranslation((S), wxEmptyString, (CTX)))'),
     (re.compile(r'return wxGetTranslation\((.*?)\)((?:\.ToUTF8\(\)\.data\(\))?); \}'), r'return apnom(wxGetTranslation(\1))\2; }'),
+    # mise à niveau de l'ancien apnom : Orca Cloud garde son nom, les phrases historiques aussi
+    ('''\t    s.Replace("Orca Slicer", "APslicer");
+\t    s.Replace("Orca Cloud", "Cloud");
+\t    s.Replace("orca Cloud", "Cloud");
+\t    s.Replace("OrcaCloud", "Cloud");
+''', APNOM[APNOM.index("\t    // phrases sur"):APNOM.index("\t    s.Replace(\"Orca Palette\"")]),
     (re.compile(r'\A(?![\s\S]*inline wxString apnom)([\s\S]*?\nnamespace I18N \{\n)'), lambda m: m.group(1) + APNOM)])
 
 # 4g) test : la couleur principale d'APslicer demande aussi un redémarrage
@@ -578,8 +585,8 @@ for f in glob.glob(os.path.join(imgdir, '*.svg')):
     open(f, 'w', encoding='utf-8').write(wordmark(dark) if wide else logo_svg)
     changes.append(os.path.relpath(f, ROOT))
 # 8b) page d'accueil : textes écrits en dur
-patch('resources/web/homepage/index.html', [('<span class="AccountSecondary">Orca Cloud</span>', '<span class="AccountSecondary">Cloud</span>'),
-                                            ('<div>OrcaCloud</div>', '<div>Cloud</div>')], required=False)
+patch('resources/web/homepage/index.html', [('<span class="AccountSecondary">Cloud</span>', '<span class="AccountSecondary">Orca Cloud</span>'),
+                                            ('<div>OrcaCloud</div>', '<div>Orca Cloud</div>'), ('<div>Cloud</div>', '<div>Orca Cloud</div>')], required=False)
 
 # 9) textes de l'interface : « Orca » remplacé par « APslicer » dans toutes les langues
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 22:02+0100\n"
+"POT-Creation-Date: 2026-12-27 09:28+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -2395,9 +2395,9 @@ msgid ""
 "\n"
 "If you did not use Bambu Cloud to sync profiles, this change does not affect you and you can safely ignore this message."
 msgstr ""
-"A 2.4.0-s verziótól kezdve az APslicer a felhasználói profilokat a Bambu Cloud helyett az APslicer Cloudon keresztül szinkronizálja.\n"
+"A 2.4.0-s verziótól kezdve az OrcaSlicer a felhasználói profilokat a Bambu Cloud helyett az Orca Cloudon keresztül szinkronizálja.\n"
 "\n"
-"A meglévő profiljaid átviteléhez jelentkezz be az APslicer Cloudba, és a rendszer automatikusan átviszi őket. Ha többet szeretnél megtudni arról, hogyan tárolja és szinkronizálja az APslicer a profiljaidat, vagy hogyan viheted át kézzel a beállításaidat, nézd meg a wikinket.\n"
+"A meglévő profiljaid átviteléhez jelentkezz be az Orca Cloudba, és a rendszer automatikusan átviszi őket. Ha többet szeretnél megtudni arról, hogyan tárolja és szinkronizálja az OrcaSlicer a profiljaidat, vagy hogyan viheted át kézzel a beállításaidat, nézd meg a wikinket.\n"
 "\n"
 "Ha nem használtad a Bambu Cloudot a profilok szinkronizálásához, ez a változás nem érint, és nyugodtan figyelmen kívül hagyhatod ezt az üzenetet."
 
@@ -2604,7 +2604,7 @@ msgid ""
 "This preset has a newer version in OrcaCloud.\n"
 "Pull downloads the cloud copy. Force push overwrites it with your local preset."
 msgstr ""
-"Ennek a beállításnak újabb változata van az Cloudban.\n"
+"Ennek a beállításnak újabb változata van az Orca Cloudban.\n"
 "A Lehívás letölti a felhőbeli másolatot. A Feltöltés kényszerítése felülírja azt a helyi beállításoddal."
 
 # AI Translated
@@ -2612,7 +2612,7 @@ msgid ""
 "A preset with this name already exists in OrcaCloud.\n"
 "Pull downloads the cloud copy. Force push overwrites it with your local preset."
 msgstr ""
-"Ilyen nevű beállítás már létezik az Cloudban.\n"
+"Ilyen nevű beállítás már létezik az Orca Cloudban.\n"
 "A Lehívás letölti a felhőbeli másolatot. A Feltöltés kényszerítése felülírja azt a helyi beállításoddal."
 
 # AI Translated
@@ -2720,7 +2720,7 @@ msgid ""
 "\n"
 "Add those printers back to your presets now? Your presets are backed up first. You can also do this later from Help > Migrate Filament Presets."
 msgstr ""
-"Az APslicer 2.5.0 átszervezte a rendszer számos filamentbeállítását, hogy kijavítsa a hibás profilokat és előkészítse a jövőbeli funkciókat. Emiatt az alábbi beállítások már nem jelennek meg néhány nyomtatón, amelyekhez készültek. Elnézést a kellemetlenségért; ez egy egyszeri javítás.\n"
+"Az OrcaSlicer 2.5.0 átszervezte a rendszer számos filamentbeállítását, hogy kijavítsa a hibás profilokat és előkészítse a jövőbeli funkciókat. Emiatt az alábbi beállítások már nem jelennek meg néhány nyomtatón, amelyekhez készültek. Elnézést a kellemetlenségért; ez egy egyszeri javítás.\n"
 "\n"
 "Szeretnéd most visszaadni ezeket a nyomtatókat a beállításaidhoz? Előtte biztonsági mentés készül a beállításaidról. Ezt később is megteheted a Segítség > Filamentbeállítások áttelepítése menüpontban."
 
@@ -2768,7 +2768,7 @@ msgstr "Ezeket a beállításokat nem sikerült áttelepíteni:"
 
 #, c-format, boost-format
 msgid "your Orca Cloud profile (user ID: \"%s\")"
-msgstr "az Cloud-profilod (felhasználói azonosító: \"%s\")"
+msgstr "az Orca Cloud-profilod (felhasználói azonosító: \"%s\")"
 
 msgid "your default profile"
 msgstr "az alapértelmezett profilod"
@@ -2784,7 +2784,7 @@ msgid ""
 "This will copy your presets so they are available under your new account."
 msgstr ""
 "Meglévő felhasználói beállításokat találtunk itt: %s.\n"
-"Szeretnéd áttelepíteni őket az Cloud-profilodba?\n"
+"Szeretnéd áttelepíteni őket az Orca Cloud-profilodba?\n"
 "Ezzel átmásolod a beállításaidat, így azok az új fiókodban is elérhetők lesznek."
 
 # AI Translated
@@ -4881,9 +4881,6 @@ msgstr "Az APslicer a következő licencet használja "
 msgid "GNU Affero General Public License, version 3"
 msgstr "GNU Affero General Public License, 3-as verzió"
 
-msgid "Orca Slicer is based on PrusaSlicer and BambuStudio"
-msgstr "Az APslicer a PrusaSlicerre és a BambuStudio-ra épül"
-
 msgid "Libraries"
 msgstr "Könyvtárak"
 
@@ -4909,18 +4906,11 @@ msgid "Open-source slicing stands on a tradition of collaboration and attributio
 msgstr "A nyílt forráskódú szeletelés az együttműködés és a hozzárendelés hagyományán alapul. Az Alessandro Ranellucci és a RepRap közösség által létrehozott Slic3r lerakta az alapot. A Prusa Research által készített PrusaSlicer erre a munkára épült, a Bambu Studio a PrusaSlicerből született, a SuperSlicer pedig közösségvezérelt fejlesztésekkel bővítette ki. Mindegyik projekt az elődök munkáját vitte előre, elismerését fejezve ki az előbbieknek."
 
 msgid "OrcaSlicer began in that same spirit, drawing from PrusaSlicer, BambuStudio, SuperSlicer, and CuraSlicer. But it has since grown far beyond its origins — introducing advanced calibration tools, precise wall and seam control and hundreds of other features."
-msgstr "Az APslicer ugyanebben a szellemben indult, a PrusaSlicer, a BambuStudio, a SuperSlicer és a CuraSlicer szoftverekből. Azóta azonban messze túlnőtt eredetén – fejlett kalibráló eszközöket, pontos fal- és varratvezérlést és több száz egyéb funkciót vezet be."
-
-msgid "Today, OrcaSlicer is the most widely used and actively developed open-source slicer in the 3D printing community. Many of its innovations have been adopted by other slicers, making it a driving force for the entire industry."
-msgstr "Ma az APslicer a legszélesebb körben használt és legaktívabban fejlesztett nyílt forráskódú szeletelő a 3D nyomtatási közösségben. Sok újítását más szeletelők is átvették, így az egész iparág hajtóereje."
+msgstr "Az OrcaSlicer ugyanebben a szellemben indult, a PrusaSlicer, a BambuStudio, a SuperSlicer és a CuraSlicer szoftverekből. Azóta azonban messze túlnőtt eredetén – fejlett kalibráló eszközöket, pontos fal- és varratvezérlést és több száz egyéb funkciót vezet be."
 
 # AI Translated
 msgid "Follow APslicer and its creator AntPlayer:"
 msgstr "Kövesd az APslicert és alkotóját, AntPlayert:"
-
-# AI Translated
-msgid "Copyright(C) 2026 OrcaSlicer Pte Ltd All Rights Reserved"
-msgstr "Copyright(C) 2026 APslicer Pte Ltd. Minden jog fenntartva"
 
 # AI Translated
 msgid "Script plugin skipped."
@@ -6372,12 +6362,12 @@ msgstr "Válassz egy STL fájlt az asztal textúrájának importálásához:"
 # AI Translated
 # Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "No installed printer asset pack has a bed model (.stl). Subscribe to a Resource printer assets plugin on Orca Cloud first."
-msgstr "Egyik telepített nyomtató-erőforráscsomagban sincs asztalmodell (.stl). Előbb iratkozz fel egy Resource printer assets bővítményre az Cloudon."
+msgstr "Egyik telepített nyomtató-erőforráscsomagban sincs asztalmodell (.stl). Előbb iratkozz fel egy Resource printer assets bővítményre az Orca Cloudon."
 
 # AI Translated
 # Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "No installed printer asset pack has a bed texture (.png or .svg). Subscribe to a Resource printer assets plugin on Orca Cloud first."
-msgstr "Egyik telepített nyomtató-erőforráscsomagban sincs asztaltextúra (.png vagy .svg). Előbb iratkozz fel egy Resource printer assets bővítményre az Cloudon."
+msgstr "Egyik telepített nyomtató-erőforráscsomagban sincs asztaltextúra (.png vagy .svg). Előbb iratkozz fel egy Resource printer assets bővítményre az Orca Cloudon."
 
 # AI Translated
 msgid "From asset pack"
@@ -9104,7 +9094,7 @@ msgid "Sync Presets"
 msgstr "Beállítások szinkronizálása"
 
 msgid "Pull and apply the latest presets from OrcaCloud"
-msgstr "Hívd le és alkalmazd az Cloud legújabb beállításait"
+msgstr "Hívd le és alkalmazd az Orca Cloud legújabb beállításait"
 
 msgid "You must be logged in to sync presets from cloud."
 msgstr "A beállítások felhőből történő szinkronizálásához be kell jelentkezz."
@@ -9292,7 +9282,7 @@ msgid ""
 "2. The Filament presets\n"
 "3. The Printer presets"
 msgstr ""
-"Szinkronizálni szeretnéd személyes adataid az APslicer Cloudból?\n"
+"Szinkronizálni szeretnéd személyes adataid az Orca Cloudból?\n"
 "A következő információkat tartalmazza:\n"
 "1. A folyamat beállítás beállításai\n"
 "2. A Filament beállítások\n"
@@ -10687,7 +10677,7 @@ msgstr "Kérlek, ellenőrizd, hogy a nyomtató csatlakoztatva van-e."
 
 # AI Translated
 msgid "Sign in to OrcaCloud to view the camera."
-msgstr "Jelentkezz be az Cloudba a kamera megtekintéséhez."
+msgstr "Jelentkezz be az Orca Cloudba a kamera megtekintéséhez."
 
 msgid "Initializing..."
 msgstr "Inicializálás…"
@@ -11608,7 +11598,7 @@ msgstr "Részletek"
 
 # AI Translated
 msgid "Updates are available for your OrcaCloud plugins."
-msgstr "Frissítések érhetők el az Cloud-bővítményeidhez."
+msgstr "Frissítések érhetők el az Orca Cloud-bővítményeidhez."
 
 msgid "New printer config available."
 msgstr "Új nyomtatókonfiguráció érhető el."
@@ -13372,9 +13362,9 @@ msgid ""
 "\n"
 "Note: When Stealth Mode is enabled, your user profiles will not be backed up to Orca Cloud."
 msgstr ""
-"Ez kikapcsolja az összes felhőfunkciót, beleértve az Cloud profilszinkronizálást is. Azok a felhasználók kapcsolhatják be, akik teljesen offline szeretnének dolgozni.\n"
+"Ez kikapcsolja az összes felhőfunkciót, beleértve az Orca Cloud profilszinkronizálást is. Azok a felhasználók kapcsolhatják be, akik teljesen offline szeretnének dolgozni.\n"
 "\n"
-"Megjegyzés: ha a lopakodó mód be van kapcsolva, a felhasználói profiljaidról nem készül biztonsági mentés az APslicer Cloudba."
+"Megjegyzés: ha a lopakodó mód be van kapcsolva, a felhasználói profiljaidról nem készül biztonsági mentés az Orca Cloudba."
 
 # AI Translated
 msgid "Hide login side panel"
@@ -14646,7 +14636,7 @@ msgid "The 3MF file has no project settings that OrcaSlicer can import."
 msgstr "A 3MF fájl nem tartalmaz olyan projektbeállításokat, amelyeket az APslicer importálni tudna."
 
 msgid "This project was created with an OrcaSlicer 2.3.1-alpha and uses infill rotation template settings that may not work properly with your current infill pattern. This could result in weak support or print quality issues."
-msgstr "Ez a projekt az APslicer 2.3.1-alpha verziójával készült, és olyan kitöltésforgatási sablonbeállításokat használ, amelyek a jelenlegi kitöltési mintával nem feltétlenül működnek megfelelően. Ez gyenge alátámasztást vagy nyomtatási hibákat okozhat."
+msgstr "Ez a projekt az OrcaSlicer 2.3.1-alpha verziójával készült, és olyan kitöltésforgatási sablonbeállításokat használ, amelyek a jelenlegi kitöltési mintával nem feltétlenül működnek megfelelően. Ez gyenge alátámasztást vagy nyomtatási hibákat okozhat."
 
 msgid "Would you like OrcaSlicer to automatically fix this by clearing the rotation template settings?"
 msgstr "Szeretnéd, hogy az APslicer ezt automatikusan javítsa a forgatási sablonbeállítások törlésével?"
@@ -15330,7 +15320,7 @@ msgstr "AMS filament információk szinkronizálása"
 
 # AI Translated
 msgid "OrcaCloud plugins required by the current preset are not installed:"
-msgstr "A jelenlegi beállításhoz szükséges Cloud bővítmények nincsenek telepítve:"
+msgstr "A jelenlegi beállításhoz szükséges Orca Cloud bővítmények nincsenek telepítve:"
 
 # AI Translated
 msgid "Install Plugins"
@@ -15342,7 +15332,7 @@ msgstr "A jelenlegi beállításhoz szükséges helyi bővítmények hiányoznak
 
 # AI Translated
 msgid "Find on OrcaCloud"
-msgstr "Keresés az Cloudon"
+msgstr "Keresés az Orca Cloudon"
 
 # AI Translated
 msgid "Plugins required by the current preset are not activated:"
@@ -15803,7 +15793,7 @@ msgid "Enable Bambu Cloud"
 msgstr "Bambu Cloud engedélyezése"
 
 msgid "Allow logging into Bambu Cloud alongside Orca Cloud. When enabled, a Bambu login section appears on the homepage."
-msgstr "A Bambu Cloudba való bejelentkezés engedélyezése az Cloud mellett. Ha engedélyezve van, egy Bambu bejelentkezési szakasz jelenik meg a kezdőlapon."
+msgstr "A Bambu Cloudba való bejelentkezés engedélyezése az Orca Cloud mellett. Ha engedélyezve van, egy Bambu bejelentkezési szakasz jelenik meg a kezdőlapon."
 
 msgid "Sync settings"
 msgstr "Szinkronizálási beállítások"
@@ -18942,10 +18932,10 @@ msgid "Do you want to use the default filament?"
 msgstr "Szeretnéd az alapértelmezett filamentet használni?"
 
 msgid "This disables all cloud features, including Orca Cloud profile syncing. Users who prefer to work entirely offline can enable this option."
-msgstr "Ez kikapcsolja az összes felhőfunkciót, beleértve az Cloud profilszinkronizálást is. Azok a felhasználók kapcsolhatják be, akik teljesen offline szeretnének dolgozni."
+msgstr "Ez kikapcsolja az összes felhőfunkciót, beleértve az Orca Cloud profilszinkronizálást is. Azok a felhasználók kapcsolhatják be, akik teljesen offline szeretnének dolgozni."
 
 msgid "Note: When Stealth Mode is enabled, your user profiles will not be backed up to Orca Cloud."
-msgstr "Megjegyzés: ha a lopakodó mód be van kapcsolva, a felhasználói profiljaidról nem készül biztonsági mentés az APslicer Cloudba."
+msgstr "Megjegyzés: ha a lopakodó mód be van kapcsolva, a felhasználói profiljaidról nem készül biztonsági mentés az Orca Cloudba."
 
 # AI Translated
 msgid "Enable Stealth Mode."
@@ -31562,7 +31552,7 @@ msgstr "ExportPresetBundle"
 
 # AI Translated
 msgid "Export to OrcaCloud"
-msgstr "Exportálás az Cloudba"
+msgstr "Exportálás az Orca Cloudba"
 
 # AI Translated
 msgid "Export to folder"
@@ -39604,7 +39594,7 @@ msgstr "További textúratárak felfedezése"
 
 # AI Translated
 msgid "Opens OrcaCloud in the Home page to browse for plugins."
-msgstr "Megnyitja az Cloudot a Kezdőlapon a bővítmények böngészéséhez."
+msgstr "Megnyitja az Orca Cloudot a Kezdőlapon a bővítmények böngészéséhez."
 
 # AI Translated
 msgid "Import your own image as a height map. It is converted to the format the slicer bakes from and saved to your personal texture folder, kept separate from the textures shipped with OrcaSlicer."
@@ -41508,7 +41498,7 @@ msgstr "Aktiváld ezt a bővítményt a képességei konfigurálásához"
 
 # AI Translated
 msgid "View on OrcaCloud <a>here</a>"
-msgstr "Megtekintés az Cloudon <a>itt</a>"
+msgstr "Megtekintés az Orca Cloudon <a>itt</a>"
 
 # AI Translated
 msgid "Activated"
@@ -41548,7 +41538,7 @@ msgstr "Válassz ki egy bővítményt az állapota és a részletei megtekintés
 
 # AI Translated
 msgid "Orphaned: This plugin is no longer subscribed or available in OrcaCloud. The local copy remains installed and can still be used."
-msgstr "Árva: erre a bővítményre már nem vagy feliratkozva, vagy már nem érhető el az Cloudban. A helyi másolat telepítve marad, és továbbra is használható."
+msgstr "Árva: erre a bővítményre már nem vagy feliratkozva, vagy már nem érhető el az Orca Cloudban. A helyi másolat telepítve marad, és továbbra is használható."
 
 # AI Translated
 msgid "A newer plugin version is available."
@@ -43459,11 +43449,11 @@ msgstr "Nem sikerült lekérni a bővítményeket a felhőből. A részleteket l
 
 # AI Translated
 msgid "Sign in to OrcaCloud to install this plugin."
-msgstr "A bővítmény telepítéséhez jelentkezz be az Cloudba."
+msgstr "A bővítmény telepítéséhez jelentkezz be az Orca Cloudba."
 
 # AI Translated
 msgid "Subscribed cloud plugin was not returned by OrcaCloud."
-msgstr "Az Cloud nem adta vissza a feliratkozott felhőbővítményt."
+msgstr "Az Orca Cloud nem adta vissza a feliratkozott felhőbővítményt."
 
 # AI Translated
 msgid "Failed to install cloud plugin."
@@ -43488,7 +43478,7 @@ msgstr "Ehhez a bővítményhez nem érhető el frissítés."
 # AI Translated
 # Needs human review: Rewrote a person's translation: Entry held the untranslated English text
 msgid "Sign in to OrcaCloud to update this plugin."
-msgstr "A bővítmény frissítéséhez jelentkezz be az Cloudba."
+msgstr "A bővítmény frissítéséhez jelentkezz be az Orca Cloudba."
 
 # AI Translated
 #, boost-format
@@ -44721,8 +44711,7 @@ msgstr ""
 "Oszd fel a nyomatokat több tálcára\n"
 "Tudtad, hogy a sok részből álló modellt nyomtatásra kész tálcákra oszthatod? Így egyszerűbben nyomon követheted a nyomtatásra váró tárgyakat."
 
-#: resources/data/hints.ini: [hint:Speed up your print with Adaptive Layer
-#: Height]
+#: resources/data/hints.ini: [hint:Speed up your print with Adaptive Layer Height]
 msgid ""
 "Speed up your print with Adaptive Layer Height\n"
 "Did you know that you can print a model even faster by using the Adaptive Layer Height option? Check it out!"
@@ -44795,8 +44784,7 @@ msgstr ""
 "Tudtad, hogy több fal vagy nagyobb kitöltés használatával javíthatod a modell szilárdságát?"
 
 # AI Translated
-#: resources/data/hints.ini: [hint:When do you need to print with the printer
-#: door opened]
+#: resources/data/hints.ini: [hint:When do you need to print with the printer door opened]
 msgid ""
 "When do you need to print with the printer door opened?\n"
 "Did you know that opening the printer door can reduce the probability of extruder/hotend clogging when printing lower temperature filament with a higher enclosure temperature? There is more info about this in the Wiki."

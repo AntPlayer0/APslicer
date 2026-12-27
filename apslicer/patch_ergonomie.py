@@ -3268,3 +3268,39 @@ bool GUI_App::init_opengl()
         (re.compile(r'\n        m_canvas->Bind\((EVT_GLCANVAS_TOOLBAR_HIGHLIGHTER_TIMER|EVT_GLCANVAS_GIZMO_HIGHLIGHTER_TIMER|wxEVT_KILL_FOCUS|wxEVT_MOUSE_CAPTURE_LOST), \[this\]'),
          r'\n        if (!m_aps_liaisons) m_canvas->Bind(\1, [this]'),
         ('        m_event_handlers_bound = true;\n\n', '        m_event_handlers_bound = true;\n        m_aps_liaisons = true;\n\n')])
+    # Vérité des textes et des liens (27/12) : licences, adresses mortes, noms de société
+    patch('src/slic3r/GUI/AboutDialog.cpp', [
+        ('"http://www.angusj.co"', '"https://www.angusj.com"'),
+        ('"https://code.google.com/p/shinyprofiler"', '"https://sourceforge.net/projects/shinyprofiler"'),
+        ('"https://www.intel.cn/content/www/cn/zh/developer/tools/oneapi/onetbb.html"', '"https://github.com/uxlfoundation/oneTBB"'),
+        ('"https://www.prusa3d.com"', '"https://github.com/prusa3d/PrusaSlicer"'),
+        (re.compile(r'\A(?![\s\S]*"SpoolmanDB")([\s\S]*?\{ "zlib",[^\n]*\n)'), lambda m: m.group(1) + """        { "Ace", "", "https://github.com/ajaxorg/ace" },\n        { "AsyncMqtt", "", "https://github.com/redboltz/async_mqtt" },\n        { "Assimp", "", "https://github.com/assimp/assimp" },\n        { "Blosc", "", "https://github.com/Blosc/c-blosc" },\n        { "FFmpeg", "", "https://github.com/FFmpeg/FFmpeg" },\n        { "GMP", "", "https://gmplib.org" },\n        { "hidapi", "", "https://github.com/libusb/hidapi" },\n        { "jQuery", "", "https://jquery.com" },\n        { "libdatachannel", "", "https://github.com/paullouisageneau/libdatachannel" },\n        { "libjpeg-turbo", "", "https://github.com/libjpeg-turbo/libjpeg-turbo" },\n        { "libnoise", "", "https://github.com/SoftFever/Orca-deps-libnoise" },\n        { "libpng", "", "https://github.com/glennrp/libpng" },\n        { "mcut", "", "https://github.com/cutdigital/mcut" },\n        { "md4c", "", "https://github.com/mity/md4c" },\n        { "MPFR", "", "https://www.mpfr.org" },\n        { "NLopt", "", "https://github.com/stevengj/nlopt" },\n        { "OpenCV", "", "https://github.com/opencv/opencv" },\n        { "OpenEXR", "", "https://github.com/AcademySoftwareFoundation/openexr" },\n        { "OpenSSL", "", "https://www.openssl.org" },\n        { "OpenVDB", "", "https://github.com/AcademySoftwareFoundation/openvdb" },\n        { "pybind11", "", "https://github.com/pybind/pybind11" },\n        { "Python", "", "https://www.python.org" },\n        { "SolveSpace", "", "https://github.com/solvespace/solvespace" },\n        { "SpoolmanDB", "", "https://github.com/Donkie/SpoolmanDB" },\n        { "Swiper", "", "https://github.com/nolimits4web/swiper" },\n        { "three.js", "", "https://github.com/mrdoob/three.js" },\n        { "wxInspector", "", "https://github.com/Noisyfox/wxInspector" },\n        { "xterm.js", "", "https://github.com/xtermjs/xterm.js" },\n"""),
+        (re.compile(r'\A(?![\s\S]*\{ "Bambu Studio")([\s\S]*?    m_entries = \{\n)'), lambda m: m.group(1) + """        { "OrcaSlicer", "", "https://github.com/OrcaSlicer/OrcaSlicer" },\n        { "Bambu Studio", "", "https://github.com/bambulab/BambuStudio" },\n"""),
+        ('_L("Orca Slicer is based on PrusaSlicer and BambuStudio")',
+         'format_wxstr(_L("Based on %1%, itself based on Bambu Studio, PrusaSlicer and Slic3r by Alessandro Ranellucci and the RepRap community."), "OrcaSlicer")'),
+        ('"<font size=\\"5\\">%s.</font><br/>"', '"<font size=\\"5\\">%s</font><br/>"'),
+        # « le plus utilisé au monde » : personne ne peut le prouver, on ne l'affirme pas
+        (re.compile(r'\n    text_list\.push_back\([^\n]*Today, OrcaSlicer is[^\n]*'), '')])
+    for vieux, neuf in (('labels=idee"', 'template=feature_request.yml"'), ('labels=imprimante&title=Imprimante%20manquante%20:%20"', 'template=imprimante_manquante.yml"'),
+                        ('labels=probleme"', 'template=bug_report.yml"')):
+        patch('src/slic3r/GUI/MainFrame.cpp', [('APslicer/issues/new?' + vieux, 'APslicer/issues/new?' + neuf)])
+    patch('src/slic3r/GUI/TroubleshootDialog.cpp', [
+        ('issues/new?labels=probleme"', 'issues/new?template=bug_report.yml"'),
+        ('"https://github.com/OrcaSlicer/OrcaSlicer/commit/"', '"https://github.com/AntPlayer0/APslicer/commit/"')])
+    patch('src/slic3r/GUI/MsgDialog.cpp', [('"https://github.com/SoftFever/OrcaSlicer/releases"', '"https://github.com/AntPlayer0/APslicer/releases"')])
+    patch('src/slic3r/GUI/NetworkTestDialog.cpp', [('"OrcaSlicer(GitHub)", "https://github.com/OrcaSlicer/OrcaSlicer"', '"APslicer (GitHub)", "https://github.com/AntPlayer0/APslicer"')])
+    patch('src/slic3r/GUI/Tab.cpp', [
+        ('strength_settings_top_bottom_shells#paint-penetration-layers', 'multimaterial_settings_multicolor#paint-penetration-layers'),
+        ('multimaterial_settings_advanced#maximum-width-of-segmented-region', 'multimaterial_settings_advanced')])
+    droits = '@SLIC3R_APP_NAME@ (C) 2026 AntPlayer. Based on OrcaSlicer (C) OrcaSlicer Pte Ltd. GNU AGPL v3'
+    for f in ('OrcaSlicer.rc.in', 'OrcaSlicer-gcodeviewer.rc.in'):
+        patch('src/dev-utils/platform/msw/' + f, [('VALUE "LegalCopyright", ""', 'VALUE "LegalCopyright", "' + droits + '"'), ('"CompanyName", "SoftFever"', '"CompanyName", "AntPlayer"')])
+    patch('src/dev-utils/platform/osx/Info.plist.in', [('@SLIC3R_APP_NAME@ Copyright(C) 2026 OrcaSlicer Pte Ltd All Rights Reserved', droits)])
+    patch('src/dev-utils/platform/unix/com.orcaslicer.OrcaSlicer.desktop', [('Name=OrcaSlicer\n', 'Name=APslicer\n')])
+    patch('scripts/flatpak/com.orcaslicer.OrcaSlicer.metainfo.xml', [
+        ('<name>OrcaSlicer</name>', '<name>APslicer</name>'), ('<name>SoftFever</name>', '<name>AntPlayer</name>'),
+        ('<url type="homepage">https://www.orcaslicer.com</url>', '<url type="homepage">https://antplayer0.github.io/APslicer/</url>'),
+        ('https://github.com/OrcaSlicer/OrcaSlicer/issues/', 'https://github.com/AntPlayer0/APslicer/issues/'),
+        ('    <url type="donation">https://ko-fi.com/SoftFever</url>\n', ''),
+        ('<url type="vcs-browser">https://github.com/OrcaSlicer/OrcaSlicer</url>', '<url type="vcs-browser">https://github.com/AntPlayer0/APslicer</url>'),
+        ('<p>OrcaSlicer is a powerful', '<p>APslicer, based on OrcaSlicer, is a powerful'), ('OrcaSlicer also provides', 'APslicer also provides')])
