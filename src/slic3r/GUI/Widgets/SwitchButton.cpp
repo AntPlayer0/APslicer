@@ -382,7 +382,7 @@ void ModeSwitchButton::doRender(wxDC& dc)
 
     if (!m_dev_mode) { // APslicer : menu déroulant « Simple / Avancé / Expert »
         const wxString names[3] = {_L("Simple"), _L("Advanced"), _L("Expert")};
-        dc.SetPen(wxPen(::aptheme::accent(), 1));
+        dc.SetPen(wxPen(::aptheme::accent_bord(Slic3r::GUI::wxGetApp().dark_mode()), 1));
         dc.SetBrush(wxBrush(GetBackgroundColour()));
         dc.DrawRoundedRectangle(bounds, FromDIP(4));
         dc.SetFont(GetFont());
@@ -392,7 +392,7 @@ void ModeSwitchButton::doRender(wxDC& dc)
         const int ax = bounds.GetRight() - FromDIP(14), ay = bounds.y + bounds.height / 2 - FromDIP(2);
         const wxPoint arrow[3] = {{ax, ay}, {ax + FromDIP(8), ay}, {ax + FromDIP(4), ay + FromDIP(4)}};
         dc.SetPen(*wxTRANSPARENT_PEN);
-        dc.SetBrush(wxBrush(::aptheme::accent()));
+        dc.SetBrush(wxBrush(::aptheme::accent_bord(Slic3r::GUI::wxGetApp().dark_mode())));
         dc.DrawPolygon(3, arrow);
     }
     else if (false) {

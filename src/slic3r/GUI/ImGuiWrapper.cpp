@@ -2875,6 +2875,7 @@ static const ImWchar ranges_keyboard_shortcuts[] =
 static const ImWchar ranges_language_independent[] =
 {
     0x0100, 0x024F, // Latin Extended-A and Extended-B
+    0x02B9, 0x02BF, // APslicer : apostrophe ukrainienne
     0x0370, 0x03FF, // Greek and Coptic
     0x0400, 0x04FF, // Cyrillic
     0x1E00, 0x1EFF, // Latin Extended Additional (Vietnamese)

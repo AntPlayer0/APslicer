@@ -323,7 +323,8 @@ AboutDialog::AboutDialog()
     text_list.push_back(wxGetTranslation(wxString::FromUTF8(L("OrcaSlicer began in that same spirit, drawing from PrusaSlicer, BambuStudio, SuperSlicer, and CuraSlicer. But it has since grown far beyond its origins — introducing advanced calibration tools, precise wall and seam control and hundreds of other features."))));
 
     text_sizer->Add( 0, 0, 0, wxTOP, FromDIP(33));
-    bool is_zh = wxGetApp().app_config->get("language") == "zh_CN";
+    const std::string aps_langue = wxGetApp().app_config->get("language");
+    bool is_zh = aps_langue.rfind("zh", 0) == 0 || aps_langue.rfind("ja", 0) == 0; // APslicer
     for (int i = 0; i < text_list.size(); i++)
     {
         auto staticText = new wxStaticText( this, wxID_ANY, wxEmptyString,wxDefaultPosition,wxSize(FromDIP(520), -1), wxALIGN_LEFT );
@@ -332,19 +333,22 @@ AboutDialog::AboutDialog()
         staticText->SetMinSize(wxSize(FromDIP(520), -1));
         staticText->SetFont(Label::Body_12);
         if (is_zh) {
-            wxString find_txt = "";
-            wxString count_txt = "";
-            for (auto  o = 0; o < text_list[i].length(); o++) {
-                auto size = staticText->GetTextExtent(count_txt);
-                if (size.x < FromDIP(506)) {
-                    find_txt += text_list[i][o];
-                    count_txt += text_list[i][o];
-                } else {
-                    find_txt += "\n";
-                    find_txt += text_list[i][o];
-                    count_txt = text_list[i][o];
+            // APslicer : coupe propre des lignes
+            const wxString& texte  = text_list[i];
+            const wxString  fermants = wxString::FromUTF8("、。，．・：；？！）」』】〉》…ー々ぁぃぅぇぉっゃゅょァィゥェォッャュョ,.:;!?)");
+            auto large = [](wxUniChar c) { return c.GetValue() >= 0x2E80; };
+            wxString find_txt;
+            size_t   debut = 0, coupe = 0;
+            for (size_t o = 0; o < texte.length(); ++o) {
+                if (o > debut && fermants.Find(texte[o]) == wxNOT_FOUND && (texte[o - 1] == ' ' || large(texte[o]) || large(texte[o - 1])))
+                    coupe = o;
+                if (staticText->GetTextExtent(texte.Mid(debut, o - debut + 1)).x > FromDIP(506) && o > debut) {
+                    if (coupe <= debut) coupe = o;
+                    find_txt += texte.Mid(debut, coupe - debut) + wxUniChar(10);
+                    debut = coupe;
                 }
             }
+            find_txt += texte.Mid(debut);
             staticText->SetLabel(find_txt);
         } else {
             staticText->SetLabel(text_list[i]);
@@ -398,7 +402,7 @@ AboutDialog::AboutDialog()
           const int fs = font.GetPointSize()-1;
           int size[] = {fs,fs,fs,fs,fs,fs,fs};
           m_html->SetFonts(font.GetFaceName(), font.GetFaceName(), size);
-          m_html->SetMinSize(wxSize(FromDIP(-1), FromDIP(16)));
+          m_html->SetMinSize(wxSize(FromDIP(-1), FromDIP(22)));
           m_html->SetBorders(2);
           wxColour   bgr_clr = GetBackgroundColour();
           const auto bgr_clr_str = encode_color(ColorRGB(bgr_clr.Red(), bgr_clr.Green(), bgr_clr.Blue()));

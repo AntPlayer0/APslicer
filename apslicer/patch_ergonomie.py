@@ -3304,3 +3304,42 @@ bool GUI_App::init_opengl()
         ('    <url type="donation">https://ko-fi.com/SoftFever</url>\n', ''),
         ('<url type="vcs-browser">https://github.com/OrcaSlicer/OrcaSlicer</url>', '<url type="vcs-browser">https://github.com/AntPlayer0/APslicer</url>'),
         ('<p>OrcaSlicer is a powerful', '<p>APslicer, based on OrcaSlicer, is a powerful'), ('OrcaSlicer also provides', 'APslicer also provides')])
+    # À propos en japonais et en chinois : la fin des paragraphes disparaissait (pas d'espaces où couper la ligne). Coupe entre deux
+    # caractères, jamais au milieu d'un mot latin ni juste avant une ponctuation. Lien du bas : hauteur suffisante.
+    patch('src/slic3r/GUI/AboutDialog.cpp', [
+        ('bool is_zh = wxGetApp().app_config->get("language") == "zh_CN";',
+         'const std::string aps_langue = wxGetApp().app_config->get("language");\n    bool is_zh = aps_langue.rfind("zh", 0) == 0 || aps_langue.rfind("ja", 0) == 0; // APslicer'),
+        (re.compile(r'            wxString find_txt = "";\n            wxString count_txt = "";\n[\s\S]*?            staticText->SetLabel\(find_txt\);\n'),
+         """            // APslicer : coupe propre des lignes
+            const wxString& texte  = text_list[i];
+            const wxString  fermants = wxString::FromUTF8("、。，．・：；？！）」』】〉》…ー々ぁぃぅぇぉっゃゅょァィゥェォッャュョ,.:;!?)");
+            auto large = [](wxUniChar c) { return c.GetValue() >= 0x2E80; };
+            wxString find_txt;
+            size_t   debut = 0, coupe = 0;
+            for (size_t o = 0; o < texte.length(); ++o) {
+                if (o > debut && fermants.Find(texte[o]) == wxNOT_FOUND && (texte[o - 1] == ' ' || large(texte[o]) || large(texte[o - 1])))
+                    coupe = o;
+                if (staticText->GetTextExtent(texte.Mid(debut, o - debut + 1)).x > FromDIP(506) && o > debut) {
+                    if (coupe <= debut) coupe = o;
+                    find_txt += texte.Mid(debut, coupe - debut) + wxUniChar(10);
+                    debut = coupe;
+                }
+            }
+            find_txt += texte.Mid(debut);
+            staticText->SetLabel(find_txt);
+"""),
+        ('m_html->SetMinSize(wxSize(FromDIP(-1), FromDIP(16)));', 'm_html->SetMinSize(wxSize(FromDIP(-1), FromDIP(22)));')])
+    # Accueil : « Orca Cloud » était coupé à côté de « Connexion » ; il passe à la ligne
+    patch('resources/web/homepage/css/home.css', [
+        (re.compile(r'\A(?![\s\S]*APslicer : nom du service)([\s\S]*?\n)(\.AccountName\n\{)'),
+         r'\1/* APslicer : nom du service en entier, sur deux lignes si la place manque */\n.AccountSecondary\n{\n\twhite-space: normal;\n}\n\n\2')])
+    # Menu Simple / Avancé / Expert : cadre et flèche invisibles quand la couleur principale se confond avec le fond (jaune sur jaune)
+    patch('src/slic3r/GUI/Widgets/SwitchButton.cpp', [
+        ('dc.SetPen(wxPen(::aptheme::accent(), 1));', 'dc.SetPen(wxPen(::aptheme::accent_bord(Slic3r::GUI::wxGetApp().dark_mode()), 1));'),
+        ('dc.SetPen(*wxTRANSPARENT_PEN);\n        dc.SetBrush(wxBrush(::aptheme::accent()));', 'dc.SetPen(*wxTRANSPARENT_PEN);\n        dc.SetBrush(wxBrush(::aptheme::accent_bord(Slic3r::GUI::wxGetApp().dark_mode())));')])
+    # Vue 3D en ukrainien : l'apostrophe de « об'єкт » s'affichait « ? »
+    patch('src/slic3r/GUI/ImGuiWrapper.cpp', [
+        ('    0x0100, 0x024F, // Latin Extended-A and Extended-B\n    0x0370', '    0x0100, 0x024F, // Latin Extended-A and Extended-B\n    0x02B9, 0x02BF, // APslicer : apostrophe ukrainienne\n    0x0370')])
+    # Bouton choisi au clavier : cadre à la couleur principale (il restait bleu-vert) ; noir ou blanc sur un bouton rempli
+    patch('src/slic3r/GUI/Widgets/Button.cpp', [
+        ('wxColour focus_clr = clr_arr[is_dark ? 8 : 9];', 'wxColour focus_clr = style == ButtonStyle::Confirm ? wxColour(is_dark ? "#FFFFFF" : "#262E30") : ::aptheme::accent_texte(is_dark); // APslicer')])

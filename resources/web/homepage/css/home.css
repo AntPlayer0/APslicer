@@ -183,6 +183,12 @@ body
 	text-overflow: ellipsis;
 }
 
+/* APslicer : nom du service en entier, sur deux lignes si la place manque */
+.AccountSecondary
+{
+	white-space: normal;
+}
+
 .AccountName
 {
 	display: none;

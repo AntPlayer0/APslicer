@@ -363,7 +363,7 @@ void Button::SetStyle(const ButtonStyle style, const ButtonType type)
                                std::pair(wxColour(clr_arr[4]), (int) StateColor::Enabled));
     bg_color.setTakeFocusedAsHovered(false);
     this->SetBackgroundColor(bg_color);
-    wxColour focus_clr = clr_arr[is_dark ? 8 : 9];
+    wxColour focus_clr = style == ButtonStyle::Confirm ? wxColour(is_dark ? "#FFFFFF" : "#262E30") : ::aptheme::accent_texte(is_dark); // APslicer
     auto border_color  = StateColor(std::pair(wxColour(clr_arr[0]), (int) StateColor::Disabled),
                                     std::pair(wxColour(clr_arr[2]), (int) (StateColor::Hovered | ~StateColor::Focused)),
                                     std::pair(wxColour(focus_clr), (int) StateColor::Focused),
