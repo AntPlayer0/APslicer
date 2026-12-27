@@ -3223,3 +3223,26 @@ bool GUI_App::init_opengl()
         ('void StateColor::SetDarkMode(bool dark) { gDarkMode = dark; }\n', 'void StateColor::SetDarkMode(bool dark) { gDarkMode = dark; }\nbool StateColor::aps_sombre() { return gDarkMode; } // APslicer\n') if 'aps_sombre' not in open('src/slic3r/GUI/Widgets/StateColor.cpp', encoding='utf-8').read() else ('\0', '\0')])
     patch('src/slic3r/GUI/Widgets/Button.cpp', [
         ('bool is_dark = StateColor::darkModeColorFor("#FFFFFF") != wxColour("#FFFFFF");', 'bool is_dark = StateColor::aps_sombre(); // APslicer : juste même avec un fond choisi')])
+
+    # Couleur principale presque égale au fond : ses traits et ses remplissages s'en détachent quand même
+    patch('src/slic3r/GUI/Widgets/StateColor.cpp', [
+        (re.compile(r'\A(?![\s\S]*se confond avec le fond choisi)([\s\S]*?static wxColour couleur_du_mode\(wxColour const &color\)\n\{\n)'),
+         r'\1    // APslicer : la couleur principale se confond avec le fond choisi (noir sur noir, jaune sur jaune)\n'
+         r'    if (color == ::aptheme::accent() && ::aptheme::contraste(color, ::aptheme::fond_actuel(gDarkMode)) < 1.25) return ::aptheme::accent_bord(gDarkMode);\n')])
+    patch('src/slic3r/GUI/BitmapCache.cpp', [
+        ('dark_mode ? ::aptheme::accent_sur_sombre(4.5) : std::string(::aptheme::shade(0));', 'dark_mode ? ::aptheme::accent_sur_sombre(4.5) : std::string(::aptheme::accent_bord(false).GetAsString(wxC2S_HTML_SYNTAX).ToUTF8());')])
+    patch('src/slic3r/GUI/Widgets/WebViewHostDialog.cpp', [
+        ('"--main-color:" + ::aptheme::shade(0) + ";--main-color-fixed:" + ::aptheme::shade(0) + ";"', '"--main-color:" + ::aptheme::accent_web(false) + ";--main-color-fixed:" + ::aptheme::accent_web(false) + ";"'),
+        ('"html:root[data-orca-theme=\\"dark\\"]{--main-color:") + ::aptheme::shade(1) + ";}"',
+         '"html:root[data-orca-theme=\\"dark\\"]{--main-color:") + ::aptheme::accent_web(true) + ";--main-color-fixed:" + ::aptheme::accent_web(true)\n         + ";--checked-bg:" + ::aptheme::mix_hex(::aptheme::palette().r, ::aptheme::palette().g, ::aptheme::palette().b, 0x3A, 0x3C, 0x42, 0.68) + ";}"')])
+    # À propos : la mention d'origine garde le nom de son auteur, et les liens suivent la couleur choisie
+    patch('src/slic3r/GUI/AboutDialog.cpp', [
+        ('_L("Copyright(C) 2026 OrcaSlicer Pte Ltd All Rights Reserved")', 'wxString::FromUTF8("© 2026 OrcaSlicer Pte Ltd (OrcaSlicer) · AntPlayer (APslicer)")'),
+        ('style=\\"color:#009789\\" ', ''),
+        ('"<html>"\n              "<body bgcolor= \\"" + bgr_clr_str + "\\" >"', '"<html>"\n              "<body bgcolor= \\"" + bgr_clr_str + "\\" link=\\"" + aps_lien + "\\">"'),
+        ('          const auto text = from_u8(\n', '          const std::string aps_lien = ::aptheme::accent_texte(wxGetApp().dark_mode()).GetAsString(wxC2S_HTML_SYNTAX).ToStdString(); // APslicer\n          const auto text = from_u8(\n') if 'aps_lien' not in open('src/slic3r/GUI/AboutDialog.cpp', encoding='utf-8').read() else ('\0', '\0'),
+        ('"<html><body bgcolor=\\"" + fond_txt + "\\"><p>"', '"<html><body bgcolor=\\"" + fond_txt + "\\" link=\\"" + ::aptheme::accent_texte(wxGetApp().dark_mode()).GetAsString(wxC2S_HTML_SYNTAX).ToStdString() + "\\"><p>"'),
+    ])
+    patch('src/slic3r/GUI/Widgets/TextInput.cpp', [
+        ('dc.SetTextForeground(label_color.colorForStates(states));',
+         'dc.SetTextForeground((states & StateColor::Enabled) && background_color.count() > 0 ? ::aptheme::texte_lisible(label_color.colorForStates(states), background_color.colorForStates(states)) : label_color.colorForStates(states)); // APslicer')])

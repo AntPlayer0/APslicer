@@ -307,7 +307,7 @@ void TextInput::render(wxDC& dc)
                 pt.x += textSize.x;
                 pt.y = (size.y + textSize.y) / 2 - labelSize.y;
             }
-            dc.SetTextForeground(label_color.colorForStates(states));
+            dc.SetTextForeground((states & StateColor::Enabled) && background_color.count() > 0 ? ::aptheme::texte_lisible(label_color.colorForStates(states), background_color.colorForStates(states)) : label_color.colorForStates(states)); // APslicer
             if(align_right)
                 dc.SetFont(GetFont());
             else
@@ -323,7 +323,7 @@ void TextInput::render(wxDC& dc)
                 pt.x += textSize.x;
                 pt.y = (size.y - labelSize.y - static_tips_size.y - 8) / 2;
             }
-            dc.SetTextForeground(label_color.colorForStates(states));
+            dc.SetTextForeground((states & StateColor::Enabled) && background_color.count() > 0 ? ::aptheme::texte_lisible(label_color.colorForStates(states), background_color.colorForStates(states)) : label_color.colorForStates(states)); // APslicer
             if(align_right)
                 dc.SetFont(GetFont());
             else

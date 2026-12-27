@@ -338,7 +338,7 @@ AboutDialog::AboutDialog()
         liens->SetBorders(2);
         const wxColour fond = GetBackgroundColour();
         const std::string fond_txt = encode_color(ColorRGB(fond.Red(), fond.Green(), fond.Blue()));
-        liens->SetPage(from_u8("<html><body bgcolor=\"" + fond_txt + "\"><p>"
+        liens->SetPage(from_u8("<html><body bgcolor=\"" + fond_txt + "\" link=\"" + ::aptheme::accent_texte(wxGetApp().dark_mode()).GetAsString(wxC2S_HTML_SYNTAX).ToStdString() + "\"><p>"
             "<a href=\"https://discord.gg/GpDeFfbHCJ\">Discord</a> &nbsp;·&nbsp; "
             "<a href=\"https://www.youtube.com/@AntPlayer\">YouTube</a> &nbsp;·&nbsp; "
             "<a href=\"https://www.twitch.tv/antplayer0\">Twitch</a> &nbsp;·&nbsp; "
@@ -358,7 +358,7 @@ AboutDialog::AboutDialog()
 
     copyright_hor_sizer->Add(copyright_ver_sizer, 0, wxLEFT, FromDIP(20));
 
-    wxStaticText *html_text = new wxStaticText(this, wxID_ANY, _L("Copyright(C) 2026 OrcaSlicer Pte Ltd All Rights Reserved"), wxDefaultPosition, wxDefaultSize);
+    wxStaticText *html_text = new wxStaticText(this, wxID_ANY, wxString::FromUTF8("© 2026 OrcaSlicer Pte Ltd (OrcaSlicer) · AntPlayer (APslicer)"), wxDefaultPosition, wxDefaultSize);
     html_text->SetForegroundColour(wxColour(107, 107, 107));
 
     copyright_ver_sizer->Add(html_text, 0, wxALL , 0);
@@ -373,11 +373,12 @@ AboutDialog::AboutDialog()
           m_html->SetBorders(2);
           wxColour   bgr_clr = GetBackgroundColour();
           const auto bgr_clr_str = encode_color(ColorRGB(bgr_clr.Red(), bgr_clr.Green(), bgr_clr.Blue()));
+          const std::string aps_lien = ::aptheme::accent_texte(wxGetApp().dark_mode()).GetAsString(wxC2S_HTML_SYNTAX).ToStdString(); // APslicer
           const auto text = from_u8(
               (boost::format(
               "<html>"
-              "<body bgcolor= \"" + bgr_clr_str + "\" >"
-              "<p style=\"text-align:left\"><a style=\"color:#009789\" href=\"https://www.orcaslicer.com\">https://www.orcaslicer.com</ a></p>"
+              "<body bgcolor= \"" + bgr_clr_str + "\" link=\"" + aps_lien + "\">"
+              "<p style=\"text-align:left\"><a href=\"https://www.orcaslicer.com\">https://www.orcaslicer.com</ a></p>"
               "</body>"
               "</html>")
             ).str());

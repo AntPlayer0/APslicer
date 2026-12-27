@@ -263,6 +263,19 @@ inline wxColour fond_actuel(bool sombre)
     const UserColours& u = user_colours();
     return u.has_bg ? u.bg : sombre ? wxColour(0x36, 0x36, 0x3C) : wxColour(255, 255, 255);
 }
+// Couleur principale des pages web, à la fois remplie (texte blanc dessus) et dessinée sur le fond de la page : assez foncée
+// pour le blanc, assez claire pour se détacher d'une page sombre.
+inline std::string accent_web(bool sombre)
+{
+    const Palette& p = palette();
+    const wxColour page(0x2D, 0x2D, 0x31);
+    auto bonne = [&](const wxColour& c) { return contraste(*wxWHITE, c) >= 3.0 && (!sombre || contraste(c, page) >= 2.0); };
+    if (bonne(accent())) return p.hex;
+    const int vers = contraste(*wxWHITE, accent()) < 3.0 ? 0 : 255;
+    for (double t = 0.04; t < 1.0; t += 0.02)
+        if (const std::string h = mix_hex(p.r, p.g, p.b, vers, vers, vers, t); bonne(wxColour(h))) return h;
+    return p.hex;
+}
 // Un fond choisi décide du mode (dessins clairs sur un fond foncé, et l'inverse) : 1 sombre, 0 clair, -1 pas de fond choisi.
 inline int mode_du_fond(const std::string& bg)
 {
@@ -298,6 +311,9 @@ inline wxColour user_colour_for(const wxColour& c, int quoi = 0)
 {
     const UserColours& u = user_colours();
     if ((!u.has_text && !u.has_bg) || !c.IsOk() || c.Alpha() != wxALPHA_OPAQUE) return c;
+    // une couleur déjà choisie par l'utilisateur n'est pas remplacée une deuxième fois (fond noir pris pour un texte noir)
+    if (u.has_bg && quoi != 2 && c == u.bg) return c;
+    if (u.has_text && quoi != 1 && c == u.text) return c;
     const unsigned long rgb = (unsigned long) (c.Red() << 16 | c.Green() << 8 | c.Blue());
     switch (rgb) {
     // fonds de fenêtre : clair, puis sombre

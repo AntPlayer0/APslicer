@@ -360,7 +360,7 @@ wxBitmap* BitmapCache::load_svg(const std::string &bitmap_name, unsigned target_
     replaces["\"#00FF00\""] = "\"#52c7b8\"";
     if (bitmap_name.find("check_") != std::string::npos) { // APslicer : cadre d une case cochée (visible sur une ligne choisie) et coche lisible
         const wxColour fond(dark_mode ? ::aptheme::shade(1) : ::aptheme::shade(0));
-        replaces["#E8590D"]     = dark_mode ? ::aptheme::accent_sur_sombre(4.5) : std::string(::aptheme::shade(0));
+        replaces["#E8590D"]     = dark_mode ? ::aptheme::accent_sur_sombre(4.5) : std::string(::aptheme::accent_bord(false).GetAsString(wxC2S_HTML_SYNTAX).ToUTF8());
         replaces["stroke:#fff"] = "stroke:" + std::string(::aptheme::texte_lisible(*wxWHITE, fond).GetAsString(wxC2S_HTML_SYNTAX).ToUTF8());
     }
     if (dark_mode) {

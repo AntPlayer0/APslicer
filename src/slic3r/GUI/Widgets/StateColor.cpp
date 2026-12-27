@@ -201,6 +201,8 @@ inline wxColour darkModeColorFor2(wxColour const &color) { return ::aptheme::cou
 
 static wxColour couleur_du_mode(wxColour const &color)
 {
+    // APslicer : la couleur principale se confond avec le fond choisi (noir sur noir, jaune sur jaune)
+    if (color == ::aptheme::accent() && ::aptheme::contraste(color, ::aptheme::fond_actuel(gDarkMode)) < 1.25) return ::aptheme::accent_bord(gDarkMode);
     // APslicer texte et fond : la couleur choisie par l'utilisateur remplace celle d'origine
     if (!gDarkMode) {
         static const wxColour bord("#DBDBDB"), bord_net("#8E9196"); // cadres et cases : assez foncés pour se voir sur du blanc

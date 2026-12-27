@@ -80,12 +80,13 @@ std::string host_theme_vars_css()
     s += ":root[data-orca-theme=\"light\"]{color-scheme:light;}";
     // APslicer : couleur des pages web = couleur choisie (plus forte que global.css)
     s += std::string("html:root,html:root[data-orca-theme]{")
-         + "--main-color:" + ::aptheme::shade(0) + ";--main-color-fixed:" + ::aptheme::shade(0) + ";"
+         + "--main-color:" + ::aptheme::accent_web(false) + ";--main-color-fixed:" + ::aptheme::accent_web(false) + ";"
          + "--main-color-hover:" + ::aptheme::shade(2) + ";--main-color-fixed-hover:" + ::aptheme::shade(2) + ";"
          + "--main-color-brightest:" + ::aptheme::shade(4) + ";}";
     s += std::string("html:root[data-orca-theme=\"light\"],html:root:not([data-orca-theme]){")
          + "--checked-bg:" + ::aptheme::shade(6) + ";--focus-bg:" + ::aptheme::shade(8) + ";}";
-    s += std::string("html:root[data-orca-theme=\"dark\"]{--main-color:") + ::aptheme::shade(1) + ";}";
+    s += std::string("html:root[data-orca-theme=\"dark\"]{--main-color:") + ::aptheme::accent_web(true) + ";--main-color-fixed:" + ::aptheme::accent_web(true)
+         + ";--checked-bg:" + ::aptheme::mix_hex(::aptheme::palette().r, ::aptheme::palette().g, ::aptheme::palette().b, 0x3A, 0x3C, 0x42, 0.68) + ";}";
     // APslicer : accessibilité des pages web. Le navigateur intégré ne voit pas nos polices : elle est jointe à la page.
     if (const std::string fichier = ::aptheme::police_fichier(false); !fichier.empty()) {
         static std::string nom, donnees;
