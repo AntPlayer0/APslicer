@@ -3354,3 +3354,43 @@ bool GUI_App::init_opengl()
 
     # Accueil : petit texte sous « Nouveau projet », « Imprimantes »… presque invisible en mode sombre
     patch('resources/web/homepage/css/home.css', [('.MenuDesc\n{\n\tcolor: var(--fg-color-disabled);', '.MenuDesc\n{\n\tcolor: var(--fg-color-label);')])
+    # « Afficher les étiquettes » était dans le même petit menu que « Ajouter une forme » : un clic à côté et le nom s'écrivait sur l'objet.
+    # Il reste dans le menu d'affichage de la vue 3D, dans Affichage et au clavier.
+    patch('src/slic3r/GUI/GUI_Factories.cpp', [
+        (re.compile(r'    append_menu_items_copy_paste\(&m_default_menu, false\);\n\n    m_default_menu\.AppendSeparator\(\);\n\n    append_menu_check_item\(&m_default_menu, wxID_ANY, _L\("Show Labels"\)[\s\S]*?m_parent\);\n'),
+         '    append_menu_items_copy_paste(&m_default_menu, false); // APslicer : « Show Labels » reste dans le menu d affichage\n')])
+    # Nouvelle forme : elle se posait exactement sur celle du milieu (le contrôle de place d'origine se trompe dès qu'il y a deux objets).
+    # On cherche la place libre la plus proche du milieu du plateau actif, en tenant compte de la taille de l'objet.
+    patch('src/slic3r/GUI/GUI_ObjectList.cpp', [
+        ("""    new_object->instances[0]->set_offset(center ? to_3d(Vec2d(empty_cell(0), empty_cell(1)), -new_object->origin_translation.z()) : bb.center());
+""", """    Vec2d aps_place(empty_cell(0), empty_cell(1)); // APslicer
+    if (center && model.objects.size() > 1) {
+        const BoundingBoxf3 plaque = wxGetApp().plater()->get_partplate_list().get_curr_plate()->get_build_volume();
+        const Vec2d         milieu(plaque.center().x(), plaque.center().y());
+        const double        marge = 10., dx = bb.size().x() / 2. + marge, dy = bb.size().y() / 2. + marge, pas = 5.;
+        std::vector<BoundingBoxf3> pris;
+        for (const ModelObject* o : model.objects)
+            if (o != new_object)
+                for (size_t i = 0; i < o->instances.size(); ++i) pris.emplace_back(o->instance_bounding_box(i));
+        const int nx = int(plaque.size().x() / pas), ny = int(plaque.size().y() / pas);
+        double    mieux = -1.;
+        for (int ix = -nx; ix <= nx; ++ix)
+            for (int iy = -ny; iy <= ny; ++iy) {
+                const Vec2d  c = milieu + pas * Vec2d(ix, iy);
+                const double d = (c - milieu).squaredNorm();
+                if ((mieux >= 0. && d >= mieux) || c.x() - dx + marge < plaque.min.x() || c.x() + dx - marge > plaque.max.x() ||
+                    c.y() - dy + marge < plaque.min.y() || c.y() + dy - marge > plaque.max.y())
+                    continue;
+                if (std::none_of(pris.begin(), pris.end(), [&](const BoundingBoxf3& b) {
+                        return b.min.x() < c.x() + dx && b.max.x() > c.x() - dx && b.min.y() < c.y() + dy && b.max.y() > c.y() - dy; })) {
+                    mieux     = d;
+                    aps_place = c;
+                }
+            }
+    }
+    new_object->instances[0]->set_offset(center ? to_3d(aps_place, -new_object->origin_translation.z()) : bb.center());
+""")])
+
+    # « Ajouter des modèles » se répétait dans ce menu après un changement de langue ou de couleurs
+    patch('src/slic3r/GUI/GUI_Factories.cpp', [
+        ('_L("Add Primitive") , _L("Add Handy models"), _L("Paste"), _L("Show Labels")', '_L("Add Primitive") , _L("Add Handy models"), _L("Add Models"), _L("Paste"), _L("Show Labels")')])

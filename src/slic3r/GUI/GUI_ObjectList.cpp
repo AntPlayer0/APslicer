@@ -2874,7 +2874,32 @@ void ObjectList::load_mesh_object(const std::vector<std::pair<const TriangleMesh
     auto start_point = wxGetApp().plater()->build_volume().bed_center();
     auto empty_cell  = wxGetApp().plater()->canvas3D()->get_nearest_empty_cell({start_point(0), start_point(1)});
 
-    new_object->instances[0]->set_offset(center ? to_3d(Vec2d(empty_cell(0), empty_cell(1)), -new_object->origin_translation.z()) : bb.center());
+    Vec2d aps_place(empty_cell(0), empty_cell(1)); // APslicer
+    if (center && model.objects.size() > 1) {
+        const BoundingBoxf3 plaque = wxGetApp().plater()->get_partplate_list().get_curr_plate()->get_build_volume();
+        const Vec2d         milieu(plaque.center().x(), plaque.center().y());
+        const double        marge = 10., dx = bb.size().x() / 2. + marge, dy = bb.size().y() / 2. + marge, pas = 5.;
+        std::vector<BoundingBoxf3> pris;
+        for (const ModelObject* o : model.objects)
+            if (o != new_object)
+                for (size_t i = 0; i < o->instances.size(); ++i) pris.emplace_back(o->instance_bounding_box(i));
+        const int nx = int(plaque.size().x() / pas), ny = int(plaque.size().y() / pas);
+        double    mieux = -1.;
+        for (int ix = -nx; ix <= nx; ++ix)
+            for (int iy = -ny; iy <= ny; ++iy) {
+                const Vec2d  c = milieu + pas * Vec2d(ix, iy);
+                const double d = (c - milieu).squaredNorm();
+                if ((mieux >= 0. && d >= mieux) || c.x() - dx + marge < plaque.min.x() || c.x() + dx - marge > plaque.max.x() ||
+                    c.y() - dy + marge < plaque.min.y() || c.y() + dy - marge > plaque.max.y())
+                    continue;
+                if (std::none_of(pris.begin(), pris.end(), [&](const BoundingBoxf3& b) {
+                        return b.min.x() < c.x() + dx && b.max.x() > c.x() - dx && b.min.y() < c.y() + dy && b.max.y() > c.y() - dy; })) {
+                    mieux     = d;
+                    aps_place = c;
+                }
+            }
+    }
+    new_object->instances[0]->set_offset(center ? to_3d(aps_place, -new_object->origin_translation.z()) : bb.center());
 
     new_object->ensure_on_bed();
 

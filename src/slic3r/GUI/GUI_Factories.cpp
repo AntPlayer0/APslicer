@@ -1752,13 +1752,7 @@ void MenuFactory::create_default_menu()
         []() {return wxGetApp().plater()->can_add_model(); }, m_parent);
 
     // Right clicking empty space clears the selection, so Copy would never be usable here.
-    append_menu_items_copy_paste(&m_default_menu, false);
-
-    m_default_menu.AppendSeparator();
-
-    append_menu_check_item(&m_default_menu, wxID_ANY, _L("Show Labels"), "",
-        [](wxCommandEvent&) { plater()->show_view3D_labels(!plater()->are_view3D_labels_shown()); plater()->get_current_canvas3D()->post_event(SimpleEvent(wxEVT_PAINT)); }, &m_default_menu,
-        []() { return plater()->is_view3D_shown(); }, []() { return plater()->are_view3D_labels_shown(); }, m_parent);
+    append_menu_items_copy_paste(&m_default_menu, false); // APslicer : « Show Labels » reste dans le menu d affichage
 }
 
 void MenuFactory::create_common_object_menu(wxMenu* menu)
@@ -2939,7 +2933,7 @@ void MenuFactory::update_object_menu()
 
 void MenuFactory::update_default_menu()
 {
-    for (auto& name : { _L("Add Primitive") , _L("Add Handy models"), _L("Paste"), _L("Show Labels") }) {
+    for (auto& name : { _L("Add Primitive") , _L("Add Handy models"), _L("Add Models"), _L("Paste"), _L("Show Labels") }) {
         const auto menu_item_id = m_default_menu.FindItem(name);
         if (menu_item_id != wxNOT_FOUND)
             m_default_menu.Destroy(menu_item_id);
