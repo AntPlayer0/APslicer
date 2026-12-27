@@ -178,17 +178,17 @@ def ajoute_fr(racine):
     po = polib.pofile(po_path, wrapwidth=0)
     n = 0
     for msgid, msgstr in AJOUTS_FR.items():
-        e = po.find(msgid)
+        e = po.find(msgid, include_obsolete_entries=True)
         if e is None:
             po.append(polib.POEntry(msgid=msgid, msgstr=msgstr, tcomment='AI Translated')); n += 1
-        elif e.msgstr != msgstr:
+        elif not e.obsolete and e.msgstr != msgstr:
             e.msgstr = msgstr; n += 1
     for msgid, (sing, plur) in PLURIELS_FR.items():
         e = po.find(msgid)
         if e is not None and e.msgid_plural and e.msgstr_plural != {0: sing, 1: plur}:
             e.msgstr_plural = {0: sing, 1: plur}; n += 1
     for msgid, (pluriel, sing, plur) in PLURIELS_NOUVEAUX.items():
-        e = po.find(msgid)
+        e = po.find(msgid, include_obsolete_entries=True)
         if e is None:
             po.append(polib.POEntry(msgid=msgid, msgid_plural=pluriel, msgstr_plural={0: sing, 1: plur}, tcomment='AI Translated'))
             n += 1

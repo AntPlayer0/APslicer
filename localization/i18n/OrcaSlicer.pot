@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 23:14+0100\n"
+"POT-Creation-Date: 2026-12-27 23:36+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -10959,6 +10959,35 @@ msgstr ""
 msgid "If this is enabled, when starting OrcaSlicer and another instance of the same OrcaSlicer is already running, that instance will be reactivated instead."
 msgstr ""
 
+#. TRN "GPU" is the graphics card; the option only matters on computers that have two of them.
+msgid "Render on the discrete GPU"
+msgstr ""
+
+#. TRN DRI_PRIME is an environment variable name and must stay as it is.
+msgid "On a computer with two GPUs, run OrcaSlicer on the discrete GPU instead of the one that drives the display. Some Wayland systems cannot show frames rendered on the other GPU, or fail to open the window at all. Turn this off if the 3D view stays empty; if OrcaSlicer no longer starts, start it once with DRI_PRIME=0 in the environment to get back here."
+msgstr ""
+
+msgid "(Requires restart)"
+msgstr ""
+
+msgid "Use 12-hour time format"
+msgstr ""
+
+msgid "Show clock times (estimated finish time, recent project dates) in 12-hour format with AM/PM instead of 24-hour format."
+msgstr ""
+
+msgid "Appearance"
+msgstr ""
+
+msgid "Enable dark Mode"
+msgstr ""
+
+msgid "Show splash screen"
+msgstr ""
+
+msgid "Show the splash screen during startup."
+msgstr ""
+
 msgid "Settings panel side"
 msgstr ""
 
@@ -10996,35 +11025,6 @@ msgid "At the bottom"
 msgstr ""
 
 msgid "Where the bar with Prepare, Preview, Device… is shown."
-msgstr ""
-
-#. TRN "GPU" is the graphics card; the option only matters on computers that have two of them.
-msgid "Render on the discrete GPU"
-msgstr ""
-
-#. TRN DRI_PRIME is an environment variable name and must stay as it is.
-msgid "On a computer with two GPUs, run OrcaSlicer on the discrete GPU instead of the one that drives the display. Some Wayland systems cannot show frames rendered on the other GPU, or fail to open the window at all. Turn this off if the 3D view stays empty; if OrcaSlicer no longer starts, start it once with DRI_PRIME=0 in the environment to get back here."
-msgstr ""
-
-msgid "(Requires restart)"
-msgstr ""
-
-msgid "Use 12-hour time format"
-msgstr ""
-
-msgid "Show clock times (estimated finish time, recent project dates) in 12-hour format with AM/PM instead of 24-hour format."
-msgstr ""
-
-msgid "Appearance"
-msgstr ""
-
-msgid "Enable dark Mode"
-msgstr ""
-
-msgid "Show splash screen"
-msgstr ""
-
-msgid "Show the splash screen during startup."
 msgstr ""
 
 msgid "Use window buttons on left side"
