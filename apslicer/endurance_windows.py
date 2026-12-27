@@ -36,6 +36,12 @@ def bilan():
     print('ÉCHECS :', json.dumps(echecs, ensure_ascii=False, indent=1), flush=True)
 
 
+def prive():
+    m = Memoire(); m.cb = ctypes.sizeof(m)
+    ps.GetProcessMemoryInfo(w.HANDLE(h), ctypes.byref(m), m.cb)
+    return m.prive / 1e6
+
+
 def mesure(etape):
     m = Memoire(); m.cb = ctypes.sizeof(m)
     ps.GetProcessMemoryInfo(w.HANDLE(h), ctypes.byref(m), m.cb)
@@ -48,11 +54,11 @@ def mesure(etape):
         bilan(); sys.exit(f"APslicer s'est arrêté tout seul (code {code.value})")
 
 
-def faire(outil, **args):
+def faire(outil, attendre=True, **args):
     t = time.time()
     try:
         r = orca.call(outil, **args)
-        return orca.await_job(r) if isinstance(r, dict) else r
+        return orca.await_job(r) if attendre and isinstance(r, dict) else r
     except Exception as e:  # noqa: BLE001
         cle = f'{outil} {str(e)[:160]}'
         echecs[cle] = echecs.get(cle, 0) + 1
@@ -68,9 +74,16 @@ def image(nom):
         print('  image', nom, e, flush=True)
 
 
+par_onglet = {}
+
+
 def onglets():
     for o in ('apslicer_print_settings', 'apslicer_filament', 'apslicer_printer', 'apslicer_communaute', 'home', 'preview', 'prepare'):
-        faire('view_set', tab=o); time.sleep(.4)
+        g, x, m = u.GetGuiResources(h, 0), u.GetGuiResources(h, 1), prive()
+        faire('view_set', tab=o); time.sleep(.6)
+        p = par_onglet.setdefault(o, [0, 0, 0, 0])
+        if tour > 3:
+            p[0] += 1; p[1] += u.GetGuiResources(h, 0) - g; p[2] += u.GetGuiResources(h, 1) - x; p[3] += prive() - m
 
 
 def tailles():
@@ -78,7 +91,7 @@ def tailles():
 
 
 def parametres():
-    faire('window_open', window='preferences', tab='general'); time.sleep(.5); faire('dialog_answer', button='close')
+    faire('window_open', attendre=False, window='preferences', tab='general'); time.sleep(1.5); faire('dialog_answer', button='close')
 
 
 def decoupe():
@@ -89,6 +102,7 @@ def souris():
     for i in range(60): u.SetCursorPos(100 + i * 20, 30 + (i * 37) % 600); time.sleep(.02)
 
 
+tour = 0
 faire('app_wait', **{'for': 'idle'}); image('0_debut'); mesure('départ')
 faire('project_import', paths=[os.path.abspath('resources/handy_models/3DBenchy.drc')])
 tour = 0
@@ -113,3 +127,4 @@ if len(tours) > 6:
     a, b = tours[len(tours) // 3], tours[-1]
     n = max(1, tours.index(b) - tours.index(a))
     print('PAR TOUR, une fois chaud :', {c: round((b[c] - a[c]) / n, 2) for c in ('gdi', 'fenetres', 'prive_mo', 'handles')}, 'sur', n, 'tours')
+print('PAR ONGLET (fois, GDI, fenêtres, Mo) :', {o: [p[0]] + [round(v / max(1, p[0]), 2) for v in p[1:]] for o, p in par_onglet.items()})
