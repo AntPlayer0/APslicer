@@ -1,21 +1,36 @@
-# APslicer : cache les anciennes versions 1.x (elles redeviennent des brouillons, visibles seulement par le
-# propriétaire du dépôt ; rien n'est supprimé). Le code de la 1.x reste dans la branche apslicer-1-archive.
+# APslicer : cache les versions 3.1.0 et 3.2.0 pendant le développement (elles deviennent des brouillons, visibles
+# seulement par le propriétaire du dépôt), ou les remet. Rien n'est supprimé : fichiers et étiquettes restent.
+# Les autres versions ne sont jamais touchées.
 name: APslicer - cacher les anciennes versions
 
 on:
   workflow_dispatch:
+    inputs:
+      action:
+        description: "Que faire des versions 3.1.0 et 3.2.0 ?"
+        type: choice
+        options: ["cacher", "remettre"]
+        default: "cacher"
 
 permissions:
   contents: write
 
 jobs:
-  cacher:
+  versions:
+    if: github.actor == github.repository_owner
     runs-on: ubuntu-latest
     steps:
-      - name: Anciennes versions en brouillon
+      - name: Versions 3.1.0 et 3.2.0
         env:
           GH_TOKEN: ${{ github.token }}
+          DEPOT: ${{ github.repository }}
+          ACTION: ${{ inputs.action }}
         run: |
-          gh api "repos/${{ github.repository }}/releases?per_page=100" --jq '.[] | select(.draft == false) | select(.tag_name | startswith("v1.")) | .id' | while read -r id; do
-            gh api -X PATCH "repos/${{ github.repository }}/releases/$id" -F draft=true --jq '"caché : " + .name'
+          set -euo pipefail
+          brouillon=true
+          [ "$ACTION" = "remettre" ] && brouillon=false
+          for etiquette in v3.1.0 v3.2.0; do
+            id=$(gh api "repos/$DEPOT/releases?per_page=100" --jq "[.[] | select(.tag_name == \"$etiquette\")][0].id // empty")
+            if [ -z "$id" ]; then echo "$etiquette : introuvable"; exit 1; fi
+            gh api -X PATCH "repos/$DEPOT/releases/$id" -F draft=$brouillon -f tag_name="$etiquette" --jq '.name + " : caché = " + (.draft | tostring)'
           done
