@@ -4,7 +4,11 @@ import ctypes, os, sys, time
 from ctypes import wintypes as w
 sys.argv += ['0', '0']
 sys.path.insert(0, 'apslicer')
-src = open('apslicer/endurance_windows.py', encoding='utf-8').read().split("tour = 0\ndef ouvrir():
+src = open('apslicer/endurance_windows.py', encoding='utf-8').read().split("tour = 0\nfaire('app_wait'")[0]
+exec(compile(src, 'endurance', 'exec'))
+
+
+def ouvrir():
     d = []
     for _ in range(2):
         t = time.time(); faire('window_open', attendre=False, window='preferences', tab='general'); d.append(round(time.time() - t, 2))
