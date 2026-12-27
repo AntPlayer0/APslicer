@@ -7,13 +7,13 @@
 **Le slicer gratuit et libre pour toutes les imprimantes 3D FDM.**
 *The free open-source slicer for every FDM 3D printer.*
 
-[**⬇️ Télécharger / Download**](https://antplayer0.github.io/APslicer/) · [Toutes les versions / All versions](https://github.com/AntPlayer0/APslicer/releases/latest) · [Imprimante manquante / Missing printer](https://github.com/AntPlayer0/APslicer/issues/new?template=imprimante_manquante.yml) · [Signaler un problème / Report a problem](https://github.com/AntPlayer0/APslicer/issues/new/choose)
+**🚧 En développement, bientôt disponible / In development, coming soon** · [Imprimante manquante / Missing printer](https://github.com/AntPlayer0/APslicer/issues/new?template=imprimante_manquante.yml) · [Signaler un problème / Report a problem](https://github.com/AntPlayer0/APslicer/issues/new/choose)
 
 </div>
 
 > [!IMPORTANT]
-> **Pour installer APslicer, clique sur « ⬇️ Télécharger / Download » ci-dessus (la page reconnaît ton ordinateur), pas sur le bouton vert « Code »** : « Code » ne donne que le code source, pas le logiciel.
-> *To install APslicer, click “⬇️ Télécharger / Download” above (the page detects your computer), not the green “Code” button (source code only).*
+> **APslicer est en développement.** La prochaine version est en préparation : les téléchargements reviendront ici dès qu'elle sera prête.
+> *APslicer is in development. The next version is being prepared: downloads will be back here as soon as it is ready.*
 
 ## Pourquoi APslicer ?
 
@@ -29,13 +29,7 @@
 
 ## Installer
 
-| Système | Comment |
-|---|---|
-| **Windows** | [Installateur (.exe)](https://github.com/AntPlayer0/APslicer/releases/latest/download/APslicer_Windows_x64_Installateur.exe) : double-clic puis suivre l'installation (mises à jour proposées automatiquement). Ou [version portable (.zip)](https://github.com/AntPlayer0/APslicer/releases/latest/download/APslicer_Windows_x64_portable.zip). |
-| **Linux** | AppImage ou Flatpak (toutes les distributions : Ubuntu, Mint, Debian, Kali, Fedora…), sur [la page de téléchargement](https://antplayer0.github.io/APslicer/). |
-| **Mac** | Fichier .dmg (puces Apple et Intel), sur [la page de téléchargement](https://antplayer0.github.io/APslicer/). |
-
-Une version Microsoft Store arrive bientôt.
+Bientôt disponible pour Windows, Linux et Mac.
 
 ## Il manque ton imprimante ?
 
@@ -57,13 +51,7 @@ Ouvre une demande avec le formulaire [« Imprimante manquante »](https://github
 
 **Install**
 
-| System | How |
-|---|---|
-| **Windows** | [Installer (.exe)](https://github.com/AntPlayer0/APslicer/releases/latest/download/APslicer_Windows_x64_Installateur.exe): double-click, then follow the steps (updates are offered automatically). Or the [portable version (.zip)](https://github.com/AntPlayer0/APslicer/releases/latest/download/APslicer_Windows_x64_portable.zip). |
-| **Linux** | AppImage or Flatpak (every distribution: Ubuntu, Mint, Debian, Kali, Fedora…), on [the download page](https://antplayer0.github.io/APslicer/). |
-| **Mac** | .dmg file (Apple and Intel chips), on [the download page](https://antplayer0.github.io/APslicer/). |
-
-A Microsoft Store version is coming soon.
+Coming soon for Windows, Linux and Mac.
 
 **Is your printer missing?** Open a request with the [“Missing printer” form](https://github.com/AntPlayer0/APslicer/issues/new?template=imprimante_manquante.yml): brand, model, bed size. It will be added in a future update.
 
