@@ -69,6 +69,10 @@ TETES = {'nozzle_diameter', 'min_layer_height', 'max_layer_height', 'retraction_
          'z_hop', 'z_hop_types', 'nozzle_volume', 'nozzle_flush_dataset'}
 STD = 'Direct Drive Standard'
 machine = lire(os.path.join(src, 'machine', NOM + '.json'))
+if 'min_layer_height' not in machine:
+    # Depuis le 28/12/2026 Creality range lui-même la K3 par taille de buse (comme nous), avec des codes que seul son logiciel
+    # comprend (startup_prime_filament) : on garde nos profils, faits avec son fichier d'avant et déjà testés.
+    print('K3 : nouveau format chez Creality, profils gardés tels quels'); sys.exit(0)
 pm = parents(dest, 'machine', 'fdm_creality_common'); pp = parents(dest, 'process', 'fdm_process_creality_common')
 for d in (dest,):  # on repart de zéro : noms de buses ou de filaments qui auraient changé
     for f in glob.glob(os.path.join(d, '*', '*Creality K3*.json')): os.remove(f)
@@ -95,7 +99,7 @@ for i, b in enumerate(BUSES):
     d['from'] = 'system'; d['instantiation'] = 'true'; d['printer_model'] = NOM; d['printer_variant'] = b
     d.update(valeurs('machine', machine, i, pm))
     d.update(extruder_type=['Direct Drive'] * 4, extruder_variant_list=[STD] * 4, printer_extruder_id=['1', '2', '3', '4'], printer_extruder_variant=[STD] * 4,
-             default_nozzle_volume_type=['Standard'] * 4, extruder_colour=['#FCE94F'] * 4, extruder_offset=['0x0'] * 4, nozzle_type=['brass'] * 4,
+             default_nozzle_volume_type=['Standard'] * 4, extruder_colour=['#FCE94F'] * 4, extruder_offset=['0x0'] * 4, nozzle_type=['hardened_steel'] * 4,
              printer_structure='corexy', default_print_profile=min(faits[b])[1], default_filament_profile=['Hyper PLA @Creality K3' + ('' if b in ('0.4', '0.6') else f' {b} nozzle')],
              printer_notes='APslicer - source : Creality Print. Confiance : profil officiel du fabricant. G-code d origine.')
     ecrire('machine', d)
