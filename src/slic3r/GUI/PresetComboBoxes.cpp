@@ -1275,6 +1275,11 @@ void PlaterPresetComboBox::update()
             clr_picker->SetBitmap(*bitmaps[m_filament_idx]);
         else
             clr_picker->SetBitmap(*get_extruder_color_icon("#F0F0F0FF", std::to_string(m_filament_idx + 1), lround(2 * m_em_unit), lround(2 * m_em_unit)));
+        { // APslicer : bouton à la taille de la pastille, contour compris
+            const int cote = std::max(clr_picker->FromDIP(20), int(lround(2 * wxGetApp().em_unit())));
+            clr_picker->SetMinSize(wxSize(cote, cote));
+            clr_picker->SetSize(wxSize(cote, cote));
+        }
 #ifdef __WXOSX__
         clr_picker->SetLabel(clr_picker->GetLabel()); // Let setBezelStyle: be called
         clr_picker->Refresh();

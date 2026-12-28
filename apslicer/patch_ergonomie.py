@@ -3900,3 +3900,11 @@ ThumbnailsList Plater::priv::generate_thumbnails("""),
         ('ImVec2(start_position.x + height + height / 2, start_position.y + height), IM_COL32_BLACK);', 'ImVec2(start_position.x + height + height / 2, start_position.y + height), aps_contour(extruders_colors[extruder_idx]));'),
         ('ImVec2(p.x + height + height / 2, p.y + height), IM_COL32_BLACK);', 'ImVec2(p.x + height + height / 2, p.y + height), aps_contour(extruders_colors[selection_idx]));'),
     ])
+    # La pastille peut mesurer un ou deux points de plus que son bouton : le bouton prend sa taille, sinon le contour est rogné
+    patch('src/slic3r/GUI/PresetComboBoxes.cpp', [
+        (re.compile(r'(            clr_picker->SetBitmap\(\*get_extruder_color_icon\("#F0F0F0FF", [^\n]*\n)(?!        \{ // APslicer)'),
+         r'\1        { // APslicer : bouton à la taille de la pastille, contour compris\n'
+         r'            const int cote = std::max(clr_picker->FromDIP(20), int(lround(2 * wxGetApp().em_unit())));\n'
+         r'            clr_picker->SetMinSize(wxSize(cote, cote));\n'
+         r'            clr_picker->SetSize(wxSize(cote, cote));\n        }\n'),
+    ])
