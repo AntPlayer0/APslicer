@@ -81,7 +81,7 @@ inline std::string apslicer_image_modele(const std::string& modele)
 
 // Une personne connectée à un compte (Orca Cloud…) ne voit plus les imprimantes enregistrées avant, SANS compte
 // (dossier user/default) : leur adresse réseau disparaissait. On relit ces adresses, sans rien modifier.
-struct ApsProfilSansCompte { std::string nom, modele; DynamicPrintConfig config; };
+struct ApsProfilSansCompte { std::string nom, modele; DynamicPrintConfig config; std::string parent; }; // parent : préréglage chargé
 inline std::vector<ApsProfilSansCompte> aps_profils_sans_compte()
 {
     std::vector<ApsProfilSansCompte> liste;
@@ -97,7 +97,7 @@ inline std::vector<ApsProfilSansCompte> aps_profils_sans_compte()
             if (j.value("print_host", std::string()).empty()) continue;
             const Preset* parent = static_cast<const PresetCollection&>(pb->printers).find_preset(j.value("inherits", std::string()), false);
             if (parent == nullptr) continue;
-            ApsProfilSansCompte p{j.value("name", std::string()), parent->config.opt_string("printer_model"), parent->config};
+            ApsProfilSansCompte p{j.value("name", std::string()), parent->config.opt_string("printer_model"), parent->config, parent->name};
             ConfigSubstitutionContext sub(ForwardCompatibilitySubstitutionRule::EnableSilent);
             for (const char* cle : {"host_type", "print_host", "print_host_webui", "printhost_apikey", "printhost_port", "printhost_authorization_type",
                                     "printhost_user", "printhost_password", "printhost_cafile", "printhost_ssl_ignore_revoke",

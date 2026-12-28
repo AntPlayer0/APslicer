@@ -1,8 +1,8 @@
 #pragma once
 
 // APslicer : envoyer la même plaque à plusieurs imprimantes d'un coup.
-// La fenêtre ne s'ouvre que si au moins 2 imprimantes du modèle choisi sont connues. Le G-code est fait pour un modèle et une
-// buse : les imprimantes avec une autre buse sont montrées, mais pas cochables (il faut redécouper pour elles).
+// La fenêtre ne s'ouvre que si au moins 2 imprimantes sont connues. Le G-code est fait pour un modèle et une buse : pour les autres
+// modèles ou une autre buse, APslicer redécoupe tout seul (APslicerAutreModele.hpp).
 // Chaque ligne dit si l'imprimante est libre, et quelle bobine est montée (choisie dans l'onglet Appareil).
 #include "APslicerCreality.hpp"
 #include "GUI.hpp"
@@ -43,7 +43,8 @@
 
 namespace Slic3r::GUI {
 
-struct ApsConnexion { std::string nom, adresse; DynamicPrintConfig config; };
+// profil : préréglage de l'imprimante, quand la plaque doit être redécoupée pour elle (autre modèle, autre buse) ; vide sinon
+struct ApsConnexion { std::string nom, adresse; DynamicPrintConfig config; std::string profil; };
 
 // Premier hôte d'une adresse « Wi-Fi;câble », sans http:// ni port
 inline std::string aps_hote(std::string adresse)
@@ -96,7 +97,7 @@ public:
         SetBackgroundColour(*wxWHITE);
         SetFont(Label::Body_14);
         auto* sizer = new wxBoxSizer(wxVERTICAL);
-        auto* texte = new wxStaticText(this, wxID_ANY, _L("Check one or more printers: the same plate is sent to all of them. Make sure every bed is empty and clean."));
+        auto* texte = new wxStaticText(this, wxID_ANY, _L("Check one or more printers: the same plate is sent to all of them. If the model is different, APslicer slices the plate again for it. Make sure every bed is empty and clean."));
         texte->Wrap(FromDIP(520));
         sizer->Add(texte, 0, wxALL, FromDIP(16));
 
@@ -146,12 +147,16 @@ protected:
     void on_dpi_changed(const wxRect&) override { GetSizer()->SetSizeHints(this); Refresh(); }
 
 private:
-    struct Ligne { LabeledCheckBox* coche; wxStaticText* infos; std::string bobine; ApsEtat etat; bool bonne_buse; };
+    struct Ligne { LabeledCheckBox* coche; wxStaticText* infos; std::string bobine; ApsEtat etat; };
 
-    bool meme_buse(const DynamicPrintConfig& c) const
+    static wxImage image_de(const DynamicPrintConfig& c)
     {
-        const auto *a = m_plaque.option<ConfigOptionFloats>("nozzle_diameter"), *b = c.option<ConfigOptionFloats>("nozzle_diameter");
-        return a == nullptr || b == nullptr || a->values == b->values;
+        wxImage image;
+        const std::string url = apslicer_image_modele(c.has("printer_model") ? c.opt_string("printer_model") : std::string());
+        if (url.empty()) return image;
+        const wxString chemin = wxFileName::URLToFileName(from_u8(url)).GetFullPath();
+        if (wxFileExists(chemin)) image.LoadFile(chemin);
+        return image;
     }
 
     void remplir(std::vector<ApsConnexion> liste)
@@ -166,26 +171,18 @@ private:
         m_lignes.clear();
         m_zone->GetSizer()->Clear(true);
 
-        wxImage image;
-        const std::string url = apslicer_image_modele(m_plaque.has("printer_model") ? m_plaque.opt_string("printer_model") : std::string());
-        if (!url.empty()) {
-            const wxString chemin = wxFileName::URLToFileName(from_u8(url)).GetFullPath();
-            if (wxFileExists(chemin)) image.LoadFile(chemin);
-        }
         const int cote = FromDIP(48);
         for (size_t i = 0; i < m_liste.size(); ++i) {
             const std::string hote = aps_hote(m_liste[i].adresse);
             auto* rang = new wxBoxSizer(wxHORIZONTAL);
             Ligne l;
-            l.bonne_buse = meme_buse(m_liste[i].config);
             l.etat       = ApsEtat::Inconnu;
             l.bobine     = aps_carnet("bobine:" + hote);
             l.coche      = new LabeledCheckBox(m_zone);
-            l.coche->SetValue(l.bonne_buse && std::find(cochees.begin(), cochees.end(), hote) != cochees.end());
-            l.coche->Enable(l.bonne_buse);
+            l.coche->SetValue(std::find(cochees.begin(), cochees.end(), hote) != cochees.end());
             l.coche->Bind(wxEVT_CHECKBOX, [this](wxCommandEvent& e) { e.Skip(); CallAfter([this] { maj(); }); });
             rang->Add(l.coche, 0, wxALIGN_CENTER_VERTICAL | wxRIGHT, FromDIP(8));
-            if (image.IsOk()) {
+            if (const wxImage image = image_de(m_liste[i].config); image.IsOk()) {
                 const double r = double(cote) / std::max(image.GetWidth(), image.GetHeight());
                 rang->Add(new wxStaticBitmap(m_zone, wxID_ANY, wxBitmap(image.Scale(std::max(1, int(image.GetWidth() * r)), std::max(1, int(image.GetHeight() * r)), wxIMAGE_QUALITY_HIGH))),
                           0, wxALIGN_CENTER_VERTICAL | wxRIGHT, FromDIP(12));
@@ -201,8 +198,7 @@ private:
             m_zone->GetSizer()->Add(rang, 0, wxEXPAND | wxTOP | wxBOTTOM, FromDIP(6));
             m_lignes.push_back(l);
         }
-        if (choisies().empty()) // rien de retenu : la première, comme avant
-            for (Ligne& l : m_lignes) if (l.bonne_buse) { l.coche->SetValue(true); break; }
+        if (choisies().empty() && !m_lignes.empty()) m_lignes.front().coche->SetValue(true); // rien de retenu : la première, comme avant
         for (size_t i = 0; i < m_lignes.size(); ++i) { ecrire(i, true); lire(i); }
 
         m_zone->FitInside();
@@ -217,12 +213,12 @@ private:
     void ecrire(size_t i, bool lecture)
     {
         Ligne& l = m_lignes[i];
-        wxString t = !l.bonne_buse                 ? _L("Another nozzle size: slice again for this printer") :
-                     lecture                       ? _L("Checking...") :
+        wxString t = lecture                       ? _L("Checking...") :
                      l.etat == ApsEtat::Libre      ? _L_CONTEXT("Free", "Printer state") :
                      l.etat == ApsEtat::Occupee    ? _L("Printing") :
                      l.etat == ApsEtat::Absente    ? _L("Does not answer (switched off?)") : _L("Connected");
         t += wxString::FromUTF8(" · ") + from_u8(m_liste[i].adresse);
+        if (!m_liste[i].profil.empty()) t += wxString::FromUTF8(" · ") + _L("sliced again for this printer");
         if (!l.bobine.empty()) t += wxString::FromUTF8(" · ") + from_u8(l.bobine);
         l.infos->SetLabel(t);
         l.infos->SetToolTip(t);

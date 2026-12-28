@@ -3772,3 +3772,89 @@ int apslicer_creality_etat(const std::string& hote)
          '    m_top_sizer->Add(m_search_item      , 0, wxALIGN_CENTER_VERTICAL | wxLEFT | wxRIGHT, FromDIP(SidebarProps::ContentMargin())); // APslicer : toujours affichée\n'
          '    m_top_sizer->AddStretchSpacer(1); // APslicer : tout reste groupé à gauche\n'),
     ])
+    # Même plaque pour une imprimante d'un autre modèle : redécoupée en arrière-plan (APslicerAutreModele.hpp), après l'envoi de la plaque
+    patch('src/slic3r/GUI/Plater.cpp', [
+        (re.compile(r'\A(?![\s\S]*#include "APslicerAutreModele\.hpp")([\s\S]*?#include "APslicerImprimer\.hpp"\n)'), r'\1#include "APslicerAutreModele.hpp"\n'),
+        (re.compile(r'(    std::vector<DynamicPrintConfig> m_aps_autres;\n)(?!    std::vector<ApsConnexion> m_aps_differentes)'),
+         r'\1    std::vector<ApsConnexion> m_aps_differentes, m_aps_a_redecouper; // autres modèles : choisis, puis en attente de la fin de l\'envoi\n'
+         r'    bool m_aps_seulement_differentes{false};\n    PrintHostUpload m_aps_envoi_commun;\n    void aps_redecouper();\n'),
+        ('    if (p->m_aps_imprimer_apres == 1) { aps_envoi = p->m_aps_envoi; aps_autres = p->m_aps_autres; } // déjà choisi',
+         '    if (p->m_aps_imprimer_apres == 1) { aps_envoi = p->m_aps_envoi; aps_autres = p->m_aps_autres; } // choix déjà fait'),
+        ('    else if (!aps_preparer_envoi(this, aps_envoi, aps_autres)) return;\n',
+         '    else if (!aps_preparer_envoi(this, aps_envoi, aps_autres, p->m_aps_differentes, p->m_aps_seulement_differentes)) return;\n'),
+        ('    p->export_gcode(fs::path(), false, std::move(upload_job));\n',
+         '    p->m_aps_a_redecouper = p->m_aps_differentes; // APslicer : les autres modèles, une fois cet envoi préparé\n'
+         '    p->m_aps_envoi_commun = upload_job.upload_data;\n'
+         '    if (p->m_aps_seulement_differentes) { p->aps_redecouper(); return; }\n'
+         '    p->export_gcode(fs::path(), false, std::move(upload_job)); // APslicer\n'),
+        (re.compile(r"(    // APslicer : « Imprimer » attendait la fin de cette découpe\n    if \(m_aps_imprimer_apres == 2\) \{\n[^\n]*\n[^\n]*\n    \}\n)(?!    else if \(!m_aps_a_redecouper)"),
+         r'\1    else if (!m_aps_a_redecouper.empty()) {\n        if (evt.success()) q->CallAfter([this] { aps_redecouper(); });\n        else m_aps_a_redecouper.clear(); // annulé ou en erreur : on ne continue pas sans la personne\n    }\n'),
+        (re.compile(r'(?<!\} // aps_redecouper\n)\nThumbnailsList Plater::priv::generate_thumbnails\('), lambda m: """
+// APslicer : la plaque pour les imprimantes d'un autre modèle, l'une après l'autre, en arrière-plan. Le projet ouvert ne change pas.
+void Plater::priv::aps_redecouper()
+{
+    const std::vector<ApsConnexion> liste = std::move(m_aps_a_redecouper);
+    m_aps_a_redecouper.clear();
+    PartPlate* plaque = partplate_list.get_curr_plate();
+    if (plaque == nullptr || wxGetApp().preset_bundle == nullptr) return;
+    const std::vector<int> filaments = plaque->get_extruders();
+    if (filaments.size() > 1) {
+        show_error(q, _L("This plate uses several filaments: APslicer cannot slice it again by itself for another printer model. Choose that printer, check the colors, then print."));
+        return;
+    }
+    for (const ApsConnexion& c : liste) {
+        try {
+            auto config = std::make_shared<DynamicPrintConfig>(aps_config_autre_modele(*wxGetApp().preset_bundle, c.profil, filaments.empty() ? 0 : size_t(std::max(1, filaments.front()) - 1)));
+            auto modele = std::make_shared<Model>(aps_modele_autre_plateau(model, [plaque](size_t o, size_t i) { return plaque->contain_instance(int(o), int(i)); }, *config));
+            // les images de la pièce viennent de la vue 3D : préparées ici, dans le fil principal
+            auto images = std::make_shared<ThumbnailsList>();
+            for (const auto& [format, taille] : GCodeThumbnails::make_and_check_thumbnail_list(*config).first)
+                for (ThumbnailData& d : generate_thumbnails(ThumbnailsParams{{taille}, true, true, true, true, partplate_list.get_curr_plate_index()}, Camera::EType::Ortho))
+                    images->push_back(std::move(d));
+            auto fichier = std::make_shared<fs::path>(fs::temp_directory_path() / fs::unique_path("." SLIC3R_APP_KEY ".upload.%%%%-%%%%-%%%%-%%%%"));
+            auto fini    = std::make_shared<bool>(false);
+            const std::string texte = format(_u8L("Slicing for %1%"), c.nom);
+            queue_job(q->get_ui_job_worker(),
+                [config, modele, images, fichier, fini, texte](Job::Ctl& ctl) {
+                    *fini = aps_decouper_autre_modele(*modele, *config, fichier->string(),
+                        [&ctl, &texte](int pct) { ctl.update_status(std::clamp(pct, 0, 99), texte); return !ctl.was_canceled(); },
+                        [images](const ThumbnailsParams& p) {
+                            ThumbnailsList l;
+                            for (const ThumbnailData& d : *images)
+                                if (!p.sizes.empty() && l.empty() && int(d.width) == int(p.sizes.front().x()) && int(d.height) == int(p.sizes.front().y())) l.push_back(d);
+                            return l;
+                        });
+                    ctl.update_status(100, texte);
+                },
+                [this, c, fichier, fini, commun = m_aps_envoi_commun](bool annule, std::exception_ptr& erreur) {
+                    std::string message;
+                    if (erreur) {
+                        try { std::rethrow_exception(erreur); }
+                        catch (const std::exception& e) { message = e.what(); }
+                        catch (...) { message = "?"; }
+                        erreur = nullptr;
+                    }
+                    if (annule || !*fini) {
+                        boost::system::error_code ec;
+                        fs::remove(*fichier, ec);
+                        if (!message.empty()) show_error(q, from_u8(c.nom + " : " + message));
+                        return;
+                    }
+                    DynamicPrintConfig connexion = c.config;
+                    PrintHostJob       envoi(&connexion);
+                    if (envoi.empty()) return;
+                    envoi.upload_data.source_path = *fichier;
+                    envoi.upload_data.post_action = commun.post_action;
+                    std::string nom = Slic3r::fold_utf8_to_ascii(commun.upload_path.stem().string() + "_" + connexion.opt_string("printer_model"));
+                    std::replace(nom.begin(), nom.end(), ' ', '_');
+                    envoi.upload_data.upload_path = nom + ".gcode";
+                    wxGetApp().printhost_job_queue().enqueue(std::move(envoi));
+                });
+        } catch (const std::exception& e) {
+            show_error(q, from_u8(c.nom + " : " + e.what()));
+        }
+    }
+} // aps_redecouper
+
+ThumbnailsList Plater::priv::generate_thumbnails("""),
+    ])

@@ -59,17 +59,43 @@ inline std::vector<ApsConnexion> aps_connexions_du_modele()
     const Preset& edite = pb->printers.get_edited_preset();
     if (const std::string adresse = aps_adresse(edite.config); !adresse.empty()) {
         vues.insert(aps_hote(adresse));
-        liste.push_back({edite.label(false), adresse, edite.config});
+        liste.push_back({edite.label(false), adresse, edite.config, {}});
     }
     for (const Preset& p : pb->printers) {
         const auto* m = p.config.option<ConfigOptionString>("printer_model");
         const std::string adresse = aps_adresse(p.config);
         if (&p == &pb->printers.get_selected_preset()) continue; // déjà en tête
         if (p.is_default || !p.is_visible || m == nullptr || m->value != modele->value || adresse.empty()) continue;
-        if (vues.insert(aps_hote(adresse)).second) liste.push_back({p.label(false), adresse, p.config});
+        if (vues.insert(aps_hote(adresse)).second) liste.push_back({p.label(false), adresse, p.config, {}});
     }
     for (const ApsProfilSansCompte& p : aps_autres_adresses(modele->value))
-        if (vues.insert(aps_hote(aps_adresse(p.config))).second) liste.push_back({p.nom, aps_adresse(p.config), p.config});
+        if (vues.insert(aps_hote(aps_adresse(p.config))).second) liste.push_back({p.nom, aps_adresse(p.config), p.config, {}});
+    const auto* buse = edite.config.option<ConfigOptionFloats>("nozzle_diameter"); // autre buse : redécouper
+    liste.erase(std::remove_if(liste.begin(), liste.end(), [&](const ApsConnexion& c) {
+        const auto* b = c.config.option<ConfigOptionFloats>("nozzle_diameter");
+        return buse != nullptr && b != nullptr && b->values != buse->values;
+    }), liste.end());
+    return liste;
+}
+
+// Imprimantes connues d'un AUTRE modèle, ou du même modèle avec une autre buse : la plaque sera redécoupée pour elles
+inline std::vector<ApsConnexion> aps_connexions_autres(const std::vector<ApsConnexion>& deja)
+{
+    std::vector<ApsConnexion> liste;
+    const PresetBundle* pb = wxGetApp().preset_bundle;
+    if (pb == nullptr) return liste;
+    const auto* pdm = pb->printers.get_edited_preset().config.option<ConfigOptionEnum<PrintHostType>>("host_type");
+    if (pdm == nullptr) return liste;
+    std::set<std::string> vues;
+    for (const ApsConnexion& c : deja) vues.insert(aps_hote(c.adresse));
+    auto ajouter = [&](const std::string& nom, const DynamicPrintConfig& c, const std::string& profil) {
+        const std::string adresse = aps_adresse(c);
+        if (adresse.empty() || profil.empty() || !vues.insert(aps_hote(adresse)).second) return;
+        liste.push_back({nom, adresse, c, profil});
+    };
+    for (const Preset& p : pb->printers)
+        if (!p.is_default && p.is_visible && p.printer_technology() == ptFFF && &p != &pb->printers.get_selected_preset()) ajouter(p.label(false), p.config, p.name);
+    for (const ApsProfilSansCompte& p : aps_profils_sans_compte()) ajouter(p.nom, p.config, p.parent);
     return liste;
 }
 
@@ -220,13 +246,16 @@ inline bool aps_type_cherchable(const DynamicPrintConfig& c)
 }
 
 // Prépare l'envoi : « envoi » = première imprimante, « autres » = les suivantes si plusieurs sont cochées.
+// « differentes » = imprimantes pour lesquelles il faut redécouper ; seulement_differentes : aucune ne prend le G-code de la plaque.
 // Renvoie false si la personne annule.
-inline bool aps_preparer_envoi(wxWindow* parent, DynamicPrintConfig& envoi, std::vector<DynamicPrintConfig>& autres)
+inline bool aps_preparer_envoi(wxWindow* parent, DynamicPrintConfig& envoi, std::vector<DynamicPrintConfig>& autres, std::vector<ApsConnexion>& differentes, bool& seulement_differentes)
 {
     static const std::vector<std::string> CLES{"host_type", "print_host", "print_host_webui", "printhost_apikey", "printhost_cafile", "printhost_port",
                                                "printhost_authorization_type", "printhost_user", "printhost_password", "printhost_ssl_ignore_revoke",
                                                "flashforge_serial_number", "use_3mf"};
     autres.clear();
+    differentes.clear();
+    seulement_differentes = false;
     std::vector<ApsConnexion> liste = aps_connexions_du_modele();
     if (liste.empty() && aps_creality(envoi)) {
         const std::string modele = envoi.opt_string("printer_model"), trouvee = aps_chercher_creality(parent, modele, {});
@@ -256,11 +285,14 @@ inline bool aps_preparer_envoi(wxWindow* parent, DynamicPrintConfig& envoi, std:
         envoi = wxGetApp().preset_bundle->printers.get_edited_preset().config;
         return !aps_adresse(envoi).empty();
     }
+    const std::vector<ApsConnexion> autres_modeles = aps_connexions_autres(liste);
+    liste.insert(liste.end(), autres_modeles.begin(), autres_modeles.end());
     if (liste.size() > 1) {
         const std::string modele = envoi.has("printer_model") ? envoi.opt_string("printer_model") : std::string();
+        auto avec_autres = [](std::vector<ApsConnexion> l) { const auto a = aps_connexions_autres(l); l.insert(l.end(), a.begin(), a.end()); return l; };
         std::function<std::vector<ApsConnexion>()> chercher;
-        if (aps_creality(envoi)) chercher = [parent, modele] { return aps_chercher_toutes(parent, modele); };
-        else if (aps_type_cherchable(envoi)) chercher = [parent, &envoi] { aps_chercher_et_choisir(parent, envoi, true); return aps_connexions_du_modele(); };
+        if (aps_creality(envoi)) chercher = [avec_autres, parent, modele] { return avec_autres(aps_chercher_toutes(parent, modele)); };
+        else if (aps_type_cherchable(envoi)) chercher = [avec_autres, parent, &envoi] { aps_chercher_et_choisir(parent, envoi, true); return avec_autres(aps_connexions_du_modele()); };
         ApsChoixImprimantes dlg(parent, liste, envoi, chercher);
         if (dlg.ShowModal() != wxID_OK) return false;
         liste = dlg.choisies();
@@ -270,6 +302,15 @@ inline bool aps_preparer_envoi(wxWindow* parent, DynamicPrintConfig& envoi, std:
         aps_noter("cochees", cochees);
     }
     const DynamicPrintConfig plaque = envoi;
+    for (const ApsConnexion& c : liste)
+        if (!c.profil.empty()) { differentes.push_back(c); aps_verifier_adresse(parent, differentes.back().config); }
+    liste.erase(std::remove_if(liste.begin(), liste.end(), [](const ApsConnexion& c) { return !c.profil.empty(); }), liste.end());
+    if (liste.empty()) { // la fenêtre d'envoi montre la première
+        seulement_differentes = true;
+        for (const std::string& cle : CLES)
+            if (const ConfigOption* o = differentes.front().config.option(cle); o != nullptr) envoi.set_key_value(cle, o->clone());
+        return true;
+    }
     for (size_t i = 0; i < liste.size(); ++i) {
         DynamicPrintConfig c = plaque;
         for (const std::string& cle : CLES)
