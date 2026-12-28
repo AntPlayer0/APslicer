@@ -294,7 +294,9 @@ private:
         }
         const int libre = GetParent()->GetClientSize().x - autres, menu = FromDIP(choisie()), r_mini = FromDIP(160), r_max = FromDIP(300);
         const int r = std::clamp(libre - menu, r_mini, r_max);
-        m_menu->SetMinSize(wxSize(std::clamp(menu, FromDIP(80), std::max(FromDIP(80), libre - r)), -1));
+        // la hauteur est donnée : ce menu prend sinon sa hauteur du moment, et elle vaut zéro à l'ouverture de la fenêtre
+        const int h = m_menu->GetMinSize().y > FromDIP(16) ? m_menu->GetMinSize().y : 3 * wxGetApp().em_unit();
+        m_menu->SetMinSize(wxSize(std::clamp(menu, FromDIP(80), std::max(FromDIP(80), libre - r)), h));
         m_recherche->SetMinSize(wxSize(r, -1));
     }
     void fin()
