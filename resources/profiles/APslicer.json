@@ -1,6 +1,6 @@
 {
 	"name": "APslicer",
-	"version": "01.2612.28.0001",
+	"version": "01.2612.28.1330",
 	"force_update": "0",
 	"description": "APslicer : imprimantes absentes d'OrcaSlicer (anciennes, grand format, nouveautés)",
 	"machine_model_list": [
@@ -2605,6 +2605,10 @@
 			"sub_path": "machine/Flsun QQ-S Klipper.json"
 		},
 		{
+			"name": "Flsun Super Racer",
+			"sub_path": "machine/Flsun Super Racer.json"
+		},
+		{
 			"name": "Flsun Super Racer Klipper",
 			"sub_path": "machine/Flsun Super Racer Klipper.json"
 		},
@@ -3685,6 +3689,14 @@
 			"sub_path": "machine/Kingroon KP5L-DIY Klipper.json"
 		},
 		{
+			"name": "Kingroon KP5L-STOCK",
+			"sub_path": "machine/Kingroon KP5L-STOCK.json"
+		},
+		{
+			"name": "Kingroon KP5L-STOCK Klipper",
+			"sub_path": "machine/Kingroon KP5L-STOCK Klipper.json"
+		},
+		{
 			"name": "Koonovo Elf",
 			"sub_path": "machine/Koonovo Elf.json"
 		},
@@ -3851,6 +3863,14 @@
 		{
 			"name": "Labists ET4 Klipper",
 			"sub_path": "machine/Labists ET4 Klipper.json"
+		},
+		{
+			"name": "Laser K40",
+			"sub_path": "machine/Laser K40.json"
+		},
+		{
+			"name": "Laser K40 Klipper",
+			"sub_path": "machine/Laser K40 Klipper.json"
 		},
 		{
 			"name": "Leapfrog Bolt Pro",
@@ -4573,6 +4593,14 @@
 			"sub_path": "machine/Mingda Magician X Klipper.json"
 		},
 		{
+			"name": "Mingda Magician X2",
+			"sub_path": "machine/Mingda Magician X2.json"
+		},
+		{
+			"name": "Mingda Magician X2 Klipper",
+			"sub_path": "machine/Mingda Magician X2 Klipper.json"
+		},
+		{
 			"name": "Mingda Rock3Pro",
 			"sub_path": "machine/Mingda Rock3Pro.json"
 		},
@@ -4865,8 +4893,28 @@
 			"sub_path": "machine/Original Prusa MK3.9S MMU3.json"
 		},
 		{
+			"name": "Original Prusa MK4",
+			"sub_path": "machine/Original Prusa MK4.json"
+		},
+		{
 			"name": "Original Prusa MK4 Input Shaper",
 			"sub_path": "machine/Original Prusa MK4 Input Shaper.json"
+		},
+		{
+			"name": "Original Prusa MK4 MMU3",
+			"sub_path": "machine/Original Prusa MK4 MMU3.json"
+		},
+		{
+			"name": "Original Prusa MK4S",
+			"sub_path": "machine/Original Prusa MK4S.json"
+		},
+		{
+			"name": "Original Prusa MK4S MMU3",
+			"sub_path": "machine/Original Prusa MK4S MMU3.json"
+		},
+		{
+			"name": "Original Prusa XL",
+			"sub_path": "machine/Original Prusa XL.json"
 		},
 		{
 			"name": "Original Prusa XL - 2T",
@@ -4875,6 +4923,10 @@
 		{
 			"name": "Original Prusa XL - 2T Input Shaper",
 			"sub_path": "machine/Original Prusa XL - 2T Input Shaper.json"
+		},
+		{
+			"name": "Original Prusa XL - 5T",
+			"sub_path": "machine/Original Prusa XL - 5T.json"
 		},
 		{
 			"name": "Original Prusa XL - 5T Input Shaper",
@@ -5227,6 +5279,14 @@
 		{
 			"name": "Prusa i3 Klipper",
 			"sub_path": "machine/Prusa i3 Klipper.json"
+		},
+		{
+			"name": "Prusa i3 MK2S",
+			"sub_path": "machine/Prusa i3 MK2S.json"
+		},
+		{
+			"name": "Prusa i3 MK2S Klipper",
+			"sub_path": "machine/Prusa i3 MK2S Klipper.json"
 		},
 		{
 			"name": "Prusa i3 MK3S+",
@@ -6713,6 +6773,70 @@
 			"sub_path": "machine/Simax Mi-M200 Klipper.json"
 		},
 		{
+			"name": "Simulator Bedslinger",
+			"sub_path": "machine/Simulator Bedslinger.json"
+		},
+		{
+			"name": "Simulator Bedslinger Klipper",
+			"sub_path": "machine/Simulator Bedslinger Klipper.json"
+		},
+		{
+			"name": "Simulator Cube Cartesian",
+			"sub_path": "machine/Simulator Cube Cartesian.json"
+		},
+		{
+			"name": "Simulator Cube Cartesian Klipper",
+			"sub_path": "machine/Simulator Cube Cartesian Klipper.json"
+		},
+		{
+			"name": "Simulator Cube CoreXY",
+			"sub_path": "machine/Simulator Cube CoreXY.json"
+		},
+		{
+			"name": "Simulator Cube CoreXY Klipper",
+			"sub_path": "machine/Simulator Cube CoreXY Klipper.json"
+		},
+		{
+			"name": "Simulator Plotter Hanging",
+			"sub_path": "machine/Simulator Plotter Hanging.json"
+		},
+		{
+			"name": "Simulator Plotter Hanging Klipper",
+			"sub_path": "machine/Simulator Plotter Hanging Klipper.json"
+		},
+		{
+			"name": "Simulator Plotter Polar",
+			"sub_path": "machine/Simulator Plotter Polar.json"
+		},
+		{
+			"name": "Simulator Plotter Polar Klipper",
+			"sub_path": "machine/Simulator Plotter Polar Klipper.json"
+		},
+		{
+			"name": "Simulator Plotter XY",
+			"sub_path": "machine/Simulator Plotter XY.json"
+		},
+		{
+			"name": "Simulator Plotter XY 4 Pens",
+			"sub_path": "machine/Simulator Plotter XY 4 Pens.json"
+		},
+		{
+			"name": "Simulator Plotter XY 4 Pens Klipper",
+			"sub_path": "machine/Simulator Plotter XY 4 Pens Klipper.json"
+		},
+		{
+			"name": "Simulator Plotter XY Klipper",
+			"sub_path": "machine/Simulator Plotter XY Klipper.json"
+		},
+		{
+			"name": "Simulator Toolchanger",
+			"sub_path": "machine/Simulator Toolchanger.json"
+		},
+		{
+			"name": "Simulator Toolchanger Klipper",
+			"sub_path": "machine/Simulator Toolchanger Klipper.json"
+		},
+		{
 			"name": "Sindoh 3DWOX 1",
 			"sub_path": "machine/Sindoh 3DWOX 1.json"
 		},
@@ -7603,6 +7727,10 @@
 		{
 			"name": "Ultimaker S-line",
 			"sub_path": "machine/Ultimaker S-line.json"
+		},
+		{
+			"name": "Ultimaker Ultimaker2",
+			"sub_path": "machine/Ultimaker Ultimaker2.json"
 		},
 		{
 			"name": "Ultimaker Ultimaker2 Klipper",
@@ -8707,54 +8835,6 @@
 			"sub_path": "process/0.14mm Standard @Creality GS-03 0.2 nozzle.json"
 		},
 		{
-			"name": "0.15mm Standard @Original Prusa MINI  MINI+ 0.4 nozzle",
-			"sub_path": "process/0.15mm Standard @Original Prusa MINI  MINI+ 0.4 nozzle.json"
-		},
-		{
-			"name": "0.15mm Standard @Original Prusa i3 MK2.5 0.4 nozzle",
-			"sub_path": "process/0.15mm Standard @Original Prusa i3 MK2.5 0.4 nozzle.json"
-		},
-		{
-			"name": "0.15mm Standard @Original Prusa i3 MK2.5 MMU2 0.4 nozzle",
-			"sub_path": "process/0.15mm Standard @Original Prusa i3 MK2.5 MMU2 0.4 nozzle.json"
-		},
-		{
-			"name": "0.15mm Standard @Original Prusa i3 MK2.5S 0.4 nozzle",
-			"sub_path": "process/0.15mm Standard @Original Prusa i3 MK2.5S 0.4 nozzle.json"
-		},
-		{
-			"name": "0.15mm Standard @Original Prusa i3 MK2.5S MMU2S 0.4 nozzle",
-			"sub_path": "process/0.15mm Standard @Original Prusa i3 MK2.5S MMU2S 0.4 nozzle.json"
-		},
-		{
-			"name": "0.15mm Standard @Original Prusa i3 MK2S 0.4 nozzle",
-			"sub_path": "process/0.15mm Standard @Original Prusa i3 MK2S 0.4 nozzle.json"
-		},
-		{
-			"name": "0.15mm Standard @Original Prusa i3 MK2S MMU1 0.4 nozzle",
-			"sub_path": "process/0.15mm Standard @Original Prusa i3 MK2S MMU1 0.4 nozzle.json"
-		},
-		{
-			"name": "0.15mm Standard @Original Prusa i3 MK3 0.4 nozzle",
-			"sub_path": "process/0.15mm Standard @Original Prusa i3 MK3 0.4 nozzle.json"
-		},
-		{
-			"name": "0.15mm Standard @Original Prusa i3 MK3 MMU2 0.4 nozzle",
-			"sub_path": "process/0.15mm Standard @Original Prusa i3 MK3 MMU2 0.4 nozzle.json"
-		},
-		{
-			"name": "0.15mm Standard @Original Prusa i3 MK3S  MK3S+ 0.4 nozzle",
-			"sub_path": "process/0.15mm Standard @Original Prusa i3 MK3S  MK3S+ 0.4 nozzle.json"
-		},
-		{
-			"name": "0.15mm Standard @Original Prusa i3 MK3S  MK3S+ MMU2S 0.4 nozzle",
-			"sub_path": "process/0.15mm Standard @Original Prusa i3 MK3S  MK3S+ MMU2S 0.4 nozzle.json"
-		},
-		{
-			"name": "0.15mm Standard @Original Prusa i3 MK3S  MK3S+ MMU3 0.4 nozzle",
-			"sub_path": "process/0.15mm Standard @Original Prusa i3 MK3S  MK3S+ MMU3 0.4 nozzle.json"
-		},
-		{
 			"name": "0.16mm Optimal @APslicer",
 			"sub_path": "process/0.16mm Optimal @APslicer.json"
 		},
@@ -8799,10 +8879,6 @@
 			"sub_path": "process/0.16mm Standard @Creality Z2 0.4 nozzle.json"
 		},
 		{
-			"name": "0.16mm Standard @Elegoo Neptune-1 0.4 nozzle",
-			"sub_path": "process/0.16mm Standard @Elegoo Neptune-1 0.4 nozzle.json"
-		},
-		{
 			"name": "0.18mm Standard @Creality GS-03 0.6 nozzle",
 			"sub_path": "process/0.18mm Standard @Creality GS-03 0.6 nozzle.json"
 		},
@@ -8819,128 +8895,8 @@
 			"sub_path": "process/0.20mm Standard @APslicer.json"
 		},
 		{
-			"name": "0.20mm Standard @Anycubic 4Max Pro 2.0 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @Anycubic 4Max Pro 2.0 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @Anycubic Kossel Linear Plus 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @Anycubic Kossel Linear Plus 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @Anycubic Kossel Pulley 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @Anycubic Kossel Pulley 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @Anycubic Mega Zero 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @Anycubic Mega Zero 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @Artillery Sidewinder X4 Max 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @Artillery Sidewinder X4 Max 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @AzteQ Dynamic 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @AzteQ Dynamic 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @AzteQ Industrial 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @AzteQ Industrial 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @BIBO2 Touch 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @BIBO2 Touch 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @Caribou MK3S+ 220 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @Caribou MK3S+ 220 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @Caribou MK3S+ 320 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @Caribou MK3S+ 320 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @Caribou MK3S+ 420 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @Caribou MK3S+ 420 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @CaribouDuet 220 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @CaribouDuet 220 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @CaribouDuet 320 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @CaribouDuet 320 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @CaribouDuet 420 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @CaribouDuet 420 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @CaribouIDEX Duplicate 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @CaribouIDEX Duplicate 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @CaribouIDEX Mirror 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @CaribouIDEX Mirror 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @CaribouIDEX Standard 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @CaribouIDEX Standard 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @CaribouM 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @CaribouM 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @Creality CR-10 Mini 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @Creality CR-10 Mini 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @Creality CR-10 S 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @Creality CR-10 S 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @Creality CR-10 S Pro 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @Creality CR-10 S Pro 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @Creality CR-10 S4 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @Creality CR-10 S4 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @Creality CR-10 S5 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @Creality CR-10 S5 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @Creality CR-20 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @Creality CR-20 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @Creality CR-200B 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @Creality CR-200B 0.4 nozzle.json"
-		},
-		{
 			"name": "0.20mm Standard @Creality CR-30 0.4 nozzle",
 			"sub_path": "process/0.20mm Standard @Creality CR-30 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @Creality CR-5 Pro 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @Creality CR-5 Pro 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @Creality CR-5 Pro H 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @Creality CR-5 Pro H 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @Creality CR-8 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @Creality CR-8 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @Creality Ender-2 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @Creality Ender-2 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @Creality Ender-3 BLTouch 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @Creality Ender-3 BLTouch 0.4 nozzle.json"
 		},
 		{
 			"name": "0.20mm Standard @Creality Ender-3 V3 Mega 0.4 nozzle",
@@ -8949,18 +8905,6 @@
 		{
 			"name": "0.20mm Standard @Creality Ender-3 V3 Neo 0.4 nozzle",
 			"sub_path": "process/0.20mm Standard @Creality Ender-3 V3 Neo 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @Creality Ender-4 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @Creality Ender-4 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @Creality Ender-5 Pro 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @Creality Ender-5 Pro 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @Creality Ender-7 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @Creality Ender-7 0.4 nozzle.json"
 		},
 		{
 			"name": "0.20mm Standard @Creality GS-01 0.4 nozzle",
@@ -8991,356 +8935,12 @@
 			"sub_path": "process/0.20mm Standard @Creality SPARKX i8 0.4 nozzle.json"
 		},
 		{
-			"name": "0.20mm Standard @Creality Sermoon-D1 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @Creality Sermoon-D1 0.4 nozzle.json"
-		},
-		{
 			"name": "0.20mm Standard @Creality Z2 0.4 nozzle",
 			"sub_path": "process/0.20mm Standard @Creality Z2 0.4 nozzle.json"
 		},
 		{
 			"name": "0.20mm Standard @Creality mBox 0.4 nozzle",
 			"sub_path": "process/0.20mm Standard @Creality mBox 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @DeltiQ 2 + FlexPrint 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @DeltiQ 2 + FlexPrint 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @DeltiQ 2 + FlexPrint 2 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @DeltiQ 2 + FlexPrint 2 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @DeltiQ 2 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @DeltiQ 2 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @DeltiQ 2 Plus + FlexPrint 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @DeltiQ 2 Plus + FlexPrint 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @DeltiQ 2 Plus + FlexPrint 2 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @DeltiQ 2 Plus + FlexPrint 2 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @DeltiQ 2 Plus 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @DeltiQ 2 Plus 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @DeltiQ L 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @DeltiQ L 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @DeltiQ M 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @DeltiQ M 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @DeltiQ XL 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @DeltiQ XL 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @E2D i310 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @E2D i310 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @E2D i311 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @E2D i311 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @Geeetech E180 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @Geeetech E180 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @Geeetech GiantArmD200 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @Geeetech GiantArmD200 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @Geeetech I3 ProB 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @Geeetech I3 ProB 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @Geeetech I3 ProC 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @Geeetech I3 ProC 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @Geeetech I3 ProW 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @Geeetech I3 ProW 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @Geeetech Me Creator 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @Geeetech Me Creator 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @Geeetech Me Creator2 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @Geeetech Me Creator2 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @Geeetech Me Ducer 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @Geeetech Me Ducer 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @Geeetech Thunder Pro 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @Geeetech Thunder Pro 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @HSP1-I 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @HSP1-I 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @HSP1-I Duplicator Mode 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @HSP1-I Duplicator Mode 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @INAT Proton X Rail 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @INAT Proton X Rail 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @INAT Proton X Rod 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @INAT Proton X Rod 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @INAT Proton XE-750 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @INAT Proton XE-750 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @Infinity3D DEV-200 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @Infinity3D DEV-200 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @Infinity3D DEV-350 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @Infinity3D DEV-350 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @Jubilee 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @Jubilee 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @LNL3D D3 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @LNL3D D3 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @LNL3D D3 V2 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @LNL3D D3 V2 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @LNL3D D3 Vulcan 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @LNL3D D3 Vulcan 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @LNL3D D5 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @LNL3D D5 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @LNL3D D6 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @LNL3D D6 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @Original Prusa MINI  MINI+ Input Shaper 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @Original Prusa MINI  MINI+ Input Shaper 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @Original Prusa MK3.5  MK3.5S 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @Original Prusa MK3.5  MK3.5S 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @Original Prusa MK3.5  MK3.5S MMU3 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @Original Prusa MK3.5  MK3.5S MMU3 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @Original Prusa MK3.9 Input Shaper 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @Original Prusa MK3.9 Input Shaper 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @Original Prusa MK3.9 MMU3 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @Original Prusa MK3.9 MMU3 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @Original Prusa MK3.9S 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @Original Prusa MK3.9S 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @Original Prusa MK3.9S MMU3 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @Original Prusa MK3.9S MMU3 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @Original Prusa MK4 Input Shaper 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @Original Prusa MK4 Input Shaper 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @Original Prusa XL - 2T 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @Original Prusa XL - 2T 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @Original Prusa XL - 2T Input Shaper 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @Original Prusa XL - 2T Input Shaper 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @Original Prusa XL - 5T Input Shaper 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @Original Prusa XL - 5T Input Shaper 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @Original Prusa XL Input Shaper 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @Original Prusa XL Input Shaper 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @Papapiu N1S 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @Papapiu N1S 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @Prusa CORE One L  L+ 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @Prusa CORE One L  L+ 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @Prusa CORE One L  L+ MMU3 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @Prusa CORE One L  L+ MMU3 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @Prusa CORE One L INDX - 4T 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @Prusa CORE One L INDX - 4T 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @Prusa CORE One L INDX - 8T 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @Prusa CORE One L INDX - 8T 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @Prusa Signature Oak 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @Prusa Signature Oak 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @Prusa XL+ 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @Prusa XL+ 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @Prusa XL+ 2T 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @Prusa XL+ 2T 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @Prusa XL+ 5T 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @Prusa XL+ 5T 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @Prusawire 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @Prusawire 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @RatRig V-Core-3.1 300mm 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @RatRig V-Core-3.1 300mm 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @RatRig V-Core-3.1 400mm 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @RatRig V-Core-3.1 400mm 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @RatRig V-Core-3.1 500mm 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @RatRig V-Core-3.1 500mm 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @Rigid3D Mucit 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @Rigid3D Mucit 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @Rigid3D Mucit2 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @Rigid3D Mucit2 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @Rigid3D Zero2 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @Rigid3D Zero2 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @Rigid3D Zero3 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @Rigid3D Zero3 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @SV01  SV01 BLTOUCH 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @SV01  SV01 BLTOUCH 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @SV02  SV02 BLTOUCH 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @SV02  SV02 BLTOUCH 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @SV03  SV03 BLTOUCH 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @SV03  SV03 BLTOUCH 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @SV04 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @SV04 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @Ultimaker S-line 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @Ultimaker S-line 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @V-Core 4.0 300x300 CoreXY 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @V-Core 4.0 300x300 CoreXY 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @V-Core 4.0 300x300 Hybrid 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @V-Core 4.0 300x300 Hybrid 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @V-Core 4.0 300x300 IDEX 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @V-Core 4.0 300x300 IDEX 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @V-Core 4.0 400x400 CoreXY 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @V-Core 4.0 400x400 CoreXY 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @V-Core 4.0 400x400 Hybrid 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @V-Core 4.0 400x400 Hybrid 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @V-Core 4.0 400x400 IDEX 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @V-Core 4.0 400x400 IDEX 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @V-Core 4.0 500x500 CoreXY 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @V-Core 4.0 500x500 CoreXY 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @V-Core 4.0 500x500 Hybrid 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @V-Core 4.0 500x500 Hybrid 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @V-Core 4.0 500x500 IDEX 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @V-Core 4.0 500x500 IDEX 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @X-Plus 4 + BOX 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @X-Plus 4 + BOX 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @Zonestar Z5 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @Zonestar Z5 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @Zonestar Z5X 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @Zonestar Z5X 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @Zonestar Z6 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @Zonestar Z6 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @Zonestar Z8 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @Zonestar Z8 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @Zonestar Z9 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @Zonestar Z9 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @gMax 1.5XT Plus 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @gMax 1.5XT Plus 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @gMax 2 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @gMax 2 0.4 nozzle.json"
-		},
-		{
-			"name": "0.20mm Standard @gMax 2 Pro 0.4 nozzle",
-			"sub_path": "process/0.20mm Standard @gMax 2 Pro 0.4 nozzle.json"
 		},
 		{
 			"name": "0.20mm Standard Rapide @APslicer",
@@ -12406,6 +12006,10 @@
 			"sub_path": "machine/Flsun QQ-S Klipper 0.4 nozzle.json"
 		},
 		{
+			"name": "Flsun Super Racer 0.4 nozzle",
+			"sub_path": "machine/Flsun Super Racer 0.4 nozzle.json"
+		},
+		{
 			"name": "Flsun Super Racer Klipper 0.4 nozzle",
 			"sub_path": "machine/Flsun Super Racer Klipper 0.4 nozzle.json"
 		},
@@ -13510,6 +13114,14 @@
 			"sub_path": "machine/Kingroon KP5L-DIY Klipper 0.4 nozzle.json"
 		},
 		{
+			"name": "Kingroon KP5L-STOCK 0.4 nozzle",
+			"sub_path": "machine/Kingroon KP5L-STOCK 0.4 nozzle.json"
+		},
+		{
+			"name": "Kingroon KP5L-STOCK Klipper 0.4 nozzle",
+			"sub_path": "machine/Kingroon KP5L-STOCK Klipper 0.4 nozzle.json"
+		},
+		{
 			"name": "Koonovo Elf 0.4 nozzle",
 			"sub_path": "machine/Koonovo Elf 0.4 nozzle.json"
 		},
@@ -13676,6 +13288,14 @@
 		{
 			"name": "Labists ET4 Klipper 0.4 nozzle",
 			"sub_path": "machine/Labists ET4 Klipper 0.4 nozzle.json"
+		},
+		{
+			"name": "Laser K40 0.4 nozzle",
+			"sub_path": "machine/Laser K40 0.4 nozzle.json"
+		},
+		{
+			"name": "Laser K40 Klipper 0.4 nozzle",
+			"sub_path": "machine/Laser K40 Klipper 0.4 nozzle.json"
 		},
 		{
 			"name": "Leapfrog Bolt Pro 0.4 nozzle",
@@ -14446,6 +14066,14 @@
 			"sub_path": "machine/Mingda Magician X Klipper 0.4 nozzle.json"
 		},
 		{
+			"name": "Mingda Magician X2 0.4 nozzle",
+			"sub_path": "machine/Mingda Magician X2 0.4 nozzle.json"
+		},
+		{
+			"name": "Mingda Magician X2 Klipper 0.4 nozzle",
+			"sub_path": "machine/Mingda Magician X2 Klipper 0.4 nozzle.json"
+		},
+		{
 			"name": "Mingda Rock3Pro 0.4 nozzle",
 			"sub_path": "machine/Mingda Rock3Pro 0.4 nozzle.json"
 		},
@@ -14930,8 +14558,24 @@
 			"sub_path": "machine/Original Prusa MK3.9S MMU3 0.4 nozzle.json"
 		},
 		{
+			"name": "Original Prusa MK4 0.4 nozzle",
+			"sub_path": "machine/Original Prusa MK4 0.4 nozzle.json"
+		},
+		{
 			"name": "Original Prusa MK4 Input Shaper 0.4 nozzle",
 			"sub_path": "machine/Original Prusa MK4 Input Shaper 0.4 nozzle.json"
+		},
+		{
+			"name": "Original Prusa MK4 MMU3 0.4 nozzle",
+			"sub_path": "machine/Original Prusa MK4 MMU3 0.4 nozzle.json"
+		},
+		{
+			"name": "Original Prusa MK4S 0.4 nozzle",
+			"sub_path": "machine/Original Prusa MK4S 0.4 nozzle.json"
+		},
+		{
+			"name": "Original Prusa MK4S MMU3 0.4 nozzle",
+			"sub_path": "machine/Original Prusa MK4S MMU3 0.4 nozzle.json"
 		},
 		{
 			"name": "Original Prusa XL - 2T 0.4 nozzle",
@@ -14942,8 +14586,16 @@
 			"sub_path": "machine/Original Prusa XL - 2T Input Shaper 0.4 nozzle.json"
 		},
 		{
+			"name": "Original Prusa XL - 5T 0.4 nozzle",
+			"sub_path": "machine/Original Prusa XL - 5T 0.4 nozzle.json"
+		},
+		{
 			"name": "Original Prusa XL - 5T Input Shaper 0.4 nozzle",
 			"sub_path": "machine/Original Prusa XL - 5T Input Shaper 0.4 nozzle.json"
+		},
+		{
+			"name": "Original Prusa XL 0.4 nozzle",
+			"sub_path": "machine/Original Prusa XL 0.4 nozzle.json"
 		},
 		{
 			"name": "Original Prusa XL Input Shaper 0.4 nozzle",
@@ -15292,6 +14944,14 @@
 		{
 			"name": "Prusa i3 Klipper 0.4 nozzle",
 			"sub_path": "machine/Prusa i3 Klipper 0.4 nozzle.json"
+		},
+		{
+			"name": "Prusa i3 MK2S 0.4 nozzle",
+			"sub_path": "machine/Prusa i3 MK2S 0.4 nozzle.json"
+		},
+		{
+			"name": "Prusa i3 MK2S Klipper 0.4 nozzle",
+			"sub_path": "machine/Prusa i3 MK2S Klipper 0.4 nozzle.json"
 		},
 		{
 			"name": "Prusa i3 MK3S+ 0.4 nozzle",
@@ -16802,6 +16462,94 @@
 			"sub_path": "machine/Simax Mi-M200 Klipper 0.4 nozzle.json"
 		},
 		{
+			"name": "Simulator Bedslinger 0.4 nozzle",
+			"sub_path": "machine/Simulator Bedslinger 0.4 nozzle.json"
+		},
+		{
+			"name": "Simulator Bedslinger Klipper 0.4 nozzle",
+			"sub_path": "machine/Simulator Bedslinger Klipper 0.4 nozzle.json"
+		},
+		{
+			"name": "Simulator Cube Cartesian 0.4 nozzle",
+			"sub_path": "machine/Simulator Cube Cartesian 0.4 nozzle.json"
+		},
+		{
+			"name": "Simulator Cube Cartesian Klipper 0.4 nozzle",
+			"sub_path": "machine/Simulator Cube Cartesian Klipper 0.4 nozzle.json"
+		},
+		{
+			"name": "Simulator Cube CoreXY 0.4 nozzle",
+			"sub_path": "machine/Simulator Cube CoreXY 0.4 nozzle.json"
+		},
+		{
+			"name": "Simulator Cube CoreXY Klipper 0.4 nozzle",
+			"sub_path": "machine/Simulator Cube CoreXY Klipper 0.4 nozzle.json"
+		},
+		{
+			"name": "Simulator Plotter Hanging 0.4 nozzle",
+			"sub_path": "machine/Simulator Plotter Hanging 0.4 nozzle.json"
+		},
+		{
+			"name": "Simulator Plotter Hanging 0.6 nozzle",
+			"sub_path": "machine/Simulator Plotter Hanging 0.6 nozzle.json"
+		},
+		{
+			"name": "Simulator Plotter Hanging 0.8 nozzle",
+			"sub_path": "machine/Simulator Plotter Hanging 0.8 nozzle.json"
+		},
+		{
+			"name": "Simulator Plotter Hanging 1 nozzle",
+			"sub_path": "machine/Simulator Plotter Hanging 1 nozzle.json"
+		},
+		{
+			"name": "Simulator Plotter Hanging Klipper 0.4 nozzle",
+			"sub_path": "machine/Simulator Plotter Hanging Klipper 0.4 nozzle.json"
+		},
+		{
+			"name": "Simulator Plotter Hanging Klipper 0.6 nozzle",
+			"sub_path": "machine/Simulator Plotter Hanging Klipper 0.6 nozzle.json"
+		},
+		{
+			"name": "Simulator Plotter Hanging Klipper 0.8 nozzle",
+			"sub_path": "machine/Simulator Plotter Hanging Klipper 0.8 nozzle.json"
+		},
+		{
+			"name": "Simulator Plotter Hanging Klipper 1 nozzle",
+			"sub_path": "machine/Simulator Plotter Hanging Klipper 1 nozzle.json"
+		},
+		{
+			"name": "Simulator Plotter Polar 0.4 nozzle",
+			"sub_path": "machine/Simulator Plotter Polar 0.4 nozzle.json"
+		},
+		{
+			"name": "Simulator Plotter Polar Klipper 0.4 nozzle",
+			"sub_path": "machine/Simulator Plotter Polar Klipper 0.4 nozzle.json"
+		},
+		{
+			"name": "Simulator Plotter XY 0.4 nozzle",
+			"sub_path": "machine/Simulator Plotter XY 0.4 nozzle.json"
+		},
+		{
+			"name": "Simulator Plotter XY 4 Pens 0.4 nozzle",
+			"sub_path": "machine/Simulator Plotter XY 4 Pens 0.4 nozzle.json"
+		},
+		{
+			"name": "Simulator Plotter XY 4 Pens Klipper 0.4 nozzle",
+			"sub_path": "machine/Simulator Plotter XY 4 Pens Klipper 0.4 nozzle.json"
+		},
+		{
+			"name": "Simulator Plotter XY Klipper 0.4 nozzle",
+			"sub_path": "machine/Simulator Plotter XY Klipper 0.4 nozzle.json"
+		},
+		{
+			"name": "Simulator Toolchanger 0.4 nozzle",
+			"sub_path": "machine/Simulator Toolchanger 0.4 nozzle.json"
+		},
+		{
+			"name": "Simulator Toolchanger Klipper 0.4 nozzle",
+			"sub_path": "machine/Simulator Toolchanger Klipper 0.4 nozzle.json"
+		},
+		{
 			"name": "Sindoh 3DWOX 1 0.4 nozzle",
 			"sub_path": "machine/Sindoh 3DWOX 1 0.4 nozzle.json"
 		},
@@ -17716,6 +17464,10 @@
 		{
 			"name": "Ultimaker S-line 0.4 nozzle",
 			"sub_path": "machine/Ultimaker S-line 0.4 nozzle.json"
+		},
+		{
+			"name": "Ultimaker Ultimaker2 0.4 nozzle",
+			"sub_path": "machine/Ultimaker Ultimaker2 0.4 nozzle.json"
 		},
 		{
 			"name": "Ultimaker Ultimaker2 Klipper 0.4 nozzle",

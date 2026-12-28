@@ -2,7 +2,7 @@
 
 Dessins originaux faits pour APslicer (libres de droit), utilisés tant qu'aucune photo libre n'existe pour ces imprimantes. Chaque dessin porte la mention « Illustration ».
 
-1658 imprimantes, dessinées le 11/12/2026.
+1686 imprimantes, dessinées le 11/12/2026.
 
 - 101Hero
 - 101Hero Klipper
@@ -221,6 +221,7 @@ Dessins originaux faits pour APslicer (libres de droit), utilisés tant qu'aucun
 - Blocks Zero Klipper
 - Blue Eagle Labs Kossel Clear
 - Blue Eagle Labs Kossel Clear Klipper
+- Bresser Raptor
 - Builder Extreme 1500 Pro
 - Builder Extreme 1500 Pro Klipper
 - Builder Extreme 2000 Pro
@@ -342,6 +343,7 @@ Dessins originaux faits pour APslicer (libres de droit), utilisés tant qu'aucun
 - Dagoma DiscoUltimate Bicolor
 - Dagoma DiscoUltimate Bicolor Klipper
 - Dagoma DiscoUltimate Klipper
+- Dagoma Discovery200
 - Dagoma Magis
 - Dagoma Magis Klipper
 - Dagoma Neva
@@ -405,6 +407,7 @@ Dessins originaux faits pour APslicer (libres de droit), utilisés tant qu'aucun
 - EasyArts Ares Klipper
 - EasyThreeD ET4000PLUS
 - EasyThreeD ET4000PLUS Klipper
+- EasyThreeD K10
 - Eazao M500
 - Eazao M600
 - Eazao M700
@@ -664,6 +667,8 @@ Dessins originaux faits pour APslicer (libres de droit), utilisés tant qu'aucun
 - Kingroon KP3 Klipper
 - Kingroon KP5L-DIY
 - Kingroon KP5L-DIY Klipper
+- Kingroon KP5L-STOCK
+- Kingroon KP5L-STOCK Klipper
 - Koonovo Elf
 - Koonovo Elf Klipper
 - Koonovo KN3 Idex
@@ -696,6 +701,8 @@ Dessins originaux faits pour APslicer (libres de droit), utilisés tant qu'aucun
 - LNL3D Printer Klipper
 - Labists ET4
 - Labists ET4 Klipper
+- Laser K40
+- Laser K40 Klipper
 - Leapfrog Bolt Pro
 - Leapfrog Bolt Pro Klipper
 - Leapfrog Creatr
@@ -839,6 +846,8 @@ Dessins originaux faits pour APslicer (libres de droit), utilisés tant qu'aucun
 - Mingda Magician Pro Klipper
 - Mingda Magician X
 - Mingda Magician X Klipper
+- Mingda Magician X2
+- Mingda Magician X2 Klipper
 - Mingda Rock3Pro
 - Mingda Rock3Pro Klipper
 - Modix BIG-180X
@@ -1198,6 +1207,7 @@ Dessins originaux faits pour APslicer (libres de droit), utilisés tant qu'aucun
 - Pulse XE E-444M Klipper
 - Punchtec Connect XL
 - Punchtec Connect XL Klipper
+- QIDI X-one2
 - Qidi 1
 - Qidi 1 Klipper
 - Qidi Q3D
@@ -1212,6 +1222,8 @@ Dessins originaux faits pour APslicer (libres de droit), utilisés tant qu'aucun
 - Raise3D N2 Plus Dual
 - Raise3D N2 Plus Single
 - Raise3D N2 Single
+- Raise3D Pro2
+- Raise3D Pro2 Plus
 - Raise3D T450
 - Raise3D T700
 - RapideLite RL200
@@ -1307,6 +1319,22 @@ Dessins originaux faits pour APslicer (libres de droit), utilisés tant qu'aucun
 - Signal XXXL Klipper
 - Simax Mi-M200
 - Simax Mi-M200 Klipper
+- Simulator Bedslinger
+- Simulator Bedslinger Klipper
+- Simulator Cube Cartesian
+- Simulator Cube Cartesian Klipper
+- Simulator Cube CoreXY
+- Simulator Cube CoreXY Klipper
+- Simulator Plotter Hanging
+- Simulator Plotter Hanging Klipper
+- Simulator Plotter Polar
+- Simulator Plotter Polar Klipper
+- Simulator Plotter XY
+- Simulator Plotter XY 4 Pens
+- Simulator Plotter XY 4 Pens Klipper
+- Simulator Plotter XY Klipper
+- Simulator Toolchanger
+- Simulator Toolchanger Klipper
 - Sindoh 3DWOX 1
 - Skriware 2
 - Skriware 2 Klipper

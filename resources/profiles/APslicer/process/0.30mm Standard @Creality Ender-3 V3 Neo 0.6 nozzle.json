@@ -186,6 +186,11 @@
     ],
     "overhang_reverse": "0",
     "overhang_reverse_threshold": "50%",
+    "overhang_totally_speed": [
+        "25",
+        "25",
+        "25"
+    ],
     "precise_outer_wall": "0",
     "prime_tower_brim_width": "3",
     "prime_volume": "45",
@@ -233,25 +238,21 @@
     "support_angle": "0",
     "support_base_pattern": "default",
     "support_bottom_interface_spacing": "0.5",
+    "support_critical_regions_only": "0",
     "support_expansion": "0",
     "support_interface_pattern": "rectilinear",
-    "support_interface_spacing": "0.4",
     "support_interface_speed": [
         "80",
         "80",
         "80"
     ],
     "support_line_width": "0.62",
-    "support_object_xy_distance": "0.8",
-    "support_on_build_plate_only": "1",
+    "support_remove_small_overhang": "1",
     "support_speed": [
         "150",
         "150",
         "150"
     ],
-    "support_style": "organic",
-    "support_threshold_angle": "40",
-    "support_type": "tree(auto)",
     "thick_bridges": "0",
     "thick_internal_bridges": "1",
     "timelapse_type": "0",
@@ -300,6 +301,7 @@
     ],
     "tree_support_angle_slow": "25",
     "tree_support_auto_brim": "0",
+    "tree_support_branch_angle_organic": "40",
     "tree_support_branch_diameter": "2",
     "tree_support_branch_diameter_angle": "8",
     "tree_support_branch_diameter_organic": "4",

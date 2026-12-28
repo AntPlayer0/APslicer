@@ -61,6 +61,7 @@ namespace Slic3r {
 
 // Forward declarations.
 class GCode;
+class PurgeTower;
 struct WipeInwardSupport;
 
 namespace CustomGCode{ struct Item; }
@@ -347,6 +348,7 @@ public:
     std::string     set_filament_pressure_advance(unsigned int filament_id, int tool = -1);
     bool is_BBL_Printer();
     WipeTowerType wipe_tower_type();
+    const PurgeTower &purge_tower();
 
     void assign_object_label_ids(Print &print);
     // SoftFever
@@ -714,6 +716,7 @@ protected:
     std::set<ObjectInstanceID>      m_objsWithBrim; // indicates the object instances with brim
     // Cache for custom seam enforcers/blockers for each layer.
     SeamPlacer                          m_seam_placer;
+    SeamPlacer::PlacedOuterWalls        m_placed_outer_walls;
 
     // One stop of the island-level tour: consecutive islands of a single instance. An instance
     // can have several visits per layer when its islands are toured non-consecutively.

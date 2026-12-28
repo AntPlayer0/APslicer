@@ -13,6 +13,7 @@ add_executable(${_TEST_NAME}_tests
     test_apslicer_macros.cpp
     test_dev_mapping.cpp
     test_dev_extruder_system.cpp
+    test_calib_utils.cpp
     test_rack_hotend_slots.cpp
     test_dev_nozzle_system.cpp
     test_device_access.cpp
