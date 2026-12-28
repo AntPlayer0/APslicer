@@ -299,9 +299,10 @@ private:
     }
     void fin()
     {
-        if (HasCapture()) ReleaseMouse();
-        if (!m_actif) return;
+        const bool geste = m_actif;
         m_actif = false;
+        if (HasCapture()) ReleaseMouse();
+        if (!geste) return;
         if (wxGetApp().app_config != nullptr) wxGetApp().app_config->set("apslicer_largeur_profil", std::to_string(choisie()));
         for (ApsPoigneeProfil* p : toutes()) { p->placer(); p->GetParent()->Layout(); }
     }
