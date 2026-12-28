@@ -53,6 +53,11 @@ jobs:
       - name: Marque APslicer (nom, logo, couleur, mises a jour)
         run: python apslicer/rebrand.py
 
+      - name: Tri des nouveautes (nos corrections restent, ni doublons ni simulateurs)
+        run: |
+          python apslicer/trier_nouveautes.py resources/profiles "origin/${GITHUB_REF_NAME}" | tee -a "$GITHUB_STEP_SUMMARY"
+          for c in normalize update-index; do python scripts/orca_profile_tool.py $c --vendor APslicer --profiles resources/profiles > /dev/null; done
+
       - name: Test officiel OrcaSlicer (chargement et tranchage des profils)
         continue-on-error: true
         run: |
