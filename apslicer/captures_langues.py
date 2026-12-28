@@ -113,7 +113,7 @@ for langue in langues:
         else:
             print(appel('webview_run_javascript', code="GotoMenu('aps_clouds')")[:300], flush=True)
         capture('16_clouds', attente=3)
-        for o in ('monitor_web', 'monitor', 'multi_device'):
+        for o in ('device',):
             if 'no_such_tab' not in mcp('call', 'view_set', json.dumps({'tab': o})): break
         capture('17_connexion', attente=6)
         appel('view_set', tab='apslicer_printer')
