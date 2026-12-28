@@ -3660,3 +3660,24 @@ static int aps_largeur_liste(wxWindow* w)
         (re.compile(r'\A(?![\s\S]*bool MainFrame::apslicer_plusieurs_plaques)([\s\S]*?)(bool MainFrame::apslicer_bouton_actif\(bool imprimer\) const\n)'),
          lambda m: m[1] + 'bool MainFrame::apslicer_plusieurs_plaques() const\n{\n    return m_plater != nullptr && m_plater->get_partplate_list().get_plate_count() > 1;\n}\n\n' + m[2]),
     ])
+
+    # « Imprimer » juste après une connexion : le changement de profil annule la découpe, et le nom du fichier ne peut plus être
+    # calculé (« un index non entier… », initial_tool). On redécoupe, puis la fenêtre d'envoi s'ouvre toute seule.
+    patch('src/slic3r/GUI/Plater.cpp', [
+        (re.compile(r'(    void on_action_send_gcode\(SimpleEvent&\);\n)(?!    int m_aps_imprimer_apres)'),
+         r'\1    int m_aps_imprimer_apres{0}; // APslicer : envoi après la découpe : 2 = attend la découpe, 1 = relancé, 0 = rien\n'),
+        (re.compile(r'(        unsigned int state = this->p->update_restart_background_process\(false, false\);\n        if \(state & priv::UPDATE_BACKGROUND_PROCESS_INVALID\)\n            return;\n)(?!        // APslicer)(        default_output_file = this->p->background_process\.output_filepath_for_project\(\n            into_path\(this->p->get_project_filename\("\.3mf"\)\)\);\n    \} catch \(const Slic3r::PlaceholderParserError& ex\) \{\n        // Show the error with monospaced font\.\n        show_error\(this, ex\.what\(\), true\);\n        return;\n    \} catch \(const std::exception& ex\) \{\n        show_error\(this, ex\.what\(\), false\);\n        return;\n    \}\n    default_output_file = fs::path\(Slic3r::fold_utf8_to_ascii\(default_output_file\.string\(\)\)\);\n    if \(use_3mf\) \{)'),
+         r'\1        // APslicer : découpe plus à jour : la refaire avant (une seule fois), puis revenir ici\n'
+         r'        const bool deja_relance = this->p->m_aps_imprimer_apres == 1;\n'
+         r'        this->p->m_aps_imprimer_apres = 0;\n'
+         r'        if (plate_idx == PLATE_CURRENT_IDX && this->p->printer_technology == ptFFF && !deja_relance && !this->p->background_process.finished()) {\n'
+         r'            this->p->m_aps_imprimer_apres = 2;\n'
+         r'            wxPostEvent(this, SimpleEvent(EVT_GLTOOLBAR_SLICE_PLATE));\n'
+         r'            return;\n'
+         r'        }\n\2'),
+        (re.compile(r'(        this->background_process\.get_current_plate\(\)->update_slice_result_valid_state\(slice_valid\);\n    \}\n)(?!    // APslicer : « Imprimer »)'),
+         r'\1    // APslicer : « Imprimer » attendait la fin de cette découpe\n'
+         r'    if (m_aps_imprimer_apres == 2) {\n        m_aps_imprimer_apres = evt.success() ? 1 : 0;\n'
+         r'        if (evt.success()) q->CallAfter([this] { q->send_gcode_legacy(); });\n'
+         r'    }\n'),
+    ])

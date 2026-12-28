@@ -21,4 +21,8 @@ with open(os.path.join(sys.argv[2], 'data', 'apslicer_bobines.json'), 'w', encod
     json.dump({'source': 'SpoolmanDB (https://github.com/Donkie/SpoolmanDB), Copyright (c) 2024 Donkie, MIT License',
                'marques': sortie}, f, ensure_ascii=False, indent=1)
     f.write('\n')
+# la même base pour l'onglet Appareil (une page locale ne peut pas lire un .json)
+with open(os.path.join(sys.argv[2], 'web', 'orca', 'bobines_vides.js'), 'w', encoding='utf-8') as f:
+    f.write('/* Poids des bobines vides [poids de filament, poids à vide, matière] en grammes. SpoolmanDB (https://github.com/Donkie/SpoolmanDB), Copyright (c) 2024 Donkie, MIT License */\n')
+    f.write('window.APS_BOBINES_VIDES = ' + json.dumps(sortie, ensure_ascii=False, separators=(',', ':')) + ';\n')
 print(len(sortie), 'marques,', sum(map(len, sortie.values())), 'bobines')

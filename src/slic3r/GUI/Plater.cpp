@@ -8175,6 +8175,7 @@ struct Plater::priv
     void on_action_print_all(SimpleEvent&);
     void on_action_export_gcode(SimpleEvent&);
     void on_action_send_gcode(SimpleEvent&);
+    int m_aps_imprimer_apres{0}; // APslicer : envoi après la découpe : 2 = attend la découpe, 1 = relancé, 0 = rien
     void on_action_export_sliced_file(SimpleEvent&);
     void on_action_export_all_sliced_file(SimpleEvent&);
     void on_action_select_sliced_plate(wxCommandEvent& evt);
@@ -14564,6 +14565,11 @@ void Plater::priv::on_process_completed(SlicingProcessCompletedEvent &evt)
         const bool slice_valid = evt.success() ||
                                  (evt.export_failed() && printer_technology == ptFFF && this->background_process.finished());
         this->background_process.get_current_plate()->update_slice_result_valid_state(slice_valid);
+    }
+    // APslicer : « Imprimer » attendait la fin de cette découpe
+    if (m_aps_imprimer_apres == 2) {
+        m_aps_imprimer_apres = evt.success() ? 1 : 0;
+        if (evt.success()) q->CallAfter([this] { q->send_gcode_legacy(); });
     }
 
     // APslicer : filament restant sur la bobine → avertir si l'impression en demande plus
@@ -22619,6 +22625,14 @@ void Plater::send_gcode_legacy(int plate_idx, Export3mfProgressFn proFn)
         unsigned int state = this->p->update_restart_background_process(false, false);
         if (state & priv::UPDATE_BACKGROUND_PROCESS_INVALID)
             return;
+        // APslicer : découpe plus à jour : la refaire avant (une seule fois), puis revenir ici
+        const bool deja_relance = this->p->m_aps_imprimer_apres == 1;
+        this->p->m_aps_imprimer_apres = 0;
+        if (plate_idx == PLATE_CURRENT_IDX && this->p->printer_technology == ptFFF && !deja_relance && !this->p->background_process.finished()) {
+            this->p->m_aps_imprimer_apres = 2;
+            wxPostEvent(this, SimpleEvent(EVT_GLTOOLBAR_SLICE_PLATE));
+            return;
+        }
         default_output_file = this->p->background_process.output_filepath_for_project(
             into_path(this->p->get_project_filename(".3mf")));
     } catch (const Slic3r::PlaceholderParserError& ex) {

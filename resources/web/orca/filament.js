@@ -17,6 +17,11 @@
     poidsNeuf: "Poids de filament quand elle est neuve", reste: "Il en reste",
     aidePoids: "C'est écrit sur la boîte ou sur la bobine. Une bobine classique fait 1 kg, c'est-à-dire 1000 g.",
     aideReste: "Bobine neuve : laisse le même poids. Bobine entamée : mets ce qu'il reste, sans compter le poids de la bobine vide.",
+    peser: "Je ne sais pas combien il reste : je la pèse", balance: "Poids affiché par la balance (bobine + filament)",
+    marque: "Marque de la bobine", autre: "Autre marque", modele: "Quelle bobine", aVide: "Poids de la bobine vide", carton: "carton", plastique: "plastique",
+    aideVide: "Le poids à vide vient d'une base libre (SpoolmanDB). Il peut changer de quelques grammes d'une bobine à l'autre.",
+    aideAutre: "Cette marque n'est pas dans la base. Pèse une bobine vide de la même marque, ou cherche son poids sur le site de la marque.",
+    calcul: "Il reste", impossible: "La balance affiche moins que la bobine vide : vérifie les deux poids.", trop: "Attention, c'est plus que le poids d'une bobine neuve.",
     enregistrer: "Enregistrer", annuler: "Annuler", supprimer: "Supprimer cette bobine", surSupprimer: "Supprimer ? Clique encore une fois",
     sortir: "Sortir le filament", entrer: "Faire entrer le filament", temp: "Température de la buse", longueur: "Longueur",
     aideSortir: "La buse chauffe, puis l'extrudeur recule le filament. Tire doucement quand il est libre.",
@@ -34,6 +39,11 @@
     poidsNeuf: "Filament weight when new", reste: "Left on the spool",
     aidePoids: "It is written on the box or on the spool. A usual spool is 1 kg, which is 1000 g.",
     aideReste: "New spool: keep the same weight. Started spool: enter what is left, without the weight of the empty spool.",
+    peser: "I don't know how much is left: I weigh it", balance: "Weight on the scale (spool + filament)",
+    marque: "Spool brand", autre: "Other brand", modele: "Which spool", aVide: "Weight of the empty spool", carton: "cardboard", plastique: "plastic",
+    aideVide: "The empty weight comes from a free database (SpoolmanDB). It can differ by a few grams between spools.",
+    aideAutre: "This brand is not in the database. Weigh an empty spool of the same brand, or look for its weight on the brand's website.",
+    calcul: "Left on the spool", impossible: "The scale shows less than the empty spool: check both weights.", trop: "Careful, this is more than a new spool.",
     enregistrer: "Save", annuler: "Cancel", supprimer: "Delete this spool", surSupprimer: "Delete? Click once more",
     sortir: "Unload filament", entrer: "Load filament", temp: "Nozzle temperature", longueur: "Length",
     aideSortir: "The nozzle heats up, then the extruder pulls the filament back. Pull gently once it is free.",
@@ -99,7 +109,7 @@
   function bouton(texte, fait, cls) { var b = el("button", cls, texte); b.type = "button"; b.onclick = function (ev) { ev.stopPropagation(); fait(b); }; return b; }
   function nombre(v) { var n = parseFloat(String(v).replace(/\s/g, "").replace(",", ".")); return isFinite(n) ? n : NaN; }
   function ecrire(n, chiffres) { return n.toLocaleString(fr ? "fr-FR" : "en-US", { maximumFractionDigits: chiffres, useGrouping: false }); }
-  function poids(g) { return ecrire(g, 0) + " g (" + ecrire(g / 1000, 2) + " kg)"; }
+  function poids(g) { return ecrire(g, 0) + " g (" + ecrire(g / 1000, 3) + " kg)"; }
   function nomBobine(b) { return b.matiere + (b.nom ? " " + b.nom : "") + " · " + ecrire(b.reste, 0) + " g"; }
   function barre(pct, coul) {
     var p = el("div", "aps-fil-barre"), r = el("div"); r.style.width = Math.max(0, Math.min(100, pct)) + "%";
@@ -150,6 +160,7 @@
   }
 
   // Champ de poids : nombre + unité, avec la conversion écrite à côté (« = 1000 g = 1 kg »)
+  var champs = [];
   function champPoids(g, change) {
     var z = el("div"), l = el("div", "aps-fil-ligne"), n = el("input"), u = el("select"), eg = el("span", "egal");
     n.type = "text"; n.inputMode = "decimal"; n.style.width = "90px";
@@ -160,14 +171,49 @@
     function maj() { var v = valeur(); eg.textContent = v > 0 ? "= " + ecrire(v, 0) + " g = " + ecrire(v / 1000, 3) + " kg" : ""; if (change) change(v); }
     var garde = g;
     n.oninput = function () { maj(); garde = valeur(); };
-    u.onchange = function () { garder("aps_unite", u.value); if (garde > 0) mettre(garde); else maj(); }; // l'unité change, pas le poids
+    // l'unité change, pas le poids ; et dans toute la fenêtre à la fois, pour ne pas mélanger g et kg
+    function changerUnite(k) { u.value = k; if (garde > 0) mettre(garde); else maj(); }
+    u.onchange = function () { garder("aps_unite", u.value); champs.forEach(function (c) { c(u.value); }); };
+    champs.push(changerUnite);
     l.appendChild(n); l.appendChild(u); l.appendChild(eg); z.appendChild(l); mettre(g);
     return { z: z, valeur: valeur, mettre: function (v) { garde = v; mettre(v); }, champ: n };
   }
 
+  /* ---------- peser une bobine entamée : balance - bobine vide = filament ---------- */
+  function pesee(total, reste, touche) {
+    var z = el("div"), dedans = el("div"), base = window.APS_BOBINES_VIDES || {}, liste = [];
+    dedans.style.display = "none";
+    z.appendChild(bouton(T.peser, function () { dedans.style.display = dedans.style.display ? "" : "none"; })); z.firstChild.style.marginTop = "10px";
+    z.appendChild(dedans);
+    dedans.appendChild(el("label", "", T.balance)); var bal = champPoids(0, calculer); bal.champ.value = ""; dedans.appendChild(bal.z);
+    dedans.appendChild(el("label", "", T.marque)); var ma = el("select");
+    [""].concat(Object.keys(base)).forEach(function (k) { var o = el("option", "", k || T.autre); o.value = k; ma.appendChild(o); }); dedans.appendChild(ma);
+    var lm = el("label", "", T.modele), mo = el("select"); dedans.appendChild(lm); dedans.appendChild(mo);
+    dedans.appendChild(el("label", "", T.aVide)); var vi = champPoids(0, calculer); vi.champ.value = ""; dedans.appendChild(vi.z);
+    var aide = el("div", "aps-fil-aide"), res = el("p", "egal", ""); dedans.appendChild(aide); dedans.appendChild(res);
+    function changerMarque() {
+      liste = base[ma.value] || []; mo.innerHTML = "";
+      liste.forEach(function (b, k) { var o = el("option", "", poids(b[0]) + (b[2] === "cardboard" ? ", " + T.carton : b[2] === "plastic" ? ", " + T.plastique : "") + " · " + ecrire(b[1], 0) + " g"); o.value = k; mo.appendChild(o); });
+      var t = total.valeur(), pareil = liste.findIndex(function (b) { return Math.abs(b[0] - t) < 1; }); // même taille que la bobine neuve
+      if (liste.length) mo.value = pareil < 0 ? 0 : pareil;
+      lm.style.display = mo.style.display = liste.length ? "" : "none"; aide.textContent = liste.length ? T.aideVide : T.aideAutre; changerModele();
+    }
+    function changerModele() { var b = liste[+mo.value]; if (b) vi.mettre(b[1]); else { vi.champ.value = ""; calculer(); } }
+    function calculer() {
+      if (!res) return;
+      var a = bal.valeur(), v = vi.valeur(); res.textContent = "";
+      if (!(a > 0) || !(v > 0)) return;
+      if (a <= v) { res.textContent = T.impossible; return; }
+      touche(); reste.mettre(a - v);
+      res.textContent = T.calcul + " : " + ecrire(a, 0) + " g − " + ecrire(v, 0) + " g = " + poids(a - v) + (a - v > total.valeur() * 1.05 ? ". " + T.trop : "");
+    }
+    ma.onchange = changerMarque; mo.onchange = changerModele; changerMarque();
+    return z;
+  }
+
   /* ---------- créer ou modifier une bobine ---------- */
   function editer(b, fini) {
-    var neuve = !b;
+    var neuve = !b; champs = [];
     b = b || { id: nouvelId(), matiere: "PLA", couleur: "#1d1d1d", nom: "", total: 1000, reste: 1000 };
     var w = fenetre(neuve ? T.nouvelle.replace("+ ", "") : T.modifier), f = w.f, coul = couleur(b.couleur), suit = neuve;
     f.appendChild(el("label", "", T.matiere));
@@ -192,6 +238,7 @@
     reste = champPoids(b.reste, function () { controler(); });
     reste.champ.addEventListener("input", function () { suit = false; });
     f.appendChild(reste.z); f.appendChild(el("div", "aps-fil-aide", T.aideReste));
+    f.appendChild(pesee(total, reste, function () { suit = false; }));
     var bas = el("div", "bas"), ok = bouton(T.enregistrer, function () {
       var t = total.valeur(), r = reste.valeur(); if (!(t > 0) || !(r >= 0)) return;
       ranger({ id: b.id, matiere: m.value, couleur: coul, nom: nom.value.trim(), total: Math.max(t, r), reste: r });
@@ -293,9 +340,9 @@
     ch.onchange = function () { window.APSFilament.ouvert = false; monter(cle, ch.value || null, etat); if (redessiner) redessiner(); };
     l2.appendChild(ch);
     if (b) {
-      var pct2 = b.total > 0 ? Math.round(b.reste * 100 / b.total) : 0;
+      var pct2 = b.total > 0 ? Math.floor(b.reste * 1000 / b.total) / 10 : 0; // une petite pièce doit se voir : 99,6 %
       l2.appendChild(barre(pct2));
-      l2.appendChild(el("span", "", pct2 + " % · " + poids(b.reste) + " " + T.sur + " " + poids(b.total) + (b.reste <= 0 ? " · " + T.vide : "")));
+      l2.appendChild(el("span", "", ecrire(pct2, 1) + " % · " + poids(b.reste) + " " + T.sur + " " + poids(b.total) + (b.reste <= 0 ? " · " + T.vide : "")));
       l2.appendChild(bouton(T.modifier, function () { editer(b, function () { if (redessiner) redessiner(); }); }));
     }
     l2.appendChild(bouton(T.nouvelle, function () { editer(null, apres); }));
