@@ -251,7 +251,7 @@ for n, marque, choisi in travaux:
             if (marque, pnom) not in ponts_faits:
                 ponts_faits.add((marque, pnom))
                 pont, code, jl = tranche(m, dict(p, enable_support='1'), fil, PONT, t, 'pont')
-                ps = analyse_supports(pont, float(p.get('layer_height') or 0.2)) if pont else [f'pont avec supports impossible (code {code}) : ' + cause(jl)]
+                ps = analyse_supports(pont, float((p['layer_height'][0] if isinstance(p.get('layer_height'), list) else p.get('layer_height')) or 0.2)) if pont else [f'pont avec supports impossible (code {code}) : ' + cause(jl)]
                 resultats[n]['supports'] = ps or 'ok'
                 if ps: resultats[n]['ok'] = False; resultats[n]['problemes'] += ps
     exc = next((v for k, v in EXCEPTIONS.items() if n.startswith(k)), None)

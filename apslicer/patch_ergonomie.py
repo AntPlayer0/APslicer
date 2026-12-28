@@ -3586,3 +3586,9 @@ static int aps_largeur_liste(wxWindow* w)
         (re.compile(r'(        \{"aps_mods_no", _u8L\("No, it is original"\)\},\n)(?!        \{"aps_mods_doubt")'),
          lambda m: m[1] + '        {"aps_mods_doubt", _u8L("Not sure? Choose “No, it is original”.")},\n'),
     ])
+    # Largeur de pont en % sur une machine à buses mélangées (Snapmaker U1 0,4+0,6) : le pourcentage se calcule sur la
+    # plus petite buse, sinon 100 % de la grosse buse était refusé à tort en ligne de commande
+    patch('src/libslic3r/PrintConfig.cpp', [
+        ('            double abs_width = cfg.get_abs_value(key, max_nozzle_diameter);\n',
+         '            double abs_width = cfg.get_abs_value(key, key == "bridge_line_width" ? min_nozzle_diameter : max_nozzle_diameter);\n'),
+    ])
