@@ -111,6 +111,13 @@
   function ecrire(n, chiffres) { return n.toLocaleString(fr ? "fr-FR" : "en-US", { maximumFractionDigits: chiffres, useGrouping: false }); }
   function poids(g) { return ecrire(g, 0) + " g (" + ecrire(g / 1000, 3) + " kg)"; }
   function nomBobine(b) { return b.matiere + (b.nom ? " " + b.nom : "") + " · " + ecrire(b.reste, 0) + " g"; }
+  // APslicer retient la bobine montée, pour la montrer dans la fenêtre « Imprimer »
+  var dits = {};
+  function dire(cle, texte) {
+    if (dits[cle] === texte) return;
+    dits[cle] = texte;
+    try { window.wx.postMessage(JSON.stringify({ aps: "bobine", hote: cle, texte: texte })); } catch (e) {}
+  }
   function barre(pct, coul) {
     var p = el("div", "aps-fil-barre"), r = el("div"); r.style.width = Math.max(0, Math.min(100, pct)) + "%";
     r.style.background = pct <= 10 ? "#c0392b" : (coul || "#2f8f46"); p.appendChild(r);
@@ -333,6 +340,7 @@
     function apres(id) { if (id) monter(cle, id, etat); if (redessiner) redessiner(); }
     l2.appendChild(el("span", "", T.bobine + " :"));
     if (b) l2.appendChild(pastille(couleur(b.couleur)));
+    dire(cle, b ? nomBobine(b) : "");
     var ch = el("select"), o0 = el("option", "", T.choisir); o0.value = ""; ch.appendChild(o0);
     bobines().forEach(function (x) { var o = el("option", "", nomBobine(x)); o.value = x.id; ch.appendChild(o); });
     ch.value = b ? b.id : ""; ch.onclick = function (ev) { ev.stopPropagation(); };

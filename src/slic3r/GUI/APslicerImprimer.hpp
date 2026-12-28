@@ -7,6 +7,7 @@
 // La fenêtre de connexion ne s'ouvre qu'en dernier recours.
 // Le profil choisi n'est pas modifié : l'adresse ne sert que pour cet envoi.
 #include "APslicerCreality.hpp"
+#include "APslicerPlusieurs.hpp"
 #include "GUI.hpp"
 #include "GUI_App.hpp"
 #include "I18N.hpp"
@@ -36,15 +37,13 @@
 
 namespace Slic3r::GUI {
 
-struct ApsConnexion { std::string nom, adresse; DynamicPrintConfig config; };
-
 inline std::string aps_adresse(const DynamicPrintConfig& c)
 {
     const auto* o = c.option<ConfigOptionString>("print_host");
     return o == nullptr ? std::string() : o->value;
 }
 
-// Profils du même modèle qui ont une adresse réseau (une seule fois chaque adresse)
+// Imprimantes connues du modèle choisi (une seule fois chaque adresse), celle du profil choisi en premier
 inline std::vector<ApsConnexion> aps_connexions_du_modele()
 {
     std::vector<ApsConnexion> liste;
@@ -53,14 +52,20 @@ inline std::vector<ApsConnexion> aps_connexions_du_modele()
     const auto* modele = pb->printers.get_edited_preset().config.option<ConfigOptionString>("printer_model");
     if (modele == nullptr || modele->value.empty()) return liste;
     std::set<std::string> vues;
+    const Preset& edite = pb->printers.get_edited_preset();
+    if (const std::string adresse = aps_adresse(edite.config); !adresse.empty()) {
+        vues.insert(aps_hote(adresse));
+        liste.push_back({edite.label(false), adresse, edite.config});
+    }
     for (const Preset& p : pb->printers) {
         const auto* m = p.config.option<ConfigOptionString>("printer_model");
         const std::string adresse = aps_adresse(p.config);
+        if (&p == &pb->printers.get_selected_preset()) continue; // déjà en tête
         if (p.is_default || !p.is_visible || m == nullptr || m->value != modele->value || adresse.empty()) continue;
-        if (vues.insert(adresse).second) liste.push_back({p.label(false), adresse, p.config});
+        if (vues.insert(aps_hote(adresse)).second) liste.push_back({p.label(false), adresse, p.config});
     }
     for (const ApsProfilSansCompte& p : aps_autres_adresses(modele->value))
-        if (vues.insert(aps_adresse(p.config)).second) liste.push_back({p.nom, aps_adresse(p.config), p.config});
+        if (vues.insert(aps_hote(aps_adresse(p.config))).second) liste.push_back({p.nom, aps_adresse(p.config), p.config});
     return liste;
 }
 
@@ -68,6 +73,14 @@ inline bool aps_creality(const DynamicPrintConfig& c)
 {
     const auto* h = c.option<ConfigOptionEnum<PrintHostType>>("host_type");
     return h != nullptr && h->value == htCrealityPrint;
+}
+
+// « Creality K1 Max » et « K1 Max » : même modèle
+inline std::string aps_nom_court(std::string n)
+{
+    boost::to_lower(n);
+    for (const char* x : {"creality", "_cfs-c", " ", "-"}) boost::erase_all(n, x);
+    return n;
 }
 
 // L'imprimante répond-elle à cette adresse ? Son numéro unique (mac) est noté au passage.
@@ -98,11 +111,10 @@ inline std::string aps_chercher_creality(wxWindow* parent, const std::string& mo
         wxBusyCursor attente;
         trouvees = CrealityHostDiscovery::scan(true);
     }
-    auto court = [](std::string n) { boost::to_lower(n); boost::erase_all(n, "creality"); boost::erase_all(n, " "); boost::erase_all(n, "-"); return n; };
     std::map<std::string, std::string> machines; // nom unique de la machine -> adresse(s)
     for (const CrealityHost& h : trouvees) {
         const std::string nom = h.model_name.empty() ? h.model_code : h.model_name;
-        if (!mac.empty() && !h.mac.empty() ? h.mac != mac : court(nom) != court(modele)) continue;
+        if (!mac.empty() && !h.mac.empty() ? h.mac != mac : aps_nom_court(nom) != aps_nom_court(modele)) continue;
         if (!h.mac.empty()) aps_noter("mac:" + h.ip, h.mac);
         std::string& a = machines[h.service_name.empty() ? h.ip : h.service_name];
         a += (a.empty() ? "" : ";") + h.ip;
@@ -126,6 +138,7 @@ inline std::string aps_chercher_creality(wxWindow* parent, const std::string& mo
 inline void aps_verifier_adresse(wxWindow* parent, DynamicPrintConfig& envoi)
 {
     std::string adresse = aps_adresse(envoi);
+    const std::string ancienne = adresse;
     if (!aps_creality(envoi) || adresse.empty() || adresse.find(';') != std::string::npos) return; // deux adresses : l'envoi choisit celle qui répond
     const std::string modele = envoi.opt_string("printer_model");
     const std::string hote   = Http::get_host_from_url(adresse.find("://") == std::string::npos ? "http://" + adresse : adresse);
@@ -139,19 +152,45 @@ inline void aps_verifier_adresse(wxWindow* parent, DynamicPrintConfig& envoi)
         aps_noter("suite:" + hote, neuve);
     }
     envoi.opt_string("print_host") = adresse;
-    aps_noter("modele:" + modele, adresse);
+    if (ancienne != adresse && wxGetApp().app_config != nullptr) wxGetApp().app_config->erase(APS_CARNET, "vue:" + ancienne);
+    aps_noter_imprimante(modele, adresse);
 }
 
-// Prépare la configuration d'envoi. Renvoie false si la personne annule.
-inline bool aps_choisir_connexion(wxWindow* parent, DynamicPrintConfig& envoi)
+// Cherche toutes les Creality de ce modèle sur le réseau et les ajoute au carnet
+inline std::vector<ApsConnexion> aps_chercher_toutes(wxWindow* parent, const std::string& modele)
 {
-    const std::vector<ApsConnexion> liste = aps_connexions_du_modele();
+    std::vector<CrealityHost> trouvees;
+    {
+        wxBusyInfo   info(_L("Looking for your printer on the network (about 10 seconds)..."), parent);
+        wxBusyCursor attente;
+        trouvees = CrealityHostDiscovery::scan(true);
+    }
+    std::set<std::string> connues; // une machine déjà connue par son autre adresse (Wi-Fi / câble) ne compte pas deux fois
+    for (const ApsConnexion& c : aps_connexions_du_modele())
+        if (const std::string mac = aps_carnet("mac:" + aps_hote(c.adresse)); !mac.empty()) connues.insert(mac);
+    for (const CrealityHost& h : trouvees) {
+        if (aps_nom_court(h.model_name.empty() ? h.model_code : h.model_name) != aps_nom_court(modele)) continue;
+        if (!h.mac.empty()) { aps_noter("mac:" + h.ip, h.mac); if (!connues.insert(h.mac).second) continue; }
+        aps_noter_imprimante(modele, h.ip);
+    }
+    return aps_connexions_du_modele();
+}
+
+// Prépare l'envoi : « envoi » = première imprimante, « autres » = les suivantes si plusieurs sont cochées.
+// Renvoie false si la personne annule.
+inline bool aps_preparer_envoi(wxWindow* parent, DynamicPrintConfig& envoi, std::vector<DynamicPrintConfig>& autres)
+{
+    static const std::vector<std::string> CLES{"host_type", "print_host", "print_host_webui", "printhost_apikey", "printhost_cafile", "printhost_port",
+                                               "printhost_authorization_type", "printhost_user", "printhost_password", "printhost_ssl_ignore_revoke",
+                                               "flashforge_serial_number", "use_3mf"};
+    autres.clear();
+    std::vector<ApsConnexion> liste = aps_connexions_du_modele();
     if (liste.empty() && aps_creality(envoi)) {
-        const std::string trouvee = aps_chercher_creality(parent, envoi.opt_string("printer_model"), {});
+        const std::string modele = envoi.opt_string("printer_model"), trouvee = aps_chercher_creality(parent, modele, {});
         if (!trouvee.empty()) {
-            envoi.opt_string("print_host") = trouvee;
-            aps_noter("modele:" + envoi.opt_string("printer_model"), trouvee);
+            aps_noter_imprimante(modele, trouvee);
             if (wxGetApp().mainframe != nullptr) wxGetApp().mainframe->load_printer_url(); // Appareil la montre aussi
+            envoi.opt_string("print_host") = trouvee;
             return true;
         }
     }
@@ -162,19 +201,26 @@ inline bool aps_choisir_connexion(wxWindow* parent, DynamicPrintConfig& envoi)
         envoi = wxGetApp().preset_bundle->printers.get_edited_preset().config;
         return !aps_adresse(envoi).empty();
     }
-    size_t choix = 0;
     if (liste.size() > 1) {
-        wxArrayString noms;
-        for (const ApsConnexion& c : liste) noms.Add(from_u8(c.nom + "  (" + c.adresse + ")"));
-        SingleChoiceDialog dlg(_L("Which printer should print this plate?"), _L_CONTEXT("Print", "Verb"), noms, 0, parent);
-        const int rep = dlg.ShowModal() == wxID_OK ? dlg.GetSingleChoiceIndex() : -1;
-        if (rep < 0 || size_t(rep) >= liste.size()) return false;
-        choix = size_t(rep);
+        const std::string modele = envoi.has("printer_model") ? envoi.opt_string("printer_model") : std::string();
+        ApsChoixImprimantes dlg(parent, liste, envoi, aps_creality(envoi) ? std::function<std::vector<ApsConnexion>()>([parent, modele] { return aps_chercher_toutes(parent, modele); }) :
+                                                                            std::function<std::vector<ApsConnexion>()>());
+        if (dlg.ShowModal() != wxID_OK) return false;
+        liste = dlg.choisies();
+        if (liste.empty()) return false;
+        std::string cochees;
+        for (const ApsConnexion& c : liste) cochees += (cochees.empty() ? "" : ",") + aps_hote(c.adresse);
+        aps_noter("cochees", cochees);
     }
-    for (const char* cle : {"host_type", "print_host", "print_host_webui", "printhost_apikey", "printhost_cafile", "printhost_port",
-                            "printhost_authorization_type", "printhost_user", "printhost_password", "printhost_ssl_ignore_revoke",
-                            "flashforge_serial_number", "use_3mf"})
-        if (const ConfigOption* o = liste[choix].config.option(cle); o != nullptr) envoi.set_key_value(cle, o->clone());
+    const DynamicPrintConfig plaque = envoi;
+    for (size_t i = 0; i < liste.size(); ++i) {
+        DynamicPrintConfig c = plaque;
+        for (const std::string& cle : CLES)
+            if (const ConfigOption* o = liste[i].config.option(cle); o != nullptr) c.set_key_value(cle, o->clone());
+        aps_verifier_adresse(parent, c);
+        if (i == 0) envoi = std::move(c);
+        else autres.push_back(std::move(c));
+    }
     return true;
 }
 

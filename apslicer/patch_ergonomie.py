@@ -3686,3 +3686,72 @@ static int aps_largeur_liste(wxWindow* w)
         (re.compile(r'(        if \(!aps_choisir_connexion\(this, aps_envoi\)\) return;\n        physical_printer_config = &aps_envoi;\n    \})\n(?!    aps_envoi = )'),
          r'\1\n    aps_envoi = DynamicPrintConfig(*physical_printer_config);\n    aps_verifier_adresse(this, aps_envoi);\n    physical_printer_config = &aps_envoi;\n'),
     ])
+
+    # Envoyer la même plaque à plusieurs imprimantes (APslicerPlusieurs.hpp)
+    patch('src/slic3r/Utils/CrealityPrint.cpp', [
+        (re.compile(r'\A(?![\s\S]*int apslicer_creality_etat)([\s\S]*?)(// Sends the CFS slot query and returns the reply)'),
+         lambda m: m[1] + """// APslicer : l'imprimante envoie son état dès la connexion
+int apslicer_creality_etat(const std::string& hote)
+{
+    try {
+        net::io_context                      ioc;
+        websocket::stream<beast::tcp_stream> ws{ioc};
+        ws_connect(ioc, ws, hote, "9999", std::chrono::seconds(3));
+        const auto fin = std::chrono::steady_clock::now() + std::chrono::seconds(4);
+        beast::get_lowest_layer(ws).expires_at(fin);
+        const json j = json::parse(ws_await_reply(ioc, ws, fin, "\\"state\\"", [](const std::string&) { return true; }), nullptr, false);
+        beast::error_code ec;
+        beast::get_lowest_layer(ws).socket().close(ec);
+        if (!j.is_object() || !j.contains("state")) return -2;
+        return j["state"].is_number_integer() ? j["state"].get<int>() : j["state"].is_string() ? std::atoi(j["state"].get<std::string>().c_str()) : -2;
+    } catch (const std::exception& e) {
+        BOOST_LOG_TRIVIAL(info) << "APslicer : " << hote << " ne répond pas : " << e.what();
+        return -1;
+    }
+}
+
+""" + m[2]),
+    ])
+    patch('src/slic3r/Utils/PrintHost.hpp', [
+        (re.compile(r'(    std::unique_ptr<PrintHost> printhost;\n)(?!    std::vector<std::unique_ptr<PrintHost>> aps_autres)'),
+         r'\1    std::vector<std::unique_ptr<PrintHost>> aps_autres; // APslicer : la même plaque pour ces imprimantes aussi\n'),
+        (re.compile(r'(        , printhost\(std::move\(other\.printhost\)\)\n)(?!        , aps_autres)'), r'\1        , aps_autres(std::move(other.aps_autres))\n'),
+        (re.compile(r'(        printhost   = std::move\(other\.printhost\);\n)(?!        aps_autres)'), r'\1        aps_autres  = std::move(other.aps_autres);\n'),
+    ])
+    patch('src/slic3r/GUI/BackgroundSlicingProcess.cpp', [
+        ('    GUI::wxGetApp().printhost_job_queue().enqueue(std::move(m_upload_job));\n',
+         """    // APslicer : une copie du fichier par imprimante (la file efface chaque fichier après son envoi)
+    std::vector<PrintHostJob> aps_suite;
+    for (std::unique_ptr<PrintHost>& hote : m_upload_job.aps_autres) {
+        PrintHostJob j;
+        j.upload_data = m_upload_job.upload_data;
+        j.upload_data.source_path = boost::filesystem::temp_directory_path() / boost::filesystem::unique_path("." SLIC3R_APP_KEY ".upload.%%%%-%%%%-%%%%-%%%%");
+        for (auto it = j.upload_data.extended_info.begin(); it != j.upload_data.extended_info.end();) // bobines du boîtier : propres à la première imprimante
+            it = it->first.rfind("colorMatch_", 0) == 0 ? j.upload_data.extended_info.erase(it) : std::next(it);
+        std::string erreur;
+        if (copy_file(m_upload_job.upload_data.source_path.string(), j.upload_data.source_path.string(), erreur) != SUCCESS)
+            throw Slic3r::ExportError(_utf8(L("Copying of the temporary G-code to the output G-code failed.")));
+        j.printhost = std::move(hote);
+        aps_suite.push_back(std::move(j));
+    }
+    m_upload_job.aps_autres.clear();
+    GUI::wxGetApp().printhost_job_queue().enqueue(std::move(m_upload_job)); // APslicer : la première, puis les autres
+    for (PrintHostJob& j : aps_suite) GUI::wxGetApp().printhost_job_queue().enqueue(std::move(j));
+"""),
+    ])
+    patch('src/slic3r/GUI/Plater.cpp', [
+        (re.compile(r"    // APslicer : pas d'adresse dans le profil choisi[^\n]*\n[\s\S]*?\n    physical_printer_config = &aps_envoi;\n"),
+         "    // APslicer : quelle(s) imprimante(s) ? Adresses connues, recherche sur le réseau, puis la fenêtre de connexion (APslicerImprimer.hpp)\n"
+         "    DynamicPrintConfig aps_envoi = *physical_printer_config;\n"
+         "    std::vector<DynamicPrintConfig> aps_autres;\n"
+         "    if (p->m_aps_imprimer_apres == 1) { aps_envoi = p->m_aps_envoi; aps_autres = p->m_aps_autres; } // déjà choisi, la découpe vient d'être refaite\n"
+         "    else if (!aps_preparer_envoi(this, aps_envoi, aps_autres)) return;\n"
+         "    p->m_aps_envoi  = aps_envoi;\n"
+         "    p->m_aps_autres = aps_autres;\n"
+         "    physical_printer_config = &aps_envoi;\n"),
+        (re.compile(r'(    int m_aps_imprimer_apres\{0\};[^\n]*\n)(?!    DynamicPrintConfig m_aps_envoi)'),
+         r'\1    DynamicPrintConfig m_aps_envoi;\n    std::vector<DynamicPrintConfig> m_aps_autres;\n'),
+        (re.compile(r'(        upload_job\.upload_data\.source_path = p->m_print_job_data\._3mf_path;\n    \}\n)(?!\n    // APslicer : les autres)'),
+         r'\1\n    // APslicer : les autres imprimantes cochées\n    for (DynamicPrintConfig& c : aps_autres)\n        if (std::unique_ptr<PrintHost> hote(PrintHost::get_print_host(&c)); hote) upload_job.aps_autres.push_back(std::move(hote));\n'),
+    ])
+

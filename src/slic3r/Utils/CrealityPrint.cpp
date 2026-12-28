@@ -334,6 +334,26 @@ static std::string ws_await_reply(net::io_context&                             i
     return {};
 }
 
+// APslicer : l'imprimante envoie son état dès la connexion
+int apslicer_creality_etat(const std::string& hote)
+{
+    try {
+        net::io_context                      ioc;
+        websocket::stream<beast::tcp_stream> ws{ioc};
+        ws_connect(ioc, ws, hote, "9999", std::chrono::seconds(3));
+        const auto fin = std::chrono::steady_clock::now() + std::chrono::seconds(4);
+        beast::get_lowest_layer(ws).expires_at(fin);
+        const json j = json::parse(ws_await_reply(ioc, ws, fin, "\"state\"", [](const std::string&) { return true; }), nullptr, false);
+        beast::error_code ec;
+        beast::get_lowest_layer(ws).socket().close(ec);
+        if (!j.is_object() || !j.contains("state")) return -2;
+        return j["state"].is_number_integer() ? j["state"].get<int>() : j["state"].is_string() ? std::atoi(j["state"].get<std::string>().c_str()) : -2;
+    } catch (const std::exception& e) {
+        BOOST_LOG_TRIVIAL(info) << "APslicer : " << hote << " ne répond pas : " << e.what();
+        return -1;
+    }
+}
+
 // Sends the CFS slot query and returns the reply, or nothing when none arrives in time.
 // The query gets slots_reply, or the later of slots_reply and cfs_reply once a status reports a CFS connected, since such a printer does answer.
 // A status reporting no CFS connected cuts the wait to no_cfs_reply from then, and sets *no_cfs if no reply follows: a SPARKX i7

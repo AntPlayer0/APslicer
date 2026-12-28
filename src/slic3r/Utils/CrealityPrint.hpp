@@ -15,6 +15,8 @@
 namespace Slic3r {
 // APslicer : adresse de cet ordinateur vue depuis l imprimante (CrealityPrint.cpp)
 std::string apslicer_ip_locale_vers(const std::string& ip_imprimante);
+// APslicer : état envoyé par l'imprimante (0 libre, 1 impression, 5 pause…), -1 = ne répond pas, -2 = pas d'état reçu
+int apslicer_creality_etat(const std::string& hote);
 
 class DynamicPrintConfig;
 class Http;

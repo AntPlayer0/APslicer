@@ -1044,7 +1044,23 @@ void BackgroundSlicingProcess::prepare_upload()
 
     m_upload_job.upload_data.source_path = std::move(source_path);
 
-    GUI::wxGetApp().printhost_job_queue().enqueue(std::move(m_upload_job));
+    // APslicer : une copie du fichier par imprimante (la file efface chaque fichier après son envoi)
+    std::vector<PrintHostJob> aps_suite;
+    for (std::unique_ptr<PrintHost>& hote : m_upload_job.aps_autres) {
+        PrintHostJob j;
+        j.upload_data = m_upload_job.upload_data;
+        j.upload_data.source_path = boost::filesystem::temp_directory_path() / boost::filesystem::unique_path("." SLIC3R_APP_KEY ".upload.%%%%-%%%%-%%%%-%%%%");
+        for (auto it = j.upload_data.extended_info.begin(); it != j.upload_data.extended_info.end();) // bobines du boîtier : propres à la première imprimante
+            it = it->first.rfind("colorMatch_", 0) == 0 ? j.upload_data.extended_info.erase(it) : std::next(it);
+        std::string erreur;
+        if (copy_file(m_upload_job.upload_data.source_path.string(), j.upload_data.source_path.string(), erreur) != SUCCESS)
+            throw Slic3r::ExportError(_utf8(L("Copying of the temporary G-code to the output G-code failed.")));
+        j.printhost = std::move(hote);
+        aps_suite.push_back(std::move(j));
+    }
+    m_upload_job.aps_autres.clear();
+    GUI::wxGetApp().printhost_job_queue().enqueue(std::move(m_upload_job)); // APslicer : la première, puis les autres
+    for (PrintHostJob& j : aps_suite) GUI::wxGetApp().printhost_job_queue().enqueue(std::move(j));
 }
 // Executed by the background thread, to start a task on the UI thread.
 ThumbnailsList BackgroundSlicingProcess::render_thumbnails(const ThumbnailsParams& params)

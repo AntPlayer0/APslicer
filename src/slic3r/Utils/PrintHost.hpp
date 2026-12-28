@@ -108,6 +108,7 @@ struct PrintHostJob
 {
     PrintHostUpload upload_data;
     std::unique_ptr<PrintHost> printhost;
+    std::vector<std::unique_ptr<PrintHost>> aps_autres; // APslicer : la même plaque pour ces imprimantes aussi
     bool switch_to_device_tab{false};
     bool cancelled = false;
 
@@ -116,6 +117,7 @@ struct PrintHostJob
     PrintHostJob(PrintHostJob &&other)
         : upload_data(std::move(other.upload_data))
         , printhost(std::move(other.printhost))
+        , aps_autres(std::move(other.aps_autres))
         , switch_to_device_tab(other.switch_to_device_tab)
         , cancelled(other.cancelled)
     {}
@@ -129,6 +131,7 @@ struct PrintHostJob
     {
         upload_data = std::move(other.upload_data);
         printhost   = std::move(other.printhost);
+        aps_autres  = std::move(other.aps_autres);
         switch_to_device_tab = other.switch_to_device_tab;
         cancelled = other.cancelled;
         return *this;

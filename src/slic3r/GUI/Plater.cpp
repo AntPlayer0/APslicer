@@ -8176,6 +8176,8 @@ struct Plater::priv
     void on_action_export_gcode(SimpleEvent&);
     void on_action_send_gcode(SimpleEvent&);
     int m_aps_imprimer_apres{0}; // APslicer : envoi après la découpe : 2 = attend la découpe, 1 = relancé, 0 = rien
+    DynamicPrintConfig m_aps_envoi;
+    std::vector<DynamicPrintConfig> m_aps_autres;
     void on_action_export_sliced_file(SimpleEvent&);
     void on_action_export_all_sliced_file(SimpleEvent&);
     void on_action_select_sliced_plate(wxCommandEvent& evt);
@@ -22597,15 +22599,13 @@ void Plater::send_gcode_legacy(int plate_idx, Export3mfProgressFn proFn)
     if (! physical_printer_config || p->model.objects.empty())
         return;
 
-    // APslicer : pas d'adresse dans le profil choisi : celle d'un autre profil du même modèle, ou la fenêtre de connexion
-    DynamicPrintConfig aps_envoi;
-    if (aps_adresse(*physical_printer_config).empty()) {
-        aps_envoi = *physical_printer_config;
-        if (!aps_choisir_connexion(this, aps_envoi)) return;
-        physical_printer_config = &aps_envoi;
-    }
-    aps_envoi = DynamicPrintConfig(*physical_printer_config);
-    aps_verifier_adresse(this, aps_envoi);
+    // APslicer : quelle(s) imprimante(s) ? Adresses connues, recherche sur le réseau, puis la fenêtre de connexion (APslicerImprimer.hpp)
+    DynamicPrintConfig aps_envoi = *physical_printer_config;
+    std::vector<DynamicPrintConfig> aps_autres;
+    if (p->m_aps_imprimer_apres == 1) { aps_envoi = p->m_aps_envoi; aps_autres = p->m_aps_autres; } // déjà choisi, la découpe vient d'être refaite
+    else if (!aps_preparer_envoi(this, aps_envoi, aps_autres)) return;
+    p->m_aps_envoi  = aps_envoi;
+    p->m_aps_autres = aps_autres;
     physical_printer_config = &aps_envoi;
 
     PrintHostJob upload_job(physical_printer_config);
@@ -22812,6 +22812,10 @@ void Plater::send_gcode_legacy(int plate_idx, Export3mfProgressFn proFn)
 
         upload_job.upload_data.source_path = p->m_print_job_data._3mf_path;
     }
+
+    // APslicer : les autres imprimantes cochées
+    for (DynamicPrintConfig& c : aps_autres)
+        if (std::unique_ptr<PrintHost> hote(PrintHost::get_print_host(&c)); hote) upload_job.aps_autres.push_back(std::move(hote));
 
     p->export_gcode(fs::path(), false, std::move(upload_job));
 }

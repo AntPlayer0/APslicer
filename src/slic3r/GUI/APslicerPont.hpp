@@ -123,6 +123,16 @@ inline bool apslicer_pont(std::function<wxWebView*()> navigateur, const wxString
         });
         return true;
     }
+    // {"aps":"bobine","hote":"192.168.1.20","texte":"PLA noir · 820 g"} : bobine montée, rappelée au moment d'envoyer (APslicerPlusieurs.hpp)
+    if (quoi == "bobine") {
+        const std::string hote = j.value("hote", "");
+        wxString texte = from_u8(j.value("texte", "")).Left(80);
+        texte.Replace("\n", " ");
+        static const std::regex simple(R"(^[A-Za-z0-9.\-]{1,80}$)");
+        if (std::regex_match(hote, simple))
+            wxGetApp().CallAfter([hote, t = into_u8(texte)] { if (wxGetApp().app_config != nullptr) wxGetApp().app_config->set("apslicer_adresses", "bobine:" + hote, t); });
+        return true;
+    }
     if (quoi == "fenetre") {
         const std::string url   = j.value("url", "");
         const std::string titre = j.value("titre", "");

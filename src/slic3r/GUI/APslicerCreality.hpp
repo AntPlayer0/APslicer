@@ -110,7 +110,7 @@ inline std::vector<ApsProfilSansCompte> aps_profils_sans_compte()
 }
 
 // Carnet d'adresses d'APslicer (section « apslicer_adresses » du fichier de réglages), hors des profils et des comptes :
-//   « modele:<modèle> » = dernière adresse qui a servi ; « mac:<adresse> » = numéro unique de l'imprimante ;
+//   « vue:<adresse> » = modèle de l'imprimante à cette adresse ; « mac:<adresse> » = numéro unique de l'imprimante ;
 //   « suite:<adresse> » = nouvelle adresse, quand la box en a donné une autre à la même imprimante.
 constexpr const char* APS_CARNET = "apslicer_adresses";
 inline std::string aps_carnet(const std::string& cle)
@@ -121,6 +121,8 @@ inline void aps_noter(const std::string& cle, const std::string& valeur)
 {
     if (wxGetApp().app_config != nullptr && !valeur.empty() && aps_carnet(cle) != valeur) wxGetApp().app_config->set(APS_CARNET, cle, valeur);
 }
+
+inline void aps_noter_imprimante(const std::string& modele, const std::string& adresse) { if (!adresse.empty()) aps_noter("vue:" + adresse, modele); }
 
 // Toutes les adresses connues pour un modèle en dehors des profils chargés. « Appareil » et « Imprimer » lisent la MÊME liste :
 // avant, Appareil trouvait l'imprimante parmi les machines déjà vues, et Imprimer redemandait son adresse.
@@ -138,7 +140,9 @@ inline std::vector<ApsProfilSansCompte> aps_autres_adresses(const std::string& m
         p.config.opt_string("print_host") = adresse;
         liste.push_back(std::move(p));
     };
-    ajouter(modele, aps_carnet("modele:" + modele));
+    if (wxGetApp().app_config->has_section(APS_CARNET))
+        for (const auto& [cle, valeur] : wxGetApp().app_config->get_section(APS_CARNET))
+            if (valeur == modele && boost::starts_with(cle, "vue:")) ajouter(modele, cle.substr(4));
     std::string id_modele; // les machines déjà vues portent l'identifiant du modèle
     for (const auto& marque : wxGetApp().preset_bundle->vendors)
         for (const auto& m : marque.second.models)
