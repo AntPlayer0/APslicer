@@ -1,5 +1,6 @@
 #include "Plater.hpp"
 #include "APslicerBoutonsBas.hpp"
+#include "APslicerImprimer.hpp"
 #include "APslicerListeImprimantes.hpp"
 #include "APslicerModeleDevine.hpp"
 #include "APslicerCreality.hpp"
@@ -4034,6 +4035,9 @@ void Sidebar::update_all_preset_comboboxes(bool update_filament_combos)
                                  ? MainFrame::PrintSelectType::ePrintPlate
                                  : MainFrame::PrintSelectType::eSendGcode;
         }
+        // APslicer : même modèle connecté dans un autre profil
+        if (print_btn_type != MainFrame::PrintSelectType::ePrintPlate && !aps_connexions_du_modele().empty())
+            print_btn_type = MainFrame::PrintSelectType::eSendGcode;
 
         if (use_printer_agents)
             p_mainframe->load_printer_url();
@@ -22586,6 +22590,14 @@ void Plater::send_gcode_legacy(int plate_idx, Export3mfProgressFn proFn)
     DynamicPrintConfig* physical_printer_config = &Slic3r::GUI::wxGetApp().preset_bundle->printers.get_edited_preset().config;
     if (! physical_printer_config || p->model.objects.empty())
         return;
+
+    // APslicer : pas d'adresse dans le profil choisi : celle d'un autre profil du même modèle, ou la fenêtre de connexion
+    DynamicPrintConfig aps_envoi;
+    if (aps_adresse(*physical_printer_config).empty()) {
+        aps_envoi = *physical_printer_config;
+        if (!aps_choisir_connexion(this, aps_envoi)) return;
+        physical_printer_config = &aps_envoi;
+    }
 
     PrintHostJob upload_job(physical_printer_config);
     if (upload_job.empty())

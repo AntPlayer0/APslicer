@@ -1,7 +1,7 @@
 #pragma once
 
 // APslicer : en bas du panneau de gauche, les mêmes boutons qu'en haut (comme Creality Print) :
-//   [ Découper la plaque        ][▲]
+//   [ Découper la plaque        ][▲]   (« Découper », sans flèche, quand il n'y a qu'une plaque)
 //   [ Exporter le fichier G-code ][▲]
 // Le grand bouton fait exactement ce que fait celui du haut ; la flèche ▲ ouvre la liste des actions
 // (découper la plaque / tout, imprimer, envoyer, exporter…) et le choix vaut aussi pour le bouton du haut.
@@ -55,6 +55,11 @@ public:
             }
             MainFrame* mf = wxGetApp().mainframe;
             if (mf == nullptr) return;
+            // « plaque ou tout » : ce choix n'a de sens qu'à partir de 2 plaques
+            if (const bool choix = mf->apslicer_plusieurs_plaques(); m_fleches[0]->IsShown() != choix) {
+                m_fleches[0]->Show(choix);
+                Layout();
+            }
             for (int k = 0; k < 2; ++k) {
                 const wxString libelle = mf->apslicer_libelle_bouton(k == 1);
                 const bool     actif   = mf->apslicer_bouton_actif(k == 1);

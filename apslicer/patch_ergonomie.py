@@ -3621,3 +3621,42 @@ static int aps_largeur_liste(wxWindow* w)
         ('        title = "*" + m_project_name;\n    else\n        title = m_project_name;\n',
          '        title = "*";\n    title += m_project_name == _L("Untitled") ? _L("New Project") : m_project_name; // APslicer\n'),
     ])
+    # « Imprimer » : jamais grisé parce que le profil choisi n'a pas d'adresse (APslicerImprimer.hpp)
+    patch('src/slic3r/GUI/MainFrame.cpp', [
+        ('    else if (action == eSendGcode)\n    {\n        if (!current_plate->is_slice_result_valid())\n            enable = false;\n        if (!can_send_gcode())\n            enable = false;\n',
+         '    else if (action == eSendGcode)\n    {\n        // APslicer : sans adresse, le clic propose de connecter l\'imprimante (APslicerImprimer.hpp)\n        if (!current_plate->is_slice_result_valid())\n            enable = false;\n'),
+        # Plaque déjà découpée (l'Aperçu découpe tout seul) : le bouton grisé dit pourquoi
+        ('    const SideButton* b = imprimer ? m_print_btn : m_slice_btn;\n    return b != nullptr ? b->GetLabel() : wxString();\n',
+         '    const SideButton* b = imprimer ? m_print_btn : m_slice_btn;\n'
+         '    if (!imprimer && b != nullptr && !b->IsEnabled() && m_slice_select == eSlicePlate && m_plater != nullptr &&\n'
+         '        !m_plater->is_background_process_slicing()) {\n'
+         '        const PartPlate* plaque = m_plater->get_partplate_list().get_curr_plate();\n'
+         '        if (plaque != nullptr && plaque->is_slice_result_valid()) return _L("Already sliced");\n'
+         '    }\n'
+         '    if (!imprimer && b != nullptr && !apslicer_plusieurs_plaques()) return _L("Slice"); // une seule plaque : pas de choix à faire\n'
+         '    return b != nullptr ? b->GetLabel() : wxString();\n'),
+    ])
+    patch('src/slic3r/GUI/Plater.cpp', [
+        (re.compile(r'(#include "APslicerBoutonsBas\.hpp"\n)(?!#include "APslicerImprimer\.hpp")'), r'\1#include "APslicerImprimer.hpp"\n'),
+        ('        return;\n\n    PrintHostJob upload_job(physical_printer_config);\n',
+         '        return;\n\n    // APslicer : pas d\'adresse dans le profil choisi : celle d\'un autre profil du même modèle, ou la fenêtre de connexion\n'
+         '    DynamicPrintConfig aps_envoi;\n'
+         '    if (aps_adresse(*physical_printer_config).empty()) {\n'
+         '        aps_envoi = *physical_printer_config;\n'
+         '        if (!aps_choisir_connexion(this, aps_envoi)) return;\n'
+         '        physical_printer_config = &aps_envoi;\n'
+         '    }\n\n    PrintHostJob upload_job(physical_printer_config);\n'),
+        # le bouton propose « Imprimer » d'office quand ce modèle est connecté dans un autre profil
+        (re.compile(r'(                                 : MainFrame::PrintSelectType::eSendGcode;\n        \}\n)(?!        // APslicer : même modèle)'),
+         r'\1        // APslicer : même modèle connecté dans un autre profil\n'
+         r'        if (print_btn_type != MainFrame::PrintSelectType::ePrintPlate && !aps_connexions_du_modele().empty())\n'
+         r'            print_btn_type = MainFrame::PrintSelectType::eSendGcode;\n'),
+    ])
+    patch('src/slic3r/GUI/MainFrame.hpp', [
+        (re.compile(r'(    bool        apslicer_bouton_actif\(bool imprimer\) const;\n)(?!    bool        apslicer_plusieurs_plaques)'),
+         r'\1    bool        apslicer_plusieurs_plaques() const;\n'),
+    ])
+    patch('src/slic3r/GUI/MainFrame.cpp', [
+        (re.compile(r'\A(?![\s\S]*bool MainFrame::apslicer_plusieurs_plaques)([\s\S]*?)(bool MainFrame::apslicer_bouton_actif\(bool imprimer\) const\n)'),
+         lambda m: m[1] + 'bool MainFrame::apslicer_plusieurs_plaques() const\n{\n    return m_plater != nullptr && m_plater->get_partplate_list().get_plate_count() > 1;\n}\n\n' + m[2]),
+    ])

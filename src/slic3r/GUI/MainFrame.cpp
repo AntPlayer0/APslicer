@@ -2504,7 +2504,18 @@ void MainFrame::apslicer_menu_bouton(bool imprimer, wxWindow* ancre)
 wxString MainFrame::apslicer_libelle_bouton(bool imprimer) const
 {
     const SideButton* b = imprimer ? m_print_btn : m_slice_btn;
+    if (!imprimer && b != nullptr && !b->IsEnabled() && m_slice_select == eSlicePlate && m_plater != nullptr &&
+        !m_plater->is_background_process_slicing()) {
+        const PartPlate* plaque = m_plater->get_partplate_list().get_curr_plate();
+        if (plaque != nullptr && plaque->is_slice_result_valid()) return _L("Already sliced");
+    }
+    if (!imprimer && b != nullptr && !apslicer_plusieurs_plaques()) return _L("Slice"); // une seule plaque : pas de choix à faire
     return b != nullptr ? b->GetLabel() : wxString();
+}
+
+bool MainFrame::apslicer_plusieurs_plaques() const
+{
+    return m_plater != nullptr && m_plater->get_partplate_list().get_plate_count() > 1;
 }
 
 bool MainFrame::apslicer_bouton_actif(bool imprimer) const
@@ -2858,9 +2869,8 @@ bool MainFrame::print_action_enabled(PrintSelectType action)
     }
     else if (action == eSendGcode)
     {
+        // APslicer : sans adresse, le clic propose de connecter l'imprimante (APslicerImprimer.hpp)
         if (!current_plate->is_slice_result_valid())
-            enable = false;
-        if (!can_send_gcode())
             enable = false;
         enable = enable && !is_all_plates;
     }

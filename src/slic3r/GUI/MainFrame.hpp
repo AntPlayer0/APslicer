@@ -545,6 +545,7 @@ public:
     void        apslicer_menu_bouton(bool imprimer, wxWindow* ancre);
     wxString    apslicer_libelle_bouton(bool imprimer) const;
     bool        apslicer_bouton_actif(bool imprimer) const;
+    bool        apslicer_plusieurs_plaques() const;
     bool        is_printer_view() const;
     void        refresh_plugin_tips();
     void RunScript(wxString js);
