@@ -99,7 +99,7 @@
       nom.textContent = T.noms[v]; r.setAttribute("aria-valuetext", T.noms[v]);
       if (fab) return;
       var s = duree(), txt = s < 10 ? s.toLocaleString(fr ? "fr-FR" : "en-US", { maximumFractionDigits: 1 }) : String(Math.round(s));
-      dl.textContent = T.telecharger + (tl.n ? " (" + tl.n + " " + T.images + ", " + txt + " s)" : "");
+      dl.textContent = T.telecharger + (tl.n ? " (" + tl.n + " " + (tl.n > 1 ? T.images : T.images.replace(/s$/, "")) + ", " + txt + " s)" : "");
       dl.disabled = !tl.n; dl.title = tl.n ? "" : T.aucune;
     }
     inter.onclick = function (e) { e.stopPropagation(); actif = !actif; garder(c + "_actif", actif ? "1" : "0"); maj(); };
