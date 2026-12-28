@@ -22604,6 +22604,9 @@ void Plater::send_gcode_legacy(int plate_idx, Export3mfProgressFn proFn)
         if (!aps_choisir_connexion(this, aps_envoi)) return;
         physical_printer_config = &aps_envoi;
     }
+    aps_envoi = DynamicPrintConfig(*physical_printer_config);
+    aps_verifier_adresse(this, aps_envoi);
+    physical_printer_config = &aps_envoi;
 
     PrintHostJob upload_job(physical_printer_config);
     if (upload_job.empty())

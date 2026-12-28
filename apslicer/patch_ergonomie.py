@@ -3681,3 +3681,8 @@ static int aps_largeur_liste(wxWindow* w)
          r'        if (evt.success()) q->CallAfter([this] { q->send_gcode_legacy(); });\n'
          r'    }\n'),
     ])
+    patch('src/slic3r/GUI/Plater.cpp', [
+        # l'adresse est vérifiée avant l'envoi (une box peut en changer) ; le profil n'est pas modifié
+        (re.compile(r'(        if \(!aps_choisir_connexion\(this, aps_envoi\)\) return;\n        physical_printer_config = &aps_envoi;\n    \})\n(?!    aps_envoi = )'),
+         r'\1\n    aps_envoi = DynamicPrintConfig(*physical_printer_config);\n    aps_verifier_adresse(this, aps_envoi);\n    physical_printer_config = &aps_envoi;\n'),
+    ])

@@ -13,9 +13,11 @@
 #include "libslic3r/PrintConfig.hpp"
 #include "libslic3r/Utils.hpp"
 #include "slic3r/Utils/Http.hpp"
+#include "slic3r/Utils/NetworkAgentFactory.hpp"
 #include "slic3r/Utils/CrealityPrint.hpp"
 #include "slic3r/Utils/PrintHost.hpp"
 #include "libslic3r/PresetBundle.hpp"
+#include "libslic3r/AppConfig.hpp"
 #include "libslic3r/Preset.hpp"
 #include "libslic3r/Config.hpp"
 
@@ -107,6 +109,48 @@ inline std::vector<ApsProfilSansCompte> aps_profils_sans_compte()
     return liste;
 }
 
+// Carnet d'adresses d'APslicer (section « apslicer_adresses » du fichier de réglages), hors des profils et des comptes :
+//   « modele:<modèle> » = dernière adresse qui a servi ; « mac:<adresse> » = numéro unique de l'imprimante ;
+//   « suite:<adresse> » = nouvelle adresse, quand la box en a donné une autre à la même imprimante.
+constexpr const char* APS_CARNET = "apslicer_adresses";
+inline std::string aps_carnet(const std::string& cle)
+{
+    return wxGetApp().app_config == nullptr ? std::string() : wxGetApp().app_config->get(APS_CARNET, cle);
+}
+inline void aps_noter(const std::string& cle, const std::string& valeur)
+{
+    if (wxGetApp().app_config != nullptr && !valeur.empty() && aps_carnet(cle) != valeur) wxGetApp().app_config->set(APS_CARNET, cle, valeur);
+}
+
+// Toutes les adresses connues pour un modèle en dehors des profils chargés. « Appareil » et « Imprimer » lisent la MÊME liste :
+// avant, Appareil trouvait l'imprimante parmi les machines déjà vues, et Imprimer redemandait son adresse.
+inline std::vector<ApsProfilSansCompte> aps_autres_adresses(const std::string& modele)
+{
+    std::vector<ApsProfilSansCompte> liste;
+    if (modele.empty() || wxGetApp().preset_bundle == nullptr || wxGetApp().app_config == nullptr) return liste;
+    for (ApsProfilSansCompte& p : aps_profils_sans_compte())
+        if (p.modele == modele) liste.push_back(std::move(p));
+    const DynamicPrintConfig& cfg = wxGetApp().preset_bundle->printers.get_edited_preset().config;
+    if (!cfg.has("printer_model") || cfg.opt_string("printer_model") != modele || !cfg.has("print_host")) return liste;
+    auto ajouter = [&](const std::string& nom, const std::string& adresse) {
+        if (adresse.empty()) return;
+        ApsProfilSansCompte p{nom, modele, cfg};
+        p.config.opt_string("print_host") = adresse;
+        liste.push_back(std::move(p));
+    };
+    ajouter(modele, aps_carnet("modele:" + modele));
+    std::string id_modele; // les machines déjà vues portent l'identifiant du modèle
+    for (const auto& marque : wxGetApp().preset_bundle->vendors)
+        for (const auto& m : marque.second.models)
+            if (m.name == modele) id_modele = m.model_id;
+    if (!id_modele.empty())
+        for (const auto& [id, m] : wxGetApp().app_config->get_local_machines()) {
+            if (m.printer_type != id_modele || m.printer_agent_id == BBL_PRINTER_AGENT_ID) continue;
+            ajouter(m.dev_name.empty() ? modele : m.dev_name, m.printer_agent_id == CREALITYPRINT_PRINTER_AGENT_ID ? m.dev_ip : Http::get_host_from_url(m.dev_ip));
+        }
+    return liste;
+}
+
 // Vrai quand l'onglet montre le mur « Mes imprimantes » (au moins 2 imprimantes connectées).
 inline bool& apslicer_mur_actif()
 {
@@ -168,6 +212,8 @@ inline wxString apslicer_url_appareil(const DynamicPrintConfig& cfg, const wxStr
         }
     }
     for (const ApsProfilSansCompte& p : aps_profils_sans_compte()) ajouter(p.nom, p.config, false, p.modele);
+    if (cfg.has("printer_model"))
+        for (const ApsProfilSansCompte& p : aps_autres_adresses(cfg.opt_string("printer_model"))) ajouter(p.nom, p.config, false, p.modele);
     // un modèle déjà présent avec son adresse réseau n'a pas besoin de sa case « hors ligne »
     {
         std::set<std::string> en_reseau;
