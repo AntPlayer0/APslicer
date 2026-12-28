@@ -1,4 +1,14 @@
 #include "GLGizmoMmuSegmentation.hpp"
+#include "slic3r/GUI/APslicerTheme.hpp"
+
+#include <imgui/imgui.h>
+
+// APslicer : contour visible sur tous les fonds, comme les autres pastilles
+static ImU32 aps_contour(const Slic3r::ColorRGBA& c)
+{
+    const wxColour b = ::aptheme::contour(wxColour(c.r_uchar(), c.g_uchar(), c.b_uchar()));
+    return IM_COL32(b.Red(), b.Green(), b.Blue(), 255);
+}
 
 #include "slic3r/GUI/GLCanvas3D.hpp"
 #include "slic3r/GUI/GUI_App.hpp"
@@ -294,7 +304,7 @@ static void render_extruders_combo(const std::string& label,
             ImGuiStyle &style  = ImGui::GetStyle();
             float       height = ImGui::GetTextLineHeight();
             ImGui::GetWindowDrawList()->AddRectFilled(start_position, ImVec2(start_position.x + height + height / 2, start_position.y + height), ImGuiWrapper::to_ImU32(extruders_colors[extruder_idx]));
-            ImGui::GetWindowDrawList()->AddRect(start_position, ImVec2(start_position.x + height + height / 2, start_position.y + height), IM_COL32_BLACK);
+            ImGui::GetWindowDrawList()->AddRect(start_position, ImVec2(start_position.x + height + height / 2, start_position.y + height), aps_contour(extruders_colors[extruder_idx]));
 
             ImGui::SetCursorScreenPos(ImVec2(start_position.x + height + height / 2 + style.FramePadding.x, start_position.y));
             ImGui::Text("%s", extruders[extruder_idx].c_str());
@@ -312,7 +322,7 @@ static void render_extruders_combo(const std::string& label,
     float  height = ImGui::GetTextLineHeight();
 
     ImGui::GetWindowDrawList()->AddRectFilled(p, ImVec2(p.x + height + height / 2, p.y + height), ImGuiWrapper::to_ImU32(extruders_colors[selection_idx]));
-    ImGui::GetWindowDrawList()->AddRect(p, ImVec2(p.x + height + height / 2, p.y + height), IM_COL32_BLACK);
+    ImGui::GetWindowDrawList()->AddRect(p, ImVec2(p.x + height + height / 2, p.y + height), aps_contour(extruders_colors[selection_idx]));
 
     ImGui::SetCursorScreenPos(ImVec2(p.x + height + height / 2 + style.FramePadding.x, p.y));
     ImGui::Text("%s", extruders[selection_out].c_str());

@@ -147,6 +147,8 @@ static void add_swatch(ImDrawList* draw_list, const ImVec2& min, const ImVec2& m
                                          (i + j) % 2 == 0 ? IM_COL32_WHITE : IM_COL32(217, 217, 217, 255));
     }
     draw_list->AddRectFilled(min, max, ImGuiWrapper::to_ImU32(color));
+    const wxColour bord = ::aptheme::contour(wxColour(color.r_uchar(), color.g_uchar(), color.b_uchar())); // APslicer : visible sur tous les fonds
+    draw_list->AddRect(min, max, IM_COL32(bord.Red(), bord.Green(), bord.Blue(), 255));
 }
 
 // The English name of a view type, marked for translation; empty for a type the preview does not offer.

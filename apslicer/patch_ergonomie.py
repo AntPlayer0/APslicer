@@ -3874,3 +3874,29 @@ ThumbnailsList Plater::priv::generate_thumbnails("""),
          '            else if (m_print_select == eApsBambuConnect)\n                aps_ouvrir_bambu_connect(m_plater); // APslicer\n            /* APslicer : else if (m_print_select == ePrintMultiMachine)\n'),
         ('    else if (action == eExportSlicedFile)\n    {\n', '    else if (action == eExportSlicedFile || action == eApsBambuConnect)\n    {\n'),
     ])
+    # Pastilles de couleur des filaments : toujours un contour qui se détache, quel que soit le fond
+    patch('src/slic3r/GUI/wxExtensions.cpp', [
+        (re.compile(r'\A(?![\s\S]*#include "APslicerTheme\.hpp")([\s\S]*?#include "FilamentBitmapUtils\.hpp"\n)'), r'\1#include "APslicerTheme.hpp"\n'),
+        ('        if (clr.Red() > 224 && clr.Blue() > 224 && clr.Green() > 224) {\n            dc.SetPen(*wxGREY_PEN);\n            dc.DrawRectangle(0, 0, icon_width, icon_height);\n        }\n',
+         '        dc.SetPen(wxPen(::aptheme::contour(clr), std::max(1, icon_height / 18))); // APslicer : contour visible sur tous les fonds\n'
+         '        dc.SetBrush(*wxTRANSPARENT_BRUSH);\n        dc.DrawRectangle(0, 0, icon_width, icon_height);\n'),
+        (re.compile(r'(            // Set transparent background mode for text rendering\n)(?=            dc\.SetBackgroundMode)'),
+         '            // APslicer : plusieurs couleurs : un trait foncé puis un trait clair, visibles sur tous les fonds\n'
+         '            dc.SetPen(wxPen(wxColour(60, 60, 60)));\n            dc.DrawRectangle(0, 0, icon_width, icon_height);\n'
+         '            dc.SetPen(wxPen(wxColour(230, 230, 230)));\n            dc.DrawRectangle(1, 1, icon_width - 2, icon_height - 2);\n\n'
+         '            // Transparent background for the text (APslicer)\n'),
+    ])
+    patch('src/slic3r/GUI/GCodeViewer.cpp', [
+        (re.compile(r'(    draw_list->AddRectFilled\(min, max, ImGuiWrapper::to_ImU32\(color\)\);\n)(?=\}\n)'),
+         r'\1    const wxColour bord = ::aptheme::contour(wxColour(color.r_uchar(), color.g_uchar(), color.b_uchar())); // APslicer : visible sur tous les fonds\n'
+         r'    draw_list->AddRect(min, max, IM_COL32(bord.Red(), bord.Green(), bord.Blue(), 255));\n'),
+    ])
+    patch('src/slic3r/GUI/Gizmos/GLGizmoMmuSegmentation.cpp', [
+        (re.compile(r'\A(?![\s\S]*#include "slic3r/GUI/APslicerTheme\.hpp")([\s\S]*?#include "GLGizmoMmuSegmentation\.hpp"\n)'),
+         r'\1#include "slic3r/GUI/APslicerTheme.hpp"\n\n#include <imgui/imgui.h>\n\n'
+         r'// APslicer : contour visible sur tous les fonds, comme les autres pastilles\n'
+         r'static ImU32 aps_contour(const Slic3r::ColorRGBA& c)\n{\n    const wxColour b = ::aptheme::contour(wxColour(c.r_uchar(), c.g_uchar(), c.b_uchar()));\n'
+         r'    return IM_COL32(b.Red(), b.Green(), b.Blue(), 255);\n}\n'),
+        ('ImVec2(start_position.x + height + height / 2, start_position.y + height), IM_COL32_BLACK);', 'ImVec2(start_position.x + height + height / 2, start_position.y + height), aps_contour(extruders_colors[extruder_idx]));'),
+        ('ImVec2(p.x + height + height / 2, p.y + height), IM_COL32_BLACK);', 'ImVec2(p.x + height + height / 2, p.y + height), aps_contour(extruders_colors[selection_idx]));'),
+    ])

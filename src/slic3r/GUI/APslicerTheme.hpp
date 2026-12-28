@@ -124,6 +124,14 @@ inline wxColour texte_lisible(const wxColour& texte, const wxColour& fond)
     const wxColour noir(0x26, 0x2E, 0x30), blanc(255, 255, 255);
     return contraste(noir, fond) > contraste(blanc, fond) ? noir : blanc;
 }
+// Contour d'une pastille de couleur (bobine, filament) : foncé autour d'une couleur claire, clair autour d'une couleur foncée. Il se
+// détache de la pastille, donc on la voit aussi sur un fond de la même couleur : blanc sur blanc, noir sur noir, rouge sur rouge…
+inline wxColour contour(const wxColour& c)
+{
+    const wxColour fonce(60, 60, 60), clair(230, 230, 230);
+    const wxColour plein(c.Red(), c.Green(), c.Blue());
+    return contraste(fonce, plein) >= contraste(clair, plein) ? fonce : clair;
+}
 // Couleur principale assombrie juste ce qu'il faut pour se lire sur un fond clair (jaune, blanc cassé…).
 inline std::string accent_sur_clair(double mini = 2.4)
 {

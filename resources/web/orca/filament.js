@@ -139,7 +139,12 @@
     r.style.background = pct <= 10 ? "#c0392b" : (coul || "#2f8f46"); p.appendChild(r);
     return p;
   }
-  function pastille(c) { var p = el("span", "aps-fil-pastille"); p.style.background = c; return p; }
+  // Contour foncé autour d'une couleur claire, clair autour d'une foncée : la pastille se voit sur tous les fonds
+  function contour(c) {
+    var l = [1, 3, 5].map(function (i) { var v = parseInt(c.substr(i, 2), 16) / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+    return 0.2126 * l[0] + 0.7152 * l[1] + 0.0722 * l[2] > 0.233 ? "#3c3c3c" : "#e6e6e6"; // milieu entre les deux contours
+  }
+  function pastille(c) { var p = el("span", "aps-fil-pastille"); p.style.background = c; p.style.borderColor = contour(c); return p; }
 
   function style() {
     if (document.getElementById("aps-fil-style")) return;
@@ -150,7 +155,7 @@
       ".aps-fil-ligne { display: flex; align-items: center; gap: 8px; margin: 4px 0; flex-wrap: wrap; }" +
       ".aps-fil-cases { display: flex; gap: 6px; flex-wrap: wrap; }" +
       ".aps-fil-case { display: flex; align-items: center; gap: 6px; background: #2f2f2f; border-radius: 6px; padding: 4px 8px; min-width: 0; }" +
-      ".aps-fil-pastille { width: 14px; height: 14px; border-radius: 50%; border: 1px solid #999; flex: 0 0 auto; }" +
+      ".aps-fil-pastille { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #999; box-shadow: 0 0 0 1px #8a8a8a; flex: 0 0 auto; }" +
       ".aps-fil-barre { height: 6px; width: 120px; max-width: 100%; background: #555; border-radius: 3px; overflow: hidden; }" +
       ".aps-fil-barre div { height: 100%; }" +
       ".aps-fil button, .aps-fen button { background: #3a3a3a; color: #fff; border: 0; border-radius: 6px; padding: 5px 11px; cursor: pointer; font-size: 13px; font-family: inherit; }" +
@@ -166,8 +171,8 @@
       ".aps-fen .bas { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }" +
       ".aps-fen button.fort { background: var(--aps, #c2410c); color: var(--aps-sur, #fff); }" +
       ".aps-fen input[type=color] { width: 44px; height: 30px; padding: 2px; }" +
-      ".aps-rond { width: 26px; height: 26px; border-radius: 50% !important; border: 2px solid #777 !important; padding: 0 !important; }" +
-      ".aps-rond.pris { border-color: #fff !important; box-shadow: 0 0 0 2px var(--aps-clair, #c2410c); }";
+      ".aps-rond { width: 26px; height: 26px; border-radius: 50% !important; border: 2px solid #777; box-shadow: 0 0 0 1px #8a8a8a; padding: 0 !important; }" +
+      ".aps-rond.pris { box-shadow: 0 0 0 3px var(--aps-clair, #c2410c); }";
     document.head.appendChild(s);
   }
 
@@ -244,7 +249,7 @@
     f.appendChild(el("label", "", T.couleur));
     var lc = el("div", "aps-fil-ligne"), pal = el("input"); pal.type = "color"; pal.value = coul;
     var ronds = ["#1d1d1d", "#ffffff", "#8a8f98", "#d62828", "#f77f00", "#fcd116", "#2a9d3a", "#1f6feb", "#7b2cbf", "#f28ab2", "#7a4a23"].map(function (c) {
-      var r = bouton("", function () { coul = c; pal.value = c; marquer(); }, "aps-rond"); r.style.background = c; r.dataset.c = c; lc.appendChild(r); return r;
+      var r = bouton("", function () { coul = c; pal.value = c; marquer(); }, "aps-rond"); r.style.background = c; r.style.borderColor = contour(c); r.dataset.c = c; lc.appendChild(r); return r;
     });
     function marquer() { ronds.forEach(function (r) { r.classList.toggle("pris", r.dataset.c === coul); }); }
     pal.oninput = function () { coul = pal.value; marquer(); }; lc.appendChild(pal); f.appendChild(lc); marquer();

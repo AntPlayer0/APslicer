@@ -44,6 +44,7 @@
 #include "Widgets/Label.hpp"
 #include "../Utils/WxFontUtils.hpp"
 #include "FilamentBitmapUtils.hpp"
+#include "APslicerTheme.hpp"
 #include "../Utils/ColorSpaceConvert.hpp"
 #include "libslic3r_version.h"
 #include <map>
@@ -738,7 +739,13 @@ wxBitmap *get_extruder_color_icon(std::vector<std::string> colors, bool is_gradi
 
             auto size = dc.GetTextExtent(wxString(label));
 
-            // Set transparent background mode for text rendering
+            // APslicer : plusieurs couleurs : un trait foncé puis un trait clair, visibles sur tous les fonds
+            dc.SetPen(wxPen(wxColour(60, 60, 60)));
+            dc.DrawRectangle(0, 0, icon_width, icon_height);
+            dc.SetPen(wxPen(wxColour(230, 230, 230)));
+            dc.DrawRectangle(1, 1, icon_width - 2, icon_height - 2);
+
+            // Transparent background for the text (APslicer)
             dc.SetBackgroundMode(wxTRANSPARENT);
 
             // draw text with black border effect
@@ -812,10 +819,9 @@ wxBitmap *get_extruder_color_icon(std::string color, std::string label, int icon
             dc.Clear();
             dc.SetBrush(wxBrush(clr));
         }
-        if (clr.Red() > 224 && clr.Blue() > 224 && clr.Green() > 224) {
-            dc.SetPen(*wxGREY_PEN);
-            dc.DrawRectangle(0, 0, icon_width, icon_height);
-        }
+        dc.SetPen(wxPen(::aptheme::contour(clr), std::max(1, icon_height / 18))); // APslicer : contour visible sur tous les fonds
+        dc.SetBrush(*wxTRANSPARENT_BRUSH);
+        dc.DrawRectangle(0, 0, icon_width, icon_height);
         auto size = dc.GetTextExtent(wxString(label));
         dc.SetTextForeground(clr.GetLuminance() < 0.51 ? *wxWHITE : *wxBLACK);
         dc.DrawText(label, (icon_width - size.x) / 2, (icon_height - size.y) / 2);
