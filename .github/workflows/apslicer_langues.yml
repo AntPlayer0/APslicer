@@ -34,6 +34,27 @@ jobs:
       os: ubuntu-24.04
       arch: ""
     secrets: inherit
+  # Nos essais automatiques (tests marqués [APslicer] : import, macros, redécoupe pour un autre modèle…)
+  essais:
+    needs: [choix, linux]
+    if: ${{ !cancelled() && needs.linux.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            .github
+            scripts
+            tests
+            resources
+      - uses: ./.github/actions/apt-install-deps
+      - uses: actions/download-artifact@v8
+        with:
+          name: ${{ github.sha }}-tests-linux-x86_64
+      - run: |
+          tar -xf build_tests.tar
+          "$(find build/tests -name slic3rutils_tests -type f | head -1)" "[APslicer]" --durations yes
   captures:
     needs: [choix, linux]
     if: ${{ !cancelled() && needs.choix.result == 'success' && needs.linux.result != 'failure' }}
