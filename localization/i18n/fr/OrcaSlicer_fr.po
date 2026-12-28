@@ -12978,7 +12978,7 @@ msgid "Remember printer configuration"
 msgstr "Mémoriser la configuration de l’imprimante"
 
 msgid "If enabled, Orca will remember and switch filament/process configuration for each printer automatically. A saved project, or one that uses a filament other than the first, keeps its filaments."
-msgstr "If enabled, APslicer will remember and switch filament/process configuration for each printer automatically. A saved project, or one that uses a filament other than the first, keeps its filaments."
+msgstr "Si cette option est activée, APslicer se souviendra de la configuration du filament/processus pour chaque imprimante et la modifiera automatiquement. Un projet enregistré, ou qui utilise un autre filament que le premier, garde ses filaments."
 
 msgid "Group user filament presets"
 msgstr "Regrouper les préréglages de filament utilisateur"
@@ -13250,9 +13250,9 @@ msgid ""
 "Requires Phong shading, and looks best with Smooth normals on.\n"
 "To add your own images, copy them to the env_maps folder inside the configuration folder (Help > Show Configuration Folder) and restart OrcaSlicer. Use equirectangular PNG or JPG images, ideally about twice as wide as they are high, with the sky at the top and left and right edges that meet."
 msgstr ""
-"Reflects a studio environment on the objects in realistic view, which shows the curvature and finish of their surfaces. The environment stays fixed in the scene, so the reflections move as the camera turns.\n"
-"Requires Phong shading, and looks best with Smooth normals on.\n"
-"To add your own images, copy them to the env_maps folder inside the configuration folder (Help > Show Configuration Folder) and restart APslicer. Use equirectangular PNG or JPG images, ideally about twice as wide as they are high, with the sky at the top and left and right edges that meet."
+"En vue réaliste, les objets reflètent un décor de studio, ce qui montre la courbure et la finition de leurs surfaces. Le décor reste fixe : les reflets bougent quand la caméra tourne.\n"
+"Demande l'ombrage de Phong, et rend mieux avec les normales lissées.\n"
+"Pour ajouter vos images, copiez-les dans le dossier env_maps du dossier de configuration (Aide > Afficher le dossier de configuration) et redémarrez APslicer."
 
 # AI Translated
 msgid "Glossy toolpaths"
@@ -41792,7 +41792,7 @@ msgid "A cloud keeps a copy of your settings on the Internet. Each one belongs t
 msgstr "Un cloud garde une copie de vos réglages sur Internet. Chacun appartient à sa propre entreprise, avec son propre compte. Aucun n'est obligatoire : APslicer fonctionne sans compte."
 
 msgid "The online service of OrcaSlicer. It keeps your printer, filament and print settings, and finds them again on another computer."
-msgstr "The online service of APslicer. It keeps your printer, filament and print settings, and finds them again on another computer."
+msgstr "Le service en ligne d'OrcaSlicer. Il garde vos réglages d'imprimante, de filament et d'impression, et les retrouve sur un autre ordinateur."
 
 # AI Translated
 msgid "The service of Bambu Lab, for its own printers: remote printing and settings."

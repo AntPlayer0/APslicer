@@ -18,7 +18,7 @@ import polib
 CLOUD = re.compile(r'(?<![A-Za-z])Orca ?Cloud')
 CLOUD_SEUL = re.compile(r'(?<![A-Za-z])(?<!Bambu )(?<!Orca )(?<!Creality )(?<!Bambu Lab )(?:(?:APslicer|OrcaSlicer) )?Cloud(?=[a-záéíóöőúüű]*\b)|APslicerSloud')
 # Phrases qui parlent de l'histoire ou d'une vieille version d'OrcaSlicer : fausses si on y met APslicer.
-HISTOIRE = re.compile(r'OrcaSlicer began in|Today, OrcaSlicer is the most|OrcaSlicer 2\.5\.0 restructured|Since version 2\.4\.0|OrcaSlicer 2\.3\.1-alpha|OrcaSlicer Pte Ltd')
+HISTOIRE = re.compile(r'OrcaSlicer began in|online service of OrcaSlicer|Today, OrcaSlicer is the most|OrcaSlicer 2\.5\.0 restructured|Since version 2\.4\.0|OrcaSlicer 2\.3\.1-alpha|OrcaSlicer Pte Ltd')
 REMPLACEMENTS = [
     (re.compile(r'(?<![A-Za-z])Orca[ -]?Slicer', re.I), 'APslicer'),   # aussi « OrcaSlicerrel », « OrcaSlicer가 »…
     (re.compile(r'(?<![A-Za-z])OrcaSliced'), 'APslicer'),
