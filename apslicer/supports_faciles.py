@@ -57,7 +57,7 @@ for marque in sorted(os.listdir(dest)):
     def valeur(d, cle, n=0):
         while d is not None and n < 12:
             if cle in d:
-                return d[cle]
+                return d[cle][0] if isinstance(d[cle], list) and d[cle] else d[cle]
             d = par_nom.get(d.get('inherits'))
             n += 1
         return None
