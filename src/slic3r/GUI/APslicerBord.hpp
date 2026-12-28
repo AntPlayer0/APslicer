@@ -170,7 +170,7 @@ private:
 // Bouton de la ligne « Bord réservé » (page de l'imprimante)
 inline wxSizer* apslicer_bouton_bord(wxWindow* parent)
 {
-    auto* b = new Button(parent, _L("Set") + dots);
+    auto* b = new Button(parent, _L("Set") + " " + dots);
     b->SetStyle(ButtonStyle::Regular, ButtonType::Parameter);
     b->Bind(wxEVT_BUTTON, [](wxCommandEvent&) {
         wxGetApp().CallAfter([] {

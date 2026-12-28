@@ -14,7 +14,7 @@ def mcp(*args, delai=150):
     try:
         r = subprocess.run([*OUTIL, *args], capture_output=True, text=True, timeout=delai)
         if r.returncode:
-            print('  ÉCHEC', args[:3], (r.stdout + r.stderr)[-300:], flush=True)
+            print('  ÉCHEC', args[:3], (r.stdout + r.stderr)[-300:], flush=True); return r.stdout + r.stderr
         return r.stdout
     except subprocess.TimeoutExpired:
         print('  TROP LONG', args[:3], flush=True)
@@ -106,15 +106,21 @@ for langue in langues:
             T = lambda s: s
         appel('view_set', tab='home')
         time.sleep(3)
-        print(appel('widget_click', target={'label': T('My clouds')})[:300], flush=True)
+        r = [l for l in appel('widget_list').splitlines() if T('My clouds') in l and '[' in l]
+        print(r[:3], flush=True)
+        if r:
+            print(appel('widget_click', target={'ref': r[0].split('[', 1)[1].split(']', 1)[0]})[:300], flush=True)
+        else:
+            print(appel('webview_run_javascript', code="GotoMenu('aps_clouds')")[:300], flush=True)
         capture('16_clouds', attente=3)
-        appel('view_set', tab='monitor')
+        for o in ('monitor_web', 'monitor', 'multi_device'):
+            if 'no_such_tab' not in mcp('call', 'view_set', json.dumps({'tab': o})): break
         capture('17_connexion', attente=6)
         appel('view_set', tab='apslicer_printer')
         time.sleep(2)
-        r = appel('widget_list')
-        print('\n'.join(l for l in r.splitlines() if T('Reserved edge') in l or 'Set' in l)[:600], flush=True)
-        print(appel('widget_click', target={'label': T('Reserved edge')})[:300], flush=True)
+        r = [l for l in appel('widget_list').splitlines() if T('Set') + ' ' in l and '[' in l]
+        print(r[:4], flush=True)
+        if len(r) > 1: print(appel('widget_click', target={'ref': r[1].split('[', 1)[1].split(']', 1)[0]})[:300], flush=True)
         capture('18_bord', 'dialog')
         appel('keyboard_press', keys='Escape')
         appel('view_set', tab='prepare')

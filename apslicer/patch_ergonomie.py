@@ -3592,3 +3592,10 @@ static int aps_largeur_liste(wxWindow* w)
         ('            double abs_width = cfg.get_abs_value(key, max_nozzle_diameter);\n',
          '            double abs_width = cfg.get_abs_value(key, key == "bridge_line_width" ? min_nozzle_diameter : max_nozzle_diameter);\n'),
     ])
+    # Ligne avec un bouton et sans champ (« Bord réservé ») : nom lisible aussi en mode sombre
+    patch('src/slic3r/GUI/OG_CustomCtrl.cpp', [
+        (re.compile(r'(        const wxColour\* text_clr = field \? field->label_color\(\) : og_line\.label_color\(\);\n)(?!        // APslicer)'),
+         lambda m: m[1] + '        // APslicer : une ligne sans champ prend la couleur habituelle des noms, lisible en clair et en sombre\n'
+                   '        const wxColour aps_clr = wxGetApp().get_label_clr_sys();\n'
+                   '        if (!field && (text_clr == nullptr || *text_clr == *wxBLACK)) text_clr = &aps_clr;\n'),
+    ])
