@@ -7140,7 +7140,7 @@ void Sidebar::set_flushing_volume_warning(const bool flushing_volume_modify)
 {
     if(flushing_volume_modify){
         p->m_flushing_volume_btn->SetStyle(ButtonStyle::Regular, ButtonType::Compact);
-        p->m_flushing_volume_btn->SetBorderColor(wxColour("#FF6F00"));
+        p->m_flushing_volume_btn->SetBorderColor(::aptheme::accent_texte(wxGetApp().dark_mode())); // APslicer : modifié = couleur choisie
     }
     else
         p->m_flushing_volume_btn->SetStyle(ButtonStyle::Confirm, ButtonType::Compact);

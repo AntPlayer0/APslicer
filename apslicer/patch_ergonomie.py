@@ -3908,3 +3908,7 @@ ThumbnailsList Plater::priv::generate_thumbnails("""),
          r'            clr_picker->SetMinSize(wxSize(cote, cote));\n'
          r'            clr_picker->SetSize(wxSize(cote, cote));\n        }\n'),
     ])
+    patch('src/slic3r/GUI/Plater.cpp', [
+        ('        p->m_flushing_volume_btn->SetBorderColor(wxColour("#FF6F00"));\n',
+         '        p->m_flushing_volume_btn->SetBorderColor(::aptheme::accent_texte(wxGetApp().dark_mode())); // APslicer : modifié = couleur choisie\n'),
+    ])
