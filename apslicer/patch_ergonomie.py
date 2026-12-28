@@ -3507,6 +3507,10 @@ function ApsCloudEtat(strProvider, strName) {
         (re.compile(r'(        optgroup->append_single_option_line\("parallel_printheads_count"\);\n)(?!        \{ // APslicer : bord)'),
          lambda m: m.group(1) + '''        { // APslicer : bord réservé (ligne de purge de la machine)
             Line bord{L("Reserved edge"), L("Width to keep free on each side of the bed, for example when the printer draws its own purge line there.")};
+            ConfigOptionDef repere; // sans option, la ligne ferait planter la page (option_set.front())
+            repere.label = L("Reserved edge");
+            repere.mode  = comSimple;
+            bord.append_option(Option{repere, "aps_bord"});
             bord.widget = apslicer_bouton_bord;
             optgroup->append_line(bord);
         }
