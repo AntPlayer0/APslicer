@@ -63,7 +63,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        langues: ["fr-encre fr-fondencre fr-noir fr-fondjaune", "fr fr-dyslexie fr-vue fr-ordre fr-violet fr-jaune ru-dyslexie en de", "es it pt_BR nl ca", "eu sv pl cs", "ru uk hu lt", "tr vi th ja", "ko zh_CN zh_TW"]
+        langues: ["fr", "fr-noir fr-fondjaune", "fr-violet", "fr-dyslexie de", "ja ru"]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
