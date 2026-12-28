@@ -124,6 +124,16 @@ for langue in langues:
         capture('18_bord', 'dialog')
         appel('keyboard_press', keys='Escape')
         appel('view_set', tab='prepare')
+    if langue in ('fr', 'fr-noir', 'fr-violet', 'fr-fondjaune'):  # pastilles : blanc, noir, couleurs du fond ; résumé de l'aperçu
+        for c in ('#1E1E1E', '#2D2D31', '#FFF176', '#D62828'): appel('filament_add')
+        for n, c in enumerate(('#FFFFFF', '#000000', '#2D2D31', '#FFF176', '#808080'), 1):
+            print(appel('filament_set_colour', filament_slot=n, colour=c)[:160], flush=True)
+        appel('view_set', tab='prepare')
+        capture('19_pastilles', attente=4)
+        print(mcp('call', 'plate_slice', '{}', '--wait')[-200:], flush=True)
+        appel('view_set', tab='preview')
+        capture('20_apercu_pastilles', attente=8)
+        appel('view_set', tab='prepare')
     appel('window_open', window='about')
     capture('11_a_propos', 'dialog')
     appel('keyboard_press', keys='Escape')
