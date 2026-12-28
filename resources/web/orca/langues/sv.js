@@ -178,7 +178,6 @@ window.APS_DICO = {
 "Resume": "Återuppta",
 "Add": "Lägg till",
 "My printers": "Mina skrivare",
-"Download": "Ladda ner",
 "Zoom": "Zooma",
 "Offline": "Frånkopplad",
 "Finished": "Färdig",
@@ -197,5 +196,7 @@ window.APS_DICO = {
 "Other brand": "Annat märke",
 "cardboard": "kartong",
 "plastic": "plast",
-"The scale shows less than the empty spool: check both weights.": "Vågen visar mindre än den tomma spolen: kontrollera båda vikterna."
+"The scale shows less than the empty spool: check both weights.": "Vågen visar mindre än den tomma spolen: kontrollera båda vikterna.",
+"Download the video": "Ladda ner videon",
+"The list also keeps your other spools: choose the one that is on the printer.": "Listan sparar även dina andra spolar: välj den som sitter på skrivaren."
 };

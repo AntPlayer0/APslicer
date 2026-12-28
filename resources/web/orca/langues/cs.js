@@ -178,7 +178,6 @@ window.APS_DICO = {
 "Resume": "Pokračovat",
 "Add": "Přidat",
 "My printers": "Moje tiskárny",
-"Download": "Stáhnout",
 "Zoom": "Přiblížení",
 "Offline": "Offline",
 "Finished": "Dokončeno",
@@ -197,5 +196,7 @@ window.APS_DICO = {
 "Other brand": "Jiná značka",
 "cardboard": "karton",
 "plastic": "plast",
-"The scale shows less than the empty spool: check both weights.": "Váha ukazuje méně než prázdná cívka: zkontrolujte obě hmotnosti."
+"The scale shows less than the empty spool: check both weights.": "Váha ukazuje méně než prázdná cívka: zkontrolujte obě hmotnosti.",
+"Download the video": "Stáhnout video",
+"The list also keeps your other spools: choose the one that is on the printer.": "Seznam uchovává i vaše další cívky: vyberte tu, která je na tiskárně."
 };

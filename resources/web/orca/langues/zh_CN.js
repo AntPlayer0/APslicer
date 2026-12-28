@@ -178,7 +178,6 @@ window.APS_DICO = {
 "Resume": "继续",
 "Add": "添加",
 "My printers": "我的打印机",
-"Download": "下载",
 "Zoom": "缩放",
 "Offline": "离线",
 "Finished": "完成",
@@ -197,5 +196,7 @@ window.APS_DICO = {
 "Other brand": "其他品牌",
 "cardboard": "纸板",
 "plastic": "塑料",
-"The scale shows less than the empty spool: check both weights.": "秤的读数小于空料盘：请检查这两个重量。"
+"The scale shows less than the empty spool: check both weights.": "秤的读数小于空料盘：请检查这两个重量。",
+"Download the video": "下载视频",
+"The list also keeps your other spools: choose the one that is on the printer.": "列表也会保存您的其他料盘：请选择打印机上正在使用的那个。"
 };

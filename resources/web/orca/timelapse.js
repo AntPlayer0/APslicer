@@ -5,10 +5,10 @@
 (function () {
   var T = apsTexte({
     titre: "Vidéo accélérée", marche: "Enregistrer la vidéo accélérée", vitesse: "Vitesse", noms: ["Lente", "Normale", "Rapide"],
-    telecharger: "Télécharger", images: "images", fabrique: "Fabrication", aucune: "Pas encore d'images pour cette impression.", ratee: "La vidéo n'a pas pu être faite. Réessayez."
+    telecharger: "Télécharger la vidéo", images: "images", fabrique: "Fabrication", aucune: "Pas encore d'images pour cette impression.", ratee: "La vidéo n'a pas pu être faite. Réessayez."
   }, {
     titre: "Time-lapse", marche: "Record the time-lapse", vitesse: "Speed", noms: ["Slow", "Normal", "Fast"],
-    telecharger: "Download", images: "frames", fabrique: "Making the video", aucune: "No frames yet for this print.", ratee: "The video could not be made. Try again."
+    telecharger: "Download the video", images: "frames", fabrique: "Making the video", aucune: "No frames yet for this print.", ratee: "The video could not be made. Try again."
   });
   var PAR_SECONDE = [15, 30, 60]; // images de l'impression par seconde de vidéo : 2 fois moins vite, normal, 2 fois plus vite
 
@@ -87,8 +87,8 @@
     rail.appendChild(plein); reg.appendChild(rail);
     [0, 1, 2].forEach(function (k) { var p = el("span", "aps-tl-cran"); p.style.left = "calc(9px + (100% - 18px) * " + k / 2 + ")"; reg.appendChild(p); });
     reg.appendChild(bt); reg.appendChild(r);
-    var nom = el("span", "aps-tl-nom"), dl = el("button", "aps-tl-dl"); dl.type = "button";
-    [rec, el("span", "", T.titre), inter, reg, nom, dl].forEach(function (x) { z.appendChild(x); });
+    var nom = el("span", "aps-tl-nom"), nb = el("span"), dl = el("button", "aps-tl-dl"); dl.type = "button";
+    [rec, el("span", "", T.titre), inter, reg, nom, nb, dl].forEach(function (x) { z.appendChild(x); });
 
     function duree() { return tl.n / PAR_SECONDE[v]; }
     function maj() {
@@ -98,7 +98,8 @@
       nom.textContent = T.noms[v]; r.setAttribute("aria-valuetext", T.noms[v]);
       if (fab) return;
       var s = duree(), txt = s < 10 ? s.toLocaleString(APS_REGION, { maximumFractionDigits: 1 }) : String(Math.round(s));
-      dl.textContent = T.telecharger + (tl.n ? " (" + tl.n + " " + (tl.n > 1 ? T.images : T.images.replace(/s$/, "")) + ", " + txt + " s)" : "");
+      dl.textContent = T.telecharger + (tl.n ? " (" + txt + " s)" : "");
+      nb.textContent = tl.n ? tl.n + " " + (tl.n > 1 ? T.images : T.images.replace(/s$/, "")) : ""; // à part : on télécharge une vidéo, pas des images
       dl.disabled = !tl.n; dl.title = tl.n ? "" : T.aucune;
     }
     inter.onclick = function (e) { e.stopPropagation(); actif = !actif; garder(c + "_actif", actif ? "1" : "0"); maj(); };

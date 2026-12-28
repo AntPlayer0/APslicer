@@ -178,7 +178,6 @@ window.APS_DICO = {
 "Resume": "Hervatten",
 "Add": "Toevoegen",
 "My printers": "Mijn printers",
-"Download": "Downloaden",
 "Zoom": "Inzoomen",
 "Offline": "Offline",
 "Finished": "Voltooid",
@@ -197,5 +196,7 @@ window.APS_DICO = {
 "Other brand": "Ander merk",
 "cardboard": "karton",
 "plastic": "kunststof",
-"The scale shows less than the empty spool: check both weights.": "De weegschaal toont minder dan de lege spoel: controleer beide gewichten."
+"The scale shows less than the empty spool: check both weights.": "De weegschaal toont minder dan de lege spoel: controleer beide gewichten.",
+"Download the video": "Video downloaden",
+"The list also keeps your other spools: choose the one that is on the printer.": "De lijst bewaart ook uw andere spoelen: kies de spoel die op de printer zit."
 };

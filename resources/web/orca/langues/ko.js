@@ -178,7 +178,6 @@ window.APS_DICO = {
 "Resume": "계속",
 "Add": "추가",
 "My printers": "내 프린터",
-"Download": "다운로드",
 "Zoom": "줌",
 "Offline": "오프라인",
 "Finished": "완료됨",
@@ -197,5 +196,7 @@ window.APS_DICO = {
 "Other brand": "다른 브랜드",
 "cardboard": "종이",
 "plastic": "플라스틱",
-"The scale shows less than the empty spool: check both weights.": "저울 값이 빈 스풀보다 작습니다. 두 무게를 확인하세요."
+"The scale shows less than the empty spool: check both weights.": "저울 값이 빈 스풀보다 작습니다. 두 무게를 확인하세요.",
+"Download the video": "동영상 다운로드",
+"The list also keeps your other spools: choose the one that is on the printer.": "목록에는 다른 스풀도 보관됩니다. 프린터에 장착된 스풀을 선택하세요."
 };

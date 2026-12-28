@@ -178,7 +178,6 @@ window.APS_DICO = {
 "Resume": "Tiếp tục",
 "Add": "Thêm",
 "My printers": "Máy in của tôi",
-"Download": "Tải xuống",
 "Zoom": "Thu phóng",
 "Offline": "Ngoại tuyến",
 "Finished": "Đã hoàn thành",
@@ -197,5 +196,7 @@ window.APS_DICO = {
 "Other brand": "Thương hiệu khác",
 "cardboard": "bìa cứng",
 "plastic": "nhựa",
-"The scale shows less than the empty spool: check both weights.": "Cân hiển thị ít hơn cuộn rỗng: hãy kiểm tra cả hai khối lượng."
+"The scale shows less than the empty spool: check both weights.": "Cân hiển thị ít hơn cuộn rỗng: hãy kiểm tra cả hai khối lượng.",
+"Download the video": "Tải video xuống",
+"The list also keeps your other spools: choose the one that is on the printer.": "Danh sách cũng giữ các cuộn khác của bạn: hãy chọn cuộn đang ở trên máy in."
 };

@@ -178,7 +178,6 @@ window.APS_DICO = {
 "Resume": "Wznów",
 "Add": "Dodaj",
 "My printers": "Moje drukarki",
-"Download": "Pobierz",
 "Zoom": "Powiększ",
 "Offline": "Offline",
 "Finished": "Zakończono",
@@ -197,5 +196,7 @@ window.APS_DICO = {
 "Other brand": "Inna marka",
 "cardboard": "karton",
 "plastic": "plastik",
-"The scale shows less than the empty spool: check both weights.": "Waga pokazuje mniej niż pusta szpula: sprawdź obie wartości."
+"The scale shows less than the empty spool: check both weights.": "Waga pokazuje mniej niż pusta szpula: sprawdź obie wartości.",
+"Download the video": "Pobierz film",
+"The list also keeps your other spools: choose the one that is on the printer.": "Lista przechowuje też inne szpule: wybierz tę, która jest na drukarce."
 };

@@ -3912,3 +3912,19 @@ ThumbnailsList Plater::priv::generate_thumbnails("""),
         ('        p->m_flushing_volume_btn->SetBorderColor(wxColour("#FF6F00"));\n',
          '        p->m_flushing_volume_btn->SetBorderColor(::aptheme::accent_texte(wxGetApp().dark_mode())); // APslicer : modifié = couleur choisie\n'),
     ])
+    # La couleur choisie est lue AVANT de calculer celle des réglages modifiés : au démarrage, ils restaient en orange (Antho, 29/12)
+    patch('src/slic3r/GUI/GUI_App.cpp', [
+        ('void GUI_App::init_label_colours()\n{\n    bool is_dark_mode = dark_mode();\n    m_color_label_modified',
+         'void GUI_App::init_label_colours()\n{\n    bool is_dark_mode = dark_mode();\n'
+         '    if (app_config != nullptr) // APslicer : la couleur choisie d\'abord, les suivantes en dépendent\n'
+         '        ::aptheme::set_accent(app_config->get("apslicer_accent").empty() ? std::string(::aptheme::default_hex()) : app_config->get("apslicer_accent"));\n'
+         '    m_color_label_modified'),
+        (re.compile(r'(    m_color_label_modified = ::aptheme::accent_texte\(is_dark_mode\);[^\n]*\n)(?!    ImGuiWrapper::COL_MODIFIED)'),
+         r'\1    ImGuiWrapper::COL_MODIFIED = ImVec4(m_color_label_modified.Red() / 255.f, m_color_label_modified.Green() / 255.f, m_color_label_modified.Blue() / 255.f, 1.f); // outils 3D\n'),
+    ])
+    patch('src/slic3r/GUI/ImGuiWrapper.hpp', [('    static const ImVec4 COL_MODIFIED;\n', '    static ImVec4 COL_MODIFIED; // APslicer : suit la couleur choisie\n')])
+    patch('src/slic3r/GUI/ImGuiWrapper.cpp', [('const ImVec4 ImGuiWrapper::COL_MODIFIED ', 'ImVec4 ImGuiWrapper::COL_MODIFIED ')])
+    patch('src/slic3r/GUI/Widgets/SwitchButton.cpp', [
+        ('std::make_pair(0xF1754F, (int) StateColor::Normal)', 'std::make_pair(::aptheme::hexl(0), (int) StateColor::Normal)'),
+        ('std::make_pair(0xF1754E, (int) StateColor::NotChecked)', 'std::make_pair(::aptheme::hexl(0), (int) StateColor::NotChecked)'),
+    ])

@@ -178,7 +178,6 @@ window.APS_DICO = {
 "Resume": "Folytatás",
 "Add": "Hozzáadás",
 "My printers": "Nyomtatóim",
-"Download": "Letöltés",
 "Zoom": "Nagyítás",
 "Offline": "Offline",
 "Finished": "Kész",
@@ -197,5 +196,7 @@ window.APS_DICO = {
 "Other brand": "Más márka",
 "cardboard": "karton",
 "plastic": "műanyag",
-"The scale shows less than the empty spool: check both weights.": "A mérleg kevesebbet mutat, mint az üres tekercs: ellenőrizd mindkét súlyt."
+"The scale shows less than the empty spool: check both weights.": "A mérleg kevesebbet mutat, mint az üres tekercs: ellenőrizd mindkét súlyt.",
+"Download the video": "Videó letöltése",
+"The list also keeps your other spools: choose the one that is on the printer.": "A lista a többi tekercsét is megőrzi: válassza ki azt, amelyik a nyomtatón van."
 };

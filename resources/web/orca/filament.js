@@ -11,7 +11,7 @@
   var T = apsTexte({
     titre: "Filament", bobine: "Bobine montée", tete: "Tête", choisir: "Aucune bobine choisie", nouvelle: "+ Nouvelle bobine", modifier: "Modifier",
     sur: "sur", vide: "vide", externe: "Bobine externe", boite: "Boîtier", inconnu: "?",
-    aide: "Estimation : APslicer retire le filament de chaque impression.",
+    aide: "Estimation : APslicer retire le filament de chaque impression.", liste: "La liste garde aussi vos autres bobines : choisissez celle qui est sur l'imprimante.",
     matiere: "Matière", couleur: "Couleur", nom: "Nom (facultatif)", nomEx: "ex. : noir mat, Noël 2026",
     poidsNeuf: "Poids de filament quand elle est neuve", reste: "Il en reste",
     aidePoids: "C'est écrit sur la boîte ou sur la bobine. Une bobine classique fait 1 kg, c'est-à-dire 1000 g.",
@@ -33,7 +33,7 @@
   }, {
     titre: "Filament", bobine: "Loaded spool", tete: "Head", choisir: "No spool chosen", nouvelle: "+ New spool", modifier: "Edit",
     sur: "of", vide: "empty", externe: "External spool", boite: "Box", inconnu: "?",
-    aide: "Estimate: APslicer subtracts the filament of each print.",
+    aide: "Estimate: APslicer subtracts the filament of each print.", liste: "The list also keeps your other spools: choose the one that is on the printer.",
     matiere: "Material", couleur: "Colour", nom: "Name (optional)", nomEx: "e.g. matte black",
     poidsNeuf: "Filament weight when new", reste: "Left on the spool",
     aidePoids: "It is written on the box or on the spool. A usual spool is 1 kg, which is 1000 g.",
@@ -341,9 +341,11 @@
     if (b) l2.appendChild(pastille(couleur(b.couleur)));
     var ch = el("select"), o0 = el("option", "", T.choisir); o0.value = ""; ch.appendChild(o0);
     bobines().forEach(function (x) { var o = el("option", "", nomBobine(x)); o.value = x.id; ch.appendChild(o); });
+    // Une bobine est déjà montée : « + Nouvelle bobine » est au bout de la liste. Un bouton à côté faisait croire qu'on en ajoutait une 2e sur l'imprimante
+    if (b) { var on = el("option", "", T.nouvelle); on.value = "+"; ch.appendChild(on); }
     ch.value = b ? b.id : ""; ch.onclick = function (ev) { ev.stopPropagation(); };
     ch.onfocus = function () { window.APSFilament.ouvert = true; setTimeout(function () { window.APSFilament.ouvert = false; }, 20000); }; ch.onblur = function () { window.APSFilament.ouvert = false; };
-    ch.onchange = function () { window.APSFilament.ouvert = false; monter(cle, ch.value || null, ici); if (redessiner) redessiner(); };
+    ch.onchange = function () { window.APSFilament.ouvert = false; if (ch.value === "+") { ch.value = b.id; editer(null, apres); return; } monter(cle, ch.value || null, ici); if (redessiner) redessiner(); };
     l2.appendChild(ch);
     if (b) {
       var pct2 = b.total > 0 ? Math.floor(b.reste * 1000 / b.total) / 10 : 0; // une petite pièce doit se voir : 99,6 %
@@ -351,7 +353,7 @@
       l2.appendChild(el("span", "", ecrire(pct2, 1) + " % · " + poids(b.reste) + " " + T.sur + " " + poids(b.total) + (b.reste <= 0 ? " · " + T.vide : "")));
       l2.appendChild(bouton(T.modifier, function () { editer(b, function () { if (redessiner) redessiner(); }); }));
     }
-    l2.appendChild(bouton(T.nouvelle, function () { editer(null, apres); }));
+    else l2.appendChild(bouton(T.nouvelle, function () { editer(null, apres); }));
     z.appendChild(l2);
     return b;
   }
@@ -388,7 +390,7 @@
       if (k === (etat.active || 0)) active = b;
     }
     dire(cle, noms.join(" + "));
-    if (noms.length) z.appendChild(el("div", "aps-fil-aide", T.aide));
+    if (noms.length) z.appendChild(el("div", "aps-fil-aide", T.liste + " " + T.aide));
 
     if (etat.cmd) {
       var l3 = el("div", "aps-fil-ligne"), occ = etat.cmd.occupe();

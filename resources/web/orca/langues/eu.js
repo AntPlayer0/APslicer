@@ -178,7 +178,6 @@ window.APS_DICO = {
 "Resume": "Berrekin",
 "Add": "Gehitu",
 "My printers": "Nire inprimagailuak",
-"Download": "Deskargatu",
 "Zoom": "Zooma",
 "Offline": "Lineaz kanpo",
 "Finished": "Amaituta",
@@ -197,5 +196,7 @@ window.APS_DICO = {
 "Other brand": "Beste marka bat",
 "cardboard": "kartoia",
 "plastic": "plastikoa",
-"The scale shows less than the empty spool: check both weights.": "Balantzak bobina hutsak baino gutxiago adierazten du: egiaztatu bi pisuak."
+"The scale shows less than the empty spool: check both weights.": "Balantzak bobina hutsak baino gutxiago adierazten du: egiaztatu bi pisuak.",
+"Download the video": "Deskargatu bideoa",
+"The list also keeps your other spools: choose the one that is on the printer.": "Zerrendak zure beste bobinak ere gordetzen ditu: aukeratu inprimagailuan dagoena."
 };

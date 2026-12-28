@@ -178,7 +178,6 @@ window.APS_DICO = {
 "Resume": "Sürdür",
 "Add": "Ekle",
 "My printers": "Yazıcılarım",
-"Download": "İndir",
 "Zoom": "Yakınlaştır",
 "Offline": "Çevrimdışı",
 "Finished": "Bitti",
@@ -197,5 +196,7 @@ window.APS_DICO = {
 "Other brand": "Diğer marka",
 "cardboard": "karton",
 "plastic": "plastik",
-"The scale shows less than the empty spool: check both weights.": "Tartı boş makaradan daha az gösteriyor: her iki ağırlığı da kontrol edin."
+"The scale shows less than the empty spool: check both weights.": "Tartı boş makaradan daha az gösteriyor: her iki ağırlığı da kontrol edin.",
+"Download the video": "Videoyu indir",
+"The list also keeps your other spools: choose the one that is on the printer.": "Liste diğer makaralarınızı da saklar: yazıcıda takılı olanı seçin."
 };

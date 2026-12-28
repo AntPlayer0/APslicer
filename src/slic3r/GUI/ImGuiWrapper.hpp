@@ -494,7 +494,7 @@ public:
     static ImVec4 COL_ORCA_DARK;
     static ImVec4 COL_ORCA_HOVER;
     static ImVec4 COL_ORCA_HOVER_DARK;
-    static const ImVec4 COL_MODIFIED;
+    static ImVec4 COL_MODIFIED; // APslicer : suit la couleur choisie
     static const ImVec4 COL_WARNING;
 
     //BBS

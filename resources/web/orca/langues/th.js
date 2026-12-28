@@ -178,7 +178,6 @@ window.APS_DICO = {
 "Resume": "ประวัติย่อ",
 "Add": "เพิ่ม",
 "My printers": "เครื่องพิมพ์ของฉัน",
-"Download": "ดาวน์โหลด",
 "Zoom": "ซูม",
 "Offline": "ออฟไลน์",
 "Finished": "ที่เสร็จเรียบร้อย",
@@ -197,5 +196,7 @@ window.APS_DICO = {
 "Other brand": "ยี่ห้ออื่น",
 "cardboard": "กระดาษแข็ง",
 "plastic": "พลาสติก",
-"The scale shows less than the empty spool: check both weights.": "เครื่องชั่งแสดงน้อยกว่าม้วนเปล่า: โปรดตรวจสอบน้ำหนักทั้งสอง"
+"The scale shows less than the empty spool: check both weights.": "เครื่องชั่งแสดงน้อยกว่าม้วนเปล่า: โปรดตรวจสอบน้ำหนักทั้งสอง",
+"Download the video": "ดาวน์โหลดวิดีโอ",
+"The list also keeps your other spools: choose the one that is on the printer.": "รายการเก็บม้วนอื่นของคุณไว้ด้วย: เลือกม้วนที่อยู่บนเครื่องพิมพ์"
 };

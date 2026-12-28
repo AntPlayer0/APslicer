@@ -74,6 +74,12 @@ for langue in langues:
     for i, onglet in enumerate(('apslicer_print_settings', 'apslicer_filament', 'apslicer_printer', 'apslicer_communaute', 'home'), 2):
         appel('view_set', tab=onglet)
         capture(f'{i:02d}_{onglet}', attente=5)
+    if langue in ('fr', 'fr-noir', 'fr-violet', 'fr-fondjaune', 'fr-jaune'):  # réglages modifiés : dans la couleur choisie, plus jamais en orange
+        print(appel('settings_set', type='printer', values={'printable_height': '250'})[:300], flush=True)
+        print(appel('settings_set', type='print', values={'layer_height': '0.16', 'wall_loops': '4'})[:300], flush=True)
+        for n, onglet in ((21, 'apslicer_printer'), (22, 'apslicer_print_settings')):
+            appel('view_set', tab=onglet)
+            capture(f'{n}_modifie_{onglet}', attente=4)
     appel('view_set', tab='prepare')
     for onglet in (os.environ.get('ONGLETS_PREFS') or 'general,control').split(','):
         appel('window_open', window='preferences', tab=onglet)

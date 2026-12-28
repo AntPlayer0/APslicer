@@ -178,7 +178,6 @@ window.APS_DICO = {
 "Resume": "Continuar",
 "Add": "Adicionar",
 "My printers": "Minhas impressoras",
-"Download": "Baixar",
 "Zoom": "Ampliar",
 "Offline": "Desconectado",
 "Finished": "Concluído",
@@ -197,5 +196,7 @@ window.APS_DICO = {
 "Other brand": "Outra marca",
 "cardboard": "papelão",
 "plastic": "plástico",
-"The scale shows less than the empty spool: check both weights.": "A balança mostra menos que o carretel vazio: verifique os dois pesos."
+"The scale shows less than the empty spool: check both weights.": "A balança mostra menos que o carretel vazio: verifique os dois pesos.",
+"Download the video": "Baixar o vídeo",
+"The list also keeps your other spools: choose the one that is on the printer.": "A lista também guarda suas outras bobinas: escolha a que está na impressora."
 };

@@ -178,7 +178,6 @@ window.APS_DICO = {
 "Resume": "再開",
 "Add": "追加",
 "My printers": "マイプリンター",
-"Download": "ダウンロード",
 "Zoom": "ズーム",
 "Offline": "オフライン",
 "Finished": "完了",
@@ -197,5 +196,7 @@ window.APS_DICO = {
 "Other brand": "その他のブランド",
 "cardboard": "紙製",
 "plastic": "プラスチック製",
-"The scale shows less than the empty spool: check both weights.": "はかりの値が空のスプールより軽くなっています。両方の重さを確認してください。"
+"The scale shows less than the empty spool: check both weights.": "はかりの値が空のスプールより軽くなっています。両方の重さを確認してください。",
+"Download the video": "動画をダウンロード",
+"The list also keeps your other spools: choose the one that is on the printer.": "リストには他のスプールも保存されます。プリンターに装着中のものを選んでください。"
 };

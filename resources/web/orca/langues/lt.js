@@ -178,7 +178,6 @@ window.APS_DICO = {
 "Resume": "Tęsti",
 "Add": "Įtraukti",
 "My printers": "Mano spausdintuvai",
-"Download": "Atsisiųsti",
 "Zoom": "Padidinti",
 "Offline": "Neprisijungus",
 "Finished": "Baigta",
@@ -197,5 +196,7 @@ window.APS_DICO = {
 "Other brand": "Kitas prekės ženklas",
 "cardboard": "kartonas",
 "plastic": "plastikas",
-"The scale shows less than the empty spool: check both weights.": "Svarstyklės rodo mažiau nei tuščia ritė: patikrinkite abu svorius."
+"The scale shows less than the empty spool: check both weights.": "Svarstyklės rodo mažiau nei tuščia ritė: patikrinkite abu svorius.",
+"Download the video": "Atsisiųsti vaizdo įrašą",
+"The list also keeps your other spools: choose the one that is on the printer.": "Sąraše saugomos ir kitos jūsų ritės: pasirinkite tą, kuri yra spausdintuve."
 };

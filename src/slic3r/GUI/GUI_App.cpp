@@ -4857,6 +4857,8 @@ const wxColour GUI_App::get_label_default_clr_modified()
 void GUI_App::init_label_colours()
 {
     bool is_dark_mode = dark_mode();
+    if (app_config != nullptr) // APslicer : la couleur choisie d'abord, les suivantes en dépendent
+        ::aptheme::set_accent(app_config->get("apslicer_accent").empty() ? std::string(::aptheme::default_hex()) : app_config->get("apslicer_accent"));
     m_color_label_modified = is_dark_mode ? wxColour("#F1754E") : wxColour("#F1754E");
     m_color_label_sys      = is_dark_mode ? wxColour("#B2B3B5") : wxColour("#363636");
 
@@ -4892,6 +4894,7 @@ void GUI_App::init_label_colours()
         }
     }
     m_color_label_modified = ::aptheme::accent_texte(is_dark_mode); // APslicer : réglage modifié, dans la couleur choisie
+    ImGuiWrapper::COL_MODIFIED = ImVec4(m_color_label_modified.Red() / 255.f, m_color_label_modified.Green() / 255.f, m_color_label_modified.Blue() / 255.f, 1.f); // outils 3D
     StateColor::SetDarkMode(is_dark_mode);
 }
 

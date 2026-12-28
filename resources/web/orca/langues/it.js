@@ -178,7 +178,6 @@ window.APS_DICO = {
 "Resume": "Continua",
 "Add": "Aggiungi",
 "My printers": "Le mie stampanti",
-"Download": "Scarica",
 "Zoom": "Zoom",
 "Offline": "Non in linea",
 "Finished": "Finito",
@@ -197,5 +196,7 @@ window.APS_DICO = {
 "Other brand": "Altra marca",
 "cardboard": "cartone",
 "plastic": "plastica",
-"The scale shows less than the empty spool: check both weights.": "La bilancia indica meno della bobina vuota: controlla entrambi i pesi."
+"The scale shows less than the empty spool: check both weights.": "La bilancia indica meno della bobina vuota: controlla entrambi i pesi.",
+"Download the video": "Scarica il video",
+"The list also keeps your other spools: choose the one that is on the printer.": "L'elenco conserva anche le altre bobine: scegli quella che è sulla stampante."
 };

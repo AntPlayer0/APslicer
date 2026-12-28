@@ -178,7 +178,6 @@ window.APS_DICO = {
 "Resume": "Продовжити",
 "Add": "Додати",
 "My printers": "Мої принтери",
-"Download": "Завантажити",
 "Zoom": "Збільшити",
 "Offline": "Не в мережі",
 "Finished": "Завершено",
@@ -197,5 +196,7 @@ window.APS_DICO = {
 "Other brand": "Інша марка",
 "cardboard": "картон",
 "plastic": "пластик",
-"The scale shows less than the empty spool: check both weights.": "Ваги показують менше, ніж порожня котушка: перевірте обидва значення."
+"The scale shows less than the empty spool: check both weights.": "Ваги показують менше, ніж порожня котушка: перевірте обидва значення.",
+"Download the video": "Завантажити відео",
+"The list also keeps your other spools: choose the one that is on the printer.": "У списку зберігаються й інші котушки: виберіть ту, що стоїть на принтері."
 };

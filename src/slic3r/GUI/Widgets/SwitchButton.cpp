@@ -685,9 +685,9 @@ MultiSwitchButton::MultiSwitchButton(wxWindow *parent, wxWindowID id, const wxPo
           std::make_pair(0xFFFFFE, (int) StateColor::Normal)))
     , m_br_color_modified(StateColor(
           std::make_pair(0xD9D9D9, (int) StateColor::NotChecked),
-          std::make_pair(0xF1754F, (int) StateColor::Normal)))
+          std::make_pair(::aptheme::hexl(0), (int) StateColor::Normal)))
     , m_fg_color_modified(StateColor(
-          std::make_pair(0xF1754E, (int) StateColor::NotChecked),
+          std::make_pair(::aptheme::hexl(0), (int) StateColor::NotChecked),
           std::make_pair(0xFFFFFE, (int) StateColor::Normal)))
     , m_button_radius(10.0)
     , m_button_padding(11, 3)
