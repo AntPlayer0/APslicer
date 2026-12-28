@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 20:43+0100\n"
+"POT-Creation-Date: 2026-12-28 20:48+0100\n"
 "PO-Revision-Date: 2025-11-28 13:48-0600\n"
 "Last-Translator: tntchn <15895303+tntchn@users.noreply.github.com>\n"
 "Language-Team: \n"
@@ -9147,6 +9147,10 @@ msgstr "傳送所有列印板"
 
 msgid "Send to Multi-device"
 msgstr "傳送給多個列印裝置"
+
+# AI Translated
+msgid "Print with Bambu Connect"
+msgstr "使用 Bambu Connect 列印"
 
 # AI Translated
 msgid "Already sliced"
@@ -45890,6 +45894,14 @@ msgstr "列印板是空的。"
 #, boost-format
 msgid "The plate is too big for this printer: %1% x %2% x %3% mm, and it can print %4% x %5% x %6% mm."
 msgstr "此列印板對這台設備來說太大：%1% x %2% x %3% mm，而它可列印 %4% x %5% x %6% mm。"
+
+# AI Translated
+msgid "Bambu Connect is not installed on this computer. It is the free program made by Bambu Lab to print from other slicers. Open its page?"
+msgstr "此電腦未安裝 Bambu Connect。它是 Bambu Lab 提供的免費程式，用於從其他切片軟體列印。是否開啟其頁面？"
+
+# AI Translated
+msgid "Bambu Connect could not be opened."
+msgstr "無法開啟 Bambu Connect。"
 
 # AI Translated
 #: resources/data/hints.ini: [hint:Precise wall]

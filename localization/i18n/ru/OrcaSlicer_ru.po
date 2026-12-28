@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OrcaSlicer V2.5.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 20:43+0100\n"
+"POT-Creation-Date: 2026-12-28 20:48+0100\n"
 "PO-Revision-Date: 2026-02-25 13:38+0300\n"
 "Last-Translator: Felix14_v2\n"
 "Language-Team: Felix14_v2 (ДС/ТГ: @felix14_v2, почта: aleks111001@list.ru), Andylg <andylg@yandex.ru>\n"
@@ -8701,6 +8701,10 @@ msgstr "Отправить все столы"
 
 msgid "Send to Multi-device"
 msgstr "Отправить на несколько устройств"
+
+# AI Translated
+msgid "Print with Bambu Connect"
+msgstr "Печать через Bambu Connect"
 
 # AI Translated
 msgid "Already sliced"
@@ -44233,6 +44237,14 @@ msgstr "Стол пуст."
 #, boost-format
 msgid "The plate is too big for this printer: %1% x %2% x %3% mm, and it can print %4% x %5% x %6% mm."
 msgstr "Стол слишком велик для этого принтера: %1% x %2% x %3% мм, а он печатает %4% x %5% x %6% мм."
+
+# AI Translated
+msgid "Bambu Connect is not installed on this computer. It is the free program made by Bambu Lab to print from other slicers. Open its page?"
+msgstr "Bambu Connect не установлен на этом компьютере. Это бесплатная программа Bambu Lab для печати из других слайсеров. Открыть её страницу?"
+
+# AI Translated
+msgid "Bambu Connect could not be opened."
+msgstr "Не удалось открыть Bambu Connect."
 
 #: resources/data/hints.ini: [hint:Precise wall]
 msgid ""

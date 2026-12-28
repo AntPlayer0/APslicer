@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Slic3rPE\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 20:43+0100\n"
+"POT-Creation-Date: 2026-12-28 20:48+0100\n"
 "PO-Revision-Date: 2026-06-11 12:37-0300\n"
 "Last-Translator: Handle <mail@bysb.net>\n"
 "Language-Team: \n"
@@ -8957,6 +8957,10 @@ msgstr "发送所有盘"
 
 msgid "Send to Multi-device"
 msgstr "发送到多设备"
+
+# AI Translated
+msgid "Print with Bambu Connect"
+msgstr "使用 Bambu Connect 打印"
 
 # AI Translated
 msgid "Already sliced"
@@ -45339,6 +45343,14 @@ msgstr "盘是空的。"
 #, boost-format
 msgid "The plate is too big for this printer: %1% x %2% x %3% mm, and it can print %4% x %5% x %6% mm."
 msgstr "此盘对这台打印机来说太大：%1% x %2% x %3% mm，而它可打印 %4% x %5% x %6% mm。"
+
+# AI Translated
+msgid "Bambu Connect is not installed on this computer. It is the free program made by Bambu Lab to print from other slicers. Open its page?"
+msgstr "此电脑未安装 Bambu Connect。它是 Bambu Lab 提供的免费程序，用于从其他切片软件打印。是否打开其页面？"
+
+# AI Translated
+msgid "Bambu Connect could not be opened."
+msgstr "无法打开 Bambu Connect。"
 
 #: resources/data/hints.ini: [hint:Precise wall]
 msgid ""

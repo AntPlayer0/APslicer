@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 20:43+0100\n"
+"POT-Creation-Date: 2026-12-28 20:48+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -9078,6 +9078,10 @@ msgstr "送信 (全プレート)"
 
 msgid "Send to Multi-device"
 msgstr "マルチデバイスに送信"
+
+# AI Translated
+msgid "Print with Bambu Connect"
+msgstr "Bambu Connect で印刷"
 
 # AI Translated
 msgid "Already sliced"
@@ -45906,6 +45910,14 @@ msgstr "プレートが空です。"
 #, boost-format
 msgid "The plate is too big for this printer: %1% x %2% x %3% mm, and it can print %4% x %5% x %6% mm."
 msgstr "プレートがこのプリンターには大きすぎます：%1% x %2% x %3% mm。造形可能サイズは %4% x %5% x %6% mm です。"
+
+# AI Translated
+msgid "Bambu Connect is not installed on this computer. It is the free program made by Bambu Lab to print from other slicers. Open its page?"
+msgstr "このコンピューターには Bambu Connect がインストールされていません。他のスライサーから印刷するための Bambu Lab の無料プログラムです。ページを開きますか？"
+
+# AI Translated
+msgid "Bambu Connect could not be opened."
+msgstr "Bambu Connect を開けませんでした。"
 
 # AI Translated
 #: resources/data/hints.ini: [hint:Precise wall]

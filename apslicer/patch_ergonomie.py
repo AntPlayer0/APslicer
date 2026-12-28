@@ -3858,3 +3858,19 @@ void Plater::priv::aps_redecouper()
 
 ThumbnailsList Plater::priv::generate_thumbnails("""),
     ])
+    # Bambu Lab : « Imprimer avec Bambu Connect » (programme officiel), à côté des autres choix du bouton Imprimer
+    patch('src/slic3r/GUI/MainFrame.hpp', [
+        (re.compile(r'(        ePrintMultiMachine   = 9)\n'), r'\1,\n        eApsBambuConnect     = 10 // APslicer\n'),
+    ])
+    patch('src/slic3r/GUI/MainFrame.cpp', [
+        (re.compile(r'\A(?![\s\S]*#include "APslicerBambuConnect\.hpp")([\s\S]*?#include "MainFrame\.hpp"\n)'), r'\1#include "APslicerBambuConnect.hpp"\n'),
+        (re.compile(r'(    case MainFrame::ePrintMultiMachine:   return "print_multi_machine";\n)(?!    case MainFrame::eApsBambuConnect)'),
+         r'\1    case MainFrame::eApsBambuConnect:     return "bambu_connect";\n'),
+        (re.compile(r'(    case MainFrame::ePrintMultiMachine:   return _L\("Send to Multi-device"\);\n)(?!    case MainFrame::eApsBambuConnect)'),
+         r'\1    case MainFrame::eApsBambuConnect:     return _L("Print with Bambu Connect"); // APslicer\n'),
+        (re.compile(r'(    actions\.push_back\(eExportSlicedFile\);\n    actions\.push_back\(eExportAllSlicedFile\);\n)(?!    if \(preset_bundle && preset_bundle->is_bbl_vendor)'),
+         r'\1    if (preset_bundle && preset_bundle->is_bbl_vendor()) actions.push_back(eApsBambuConnect); // APslicer\n'),
+        ('            /* else if (m_print_select == ePrintMultiMachine)\n',
+         '            else if (m_print_select == eApsBambuConnect)\n                aps_ouvrir_bambu_connect(m_plater); // APslicer\n            /* APslicer : else if (m_print_select == ePrintMultiMachine)\n'),
+        ('    else if (action == eExportSlicedFile)\n    {\n', '    else if (action == eExportSlicedFile || action == eApsBambuConnect)\n    {\n'),
+    ])

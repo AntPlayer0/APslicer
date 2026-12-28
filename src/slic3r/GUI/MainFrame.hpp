@@ -393,7 +393,8 @@ public:
         eSendToPrinterAll    = 6,
         eUploadGcode         = 7,
         eExportAllSlicedFile = 8,
-        ePrintMultiMachine   = 9
+        ePrintMultiMachine   = 9,
+        eApsBambuConnect     = 10 // APslicer
     };
 
     void update_layout();

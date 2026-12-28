@@ -1,4 +1,5 @@
 #include "MainFrame.hpp"
+#include "APslicerBambuConnect.hpp"
 #include "APslicerCreality.hpp"
 #include "APslicerReparent.hpp"
 #include "format.hpp"
@@ -2395,6 +2396,7 @@ const char* print_select_type_key(MainFrame::PrintSelectType type)
     case MainFrame::eSendToPrinter:       return "send_to_printer";
     case MainFrame::eSendToPrinterAll:    return "send_to_printer_all";
     case MainFrame::ePrintMultiMachine:   return "print_multi_machine";
+    case MainFrame::eApsBambuConnect:     return "bambu_connect";
     case MainFrame::eUploadGcode:         break; // Orca: no dropdown entry, never selectable
     }
     return "";
@@ -2413,6 +2415,7 @@ wxString print_select_type_label(MainFrame::PrintSelectType type)
     case MainFrame::eSendToPrinter:       return _L("Send");
     case MainFrame::eSendToPrinterAll:    return _L("Send all");
     case MainFrame::ePrintMultiMachine:   return _L("Send to Multi-device");
+    case MainFrame::eApsBambuConnect:     return _L("Print with Bambu Connect"); // APslicer
     case MainFrame::eUploadGcode:         break; // Orca: no dropdown entry, never selectable
     }
     return _L("Print plate");
@@ -2460,6 +2463,7 @@ std::vector<MainFrame::PrintSelectType> MainFrame::available_print_actions() con
         actions.push_back(ePrintMultiMachine);
     actions.push_back(eExportSlicedFile);
     actions.push_back(eExportAllSlicedFile);
+    if (preset_bundle && preset_bundle->is_bbl_vendor()) actions.push_back(eApsBambuConnect); // APslicer
     actions.push_back(eExportGcode);
     return actions;
 }
@@ -2709,7 +2713,9 @@ wxBoxSizer* MainFrame::create_side_tools()
                 wxPostEvent(m_plater, SimpleEvent(EVT_GLTOOLBAR_SEND_TO_PRINTER));
             else if (m_print_select == eSendToPrinterAll)
                 wxPostEvent(m_plater, SimpleEvent(EVT_GLTOOLBAR_SEND_TO_PRINTER_ALL));
-            /* else if (m_print_select == ePrintMultiMachine)
+            else if (m_print_select == eApsBambuConnect)
+                aps_ouvrir_bambu_connect(m_plater); // APslicer
+            /* APslicer : else if (m_print_select == ePrintMultiMachine)
                  wxPostEvent(m_plater, SimpleEvent(EVT_GLTOOLBAR_PRINT_MULTI_MACHINE));*/
         });
 
@@ -2882,7 +2888,7 @@ bool MainFrame::print_action_enabled(PrintSelectType action)
             enable = false;
         enable = enable && !is_all_plates;
     }
-    else if (action == eExportSlicedFile)
+    else if (action == eExportSlicedFile || action == eApsBambuConnect)
     {
         if (!current_plate->is_slice_result_ready_for_export())
         {
