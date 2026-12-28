@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 19:35+0100\n"
+"POT-Creation-Date: 2026-12-28 20:43+0100\n"
 "PO-Revision-Date: 2026-08-21 23:18+0300\n"
 "Last-Translator: GlauTech\n"
 "Language-Team: \n"
@@ -15192,6 +15192,15 @@ msgid ""
 msgstr ""
 "Yalnızca önizleme modu:\n"
 "Yüklenen dosya yalnızca G-code içeriyor, hazırlama sayfasına girilemiyor."
+
+# AI Translated
+msgid "This plate uses several filaments: APslicer cannot slice it again by itself for another printer model. Choose that printer, check the colors, then print."
+msgstr "Bu plaka birden fazla filament kullanıyor: APslicer onu başka bir yazıcı modeli için kendi başına yeniden dilimleyemez. O yazıcıyı seçin, renkleri kontrol edin, sonra yazdırın."
+
+# AI Translated
+#, boost-format
+msgid "Slicing for %1%"
+msgstr "%1% için dilimleniyor"
 
 msgid ""
 "The nozzle type and AMS quantity information has not been synced from the connected printer.\n"
@@ -44574,12 +44583,25 @@ msgid "Which printer should print this plate?"
 msgstr "Bu plakayı hangi yazıcı yazdırsın?"
 
 # AI Translated
+msgid "Looking for your printer on the network (a few seconds)..."
+msgstr "Yazıcınız ağda aranıyor (birkaç saniye)..."
+
+# AI Translated
+#, boost-format
+msgid "Which one is your %1%?"
+msgstr "Hangisi sizin %1% yazıcınız?"
+
+# AI Translated
+msgid "Printers found on the network"
+msgstr "Ağda bulunan yazıcılar"
+
+# AI Translated
 msgid "Choose the printers"
 msgstr "Yazıcıları seçin"
 
 # AI Translated
-msgid "Check one or more printers: the same plate is sent to all of them. Make sure every bed is empty and clean."
-msgstr "Bir veya daha fazla yazıcı işaretleyin: aynı plaka hepsine gönderilir. Her tablanın boş ve temiz olduğundan emin olun."
+msgid "Check one or more printers: the same plate is sent to all of them. If the model is different, APslicer slices the plate again for it. Make sure every bed is empty and clean."
+msgstr "Bir veya daha fazla yazıcı işaretleyin: aynı plaka hepsine gönderilir. Model farklıysa APslicer plakayı onun için yeniden dilimler. Her tablanın boş ve temiz olduğundan emin olun."
 
 # AI Translated
 msgid "Check all the free printers"
@@ -44588,10 +44610,6 @@ msgstr "Tüm boş yazıcıları işaretle"
 # AI Translated
 msgid "Look for other printers"
 msgstr "Başka yazıcılar ara"
-
-# AI Translated
-msgid "Another nozzle size: slice again for this printer"
-msgstr "Farklı nozul boyutu: bu yazıcı için yeniden dilimleyin"
 
 # AI Translated
 msgid "Checking..."
@@ -44605,6 +44623,10 @@ msgstr "Boşta"
 # AI Translated
 msgid "Does not answer (switched off?)"
 msgstr "Yanıt vermiyor (kapalı mı?)"
+
+# AI Translated
+msgid "sliced again for this printer"
+msgstr "bu yazıcı için yeniden dilimlenir"
 
 # AI Translated
 msgid "Dark grey"
@@ -44651,6 +44673,25 @@ msgstr "Bu alanın yüksekliğini değiştirmek için sürükleyin"
 # AI Translated
 msgid "Drag to change the width of this field"
 msgstr "Bu alanın genişliğini değiştirmek için sürükleyin"
+
+# AI Translated
+#, boost-format
+msgid "The profile of the printer \"%1%\" was not found."
+msgstr "\"%1%\" yazıcısının profili bulunamadı."
+
+# AI Translated
+#, boost-format
+msgid "There is no %1% filament profile for the printer \"%2%\"."
+msgstr "%1% filament profili \"%2%\" yazıcısı için yok."
+
+# AI Translated
+msgid "The plate is empty."
+msgstr "Plaka boş."
+
+# AI Translated
+#, boost-format
+msgid "The plate is too big for this printer: %1% x %2% x %3% mm, and it can print %4% x %5% x %6% mm."
+msgstr "Plaka bu yazıcı için çok büyük: %1% x %2% x %3% mm; yazıcı %4% x %5% x %6% mm basabilir."
 
 #: resources/data/hints.ini: [hint:Precise wall]
 msgid ""
@@ -44953,3 +44994,11 @@ msgid ""
 msgstr ""
 "Eğilmeyi önleyin\n"
 "ABS gibi bükülmeye yatkın malzemelere baskı yaparken, ısıtma yatağı sıcaklığının uygun şekilde arttırılmasının bükülme olasılığını azaltabileceğini biliyor muydunuz?"
+
+# AI Translated
+#~ msgid "Check one or more printers: the same plate is sent to all of them. Make sure every bed is empty and clean."
+#~ msgstr "Bir veya daha fazla yazıcı işaretleyin: aynı plaka hepsine gönderilir. Her tablanın boş ve temiz olduğundan emin olun."
+
+# AI Translated
+#~ msgid "Another nozzle size: slice again for this printer"
+#~ msgstr "Farklı nozul boyutu: bu yazıcı için yeniden dilimleyin"

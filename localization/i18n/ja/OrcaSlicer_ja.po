@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 19:35+0100\n"
+"POT-Creation-Date: 2026-12-28 20:43+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -15593,6 +15593,15 @@ msgid ""
 msgstr ""
 "プレビュー専用モード\n"
 "このファイルにはG-codeのみが入っており、「準備」ページで表示できません。"
+
+# AI Translated
+msgid "This plate uses several filaments: APslicer cannot slice it again by itself for another printer model. Choose that printer, check the colors, then print."
+msgstr "このプレートは複数のフィラメントを使用しています。APslicer は別の機種用に自動で再スライスできません。そのプリンターを選び、色を確認してから造形してください。"
+
+# AI Translated
+#, boost-format
+msgid "Slicing for %1%"
+msgstr "%1% 用にスライス中"
 
 msgid ""
 "The nozzle type and AMS quantity information has not been synced from the connected printer.\n"
@@ -45788,12 +45797,25 @@ msgid "Which printer should print this plate?"
 msgstr "どのプリンターでこのプレートを造形しますか？"
 
 # AI Translated
+msgid "Looking for your printer on the network (a few seconds)..."
+msgstr "ネットワークでプリンターを探しています（数秒）..."
+
+# AI Translated
+#, boost-format
+msgid "Which one is your %1%?"
+msgstr "お使いの %1% はどれですか？"
+
+# AI Translated
+msgid "Printers found on the network"
+msgstr "ネットワークで見つかったプリンター"
+
+# AI Translated
 msgid "Choose the printers"
 msgstr "プリンターを選択"
 
 # AI Translated
-msgid "Check one or more printers: the same plate is sent to all of them. Make sure every bed is empty and clean."
-msgstr "1台以上のプリンターにチェックを入れてください。同じプレートがすべてに送信されます。各ベッドが空で清潔であることを確認してください。"
+msgid "Check one or more printers: the same plate is sent to all of them. If the model is different, APslicer slices the plate again for it. Make sure every bed is empty and clean."
+msgstr "1台以上のプリンターにチェックを入れてください。同じプレートがすべてに送信されます。機種が異なる場合、APslicer がその機種用に再スライスします。各ベッドが空で清潔であることを確認してください。"
 
 # AI Translated
 msgid "Check all the free printers"
@@ -45802,10 +45824,6 @@ msgstr "空いているプリンターをすべて選択"
 # AI Translated
 msgid "Look for other printers"
 msgstr "他のプリンターを探す"
-
-# AI Translated
-msgid "Another nozzle size: slice again for this printer"
-msgstr "ノズル径が異なります：このプリンター用に再スライスしてください"
 
 # AI Translated
 msgid "Checking..."
@@ -45819,6 +45837,10 @@ msgstr "待機中"
 # AI Translated
 msgid "Does not answer (switched off?)"
 msgstr "応答がありません（電源オフ？）"
+
+# AI Translated
+msgid "sliced again for this printer"
+msgstr "このプリンター用に再スライス"
 
 # AI Translated
 msgid "Dark grey"
@@ -45865,6 +45887,25 @@ msgstr "ドラッグしてこの欄の高さを変更"
 # AI Translated
 msgid "Drag to change the width of this field"
 msgstr "ドラッグしてこの欄の幅を変更"
+
+# AI Translated
+#, boost-format
+msgid "The profile of the printer \"%1%\" was not found."
+msgstr "プリンター「%1%」のプロファイルが見つかりません。"
+
+# AI Translated
+#, boost-format
+msgid "There is no %1% filament profile for the printer \"%2%\"."
+msgstr "%1% のフィラメントプロファイルがプリンター「%2%」にありません。"
+
+# AI Translated
+msgid "The plate is empty."
+msgstr "プレートが空です。"
+
+# AI Translated
+#, boost-format
+msgid "The plate is too big for this printer: %1% x %2% x %3% mm, and it can print %4% x %5% x %6% mm."
+msgstr "プレートがこのプリンターには大きすぎます：%1% x %2% x %3% mm。造形可能サイズは %4% x %5% x %6% mm です。"
 
 # AI Translated
 #: resources/data/hints.ini: [hint:Precise wall]
@@ -46183,3 +46224,11 @@ msgid ""
 msgstr ""
 "反りを避ける\n"
 "ABSのような反りやすい素材を印刷する場合、ヒートベッドの温度を適切に上げることで、反りが発生する確率を下げることができることをご存知ですか？"
+
+# AI Translated
+#~ msgid "Check one or more printers: the same plate is sent to all of them. Make sure every bed is empty and clean."
+#~ msgstr "1台以上のプリンターにチェックを入れてください。同じプレートがすべてに送信されます。各ベッドが空で清潔であることを確認してください。"
+
+# AI Translated
+#~ msgid "Another nozzle size: slice again for this printer"
+#~ msgstr "ノズル径が異なります：このプリンター用に再スライスしてください"

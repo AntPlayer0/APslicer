@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 19:35+0100\n"
+"POT-Creation-Date: 2026-12-28 20:43+0100\n"
 "PO-Revision-Date: 2025-11-28 13:48-0600\n"
 "Last-Translator: tntchn <15895303+tntchn@users.noreply.github.com>\n"
 "Language-Team: \n"
@@ -15697,6 +15697,15 @@ msgid ""
 msgstr ""
 "僅預覽模式：\n"
 "載入的檔案僅包含 G-code，無法進入準備頁面。"
+
+# AI Translated
+msgid "This plate uses several filaments: APslicer cannot slice it again by itself for another printer model. Choose that printer, check the colors, then print."
+msgstr "此列印板使用了多種線材：APslicer 無法自動為其他型號的列印設備重新切片。請選擇該設備，檢查顏色後再列印。"
+
+# AI Translated
+#, boost-format
+msgid "Slicing for %1%"
+msgstr "正在為 %1% 切片"
 
 # AI Translated
 msgid ""
@@ -45772,12 +45781,25 @@ msgid "Which printer should print this plate?"
 msgstr "要用哪台列印設備列印此列印板？"
 
 # AI Translated
+msgid "Looking for your printer on the network (a few seconds)..."
+msgstr "正在網路中尋找您的列印設備（幾秒鐘）..."
+
+# AI Translated
+#, boost-format
+msgid "Which one is your %1%?"
+msgstr "哪一台是您的 %1%？"
+
+# AI Translated
+msgid "Printers found on the network"
+msgstr "在網路中找到的列印設備"
+
+# AI Translated
 msgid "Choose the printers"
 msgstr "選擇列印設備"
 
 # AI Translated
-msgid "Check one or more printers: the same plate is sent to all of them. Make sure every bed is empty and clean."
-msgstr "勾選一台或多台列印設備：同一列印板會傳送到所有設備。請確認每個熱床都是空的且乾淨。"
+msgid "Check one or more printers: the same plate is sent to all of them. If the model is different, APslicer slices the plate again for it. Make sure every bed is empty and clean."
+msgstr "勾選一台或多台列印設備：同一列印板會傳送到所有設備。如果型號不同，APslicer 會為它重新切片。請確認每個熱床都是空的且乾淨。"
 
 # AI Translated
 msgid "Check all the free printers"
@@ -45786,10 +45808,6 @@ msgstr "勾選所有閒置的列印設備"
 # AI Translated
 msgid "Look for other printers"
 msgstr "尋找其他列印設備"
-
-# AI Translated
-msgid "Another nozzle size: slice again for this printer"
-msgstr "噴嘴尺寸不同：請為此列印設備重新切片"
 
 # AI Translated
 msgid "Checking..."
@@ -45803,6 +45821,10 @@ msgstr "閒置"
 # AI Translated
 msgid "Does not answer (switched off?)"
 msgstr "沒有回應（已關機？）"
+
+# AI Translated
+msgid "sliced again for this printer"
+msgstr "將為此列印設備重新切片"
 
 # AI Translated
 msgid "Dark grey"
@@ -45849,6 +45871,25 @@ msgstr "拖曳以變更此欄位的高度"
 # AI Translated
 msgid "Drag to change the width of this field"
 msgstr "拖曳以變更此欄位的寬度"
+
+# AI Translated
+#, boost-format
+msgid "The profile of the printer \"%1%\" was not found."
+msgstr "找不到列印設備「%1%」的設定檔。"
+
+# AI Translated
+#, boost-format
+msgid "There is no %1% filament profile for the printer \"%2%\"."
+msgstr "沒有 %1% 線材設定檔適用於列印設備「%2%」。"
+
+# AI Translated
+msgid "The plate is empty."
+msgstr "列印板是空的。"
+
+# AI Translated
+#, boost-format
+msgid "The plate is too big for this printer: %1% x %2% x %3% mm, and it can print %4% x %5% x %6% mm."
+msgstr "此列印板對這台設備來說太大：%1% x %2% x %3% mm，而它可列印 %4% x %5% x %6% mm。"
 
 # AI Translated
 #: resources/data/hints.ini: [hint:Precise wall]
@@ -46177,3 +46218,11 @@ msgid ""
 msgstr ""
 "避免翹曲\n"
 "您知道嗎？當列印容易翹曲的材料（如 ABS）時，適當提高熱床溫度可以降低翹曲的機率。"
+
+# AI Translated
+#~ msgid "Check one or more printers: the same plate is sent to all of them. Make sure every bed is empty and clean."
+#~ msgstr "勾選一台或多台列印設備：同一列印板會傳送到所有設備。請確認每個熱床都是空的且乾淨。"
+
+# AI Translated
+#~ msgid "Another nozzle size: slice again for this printer"
+#~ msgstr "噴嘴尺寸不同：請為此列印設備重新切片"

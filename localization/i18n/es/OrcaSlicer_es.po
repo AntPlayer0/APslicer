@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 19:35+0100\n"
+"POT-Creation-Date: 2026-12-28 20:43+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Ian A. Bassi <>\n"
 "Language-Team: \n"
@@ -14973,6 +14973,15 @@ msgid ""
 msgstr ""
 "Previsualizar solo el modo:\n"
 "El archivo cargado contiene solo G-Code, no es posible entrar a la página de Preparación."
+
+# AI Translated
+msgid "This plate uses several filaments: APslicer cannot slice it again by itself for another printer model. Choose that printer, check the colors, then print."
+msgstr "Esta cama usa varios filamentos: APslicer no puede volver a laminarla solo para otro modelo de impresora. Elija esa impresora, compruebe los colores y luego imprima."
+
+# AI Translated
+#, boost-format
+msgid "Slicing for %1%"
+msgstr "Laminando para %1%"
 
 msgid ""
 "The nozzle type and AMS quantity information has not been synced from the connected printer.\n"
@@ -43766,12 +43775,25 @@ msgid "Which printer should print this plate?"
 msgstr "¿Qué impresora debe imprimir esta cama?"
 
 # AI Translated
+msgid "Looking for your printer on the network (a few seconds)..."
+msgstr "Buscando su impresora en la red (unos segundos)..."
+
+# AI Translated
+#, boost-format
+msgid "Which one is your %1%?"
+msgstr "¿Cuál es su %1%?"
+
+# AI Translated
+msgid "Printers found on the network"
+msgstr "Impresoras encontradas en la red"
+
+# AI Translated
 msgid "Choose the printers"
 msgstr "Elegir las impresoras"
 
 # AI Translated
-msgid "Check one or more printers: the same plate is sent to all of them. Make sure every bed is empty and clean."
-msgstr "Marque una o varias impresoras: la misma cama se envía a todas. Compruebe que cada cama esté vacía y limpia."
+msgid "Check one or more printers: the same plate is sent to all of them. If the model is different, APslicer slices the plate again for it. Make sure every bed is empty and clean."
+msgstr "Marque una o varias impresoras: la misma cama se envía a todas. Si el modelo es diferente, APslicer vuelve a laminar la cama para ella. Compruebe que cada cama esté vacía y limpia."
 
 # AI Translated
 msgid "Check all the free printers"
@@ -43780,10 +43802,6 @@ msgstr "Marcar todas las impresoras libres"
 # AI Translated
 msgid "Look for other printers"
 msgstr "Buscar otras impresoras"
-
-# AI Translated
-msgid "Another nozzle size: slice again for this printer"
-msgstr "Otro tamaño de boquilla: vuelva a laminar para esta impresora"
 
 # AI Translated
 msgid "Checking..."
@@ -43797,6 +43815,10 @@ msgstr "Libre"
 # AI Translated
 msgid "Does not answer (switched off?)"
 msgstr "No responde (¿apagada?)"
+
+# AI Translated
+msgid "sliced again for this printer"
+msgstr "se vuelve a laminar para esta impresora"
 
 # AI Translated
 msgid "Dark grey"
@@ -43843,6 +43865,25 @@ msgstr "Arrastre para cambiar la altura de este campo"
 # AI Translated
 msgid "Drag to change the width of this field"
 msgstr "Arrastre para cambiar el ancho de este campo"
+
+# AI Translated
+#, boost-format
+msgid "The profile of the printer \"%1%\" was not found."
+msgstr "No se encontró el perfil de la impresora \"%1%\"."
+
+# AI Translated
+#, boost-format
+msgid "There is no %1% filament profile for the printer \"%2%\"."
+msgstr "No hay ningún perfil de filamento %1% para la impresora \"%2%\"."
+
+# AI Translated
+msgid "The plate is empty."
+msgstr "La cama está vacía."
+
+# AI Translated
+#, boost-format
+msgid "The plate is too big for this printer: %1% x %2% x %3% mm, and it can print %4% x %5% x %6% mm."
+msgstr "La cama es demasiado grande para esta impresora: %1% x %2% x %3% mm, y puede imprimir %4% x %5% x %6% mm."
 
 #: resources/data/hints.ini: [hint:Precise wall]
 msgid ""
@@ -44143,3 +44184,11 @@ msgid ""
 msgstr ""
 "Evita la deformación\n"
 "¿Sabías que al imprimir materiales propensos a la deformación como el ABS, aumentar adecuadamente la temperatura de la cama térmica puede reducir la probabilidad de deformaciones?"
+
+# AI Translated
+#~ msgid "Check one or more printers: the same plate is sent to all of them. Make sure every bed is empty and clean."
+#~ msgstr "Marque una o varias impresoras: la misma cama se envía a todas. Compruebe que cada cama esté vacía y limpia."
+
+# AI Translated
+#~ msgid "Another nozzle size: slice again for this printer"
+#~ msgstr "Otro tamaño de boquilla: vuelva a laminar para esta impresora"

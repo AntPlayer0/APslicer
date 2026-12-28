@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 19:35+0100\n"
+"POT-Creation-Date: 2026-12-28 20:43+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: Guislain Cyril, Thomas Lété\n"
@@ -15099,6 +15099,15 @@ msgid ""
 msgstr ""
 "Mode de prévisualisation:\n"
 "Le fichier chargé contient uniquement du G-code, impossible d'accéder à la page de Préparation."
+
+# AI Translated
+msgid "This plate uses several filaments: APslicer cannot slice it again by itself for another printer model. Choose that printer, check the colors, then print."
+msgstr "Cette plaque utilise plusieurs filaments : APslicer ne peut pas la redécouper tout seul pour un autre modèle d'imprimante. Choisissez cette imprimante, vérifiez les couleurs, puis imprimez."
+
+# AI Translated
+#, boost-format
+msgid "Slicing for %1%"
+msgstr "Découpe pour %1%"
 
 msgid ""
 "The nozzle type and AMS quantity information has not been synced from the connected printer.\n"
@@ -43894,12 +43903,25 @@ msgid "Which printer should print this plate?"
 msgstr "Quelle imprimante doit imprimer cette plaque ?"
 
 # AI Translated
+msgid "Looking for your printer on the network (a few seconds)..."
+msgstr "Recherche de votre imprimante sur le réseau (quelques secondes)..."
+
+# AI Translated
+#, boost-format
+msgid "Which one is your %1%?"
+msgstr "Laquelle est votre %1% ?"
+
+# AI Translated
+msgid "Printers found on the network"
+msgstr "Imprimantes trouvées sur le réseau"
+
+# AI Translated
 msgid "Choose the printers"
 msgstr "Choisir les imprimantes"
 
 # AI Translated
-msgid "Check one or more printers: the same plate is sent to all of them. Make sure every bed is empty and clean."
-msgstr "Cochez une ou plusieurs imprimantes : la même plaque est envoyée à toutes. Vérifiez que chaque plateau est vide et propre."
+msgid "Check one or more printers: the same plate is sent to all of them. If the model is different, APslicer slices the plate again for it. Make sure every bed is empty and clean."
+msgstr "Cochez une ou plusieurs imprimantes : la même plaque est envoyée à toutes. Si le modèle est différent, APslicer redécoupe la plaque pour elle. Vérifiez que chaque plateau est vide et propre."
 
 # AI Translated
 msgid "Check all the free printers"
@@ -43908,10 +43930,6 @@ msgstr "Cocher toutes les imprimantes libres"
 # AI Translated
 msgid "Look for other printers"
 msgstr "Chercher d'autres imprimantes"
-
-# AI Translated
-msgid "Another nozzle size: slice again for this printer"
-msgstr "Autre taille de buse : redécoupez pour cette imprimante"
 
 # AI Translated
 msgid "Checking..."
@@ -43925,6 +43943,10 @@ msgstr "Libre"
 # AI Translated
 msgid "Does not answer (switched off?)"
 msgstr "Ne répond pas (éteinte ?)"
+
+# AI Translated
+msgid "sliced again for this printer"
+msgstr "redécoupée pour cette imprimante"
 
 # AI Translated
 msgid "Dark grey"
@@ -43971,6 +43993,25 @@ msgstr "Glisser pour changer la hauteur de ce champ"
 # AI Translated
 msgid "Drag to change the width of this field"
 msgstr "Glisser pour changer la largeur de ce champ"
+
+# AI Translated
+#, boost-format
+msgid "The profile of the printer \"%1%\" was not found."
+msgstr "Le profil de l'imprimante « %1% » est introuvable."
+
+# AI Translated
+#, boost-format
+msgid "There is no %1% filament profile for the printer \"%2%\"."
+msgstr "Il n'y a pas de profil de filament %1% pour l'imprimante « %2% »."
+
+# AI Translated
+msgid "The plate is empty."
+msgstr "La plaque est vide."
+
+# AI Translated
+#, boost-format
+msgid "The plate is too big for this printer: %1% x %2% x %3% mm, and it can print %4% x %5% x %6% mm."
+msgstr "La plaque est trop grande pour cette imprimante : %1% x %2% x %3% mm, alors qu'elle peut imprimer %4% x %5% x %6% mm."
 
 #: resources/data/hints.ini: [hint:Precise wall]
 msgid ""
@@ -44271,6 +44312,14 @@ msgid ""
 msgstr ""
 "Éviter la déformation\n"
 "Saviez-vous que lors de l’impression de matériaux susceptibles de se déformer, tels que l’ABS, une augmentation appropriée de la température du plateau chauffant peut réduire la probabilité de déformation?"
+
+# AI Translated
+#~ msgid "Check one or more printers: the same plate is sent to all of them. Make sure every bed is empty and clean."
+#~ msgstr "Cochez une ou plusieurs imprimantes : la même plaque est envoyée à toutes. Vérifiez que chaque plateau est vide et propre."
+
+# AI Translated
+#~ msgid "Another nozzle size: slice again for this printer"
+#~ msgstr "Autre taille de buse : redécoupez pour cette imprimante"
 
 # AI Translated
 #~ msgid "Plate colour (#RRGGBB)"

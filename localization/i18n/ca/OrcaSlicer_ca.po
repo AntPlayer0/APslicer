@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 19:35+0100\n"
+"POT-Creation-Date: 2026-12-28 20:43+0100\n"
 "PO-Revision-Date: 2025-03-15 10:55+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -15394,6 +15394,15 @@ msgid ""
 msgstr ""
 "Mode de previsualització\n"
 "El fitxer carregat només conté G-code, no pot accedir a la pàgina de Preparació."
+
+# AI Translated
+msgid "This plate uses several filaments: APslicer cannot slice it again by itself for another printer model. Choose that printer, check the colors, then print."
+msgstr "Aquesta placa fa servir diversos filaments: APslicer no la pot tornar a laminar tot sol per a un altre model d'impressora. Trieu aquesta impressora, comproveu els colors i després imprimiu."
+
+# AI Translated
+#, boost-format
+msgid "Slicing for %1%"
+msgstr "Laminant per a %1%"
 
 msgid ""
 "The nozzle type and AMS quantity information has not been synced from the connected printer.\n"
@@ -44805,12 +44814,25 @@ msgid "Which printer should print this plate?"
 msgstr "Quina impressora ha d'imprimir aquesta placa?"
 
 # AI Translated
+msgid "Looking for your printer on the network (a few seconds)..."
+msgstr "S'està cercant la impressora a la xarxa (uns segons)..."
+
+# AI Translated
+#, boost-format
+msgid "Which one is your %1%?"
+msgstr "Quina és la vostra %1%?"
+
+# AI Translated
+msgid "Printers found on the network"
+msgstr "Impressores trobades a la xarxa"
+
+# AI Translated
 msgid "Choose the printers"
 msgstr "Trieu les impressores"
 
 # AI Translated
-msgid "Check one or more printers: the same plate is sent to all of them. Make sure every bed is empty and clean."
-msgstr "Marqueu una o més impressores: la mateixa placa s'envia a totes. Comproveu que cada llit estigui buit i net."
+msgid "Check one or more printers: the same plate is sent to all of them. If the model is different, APslicer slices the plate again for it. Make sure every bed is empty and clean."
+msgstr "Marqueu una o més impressores: la mateixa placa s'envia a totes. Si el model és diferent, APslicer torna a laminar la placa per a ella. Comproveu que cada llit estigui buit i net."
 
 # AI Translated
 msgid "Check all the free printers"
@@ -44819,10 +44841,6 @@ msgstr "Marca totes les impressores lliures"
 # AI Translated
 msgid "Look for other printers"
 msgstr "Cerca altres impressores"
-
-# AI Translated
-msgid "Another nozzle size: slice again for this printer"
-msgstr "Una altra mida de broquet: torneu a laminar per a aquesta impressora"
 
 # AI Translated
 msgid "Checking..."
@@ -44836,6 +44854,10 @@ msgstr "Lliure"
 # AI Translated
 msgid "Does not answer (switched off?)"
 msgstr "No respon (apagada?)"
+
+# AI Translated
+msgid "sliced again for this printer"
+msgstr "es torna a laminar per a aquesta impressora"
 
 # AI Translated
 msgid "Dark grey"
@@ -44882,6 +44904,25 @@ msgstr "Arrossegueu per canviar l'alçada d'aquest camp"
 # AI Translated
 msgid "Drag to change the width of this field"
 msgstr "Arrossegueu per canviar l'amplada d'aquest camp"
+
+# AI Translated
+#, boost-format
+msgid "The profile of the printer \"%1%\" was not found."
+msgstr "No s'ha trobat el perfil de la impressora \"%1%\"."
+
+# AI Translated
+#, boost-format
+msgid "There is no %1% filament profile for the printer \"%2%\"."
+msgstr "No hi ha cap perfil de filament %1% per a la impressora \"%2%\"."
+
+# AI Translated
+msgid "The plate is empty."
+msgstr "La placa és buida."
+
+# AI Translated
+#, boost-format
+msgid "The plate is too big for this printer: %1% x %2% x %3% mm, and it can print %4% x %5% x %6% mm."
+msgstr "La placa és massa gran per a aquesta impressora: %1% x %2% x %3% mm, i pot imprimir %4% x %5% x %6% mm."
 
 #: resources/data/hints.ini: [hint:Precise wall]
 msgid ""
@@ -45183,3 +45224,11 @@ msgid ""
 msgstr ""
 "Evitar la deformació( warping )\n"
 "Sabíeu que quan imprimiu materials propensos a deformar-se, com ara l'ABS, augmentar adequadament la temperatura del llit pot reduir la probabilitat de deformació?"
+
+# AI Translated
+#~ msgid "Check one or more printers: the same plate is sent to all of them. Make sure every bed is empty and clean."
+#~ msgstr "Marqueu una o més impressores: la mateixa placa s'envia a totes. Comproveu que cada llit estigui buit i net."
+
+# AI Translated
+#~ msgid "Another nozzle size: slice again for this printer"
+#~ msgstr "Una altra mida de broquet: torneu a laminar per a aquesta impressora"

@@ -13,7 +13,7 @@
 var COUL = { libre: "#ffffff", impression: "#3d8bff", fini: "#3ccf6e", pause: "#ff9f1a", horsligne: "#8a8a8a", erreur: "#ff4d4f", inconnu: "#cfcfcf" };
 var choisie = null;
 
-var TA = (navigator.language || "").toLowerCase().indexOf("fr") === 0 ? {
+var TA = apsTexte({
   amenager: "\u270e Am\u00e9nager", fini: "\u2713 Terminer", piece: "La pi\u00e8ce", typePiece: { bureau: "Bureau", garage: "Garage", hangar: "Hangar" },
   nb: "Imprimantes pr\u00e9vues", longueur: "Longueur (cm)", largeur: "Largeur (cm)", ranger: "Tout ranger automatiquement",
   ajouter: "Ajouter", meubles: { bureau: "Bureau", table: "Table", etabli: "\u00c9tabli", etagere: "\u00c9tag\u00e8re", armoire: "Armoire", chaise: "Chaise", plante: "Plante", pc: "\u00c9cran + clavier", tour: "Tour de PC", poster: "Poster", tabouret: "Tabouret", bobines: "Bo\u00eete de bobines", lampe: "Lampe" },
@@ -25,10 +25,10 @@ var TA = (navigator.language || "").toLowerCase().indexOf("fr") === 0 ? {
   pas: "Pas", dimL: "Largeur (cm)", dimP: "Profondeur (cm)", dimH: "Hauteur (cm)", etages: "\u00c9tages", dupliquer: "Dupliquer", supprimer: "Supprimer",
   imprimante: "Imprimante", place: "Pas de place ici", aide: "Clic gauche + glisser : tourner \u00b7 molette : zoom \u00b7 clic droit + glisser : d\u00e9placer la vue \u00b7 clic sur une imprimante : sa fiche",
   aideEdit: "Clic sur un objet : le choisir \u00b7 glisser l'objet : le d\u00e9placer (il s'aimante) \u00b7 Suppr : supprimer \u00b7 fl\u00e8ches du clavier : d\u00e9placer finement \u00b7 R : tourner",
-  bienvenue: "Ton atelier", bienvenueTexte: "Choisis le type de pi\u00e8ce et le nombre d'imprimantes : APslicer pr\u00e9pare une pi\u00e8ce \u00e0 la bonne taille. Tu pourras tout d\u00e9placer ensuite.",
+  bienvenue: "Votre atelier", bienvenueTexte: "Choisissez le type de pi\u00e8ce et le nombre d'imprimantes : APslicer pr\u00e9pare une pi\u00e8ce \u00e0 la bonne taille. Vous pourrez tout d\u00e9placer ensuite.",
   creer: "Cr\u00e9er mon atelier", confRanger: "Ranger automatiquement ? Les meubles ajout\u00e9s \u00e0 la main seront remplac\u00e9s.", ajout: "+ Connecter une imprimante",
   retirer: "Retirer de l'atelier", fermer: "Fermer", remettre: "Afficher les imprimantes retir\u00e9es"
-} : {
+}, {
   amenager: "\u270e Arrange", fini: "\u2713 Done", piece: "The room", typePiece: { bureau: "Office", garage: "Garage", hangar: "Warehouse" },
   nb: "Planned printers", longueur: "Length (cm)", largeur: "Width (cm)", ranger: "Arrange everything automatically",
   ajouter: "Add", meubles: { bureau: "Desk", table: "Table", etabli: "Workbench", etagere: "Shelf", armoire: "Cabinet", chaise: "Chair", plante: "Plant", pc: "Screen + keyboard", tour: "PC tower", poster: "Poster", tabouret: "Stool", bobines: "Spool box", lampe: "Lamp" },
@@ -43,7 +43,7 @@ var TA = (navigator.language || "").toLowerCase().indexOf("fr") === 0 ? {
   bienvenue: "Your workshop", bienvenueTexte: "Pick the kind of room and how many printers: APslicer prepares a room of the right size. You can move everything afterwards.",
   creer: "Create my workshop", confRanger: "Arrange automatically? Furniture you added will be replaced.", ajout: "+ Connect a printer",
   retirer: "Remove from the workshop", fermer: "Close", remettre: "Show removed printers"
-};
+});
 
 /* ---------- l'aménagement (en cm, x = largeur de la pièce, y = profondeur, z = hauteur) ---------- */
 var MEUBLES = {

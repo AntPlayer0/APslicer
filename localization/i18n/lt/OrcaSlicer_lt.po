@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 19:35+0100\n"
+"POT-Creation-Date: 2026-12-28 20:43+0100\n"
 "PO-Revision-Date: 2026-07-02 14:13+0300\n"
 "Last-Translator: Gintaras Kučinskas <sharanchius@gmail.com>\n"
 "Language-Team: \n"
@@ -15311,6 +15311,15 @@ msgid ""
 msgstr ""
 "Tik peržiūros režimas:\n"
 "Įkeltame faile yra tik G-code. Negalima pereiti į Paruošimo režimą."
+
+# AI Translated
+msgid "This plate uses several filaments: APslicer cannot slice it again by itself for another printer model. Choose that printer, check the colors, then print."
+msgstr "Šioje plokštėje naudojamos kelios gijos: APslicer negali pats jos iš naujo susluoksniuoti kitam spausdintuvo modeliui. Pasirinkite tą spausdintuvą, patikrinkite spalvas ir spausdinkite."
+
+# AI Translated
+#, boost-format
+msgid "Slicing for %1%"
+msgstr "Sluoksniuojama spausdintuvui %1%"
 
 msgid ""
 "The nozzle type and AMS quantity information has not been synced from the connected printer.\n"
@@ -44567,12 +44576,25 @@ msgid "Which printer should print this plate?"
 msgstr "Kuris spausdintuvas turi spausdinti šią plokštę?"
 
 # AI Translated
+msgid "Looking for your printer on the network (a few seconds)..."
+msgstr "Ieškoma jūsų spausdintuvo tinkle (kelios sekundės)..."
+
+# AI Translated
+#, boost-format
+msgid "Which one is your %1%?"
+msgstr "Kuris yra jūsų %1%?"
+
+# AI Translated
+msgid "Printers found on the network"
+msgstr "Tinkle rasti spausdintuvai"
+
+# AI Translated
 msgid "Choose the printers"
 msgstr "Pasirinkite spausdintuvus"
 
 # AI Translated
-msgid "Check one or more printers: the same plate is sent to all of them. Make sure every bed is empty and clean."
-msgstr "Pažymėkite vieną ar kelis spausdintuvus: ta pati plokštė siunčiama visiems. Įsitikinkite, kad kiekvienas pagrindas tuščias ir švarus."
+msgid "Check one or more printers: the same plate is sent to all of them. If the model is different, APslicer slices the plate again for it. Make sure every bed is empty and clean."
+msgstr "Pažymėkite vieną ar kelis spausdintuvus: ta pati plokštė siunčiama visiems. Jei modelis kitas, APslicer iš naujo susluoksniuoja plokštę jam. Įsitikinkite, kad kiekvienas pagrindas tuščias ir švarus."
 
 # AI Translated
 msgid "Check all the free printers"
@@ -44581,10 +44603,6 @@ msgstr "Pažymėti visus laisvus spausdintuvus"
 # AI Translated
 msgid "Look for other printers"
 msgstr "Ieškoti kitų spausdintuvų"
-
-# AI Translated
-msgid "Another nozzle size: slice again for this printer"
-msgstr "Kitas purkštuko dydis: susluoksniuokite iš naujo šiam spausdintuvui"
 
 # AI Translated
 msgid "Checking..."
@@ -44598,6 +44616,10 @@ msgstr "Laisvas"
 # AI Translated
 msgid "Does not answer (switched off?)"
 msgstr "Neatsako (išjungtas?)"
+
+# AI Translated
+msgid "sliced again for this printer"
+msgstr "iš naujo susluoksniuota šiam spausdintuvui"
 
 # AI Translated
 msgid "Dark grey"
@@ -44644,6 +44666,25 @@ msgstr "Vilkite, kad pakeistumėte šio lauko aukštį"
 # AI Translated
 msgid "Drag to change the width of this field"
 msgstr "Vilkite, kad pakeistumėte šio lauko plotį"
+
+# AI Translated
+#, boost-format
+msgid "The profile of the printer \"%1%\" was not found."
+msgstr "Spausdintuvo „%1%“ profilis nerastas."
+
+# AI Translated
+#, boost-format
+msgid "There is no %1% filament profile for the printer \"%2%\"."
+msgstr "Nėra %1% gijos profilio spausdintuvui „%2%“."
+
+# AI Translated
+msgid "The plate is empty."
+msgstr "Plokštė tuščia."
+
+# AI Translated
+#, boost-format
+msgid "The plate is too big for this printer: %1% x %2% x %3% mm, and it can print %4% x %5% x %6% mm."
+msgstr "Plokštė per didelė šiam spausdintuvui: %1% x %2% x %3% mm, o jis gali spausdinti %4% x %5% x %6% mm."
 
 #: resources/data/hints.ini: [hint:Precise wall]
 msgid ""
@@ -44946,3 +44987,11 @@ msgid ""
 msgstr ""
 "Venkite deformacijų (warping)\n"
 "Ar žinojote, kad spausdinant medžiagas, kurios yra linkusios trauktis ir riestis (pvz., ABS), tinkamas kaitinamojo pagrindo temperatūros padidinimas gali sumažinti deformacijų (warping) tikimybę?"
+
+# AI Translated
+#~ msgid "Check one or more printers: the same plate is sent to all of them. Make sure every bed is empty and clean."
+#~ msgstr "Pažymėkite vieną ar kelis spausdintuvus: ta pati plokštė siunčiama visiems. Įsitikinkite, kad kiekvienas pagrindas tuščias ir švarus."
+
+# AI Translated
+#~ msgid "Another nozzle size: slice again for this printer"
+#~ msgstr "Kitas purkštuko dydis: susluoksniuokite iš naujo šiam spausdintuvui"

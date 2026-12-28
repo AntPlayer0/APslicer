@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 19:35+0100\n"
+"POT-Creation-Date: 2026-12-28 20:43+0100\n"
 "PO-Revision-Date: 2026-06-19 13:40+0700\n"
 "Last-Translator: Icezaza\n"
 "Language-Team: Thai\n"
@@ -15209,6 +15209,15 @@ msgid ""
 msgstr ""
 "โหมดดูตัวอย่างเท่านั้น:\n"
 "ไฟล์ที่โหลดมีเฉพาะ G-code ไม่สามารถเข้าหน้าเตรียมความพร้อมได้"
+
+# AI Translated
+msgid "This plate uses several filaments: APslicer cannot slice it again by itself for another printer model. Choose that printer, check the colors, then print."
+msgstr "เพลตนี้ใช้เส้นพลาสติกหลายเส้น APslicer ไม่สามารถสไลซ์ใหม่เองสำหรับเครื่องพิมพ์รุ่นอื่นได้ เลือกเครื่องพิมพ์นั้น ตรวจสอบสี แล้วจึงพิมพ์"
+
+# AI Translated
+#, boost-format
+msgid "Slicing for %1%"
+msgstr "กำลังสไลซ์สำหรับ %1%"
 
 msgid ""
 "The nozzle type and AMS quantity information has not been synced from the connected printer.\n"
@@ -44437,12 +44446,25 @@ msgid "Which printer should print this plate?"
 msgstr "ต้องการให้เครื่องพิมพ์ใดพิมพ์เพลตนี้?"
 
 # AI Translated
+msgid "Looking for your printer on the network (a few seconds)..."
+msgstr "กำลังค้นหาเครื่องพิมพ์ในเครือข่าย (ไม่กี่วินาที)..."
+
+# AI Translated
+#, boost-format
+msgid "Which one is your %1%?"
+msgstr "เครื่องไหนคือ %1% ของคุณ?"
+
+# AI Translated
+msgid "Printers found on the network"
+msgstr "เครื่องพิมพ์ที่พบในเครือข่าย"
+
+# AI Translated
 msgid "Choose the printers"
 msgstr "เลือกเครื่องพิมพ์"
 
 # AI Translated
-msgid "Check one or more printers: the same plate is sent to all of them. Make sure every bed is empty and clean."
-msgstr "เลือกเครื่องพิมพ์หนึ่งเครื่องหรือมากกว่า เพลตเดียวกันจะถูกส่งไปยังทุกเครื่อง ตรวจสอบให้แน่ใจว่าฐานพิมพ์ทุกเครื่องว่างและสะอาด"
+msgid "Check one or more printers: the same plate is sent to all of them. If the model is different, APslicer slices the plate again for it. Make sure every bed is empty and clean."
+msgstr "เลือกเครื่องพิมพ์หนึ่งเครื่องหรือมากกว่า เพลตเดียวกันจะถูกส่งไปยังทุกเครื่อง หากเป็นรุ่นอื่น APslicer จะสไลซ์เพลตใหม่ให้ ตรวจสอบให้แน่ใจว่าฐานพิมพ์ทุกเครื่องว่างและสะอาด"
 
 # AI Translated
 msgid "Check all the free printers"
@@ -44451,10 +44473,6 @@ msgstr "เลือกเครื่องพิมพ์ที่ว่าง
 # AI Translated
 msgid "Look for other printers"
 msgstr "ค้นหาเครื่องพิมพ์อื่น"
-
-# AI Translated
-msgid "Another nozzle size: slice again for this printer"
-msgstr "ขนาดหัวฉีดต่างกัน: สไลซ์ใหม่สำหรับเครื่องพิมพ์นี้"
 
 # AI Translated
 msgid "Checking..."
@@ -44468,6 +44486,10 @@ msgstr "ว่าง"
 # AI Translated
 msgid "Does not answer (switched off?)"
 msgstr "ไม่ตอบสนอง (ปิดอยู่หรือไม่?)"
+
+# AI Translated
+msgid "sliced again for this printer"
+msgstr "สไลซ์ใหม่สำหรับเครื่องพิมพ์นี้"
 
 # AI Translated
 msgid "Dark grey"
@@ -44514,6 +44536,25 @@ msgstr "ลากเพื่อเปลี่ยนความสูงขอ
 # AI Translated
 msgid "Drag to change the width of this field"
 msgstr "ลากเพื่อเปลี่ยนความกว้างของช่องนี้"
+
+# AI Translated
+#, boost-format
+msgid "The profile of the printer \"%1%\" was not found."
+msgstr "ไม่พบโปรไฟล์ของเครื่องพิมพ์ \"%1%\""
+
+# AI Translated
+#, boost-format
+msgid "There is no %1% filament profile for the printer \"%2%\"."
+msgstr "ไม่มีโปรไฟล์เส้นพลาสติก %1% สำหรับเครื่องพิมพ์ \"%2%\""
+
+# AI Translated
+msgid "The plate is empty."
+msgstr "เพลตว่างเปล่า"
+
+# AI Translated
+#, boost-format
+msgid "The plate is too big for this printer: %1% x %2% x %3% mm, and it can print %4% x %5% x %6% mm."
+msgstr "เพลตใหญ่เกินไปสำหรับเครื่องพิมพ์นี้: %1% x %2% x %3% mm แต่พิมพ์ได้ %4% x %5% x %6% mm"
 
 # AI Translated
 #: resources/data/hints.ini: [hint:Precise wall]
@@ -44815,3 +44856,11 @@ msgid ""
 msgstr ""
 "หลีกเลี่ยงการบิดเบี้ยว\n"
 "คุณรู้หรือไม่ว่าเมื่อพิมพ์วัสดุที่มีแนวโน้มที่จะเกิดการบิดเบี้ยว เช่น ABS การเพิ่มอุณหภูมิฐานพิมพ์อย่างเหมาะสมสามารถลดความน่าจะเป็นของการบิดเบี้ยวได้"
+
+# AI Translated
+#~ msgid "Check one or more printers: the same plate is sent to all of them. Make sure every bed is empty and clean."
+#~ msgstr "เลือกเครื่องพิมพ์หนึ่งเครื่องหรือมากกว่า เพลตเดียวกันจะถูกส่งไปยังทุกเครื่อง ตรวจสอบให้แน่ใจว่าฐานพิมพ์ทุกเครื่องว่างและสะอาด"
+
+# AI Translated
+#~ msgid "Another nozzle size: slice again for this printer"
+#~ msgstr "ขนาดหัวฉีดต่างกัน: สไลซ์ใหม่สำหรับเครื่องพิมพ์นี้"

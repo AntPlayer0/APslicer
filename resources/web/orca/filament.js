@@ -8,30 +8,29 @@
    - « Sortir / faire entrer le filament » : chauffe la buse puis fait tourner l'extrudeur.
    Tout est gardé sur cet ordinateur. */
 (function () {
-  var fr = (navigator.language || "").toLowerCase().indexOf("fr") === 0;
-  var T = fr ? {
+  var T = apsTexte({
     titre: "Filament", bobine: "Bobine montée", tete: "Tête", choisir: "Aucune bobine choisie", nouvelle: "+ Nouvelle bobine", modifier: "Modifier",
     sur: "sur", vide: "vide", externe: "Bobine externe", boite: "Boîtier", inconnu: "?",
     aide: "Estimation : APslicer retire le filament de chaque impression.",
     matiere: "Matière", couleur: "Couleur", nom: "Nom (facultatif)", nomEx: "ex. : noir mat, Noël 2026",
     poidsNeuf: "Poids de filament quand elle est neuve", reste: "Il en reste",
     aidePoids: "C'est écrit sur la boîte ou sur la bobine. Une bobine classique fait 1 kg, c'est-à-dire 1000 g.",
-    aideReste: "Bobine neuve : laisse le même poids. Bobine entamée : mets ce qu'il reste, sans compter le poids de la bobine vide.",
+    aideReste: "Bobine neuve : laissez le même poids. Bobine entamée : mettez ce qu'il reste, sans compter le poids de la bobine vide.",
     peser: "Je ne sais pas combien il reste : je la pèse", balance: "Poids affiché par la balance (bobine + filament)",
     marque: "Marque de la bobine", autre: "Autre marque", modele: "Quelle bobine", aVide: "Poids de la bobine vide", carton: "carton", plastique: "plastique",
     aideVide: "Le poids à vide vient d'une base libre (SpoolmanDB). Il peut changer de quelques grammes d'une bobine à l'autre.",
-    aideAutre: "Cette marque n'est pas dans la base. Pèse une bobine vide de la même marque, ou cherche son poids sur le site de la marque.",
-    calcul: "Il reste", impossible: "La balance affiche moins que la bobine vide : vérifie les deux poids.", trop: "Attention, c'est plus que le poids d'une bobine neuve.",
-    enregistrer: "Enregistrer", annuler: "Annuler", supprimer: "Supprimer cette bobine", surSupprimer: "Supprimer ? Clique encore une fois",
+    aideAutre: "Cette marque n'est pas dans la base. Pesez une bobine vide de la même marque, ou cherchez son poids sur le site de la marque.",
+    calcul: "Il reste", impossible: "La balance affiche moins que la bobine vide : vérifiez les deux poids.", trop: "Attention, c'est plus que le poids d'une bobine neuve.",
+    enregistrer: "Enregistrer", annuler: "Annuler", supprimer: "Supprimer cette bobine", surSupprimer: "Supprimer ? Cliquez encore une fois",
     sortir: "Sortir le filament", entrer: "Faire entrer le filament", temp: "Température de la buse", longueur: "Longueur",
-    aideSortir: "La buse chauffe, puis l'extrudeur recule le filament. Tire doucement quand il est libre.",
-    aideEntrer: "Pousse le filament jusqu'à ce qu'il bloque. La buse chauffe, puis l'extrudeur l'avale. Attention, du plastique chaud va couler de la buse.",
-    aideTemp: "Prends la température du filament qui est DÉJÀ dans la buse.",
+    aideSortir: "La buse chauffe, puis l'extrudeur recule le filament. Tirez doucement quand il est libre.",
+    aideEntrer: "Poussez le filament jusqu'à ce qu'il bloque. La buse chauffe, puis l'extrudeur l'avale. Attention, du plastique chaud va couler de la buse.",
+    aideTemp: "Prenez la température du filament qui est DÉJÀ dans la buse.",
     direct: "extrudeur sur la tête", bowden: "extrudeur loin de la tête (long tuyau)",
     demarrer: "Démarrer", stop: "Arrêter", fermer: "Fermer", chauffe: "La buse chauffe", bouge: "Le filament avance", recule: "Le filament recule",
     fini: "C'est fini. La buse refroidit.", echec: "L'imprimante n'a pas répondu. Rien d'autre n'est envoyé.", tropLong: "La buse n'a pas atteint la température. Chauffage coupé.",
     occupe: "Impossible pendant une impression.", arrete: "Arrêté. La buse refroidit."
-  } : {
+  }, {
     titre: "Filament", bobine: "Loaded spool", tete: "Head", choisir: "No spool chosen", nouvelle: "+ New spool", modifier: "Edit",
     sur: "of", vide: "empty", externe: "External spool", boite: "Box", inconnu: "?",
     aide: "Estimate: APslicer subtracts the filament of each print.",
@@ -53,7 +52,7 @@
     demarrer: "Start", stop: "Stop", fermer: "Close", chauffe: "Nozzle heating", bouge: "Filament going in", recule: "Filament coming out",
     fini: "Done. The nozzle is cooling down.", echec: "The printer did not answer. Nothing else is sent.", tropLong: "The nozzle did not reach the temperature. Heating is off.",
     occupe: "Not possible during a print.", arrete: "Stopped. The nozzle is cooling down."
-  };
+  });
 
   // [température de buse, densité g/cm³] : profils « Generic » d'OrcaSlicer (resources/profiles/OrcaFilamentLibrary)
   var MATIERES = { PLA: [220, 1.24], PETG: [255, 1.27], ABS: [260, 1.04], ASA: [260, 1.04], TPU: [240, 1.24], PA: [280, 1.04], PC: [280, 1.04], PP: [235, 0.93], HIPS: [240, 1.06], PVA: [220, 1.24] };
@@ -125,7 +124,7 @@
   function el(type, cls, texte) { var e = document.createElement(type); if (cls) e.className = cls; if (texte != null) e.textContent = texte; return e; }
   function bouton(texte, fait, cls) { var b = el("button", cls, texte); b.type = "button"; b.onclick = function (ev) { ev.stopPropagation(); fait(b); }; return b; }
   function nombre(v) { var n = parseFloat(String(v).replace(/\s/g, "").replace(",", ".")); return isFinite(n) ? n : NaN; }
-  function ecrire(n, chiffres) { return n.toLocaleString(fr ? "fr-FR" : "en-US", { maximumFractionDigits: chiffres, useGrouping: false }); }
+  function ecrire(n, chiffres) { return n.toLocaleString(APS_REGION, { maximumFractionDigits: chiffres, useGrouping: false }); }
   function poids(g) { return ecrire(g, 0) + " g (" + ecrire(g / 1000, 3) + " kg)"; }
   function nomBobine(b) { return b.matiere + (b.nom ? " " + b.nom : "") + " · " + ecrire(b.reste, 0) + " g"; }
   // APslicer retient la bobine montée, pour la montrer dans la fenêtre « Imprimer »

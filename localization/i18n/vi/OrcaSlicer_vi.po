@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 19:35+0100\n"
+"POT-Creation-Date: 2026-12-28 20:43+0100\n"
 "PO-Revision-Date: 2025-10-02 17:43+0700\n"
 "Last-Translator: \n"
 "Language-Team: hainguyen.ts13@gmail.com\n"
@@ -15765,6 +15765,15 @@ msgid ""
 msgstr ""
 "Chế độ chỉ xem trước:\n"
 "File đã tải chỉ chứa G-code, không thể vào trang Chuẩn bị."
+
+# AI Translated
+msgid "This plate uses several filaments: APslicer cannot slice it again by itself for another printer model. Choose that printer, check the colors, then print."
+msgstr "Plate này dùng nhiều loại nhựa: APslicer không thể tự slice lại cho mẫu máy in khác. Hãy chọn máy in đó, kiểm tra màu rồi in."
+
+# AI Translated
+#, boost-format
+msgid "Slicing for %1%"
+msgstr "Đang slice cho %1%"
 
 # AI Translated
 msgid ""
@@ -45397,12 +45406,25 @@ msgid "Which printer should print this plate?"
 msgstr "Máy in nào sẽ in plate này?"
 
 # AI Translated
+msgid "Looking for your printer on the network (a few seconds)..."
+msgstr "Đang tìm máy in của bạn trên mạng (vài giây)..."
+
+# AI Translated
+#, boost-format
+msgid "Which one is your %1%?"
+msgstr "Máy nào là %1% của bạn?"
+
+# AI Translated
+msgid "Printers found on the network"
+msgstr "Các máy in tìm thấy trên mạng"
+
+# AI Translated
 msgid "Choose the printers"
 msgstr "Chọn máy in"
 
 # AI Translated
-msgid "Check one or more printers: the same plate is sent to all of them. Make sure every bed is empty and clean."
-msgstr "Đánh dấu một hoặc nhiều máy in: cùng một plate được gửi đến tất cả. Hãy chắc chắn mỗi bàn in đều trống và sạch."
+msgid "Check one or more printers: the same plate is sent to all of them. If the model is different, APslicer slices the plate again for it. Make sure every bed is empty and clean."
+msgstr "Đánh dấu một hoặc nhiều máy in: cùng một plate được gửi đến tất cả. Nếu khác mẫu máy, APslicer slice lại plate cho máy đó. Hãy chắc chắn mỗi bàn in đều trống và sạch."
 
 # AI Translated
 msgid "Check all the free printers"
@@ -45411,10 +45433,6 @@ msgstr "Chọn tất cả máy in đang rảnh"
 # AI Translated
 msgid "Look for other printers"
 msgstr "Tìm máy in khác"
-
-# AI Translated
-msgid "Another nozzle size: slice again for this printer"
-msgstr "Kích thước đầu phun khác: slice lại cho máy in này"
 
 # AI Translated
 msgid "Checking..."
@@ -45428,6 +45446,10 @@ msgstr "Đang rảnh"
 # AI Translated
 msgid "Does not answer (switched off?)"
 msgstr "Không phản hồi (đã tắt?)"
+
+# AI Translated
+msgid "sliced again for this printer"
+msgstr "slice lại cho máy in này"
 
 # AI Translated
 msgid "Dark grey"
@@ -45474,6 +45496,25 @@ msgstr "Kéo để đổi chiều cao của ô này"
 # AI Translated
 msgid "Drag to change the width of this field"
 msgstr "Kéo để đổi chiều rộng của ô này"
+
+# AI Translated
+#, boost-format
+msgid "The profile of the printer \"%1%\" was not found."
+msgstr "Không tìm thấy cấu hình của máy in \"%1%\"."
+
+# AI Translated
+#, boost-format
+msgid "There is no %1% filament profile for the printer \"%2%\"."
+msgstr "Không có cấu hình nhựa %1% cho máy in \"%2%\"."
+
+# AI Translated
+msgid "The plate is empty."
+msgstr "Plate trống."
+
+# AI Translated
+#, boost-format
+msgid "The plate is too big for this printer: %1% x %2% x %3% mm, and it can print %4% x %5% x %6% mm."
+msgstr "Plate quá lớn đối với máy in này: %1% x %2% x %3% mm, trong khi máy in được %4% x %5% x %6% mm."
 
 #: resources/data/hints.ini: [hint:Precise wall]
 msgid ""
@@ -45775,3 +45816,11 @@ msgid ""
 msgstr ""
 "Tránh cong vênh\n"
 "Bạn có biết rằng khi in vật liệu dễ cong vênh như ABS, tăng nhiệt độ bàn nóng một cách thích hợp có thể giảm xác suất cong vênh không?"
+
+# AI Translated
+#~ msgid "Check one or more printers: the same plate is sent to all of them. Make sure every bed is empty and clean."
+#~ msgstr "Đánh dấu một hoặc nhiều máy in: cùng một plate được gửi đến tất cả. Hãy chắc chắn mỗi bàn in đều trống và sạch."
+
+# AI Translated
+#~ msgid "Another nozzle size: slice again for this printer"
+#~ msgstr "Kích thước đầu phun khác: slice lại cho máy in này"

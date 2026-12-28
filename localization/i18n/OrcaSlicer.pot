@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 19:35+0100\n"
+"POT-Creation-Date: 2026-12-28 20:43+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -13200,6 +13200,13 @@ msgstr ""
 msgid ""
 "Preview only mode:\n"
 "The loaded file contains G-code only, cannot enter the Prepare page."
+msgstr ""
+
+msgid "This plate uses several filaments: APslicer cannot slice it again by itself for another printer model. Choose that printer, check the colors, then print."
+msgstr ""
+
+#, possible-boost-format
+msgid "Slicing for %1%"
 msgstr ""
 
 msgid ""
@@ -36904,19 +36911,26 @@ msgstr ""
 msgid "Which printer should print this plate?"
 msgstr ""
 
+msgid "Looking for your printer on the network (a few seconds)..."
+msgstr ""
+
+#, possible-boost-format
+msgid "Which one is your %1%?"
+msgstr ""
+
+msgid "Printers found on the network"
+msgstr ""
+
 msgid "Choose the printers"
 msgstr ""
 
-msgid "Check one or more printers: the same plate is sent to all of them. Make sure every bed is empty and clean."
+msgid "Check one or more printers: the same plate is sent to all of them. If the model is different, APslicer slices the plate again for it. Make sure every bed is empty and clean."
 msgstr ""
 
 msgid "Check all the free printers"
 msgstr ""
 
 msgid "Look for other printers"
-msgstr ""
-
-msgid "Another nozzle size: slice again for this printer"
 msgstr ""
 
 msgid "Checking..."
@@ -36927,6 +36941,9 @@ msgid "Free"
 msgstr ""
 
 msgid "Does not answer (switched off?)"
+msgstr ""
+
+msgid "sliced again for this printer"
 msgstr ""
 
 msgid "Dark grey"
@@ -36960,6 +36977,21 @@ msgid "Drag to change the height of this field"
 msgstr ""
 
 msgid "Drag to change the width of this field"
+msgstr ""
+
+#, possible-boost-format
+msgid "The profile of the printer \"%1%\" was not found."
+msgstr ""
+
+#, possible-boost-format
+msgid "There is no %1% filament profile for the printer \"%2%\"."
+msgstr ""
+
+msgid "The plate is empty."
+msgstr ""
+
+#, possible-boost-format
+msgid "The plate is too big for this printer: %1% x %2% x %3% mm, and it can print %4% x %5% x %6% mm."
 msgstr ""
 
 #: resources/data/hints.ini: [hint:Precise wall]

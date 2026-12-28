@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OrcaSlicer V2.5.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 19:35+0100\n"
+"POT-Creation-Date: 2026-12-28 20:43+0100\n"
 "PO-Revision-Date: 2026-02-25 13:38+0300\n"
 "Last-Translator: Felix14_v2\n"
 "Language-Team: Felix14_v2 (ДС/ТГ: @felix14_v2, почта: aleks111001@list.ru), Andylg <andylg@yandex.ru>\n"
@@ -14957,6 +14957,15 @@ msgid ""
 msgstr ""
 "Режим только предпросмотра:\n"
 "Загруженный файл является G-кодом, переход на страницу «Подготовка» невозможен."
+
+# AI Translated
+msgid "This plate uses several filaments: APslicer cannot slice it again by itself for another printer model. Choose that printer, check the colors, then print."
+msgstr "На этом столе несколько прутков: APslicer не может сам заново нарезать его для другой модели принтера. Выберите этот принтер, проверьте цвета и печатайте."
+
+# AI Translated
+#, boost-format
+msgid "Slicing for %1%"
+msgstr "Нарезка для %1%"
 
 msgid ""
 "The nozzle type and AMS quantity information has not been synced from the connected printer.\n"
@@ -44115,12 +44124,25 @@ msgid "Which printer should print this plate?"
 msgstr "Какой принтер должен напечатать этот стол?"
 
 # AI Translated
+msgid "Looking for your printer on the network (a few seconds)..."
+msgstr "Поиск принтера в сети (несколько секунд)..."
+
+# AI Translated
+#, boost-format
+msgid "Which one is your %1%?"
+msgstr "Который из них ваш %1%?"
+
+# AI Translated
+msgid "Printers found on the network"
+msgstr "Принтеры, найденные в сети"
+
+# AI Translated
 msgid "Choose the printers"
 msgstr "Выберите принтеры"
 
 # AI Translated
-msgid "Check one or more printers: the same plate is sent to all of them. Make sure every bed is empty and clean."
-msgstr "Отметьте один или несколько принтеров: один и тот же стол будет отправлен на все. Убедитесь, что каждый стол пуст и чист."
+msgid "Check one or more printers: the same plate is sent to all of them. If the model is different, APslicer slices the plate again for it. Make sure every bed is empty and clean."
+msgstr "Отметьте один или несколько принтеров: один и тот же стол будет отправлен на все. Если модель другая, APslicer заново нарежет стол для неё. Убедитесь, что каждый стол пуст и чист."
 
 # AI Translated
 msgid "Check all the free printers"
@@ -44129,10 +44151,6 @@ msgstr "Отметить все свободные принтеры"
 # AI Translated
 msgid "Look for other printers"
 msgstr "Найти другие принтеры"
-
-# AI Translated
-msgid "Another nozzle size: slice again for this printer"
-msgstr "Другой размер сопла: нарежьте заново для этого принтера"
 
 # AI Translated
 msgid "Checking..."
@@ -44146,6 +44164,10 @@ msgstr "Свободен"
 # AI Translated
 msgid "Does not answer (switched off?)"
 msgstr "Не отвечает (выключен?)"
+
+# AI Translated
+msgid "sliced again for this printer"
+msgstr "нарезается заново для этого принтера"
 
 # AI Translated
 msgid "Dark grey"
@@ -44192,6 +44214,25 @@ msgstr "Перетащите, чтобы изменить высоту этог�
 # AI Translated
 msgid "Drag to change the width of this field"
 msgstr "Перетащите, чтобы изменить ширину этого поля"
+
+# AI Translated
+#, boost-format
+msgid "The profile of the printer \"%1%\" was not found."
+msgstr "Профиль принтера \"%1%\" не найден."
+
+# AI Translated
+#, boost-format
+msgid "There is no %1% filament profile for the printer \"%2%\"."
+msgstr "Нет профиля прутка %1% для принтера \"%2%\"."
+
+# AI Translated
+msgid "The plate is empty."
+msgstr "Стол пуст."
+
+# AI Translated
+#, boost-format
+msgid "The plate is too big for this printer: %1% x %2% x %3% mm, and it can print %4% x %5% x %6% mm."
+msgstr "Стол слишком велик для этого принтера: %1% x %2% x %3% мм, а он печатает %4% x %5% x %6% мм."
 
 #: resources/data/hints.ini: [hint:Precise wall]
 msgid ""
@@ -44493,3 +44534,11 @@ msgid ""
 msgstr ""
 "Предотвращение коробления материала\n"
 "Знаете ли вы, что при печати материалами, склонными к короблению, таких как ABS, повышение температуры подогреваемого стола может снизить эту вероятность?"
+
+# AI Translated
+#~ msgid "Check one or more printers: the same plate is sent to all of them. Make sure every bed is empty and clean."
+#~ msgstr "Отметьте один или несколько принтеров: один и тот же стол будет отправлен на все. Убедитесь, что каждый стол пуст и чист."
+
+# AI Translated
+#~ msgid "Another nozzle size: slice again for this printer"
+#~ msgstr "Другой размер сопла: нарежьте заново для этого принтера"

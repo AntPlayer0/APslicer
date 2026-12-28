@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 19:35+0100\n"
+"POT-Creation-Date: 2026-12-28 20:43+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -16186,6 +16186,15 @@ msgid ""
 msgstr ""
 "Endast förhandsgranskningsläge:\n"
 "Den inlästa filen innehåller endast G-code, kan inte komma in på sidan Förbered."
+
+# AI Translated
+msgid "This plate uses several filaments: APslicer cannot slice it again by itself for another printer model. Choose that printer, check the colors, then print."
+msgstr "Den här plattan använder flera filament: APslicer kan inte själv bereda om den för en annan skrivarmodell. Välj den skrivaren, kontrollera färgerna och skriv sedan ut."
+
+# AI Translated
+#, boost-format
+msgid "Slicing for %1%"
+msgstr "Bereder för %1%"
 
 # AI Translated
 msgid ""
@@ -46891,12 +46900,25 @@ msgid "Which printer should print this plate?"
 msgstr "Vilken skrivare ska skriva ut den här plattan?"
 
 # AI Translated
+msgid "Looking for your printer on the network (a few seconds)..."
+msgstr "Söker efter din skrivare i nätverket (några sekunder)..."
+
+# AI Translated
+#, boost-format
+msgid "Which one is your %1%?"
+msgstr "Vilken är din %1%?"
+
+# AI Translated
+msgid "Printers found on the network"
+msgstr "Skrivare som hittades i nätverket"
+
+# AI Translated
 msgid "Choose the printers"
 msgstr "Välj skrivare"
 
 # AI Translated
-msgid "Check one or more printers: the same plate is sent to all of them. Make sure every bed is empty and clean."
-msgstr "Markera en eller flera skrivare: samma platta skickas till alla. Kontrollera att varje byggplatta är tom och ren."
+msgid "Check one or more printers: the same plate is sent to all of them. If the model is different, APslicer slices the plate again for it. Make sure every bed is empty and clean."
+msgstr "Markera en eller flera skrivare: samma platta skickas till alla. Om modellen är en annan bereder APslicer om plattan för den. Kontrollera att varje byggplatta är tom och ren."
 
 # AI Translated
 msgid "Check all the free printers"
@@ -46905,10 +46927,6 @@ msgstr "Markera alla lediga skrivare"
 # AI Translated
 msgid "Look for other printers"
 msgstr "Sök efter andra skrivare"
-
-# AI Translated
-msgid "Another nozzle size: slice again for this printer"
-msgstr "Annan munstycksstorlek: bered om för den här skrivaren"
 
 # AI Translated
 msgid "Checking..."
@@ -46922,6 +46940,10 @@ msgstr "Ledig"
 # AI Translated
 msgid "Does not answer (switched off?)"
 msgstr "Svarar inte (avstängd?)"
+
+# AI Translated
+msgid "sliced again for this printer"
+msgstr "bereds om för den här skrivaren"
 
 # AI Translated
 msgid "Dark grey"
@@ -46968,6 +46990,25 @@ msgstr "Dra för att ändra fältets höjd"
 # AI Translated
 msgid "Drag to change the width of this field"
 msgstr "Dra för att ändra fältets bredd"
+
+# AI Translated
+#, boost-format
+msgid "The profile of the printer \"%1%\" was not found."
+msgstr "Profilen för skrivaren \"%1%\" hittades inte."
+
+# AI Translated
+#, boost-format
+msgid "There is no %1% filament profile for the printer \"%2%\"."
+msgstr "Det finns ingen filamentprofil för %1% till skrivaren \"%2%\"."
+
+# AI Translated
+msgid "The plate is empty."
+msgstr "Plattan är tom."
+
+# AI Translated
+#, boost-format
+msgid "The plate is too big for this printer: %1% x %2% x %3% mm, and it can print %4% x %5% x %6% mm."
+msgstr "Plattan är för stor för den här skrivaren: %1% x %2% x %3% mm, och den kan skriva ut %4% x %5% x %6% mm."
 
 # AI Translated
 #: resources/data/hints.ini: [hint:Precise wall]
@@ -47284,3 +47325,11 @@ msgid ""
 msgstr ""
 "Undvik vridning\n"
 "Visste du att när du skriver ut material som är benägna att vrida, såsom ABS, kan en lämplig ökning av värmebäddens temperatur minska sannolikheten för vridning?"
+
+# AI Translated
+#~ msgid "Check one or more printers: the same plate is sent to all of them. Make sure every bed is empty and clean."
+#~ msgstr "Markera en eller flera skrivare: samma platta skickas till alla. Kontrollera att varje byggplatta är tom och ren."
+
+# AI Translated
+#~ msgid "Another nozzle size: slice again for this printer"
+#~ msgstr "Annan munstycksstorlek: bered om för den här skrivaren"

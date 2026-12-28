@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 19:35+0100\n"
+"POT-Creation-Date: 2026-12-28 20:43+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -16077,6 +16077,15 @@ msgid ""
 msgstr ""
 "Voorvertoning modus:\n"
 "Het geladen bestand bevat alleen G-code, hierdoor is het niet mogelijk om naar de pagina Voorbereiden schakelen."
+
+# AI Translated
+msgid "This plate uses several filaments: APslicer cannot slice it again by itself for another printer model. Choose that printer, check the colors, then print."
+msgstr "Deze plaat gebruikt meerdere filamenten: APslicer kan hem niet zelf opnieuw slicen voor een ander printermodel. Kies die printer, controleer de kleuren en print daarna."
+
+# AI Translated
+#, boost-format
+msgid "Slicing for %1%"
+msgstr "Slicen voor %1%"
 
 # AI Translated
 msgid ""
@@ -46685,12 +46694,25 @@ msgid "Which printer should print this plate?"
 msgstr "Welke printer moet deze plaat printen?"
 
 # AI Translated
+msgid "Looking for your printer on the network (a few seconds)..."
+msgstr "Uw printer wordt in het netwerk gezocht (enkele seconden)..."
+
+# AI Translated
+#, boost-format
+msgid "Which one is your %1%?"
+msgstr "Welke is uw %1%?"
+
+# AI Translated
+msgid "Printers found on the network"
+msgstr "Printers gevonden in het netwerk"
+
+# AI Translated
 msgid "Choose the printers"
 msgstr "Printers kiezen"
 
 # AI Translated
-msgid "Check one or more printers: the same plate is sent to all of them. Make sure every bed is empty and clean."
-msgstr "Vink een of meer printers aan: dezelfde plaat wordt naar alle printers gestuurd. Controleer of elk printbed leeg en schoon is."
+msgid "Check one or more printers: the same plate is sent to all of them. If the model is different, APslicer slices the plate again for it. Make sure every bed is empty and clean."
+msgstr "Vink een of meer printers aan: dezelfde plaat wordt naar alle printers gestuurd. Als het model anders is, slicet APslicer de plaat er opnieuw voor. Controleer of elk printbed leeg en schoon is."
 
 # AI Translated
 msgid "Check all the free printers"
@@ -46699,10 +46721,6 @@ msgstr "Alle vrije printers aanvinken"
 # AI Translated
 msgid "Look for other printers"
 msgstr "Andere printers zoeken"
-
-# AI Translated
-msgid "Another nozzle size: slice again for this printer"
-msgstr "Andere mondstukmaat: slice opnieuw voor deze printer"
 
 # AI Translated
 msgid "Checking..."
@@ -46716,6 +46734,10 @@ msgstr "Vrij"
 # AI Translated
 msgid "Does not answer (switched off?)"
 msgstr "Reageert niet (uitgeschakeld?)"
+
+# AI Translated
+msgid "sliced again for this printer"
+msgstr "opnieuw geslicet voor deze printer"
 
 # AI Translated
 msgid "Dark grey"
@@ -46762,6 +46784,25 @@ msgstr "Sleep om de hoogte van dit veld te wijzigen"
 # AI Translated
 msgid "Drag to change the width of this field"
 msgstr "Sleep om de breedte van dit veld te wijzigen"
+
+# AI Translated
+#, boost-format
+msgid "The profile of the printer \"%1%\" was not found."
+msgstr "Het profiel van de printer \"%1%\" is niet gevonden."
+
+# AI Translated
+#, boost-format
+msgid "There is no %1% filament profile for the printer \"%2%\"."
+msgstr "Er is geen %1%-filamentprofiel voor de printer \"%2%\"."
+
+# AI Translated
+msgid "The plate is empty."
+msgstr "De plaat is leeg."
+
+# AI Translated
+#, boost-format
+msgid "The plate is too big for this printer: %1% x %2% x %3% mm, and it can print %4% x %5% x %6% mm."
+msgstr "De plaat is te groot voor deze printer: %1% x %2% x %3% mm, en hij kan %4% x %5% x %6% mm printen."
 
 #: resources/data/hints.ini: [hint:Precise wall]
 msgid ""
@@ -47063,3 +47104,11 @@ msgid ""
 msgstr ""
 "Kromtrekken voorkomen\n"
 "Wist je dat bij het printen van materialen die gevoelig zijn voor kromtrekken, zoals ABS, een juiste verhoging van de temperatuur van het warmtebed de kans op kromtrekken kan verkleinen?"
+
+# AI Translated
+#~ msgid "Check one or more printers: the same plate is sent to all of them. Make sure every bed is empty and clean."
+#~ msgstr "Vink een of meer printers aan: dezelfde plaat wordt naar alle printers gestuurd. Controleer of elk printbed leeg en schoon is."
+
+# AI Translated
+#~ msgid "Another nozzle size: slice again for this printer"
+#~ msgstr "Andere mondstukmaat: slice opnieuw voor deze printer"

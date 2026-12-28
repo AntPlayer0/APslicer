@@ -35,22 +35,22 @@
   <div id="filament"></div>
   <div id="vue_camera"><div id="msg">…</div></div>
   <iframe id="vue_page"></iframe>
+<script src="langue.js"></script>
 <script src="bobines_vides.js"></script>
 <script src="filament.js"></script>
 <script src="timelapse.js"></script>
 <script>
-  var fr = (navigator.language || "").toLowerCase().indexOf("fr") === 0;
-  var T = fr ? {
+  var T = apsTexte({
     titre: "Imprimante", camera: "Caméra", page: "Contrôles de l'imprimante", recharger: "Actualiser", nav: "Ouvrir dans le navigateur",
     charge: "Connexion à la caméra…",
     pas_cam: "Caméra indisponible pour l'instant. L'imprimante n'envoie la vidéo qu'à un seul appareil à la fois : fermez la caméra sur votre téléphone ou dans Creality Print. APslicer réessaie tout seul toutes les quelques secondes.",
     aideVideo: "Une image par couche, prise par la caméra pendant l'impression (gardez la vue Caméra affichée)."
-  } : {
+  }, {
     titre: "Printer", camera: "Camera", page: "Printer controls", recharger: "Refresh", nav: "Open in the browser",
     charge: "Connecting to the camera…",
     pas_cam: "Camera unavailable for now. The printer sends video to one device at a time: close the camera on your phone or in Creality Print. APslicer retries by itself every few seconds.",
     aideVideo: "One frame per layer, taken by the camera during the print (keep the Camera view shown)."
-  };
+  });
   var params = new URLSearchParams(location.search);
   var ip = params.get("ip") || "", locale = params.get("local") || "";
   var vueCam = document.getElementById("vue_camera"), vuePage = document.getElementById("vue_page"), msg = document.getElementById("msg");

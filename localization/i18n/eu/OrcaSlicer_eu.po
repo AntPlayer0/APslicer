@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 19:35+0100\n"
+"POT-Creation-Date: 2026-12-28 20:43+0100\n"
 "PO-Revision-Date: 2026-10-19 18:56+0200\n"
 "Last-Translator: Manu Goiogana <mgoiogana@gmail.com>\n"
 "Language-Team: \n"
@@ -15080,6 +15080,15 @@ msgid ""
 msgstr ""
 "Aurreikuspen-modua soilik:\n"
 "Kargatutako fitxategiak G-codea bakarrik dauka; ezin da Prestatu orrian sartu."
+
+# AI Translated
+msgid "This plate uses several filaments: APslicer cannot slice it again by itself for another printer model. Choose that printer, check the colors, then print."
+msgstr "Plaka honek hainbat filamentu erabiltzen ditu: APslicerrek ezin du berak bakarrik berriro xerratu beste inprimagailu-modelo baterako. Aukeratu inprimagailu hori, egiaztatu koloreak eta gero inprimatu."
+
+# AI Translated
+#, boost-format
+msgid "Slicing for %1%"
+msgstr "%1% inprimagailurako xerratzen"
 
 msgid ""
 "The nozzle type and AMS quantity information has not been synced from the connected printer.\n"
@@ -44033,12 +44042,25 @@ msgid "Which printer should print this plate?"
 msgstr "Zein inprimagailuk inprimatu behar du plaka hau?"
 
 # AI Translated
+msgid "Looking for your printer on the network (a few seconds)..."
+msgstr "Zure inprimagailua sarean bilatzen (segundo batzuk)..."
+
+# AI Translated
+#, boost-format
+msgid "Which one is your %1%?"
+msgstr "Zein da zure %1%?"
+
+# AI Translated
+msgid "Printers found on the network"
+msgstr "Sarean aurkitutako inprimagailuak"
+
+# AI Translated
 msgid "Choose the printers"
 msgstr "Aukeratu inprimagailuak"
 
 # AI Translated
-msgid "Check one or more printers: the same plate is sent to all of them. Make sure every bed is empty and clean."
-msgstr "Markatu inprimagailu bat edo gehiago: plaka bera guztiei bidaltzen zaie. Ziurtatu ohe guztiak hutsik eta garbi daudela."
+msgid "Check one or more printers: the same plate is sent to all of them. If the model is different, APslicer slices the plate again for it. Make sure every bed is empty and clean."
+msgstr "Markatu inprimagailu bat edo gehiago: plaka bera guztiei bidaltzen zaie. Modeloa desberdina bada, APslicerrek plaka berriro xerratzen du harentzat. Ziurtatu ohe guztiak hutsik eta garbi daudela."
 
 # AI Translated
 msgid "Check all the free printers"
@@ -44047,10 +44069,6 @@ msgstr "Markatu inprimagailu libre guztiak"
 # AI Translated
 msgid "Look for other printers"
 msgstr "Bilatu beste inprimagailu batzuk"
-
-# AI Translated
-msgid "Another nozzle size: slice again for this printer"
-msgstr "Beste pita-tamaina bat: xerratu berriro inprimagailu honetarako"
 
 # AI Translated
 msgid "Checking..."
@@ -44064,6 +44082,10 @@ msgstr "Libre"
 # AI Translated
 msgid "Does not answer (switched off?)"
 msgstr "Ez du erantzuten (itzalita?)"
+
+# AI Translated
+msgid "sliced again for this printer"
+msgstr "berriro xerratuta inprimagailu honetarako"
 
 # AI Translated
 msgid "Dark grey"
@@ -44110,6 +44132,25 @@ msgstr "Arrastatu eremu honen altuera aldatzeko"
 # AI Translated
 msgid "Drag to change the width of this field"
 msgstr "Arrastatu eremu honen zabalera aldatzeko"
+
+# AI Translated
+#, boost-format
+msgid "The profile of the printer \"%1%\" was not found."
+msgstr "Ez da \"%1%\" inprimagailuaren profila aurkitu."
+
+# AI Translated
+#, boost-format
+msgid "There is no %1% filament profile for the printer \"%2%\"."
+msgstr "Ez dago %1% filamentu-profilik \"%2%\" inprimagailurako."
+
+# AI Translated
+msgid "The plate is empty."
+msgstr "Plaka hutsik dago."
+
+# AI Translated
+#, boost-format
+msgid "The plate is too big for this printer: %1% x %2% x %3% mm, and it can print %4% x %5% x %6% mm."
+msgstr "Plaka handiegia da inprimagailu honetarako: %1% x %2% x %3% mm, eta %4% x %5% x %6% mm inprima ditzake."
 
 #: resources/data/hints.ini: [hint:Precise wall]
 msgid ""
@@ -44410,3 +44451,11 @@ msgid ""
 msgstr ""
 "Saihestu okertzea\n"
 "Ba al zenekien ABS bezalako okertzeko joera duten materialak inprimatzean ohe beroaren tenperatura egoki igotzeak okertzeko probabilitatea murriztu dezakeela?"
+
+# AI Translated
+#~ msgid "Check one or more printers: the same plate is sent to all of them. Make sure every bed is empty and clean."
+#~ msgstr "Markatu inprimagailu bat edo gehiago: plaka bera guztiei bidaltzen zaie. Ziurtatu ohe guztiak hutsik eta garbi daudela."
+
+# AI Translated
+#~ msgid "Another nozzle size: slice again for this printer"
+#~ msgstr "Beste pita-tamaina bat: xerratu berriro inprimagailu honetarako"

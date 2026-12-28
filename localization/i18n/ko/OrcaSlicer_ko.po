@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 19:35+0100\n"
+"POT-Creation-Date: 2026-12-28 20:43+0100\n"
 "PO-Revision-Date: 2025-06-02 17:12+0900\n"
 "Last-Translator: crwusiz <crwusiz@gmail.com>\n"
 "Language-Team: \n"
@@ -15386,6 +15386,15 @@ msgid ""
 msgstr ""
 "미리 보기 전용 모드:\n"
 "불러온 파일에 G-code만 포함되어 있습니다. 준비 페이지에 들어갈 수 없습니다."
+
+# AI Translated
+msgid "This plate uses several filaments: APslicer cannot slice it again by itself for another printer model. Choose that printer, check the colors, then print."
+msgstr "이 플레이트는 여러 필라멘트를 사용합니다. APslicer가 다른 프린터 모델용으로 자동으로 다시 슬라이스할 수 없습니다. 해당 프린터를 선택하고 색상을 확인한 다음 출력하세요."
+
+# AI Translated
+#, boost-format
+msgid "Slicing for %1%"
+msgstr "%1%용으로 슬라이스 중"
 
 # AI Translated
 msgid ""
@@ -44948,12 +44957,25 @@ msgid "Which printer should print this plate?"
 msgstr "어떤 프린터로 이 플레이트를 출력하시겠습니까?"
 
 # AI Translated
+msgid "Looking for your printer on the network (a few seconds)..."
+msgstr "네트워크에서 프린터를 찾는 중(몇 초)..."
+
+# AI Translated
+#, boost-format
+msgid "Which one is your %1%?"
+msgstr "사용 중인 %1%은(는) 어느 것인가요?"
+
+# AI Translated
+msgid "Printers found on the network"
+msgstr "네트워크에서 찾은 프린터"
+
+# AI Translated
 msgid "Choose the printers"
 msgstr "프린터 선택"
 
 # AI Translated
-msgid "Check one or more printers: the same plate is sent to all of them. Make sure every bed is empty and clean."
-msgstr "프린터를 하나 이상 선택하세요. 같은 플레이트가 모두에게 전송됩니다. 모든 베드가 비어 있고 깨끗한지 확인하세요."
+msgid "Check one or more printers: the same plate is sent to all of them. If the model is different, APslicer slices the plate again for it. Make sure every bed is empty and clean."
+msgstr "프린터를 하나 이상 선택하세요. 같은 플레이트가 모두에게 전송됩니다. 모델이 다르면 APslicer가 그 프린터용으로 플레이트를 다시 슬라이스합니다. 모든 베드가 비어 있고 깨끗한지 확인하세요."
 
 # AI Translated
 msgid "Check all the free printers"
@@ -44962,10 +44984,6 @@ msgstr "사용 가능한 프린터 모두 선택"
 # AI Translated
 msgid "Look for other printers"
 msgstr "다른 프린터 찾기"
-
-# AI Translated
-msgid "Another nozzle size: slice again for this printer"
-msgstr "노즐 크기가 다름: 이 프린터용으로 다시 슬라이스하세요"
 
 # AI Translated
 msgid "Checking..."
@@ -44979,6 +44997,10 @@ msgstr "사용 가능"
 # AI Translated
 msgid "Does not answer (switched off?)"
 msgstr "응답 없음(전원 꺼짐?)"
+
+# AI Translated
+msgid "sliced again for this printer"
+msgstr "이 프린터용으로 다시 슬라이스됨"
 
 # AI Translated
 msgid "Dark grey"
@@ -45025,6 +45047,25 @@ msgstr "드래그하여 이 필드의 높이 변경"
 # AI Translated
 msgid "Drag to change the width of this field"
 msgstr "드래그하여 이 필드의 너비 변경"
+
+# AI Translated
+#, boost-format
+msgid "The profile of the printer \"%1%\" was not found."
+msgstr "프린터 \"%1%\"의 프로필을 찾을 수 없습니다."
+
+# AI Translated
+#, boost-format
+msgid "There is no %1% filament profile for the printer \"%2%\"."
+msgstr "%1% 필라멘트 프로필이 프린터 \"%2%\"에 없습니다."
+
+# AI Translated
+msgid "The plate is empty."
+msgstr "플레이트가 비어 있습니다."
+
+# AI Translated
+#, boost-format
+msgid "The plate is too big for this printer: %1% x %2% x %3% mm, and it can print %4% x %5% x %6% mm."
+msgstr "플레이트가 이 프린터에 너무 큽니다: %1% x %2% x %3% mm이며, 출력 가능 크기는 %4% x %5% x %6% mm입니다."
 
 #: resources/data/hints.ini: [hint:Precise wall]
 msgid ""
@@ -45328,3 +45369,11 @@ msgid ""
 msgstr ""
 "뒤틀림 방지\n"
 "ABS와 같이 뒤틀림이 발생하기 쉬운 소재를 출력할 때, 히트베드 온도를 적절하게 높이면 뒤틀림 가능성을 줄일 수 있다는 사실을 알고 계셨나요?"
+
+# AI Translated
+#~ msgid "Check one or more printers: the same plate is sent to all of them. Make sure every bed is empty and clean."
+#~ msgstr "프린터를 하나 이상 선택하세요. 같은 플레이트가 모두에게 전송됩니다. 모든 베드가 비어 있고 깨끗한지 확인하세요."
+
+# AI Translated
+#~ msgid "Another nozzle size: slice again for this printer"
+#~ msgstr "노즐 크기가 다름: 이 프린터용으로 다시 슬라이스하세요"

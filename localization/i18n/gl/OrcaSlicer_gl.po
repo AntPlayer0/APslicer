@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OrcaSlicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 19:35+0100\n"
+"POT-Creation-Date: 2026-12-28 20:43+0100\n"
 "PO-Revision-Date: 2026-12-20 12:00+0100\n"
 "Last-Translator: manuelmovilla\n"
 "Language-Team: Galician\n"
@@ -16636,6 +16636,13 @@ msgid ""
 msgstr ""
 "Modo só de vista previa:\n"
 "O ficheiro cargado só contén G-code; non se pode entrar na páxina Preparar."
+
+msgid "This plate uses several filaments: APslicer cannot slice it again by itself for another printer model. Choose that printer, check the colors, then print."
+msgstr ""
+
+#, boost-format
+msgid "Slicing for %1%"
+msgstr ""
 
 # AI Translated
 msgid ""
@@ -47856,13 +47863,22 @@ msgstr "Atopouse %1% na rede (%2%). Imprimir nela?"
 msgid "Which printer should print this plate?"
 msgstr "Que impresora debe imprimir esta placa?"
 
+msgid "Looking for your printer on the network (a few seconds)..."
+msgstr ""
+
+#, boost-format
+msgid "Which one is your %1%?"
+msgstr ""
+
+msgid "Printers found on the network"
+msgstr ""
+
 # AI Translated
 msgid "Choose the printers"
 msgstr "Escoller as impresoras"
 
-# AI Translated
-msgid "Check one or more printers: the same plate is sent to all of them. Make sure every bed is empty and clean."
-msgstr "Marque unha ou varias impresoras: a mesma placa envíase a todas. Comprobe que cada cama estea baleira e limpa."
+msgid "Check one or more printers: the same plate is sent to all of them. If the model is different, APslicer slices the plate again for it. Make sure every bed is empty and clean."
+msgstr ""
 
 # AI Translated
 msgid "Check all the free printers"
@@ -47871,10 +47887,6 @@ msgstr "Marcar todas as impresoras libres"
 # AI Translated
 msgid "Look for other printers"
 msgstr "Buscar outras impresoras"
-
-# AI Translated
-msgid "Another nozzle size: slice again for this printer"
-msgstr "Outro tamaño de boquilla: volva laminar para esta impresora"
 
 # AI Translated
 msgid "Checking..."
@@ -47888,6 +47900,9 @@ msgstr "Libre"
 # AI Translated
 msgid "Does not answer (switched off?)"
 msgstr "Non responde (apagada?)"
+
+msgid "sliced again for this printer"
+msgstr ""
 
 msgid "Dark grey"
 msgstr ""
@@ -47920,6 +47935,21 @@ msgid "Drag to change the height of this field"
 msgstr ""
 
 msgid "Drag to change the width of this field"
+msgstr ""
+
+#, boost-format
+msgid "The profile of the printer \"%1%\" was not found."
+msgstr ""
+
+#, boost-format
+msgid "There is no %1% filament profile for the printer \"%2%\"."
+msgstr ""
+
+msgid "The plate is empty."
+msgstr ""
+
+#, boost-format
+msgid "The plate is too big for this printer: %1% x %2% x %3% mm, and it can print %4% x %5% x %6% mm."
 msgstr ""
 
 # AI Translated
@@ -48258,3 +48288,11 @@ msgid ""
 msgstr ""
 "Evitar a deformación\n"
 "Sabía que, ao imprimir materiais propensos á deformación como o ABS, aumentar adecuadamente a temperatura da cama quente pode reducir a probabilidade de deformacións?"
+
+# AI Translated
+#~ msgid "Check one or more printers: the same plate is sent to all of them. Make sure every bed is empty and clean."
+#~ msgstr "Marque unha ou varias impresoras: a mesma placa envíase a todas. Comprobe que cada cama estea baleira e limpa."
+
+# AI Translated
+#~ msgid "Another nozzle size: slice again for this printer"
+#~ msgstr "Outro tamaño de boquilla: volva laminar para esta impresora"

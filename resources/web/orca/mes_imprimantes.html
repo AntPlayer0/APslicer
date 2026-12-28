@@ -205,6 +205,7 @@
   <div id="bandeau" style="display:none"></div>
   <iframe id="vue" allow="camera; microphone; autoplay; fullscreen"></iframe>
   <div id="message"></div>
+<script src="langue.js"></script>
 <script src="lib/three.min.js"></script>
 <script src="img/atelier/textures.js" onerror="void 0"></script>
 <script src="atelier3d.js"></script>
@@ -213,8 +214,7 @@
 <script src="filament.js"></script>
 <script src="timelapse.js"></script>
 <script>
-var fr = (navigator.language || "").toLowerCase().indexOf("fr") === 0;
-var T = fr ? {
+var T = apsTexte({
   titre: "Mes imprimantes", retour: "\u2190 Toutes mes imprimantes", grille: "Grille", atelier: "Atelier 3D",
   connecter: "+ Connecter une imprimante", ajouter: "+ Connecter une imprimante", actuelle: "sur le plateau",
   impression: "En impression", fini: "Termin\u00e9", pause: "En pause", libre: "Libre", horsligne: "Hors ligne", erreur: "Erreur", inconnu: "\u00c9tat inconnu",
@@ -226,7 +226,7 @@ var T = fr ? {
   type: { moonraker: "Klipper", octoprint: "OctoPrint", creality: "Creality" }, duree: "Temps d'impression", adresse: "Adresse",
   statsQ: "Aider APslicer \u00e0 s'am\u00e9liorer : envoyer une fois par semaine, de fa\u00e7on anonyme, seulement le nombre d'imprimantes que vous utilisez ?",
   statsOui: "Oui, j'aide", statsNon: "Non merci"
-} : {
+}, {
   titre: "My printers", retour: "\u2190 All my printers", grille: "Grid", atelier: "3D workshop",
   connecter: "+ Connect a printer", ajouter: "+ Connect a printer", actuelle: "on the plate",
   impression: "Printing", fini: "Finished", pause: "Paused", libre: "Idle", horsligne: "Offline", erreur: "Error", inconnu: "Unknown state",
@@ -238,7 +238,7 @@ var T = fr ? {
   type: { moonraker: "Klipper", octoprint: "OctoPrint", creality: "Creality" }, duree: "Print time", adresse: "Address",
   statsQ: "Help improve APslicer: anonymously send, once a week, only how many printers you use?",
   statsOui: "Yes, I'll help", statsNon: "No thanks"
-};
+});
 
 /* ---------- le pont vers APslicer ---------- */
 var attentes = {}, prochain = 1;

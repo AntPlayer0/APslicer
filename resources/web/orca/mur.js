@@ -11,21 +11,21 @@
    Surveillance : toutes les caméras à la fois avec l'état par-dessus ; clic = en grand, « ← Retour ».
    Le rangement reste sur cet ordinateur (localStorage « aps_mur »). */
 
-var TM = (navigator.language || "").toLowerCase().indexOf("fr") === 0 ? {
+var TM = apsTexte({
   mur: "Mur", surveillance: "Surveillance", perso: "Atelier personnalis\u00e9", chercher: "Chercher une imprimante\u2026",
   zoom: "Zoom", ajouter: "Ajouter", vide: "Casier libre", aucune: "Aucune imprimante ne correspond",
   pasCamera: "Pas de cam\u00e9ra", retour: "\u2190 Retour", fenetre: "Fen\u00eatre \u00e0 part", panneau: "Panneau", sansCam: "Imprimantes sans cam\u00e9ra",
   ajouterCase: "+ Ajouter une imprimante",
   apercu: "\u25b6 Voir dans l'aper\u00e7u avec cette imprimante", controles: "D\u00e9placements", origine: "\u2302 Origine (tous les axes)", pas: "Pas",
   pasPendant: "Les d\u00e9placements sont bloqu\u00e9s pendant une impression.", pasControle: "Les d\u00e9placements de cette imprimante se font depuis sa page (bouton Ouvrir).",
-  derniere: "Derni\u00e8re impression", reimprimer: "\u21bb R\u00e9imprimer", confReimprimer: "Relancer l'impression de \u00ab %s \u00bb sur %i ?\nV\u00e9rifie que le plateau est vide.", aucuneDerniere: "Aucune impression trouv\u00e9e",
+  derniere: "Derni\u00e8re impression", reimprimer: "\u21bb R\u00e9imprimer", confReimprimer: "Relancer l'impression de \u00ab %s \u00bb sur %i ?\nV\u00e9rifiez que le plateau est vide.", aucuneDerniere: "Aucune impression trouv\u00e9e",
   choisir: "Quelle imprimante mettre ici ?", nouvelle: "+ Connecter une nouvelle imprimante", annuler: "Annuler", fermer: "Fermer",
   cameras: "\uD83D\uDCF7 Cam\u00e9ras", reglages: "\u2699 R\u00e9glages", creerPerso: "\u2726 Cr\u00e9er mon atelier personnalis\u00e9", ouvrirPerso: "\u2726 Mon atelier personnalis\u00e9",
   retourAtelier: "\u2190 Retour \u00e0 l'atelier", reglagesTitre: "Apparence de l'atelier", couleursEtat: "Couleur de chaque \u00e9tat",
   etats: { impression: "En impression", fini: "Termin\u00e9", libre: "Libre", pause: "En pause", horsligne: "Hors ligne", erreur: "Erreur" },
   fond: "Fond du mur", fondDefaut: "Par d\u00e9faut", imageTitre: "Image d'une imprimante", imageTexte: "Si votre imprimante n'a pas d'image, ou pour mettre votre propre photo :",
   importer: "Importer une image\u2026", retirerImage: "Remettre l'image d'origine", toutRemettre: "Tout remettre par d\u00e9faut", tropGros: "Image trop lourde pour \u00eatre gard\u00e9e"
-} : {
+}, {
   mur: "Wall", surveillance: "Monitoring", perso: "Custom workshop", chercher: "Find a printer\u2026",
   zoom: "Zoom", ajouter: "Add", vide: "Free slot", aucune: "No printer matches",
   pasCamera: "No camera", retour: "\u2190 Back", fenetre: "Separate window", panneau: "Panel", sansCam: "Printers without a camera",
@@ -39,7 +39,7 @@ var TM = (navigator.language || "").toLowerCase().indexOf("fr") === 0 ? {
   etats: { impression: "Printing", fini: "Finished", libre: "Idle", pause: "Paused", horsligne: "Offline", erreur: "Error" },
   fond: "Wall background", fondDefaut: "Default", imageTitre: "Picture of a printer", imageTexte: "If your printer has no picture, or to use your own photo:",
   importer: "Import a picture\u2026", retirerImage: "Back to the original picture", toutRemettre: "Reset everything", tropGros: "Picture too heavy to be kept"
-};
+});
 var LUMIERE_ORIGINE = { impression: "#3d8bff", fini: "#3ccf6e", libre: "#f4f4f4", horsligne: "#7d7d7d", pause: "#ff9f1a", erreur: "#ff4d4f", inconnu: "#bdbdbd" };
 var LUMIERE = Object.assign({}, LUMIERE_ORIGINE);
 // Réglages d'apparence (couleur de chaque état, fond du mur, images importées) : sur cet ordinateur seulement

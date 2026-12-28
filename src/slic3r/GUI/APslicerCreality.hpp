@@ -54,7 +54,7 @@ inline wxString apslicer_url_une_imprimante(const DynamicPrintConfig& cfg, const
     const std::string ip = Http::get_host_from_url(hote);
     if (ip.empty()) return url;
     const std::string locale = apslicer_ip_locale_vers(ip);
-    return file_url_from_path(boost::filesystem::path(resources_dir()) / "web/orca/creality.html") + "?ip=" + from_u8(ip) + "&accent=" + from_u8(::aptheme::accent_cstr() + 1) +
+    return file_url_from_path(boost::filesystem::path(resources_dir()) / "web/orca/creality.html") + "?ip=" + from_u8(ip) + "&accent=" + from_u8(::aptheme::accent_cstr() + 1) + "&lang=" + wxGetApp().current_language_code_safe() +
            (locale.empty() ? wxString() : "&local=" + from_u8(locale));
 }
 
@@ -262,7 +262,7 @@ inline wxString apslicer_url_appareil(const DynamicPrintConfig& cfg, const wxStr
     arbre.add_child("imprimantes", tableau);
     std::ostringstream json;
     boost::property_tree::write_json(json, arbre, false);
-    return file_url_from_path(boost::filesystem::path(resources_dir()) / "web/orca/mes_imprimantes.html") + "?accent=" + from_u8(::aptheme::accent_cstr() + 1) + "#" +
+    return file_url_from_path(boost::filesystem::path(resources_dir()) / "web/orca/mes_imprimantes.html") + "?accent=" + from_u8(::aptheme::accent_cstr() + 1) + "&lang=" + wxGetApp().current_language_code_safe() + "#" +
            from_u8(Http::url_encode(json.str()));
 }
 

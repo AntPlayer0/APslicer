@@ -3,14 +3,13 @@
    vitesse se choisit après coup, et la même impression peut être téléchargée à plusieurs vitesses.
    Même code pour les Creality (caméra affichée, creality.html) et pour Klipper / OctoPrint (image de la caméra lue par APslicer). */
 (function () {
-  var fr = (navigator.language || "").toLowerCase().indexOf("fr") === 0;
-  var T = fr ? {
+  var T = apsTexte({
     titre: "Vidéo accélérée", marche: "Enregistrer la vidéo accélérée", vitesse: "Vitesse", noms: ["Lente", "Normale", "Rapide"],
-    telecharger: "Télécharger", images: "images", fabrique: "Fabrication", aucune: "Pas encore d'images pour cette impression.", ratee: "La vidéo n'a pas pu être faite. Réessaie."
-  } : {
+    telecharger: "Télécharger", images: "images", fabrique: "Fabrication", aucune: "Pas encore d'images pour cette impression.", ratee: "La vidéo n'a pas pu être faite. Réessayez."
+  }, {
     titre: "Time-lapse", marche: "Record the time-lapse", vitesse: "Speed", noms: ["Slow", "Normal", "Fast"],
     telecharger: "Download", images: "frames", fabrique: "Making the video", aucune: "No frames yet for this print.", ratee: "The video could not be made. Try again."
-  };
+  });
   var PAR_SECONDE = [15, 30, 60]; // images de l'impression par seconde de vidéo : 2 fois moins vite, normal, 2 fois plus vite
 
   function lire(c, sinon) { try { var v = localStorage.getItem(c); return v == null ? sinon : v; } catch (e) { return sinon; } }
@@ -98,7 +97,7 @@
       r.value = v; bt.style.left = "calc(9px + (100% - 18px) * " + v / 2 + ")"; plein.style.width = v * 50 + "%";
       nom.textContent = T.noms[v]; r.setAttribute("aria-valuetext", T.noms[v]);
       if (fab) return;
-      var s = duree(), txt = s < 10 ? s.toLocaleString(fr ? "fr-FR" : "en-US", { maximumFractionDigits: 1 }) : String(Math.round(s));
+      var s = duree(), txt = s < 10 ? s.toLocaleString(APS_REGION, { maximumFractionDigits: 1 }) : String(Math.round(s));
       dl.textContent = T.telecharger + (tl.n ? " (" + tl.n + " " + (tl.n > 1 ? T.images : T.images.replace(/s$/, "")) + ", " + txt + " s)" : "");
       dl.disabled = !tl.n; dl.title = tl.n ? "" : T.aucune;
     }

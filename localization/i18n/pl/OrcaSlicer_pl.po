@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OrcaSlicer 2.3.0-rc\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 19:35+0100\n"
+"POT-Creation-Date: 2026-12-28 20:43+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Krzysztof Morga <<tlumaczeniebs@gmail.com>>\n"
 "Language-Team: \n"
@@ -15533,6 +15533,15 @@ msgid ""
 msgstr ""
 "Tryb tylko podglądu:\n"
 "wczytany plik zawiera tylko G-code, nie można wyświetlić karty przygotowania."
+
+# AI Translated
+msgid "This plate uses several filaments: APslicer cannot slice it again by itself for another printer model. Choose that printer, check the colors, then print."
+msgstr "Ta płyta używa kilku filamentów: APslicer nie może sam pociąć jej ponownie dla innego modelu drukarki. Wybierz tę drukarkę, sprawdź kolory, a potem drukuj."
+
+# AI Translated
+#, boost-format
+msgid "Slicing for %1%"
+msgstr "Cięcie dla %1%"
 
 # AI Translated
 msgid ""
@@ -45155,12 +45164,25 @@ msgid "Which printer should print this plate?"
 msgstr "Która drukarka ma wydrukować tę płytę?"
 
 # AI Translated
+msgid "Looking for your printer on the network (a few seconds)..."
+msgstr "Szukanie drukarki w sieci (kilka sekund)..."
+
+# AI Translated
+#, boost-format
+msgid "Which one is your %1%?"
+msgstr "Która to Twoja %1%?"
+
+# AI Translated
+msgid "Printers found on the network"
+msgstr "Drukarki znalezione w sieci"
+
+# AI Translated
 msgid "Choose the printers"
 msgstr "Wybierz drukarki"
 
 # AI Translated
-msgid "Check one or more printers: the same plate is sent to all of them. Make sure every bed is empty and clean."
-msgstr "Zaznacz jedną lub więcej drukarek: ta sama płyta zostanie wysłana do wszystkich. Upewnij się, że każdy stół jest pusty i czysty."
+msgid "Check one or more printers: the same plate is sent to all of them. If the model is different, APslicer slices the plate again for it. Make sure every bed is empty and clean."
+msgstr "Zaznacz jedną lub więcej drukarek: ta sama płyta zostanie wysłana do wszystkich. Jeśli model jest inny, APslicer potnie płytę ponownie dla niego. Upewnij się, że każdy stół jest pusty i czysty."
 
 # AI Translated
 msgid "Check all the free printers"
@@ -45169,10 +45191,6 @@ msgstr "Zaznacz wszystkie wolne drukarki"
 # AI Translated
 msgid "Look for other printers"
 msgstr "Szukaj innych drukarek"
-
-# AI Translated
-msgid "Another nozzle size: slice again for this printer"
-msgstr "Inny rozmiar dyszy: potnij ponownie dla tej drukarki"
 
 # AI Translated
 msgid "Checking..."
@@ -45186,6 +45204,10 @@ msgstr "Wolna"
 # AI Translated
 msgid "Does not answer (switched off?)"
 msgstr "Nie odpowiada (wyłączona?)"
+
+# AI Translated
+msgid "sliced again for this printer"
+msgstr "pocięta ponownie dla tej drukarki"
 
 # AI Translated
 msgid "Dark grey"
@@ -45232,6 +45254,25 @@ msgstr "Przeciągnij, aby zmienić wysokość tego pola"
 # AI Translated
 msgid "Drag to change the width of this field"
 msgstr "Przeciągnij, aby zmienić szerokość tego pola"
+
+# AI Translated
+#, boost-format
+msgid "The profile of the printer \"%1%\" was not found."
+msgstr "Nie znaleziono profilu drukarki \"%1%\"."
+
+# AI Translated
+#, boost-format
+msgid "There is no %1% filament profile for the printer \"%2%\"."
+msgstr "Brak profilu filamentu %1% dla drukarki \"%2%\"."
+
+# AI Translated
+msgid "The plate is empty."
+msgstr "Płyta jest pusta."
+
+# AI Translated
+#, boost-format
+msgid "The plate is too big for this printer: %1% x %2% x %3% mm, and it can print %4% x %5% x %6% mm."
+msgstr "Płyta jest za duża dla tej drukarki: %1% x %2% x %3% mm, a drukarka mieści %4% x %5% x %6% mm."
 
 #: resources/data/hints.ini: [hint:Precise wall]
 msgid ""
@@ -45533,3 +45574,11 @@ msgid ""
 msgstr ""
 "Unikaj odkształceń\n"
 "Czy wiesz, że podczas drukowania filamentami podatnymi na odkształcenia, takimi jak ABS, odpowiednie zwiększenie temperatury podgrzewanej płyty może zmniejszyć prawdopodobieństwo odkształceń?"
+
+# AI Translated
+#~ msgid "Check one or more printers: the same plate is sent to all of them. Make sure every bed is empty and clean."
+#~ msgstr "Zaznacz jedną lub więcej drukarek: ta sama płyta zostanie wysłana do wszystkich. Upewnij się, że każdy stół jest pusty i czysty."
+
+# AI Translated
+#~ msgid "Another nozzle size: slice again for this printer"
+#~ msgstr "Inny rozmiar dyszy: potnij ponownie dla tej drukarki"

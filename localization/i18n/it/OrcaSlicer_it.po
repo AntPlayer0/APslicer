@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 19:35+0100\n"
+"POT-Creation-Date: 2026-12-28 20:43+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -15279,6 +15279,15 @@ msgid ""
 msgstr ""
 "Modalità solo anteprima:\n"
 "Il file caricato contiene solo G-code, non può accedere alla pagina Prepara."
+
+# AI Translated
+msgid "This plate uses several filaments: APslicer cannot slice it again by itself for another printer model. Choose that printer, check the colors, then print."
+msgstr "Questo piatto usa più filamenti: APslicer non può elaborarlo di nuovo da solo per un altro modello di stampante. Scegli quella stampante, controlla i colori e poi stampa."
+
+# AI Translated
+#, boost-format
+msgid "Slicing for %1%"
+msgstr "Elaborazione per %1%"
 
 msgid ""
 "The nozzle type and AMS quantity information has not been synced from the connected printer.\n"
@@ -44511,12 +44520,25 @@ msgid "Which printer should print this plate?"
 msgstr "Quale stampante deve stampare questo piatto?"
 
 # AI Translated
+msgid "Looking for your printer on the network (a few seconds)..."
+msgstr "Ricerca della stampante in rete (qualche secondo)..."
+
+# AI Translated
+#, boost-format
+msgid "Which one is your %1%?"
+msgstr "Qual è la tua %1%?"
+
+# AI Translated
+msgid "Printers found on the network"
+msgstr "Stampanti trovate in rete"
+
+# AI Translated
 msgid "Choose the printers"
 msgstr "Scegli le stampanti"
 
 # AI Translated
-msgid "Check one or more printers: the same plate is sent to all of them. Make sure every bed is empty and clean."
-msgstr "Seleziona una o più stampanti: lo stesso piatto viene inviato a tutte. Assicurati che ogni piano sia vuoto e pulito."
+msgid "Check one or more printers: the same plate is sent to all of them. If the model is different, APslicer slices the plate again for it. Make sure every bed is empty and clean."
+msgstr "Seleziona una o più stampanti: lo stesso piatto viene inviato a tutte. Se il modello è diverso, APslicer elabora di nuovo il piatto per lei. Assicurati che ogni piano sia vuoto e pulito."
 
 # AI Translated
 msgid "Check all the free printers"
@@ -44525,10 +44547,6 @@ msgstr "Seleziona tutte le stampanti libere"
 # AI Translated
 msgid "Look for other printers"
 msgstr "Cerca altre stampanti"
-
-# AI Translated
-msgid "Another nozzle size: slice again for this printer"
-msgstr "Altra misura di ugello: elabora di nuovo per questa stampante"
 
 # AI Translated
 msgid "Checking..."
@@ -44542,6 +44560,10 @@ msgstr "Libera"
 # AI Translated
 msgid "Does not answer (switched off?)"
 msgstr "Non risponde (spenta?)"
+
+# AI Translated
+msgid "sliced again for this printer"
+msgstr "elaborato di nuovo per questa stampante"
 
 # AI Translated
 msgid "Dark grey"
@@ -44588,6 +44610,25 @@ msgstr "Trascina per cambiare l'altezza di questo campo"
 # AI Translated
 msgid "Drag to change the width of this field"
 msgstr "Trascina per cambiare la larghezza di questo campo"
+
+# AI Translated
+#, boost-format
+msgid "The profile of the printer \"%1%\" was not found."
+msgstr "Il profilo della stampante \"%1%\" non è stato trovato."
+
+# AI Translated
+#, boost-format
+msgid "There is no %1% filament profile for the printer \"%2%\"."
+msgstr "Non esiste un profilo di filamento %1% per la stampante \"%2%\"."
+
+# AI Translated
+msgid "The plate is empty."
+msgstr "Il piatto è vuoto."
+
+# AI Translated
+#, boost-format
+msgid "The plate is too big for this printer: %1% x %2% x %3% mm, and it can print %4% x %5% x %6% mm."
+msgstr "Il piatto è troppo grande per questa stampante: %1% x %2% x %3% mm, e può stampare %4% x %5% x %6% mm."
 
 #: resources/data/hints.ini: [hint:Precise wall]
 msgid ""
@@ -44889,3 +44930,11 @@ msgid ""
 msgstr ""
 "Evita le deformazioni\n"
 "Sapevi che quando si stampano materiali soggetti a deformazioni come l'ABS, aumentare in modo appropriato la temperatura del piano riscaldato può ridurre la probabilità di deformazione?"
+
+# AI Translated
+#~ msgid "Check one or more printers: the same plate is sent to all of them. Make sure every bed is empty and clean."
+#~ msgstr "Seleziona una o più stampanti: lo stesso piatto viene inviato a tutte. Assicurati che ogni piano sia vuoto e pulito."
+
+# AI Translated
+#~ msgid "Another nozzle size: slice again for this printer"
+#~ msgstr "Altra misura di ugello: elabora di nuovo per questa stampante"
