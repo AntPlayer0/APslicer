@@ -10,6 +10,7 @@
 #include "PartPlate.hpp"
 #include "Plater.hpp"
 #include "libslic3r/Utils.hpp"
+#include "slic3r/Utils/ASCIIFolding.hpp"
 #include "slic3r/Utils/Http.hpp"
 
 #include <boost/filesystem.hpp>
