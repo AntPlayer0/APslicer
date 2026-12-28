@@ -4,10 +4,12 @@
 // L'adresse d'une imprimante est rangée dans son profil personnel (« K1 Max - Copie »). Si le profil choisi n'a pas
 // d'adresse, on reprend celle d'un autre profil du MÊME modèle, ou une adresse déjà connue (APslicerCreality.hpp).
 // Creality : une adresse qui ne répond plus (la box en a donné une autre) ou inconnue est cherchée sur le réseau.
+// Klipper, OctoPrint, Prusa : cherchées aussi (APslicerReseau.hpp).
 // La fenêtre de connexion ne s'ouvre qu'en dernier recours.
 // Le profil choisi n'est pas modifié : l'adresse ne sert que pour cet envoi.
 #include "APslicerCreality.hpp"
 #include "APslicerPlusieurs.hpp"
+#include "APslicerReseau.hpp"
 #include "GUI.hpp"
 #include "GUI_App.hpp"
 #include "I18N.hpp"
@@ -25,6 +27,8 @@
 #include <boost/algorithm/string.hpp>
 #include <nlohmann/json.hpp>
 
+#include <algorithm>
+#include <functional>
 #include <map>
 #include <set>
 #include <string>
@@ -176,6 +180,45 @@ inline std::vector<ApsConnexion> aps_chercher_toutes(wxWindow* parent, const std
     return aps_connexions_du_modele();
 }
 
+// Klipper, OctoPrint, PrusaLink : cherche sur le réseau, demande laquelle, la met au carnet. Leur modèle n'est pas annoncé : la
+// personne choisit toujours elle-même. Celles déjà connues ne sont pas proposées. Rend une adresse vide si rien n'est choisi.
+// OctoPrint et PrusaLink demandent une clé : c'est la fenêtre de connexion, déjà remplie, qui les range (pas ici).
+inline ApsTrouvee aps_chercher_et_choisir(wxWindow* parent, const DynamicPrintConfig& envoi, bool klipper_seulement)
+{
+    const std::string modele = envoi.has("printer_model") ? envoi.opt_string("printer_model") : std::string();
+    const auto*       saveur = envoi.option<ConfigOptionEnum<GCodeFlavor>>("gcode_flavor");
+    std::vector<ApsTrouvee> trouvees;
+    {
+        wxBusyInfo   info(_L("Looking for your printer on the network (a few seconds)..."), parent);
+        wxBusyCursor attente;
+        trouvees = aps_chercher_reseau(saveur == nullptr || saveur->value == gcfKlipper);
+    }
+    std::set<std::string> connues;
+    for (const ApsConnexion& c : aps_connexions_du_modele()) connues.insert(aps_hote(c.adresse));
+    if (wxGetApp().app_config != nullptr && wxGetApp().app_config->has_section(APS_CARNET))
+        for (const auto& [cle, valeur] : wxGetApp().app_config->get_section(APS_CARNET))
+            if (boost::starts_with(cle, "vue:") && valeur != modele) connues.insert(aps_hote(cle.substr(4))); // une autre machine
+    trouvees.erase(std::remove_if(trouvees.begin(), trouvees.end(), [&](const ApsTrouvee& t) { return connues.count(aps_hote(t.adresse)) != 0 || (klipper_seulement && t.type != htMoonraker); }), trouvees.end());
+    if (trouvees.empty()) return {};
+    wxArrayString noms;
+    for (const ApsTrouvee& t : trouvees) noms.Add(from_u8(t.nom + "  (" + t.adresse + ")"));
+    SingleChoiceDialog dlg(format_wxstr(_L("Which one is your %1%?"), modele), _L("Printers found on the network"), noms, 0, parent);
+    const int rep = dlg.ShowModal() == wxID_OK ? dlg.GetSingleChoiceIndex() : -1;
+    if (rep < 0 || size_t(rep) >= trouvees.size()) return {};
+    if (trouvees[rep].type == htMoonraker) {
+        aps_noter("type:" + trouvees[rep].adresse, std::to_string(int(htMoonraker)));
+        aps_noter_imprimante(modele, trouvees[rep].adresse);
+    }
+    return trouvees[rep];
+}
+
+// Connexions que cette recherche sait trouver
+inline bool aps_type_cherchable(const DynamicPrintConfig& c)
+{
+    const auto* h = c.option<ConfigOptionEnum<PrintHostType>>("host_type");
+    return h == nullptr || h->value == htOctoPrint || h->value == htMoonraker || h->value == htPrusaLink;
+}
+
 // Prépare l'envoi : « envoi » = première imprimante, « autres » = les suivantes si plusieurs sont cochées.
 // Renvoie false si la personne annule.
 inline bool aps_preparer_envoi(wxWindow* parent, DynamicPrintConfig& envoi, std::vector<DynamicPrintConfig>& autres)
@@ -194,17 +237,31 @@ inline bool aps_preparer_envoi(wxWindow* parent, DynamicPrintConfig& envoi, std:
             return true;
         }
     }
+    DynamicPrintConfig&      profil = wxGetApp().preset_bundle->printers.get_edited_preset().config;
+    const DynamicPrintConfig avant  = profil;
+    if (liste.empty() && aps_type_cherchable(envoi)) {
+        const ApsTrouvee t = aps_chercher_et_choisir(parent, envoi, false);
+        if (t.type == htMoonraker) {
+            liste = aps_connexions_du_modele();
+            if (wxGetApp().mainframe != nullptr) wxGetApp().mainframe->load_printer_url();
+        } else if (!t.adresse.empty()) { // il ne manque que la clé
+            profil.opt_string("print_host", true) = t.adresse;
+            profil.set_key_value("host_type", new ConfigOptionEnum<PrintHostType>(t.type));
+        }
+    }
     if (liste.empty()) {
         PhysicalPrinterDialog dlg(parent);
-        if (dlg.ShowModal() != wxID_OK) return false;
+        if (dlg.ShowModal() != wxID_OK) { profil = avant; return false; }
         if (wxGetApp().mainframe != nullptr) wxGetApp().mainframe->load_printer_url();
         envoi = wxGetApp().preset_bundle->printers.get_edited_preset().config;
         return !aps_adresse(envoi).empty();
     }
     if (liste.size() > 1) {
         const std::string modele = envoi.has("printer_model") ? envoi.opt_string("printer_model") : std::string();
-        ApsChoixImprimantes dlg(parent, liste, envoi, aps_creality(envoi) ? std::function<std::vector<ApsConnexion>()>([parent, modele] { return aps_chercher_toutes(parent, modele); }) :
-                                                                            std::function<std::vector<ApsConnexion>()>());
+        std::function<std::vector<ApsConnexion>()> chercher;
+        if (aps_creality(envoi)) chercher = [parent, modele] { return aps_chercher_toutes(parent, modele); };
+        else if (aps_type_cherchable(envoi)) chercher = [parent, &envoi] { aps_chercher_et_choisir(parent, envoi, true); return aps_connexions_du_modele(); };
+        ApsChoixImprimantes dlg(parent, liste, envoi, chercher);
         if (dlg.ShowModal() != wxID_OK) return false;
         liste = dlg.choisies();
         if (liste.empty()) return false;

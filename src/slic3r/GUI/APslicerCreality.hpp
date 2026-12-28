@@ -1,5 +1,6 @@
 #pragma once
 #include <algorithm>
+#include <cstdlib>
 
 // APslicer : onglet « Appareil » des imprimantes Creality (hôte « Creality Print ») : au lieu de la seule page web
 // de l'imprimante, une page APslicer avec la caméra en direct au-dessus et la page de l'imprimante en dessous
@@ -112,6 +113,7 @@ inline std::vector<ApsProfilSansCompte> aps_profils_sans_compte()
 
 // Carnet d'adresses d'APslicer (section « apslicer_adresses » du fichier de réglages), hors des profils et des comptes :
 //   « vue:<adresse> » = modèle de l'imprimante à cette adresse ; « mac:<adresse> » = numéro unique de l'imprimante ;
+//   « type:<adresse> » = sorte de connexion (Klipper, OctoPrint…) trouvée toute seule ;
 //   « suite:<adresse> » = nouvelle adresse, quand la box en a donné une autre à la même imprimante.
 constexpr const char* APS_CARNET = "apslicer_adresses";
 inline std::string aps_carnet(const std::string& cle)
@@ -139,6 +141,8 @@ inline std::vector<ApsProfilSansCompte> aps_autres_adresses(const std::string& m
         if (adresse.empty()) return;
         ApsProfilSansCompte p{nom, modele, cfg};
         p.config.opt_string("print_host") = adresse;
+        if (const std::string type = aps_carnet("type:" + adresse); !type.empty())
+            p.config.set_key_value("host_type", new ConfigOptionEnum<PrintHostType>(PrintHostType(std::atoi(type.c_str()))));
         liste.push_back(std::move(p));
     };
     if (wxGetApp().app_config->has_section(APS_CARNET))
