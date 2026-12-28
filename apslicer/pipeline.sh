@@ -44,7 +44,10 @@ python3 "$HERE/ajouts_imprimantes.py" "$DEST"   # imprimantes ajoutées à la ma
 [ -d "$ANT_SRC/crealityprint" ] && python3 "$HERE/ajout_k3.py" "$DEST" "$ANT_SRC/crealityprint/resources/profiles"   # Creality K3, profil officiel
 rm -f "$DEST/APslicer/machine/SPARKX i8"*.json "$DEST/APslicer/SPARKX i8_cover.png"   # double du Creality SPARKX i8
 python3 "$HERE/reglages_prusa.py" "$DEST" "$ANT_SRC" || true   # réglages officiels PrusaSlicer, doublons retirés
-for c in normalize update-index generate-id fix-variant; do python3 "$O/scripts/orca_profile_tool.py" $c --vendor APslicer --profiles "$DEST" > /dev/null; done
+# Creality K3 : identifiants à refaire, le fichier vient d'être réécrit
+for c in normalize update-index generate-id fix-variant; do python3 "$O/scripts/orca_profile_tool.py" $c --vendor APslicer --vendor Creality --profiles "$DEST" > /dev/null; done
+# Creality Print écrit -1 (« pas de choix ») : OrcaSlicer ne connaît que 0 et 1
+grep -rlZ '"timelapse_type": "-1"' "$DEST/APslicer" | xargs -0 -r sed -i 's/"timelapse_type": "-1"/"timelapse_type": "0"/'
 python3 "$HERE/plateaux_generiques.py" "$DEST"
 python3 "$HERE/couture_proche.py" "$DEST"   # couture la plus proche pour toutes les marques
 python3 "$HERE/reglages_qualite.py" "$DEST"   # murs, 1re couche et patte d'éléphant alignés sur les profils des fabricants
