@@ -4851,7 +4851,7 @@ const wxColour GUI_App::get_label_default_clr_system()
 
 const wxColour GUI_App::get_label_default_clr_modified()
 {
-    return dark_mode() ? wxColour(253, 111, 40) : wxColour(252, 77, 1);
+    return ::aptheme::accent_texte(dark_mode()); // APslicer
 }
 
 void GUI_App::init_label_colours()
@@ -4891,6 +4891,7 @@ void GUI_App::init_label_colours()
             }
         }
     }
+    m_color_label_modified = ::aptheme::accent_texte(is_dark_mode); // APslicer : réglage modifié, dans la couleur choisie
     StateColor::SetDarkMode(is_dark_mode);
 }
 

@@ -58,9 +58,9 @@
       "@keyframes aps-tl-flash { 0% { transform: scale(1.9); } 100% { transform: scale(1); } }" +
       ".aps-tl-reg { position: relative; width: 132px; height: 22px; flex: 0 0 auto; transition: opacity .2s; }" +
       ".aps-tl-rail { position: absolute; left: 9px; right: 9px; top: 9px; height: 4px; border-radius: 2px; background: #666; }" +
-      ".aps-tl-plein { position: absolute; left: 0; top: 0; height: 4px; border-radius: 2px; background: #E8590C; transition: width .18s ease-out; }" +
+      ".aps-tl-plein { position: absolute; left: 0; top: 0; height: 4px; border-radius: 2px; background: var(--aps-clair, #E8590C); transition: width .18s ease-out; }" +
       ".aps-tl-cran { position: absolute; top: 7px; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: #999; }" +
-      ".aps-tl-bouton { position: absolute; top: 2px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; background: #fff; border: 3px solid #E8590C; box-sizing: border-box; transition: left .18s ease-out; }" +
+      ".aps-tl-bouton { position: absolute; top: 2px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; background: #fff; border: 3px solid var(--aps-clair, #E8590C); box-sizing: border-box; transition: left .18s ease-out; }" +
       ".aps-tl-reg input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }" +
       ".aps-tl-reg:focus-within .aps-tl-bouton { box-shadow: 0 0 0 3px rgba(255,255,255,.5); }" +
       ".aps-tl-nom { min-width: 58px; }" +

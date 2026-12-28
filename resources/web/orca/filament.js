@@ -148,10 +148,10 @@
       ".aps-fen .aps-fil-aide { margin-top: 4px; line-height: 1.4; }" +
       ".aps-fen .egal { font-weight: 600; }" +
       ".aps-fen .bas { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }" +
-      ".aps-fen button.fort { background: #c2410c; }" +
+      ".aps-fen button.fort { background: var(--aps, #c2410c); color: var(--aps-sur, #fff); }" +
       ".aps-fen input[type=color] { width: 44px; height: 30px; padding: 2px; }" +
       ".aps-rond { width: 26px; height: 26px; border-radius: 50% !important; border: 2px solid #777 !important; padding: 0 !important; }" +
-      ".aps-rond.pris { border-color: #fff !important; box-shadow: 0 0 0 2px #c2410c; }";
+      ".aps-rond.pris { border-color: #fff !important; box-shadow: 0 0 0 2px var(--aps-clair, #c2410c); }";
     document.head.appendChild(s);
   }
 

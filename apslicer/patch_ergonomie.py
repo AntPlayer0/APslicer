@@ -3754,4 +3754,11 @@ int apslicer_creality_etat(const std::string& hote)
         (re.compile(r'(        upload_job\.upload_data\.source_path = p->m_print_job_data\._3mf_path;\n    \}\n)(?!\n    // APslicer : les autres)'),
          r'\1\n    // APslicer : les autres imprimantes cochées\n    for (DynamicPrintConfig& c : aps_autres)\n        if (std::unique_ptr<PrintHost> hote(PrintHost::get_print_host(&c)); hote) upload_job.aps_autres.push_back(std::move(hote));\n'),
     ])
-
+    # Réglage modifié (libellé, catégorie, fenêtre des changements) : dans la couleur choisie, pas toujours en orange.
+    # Les avertissements restent orange : là, la couleur a un sens. Flèches « revenir en arrière » : undo.svg, revert_btn.svg, toolbar_reset*.svg
+    patch('src/slic3r/GUI/GUI_App.cpp', [
+        (re.compile(r'(                m_color_highlight_label_default = texte;\n            \}\n        \}\n    \}\n)(?!    m_color_label_modified = ::aptheme)'),
+         r'\1    m_color_label_modified = ::aptheme::accent_texte(is_dark_mode); // APslicer : réglage modifié, dans la couleur choisie\n'),
+        (re.compile(r'(const wxColour GUI_App::get_label_default_clr_modified\(\)\n\{\n)    return dark_mode\(\) \? wxColour\(253, 111, 40\) : wxColour\(252, 77, 1\);\n'),
+         r'\1    return ::aptheme::accent_texte(dark_mode()); // APslicer\n'),
+    ])

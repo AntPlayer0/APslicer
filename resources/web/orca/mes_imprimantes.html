@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <title>APslicer</title>
+<script src="couleur.js"></script>
 <style>
   /* APslicer : « Mes imprimantes » (onglet Appareil).
      Deux vues de la même flotte : « Grille » (cartes) et « Atelier 3D » (étagères, on tourne autour à la souris).
@@ -19,7 +20,7 @@
   #bandeau { padding: 4px 10px 8px; background: #2a2a2a; }
   button { background: #3a3a3a; color: #fff; border: 0; border-radius: 6px; padding: 7px 12px; cursor: pointer; font-size: 13px; }
   button:hover { background: #4a4a4a; }
-  button.actif { background: #E8590C; }
+  button.actif { background: var(--aps, #E8590C); color: var(--aps-sur, #fff); }
   button.danger { background: #8a5a12; }
   button.danger:hover { background: #a86e16; }
   button:disabled { opacity: .4; cursor: default; }
@@ -41,7 +42,7 @@
   .fichier { font-size: 12px; color: #aaa; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .actions { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
   .ajout { border: 2px dashed #555; border-radius: 10px; display: flex; align-items: center; justify-content: center; min-height: 200px; cursor: pointer; color: #aaa; font-size: 15px; }
-  .ajout:hover { border-color: #E8590C; color: #fff; }
+  .ajout:hover { border-color: var(--aps-clair, #E8590C); color: #fff; }
   #atelier { flex: 1; position: relative; display: none; min-height: 0; }
   #atelier canvas { display: block; width: 100%; height: 100%; }
   #aide3d { position: absolute; left: 10px; bottom: 10px; font-size: 12px; color: #ddd; background: rgba(0,0,0,.35); padding: 6px 10px; border-radius: 6px; pointer-events: none; max-width: calc(100% - 20px); }
@@ -84,7 +85,7 @@
   .recherche { position: relative; width: min(520px, 60%); }
   .recherche input { width: 100%; box-sizing: border-box; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.16); color: #f0f0f0; border-radius: 22px; padding: 9px 16px 9px 38px; font-size: 14px; outline: none;
                      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23aaa' stroke-width='2'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='M11 11l4 4'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: 13px 50%; }
-  .recherche input:focus { border-color: #E8590C; background-color: rgba(255,255,255,.1); }
+  .recherche input:focus { border-color: var(--aps-clair, #E8590C); background-color: rgba(255,255,255,.1); }
   .propositions { display: none; position: absolute; left: 0; right: 0; top: 42px; background: #1f2126; border: 1px solid #3a3d44; border-radius: 12px; overflow: hidden; box-shadow: 0 12px 40px rgba(0,0,0,.55); }
   .propositions .prop { display: flex; align-items: center; gap: 10px; padding: 9px 14px; cursor: pointer; font-size: 14px; }
   .propositions .prop small { margin-left: auto; color: #999; }
@@ -101,7 +102,7 @@
   .casiers.petit .etatTxt { display: none; }
   .casiers.petit .casier .plaque { bottom: 9px; font-size: 11px; }
   .casiers.petit .casier .contenu { bottom: 20%; }
-  .casier.choisi { border-color: #E8590C; box-shadow: 0 0 0 2px #E8590C, 0 0 22px rgba(232,89,12,.45); }
+  .casier.choisi { border-color: var(--aps-clair, #E8590C); box-shadow: 0 0 0 2px var(--aps-clair, #E8590C), 0 0 22px var(--aps-voile, rgba(232,89,12,.45)); }
   .casier { position: relative; height: calc(200px * var(--zoom)); background: linear-gradient(#090a0d, #14171c); border: 2px solid #2b2f37; border-radius: 4px; overflow: hidden; cursor: pointer; transition: transform .15s, box-shadow .3s; --lumiere: #3a3d42; }
   .casier:hover { transform: translateY(-2px); border-color: #444a55; }
   .casier .lampe { position: absolute; left: 6px; right: 6px; top: 3px; height: 4px; border-radius: 3px; background: var(--lumiere); box-shadow: 0 0 14px 3px var(--lumiere); opacity: .95; }
@@ -122,7 +123,7 @@
   .casier[data-etat="impression"] .photo img { animation: vibre 0.35s steps(2) infinite; }
   @keyframes vibre { 50% { transform: translateY(-0.4px); } }
   .murBoutons { display: flex; gap: 8px; }
-  .murBoutons .accent { background: #E8590C; border-color: #E8590C; color: #fff; }
+  .murBoutons .accent { background: var(--aps, #E8590C); border-color: var(--aps-clair, #E8590C); color: var(--aps-sur, #fff); }
   .murHaut { flex-wrap: wrap; }
   .sousTitre { color: #bbb; font-weight: 600; font-size: 13px; margin: 14px 0 8px; }
   .grilleCouleurs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; }
@@ -145,15 +146,15 @@
   .casier .plus { color: #5c6370; font-size: calc(46px * var(--zoom)); line-height: 1; }
   .casier .videTexte { position: absolute; bottom: -18px; color: #4f5560; font-size: 11px; }
   .casier.libre .contenu { flex-direction: column; }
-  .casier.libre:hover .plus { color: #E8590C; }
-  .casier.survol { border-color: #E8590C; }
+  .casier.libre:hover .plus { color: var(--aps-clair, #E8590C); }
+  .casier.survol { border-color: var(--aps-clair, #E8590C); }
   .casier.trouve { animation: trouve 1.2s ease-out 2; }
   @keyframes trouve { 0% { box-shadow: 0 0 0 0 rgba(232,89,12,.9); transform: scale(1.06); } 100% { box-shadow: 0 0 0 26px rgba(232,89,12,0); transform: scale(1); } }
   #murFiche { display: none; position: relative; flex: none; width: clamp(300px, 28vw, 420px); overflow: auto; background: #1d1f23; border-left: 1px solid #34373d; padding: 16px; }
   #murFiche .nom { font-size: 17px; font-weight: 700; padding-right: 30px; }
   #murFiche .fermerFiche { position: absolute; right: 10px; top: 10px; width: 30px; height: 30px; padding: 0; border-radius: 50%; }
   #murFiche .large { width: 100%; margin: 10px 0 2px; padding: 9px; }
-  #murFiche .accent, .murBoutons .accent { background: #E8590C; border-color: #E8590C; color: #fff; }
+  #murFiche .accent, .murBoutons .accent { background: var(--aps, #E8590C); border-color: var(--aps-clair, #E8590C); color: var(--aps-sur, #fff); }
   .blocFiche { border-top: 1px solid #34373d; margin-top: 12px; padding-top: 4px; }
   .blocFiche .note { color: #999; font-size: 12px; margin: 4px 0; }
   .croixDep { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-top: 8px; }
