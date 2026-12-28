@@ -177,7 +177,7 @@ inline void apslicer_signaler_mur(bool actif)
 
 inline wxString apslicer_url_appareil(const DynamicPrintConfig& cfg, const wxString& url)
 {
-    struct Imprimante { std::string nom, url, apercu, type, base, cle, image, profil; bool actuelle; std::string modele; };
+    struct Imprimante { std::string nom, url, apercu, type, base, cle, image, profil; bool actuelle; std::string modele; bool klipper; };
     std::vector<Imprimante> liste;
     std::set<std::string>   hotes;
     auto ajouter = [&](const std::string& nom, DynamicPrintConfig c, bool actuelle, std::string modele = {}, std::string profil = {}) {
@@ -203,7 +203,7 @@ inline wxString apslicer_url_appareil(const DynamicPrintConfig& cfg, const wxStr
         while (!base.empty() && base.back() == '/') base.pop_back();
         const std::string cle = c.has("printhost_apikey") ? c.opt_string("printhost_apikey") : std::string();
         liste.push_back({nom, into_u8(apslicer_url_une_imprimante(c, from_u8(web))), apercu,
-                         type == htCrealityPrint ? "creality" : "reseau", base, cle, apslicer_image_modele(modele), profil, actuelle, modele});
+                         type == htCrealityPrint ? "creality" : "reseau", base, cle, apslicer_image_modele(modele), profil, actuelle, modele, type == htMoonraker});
     };
 
     // l'imprimante du plateau en premier
@@ -233,10 +233,10 @@ inline wxString apslicer_url_appareil(const DynamicPrintConfig& cfg, const wxStr
     const bool mur = liste.size() >= 2 && !std::all_of(liste.begin(), liste.end(), [](const Imprimante& i) { return i.type == "local"; });
     apslicer_signaler_mur(mur);
     if (!mur) {
-        // Klipper (Moonraker) seul, sans clé : sa page, avec le filament et la vidéo accélérée au-dessus
+        // Klipper seul : sa page, avec le filament et la vidéo accélérée au-dessus. OctoPrint seul (avec sa clé) : sa fiche.
         const auto* h = cfg.option<ConfigOptionEnum<PrintHostType>>("host_type");
-        const bool klipper = liste.size() == 1 && liste.front().actuelle && h != nullptr && h->value == htMoonraker && liste.front().cle.empty();
-        if (!klipper) {
+        const bool reseau = liste.size() == 1 && liste.front().actuelle && h != nullptr && (h->value == htMoonraker || h->value == htOctoPrint);
+        if (!reseau) {
             // le profil choisi n'a pas d'adresse, mais ce modèle est connecté dans un autre profil
             if (url.empty() && liste.size() == 1 && cfg.has("printer_model") && liste.front().modele == cfg.opt_string("printer_model"))
                 return from_u8(liste.front().url);
@@ -256,6 +256,7 @@ inline wxString apslicer_url_appareil(const DynamicPrintConfig& cfg, const wxStr
         e.put("cle", i.cle);
         e.put("image", i.image);
         e.put("profil", i.profil);
+        e.put("klipper", i.klipper ? "1" : "0");
         tableau.push_back({"", e});
     }
     arbre.add_child("imprimantes", tableau);

@@ -201,6 +201,7 @@
   <div id="mur"></div>
   <div id="surv"></div>
   <div id="atelier"><div id="aide3d"></div><div id="fiche"></div></div>
+  <div id="seule" class="texte" style="display:none"></div>
   <div id="bandeau" style="display:none"></div>
   <iframe id="vue" allow="camera; microphone; autoplay; fullscreen"></iframe>
   <div id="message"></div>
@@ -265,6 +266,7 @@ function garderRetirees() { try { localStorage.setItem("aps_retirees", JSON.stri
 
 function hote(i) { try { return new URL(i.base).host; } catch (e) { return i.base || ""; } }
 
+function cleReseau(i) { return i.cle ? { "X-Api-Key": i.cle } : {}; }
 /* Klipper (Moonraker) puis OctoPrint, détectés tout seuls */
 function lireReseau(i) {
   var essais = i.api ? [i.api] : [{ t: "moonraker", b: i.base }, { t: "moonraker", b: "http://" + new URL(i.base).hostname + ":7125" }, { t: "octoprint", b: i.base }];
@@ -273,29 +275,33 @@ function lireReseau(i) {
     if (k >= essais.length) return Promise.resolve({ code: "horsligne" });
     var e = essais[k++];
     if (e.t === "moonraker") {
-      return requete("GET", e.b + "/printer/objects/query?print_stats&extruder&heater_bed&display_status").then(function (r) {
+      return requete("GET", e.b + "/printer/objects/query?print_stats&extruder&heater_bed&display_status&toolhead&extruder1&extruder2&extruder3&extruder4&extruder5", null, cleReseau(i)).then(function (r) {
         var d = json(r);
         if (r.statut !== 200 || !d || !d.result) return suivant();
         i.api = e;
-        var s = d.result.status, ps = s.print_stats || {}, st = ps.state;
+        var s = d.result.status, ps = s.print_stats || {}, st = ps.state, n = 1, tete = ((s.toolhead || {}).extruder || "").match(/^extruder(\d*)$/);
+        while (n < 6 && s["extruder" + n] && s["extruder" + n].temperature != null) n++; // plusieurs têtes
         return { code: st === "printing" ? "impression" : st === "paused" ? "pause" : st === "error" ? "erreur" : st === "complete" ? "fini" : "libre", duree: ps.print_duration,
                  buse: s.extruder && s.extruder.temperature, buseC: s.extruder && s.extruder.target,
                  plateau: s.heater_bed && s.heater_bed.temperature, plateauC: s.heater_bed && s.heater_bed.target,
-                 prog: s.display_status ? s.display_status.progress : null, fichier: ps.filename, utilise_mm: ps.filament_used, couche: ps.info ? ps.info.current_layer : null };
+                 prog: s.display_status ? s.display_status.progress : null, fichier: ps.filename, utilise_mm: ps.filament_used, couche: ps.info ? ps.info.current_layer : null,
+                 tetes: n, active: tete && tete[1] ? +tete[1] : 0 };
       });
     }
-    var h = i.cle ? { "X-Api-Key": i.cle } : {};
+    var h = cleReseau(i);
     return requete("GET", e.b + "/api/printer", null, h).then(function (r) {
       var p = json(r);
       if (r.statut !== 200 || !p) return suivant();
       i.api = e;
       return requete("GET", e.b + "/api/job", null, h).then(function (r2) {
         var j = json(r2) || {}, st = (j.state || "").toLowerCase(), t = p.temperature || {};
-        var fini = j.progress && j.progress.completion >= 100;
+        var fini = j.progress && j.progress.completion >= 100, n = 1, fil = (j.job || {}).filament || {}, part = j.progress && j.progress.completion != null ? j.progress.completion / 100 : null, util = null;
+        while (n < 6 && t["tool" + n]) n++; // plusieurs têtes
+        if (part != null && fil.tool0) { util = []; for (var k = 0; k < n; k++) util.push(((fil["tool" + k] || {}).length || 0) * part); } // OctoPrint connaît la longueur de chaque tête
         return { code: st.indexOf("printing") === 0 ? "impression" : st.indexOf("paus") === 0 ? "pause" : st.indexOf("error") === 0 ? "erreur" : fini ? "fini" : "libre",
                  duree: j.progress && j.progress.printTime,
                  buse: t.tool0 && t.tool0.actual, buseC: t.tool0 && t.tool0.target, plateau: t.bed && t.bed.actual, plateauC: t.bed && t.bed.target,
-                 prog: j.progress && j.progress.completion != null ? j.progress.completion / 100 : null, fichier: j.job && j.job.file && j.job.file.name };
+                 prog: j.progress && j.progress.completion != null ? j.progress.completion / 100 : null, fichier: j.job && j.job.file && j.job.file.name, tetes: n, active: 0, utilise_tetes: util };
       });
     });
   }
@@ -365,8 +371,8 @@ function commandes(i) {
   if ((e.cfs || []).some(function (b) { return +b.type !== 1 && (b.materials || []).length; })) return null; // le boîtier CFS gère son filament lui-même
   var c = { klipper: true, buse: function () { return i.etat.code === "horsligne" ? null : i.etat.buse; }, occupe: function () { return i.etat.code === "impression" || i.etat.code === "pause"; } };
   if (i.type === "creality") c.gcode = function (g) { return envoyerCreality(i, { gcodeCmd: g }); };
-  else if (i.api && i.api.t === "moonraker") c.gcode = function (g) { return requete("POST", i.api.b + "/printer/gcode/script?script=" + encodeURIComponent(g)).then(function (r) { return r.statut === 200; }); };
-  else if (i.api) { c.klipper = false; c.gcode = function (g) { return requete("POST", i.api.b + "/api/printer/command", { commands: g.split("\n") }, i.cle ? { "X-Api-Key": i.cle } : {}).then(function (r) { return r.statut === 204 || r.statut === 200; }); }; }
+  else if (i.api && i.api.t === "moonraker") c.gcode = function (g) { return requete("POST", i.api.b + "/printer/gcode/script?script=" + encodeURIComponent(g), null, cleReseau(i)).then(function (r) { return r.statut === 200; }); };
+  else if (i.api) { c.klipper = false; c.gcode = function (g) { return requete("POST", i.api.b + "/api/printer/command", { commands: g.split("\n") }, cleReseau(i)).then(function (r) { return r.statut === 204 || r.statut === 200; }); }; }
   else return null;
   return c;
 }
@@ -394,10 +400,10 @@ function action(i, quoi) {
   if (i.type === "creality") {
     fait = envoyerCreality(i, quoi === "pause" ? { pause: 1 } : quoi === "reprendre" ? { pause: 0 } : { stop: 1 });
   } else if (i.api && i.api.t === "moonraker") {
-    fait = requete("POST", i.api.b + "/printer/print/" + (quoi === "pause" ? "pause" : quoi === "reprendre" ? "resume" : "cancel")).then(function (r) { return r.statut === 200; });
+    fait = requete("POST", i.api.b + "/printer/print/" + (quoi === "pause" ? "pause" : quoi === "reprendre" ? "resume" : "cancel"), null, cleReseau(i)).then(function (r) { return r.statut === 200; });
   } else if (i.api) {
     var corps = quoi === "arreter" ? { command: "cancel" } : { command: "pause", action: quoi === "pause" ? "pause" : "resume" };
-    fait = requete("POST", i.api.b + "/api/job", corps, i.cle ? { "X-Api-Key": i.cle } : {}).then(function (r) { return r.statut === 204 || r.statut === 200; });
+    fait = requete("POST", i.api.b + "/api/job", corps, cleReseau(i)).then(function (r) { return r.statut === 204 || r.statut === 200; });
   } else fait = Promise.resolve(false);
   fait.then(function (ok) { dire(ok ? T.envoye : T.echec); setTimeout(actualiser, 1500); });
 }
@@ -416,7 +422,7 @@ function boutonsActions(i, zone) {
   var e = i.etat.code;
   function b(t, cls, quoi, actif) { var x = document.createElement("button"); x.textContent = t; if (cls) x.className = cls; x.disabled = !actif; x.onclick = function (ev) { ev.stopPropagation(); action(i, quoi); }; zone.appendChild(x); }
   var o = document.createElement("button"); o.textContent = T.ouvrir; o.onclick = function (ev) { ev.stopPropagation(); ouvrir(i); }; zone.appendChild(o);
-  var w = document.createElement("button"); w.textContent = T.fenetre; w.onclick = function (ev) { ev.stopPropagation(); envoyer({ aps: "fenetre", url: i.url, titre: i.nom }); }; zone.appendChild(w);
+  if (!i.api || i.api.t !== "octoprint") { var w = document.createElement("button"); w.textContent = T.fenetre; w.onclick = function (ev) { ev.stopPropagation(); envoyer({ aps: "fenetre", url: i.url, titre: i.nom }); }; zone.appendChild(w); }
   if (e === "pause") b(T.reprendre, "", "reprendre", true); else b(T.bpause, "", "pause", e === "impression");
   b(T.arreter, "danger", "arreter", e === "impression" || e === "pause");
 }
@@ -429,7 +435,7 @@ function remplirFiche(i, zone) {
   zone.appendChild(a);
   var e = i.etat, st = document.createElement("span"); st.className = "etat e-" + e.code; st.textContent = T[e.code] || T.inconnu; zone.appendChild(st);
   var t = document.createElement("div"); t.className = "temps"; t.textContent = T.buse + " " + deg(e.buse, e.buseC) + "   " + T.plateau + " " + deg(e.plateau, e.plateauC); zone.appendChild(t);
-  if (window.APSFilament) zone.appendChild(APSFilament.bloc(hote(i).split(":")[0], { cfs: e.cfs, utilise_mm: e.utilise_mm, fichier: e.fichier, cmd: commandes(i) }, dessiner)); // filament restant
+  if (window.APSFilament) zone.appendChild(APSFilament.bloc(hote(i).split(":")[0], { cfs: e.cfs, utilise_mm: e.utilise_mm, fichier: e.fichier, tetes: e.tetes, active: e.active, utilise_tetes: e.utilise_tetes, cmd: commandes(i) }, dessiner)); // filament restant
   if (i.tl) { var bt = document.createElement("div"); bt.style.marginTop = "8px"; bt.appendChild(i.tl.z); zone.appendChild(bt); } // vidéo accélérée
   if (e.prog != null && (e.code === "impression" || e.code === "pause" || e.code === "fini")) {
     var p = document.createElement("div"); p.className = "prog"; var pi = document.createElement("div"); pi.style.width = Math.round(e.prog * 100) + "%";
@@ -482,10 +488,13 @@ function dessinerGrille() {
 /* ---------- navigation ---------- */
 // Une seule imprimante : sa page d'origine (Klipper, Creality…), rien d'autre, avec « + Connecter une imprimante » en haut.
 // À partir de 2 : le Mur (par défaut), la Surveillance (toutes les caméras) ou l'Atelier personnalisé en 3D.
-var deja3d = false, simple = false;
+var deja3d = false, simple = false, seule = null; // seule : un OctoPrint tout seul, montré par sa fiche
 function dessiner() {
   simple = visibles().length <= 1 && liste.length <= 1;
-  if (simple) return;
+  if (simple) {
+    if (seule && !(window.APSFilament && APSFilament.ouvert)) { var z = document.getElementById("seule"); z.style.display = "block"; remplirFiche(seule, z); }
+    return;
+  }
   if (vue.style.display === "block" || (window.APSFilament && APSFilament.ouvert)) return;
   if (mode === "mur") { dessinerMur(); majFicheMur(); }
   else if (mode === "surv") dessinerSurveillance();
@@ -502,12 +511,24 @@ function dessinerBandeau() {
   if (window.APSFilament && APSFilament.ouvert) return;
   b.style.display = ""; b.innerHTML = "";
   if (i.tl) b.appendChild(i.tl.z);
-  if (window.APSFilament) b.appendChild(APSFilament.bloc(hote(i).split(":")[0], { cfs: null, utilise_mm: i.etat.utilise_mm, fichier: i.etat.fichier, cmd: commandes(i) }, dessinerBandeau));
+  if (window.APSFilament) b.appendChild(APSFilament.bloc(hote(i).split(":")[0], { cfs: null, utilise_mm: i.etat.utilise_mm, fichier: i.etat.fichier, tetes: i.etat.tetes, active: i.etat.active, utilise_tetes: i.etat.utilise_tetes, cmd: commandes(i) }, dessinerBandeau));
 }
 function choisirMode(m) { mode = m; try { localStorage.setItem("aps_vue", mode); } catch (e) {} afficher(); }
 function afficher() {
   simple = liste.length <= 1;
-  if (simple && liste.length === 1) { ouvrir(liste[0], true); return; }
+  if (simple && liste.length === 1) {
+    var s = liste[0];
+    if (s.type === "creality" || s.klipper === "1") { ouvrir(s, true); return; }
+    // Connexion « OctoPrint » : c'est peut-être Klipper (sa page) ou un vrai OctoPrint (sa fiche) ; sinon, la page de l'imprimante, comme avant
+    titre.textContent = s.nom; boutonsVues(false); retour.style.display = "none"; vue.style.display = "none";
+    lireReseau(s).then(function (e) {
+      s.etat = e;
+      if (!s.api) location.href = s.url;
+      else if (s.api.t === "octoprint") { seule = s; dessiner(); }
+      else ouvrir(s, true);
+    });
+    return;
+  }
   vue.src = "about:blank"; vue.style.display = "none";
   document.getElementById("mur").style.display = mode === "mur" ? "flex" : "none";
   document.getElementById("surv").style.display = mode === "surv" ? "block" : "none";
@@ -516,10 +537,11 @@ function afficher() {
   ["bMur", "mur", "bSurv", "surv", "b3d", "atelier"].forEach(function (x, k, a) { if (k % 2 === 0) document.getElementById(x).className = mode === a[k + 1] ? "actif" : ""; });
   deja3d = false; dessiner();
 }
-function ouvrir(i, seule) {
+function ouvrir(i, unique) {
+  if (i.api && i.api.t === "octoprint") { envoyer({ aps: "fenetre", url: i.url, titre: i.nom }); return; } // OctoPrint refuse d'être affiché dans une autre page
   document.getElementById("mur").style.display = "none"; document.getElementById("surv").style.display = "none"; atelier.style.display = "none";
   vue.style.display = "block"; vue.src = i.url;
-  retour.style.display = seule ? "none" : ""; titre.textContent = i.nom; boutonsVues(false);
+  retour.style.display = unique ? "none" : ""; titre.textContent = i.nom; boutonsVues(false);
   document.getElementById("bFenetre").style.display = "";
   courante = i; dessinerBandeau();
 }

@@ -10,7 +10,7 @@
 (function () {
   var fr = (navigator.language || "").toLowerCase().indexOf("fr") === 0;
   var T = fr ? {
-    titre: "Filament", bobine: "Bobine montée", choisir: "Aucune bobine choisie", nouvelle: "+ Nouvelle bobine", modifier: "Modifier",
+    titre: "Filament", bobine: "Bobine montée", tete: "Tête", choisir: "Aucune bobine choisie", nouvelle: "+ Nouvelle bobine", modifier: "Modifier",
     sur: "sur", vide: "vide", externe: "Bobine externe", boite: "Boîtier", inconnu: "?",
     aide: "Estimation : APslicer retire le filament de chaque impression.",
     matiere: "Matière", couleur: "Couleur", nom: "Nom (facultatif)", nomEx: "ex. : noir mat, Noël 2026",
@@ -32,7 +32,7 @@
     fini: "C'est fini. La buse refroidit.", echec: "L'imprimante n'a pas répondu. Rien d'autre n'est envoyé.", tropLong: "La buse n'a pas atteint la température. Chauffage coupé.",
     occupe: "Impossible pendant une impression.", arrete: "Arrêté. La buse refroidit."
   } : {
-    titre: "Filament", bobine: "Loaded spool", choisir: "No spool chosen", nouvelle: "+ New spool", modifier: "Edit",
+    titre: "Filament", bobine: "Loaded spool", tete: "Head", choisir: "No spool chosen", nouvelle: "+ New spool", modifier: "Edit",
     sur: "of", vide: "empty", externe: "External spool", boite: "Box", inconnu: "?",
     aide: "Estimate: APslicer subtracts the filament of each print.",
     matiere: "Material", couleur: "Colour", nom: "Name (optional)", nomEx: "e.g. matte black",
@@ -91,7 +91,24 @@
 
   // L'imprimante envoie la longueur utilisée par l'impression en cours : on retire la différence depuis la
   // dernière lecture (une nouvelle impression repart de zéro).
+  // Plusieurs têtes : chacune a sa bobine (clé « adresse#1 » pour la 2e…). OctoPrint donne la longueur de chaque tête ;
+  // Klipper donne la longueur totale et la tête en marche : ce qui vient d'être utilisé va à cette tête-là.
+  function cleTete(cle, k) { return k ? cle + "#" + k : cle; }
   function suivre(cle, etat) {
+    if (Array.isArray(etat.utilise_tetes)) {
+      etat.utilise_tetes.forEach(function (mm, k) { suivreUne(cleTete(cle, k), { utilise_mm: mm, fichier: etat.fichier }); });
+      return;
+    }
+    if (!(etat.tetes > 1)) return suivreUne(cle, etat);
+    if (etat.utilise_mm == null || isNaN(etat.utilise_mm)) return;
+    var s = lire("aps_suivi_" + cle, null), mm = +etat.utilise_mm, fichier = etat.fichier || "";
+    if (s) {
+      var delta = mm - (s.fichier !== fichier || mm < s.mm ? 0 : s.mm), m = montee(cleTete(cle, etat.active || 0)), b = m && trouver(m.id);
+      if (b && delta > 0) { b.reste = Math.max(0, b.reste - delta * gParMm(b)); ranger(b); }
+    }
+    if (!s || s.mm !== mm || s.fichier !== fichier) garder("aps_suivi_" + cle, { fichier: fichier, mm: mm });
+  }
+  function suivreUne(cle, etat) {
     reprendreAncien(cle);
     var m = montee(cle), b = m && trouver(m.id);
     if (!b || etat.utilise_mm == null || isNaN(etat.utilise_mm)) return;
@@ -311,8 +328,32 @@
     }
   }
 
+  // Une ligne « Bobine montée » (une par tête) ; rend la bobine choisie
+  function ligneBobine(z, cle, k, nb, etat, redessiner) {
+    var m = montee(cle), b = m && trouver(m.id), l2 = el("div", "aps-fil-ligne");
+    var ici = { fichier: etat.fichier, utilise_mm: Array.isArray(etat.utilise_tetes) ? etat.utilise_tetes[k] : etat.utilise_mm };
+    function apres(id) { if (id) monter(cle, id, ici); if (redessiner) redessiner(); }
+    l2.appendChild(el("span", "", nb > 1 ? T.tete + " " + (k + 1) + " :" : T.bobine + " :"));
+    if (b) l2.appendChild(pastille(couleur(b.couleur)));
+    var ch = el("select"), o0 = el("option", "", T.choisir); o0.value = ""; ch.appendChild(o0);
+    bobines().forEach(function (x) { var o = el("option", "", nomBobine(x)); o.value = x.id; ch.appendChild(o); });
+    ch.value = b ? b.id : ""; ch.onclick = function (ev) { ev.stopPropagation(); };
+    ch.onfocus = function () { window.APSFilament.ouvert = true; setTimeout(function () { window.APSFilament.ouvert = false; }, 20000); }; ch.onblur = function () { window.APSFilament.ouvert = false; };
+    ch.onchange = function () { window.APSFilament.ouvert = false; monter(cle, ch.value || null, ici); if (redessiner) redessiner(); };
+    l2.appendChild(ch);
+    if (b) {
+      var pct2 = b.total > 0 ? Math.floor(b.reste * 1000 / b.total) / 10 : 0; // une petite pièce doit se voir : 99,6 %
+      l2.appendChild(barre(pct2));
+      l2.appendChild(el("span", "", ecrire(pct2, 1) + " % · " + poids(b.reste) + " " + T.sur + " " + poids(b.total) + (b.reste <= 0 ? " · " + T.vide : "")));
+      l2.appendChild(bouton(T.modifier, function () { editer(b, function () { if (redessiner) redessiner(); }); }));
+    }
+    l2.appendChild(bouton(T.nouvelle, function () { editer(null, apres); }));
+    z.appendChild(l2);
+    return b;
+  }
+
   /* ---------- le bloc « Filament » d'une imprimante ----------
-     etat : { cfs: [...boîtiers], utilise_mm, fichier, cmd: commandes de l'imprimante ou rien } */
+     etat : { cfs: [...boîtiers], utilise_mm, fichier, tetes (nombre), active (0, 1…), utilise_tetes (mm par tête), cmd: commandes de l'imprimante ou rien } */
   function bloc(cle, etat, redessiner) {
     style();
     etat = etat || {};
@@ -336,31 +377,19 @@
     });
 
     // Bobine suivie par APslicer
-    var m = montee(cle), b = m && trouver(m.id), l2 = el("div", "aps-fil-ligne");
-    function apres(id) { if (id) monter(cle, id, etat); if (redessiner) redessiner(); }
-    l2.appendChild(el("span", "", T.bobine + " :"));
-    if (b) l2.appendChild(pastille(couleur(b.couleur)));
-    dire(cle, b ? nomBobine(b) : "");
-    var ch = el("select"), o0 = el("option", "", T.choisir); o0.value = ""; ch.appendChild(o0);
-    bobines().forEach(function (x) { var o = el("option", "", nomBobine(x)); o.value = x.id; ch.appendChild(o); });
-    ch.value = b ? b.id : ""; ch.onclick = function (ev) { ev.stopPropagation(); };
-    ch.onfocus = function () { window.APSFilament.ouvert = true; setTimeout(function () { window.APSFilament.ouvert = false; }, 20000); }; ch.onblur = function () { window.APSFilament.ouvert = false; };
-    ch.onchange = function () { window.APSFilament.ouvert = false; monter(cle, ch.value || null, etat); if (redessiner) redessiner(); };
-    l2.appendChild(ch);
-    if (b) {
-      var pct2 = b.total > 0 ? Math.floor(b.reste * 1000 / b.total) / 10 : 0; // une petite pièce doit se voir : 99,6 %
-      l2.appendChild(barre(pct2));
-      l2.appendChild(el("span", "", ecrire(pct2, 1) + " % · " + poids(b.reste) + " " + T.sur + " " + poids(b.total) + (b.reste <= 0 ? " · " + T.vide : "")));
-      l2.appendChild(bouton(T.modifier, function () { editer(b, function () { if (redessiner) redessiner(); }); }));
+    var nb = Math.max(1, etat.tetes || 1), active = null, noms = [];
+    for (var k = 0; k < nb; k++) {
+      var b = ligneBobine(z, cleTete(cle, k), k, nb, etat, redessiner);
+      if (b) noms.push((nb > 1 ? (k + 1) + " : " : "") + nomBobine(b));
+      if (k === (etat.active || 0)) active = b;
     }
-    l2.appendChild(bouton(T.nouvelle, function () { editer(null, apres); }));
-    z.appendChild(l2);
-    if (b) z.appendChild(el("div", "aps-fil-aide", T.aide));
+    dire(cle, noms.join(" + "));
+    if (noms.length) z.appendChild(el("div", "aps-fil-aide", T.aide));
 
     if (etat.cmd) {
       var l3 = el("div", "aps-fil-ligne"), occ = etat.cmd.occupe();
       [[T.sortir, true], [T.entrer, false]].forEach(function (x) {
-        var bt = bouton(x[0], function () { bouger(x[1], etat.cmd, b); }); bt.disabled = occ; if (occ) bt.title = T.occupe; l3.appendChild(bt);
+        var bt = bouton(x[0], function () { bouger(x[1], etat.cmd, active); }); bt.disabled = occ; if (occ) bt.title = T.occupe; l3.appendChild(bt);
       });
       if (occ) l3.appendChild(el("span", "aps-fil-aide", T.occupe));
       z.appendChild(l3);
