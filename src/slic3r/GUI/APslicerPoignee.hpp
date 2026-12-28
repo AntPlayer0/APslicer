@@ -15,7 +15,12 @@
 #include <wx/toplevel.h>
 #include <wx/window.h>
 
+#include "libslic3r/AppConfig.hpp"
+
 #include <algorithm>
+#include <cstdlib>
+#include <string>
+#include <vector>
 
 namespace Slic3r::GUI {
 
@@ -209,6 +214,100 @@ private:
     wxSizer*  m_colonne{nullptr};
     int       m_depart{0};
     int       m_l0{0};
+    bool      m_actif{false};
+};
+
+// APslicer : barre du haut des onglets Impression, Imprimantes et Filaments. Le menu du préréglage n'occupe plus toute la
+// fenêtre : une largeur raisonnable, avec « Enregistrer » juste à côté. Glisser la poignée l'allonge ou le raccourcit (double
+// clic : largeur d'origine). La largeur est la même dans les trois onglets et elle est retenue. Quand la fenêtre est étroite,
+// le menu et la recherche rétrécissent, sans changer la largeur choisie.
+class ApsPoigneeProfil : public wxWindow
+{
+public:
+    ApsPoigneeProfil(wxWindow* barre, wxWindow* menu, wxWindow* recherche)
+        : wxWindow(barre, wxID_ANY, wxDefaultPosition, barre->FromDIP(wxSize(8, 24)), wxBORDER_NONE), m_menu(menu), m_recherche(recherche)
+    {
+        SetBackgroundStyle(wxBG_STYLE_PAINT);
+        SetCursor(wxCursor(wxCURSOR_SIZEWE));
+        SetToolTip(_L("Drag to change the width of this field"));
+        toutes().push_back(this);
+        Bind(wxEVT_PAINT, [this](wxPaintEvent&) {
+            wxAutoBufferedPaintDC dc(this);
+            dc.SetBackground(wxBrush(GetParent()->GetBackgroundColour()));
+            dc.Clear();
+            const wxSize s = GetClientSize();
+            dc.SetPen(wxPen(wxGetApp().dark_mode() ? wxColour(150, 150, 150) : wxColour(120, 120, 120), std::max(1, FromDIP(1))));
+            for (int k = 0; k < 2; ++k) {
+                const int x = s.x / 2 - FromDIP(2) + k * FromDIP(3);
+                dc.DrawLine(x, s.y / 2 - FromDIP(7), x, s.y / 2 + FromDIP(7));
+            }
+        });
+        Bind(wxEVT_LEFT_DOWN, [this](wxMouseEvent& e) {
+            m_depart = ClientToScreen(e.GetPosition()).x;
+            m_l0     = m_menu->GetSize().GetWidth();
+            m_actif  = true;
+            if (!HasCapture()) CaptureMouse();
+        });
+        Bind(wxEVT_MOTION, [this](wxMouseEvent& e) {
+            if (m_actif && !e.LeftIsDown()) fin(); // bouton relâché ailleurs
+            if (!m_actif) return;
+            choisie() = std::clamp(ToDIP(m_l0 + ClientToScreen(e.GetPosition()).x - m_depart), MINI, 2000);
+            placer();
+            GetParent()->Layout();
+        });
+        Bind(wxEVT_LEFT_UP, [this](wxMouseEvent&) { fin(); });
+        Bind(wxEVT_LEFT_DCLICK, [this](wxMouseEvent&) { choisie() = ORIGINE; m_actif = true; fin(); });
+        Bind(wxEVT_MOUSE_CAPTURE_LOST, [this](wxMouseCaptureLostEvent&) { m_actif = false; });
+        barre->Bind(wxEVT_SIZE, [this](wxSizeEvent& e) { placer(); e.Skip(); }); // la mise en page normale suit
+    }
+
+    ~ApsPoigneeProfil() override { toutes().erase(std::remove(toutes().begin(), toutes().end(), this), toutes().end()); }
+
+private:
+    static std::vector<ApsPoigneeProfil*>& toutes() // une par onglet : elles gardent la même largeur
+    {
+        static std::vector<ApsPoigneeProfil*> v;
+        return v;
+    }
+    static constexpr int ORIGINE = 400, MINI = 140; // sans l'agrandissement de Windows
+
+    static int& choisie()
+    {
+        static int l = 0;
+        if (l == 0) {
+            const std::string s = wxGetApp().app_config != nullptr ? wxGetApp().app_config->get("apslicer_largeur_profil") : std::string();
+            l = s.empty() ? ORIGINE : std::clamp(std::atoi(s.c_str()), MINI, 2000);
+        }
+        return l;
+    }
+    // Largeurs du menu et de la recherche selon la place qui reste
+    void placer()
+    {
+        wxSizer* rangee = GetParent()->GetSizer();
+        if (rangee == nullptr) return;
+        int autres = 0;
+        for (wxSizerItem* it : rangee->GetChildren()) {
+            if (!it->IsShown()) continue;
+            const wxSize mini = it->CalcMin(); // avec les marges
+            const wxWindow* w = it->GetWindow();
+            autres += w == m_menu || w == m_recherche ? mini.x - w->GetMinSize().x : mini.x;
+        }
+        const int libre = GetParent()->GetClientSize().x - autres, menu = FromDIP(choisie()), r_mini = FromDIP(160), r_max = FromDIP(300);
+        const int r = std::clamp(libre - menu, r_mini, r_max);
+        m_menu->SetMinSize(wxSize(std::clamp(menu, FromDIP(80), std::max(FromDIP(80), libre - r)), -1));
+        m_recherche->SetMinSize(wxSize(r, -1));
+    }
+    void fin()
+    {
+        if (HasCapture()) ReleaseMouse();
+        if (!m_actif) return;
+        m_actif = false;
+        if (wxGetApp().app_config != nullptr) wxGetApp().app_config->set("apslicer_largeur_profil", std::to_string(choisie()));
+        for (ApsPoigneeProfil* p : toutes()) { p->placer(); p->GetParent()->Layout(); }
+    }
+
+    wxWindow *m_menu, *m_recherche;
+    int       m_depart{0}, m_l0{0};
     bool      m_actif{false};
 };
 

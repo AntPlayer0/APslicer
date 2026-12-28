@@ -3762,3 +3762,13 @@ int apslicer_creality_etat(const std::string& hote)
         (re.compile(r'(const wxColour GUI_App::get_label_default_clr_modified\(\)\n\{\n)    return dark_mode\(\) \? wxColour\(253, 111, 40\) : wxColour\(252, 77, 1\);\n'),
          r'\1    return ::aptheme::accent_texte(dark_mode()); // APslicer\n'),
     ])
+    # Onglets Impression / Imprimantes / Filaments : menu du préréglage à taille raisonnable et réglable, « Enregistrer » à côté
+    patch('src/slic3r/GUI/Tab.cpp', [
+        (re.compile(r'\A(?![\s\S]*#include "APslicerPoignee\.hpp")([\s\S]*?#include "Tab\.hpp"\n)'), r'\1#include "APslicerPoignee.hpp"\n'),
+        ('        m_top_sizer->Add(m_presets_choice, 3, wxLEFT | wxALIGN_CENTER_VERTICAL, FromDIP(SidebarProps::ElementSpacing())); // APslicer : plus large que la recherche\n',
+         '        m_top_sizer->Add(m_presets_choice, 0, wxLEFT | wxALIGN_CENTER_VERTICAL, FromDIP(SidebarProps::ElementSpacing()));\n'
+         '        m_top_sizer->Add(new ApsPoigneeProfil(m_top_panel, m_presets_choice, m_search_item), 0, wxALIGN_CENTER_VERTICAL); // APslicer : largeur réglable\n'),
+        ('    m_top_sizer->Add(m_search_item      , 1, wxALIGN_CENTER_VERTICAL | wxLEFT | wxRIGHT, FromDIP(SidebarProps::ContentMargin())); // APslicer : toujours affichée\n',
+         '    m_top_sizer->Add(m_search_item      , 0, wxALIGN_CENTER_VERTICAL | wxLEFT | wxRIGHT, FromDIP(SidebarProps::ContentMargin())); // APslicer : toujours affichée\n'
+         '    m_top_sizer->AddStretchSpacer(1); // APslicer : tout reste groupé à gauche\n'),
+    ])

@@ -1,5 +1,6 @@
 //#include "slic3r/Utils/Serial.hpp"
 #include "Tab.hpp"
+#include "APslicerPoignee.hpp"
 #include <wx/wrapsizer.h>
 #include "slic3r/GUI/APslicerTheme.hpp"
 #include "PresetHints.hpp"
@@ -687,7 +688,8 @@ void Tab::create_preset_tab()
     // BBS: model config
     if (m_presets_choice) {
         m_presets_choice->Reparent(m_top_panel);
-        m_top_sizer->Add(m_presets_choice, 3, wxLEFT | wxALIGN_CENTER_VERTICAL, FromDIP(SidebarProps::ElementSpacing())); // APslicer : plus large que la recherche
+        m_top_sizer->Add(m_presets_choice, 0, wxLEFT | wxALIGN_CENTER_VERTICAL, FromDIP(SidebarProps::ElementSpacing()));
+        m_top_sizer->Add(new ApsPoigneeProfil(m_top_panel, m_presets_choice, m_search_item), 0, wxALIGN_CENTER_VERTICAL); // APslicer : largeur réglable
     } else {
         m_top_sizer->AddSpacer(FromDIP(SidebarProps::ElementSpacing()));
         m_top_sizer->AddStretchSpacer(1);
@@ -723,7 +725,8 @@ void Tab::create_preset_tab()
     }
     // APslicer : recherche après le menu (elle se rétrécit si la place manque)
     m_top_sizer->Add(m_btn_search       , 0, wxALIGN_CENTER_VERTICAL | wxLEFT, FromDIP(SidebarProps::WideSpacing()));
-    m_top_sizer->Add(m_search_item      , 1, wxALIGN_CENTER_VERTICAL | wxLEFT | wxRIGHT, FromDIP(SidebarProps::ContentMargin())); // APslicer : toujours affichée
+    m_top_sizer->Add(m_search_item      , 0, wxALIGN_CENTER_VERTICAL | wxLEFT | wxRIGHT, FromDIP(SidebarProps::ContentMargin())); // APslicer : toujours affichée
+    m_top_sizer->AddStretchSpacer(1); // APslicer : tout reste groupé à gauche
     m_search_item->SetMinSize(wxSize(16 * m_em_unit, -1)); // APslicer : recherche assez large pour lire ce qu'on tape
     if (m_presets_choice != nullptr) m_presets_choice->SetMinSize(wxSize(8 * m_em_unit, -1));
 
