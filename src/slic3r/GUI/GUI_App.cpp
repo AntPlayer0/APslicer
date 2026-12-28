@@ -6004,6 +6004,13 @@ std::string GUI_App::handle_web_request(std::string cmd)
                     mainframe->select_tab(wxString("apslicer_models"));
                 });
             }
+            else if (command_str.compare("aps_accueil_bambu") == 0) { // APslicer : Bambu Cloud allumé depuis « Mes clouds »
+                CallAfter([this] {
+                    app_config->add_cloud_provider(BBL_CLOUD_PROVIDER);
+                    app_config->save();
+                    if (WebViewPanel* accueil = WebViewPanel::if_built()) accueil->SendCloudProvidersInfo();
+                });
+            }
             else if (command_str.compare("homepage_open_cloud") == 0) {
                 this->open_orca_cloud();
             }

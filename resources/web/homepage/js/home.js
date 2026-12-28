@@ -128,7 +128,7 @@ function HandleStudio( pVal )
   } else if (strCmd == "cloud_providers_info") {
     var providers = (pVal["data"] && pVal["data"]["providers"]) || [];
 
-    $("#ApsCloudBambu").toggle(providers.indexOf("bbl") >= 0); // APslicer
+    $("#ApsCloudBambu").toggleClass("ApsEteint", providers.indexOf("bbl") < 0); // APslicer
     if (providers.indexOf("bbl") >= 0) {
       $("#BambuCloudSection").show();
     } else {

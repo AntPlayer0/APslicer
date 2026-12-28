@@ -1184,4 +1184,5 @@ body.cloud-mode #LeftBoard
 .ApsCloud .ButtonTypeChoice { flex: 0 0 auto; }
 .ApsCloudEtat { display: none; margin-top: 4px; color: var(--main-color-fixed); overflow-wrap: anywhere; }
 .ApsConnecte .ApsCloudEtat { display: block; }
-.ApsConnecte .ApsHors, .ApsCloud:not(.ApsConnecte) .ApsDans, .ApsManque .ApsAvecModule, .ApsCloud:not(.ApsManque) .ApsSansModule { display: none; }
+.ApsConnecte .ApsHors, .ApsCloud:not(.ApsConnecte) .ApsDans, .ApsManque .ApsAvecModule, .ApsCloud:not(.ApsManque) .ApsSansModule,
+.ApsEteint .ApsAvecModule, .ApsEteint .ApsSansModule, .ApsCloud:not(.ApsEteint) .ApsActiver { display: none; }

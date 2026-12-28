@@ -3411,6 +3411,7 @@ def appliquer_3_4_4(patch):
         {"aps_cloud_ouvrir", _u8L("Open")},
         {"aps_cloud_seconnecter", _u8L("Log in")},
         {"aps_cloud_module", _u8L("Install the network plug-in")},
+        {"aps_cloud_activer", _u8L("Enable")},
     };''')])
     patch('src/slic3r/GUI/GUI_App.cpp', [
         (re.compile(r'(            else if \(command_str\.compare\("aps_accueil_modeles"\) == 0\) \{\n[^\n]*\n            \}\n)(?!            else if \(command_str\.compare\("aps_accueil_creality)'),
@@ -3449,6 +3450,7 @@ def appliquer_3_4_4(patch):
 		</div>
 		<div class="ButtonStyleConfirm ButtonTypeChoice ApsHors ApsAvecModule" role="button" tabindex="0" onClick="SendSimpleCommand('homepage_bambu_login_or_register')" data-i18n="aps_cloud_seconnecter">Log in</div>
 		<div class="ButtonStyleRegular ButtonTypeChoice ApsHors ApsSansModule" role="button" tabindex="0" onClick="BeginDownloadNetworkPlugin()" data-i18n="aps_cloud_module">Install the network plug-in</div>
+		<div class="ButtonStyleRegular ButtonTypeChoice ApsActiver" role="button" tabindex="0" onClick="SendSimpleCommand('aps_accueil_bambu')" data-i18n="aps_cloud_activer">Enable</div>
 	</div>
 	<div class="ApsCloud">
 		<div class="ApsCloudTexte">
@@ -3477,7 +3479,7 @@ function ApsCloudEtat(strProvider, strName) {
       $("#BambuCloudSection").show();
 """, """|| [];
 
-    $("#ApsCloudBambu").toggle(providers.indexOf("bbl") >= 0); // APslicer
+    $("#ApsCloudBambu").toggleClass("ApsEteint", providers.indexOf("bbl") < 0); // APslicer
     if (providers.indexOf("bbl") >= 0) {
       $("#BambuCloudSection").show();
 """),
@@ -3499,7 +3501,8 @@ function ApsCloudEtat(strProvider, strName) {
 .ApsCloud .ButtonTypeChoice { flex: 0 0 auto; }
 .ApsCloudEtat { display: none; margin-top: 4px; color: var(--main-color-fixed); overflow-wrap: anywhere; }
 .ApsConnecte .ApsCloudEtat { display: block; }
-.ApsConnecte .ApsHors, .ApsCloud:not(.ApsConnecte) .ApsDans, .ApsManque .ApsAvecModule, .ApsCloud:not(.ApsManque) .ApsSansModule { display: none; }
+.ApsConnecte .ApsHors, .ApsCloud:not(.ApsConnecte) .ApsDans, .ApsManque .ApsAvecModule, .ApsCloud:not(.ApsManque) .ApsSansModule,
+.ApsEteint .ApsAvecModule, .ApsEteint .ApsSansModule, .ApsCloud:not(.ApsEteint) .ApsActiver { display: none; }
 ''')])
     # --- Bord réservé : une ligne simple au-dessus de la zone exclue du plateau ---
     patch('src/slic3r/GUI/Tab.cpp', [
@@ -3598,4 +3601,23 @@ static int aps_largeur_liste(wxWindow* w)
          lambda m: m[1] + '        // APslicer : une ligne sans champ prend la couleur habituelle des noms, lisible en clair et en sombre\n'
                    '        const wxColour aps_clr = wxGetApp().get_label_clr_sys();\n'
                    '        if (!field && (text_clr == nullptr || *text_clr == *wxBLACK)) text_clr = &aps_clr;\n'),
+    ])
+    # « Mes clouds » : Bambu Cloud toujours montré ; éteint dans les Paramètres, un bouton « Activer » l'allume
+    patch('src/slic3r/GUI/GUI_App.cpp', [
+        (re.compile(r'(            else if \(command_str\.compare\("aps_accueil_creality"\) == 0\) \{\n(?:(?!            \}\n).*\n)*            \}\n)(?!            else if \(command_str\.compare\("aps_accueil_bambu)'),
+         lambda m: m[1] + '            else if (command_str.compare("aps_accueil_bambu") == 0) { // APslicer : Bambu Cloud allumé depuis « Mes clouds »\n'
+                   '                CallAfter([this] {\n'
+                   '                    app_config->add_cloud_provider(BBL_CLOUD_PROVIDER);\n'
+                   '                    app_config->save();\n'
+                   '                    if (WebViewPanel* accueil = WebViewPanel::if_built()) accueil->SendCloudProvidersInfo();\n'
+                   '                });\n'
+                   '            }\n'),
+    ])
+    # Barre du haut : « Nouveau projet » au lieu de « Sans titre » tant que le projet n'a pas de nom (affichage seulement)
+    patch('src/slic3r/GUI/Plater.cpp', [
+        (re.compile(r'(    //update topbar title\n)(?!    const wxString affiche)([\s\S]*?\n\}\n)'),
+         lambda m: m[1] + '    const wxString affiche = m_project_name == _L("Untitled") ? _L("New Project") : m_project_name; // APslicer\n'
+                   + m[2].replace('SetTitle(m_project_name', 'SetTitle(affiche')),
+        ('        title = "*" + m_project_name;\n    else\n        title = m_project_name;\n',
+         '        title = "*";\n    title += m_project_name == _L("Untitled") ? _L("New Project") : m_project_name; // APslicer\n'),
     ])

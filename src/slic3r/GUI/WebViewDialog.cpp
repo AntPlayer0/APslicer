@@ -106,6 +106,7 @@ static json home_page_strings()
         {"aps_cloud_ouvrir", _u8L("Open")},
         {"aps_cloud_seconnecter", _u8L("Log in")},
         {"aps_cloud_module", _u8L("Install the network plug-in")},
+        {"aps_cloud_activer", _u8L("Enable")},
     };
 }
 

@@ -15630,13 +15630,14 @@ void Plater::priv::set_project_name(const wxString& project_name)
     BOOST_LOG_TRIVIAL(trace) << __FUNCTION__ << __LINE__ << " project is:" << project_name;
     m_project_name = project_name;
     //update topbar title
+    const wxString affiche = m_project_name == _L("Untitled") ? _L("New Project") : m_project_name; // APslicer
 #ifdef __APPLE__
-    wxGetApp().mainframe->SetTitle(m_project_name);
+    wxGetApp().mainframe->SetTitle(affiche);
     if (!m_project_name.IsEmpty())
         wxGetApp().mainframe->update_title_colour_after_set_title();
 #else
-    wxGetApp().mainframe->SetTitle(m_project_name + " - " SLIC3R_APP_NAME);
-    wxGetApp().mainframe->topbar()->SetTitle(m_project_name);
+    wxGetApp().mainframe->SetTitle(affiche + " - " SLIC3R_APP_NAME);
+    wxGetApp().mainframe->topbar()->SetTitle(affiche);
 #endif
 }
 
@@ -15647,9 +15648,8 @@ void Plater::priv::update_title_dirty_status()
 
     wxString title;
     if (is_project_dirty())
-        title = "*" + m_project_name;
-    else
-        title = m_project_name;
+        title = "*";
+    title += m_project_name == _L("Untitled") ? _L("New Project") : m_project_name; // APslicer
 
 #ifdef __APPLE__
     wxGetApp().mainframe->SetTitle(title);
