@@ -225,14 +225,19 @@ inline wxString apslicer_url_appareil(const DynamicPrintConfig& cfg, const wxStr
         liste.erase(std::remove_if(liste.begin(), liste.end(), [&](const Imprimante& i) { return i.type == "local" && en_reseau.count(i.modele); }), liste.end());
     }
     // Une seule imprimante (ou aucune joignable) : l'onglet Appareil d'origine. À partir de 2 : « Mes imprimantes ».
-    if (liste.size() < 2 || std::all_of(liste.begin(), liste.end(), [](const Imprimante& i) { return i.type == "local"; })) {
-        apslicer_signaler_mur(false);
-        // le profil choisi n'a pas d'adresse, mais ce modèle est connecté dans un autre profil
-        if (url.empty() && liste.size() == 1 && cfg.has("printer_model") && liste.front().modele == cfg.opt_string("printer_model"))
-            return from_u8(liste.front().url);
-        return apslicer_url_une_imprimante(cfg, url);
+    const bool mur = liste.size() >= 2 && !std::all_of(liste.begin(), liste.end(), [](const Imprimante& i) { return i.type == "local"; });
+    apslicer_signaler_mur(mur);
+    if (!mur) {
+        // Klipper (Moonraker) seul, sans clé : sa page, avec le filament et la vidéo accélérée au-dessus
+        const auto* h = cfg.option<ConfigOptionEnum<PrintHostType>>("host_type");
+        const bool klipper = liste.size() == 1 && liste.front().actuelle && h != nullptr && h->value == htMoonraker && liste.front().cle.empty();
+        if (!klipper) {
+            // le profil choisi n'a pas d'adresse, mais ce modèle est connecté dans un autre profil
+            if (url.empty() && liste.size() == 1 && cfg.has("printer_model") && liste.front().modele == cfg.opt_string("printer_model"))
+                return from_u8(liste.front().url);
+            return apslicer_url_une_imprimante(cfg, url);
+        }
     }
-    apslicer_signaler_mur(true);
 
     boost::property_tree::ptree arbre, tableau;
     for (const Imprimante& i : liste) {

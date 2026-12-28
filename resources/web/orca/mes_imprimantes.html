@@ -16,6 +16,7 @@
   #barre { display: flex; gap: 8px; align-items: center; padding: 8px 10px; background: #2a2a2a; min-height: 34px; flex-wrap: wrap; }
   #barre b { font-size: 15px; margin-right: 8px; }
   .espace { flex: 1; }
+  #bandeau { padding: 4px 10px 8px; background: #2a2a2a; }
   button { background: #3a3a3a; color: #fff; border: 0; border-radius: 6px; padding: 7px 12px; cursor: pointer; font-size: 13px; }
   button:hover { background: #4a4a4a; }
   button.actif { background: #E8590C; }
@@ -199,6 +200,7 @@
   <div id="mur"></div>
   <div id="surv"></div>
   <div id="atelier"><div id="aide3d"></div><div id="fiche"></div></div>
+  <div id="bandeau" style="display:none"></div>
   <iframe id="vue" allow="camera; microphone; autoplay; fullscreen"></iframe>
   <div id="message"></div>
 <script src="lib/three.min.js"></script>
@@ -207,6 +209,7 @@
 <script src="mur.js"></script>
 <script src="bobines_vides.js"></script>
 <script src="filament.js"></script>
+<script src="timelapse.js"></script>
 <script>
 var fr = (navigator.language || "").toLowerCase().indexOf("fr") === 0;
 var T = fr ? {
@@ -277,7 +280,7 @@ function lireReseau(i) {
         return { code: st === "printing" ? "impression" : st === "paused" ? "pause" : st === "error" ? "erreur" : st === "complete" ? "fini" : "libre", duree: ps.print_duration,
                  buse: s.extruder && s.extruder.temperature, buseC: s.extruder && s.extruder.target,
                  plateau: s.heater_bed && s.heater_bed.temperature, plateauC: s.heater_bed && s.heater_bed.target,
-                 prog: s.display_status ? s.display_status.progress : null, fichier: ps.filename, utilise_mm: ps.filament_used };
+                 prog: s.display_status ? s.display_status.progress : null, fichier: ps.filename, utilise_mm: ps.filament_used, couche: ps.info ? ps.info.current_layer : null };
       });
     }
     var h = i.cle ? { "X-Api-Key": i.cle } : {};
@@ -334,6 +337,26 @@ function envoyerCreality(i, params) {
   return Promise.resolve(false);
 }
 
+// Vidéo accélérée (Klipper, OctoPrint) : APslicer lit l'image de la caméra, car la page n'a pas le droit de la relire elle-même.
+// Les Creality K1/K2 l'ont dans leur propre page (creality.html).
+function imageCamera(i) {
+  return new Promise(function (ok) {
+    var id = prochain++;
+    attentes[id] = function (s, c) {
+      if (s !== 200 || !c) return ok(null);
+      try { var b = atob(c), t = new Uint8Array(b.length); for (var k = 0; k < b.length; k++) t[k] = b.charCodeAt(k); ok(new Blob([t], { type: "image/jpeg" })); } catch (e) { ok(null); }
+    };
+    if (!envoyer({ aps: "http", id: id, methode: "GET", url: i.apercu + (i.apercu.indexOf("?") < 0 ? "?" : "&") + "t=" + Date.now(), image: true })) { delete attentes[id]; ok(null); }
+    setTimeout(function () { if (attentes[id]) { delete attentes[id]; ok(null); } }, 12000);
+  });
+}
+function suivreVideo(i) {
+  if (i.type === "creality" || i.type === "local" || !i.apercu || !window.APSTimelapse) return;
+  if (!i.tl) i.tl = APSTimelapse.creer(hote(i), function () { return imageCamera(i); });
+  var e = i.etat, n = { impression: 1, pause: 5 }[e.code];
+  if (e.code !== "horsligne" && e.code !== "inconnu") i.tl.suivre({ etat: n || 0, fichier: e.fichier, couche: e.couche, sansCouche: e.couche == null });
+}
+
 // Ordres pour « Sortir / faire entrer le filament » (filament.js)
 function commandes(i) {
   var e = i.etat;
@@ -360,7 +383,7 @@ function actualiser() {
     }
     if (i.lecture) return;
     i.lecture = true;
-    lireReseau(i).then(function (e) { i.etat = e; i.lecture = false; dessiner(); }, function () { i.lecture = false; });
+    lireReseau(i).then(function (e) { i.etat = e; i.lecture = false; suivreVideo(i); dessinerBandeau(); dessiner(); }, function () { i.lecture = false; });
   });
 }
 
@@ -406,6 +429,7 @@ function remplirFiche(i, zone) {
   var e = i.etat, st = document.createElement("span"); st.className = "etat e-" + e.code; st.textContent = T[e.code] || T.inconnu; zone.appendChild(st);
   var t = document.createElement("div"); t.className = "temps"; t.textContent = T.buse + " " + deg(e.buse, e.buseC) + "   " + T.plateau + " " + deg(e.plateau, e.plateauC); zone.appendChild(t);
   if (window.APSFilament) zone.appendChild(APSFilament.bloc(hote(i).split(":")[0], { cfs: e.cfs, utilise_mm: e.utilise_mm, fichier: e.fichier, cmd: commandes(i) }, dessiner)); // filament restant
+  if (i.tl) { var bt = document.createElement("div"); bt.style.marginTop = "8px"; bt.appendChild(i.tl.z); zone.appendChild(bt); } // vidéo accélérée
   if (e.prog != null && (e.code === "impression" || e.code === "pause" || e.code === "fini")) {
     var p = document.createElement("div"); p.className = "prog"; var pi = document.createElement("div"); pi.style.width = Math.round(e.prog * 100) + "%";
     if (e.code === "fini") pi.style.background = "#2f8f46";
@@ -470,6 +494,15 @@ function boutonsVues(visible) {
   ["bMur", "bSurv", "b3d"].forEach(function (id) { document.getElementById(id).style.display = "none"; });   // un seul menu : les choix sont dans l'atelier
   document.getElementById("bFerme").style.display = visible ? "" : "none";
 }
+// Au-dessus de la page d'une imprimante Klipper / OctoPrint : filament et vidéo accélérée, comme pour les Creality
+function dessinerBandeau() {
+  var b = document.getElementById("bandeau"), i = courante;
+  if (vue.style.display !== "block" || !i || i.type === "creality" || i.type === "local") { b.style.display = "none"; return; }
+  if (window.APSFilament && APSFilament.ouvert) return;
+  b.style.display = ""; b.innerHTML = "";
+  if (i.tl) b.appendChild(i.tl.z);
+  if (window.APSFilament) b.appendChild(APSFilament.bloc(hote(i).split(":")[0], { cfs: null, utilise_mm: i.etat.utilise_mm, fichier: i.etat.fichier, cmd: commandes(i) }, dessinerBandeau));
+}
 function choisirMode(m) { mode = m; try { localStorage.setItem("aps_vue", mode); } catch (e) {} afficher(); }
 function afficher() {
   simple = liste.length <= 1;
@@ -487,7 +520,7 @@ function ouvrir(i, seule) {
   vue.style.display = "block"; vue.src = i.url;
   retour.style.display = seule ? "none" : ""; titre.textContent = i.nom; boutonsVues(false);
   document.getElementById("bFenetre").style.display = "";
-  courante = i;
+  courante = i; dessinerBandeau();
 }
 var courante = null;
 function connecter() { if (!envoyer({ aps: "connecter" })) dire(T.echec); }
@@ -506,7 +539,7 @@ document.getElementById("b3d").onclick = function () { choisirMode("atelier"); }
 document.getElementById("bConnecter").onclick = connecter;
 document.getElementById("bFerme").onclick = function () { envoyer({ aps: "fenetre", url: location.href, titre: T.titre }); };
 document.getElementById("bFenetre").onclick = function () { if (courante) envoyer({ aps: "fenetre", url: courante.url, titre: courante.nom }); };
-retour.onclick = function () { courante = null; document.getElementById("bFenetre").style.display = "none"; afficher(); };
+retour.onclick = function () { courante = null; dessinerBandeau(); document.getElementById("bFenetre").style.display = "none"; afficher(); };
 /* ---------- statistique anonyme (seulement si l'utilisateur dit oui) ---------- */
 // Sert à savoir combien de gens ont 1, 2-3, 4-5… imprimantes (et s'il y a des fermes), sans savoir qui.
 // APslicer n'envoie qu'une tranche, jamais les noms ni les adresses (voir APslicerPont.hpp, « stat »).
@@ -530,7 +563,7 @@ function stats() {
 afficher();
 stats();
 actualiser();
-setInterval(function () { if (vue.style.display !== "block") actualiser(); }, 4000);
+setInterval(actualiser, 4000); // aussi quand la page d'une imprimante est ouverte : la vidéo accélérée continue
 setInterval(function () { if (choisie && atelier.style.display === "block") { var c = cams[choisie.base]; if (c) camera2(choisie); } }, 2000);
 </script>
 </body>

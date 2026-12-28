@@ -27,6 +27,7 @@
 #include "Widgets/WebView.hpp"
 #include "libslic3r/Utils.hpp"
 
+#include <wx/base64.h>
 #include <wx/frame.h>
 #include <wx/sizer.h>
 
@@ -182,7 +183,9 @@ inline bool apslicer_pont(std::function<wxWebView*()> navigateur, const wxString
         h.header("Content-Type", "application/json");
         h.set_post_body(j.value("corps", std::string()));
     }
-    h.on_complete([repondre](std::string corps, unsigned statut) { repondre(statut, std::move(corps)); })
+    const bool image = j.value("image", false); // image de caméra : rendue en base64
+    if (image) h.size_limit(8 * 1024 * 1024);
+    h.on_complete([repondre, image](std::string corps, unsigned statut) { repondre(statut, image ? into_u8(wxBase64Encode(corps.data(), corps.size())) : std::move(corps)); })
      .on_error([repondre](std::string corps, std::string, unsigned statut) { repondre(statut, std::move(corps)); })
      .perform();
     return true;
