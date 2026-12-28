@@ -1,58 +1,112 @@
-/* APslicer : « Filament restant » dans l'onglet Appareil.
+/* APslicer : bloc « Filament » de l'onglet Appareil.
    - Bobines lues par l'imprimante (boîtier multicouleur CFS des Creality, puce RFID) : pourcentage donné
      par l'imprimante, tel quel (message « boxsInfo » du port 9999).
-   - Toutes les autres bobines : on indique que la bobine est neuve (son poids), puis APslicer retire le
-     filament utilisé pendant chaque impression (longueur envoyée par l'imprimante : Creality
-     « usedMaterialLength », Klipper « filament_used », en mm), convertie en grammes.
-   Le suivi est gardé sur cet ordinateur, une bobine par imprimante. */
+   - « Mes bobines » : les autres bobines, rangées une fois (matière, couleur, poids). On choisit celle qui est sur
+     l'imprimante ; APslicer retire le filament utilisé par chaque impression (longueur envoyée par l'imprimante :
+     Creality « usedMaterialLength », Klipper « filament_used », en mm), convertie en grammes. Une bobine enlevée
+     garde ce qu'il lui reste, et on la retrouve plus tard, sur n'importe quelle imprimante.
+   - « Sortir / faire entrer le filament » : chauffe la buse puis fait tourner l'extrudeur.
+   Tout est gardé sur cet ordinateur. */
 (function () {
   var fr = (navigator.language || "").toLowerCase().indexOf("fr") === 0;
   var T = fr ? {
-    titre: "Filament", bobine: "Bobine", nonSuivie: "non suivie", neuve: "Bobine neuve", corriger: "Corriger",
-    poids: "Poids de filament de la bobine neuve, en grammes (souvent 1000 g) :",
-    reste: "Combien de grammes reste-t-il sur la bobine ?", sur: "sur", vide: "vide", externe: "Bobine externe",
-    boite: "Boîtier", inconnu: "?", aide: "Estimation : APslicer retire le filament de chaque impression."
+    titre: "Filament", bobine: "Bobine montée", choisir: "Aucune bobine choisie", nouvelle: "+ Nouvelle bobine", modifier: "Modifier",
+    sur: "sur", vide: "vide", externe: "Bobine externe", boite: "Boîtier", inconnu: "?",
+    aide: "Estimation : APslicer retire le filament de chaque impression.",
+    matiere: "Matière", couleur: "Couleur", nom: "Nom (facultatif)", nomEx: "ex. : noir mat, Noël 2026",
+    poidsNeuf: "Poids de filament quand elle est neuve", reste: "Il en reste",
+    aidePoids: "C'est écrit sur la boîte ou sur la bobine. Une bobine classique fait 1 kg, c'est-à-dire 1000 g.",
+    aideReste: "Bobine neuve : laisse le même poids. Bobine entamée : mets ce qu'il reste, sans compter le poids de la bobine vide.",
+    enregistrer: "Enregistrer", annuler: "Annuler", supprimer: "Supprimer cette bobine", surSupprimer: "Supprimer ? Clique encore une fois",
+    sortir: "Sortir le filament", entrer: "Faire entrer le filament", temp: "Température de la buse", longueur: "Longueur",
+    aideSortir: "La buse chauffe, puis l'extrudeur recule le filament. Tire doucement quand il est libre.",
+    aideEntrer: "Pousse le filament jusqu'à ce qu'il bloque. La buse chauffe, puis l'extrudeur l'avale. Attention, du plastique chaud va couler de la buse.",
+    aideTemp: "Prends la température du filament qui est DÉJÀ dans la buse.",
+    direct: "extrudeur sur la tête", bowden: "extrudeur loin de la tête (long tuyau)",
+    demarrer: "Démarrer", stop: "Arrêter", fermer: "Fermer", chauffe: "La buse chauffe", bouge: "Le filament avance", recule: "Le filament recule",
+    fini: "C'est fini. La buse refroidit.", echec: "L'imprimante n'a pas répondu. Rien d'autre n'est envoyé.", tropLong: "La buse n'a pas atteint la température. Chauffage coupé.",
+    occupe: "Impossible pendant une impression.", arrete: "Arrêté. La buse refroidit."
   } : {
-    titre: "Filament", bobine: "Spool", nonSuivie: "not tracked", neuve: "New spool", corriger: "Correct",
-    poids: "Filament weight of the new spool, in grams (often 1000 g):",
-    reste: "How many grams are left on the spool?", sur: "of", vide: "empty", externe: "External spool",
-    boite: "Box", inconnu: "?", aide: "Estimate: APslicer subtracts the filament of each print."
+    titre: "Filament", bobine: "Loaded spool", choisir: "No spool chosen", nouvelle: "+ New spool", modifier: "Edit",
+    sur: "of", vide: "empty", externe: "External spool", boite: "Box", inconnu: "?",
+    aide: "Estimate: APslicer subtracts the filament of each print.",
+    matiere: "Material", couleur: "Colour", nom: "Name (optional)", nomEx: "e.g. matte black",
+    poidsNeuf: "Filament weight when new", reste: "Left on the spool",
+    aidePoids: "It is written on the box or on the spool. A usual spool is 1 kg, which is 1000 g.",
+    aideReste: "New spool: keep the same weight. Started spool: enter what is left, without the weight of the empty spool.",
+    enregistrer: "Save", annuler: "Cancel", supprimer: "Delete this spool", surSupprimer: "Delete? Click once more",
+    sortir: "Unload filament", entrer: "Load filament", temp: "Nozzle temperature", longueur: "Length",
+    aideSortir: "The nozzle heats up, then the extruder pulls the filament back. Pull gently once it is free.",
+    aideEntrer: "Push the filament in until it stops. The nozzle heats up, then the extruder takes it. Careful, hot plastic will flow out of the nozzle.",
+    aideTemp: "Use the temperature of the filament that is ALREADY in the nozzle.",
+    direct: "extruder on the print head", bowden: "extruder far from the head (long tube)",
+    demarrer: "Start", stop: "Stop", fermer: "Close", chauffe: "Nozzle heating", bouge: "Filament going in", recule: "Filament coming out",
+    fini: "Done. The nozzle is cooling down.", echec: "The printer did not answer. Nothing else is sent.", tropLong: "The nozzle did not reach the temperature. Heating is off.",
+    occupe: "Not possible during a print.", arrete: "Stopped. The nozzle is cooling down."
   };
-  // 1,75 mm de diamètre, densité du PLA (1,24 g/cm³) : grammes par mm de filament
-  var G_PAR_MM = Math.PI * 0.875 * 0.875 * 1.24 / 1000;
 
-  function lire(cle) { try { return JSON.parse(localStorage.getItem("aps_bob_" + cle) || "null"); } catch (e) { return null; } }
-  function garder(cle, b) { try { localStorage.setItem("aps_bob_" + cle, JSON.stringify(b)); } catch (e) {} }
+  // [température de buse, densité g/cm³] : profils « Generic » d'OrcaSlicer (resources/profiles/OrcaFilamentLibrary)
+  var MATIERES = { PLA: [220, 1.24], PETG: [255, 1.27], ABS: [260, 1.04], ASA: [260, 1.04], TPU: [240, 1.24], PA: [280, 1.04], PC: [280, 1.04], PP: [235, 0.93], HIPS: [240, 1.06], PVA: [220, 1.24] };
+  var UNITES = { g: 1, kg: 1000, lb: 453.59237, oz: 28.349523125 };
+  var LONGUEURS = [["50", 50], ["100", 100], ["400", 400], ["700", 700]];
+  var MORCEAU = 25; // mm par ordre : Klipper refuse les longues extrusions, et « Arrêter » agit vite
+  function gParMm(b) { return Math.PI * 0.875 * 0.875 * ((MATIERES[b.matiere] || MATIERES.PLA)[1]) / 1000; } // filament de 1,75 mm
+
+  /* ---------- rangement ---------- */
+  function lire(cle, sinon) { try { var v = JSON.parse(localStorage.getItem(cle)); return v == null ? sinon : v; } catch (e) { return sinon; } }
+  function garder(cle, v) { try { localStorage.setItem(cle, JSON.stringify(v)); } catch (e) {} }
+  function bobines() { var l = lire("aps_bobines", []); return Array.isArray(l) ? l : []; }
+  function trouver(id) { return bobines().filter(function (b) { return b.id === id; })[0] || null; }
+  function ranger(b) { var l = bobines(), k = l.findIndex(function (x) { return x.id === b.id; }); if (k < 0) l.push(b); else l[k] = b; garder("aps_bobines", l); }
+  function montee(cle) { return lire("aps_montee_" + cle, null); } // { id, fichier, mm }
+  function monter(cle, id, etat) { garder("aps_montee_" + cle, { id: id, fichier: etat.fichier || "", mm: +etat.utilise_mm || 0 }); }
+  function nouvelId() { return "b" + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36); }
+
+  // Avant la 3.4.6 : un seul poids par imprimante, sans matière. On en fait une bobine PLA.
+  function reprendreAncien(cle) {
+    var a = lire("aps_bob_" + cle, null);
+    if (!a || !(a.total > 0) || montee(cle)) return;
+    var b = { id: nouvelId(), matiere: "PLA", couleur: "#9aa0a6", nom: "", total: +a.total, reste: +a.reste || 0 };
+    ranger(b); garder("aps_montee_" + cle, { id: b.id, fichier: a.fichier || "", mm: +a.mm || 0 });
+    try { localStorage.removeItem("aps_bob_" + cle); } catch (e) {}
+  }
 
   // Couleur d'une puce Creality : un caractère de remplissage puis RRGGBB (« #0ffffff ») : on garde les 6 derniers
   function couleur(c) {
-    if (typeof c !== "string") return "#888";
+    if (typeof c !== "string") return "#888888";
     var h = c.replace(/^#/, "").trim();
     if (/^[0-9a-f]{7,8}$/i.test(h)) h = h.slice(-6);
-    return /^[0-9a-f]{6}$/i.test(h) ? "#" + h : "#888";
+    return /^[0-9a-f]{6}$/i.test(h) ? "#" + h : "#888888";
   }
 
   // L'imprimante envoie la longueur utilisée par l'impression en cours : on retire la différence depuis la
   // dernière lecture (une nouvelle impression repart de zéro).
   function suivre(cle, etat) {
-    var b = lire(cle);
+    reprendreAncien(cle);
+    var m = montee(cle), b = m && trouver(m.id);
     if (!b || etat.utilise_mm == null || isNaN(etat.utilise_mm)) return;
     var mm = +etat.utilise_mm, fichier = etat.fichier || "";
-    if (b.fichier !== fichier || mm < (b.mm || 0)) { b.fichier = fichier; b.mm = 0; }
-    var delta = mm - (b.mm || 0);
+    if (m.fichier !== fichier || mm < (m.mm || 0)) { m.fichier = fichier; m.mm = 0; }
+    var delta = mm - (m.mm || 0);
     if (delta > 0) {
-      b.reste = Math.max(0, b.reste - delta * G_PAR_MM);
-      b.mm = mm;
-      garder(cle, b);
+      b.reste = Math.max(0, b.reste - delta * gParMm(b)); ranger(b);
+      m.mm = mm; garder("aps_montee_" + cle, m);
     }
   }
 
+  /* ---------- petits outils d'affichage ---------- */
+  function el(type, cls, texte) { var e = document.createElement(type); if (cls) e.className = cls; if (texte != null) e.textContent = texte; return e; }
+  function bouton(texte, fait, cls) { var b = el("button", cls, texte); b.type = "button"; b.onclick = function (ev) { ev.stopPropagation(); fait(b); }; return b; }
+  function nombre(v) { var n = parseFloat(String(v).replace(/\s/g, "").replace(",", ".")); return isFinite(n) ? n : NaN; }
+  function ecrire(n, chiffres) { return n.toLocaleString(fr ? "fr-FR" : "en-US", { maximumFractionDigits: chiffres, useGrouping: false }); }
+  function poids(g) { return ecrire(g, 0) + " g (" + ecrire(g / 1000, 2) + " kg)"; }
+  function nomBobine(b) { return b.matiere + (b.nom ? " " + b.nom : "") + " · " + ecrire(b.reste, 0) + " g"; }
   function barre(pct, coul) {
-    var p = document.createElement("div"); p.className = "aps-fil-barre";
-    var r = document.createElement("div"); r.style.width = Math.max(0, Math.min(100, pct)) + "%";
+    var p = el("div", "aps-fil-barre"), r = el("div"); r.style.width = Math.max(0, Math.min(100, pct)) + "%";
     r.style.background = pct <= 10 ? "#c0392b" : (coul || "#2f8f46"); p.appendChild(r);
     return p;
   }
+  function pastille(c) { var p = el("span", "aps-fil-pastille"); p.style.background = c; return p; }
 
   function style() {
     if (document.getElementById("aps-fil-style")) return;
@@ -60,80 +114,204 @@
     s.textContent =
       ".aps-fil { margin-top: 10px; font-size: 13px; color: #ddd; }" +
       ".aps-fil-t { font-weight: 600; margin-bottom: 4px; }" +
-      ".aps-fil-ligne { display: flex; align-items: center; gap: 8px; margin: 3px 0; flex-wrap: wrap; }" +
+      ".aps-fil-ligne { display: flex; align-items: center; gap: 8px; margin: 4px 0; flex-wrap: wrap; }" +
       ".aps-fil-cases { display: flex; gap: 6px; flex-wrap: wrap; }" +
       ".aps-fil-case { display: flex; align-items: center; gap: 6px; background: #2f2f2f; border-radius: 6px; padding: 4px 8px; min-width: 0; }" +
-      ".aps-fil-pastille { width: 14px; height: 14px; border-radius: 50%; border: 1px solid #666; flex: 0 0 auto; }" +
-      ".aps-fil-barre { height: 6px; width: 120px; max-width: 100%; background: #444; border-radius: 3px; overflow: hidden; }" +
+      ".aps-fil-pastille { width: 14px; height: 14px; border-radius: 50%; border: 1px solid #999; flex: 0 0 auto; }" +
+      ".aps-fil-barre { height: 6px; width: 120px; max-width: 100%; background: #555; border-radius: 3px; overflow: hidden; }" +
       ".aps-fil-barre div { height: 100%; }" +
-      ".aps-fil button { background: #3a3a3a; color: #fff; border: 0; border-radius: 6px; padding: 4px 10px; cursor: pointer; font-size: 12px; }" +
-      ".aps-fil-aide { font-size: 11px; color: #999; }";
+      ".aps-fil button, .aps-fen button { background: #3a3a3a; color: #fff; border: 0; border-radius: 6px; padding: 5px 11px; cursor: pointer; font-size: 13px; font-family: inherit; }" +
+      ".aps-fil button:disabled, .aps-fen button:disabled { opacity: .5; cursor: default; }" +
+      ".aps-fil select, .aps-fen select, .aps-fen input { background: #1e1e1e; color: #fff; border: 1px solid #666; border-radius: 6px; padding: 5px 8px; font-size: 13px; font-family: inherit; max-width: 100%; box-sizing: border-box; }" +
+      ".aps-fil-aide { font-size: 12px; color: #bbb; }" +
+      ".aps-voile { position: fixed; inset: 0; background: rgba(0,0,0,.6); display: flex; align-items: center; justify-content: center; z-index: 1000; padding: 12px; box-sizing: border-box; }" +
+      ".aps-fen { background: #2a2a2a; color: #eee; border: 1px solid #555; border-radius: 10px; padding: 16px 18px; width: 440px; max-width: 100%; max-height: 100%; overflow: auto; box-sizing: border-box; font-size: 14px; }" +
+      ".aps-fen h3 { margin: 0 0 10px; font-size: 16px; }" +
+      ".aps-fen label { display: block; margin: 12px 0 4px; font-weight: 600; }" +
+      ".aps-fen .aps-fil-aide { margin-top: 4px; line-height: 1.4; }" +
+      ".aps-fen .egal { font-weight: 600; }" +
+      ".aps-fen .bas { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }" +
+      ".aps-fen button.fort { background: #c2410c; }" +
+      ".aps-fen input[type=color] { width: 44px; height: 30px; padding: 2px; }" +
+      ".aps-rond { width: 26px; height: 26px; border-radius: 50% !important; border: 2px solid #777 !important; padding: 0 !important; }" +
+      ".aps-rond.pris { border-color: #fff !important; box-shadow: 0 0 0 2px #c2410c; }";
     document.head.appendChild(s);
   }
 
-  // Bloc « Filament » d'une imprimante. etat : { cfs: [...boîtiers], utilise_mm, fichier }
+  // Fenêtre dans la page (pas de fenêtre du navigateur) ; renvoie le cadre et la fonction qui ferme
+  function fenetre(titre, avantFermer) {
+    style();
+    var v = el("div", "aps-voile"), f = el("div", "aps-fen"); f.appendChild(el("h3", "", titre)); v.appendChild(f);
+    function fermer() { if (avantFermer && avantFermer() === false) return; v.remove(); }
+    v.onclick = function (ev) { ev.stopPropagation(); };
+    f.onkeydown = function (ev) { ev.stopPropagation(); if (ev.key === "Escape") fermer(); };
+    document.body.appendChild(v);
+    return { f: f, fermer: fermer };
+  }
+
+  // Champ de poids : nombre + unité, avec la conversion écrite à côté (« = 1000 g = 1 kg »)
+  function champPoids(g, change) {
+    var z = el("div"), l = el("div", "aps-fil-ligne"), n = el("input"), u = el("select"), eg = el("span", "egal");
+    n.type = "text"; n.inputMode = "decimal"; n.style.width = "90px";
+    Object.keys(UNITES).forEach(function (k) { var o = el("option", "", k); o.value = k; u.appendChild(o); });
+    var unite = lire("aps_unite", "g"); if (!UNITES[unite]) unite = "g"; u.value = unite;
+    function mettre(v) { n.value = ecrire(v / UNITES[u.value], u.value === "g" ? 0 : 3); maj(); }
+    function valeur() { return nombre(n.value) * UNITES[u.value]; }
+    function maj() { var v = valeur(); eg.textContent = v > 0 ? "= " + ecrire(v, 0) + " g = " + ecrire(v / 1000, 3) + " kg" : ""; if (change) change(v); }
+    var garde = g;
+    n.oninput = function () { maj(); garde = valeur(); };
+    u.onchange = function () { garder("aps_unite", u.value); if (garde > 0) mettre(garde); else maj(); }; // l'unité change, pas le poids
+    l.appendChild(n); l.appendChild(u); l.appendChild(eg); z.appendChild(l); mettre(g);
+    return { z: z, valeur: valeur, mettre: function (v) { garde = v; mettre(v); }, champ: n };
+  }
+
+  /* ---------- créer ou modifier une bobine ---------- */
+  function editer(b, fini) {
+    var neuve = !b;
+    b = b || { id: nouvelId(), matiere: "PLA", couleur: "#1d1d1d", nom: "", total: 1000, reste: 1000 };
+    var w = fenetre(neuve ? T.nouvelle.replace("+ ", "") : T.modifier), f = w.f, coul = couleur(b.couleur), suit = neuve;
+    f.appendChild(el("label", "", T.matiere));
+    var m = el("select"); Object.keys(MATIERES).forEach(function (k) { var o = el("option", "", k); o.value = k; m.appendChild(o); }); m.value = b.matiere; f.appendChild(m);
+    f.appendChild(el("label", "", T.couleur));
+    var lc = el("div", "aps-fil-ligne"), pal = el("input"); pal.type = "color"; pal.value = coul;
+    var ronds = ["#1d1d1d", "#ffffff", "#8a8f98", "#d62828", "#f77f00", "#fcd116", "#2a9d3a", "#1f6feb", "#7b2cbf", "#f28ab2", "#7a4a23"].map(function (c) {
+      var r = bouton("", function () { coul = c; pal.value = c; marquer(); }, "aps-rond"); r.style.background = c; r.dataset.c = c; lc.appendChild(r); return r;
+    });
+    function marquer() { ronds.forEach(function (r) { r.classList.toggle("pris", r.dataset.c === coul); }); }
+    pal.oninput = function () { coul = pal.value; marquer(); }; lc.appendChild(pal); f.appendChild(lc); marquer();
+    f.appendChild(el("label", "", T.nom));
+    var nom = el("input"); nom.type = "text"; nom.maxLength = 40; nom.placeholder = T.nomEx; nom.value = b.nom || ""; nom.style.width = "100%"; f.appendChild(nom);
+    f.appendChild(el("label", "", T.poidsNeuf));
+    var rapides = el("div", "aps-fil-ligne"), reste = null;
+    var total = champPoids(b.total, function (v) { if (suit && reste && v > 0) reste.mettre(v); controler(); });
+    [250, 500, 750, 1000, 2000, 3000, 5000, 10000].forEach(function (g) {
+      rapides.appendChild(bouton(g < 1000 ? g + " g" : g / 1000 + " kg", function () { total.mettre(g); }));
+    });
+    f.appendChild(rapides); f.appendChild(total.z); f.appendChild(el("div", "aps-fil-aide", T.aidePoids));
+    f.appendChild(el("label", "", T.reste));
+    reste = champPoids(b.reste, function () { controler(); });
+    reste.champ.addEventListener("input", function () { suit = false; });
+    f.appendChild(reste.z); f.appendChild(el("div", "aps-fil-aide", T.aideReste));
+    var bas = el("div", "bas"), ok = bouton(T.enregistrer, function () {
+      var t = total.valeur(), r = reste.valeur(); if (!(t > 0) || !(r >= 0)) return;
+      ranger({ id: b.id, matiere: m.value, couleur: coul, nom: nom.value.trim(), total: Math.max(t, r), reste: r });
+      w.fermer(); fini(b.id);
+    }, "fort");
+    function controler() { if (ok && reste) ok.disabled = !(total.valeur() > 0) || !(reste.valeur() >= 0); }
+    bas.appendChild(ok); bas.appendChild(bouton(T.annuler, w.fermer));
+    if (!neuve) { var sur = false; bas.appendChild(bouton(T.supprimer, function (x) {
+      if (!sur) { sur = true; x.textContent = T.surSupprimer; return; }
+      garder("aps_bobines", bobines().filter(function (y) { return y.id !== b.id; })); w.fermer(); fini(null);
+    })); }
+    f.appendChild(bas); controler();
+  }
+
+  /* ---------- sortir / faire entrer le filament ----------
+     cmd : { gcode: function (texte) -> Promise<bool>, buse: function () -> °C ou null, occupe: function () -> bool,
+             klipper: bool (mode d'extrusion remis comme avant, avec SAVE/RESTORE_GCODE_STATE) } */
+  function bouger(sortir, cmd, bob) {
+    var enCours = false, stop = false;
+    var w = fenetre(sortir ? T.sortir : T.entrer, function () { if (enCours) { stop = true; return false; } }), f = w.f;
+    f.appendChild(el("div", "aps-fil-aide", sortir ? T.aideSortir : T.aideEntrer));
+    f.appendChild(el("label", "", T.temp));
+    var lt = el("div", "aps-fil-ligne"), temp = el("input"); temp.type = "number"; temp.min = 180; temp.max = 300; temp.style.width = "80px";
+    temp.value = (MATIERES[bob && bob.matiere] || MATIERES.PLA)[0]; lt.appendChild(temp); lt.appendChild(el("span", "", "°C"));
+    ["PLA", "PETG", "ABS", "TPU"].forEach(function (k) { lt.appendChild(bouton(k, function () { temp.value = MATIERES[k][0]; })); });
+    f.appendChild(lt); f.appendChild(el("div", "aps-fil-aide", T.aideTemp));
+    f.appendChild(el("label", "", T.longueur));
+    var lg = el("select"); LONGUEURS.forEach(function (x) { var o = el("option", "", x[0] + " mm (" + (x[1] <= 100 ? T.direct : T.bowden) + ")"); o.value = x[1]; lg.appendChild(o); });
+    lg.value = 100; f.appendChild(lg);
+    var dit = el("p", "egal", ""); f.appendChild(dit);
+    var bas = el("div", "bas"), go = bouton(T.demarrer, function () { if (enCours) { stop = true; go.disabled = true; } else demarrer(); }, "fort"), fe = bouton(T.fermer, w.fermer);
+    bas.appendChild(go); bas.appendChild(fe); f.appendChild(bas);
+    function attendre(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+    async function demarrer() {
+      var t = Math.round(nombre(temp.value));
+      if (!(t >= 180 && t <= 300)) { temp.focus(); return; }
+      if (cmd.occupe()) { dit.textContent = T.occupe; return; }
+      enCours = true; stop = false; go.textContent = T.stop; fe.disabled = temp.disabled = lg.disabled = true;
+      var fin = T.fini;
+      try {
+        if (!await cmd.gcode("M104 S" + t)) throw T.echec;
+        var debut = Date.now();
+        while (!stop) {
+          var b = cmd.buse(); dit.textContent = T.chauffe + " : " + (b == null ? "…" : Math.round(b)) + " / " + t + " °C";
+          if (b != null && b >= t - 3) break;
+          if (Date.now() - debut > 300000) throw T.tropLong;
+          await attendre(500);
+        }
+        // Pour sortir : 10 mm en avant d'abord, sinon le bout reste collé et s'arrache
+        var pas = sortir ? [10] : [], reste = +lg.value; while (reste > 0) { pas.push((sortir ? -1 : 1) * Math.min(MORCEAU, reste)); reste -= MORCEAU; }
+        for (var k = 0; k < pas.length && !stop; k++) {
+          if (cmd.occupe()) throw T.occupe;
+          dit.textContent = (sortir ? T.recule : T.bouge) + " : " + (k + 1) + " / " + pas.length;
+          var mm = pas[k], vite = mm > 0 ? 180 : 600; // mm/min
+          var g = "M83\nG1 E" + mm + " F" + vite;
+          if (!await cmd.gcode(cmd.klipper ? "SAVE_GCODE_STATE NAME=APSLICER\n" + g + "\nRESTORE_GCODE_STATE NAME=APSLICER" : g + "\nM82")) throw T.echec;
+          await attendre(Math.abs(mm) / vite * 60000 + 200);
+        }
+        if (stop) fin = T.arrete;
+      } catch (e) { fin = typeof e === "string" ? e : T.echec; }
+      if (!cmd.occupe()) cmd.gcode("M104 S0"); // toujours couper le chauffage, même après une erreur
+      enCours = false; dit.textContent = fin; go.textContent = T.demarrer; go.disabled = fe.disabled = temp.disabled = lg.disabled = false;
+    }
+  }
+
+  /* ---------- le bloc « Filament » d'une imprimante ----------
+     etat : { cfs: [...boîtiers], utilise_mm, fichier, cmd: commandes de l'imprimante ou rien } */
   function bloc(cle, etat, redessiner) {
     style();
     etat = etat || {};
     suivre(cle, etat);
-    var z = document.createElement("div"); z.className = "aps-fil";
-    var t = document.createElement("div"); t.className = "aps-fil-t"; t.textContent = T.titre; z.appendChild(t);
+    var z = el("div", "aps-fil"); z.appendChild(el("div", "aps-fil-t", T.titre));
 
     // Bobines lues par l'imprimante (CFS)
-    var boites = Array.isArray(etat.cfs) ? etat.cfs : [];
-    boites.forEach(function (bx) {
+    (Array.isArray(etat.cfs) ? etat.cfs : []).forEach(function (bx) {
       var mats = Array.isArray(bx.materials) ? bx.materials : [];
       if (!mats.length) return;
-      var l = document.createElement("div"); l.className = "aps-fil-ligne";
-      var n = document.createElement("span"); n.textContent = +bx.type === 1 ? T.externe : T.boite + " " + bx.id; l.appendChild(n);
-      var cases = document.createElement("div"); cases.className = "aps-fil-cases";
+      var l = el("div", "aps-fil-ligne"); l.appendChild(el("span", "", +bx.type === 1 ? T.externe : T.boite + " " + bx.id));
+      var cases = el("div", "aps-fil-cases");
       mats.forEach(function (m) {
-        var c = document.createElement("div"); c.className = "aps-fil-case";
-        var p = document.createElement("span"); p.className = "aps-fil-pastille"; p.style.background = couleur(m.color); c.appendChild(p);
-        var nom = document.createElement("span"); nom.textContent = (m.type || m.name || "–"); c.appendChild(nom);
+        var c = el("div", "aps-fil-case"); c.appendChild(pastille(couleur(m.color))); c.appendChild(el("span", "", m.type || m.name || "–"));
         var pct = m.percent != null && !isNaN(+m.percent) && +m.percent >= 0 ? Math.round(+m.percent) : null;
-        if (pct != null) { c.appendChild(barre(pct, couleur(m.color))); var v = document.createElement("span"); v.textContent = pct + " %"; c.appendChild(v); }
-        else { var v2 = document.createElement("span"); v2.textContent = T.inconnu; c.appendChild(v2); }
+        if (pct != null) { c.appendChild(barre(pct, couleur(m.color))); c.appendChild(el("span", "", pct + " %")); }
+        else c.appendChild(el("span", "", T.inconnu));
         cases.appendChild(c);
       });
       l.appendChild(cases); z.appendChild(l);
     });
 
     // Bobine suivie par APslicer
-    var b = lire(cle);
-    var l2 = document.createElement("div"); l2.className = "aps-fil-ligne";
-    var s = document.createElement("span"); s.textContent = T.bobine + " : "; l2.appendChild(s);
-    if (b && b.total > 0) {
-      var pct2 = Math.round(b.reste * 100 / b.total);
+    var m = montee(cle), b = m && trouver(m.id), l2 = el("div", "aps-fil-ligne");
+    function apres(id) { if (id) monter(cle, id, etat); if (redessiner) redessiner(); }
+    l2.appendChild(el("span", "", T.bobine + " :"));
+    if (b) l2.appendChild(pastille(couleur(b.couleur)));
+    var ch = el("select"), o0 = el("option", "", T.choisir); o0.value = ""; ch.appendChild(o0);
+    bobines().forEach(function (x) { var o = el("option", "", nomBobine(x)); o.value = x.id; ch.appendChild(o); });
+    ch.value = b ? b.id : ""; ch.onclick = function (ev) { ev.stopPropagation(); };
+    ch.onfocus = function () { window.APSFilament.ouvert = true; setTimeout(function () { window.APSFilament.ouvert = false; }, 20000); }; ch.onblur = function () { window.APSFilament.ouvert = false; };
+    ch.onchange = function () { window.APSFilament.ouvert = false; monter(cle, ch.value || null, etat); if (redessiner) redessiner(); };
+    l2.appendChild(ch);
+    if (b) {
+      var pct2 = b.total > 0 ? Math.round(b.reste * 100 / b.total) : 0;
       l2.appendChild(barre(pct2));
-      var v3 = document.createElement("span");
-      v3.textContent = pct2 + " % (" + Math.round(b.reste) + " g " + T.sur + " " + Math.round(b.total) + " g)" + (b.reste <= 0 ? " · " + T.vide : "");
-      l2.appendChild(v3);
-    } else {
-      var v4 = document.createElement("span"); v4.textContent = T.nonSuivie; l2.appendChild(v4);
+      l2.appendChild(el("span", "", pct2 + " % · " + poids(b.reste) + " " + T.sur + " " + poids(b.total) + (b.reste <= 0 ? " · " + T.vide : "")));
+      l2.appendChild(bouton(T.modifier, function () { editer(b, function () { if (redessiner) redessiner(); }); }));
     }
-    var bn = document.createElement("button"); bn.textContent = T.neuve;
-    bn.onclick = function (ev) {
-      ev.stopPropagation();
-      var r = prompt(T.poids, b && b.total ? Math.round(b.total) : 1000);
-      var g = parseFloat(String(r || "").replace(",", "."));
-      if (g > 0) { garder(cle, { total: g, reste: g, fichier: etat.fichier || "", mm: +etat.utilise_mm || 0 }); if (redessiner) redessiner(); }
-    };
-    l2.appendChild(bn);
-    if (b && b.total > 0) {
-      var bc = document.createElement("button"); bc.textContent = T.corriger;
-      bc.onclick = function (ev) {
-        ev.stopPropagation();
-        var r = prompt(T.reste, Math.round(b.reste));
-        var g = parseFloat(String(r || "").replace(",", "."));
-        if (g >= 0) { b.reste = Math.min(g, Math.max(g, b.total)); if (g > b.total) b.total = g; garder(cle, b); if (redessiner) redessiner(); }
-      };
-      l2.appendChild(bc);
-    }
+    l2.appendChild(bouton(T.nouvelle, function () { editer(null, apres); }));
     z.appendChild(l2);
-    if (b && b.total > 0) { var a = document.createElement("div"); a.className = "aps-fil-aide"; a.textContent = T.aide; z.appendChild(a); }
+    if (b) z.appendChild(el("div", "aps-fil-aide", T.aide));
+
+    if (etat.cmd) {
+      var l3 = el("div", "aps-fil-ligne"), occ = etat.cmd.occupe();
+      [[T.sortir, true], [T.entrer, false]].forEach(function (x) {
+        var bt = bouton(x[0], function () { bouger(x[1], etat.cmd, b); }); bt.disabled = occ; if (occ) bt.title = T.occupe; l3.appendChild(bt);
+      });
+      if (occ) l3.appendChild(el("span", "aps-fil-aide", T.occupe));
+      z.appendChild(l3);
+    }
     return z;
   }
 
-  window.APSFilament = { bloc: bloc, suivre: suivre };
+  window.APSFilament = { bloc: bloc, suivre: suivre, ouvert: false };
 })();

@@ -4,6 +4,7 @@
 // L'adresse d'une imprimante est rangée dans son profil personnel (« K1 Max - Copie »). Si le profil choisi n'a pas
 // d'adresse, on reprend celle d'un autre profil du MÊME modèle ; s'il n'y en a aucun, la fenêtre de connexion s'ouvre.
 // Le profil choisi n'est pas modifié : l'adresse ne sert que pour cet envoi.
+#include "APslicerCreality.hpp"
 #include "GUI.hpp"
 #include "GUI_App.hpp"
 #include "I18N.hpp"
@@ -23,7 +24,7 @@
 
 namespace Slic3r::GUI {
 
-struct ApsConnexion { std::string nom, adresse; const DynamicPrintConfig* config; };
+struct ApsConnexion { std::string nom, adresse; DynamicPrintConfig config; };
 
 inline std::string aps_adresse(const DynamicPrintConfig& c)
 {
@@ -44,8 +45,10 @@ inline std::vector<ApsConnexion> aps_connexions_du_modele()
         const auto* m = p.config.option<ConfigOptionString>("printer_model");
         const std::string adresse = aps_adresse(p.config);
         if (p.is_default || !p.is_visible || m == nullptr || m->value != modele->value || adresse.empty()) continue;
-        if (vues.insert(adresse).second) liste.push_back({p.label(false), adresse, &p.config});
+        if (vues.insert(adresse).second) liste.push_back({p.label(false), adresse, p.config});
     }
+    for (const ApsProfilSansCompte& p : aps_profils_sans_compte())
+        if (p.modele == modele->value && vues.insert(aps_adresse(p.config)).second) liste.push_back({p.nom, aps_adresse(p.config), p.config});
     return liste;
 }
 
@@ -72,7 +75,7 @@ inline bool aps_choisir_connexion(wxWindow* parent, DynamicPrintConfig& envoi)
     for (const char* cle : {"host_type", "print_host", "print_host_webui", "printhost_apikey", "printhost_cafile", "printhost_port",
                             "printhost_authorization_type", "printhost_user", "printhost_password", "printhost_ssl_ignore_revoke",
                             "flashforge_serial_number", "use_3mf"})
-        if (const ConfigOption* o = liste[choix].config->option(cle); o != nullptr) envoi.set_key_value(cle, o->clone());
+        if (const ConfigOption* o = liste[choix].config.option(cle); o != nullptr) envoi.set_key_value(cle, o->clone());
     return true;
 }
 

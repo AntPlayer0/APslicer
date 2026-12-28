@@ -16,12 +16,19 @@
 #include "slic3r/Utils/CrealityPrint.hpp"
 #include "slic3r/Utils/PrintHost.hpp"
 #include "libslic3r/PresetBundle.hpp"
+#include "libslic3r/Preset.hpp"
+#include "libslic3r/Config.hpp"
 
 #include <boost/algorithm/string.hpp>
 #include <boost/filesystem.hpp>
 #include <boost/property_tree/json_parser.hpp>
 #include <boost/property_tree/ptree.hpp>
 
+#include <boost/log/trivial.hpp>
+#include <boost/nowide/fstream.hpp>
+#include <nlohmann/json.hpp>
+
+#include <exception>
 #include <map>
 #include <set>
 #include <sstream>
@@ -66,6 +73,38 @@ inline std::string apslicer_image_modele(const std::string& modele)
         if (boost::filesystem::exists(image, ec)) { trouve = into_u8(file_url_from_path(image)); break; }
     }
     return cache[modele] = trouve;
+}
+
+// Une personne connectée à un compte (Orca Cloud…) ne voit plus les imprimantes enregistrées avant, SANS compte
+// (dossier user/default) : leur adresse réseau disparaissait. On relit ces adresses, sans rien modifier.
+struct ApsProfilSansCompte { std::string nom, modele; DynamicPrintConfig config; };
+inline std::vector<ApsProfilSansCompte> aps_profils_sans_compte()
+{
+    std::vector<ApsProfilSansCompte> liste;
+    PresetBundle* pb = wxGetApp().preset_bundle;
+    if (pb == nullptr || wxGetApp().app_config == nullptr || wxGetApp().app_config->get("preset_folder").empty()) return liste; // déjà chargés
+    boost::system::error_code ec;
+    const boost::filesystem::path dossier = boost::filesystem::path(data_dir()) / PRESET_USER_DIR / DEFAULT_USER_FOLDER_NAME / PRESET_PRINTER_NAME;
+    for (boost::filesystem::directory_iterator it(dossier, ec), fin; !ec && it != fin; it.increment(ec)) {
+        if (it->path().extension() != ".json") continue;
+        try {
+            boost::nowide::ifstream f(it->path().string());
+            const nlohmann::json    j = nlohmann::json::parse(f);
+            if (j.value("print_host", std::string()).empty()) continue;
+            const Preset* parent = static_cast<const PresetCollection&>(pb->printers).find_preset(j.value("inherits", std::string()), false);
+            if (parent == nullptr) continue;
+            ApsProfilSansCompte p{j.value("name", std::string()), parent->config.opt_string("printer_model"), parent->config};
+            ConfigSubstitutionContext sub(ForwardCompatibilitySubstitutionRule::EnableSilent);
+            for (const char* cle : {"host_type", "print_host", "print_host_webui", "printhost_apikey", "printhost_port", "printhost_authorization_type",
+                                    "printhost_user", "printhost_password", "printhost_cafile", "printhost_ssl_ignore_revoke",
+                                    "flashforge_serial_number", "use_3mf"})
+                if (j.contains(cle) && j[cle].is_string()) p.config.set_deserialize_nothrow(cle, j[cle].get<std::string>(), sub);
+            liste.push_back(std::move(p));
+        } catch (const std::exception& e) {
+            BOOST_LOG_TRIVIAL(warning) << "APslicer : profil sans compte illisible : " << e.what();
+        }
+    }
+    return liste;
 }
 
 // Vrai quand l'onglet montre le mur « Mes imprimantes » (au moins 2 imprimantes connectées).
@@ -128,6 +167,7 @@ inline wxString apslicer_url_appareil(const DynamicPrintConfig& cfg, const wxStr
             ajouter(pp.name, pp.config, false, pr && pr->config.has("printer_model") ? pr->config.opt_string("printer_model") : std::string(), pr ? pr->name : std::string());
         }
     }
+    for (const ApsProfilSansCompte& p : aps_profils_sans_compte()) ajouter(p.nom, p.config, false, p.modele);
     // un modèle déjà présent avec son adresse réseau n'a pas besoin de sa case « hors ligne »
     {
         std::set<std::string> en_reseau;
@@ -137,6 +177,9 @@ inline wxString apslicer_url_appareil(const DynamicPrintConfig& cfg, const wxStr
     // Une seule imprimante (ou aucune joignable) : l'onglet Appareil d'origine. À partir de 2 : « Mes imprimantes ».
     if (liste.size() < 2 || std::all_of(liste.begin(), liste.end(), [](const Imprimante& i) { return i.type == "local"; })) {
         apslicer_signaler_mur(false);
+        // le profil choisi n'a pas d'adresse, mais ce modèle est connecté dans un autre profil
+        if (url.empty() && liste.size() == 1 && cfg.has("printer_model") && liste.front().modele == cfg.opt_string("printer_model"))
+            return from_u8(liste.front().url);
         return apslicer_url_une_imprimante(cfg, url);
     }
     apslicer_signaler_mur(true);

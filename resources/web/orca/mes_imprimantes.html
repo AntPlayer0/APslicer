@@ -333,6 +333,19 @@ function envoyerCreality(i, params) {
   return Promise.resolve(false);
 }
 
+// Ordres pour « Sortir / faire entrer le filament » (filament.js)
+function commandes(i) {
+  var e = i.etat;
+  if (e.code === "horsligne" || e.code === "inconnu") return null;
+  if ((e.cfs || []).some(function (b) { return +b.type !== 1 && (b.materials || []).length; })) return null; // le boîtier CFS gère son filament lui-même
+  var c = { klipper: true, buse: function () { return i.etat.code === "horsligne" ? null : i.etat.buse; }, occupe: function () { return i.etat.code === "impression" || i.etat.code === "pause"; } };
+  if (i.type === "creality") c.gcode = function (g) { return envoyerCreality(i, { gcodeCmd: g }); };
+  else if (i.api && i.api.t === "moonraker") c.gcode = function (g) { return requete("POST", i.api.b + "/printer/gcode/script?script=" + encodeURIComponent(g)).then(function (r) { return r.statut === 200; }); };
+  else if (i.api) { c.klipper = false; c.gcode = function (g) { return requete("POST", i.api.b + "/api/printer/command", { commands: g.split("\n") }, i.cle ? { "X-Api-Key": i.cle } : {}).then(function (r) { return r.statut === 204 || r.statut === 200; }); }; }
+  else return null;
+  return c;
+}
+
 function actualiser() {
   visibles().forEach(function (i) {
     if (i.type === "local") { i.etat = { code: "horsligne" }; return; }   // pas d'adresse réseau : case hors ligne
@@ -391,7 +404,7 @@ function remplirFiche(i, zone) {
   zone.appendChild(a);
   var e = i.etat, st = document.createElement("span"); st.className = "etat e-" + e.code; st.textContent = T[e.code] || T.inconnu; zone.appendChild(st);
   var t = document.createElement("div"); t.className = "temps"; t.textContent = T.buse + " " + deg(e.buse, e.buseC) + "   " + T.plateau + " " + deg(e.plateau, e.plateauC); zone.appendChild(t);
-  if (window.APSFilament) zone.appendChild(APSFilament.bloc(hote(i).split(":")[0], { cfs: e.cfs, utilise_mm: e.utilise_mm, fichier: e.fichier }, dessiner)); // filament restant
+  if (window.APSFilament) zone.appendChild(APSFilament.bloc(hote(i).split(":")[0], { cfs: e.cfs, utilise_mm: e.utilise_mm, fichier: e.fichier, cmd: commandes(i) }, dessiner)); // filament restant
   if (e.prog != null && (e.code === "impression" || e.code === "pause" || e.code === "fini")) {
     var p = document.createElement("div"); p.className = "prog"; var pi = document.createElement("div"); pi.style.width = Math.round(e.prog * 100) + "%";
     if (e.code === "fini") pi.style.background = "#2f8f46";
@@ -447,7 +460,7 @@ var deja3d = false, simple = false;
 function dessiner() {
   simple = visibles().length <= 1 && liste.length <= 1;
   if (simple) return;
-  if (vue.style.display === "block") return;
+  if (vue.style.display === "block" || (window.APSFilament && APSFilament.ouvert)) return;
   if (mode === "mur") { dessinerMur(); majFicheMur(); }
   else if (mode === "surv") dessinerSurveillance();
   else { var cle = visibles().map(function (i) { return i.base; }).join("|"); if (!deja3d || cle !== dessiner.cle) { dessiner.cle = cle; construireAtelier(); deja3d = true; } else majAtelier(); }

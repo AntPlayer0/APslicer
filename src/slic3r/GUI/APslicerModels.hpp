@@ -256,7 +256,7 @@ private:
         static const std::vector<std::pair<wxString, wxString>> s{
             {"Printables", "https://www.printables.com/model"},
             {"Thingiverse", "https://www.thingiverse.com/"},
-            {"Cults3D", "https://cults3d.com/fr/mod%C3%A8les-3d/gratuit"},
+            {"Cults3D", wxGetApp().current_language_code_safe().StartsWith("fr") ? "https://cults3d.com/fr" : "https://cults3d.com/en"} /* la page « gratuit » n'existe plus (404) */,
             {"Creality Cloud", "https://www.crealitycloud.com/"},
         };
         return s;

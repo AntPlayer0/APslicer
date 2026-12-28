@@ -168,8 +168,19 @@
   if (ip) voirCamera();
 
   // ---- filament restant (bobines du boîtier CFS lues par l'imprimante, ou bobine suivie par APslicer) ----
-  var fil = { cfs: null, utilise_mm: null, fichier: "" }, ws = null;
+  var fil = { cfs: null, utilise_mm: null, fichier: "", cmd: null }, ws = null, buse = null, etatImp = null;
+  // Ordres envoyés comme le fait Creality Print (« gcodeCmd », port 9999) ; l'imprimante ne confirme pas
+  var commandes = {
+    klipper: true,
+    gcode: function (g) {
+      if (!ws || ws.readyState !== 1) return Promise.resolve(false);
+      try { ws.send(JSON.stringify({ method: "set", params: { gcodeCmd: g } })); return Promise.resolve(true); } catch (e) { return Promise.resolve(false); }
+    },
+    buse: function () { return ws && ws.readyState === 1 ? buse : null; },
+    occupe: function () { return etatImp === 1 || etatImp === 5; } // 1 impression, 5 pause
+  };
   function dessinerFilament() {
+    if (window.APSFilament && APSFilament.ouvert) return; // liste des bobines dépliée : ne pas la refermer
     var z = document.getElementById("filament");
     z.innerHTML = "";
     if (window.APSFilament && ip) z.appendChild(APSFilament.bloc(ip, fil, dessinerFilament));
@@ -181,13 +192,19 @@
     ws.onmessage = function (m) {
       var d; try { d = JSON.parse(m.data); } catch (e) { return; }
       var change = false;
+      if (d.nozzleTemp != null) buse = +d.nozzleTemp;
+      if (d.state != null && +d.state !== etatImp) { etatImp = +d.state; change = true; }
       if (d.boxsInfo && Array.isArray(d.boxsInfo.materialBoxs)) { fil.cfs = d.boxsInfo.materialBoxs; change = true; }
       if (d.printFileName != null) fil.fichier = String(d.printFileName).split("/").pop();
       if (d.usedMaterialLength != null && +d.usedMaterialLength !== fil.utilise_mm) { fil.utilise_mm = +d.usedMaterialLength; change = true; }
+      // boutons « Sortir / faire entrer » : seulement quand l'imprimante parle, et sans boîtier CFS (il gère son filament lui-même)
+      var boitier = (fil.cfs || []).some(function (b) { return +b.type !== 1 && (b.materials || []).length; });
+      var cmd = etatImp != null && !boitier ? commandes : null;
+      if (cmd !== fil.cmd) { fil.cmd = cmd; change = true; }
       suivreImpression(d); // vidéo accélérée
       if (change) dessinerFilament();
     };
-    ws.onclose = function () { ws = null; };
+    ws.onclose = function () { ws = null; etatImp = null; buse = null; fil.cmd = null; dessinerFilament(); };
     ws.onerror = function () {};
   }
   // ---- vidéo accélérée : une image par couche pendant l'impression, gardée sur cet ordinateur ----
