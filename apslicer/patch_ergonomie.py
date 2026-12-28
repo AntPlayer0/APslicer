@@ -1397,7 +1397,7 @@ def appliquer_reglages_sous_barre(patch):
 
 
 def appliquer_demarrage_adaptatif(patch):
-    # Écran de démarrage : sa taille suit l'écran (moitié de la largeur, en 16:9, sans dépasser 70 % de la hauteur),
+    # Écran de démarrage : sa taille suit l'écran (un tiers de la largeur, en 16:9, sans dépasser 70 % de la hauteur),
     # le logo et les textes suivent cette taille, et le bloc de gauche est centré.
     patch('src/slic3r/GUI/GUI_App.cpp', [
         (re.compile(r'\A(?![\s\S]*static wxSize aps_taille_demarrage)([\s\S]*?)(    SplashScreen\(wxPoint pos = wxDefaultPosition\)\n)'),
@@ -1407,7 +1407,7 @@ def appliquer_demarrage_adaptatif(patch):
          r'        int idx = pos == wxDefaultPosition ? wxNOT_FOUND : wxDisplay::GetFromPoint(pos);\n'
          r'        if (idx == wxNOT_FOUND) idx = 0;\n'
          r'        const wxRect zone = wxDisplay(unsigned(idx)).GetClientArea();\n'
-         r'        int w = std::clamp(zone.GetWidth() / 2, std::min(640, zone.GetWidth()), 1600);\n'
+         r'        int w = std::clamp(zone.GetWidth() / 3, std::min(FromDIP(800, nullptr), zone.GetWidth() * 55 / 100), 1400);\n'
          r'        int h = w * 9 / 16;\n'
          r'        if (h > zone.GetHeight() * 7 / 10) { h = zone.GetHeight() * 7 / 10; w = h * 16 / 9; }\n'
          r'        return wxSize(std::max(w, 320), std::max(h, 180));\n'

@@ -494,7 +494,7 @@ public:
         int idx = pos == wxDefaultPosition ? wxNOT_FOUND : wxDisplay::GetFromPoint(pos);
         if (idx == wxNOT_FOUND) idx = 0;
         const wxRect zone = wxDisplay(unsigned(idx)).GetClientArea();
-        int w = std::clamp(zone.GetWidth() / 2, std::min(640, zone.GetWidth()), 1600);
+        int w = std::clamp(zone.GetWidth() / 3, std::min(FromDIP(560, nullptr), zone.GetWidth() * 45 / 100), 1400);
         int h = w * 9 / 16;
         if (h > zone.GetHeight() * 7 / 10) { h = zone.GetHeight() * 7 / 10; w = h * 16 / 9; }
         return wxSize(std::max(w, 320), std::max(h, 180));
@@ -519,10 +519,10 @@ public:
         scale_font(m_font_titre, 2.2f);
         scale_font(m_font_version, 1.15f);
         // APslicer : textes et logo à l échelle de l écran de démarrage
-        m_echelle = std::clamp(double(m_window->GetClientSize().GetHeight()) / m_window->FromDIP(540), 0.6, 2.5);
+        m_echelle = std::clamp(double(m_window->GetClientSize().GetHeight()) / m_window->FromDIP(540), 0.45, 2.5);
         if (std::abs(m_echelle - 1.0) > 0.05)
             for (wxFont* f : {&m_font_titre, &m_font_version, &m_font_action, &m_font_infos})
-                scale_font(*f, float(m_echelle));
+                scale_font(*f, float(std::max(m_echelle, 0.85))); // jamais trop petit pour être lu
 
         const wxSize sz      = m_window->GetClientSize();
         const int    gauche  = int(sz.GetWidth() * 0.40);
@@ -594,22 +594,35 @@ public:
         dc.DrawText(m_text_version, centre(dc.GetTextExtent(m_text_version).GetWidth()), y);
         y += dc.GetTextExtent(m_text_version).GetHeight() + E(14);
 
-        dc.SetTextForeground(::aptheme::accent());
+        dc.SetTextForeground(::aptheme::accent_texte(true)); // éclaircie s'il le faut : le fond est toujours sombre
         dc.SetFont(m_font_action);
+        const int y_action = y;
         for (const wxString& l : couper(dc, m_text_action, gauche - 2 * marge)) {
             dc.DrawText(l, centre(dc.GetTextExtent(l).GetWidth()), y);
             y += dc.GetTextExtent("Ag").GetHeight();
         }
-        y += E(26);
+        // place de deux lignes toujours gardée : le bas ne saute pas quand l étape affichée change
+        if (y - y_action < 2 * dc.GetTextExtent("Ag").GetHeight()) y = y_action + 2 * dc.GetTextExtent("Ag").GetHeight();
+        y += E(14);
 
         dc.SetTextForeground(wxColour("#C9CBD0"));
         dc.SetFont(m_font_infos);
         const int largeur = gauche - 2 * marge;
         const int ligne_h = dc.GetTextExtent("Ag").GetHeight();
+        // APslicer : sur un petit écran de démarrage, on garde les dernières phrases (tout est aussi dans « À propos »)
+        std::vector<wxArrayString> paras;
         for (const wxString& para : { _L("Free and open-source slicer for every FDM 3D printer: more than 2,500 printers and their filaments, ready to use."),
                                       format_wxstr(_L("Based on %1%, itself based on Bambu Studio, PrusaSlicer and Slic3r by Alessandro Ranellucci and the RepRap community."), "OrcaSlicer"),
-                                      _L("Made by AntPlayer. Licensed under the GNU AGPLv3.") }) {
-            for (const wxString& l : couper(dc, para, largeur)) { dc.DrawText(l, centre(dc.GetTextExtent(l).GetWidth()), y); y += ligne_h; }
+                                      _L("Made by AntPlayer. Licensed under the GNU AGPLv3.") })
+            paras.push_back(couper(dc, para, largeur));
+        auto hauteur = [&]() {
+            int h = 0;
+            for (const wxArrayString& p : paras) h += int(p.size()) * ligne_h + E(10);
+            return h;
+        };
+        while (paras.size() > 1 && y + hauteur() > c_sz.GetHeight() - E(12)) paras.erase(paras.begin());
+        for (const wxArrayString& p : paras) {
+            for (const wxString& l : p) { dc.DrawText(l, centre(dc.GetTextExtent(l).GetWidth()), y); y += ligne_h; }
             y += E(10);
         }
 

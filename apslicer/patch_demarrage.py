@@ -15,9 +15,21 @@ CLASSE = r'''class SplashScreen : public wxSplashScreen
 {
     // APslicer : écran de démarrage (logo et infos à gauche, image à droite, barre de progression en bas)
 public:
+    // APslicer : taille de l écran de démarrage selon l écran où il s ouvre
+    static wxSize aps_taille_demarrage(const wxPoint& pos)
+    {
+        int idx = pos == wxDefaultPosition ? wxNOT_FOUND : wxDisplay::GetFromPoint(pos);
+        if (idx == wxNOT_FOUND) idx = 0;
+        const wxRect zone = wxDisplay(unsigned(idx)).GetClientArea();
+        int w = std::clamp(zone.GetWidth() / 3, std::min(FromDIP(560, nullptr), zone.GetWidth() * 45 / 100), 1400);
+        int h = w * 9 / 16;
+        if (h > zone.GetHeight() * 7 / 10) { h = zone.GetHeight() * 7 / 10; w = h * 16 / 9; }
+        return wxSize(std::max(w, 320), std::max(h, 180));
+    }
+
     SplashScreen(wxPoint pos = wxDefaultPosition)
         // No wxSPLASH_TIMEOUT: the splash is closed explicitly once MainFrame is shown.
-        : wxSplashScreen(wxBitmap(FromDIP(wxSize(960, 540), nullptr)), wxSPLASH_CENTRE_ON_SCREEN, 0, nullptr, wxID_ANY, wxDefaultPosition, wxDefaultSize,
+        : wxSplashScreen(wxBitmap(aps_taille_demarrage(pos)), wxSPLASH_CENTRE_ON_SCREEN, 0, nullptr, wxID_ANY, wxDefaultPosition, wxDefaultSize,
 #ifdef __APPLE__
             wxBORDER_NONE | wxFRAME_NO_TASKBAR | wxSTAY_ON_TOP
 #else
@@ -33,11 +45,16 @@ public:
 
         scale_font(m_font_titre, 2.2f);
         scale_font(m_font_version, 1.15f);
+        // APslicer : textes et logo à l échelle de l écran de démarrage
+        m_echelle = std::clamp(double(m_window->GetClientSize().GetHeight()) / m_window->FromDIP(540), 0.45, 2.5);
+        if (std::abs(m_echelle - 1.0) > 0.05)
+            for (wxFont* f : {&m_font_titre, &m_font_version, &m_font_action, &m_font_infos})
+                scale_font(*f, float(std::max(m_echelle, 0.85))); // jamais trop petit pour être lu
 
         const wxSize sz      = m_window->GetClientSize();
         const int    gauche  = int(sz.GetWidth() * 0.40);
         BitmapCache  bmp_cache;
-        const int    logo    = m_window->FromDIP(96);
+        const int    logo    = int(m_window->FromDIP(96) * m_echelle); // APslicer : suit la taille
         if (wxBitmap* b = bmp_cache.load_svg("splash_logo", logo, logo)) m_logo_bmp = *b;
 
         // image de droite : remplit toute la zone (recadrée au centre), sans déformer
@@ -75,7 +92,8 @@ public:
         wxPaintDC    dc(m_window);
         const wxSize c_sz   = m_window->GetClientSize();
         const int    gauche = int(c_sz.GetWidth() * 0.40);
-        const int    marge  = m_window->FromDIP(28);
+        auto E = [this](int v) { return int(m_window->FromDIP(v) * m_echelle + 0.5); }; // APslicer : à l échelle
+        const int    marge  = E(28);
 
         dc.SetBackground(wxBrush(wxColour("#2B2D31")));
         dc.Clear();
@@ -87,44 +105,62 @@ public:
             dc.DrawRectangle(gauche, 0, c_sz.GetWidth() - gauche, c_sz.GetHeight());
         }
 
+        // APslicer : bloc de gauche centré dans sa colonne
+        auto centre = [gauche](int largeur_elt) { return std::max(0, (gauche - largeur_elt) / 2); };
         int y = marge;
         if (m_logo_bmp.IsOk()) {
-            dc.DrawBitmap(m_logo_bmp, marge, y, true);
-            y += m_logo_bmp.GetHeight() + m_window->FromDIP(18);
+            dc.DrawBitmap(m_logo_bmp, centre(m_logo_bmp.GetWidth()), y, true);
+            y += m_logo_bmp.GetHeight() + E(18);
         }
         dc.SetTextForeground(wxColour("#F2F2F2"));
         dc.SetFont(m_font_titre);
-        dc.DrawText("APslicer", marge, y);
-        y += dc.GetTextExtent("APslicer").GetHeight() + m_window->FromDIP(2);
+        dc.DrawText("APslicer", centre(dc.GetTextExtent("APslicer").GetWidth()), y);
+        y += dc.GetTextExtent("APslicer").GetHeight() + E(2);
 
         dc.SetFont(m_font_version);
-        dc.DrawText(m_text_version, marge, y);
-        y += dc.GetTextExtent(m_text_version).GetHeight() + m_window->FromDIP(14);
+        dc.DrawText(m_text_version, centre(dc.GetTextExtent(m_text_version).GetWidth()), y);
+        y += dc.GetTextExtent(m_text_version).GetHeight() + E(14);
 
-        dc.SetTextForeground(wxColour("#E8590C"));
+        dc.SetTextForeground(::aptheme::accent_texte(true)); // éclaircie s'il le faut : le fond est toujours sombre
         dc.SetFont(m_font_action);
-        dc.DrawText(m_text_action, marge, y);
-        y += dc.GetTextExtent(m_text_action).GetHeight() + m_window->FromDIP(26);
+        const int y_action = y;
+        for (const wxString& l : couper(dc, m_text_action, gauche - 2 * marge)) {
+            dc.DrawText(l, centre(dc.GetTextExtent(l).GetWidth()), y);
+            y += dc.GetTextExtent("Ag").GetHeight();
+        }
+        // place de deux lignes toujours gardée : le bas ne saute pas quand l étape affichée change
+        if (y - y_action < 2 * dc.GetTextExtent("Ag").GetHeight()) y = y_action + 2 * dc.GetTextExtent("Ag").GetHeight();
+        y += E(14);
 
         dc.SetTextForeground(wxColour("#C9CBD0"));
         dc.SetFont(m_font_infos);
         const int largeur = gauche - 2 * marge;
         const int ligne_h = dc.GetTextExtent("Ag").GetHeight();
+        // APslicer : sur un petit écran de démarrage, on garde les dernières phrases (tout est aussi dans « À propos »)
+        std::vector<wxArrayString> paras;
         for (const wxString& para : { _L("Free and open-source slicer for every FDM 3D printer: more than 2,500 printers and their filaments, ready to use."),
                                       format_wxstr(_L("Based on %1%, itself based on Bambu Studio, PrusaSlicer and Slic3r by Alessandro Ranellucci and the RepRap community."), "OrcaSlicer"),
-                                      _L("Made by AntPlayer. Licensed under the GNU AGPLv3.") }) {
-            for (const wxString& l : couper(dc, para, largeur)) { dc.DrawText(l, marge, y); y += ligne_h; }
-            y += m_window->FromDIP(10);
+                                      _L("Made by AntPlayer. Licensed under the GNU AGPLv3.") })
+            paras.push_back(couper(dc, para, largeur));
+        auto hauteur = [&]() {
+            int h = 0;
+            for (const wxArrayString& p : paras) h += int(p.size()) * ligne_h + E(10);
+            return h;
+        };
+        while (paras.size() > 1 && y + hauteur() > c_sz.GetHeight() - E(12)) paras.erase(paras.begin());
+        for (const wxArrayString& p : paras) {
+            for (const wxString& l : p) { dc.DrawText(l, centre(dc.GetTextExtent(l).GetWidth()), y); y += ligne_h; }
+            y += E(10);
         }
 
-        const int    progress_h = m_window->FromDIP(4);
+        const int    progress_h = E(4);
         const wxRect progress_rc(0, c_sz.GetHeight() - progress_h, c_sz.GetWidth(), progress_h);
         dc.SetPen(*wxTRANSPARENT_PEN);
         dc.SetBrush(wxBrush(wxColour("#3A3D44")));
         dc.DrawRectangle(progress_rc);
         const int fill_width = progress_rc.GetWidth() * m_progress / 100;
         if (fill_width > 0) {
-            dc.SetBrush(wxBrush(wxColour("#E8590C")));
+            dc.SetBrush(wxBrush(::aptheme::accent()));
             dc.DrawRectangle(0, progress_rc.GetTop(), fill_width, progress_h);
         }
     }
@@ -173,6 +209,7 @@ private:
     wxFont m_font_version = Label::Body_14;
     wxFont m_font_action  = Label::Head_14;
     wxFont m_font_infos   = Label::Body_13;
+    double m_echelle      = 1.0; // APslicer : taille de l écran de démarrage / taille de base
 };
 '''
 
