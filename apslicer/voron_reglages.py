@@ -1,4 +1,4 @@
-"""APslicer : accélération et jerk des Voron, donnés par le testeur Voron d'Antho (18/12/2026).
+"""APslicer : accélération et jerk des Voron, donnés par un testeur Voron (18/12/2026).
   - accélération : 5000 mm/s² au maximum (au lieu de 7000 à 20000 selon les réglages) ;
   - jerk : 5 partout (c'est aussi la valeur par défaut de Klipper, « square_corner_velocity: 5 »).
 Seules les valeurs trop hautes sont baissées (rien n'est augmenté), donc l'imprimante va au plus aussi vite

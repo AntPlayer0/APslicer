@@ -566,7 +566,7 @@ def appliquer(patch):
         ('ApslicerModsDialog::appliquer_choix(mainframe, c.value("extruder", 0), c.value("firmware", 0), c.value("probe", 0), c.value("nozzle", 0));', '{\n                        ApslicerMods m;\n                        m.extruder = c.value("extruder", 0); m.hotend = c.value("hotend", 0); m.firmware = c.value("firmware", 0);\n                        m.macros = c.value("macros", 0); m.motion = c.value("motion", 0); m.probe = c.value("probe", 0); m.nozzle = c.value("nozzle", 0);\n                        m.extruder_txt = c.value("extruder_txt", std::string()); m.hotend_txt = c.value("hotend_txt", std::string());\n                        m.firmware_txt = c.value("firmware_txt", std::string()); m.macros_txt = c.value("macros_txt", std::string());\n                        m.motion_txt = c.value("motion_txt", std::string()); m.probe_txt = c.value("probe_txt", std::string());\n                        m.notes = c.value("notes", std::string());\n                        ApslicerModsDialog::appliquer_choix(mainframe, m);\n                    }'),
     ], required=False)
 
-    # Plantage (journaux d'Antho du 12/12, Tab::OnActivate -> ConfigOptionsGroup::refresh sur une fenêtre détruite) :
+    # Plantage (journaux d'essai du 12/12, Tab::OnActivate -> ConfigOptionsGroup::refresh sur une fenêtre détruite) :
     # en ouvrant « Réglages d'impression », la page réactivait l'onglet courant du panneau, qui pouvait être celui d'un
     # objet supprimé. On montre toujours les réglages globaux, et seulement une fois le changement de page terminé.
     patch('src/slic3r/GUI/MainFrame.cpp', [

@@ -3,7 +3,7 @@ name: APslicer - construction Windows
 # Lancée à chaque changement du code : branche main (version officielle) et apslicer-2 (version de test).
 # Windows x64 pour les deux branches. Pour la version officielle (main) aussi : Linux (AppImage + Flatpak,
 # toutes les distributions) et Mac (Apple Silicon + Intel réunis). Linux et Mac sont un bonus : s'ils échouent,
-# la version Windows est publiée quand même (décision d'Antho, 18/12/2026).
+# la version Windows est publiée quand même (décision du 18/12/2026).
 on:
   push:
     branches: [main, apslicer-2]
@@ -34,7 +34,7 @@ jobs:
       arch: x64
       compiler: clang
     secrets: inherit
-  # Seulement Windows (décision d'Antho, 18/12/2026) : pas de Linux ni de tests automatiques sur les versions de test,
+  # Seulement Windows (décision du 18/12/2026) : pas de Linux ni de tests automatiques sur les versions de test,
   # pour qu'elles soient prêtes plus vite. Les tests complets tournent sur la version principale (« Build all »).
   linux:
     if: github.repository != 'OrcaSlicer/OrcaSlicer' && github.ref == 'refs/heads/main'
