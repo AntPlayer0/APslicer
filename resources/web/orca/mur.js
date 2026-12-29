@@ -293,7 +293,7 @@ function dessinerSurveillance() {
     } else {
       var hb2 = document.createElement("div"); hb2.className = "survHaut";
       var ra = document.createElement("button"); ra.textContent = TM.retourAtelier; ra.onclick = function () { choisirMode("mur"); }; hb2.appendChild(ra); zone.appendChild(hb2);
-      var g = document.createElement("div"); g.className = "survGrille"; zone.appendChild(g);
+      var g = document.createElement("div"); g.className = "survGrille"; if (avec.length < 5) g.style.gridTemplateColumns = "repeat(" + (avec.length > 1 ? 2 : 1) + ", minmax(0, calc((100vh - 170px) * 16 / 9 / " + (avec.length > 2 ? 2 : 1) + ")))"; /* peu d'imprimantes : grandes images */ zone.appendChild(g);
       avec.forEach(function (i) { g.appendChild(tuileCamera(i, false)); });
       if (sans.length) {
         var t = document.createElement("div"); t.className = "survSans"; t.textContent = TM.sansCam + " : " + sans.map(function (i) { return i.nom; }).join(", "); zone.appendChild(t);

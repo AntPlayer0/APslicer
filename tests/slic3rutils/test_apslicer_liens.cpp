@@ -5,6 +5,8 @@
 
 using Slic3r::GUI::aps_fichier_du_lien;
 using Slic3r::GUI::aps_nom_du_lien;
+using Slic3r::GUI::aps_nom_du_titre;
+using Slic3r::GUI::aps_nom_illisible;
 
 TEST_CASE("slicer links give the address of their file", "[APslicer][Liens]")
 {
@@ -23,4 +25,8 @@ TEST_CASE("slicer links give the address of their file", "[APslicer][Liens]")
     CHECK(aps_fichier_du_lien("bambustudio://open").IsEmpty());
     // un nom ne peut pas sortir du dossier
     CHECK(aps_nom_du_lien("bambustudio://open?file=x&name=..%2F..%2Fa.3mf") == "_.._a.3mf");
+    // un numéro est remplacé par le titre de la page, un vrai nom est gardé
+    CHECK(aps_nom_illisible("f528cdd2-8b10-4d02-8cc8-4996e83a7e85.3mf"));
+    CHECK_FALSE(aps_nom_illisible("Benchy.3mf"));
+    CHECK(aps_nom_du_titre("Caliper: 0.05 mm - Free 3D Print Model - MakerWorld") == "Caliper_ 0.05 mm");
 }

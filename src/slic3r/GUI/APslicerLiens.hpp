@@ -45,6 +45,31 @@ inline wxString aps_fichier_du_lien(const wxString& url)
     return {};
 }
 
+// Retire ce qui est interdit dans un nom de fichier ; vide si rien d'utilisable
+inline wxString aps_nom_propre(const wxString& n)
+{
+    wxString propre;
+    for (const wxUniChar c : n)
+        propre += c < 32 || wxString("\\/:*?\"<>|").Find(c) != wxNOT_FOUND ? wxUniChar('_') : c;
+    propre.Trim().Trim(false);
+    while (propre.StartsWith(".")) propre.Remove(0, 1);
+    return propre.Length() > 120 ? wxString() : propre;
+}
+
+// « f528cdd2-8b10-4d02-8cc8-4996e83a7e85.3mf » : un numéro, pas un nom
+inline bool aps_nom_illisible(const std::string& nom)
+{
+    const size_t point = nom.find_last_of('.');
+    return point != std::string::npos && point >= 20 && nom.find_first_not_of("0123456789abcdefABCDEF-_") >= point;
+}
+
+// « Pied à coulisse - Modèle d'Impression 3D Gratuit - MakerWorld » -> « Pied à coulisse »
+inline wxString aps_nom_du_titre(const wxString& titre)
+{
+    const int i = titre.Find(" - ");
+    return aps_nom_propre(i == wxNOT_FOUND ? titre : titre.Left(i)).Left(80).Trim();
+}
+
 // Nom donné au fichier par le lien (« &name=… »), sans dossier ni caractère interdit ; vide si absent.
 inline wxString aps_nom_du_lien(const wxString& url)
 {
@@ -52,12 +77,7 @@ inline wxString aps_nom_du_lien(const wxString& url)
     if (i == wxNOT_FOUND) return {};
     wxString n = wxURI::Unescape(url.Mid(i + 6).BeforeFirst('&'));
     if (n.Contains("%")) n = wxURI::Unescape(n);
-    wxString propre;
-    for (const wxUniChar c : n)
-        propre += c < 32 || wxString("\\/:*?\"<>|").Find(c) != wxNOT_FOUND ? wxUniChar('_') : c;
-    propre.Trim().Trim(false);
-    while (propre.StartsWith(".")) propre.Remove(0, 1);
-    return propre.Length() > 120 ? wxString() : propre;
+    return aps_nom_propre(n);
 }
 
 } // namespace Slic3r::GUI

@@ -495,6 +495,10 @@ private:
         std::string u = into_u8(url);
         std::string base = u.substr(0, u.find_first_of("?#"));
         std::string name = nom.IsEmpty() ? base.substr(base.find_last_of('/') + 1) : into_u8(nom);
+        // MakerWorld donne un numéro illisible : on prend le titre de la page à la place
+        if (m_web != nullptr && aps_nom_illisible(name))
+            if (const wxString titre = aps_nom_du_titre(m_web->GetCurrentTitle()); !titre.IsEmpty())
+                name = into_u8(titre) + name.substr(name.find_last_of('.'));
         for (char& c : name)
             if (std::string("\\/:*?\"<>|").find(c) != std::string::npos) c = '_';
         if (name.empty() || name.size() > 120) name = "modele_" + std::to_string(std::time(nullptr));
