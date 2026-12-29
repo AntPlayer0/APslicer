@@ -46,7 +46,7 @@ for c in normalize update-index generate-id fix-variant; do python3 "$O/scripts/
 python3 "$HERE/plateaux_generiques.py" "$DEST"
 python3 "$HERE/couture_proche.py" "$DEST"   # couture la plus proche pour toutes les marques
 python3 "$HERE/reglages_qualite.py" "$DEST"   # murs, 1re couche et patte d'éléphant alignés sur les profils des fabricants
-python3 "$HERE/supports_faciles.py" "$DEST"  # supports arbres faciles à enlever (réglages validés par Antho) pour toutes les marques
+python3 "$HERE/supports_faciles.py" "$DEST"  # supports arbres faciles à enlever (réglages validés par le créateur) pour toutes les marques
 python3 "$HERE/corriger_defauts.py" "$DEST"   # réglages qui empêchaient de découper du premier coup, toutes marques
 python3 "$HERE/voron_reglages.py" "$DEST"     # Voron : accélération 5000 max, jerk 5 (valeurs du testeur Voron, 18/12/2026)
 python3 "$HERE/illustrations.py" "$DEST"

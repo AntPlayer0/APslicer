@@ -886,7 +886,7 @@ void GUI_App::set_auto_toolbar_icon_scale'''),
 
 
 def appliquer_retours_3_2(patch):
-    # Retours d'Antho sur la 3.2.0
+    # Après essai de la 3.2.0
     patch('src/slic3r/GUI/Tab.cpp', [
         # 1) menu Simple / Avancé / Expert aussi dans « Réglages d'impression »
         ('    if (dynamic_cast<TabPrint*>(this) == nullptr) {\n        m_mode_icon = new ScalableButton(m_top_panel, wxID_ANY, "advanced"); // ORCA',
@@ -2943,7 +2943,7 @@ void PartPlateList::aps_ranger_icones()
         preferred_rows = std::clamp(preferred_rows, 1, std::max(2, haut / 5 / height_with_borders));
 """),
     ])
-    # Version 3.4.2 : retours d'Antho sur la 3.4.1
+    # Version 3.4.2 : Après essai de la 3.4.1
     patch('src/slic3r/GUI/GCodeViewer.cpp', [
         ('        render_legend_color_arr_recommen(window_padding);\n\n\n    legend_height =',
          '        render_legend_color_arr_recommen(window_padding);\n    ImGui::Dummy({ window_padding, 14.f * m_scale }); // APslicer : place pour le coin à tirer, sans cacher le texte\n\n    legend_height =')])
