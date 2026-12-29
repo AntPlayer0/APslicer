@@ -501,7 +501,7 @@ def appliquer(patch):
 """),
     ])
 
-    # Plantage (journaux d'Antho du 12/12, Tab::OnActivate -> ConfigOptionsGroup::refresh sur une fenêtre détruite) :
+    # Plantage (journaux d'essai du 12/12, Tab::OnActivate -> ConfigOptionsGroup::refresh sur une fenêtre détruite) :
     # en ouvrant « Réglages d'impression », la page réactivait l'onglet courant du panneau, qui pouvait être celui d'un
     # objet supprimé. On montre toujours les réglages globaux, et seulement une fois le changement de page terminé.
     patch('src/slic3r/GUI/MainFrame.cpp', [
