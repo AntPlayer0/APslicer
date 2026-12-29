@@ -442,13 +442,8 @@ void OptionsGroup::activate_line(Line& line)
             if (left_padding > 0)
                 flags |= wxLEFT;
             if (option.opt.multiline) {
-                // APslicer : poignée sous le champ pour changer sa hauteur
-                auto* colonne = new wxBoxSizer(wxVERTICAL);
-                colonne->Add(field->getWindow(), 1, wxEXPAND);
-                colonne->Add(new ApsPoigneeHauteur(field->getWindow()->GetParent(), field->getWindow()), 0, wxEXPAND | wxTOP, 1);
-                h_sizer->Add(colonne, 1, flags, left_padding);
-                // APslicer : bord droit du champ pour changer sa largeur
-                h_sizer->Add(new ApsPoigneeLargeur(field->getWindow()->GetParent(), field->getWindow(), h_sizer, colonne), 0, wxEXPAND | wxLEFT, 1);
+                // APslicer : poignées pour changer la hauteur et la largeur du champ
+                aps_ajouter_champ_reglable(h_sizer, field->getWindow(), flags, left_padding);
             } else
                 h_sizer->Add(field->getWindow(), 1, flags, left_padding);
         }

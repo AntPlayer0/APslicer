@@ -36,11 +36,11 @@ TEST_CASE("a reused text field never calls a deleted handle", "[APslicer][Poigne
     const int    avant = liens(champ);
     const wxSize min0  = champ->GetMinSize();
     auto* rangee  = new wxBoxSizer(wxHORIZONTAL);
-    auto* colonne = new wxBoxSizer(wxVERTICAL);
-    auto* hauteur = new ApsPoigneeHauteur(page, champ);
-    auto* largeur = new ApsPoigneeLargeur(page, champ, rangee, colonne);
-    delete rangee;
-    delete colonne;
+    page->SetSizer(rangee);
+    aps_ajouter_champ_reglable(rangee, champ, wxEXPAND, 0);
+    REQUIRE(page->GetChildren().size() == 3); // le champ et ses deux poignées
+    wxWindow* hauteur = page->GetChildren()[1];
+    wxWindow* largeur = page->GetChildren()[2];
     CHECK(liens(champ) == avant + 2);
 
     champ->Hide(); // la poignée suit son champ
@@ -50,8 +50,10 @@ TEST_CASE("a reused text field never calls a deleted handle", "[APslicer][Poigne
     champ->SetMinSize(wxSize(500, 400)); // agrandi à la souris
 
     auto* page2 = new wxPanel(fenetre);
-    champ->Reparent(page2); // comme la réserve de champs de Field.cpp
-    delete page;            // l'ancienne page part avec ses poignées
+    champ->GetContainingSizer()->Clear(); // exactement ce que fait free_window (Field.cpp) en quittant la page…
+    champ->Reparent(page2);
+    rangee->Clear(true);                  // … puis ce que fait la page
+    CHECK(page->GetChildren().empty());   // aucune poignée orpheline
     CHECK(liens(champ) == avant);
     CHECK(champ->GetMinSize() == min0); // l'autre page retrouve la taille normale
     champ->Show();

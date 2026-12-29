@@ -236,6 +236,20 @@ private:
     bool      m_actif{false};
 };
 
+// APslicer : range un champ de texte avec sa poignée de hauteur (dessous) et de largeur (à droite).
+// Le champ a sa propre case : en quittant la page, le logiciel vide la case du champ sans rien effacer (free_window, Field.cpp).
+// Une poignée dans la même case resterait donc orpheline et réapparaîtrait sur les pages suivantes.
+inline void aps_ajouter_champ_reglable(wxSizer* rangee, wxWindow* champ, int flags, int marge)
+{
+    auto* colonne = new wxBoxSizer(wxVERTICAL);
+    auto* place   = new wxBoxSizer(wxVERTICAL);
+    place->Add(champ, 1, wxEXPAND);
+    colonne->Add(place, 1, wxEXPAND);
+    colonne->Add(new ApsPoigneeHauteur(champ->GetParent(), champ), 0, wxEXPAND | wxTOP, 1);
+    rangee->Add(colonne, 1, flags, marge);
+    rangee->Add(new ApsPoigneeLargeur(champ->GetParent(), champ, rangee, colonne), 0, wxEXPAND | wxLEFT, 1);
+}
+
 // APslicer : barre du haut des onglets Impression, Imprimantes et Filaments. Le menu du préréglage n'occupe plus toute la
 // fenêtre : une largeur raisonnable, avec « Enregistrer » juste à côté. Glisser la poignée l'allonge ou le raccourcit (double
 // clic : largeur d'origine). La largeur est la même dans les trois onglets et elle est retenue. Quand la fenêtre est étroite,
