@@ -13,6 +13,7 @@ add_executable(${_TEST_NAME}_tests
     test_apslicer_autre_modele.cpp
     test_apslicer_macros.cpp
     test_apslicer_poignee.cpp
+    test_apslicer_liens.cpp
     test_dev_mapping.cpp
     test_dev_extruder_system.cpp
     test_rack_hotend_slots.cpp

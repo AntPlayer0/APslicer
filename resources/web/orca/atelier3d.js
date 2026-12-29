@@ -10,7 +10,7 @@
    L'aménagement reste sur cet ordinateur (localStorage « aps_atelier »).
    Utilise de la page : liste, visibles(), retirees, garderRetirees(), remplirFiche(), connecter(), dire(), dessiner(). */
 
-var COUL = { libre: "#ffffff", impression: "#3d8bff", fini: "#3ccf6e", pause: "#ff9f1a", horsligne: "#8a8a8a", erreur: "#ff4d4f", inconnu: "#cfcfcf" };
+var COUL = { libre: "#ffffff", impression: "#3d8bff", fini: "#3ccf6e", pause: "#ffd21f", filament: "#c15cff", alerte: "#ff8a1a", horsligne: "#8a8a8a", erreur: "#ff4d4f", inconnu: "#cfcfcf" };
 var choisie = null;
 
 var TA = apsTexte({
@@ -541,8 +541,8 @@ function construireAtelier() {
       var i = liste.filter(function (x) { return x.base === o.base; })[0];
       if (!i || retirees.indexOf(i.base) >= 0) return;
       var im = imprimante3D(i.nom);
-      var nom = etiquette(o.nom || i.nom, COUL[i.etat.code] || COUL.inconnu); nom.position.set(0, -0.05, 0.66); im.groupe.add(nom);
-      var c0 = COUL[i.etat.code] || COUL.inconnu; im.led.material.color.set(c0); im.led.material.emissive.set(c0);
+      var nom = etiquette(o.nom || i.nom, COUL[APSAlertes.aspect(i)] || COUL.inconnu); nom.position.set(0, -0.05, 0.66); im.groupe.add(nom);
+      var c0 = COUL[APSAlertes.aspect(i)] || COUL.inconnu; im.led.material.color.set(c0); im.led.material.emissive.set(c0);
       im.nom = nom; im.i = i; im.phase = Math.random() * 6; im.data = o;
       racine.add(im.groupe); vues[o.id] = im;
     } else { var mb = meuble3D(o); mb.data = o; racine.add(mb.groupe); vues[o.id] = mb; }
@@ -867,7 +867,7 @@ function majAtelier() {
   if (!rendu) return;
   Object.keys(vues).forEach(function (k) {
     var o = vues[k]; if (!o.nom) return;
-    var c = COUL[o.i.etat.code] || COUL.inconnu;
+    var c = COUL[APSAlertes.aspect(o.i)] || COUL.inconnu;
     if (o.nom.userData.couleur !== c) {
       var nv = etiquette((o.data && o.data.nom) || o.i.nom, c); nv.position.copy(o.nom.position); o.groupe.remove(o.nom); o.groupe.add(nv); o.nom = nv;
       o.led.material.color.set(c); o.led.material.emissive.set(c);

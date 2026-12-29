@@ -4043,3 +4043,45 @@ ThumbnailsList Plater::priv::generate_thumbnails("""),
                   ('      <array>\n        <string>orcasliceropen</string>\n', '      <array>\n        <string>apslicer</string>\n        <string>orcasliceropen</string>\n')])
     patch('CMakeLists.txt', [('BUNDLE_IDENTIFIER "com.orcaslicer.OrcaSlicer")', 'BUNDLE_IDENTIFIER "com.antplayer.APslicer")'),
                              ('058245e8-20e0-4a95-9ab7-1acfe17ad511', '7c1f0a52-3b7e-4d0c-9a55-6d1f2b8e4c37')])
+    # Onglet Modèles : les sites voient le vrai navigateur, pas « Bambu Studio » (MakerWorld lui envoyait une page faite pour ce logiciel)
+    patch('src/slic3r/GUI/Widgets/WebView.hpp', [
+        ('CreateWebView(wxWindow *parent, wxString const &url);',
+         'CreateWebView(wxWindow *parent, wxString const &url, bool navigateur = false); // APslicer : navigateur = page d\'un site, vue comme par un vrai navigateur')])
+    patch('src/slic3r/GUI/Widgets/WebView.cpp', [
+        ('    bool m_script_handler_added = false;\n};', '    bool m_script_handler_added = false;\n    bool m_navigateur = false; // APslicer : page d\'un site\n};'),
+        ('CreateWebView(wxWindow * parent, wxString const & url)\n', 'CreateWebView(wxWindow * parent, wxString const & url, bool navigateur)\n'),
+        ('#ifdef __WIN32__\n        webView->SetUserAgent(wxString::Format("Mozilla/5.0 (Windows',
+         '#ifdef __WIN32__\n        if (navigateur) // APslicer\n            static_cast<WebViewEdge*>(webView)->SetColorScheme(Slic3r::GUI::wxGetApp().dark_mode() ? COREWEBVIEW2_PREFERRED_COLOR_SCHEME_DARK : COREWEBVIEW2_PREFERRED_COLOR_SCHEME_LIGHT);\n'
+         '        else\n        webView->SetUserAgent(wxString::Format("Mozilla/5.0 (Windows'),
+        ('wxBORDER_NONE);\n#ifdef __linux__\n        webView->SetUserAgent(', 'wxBORDER_NONE);\n        if (!navigateur) // APslicer\n#ifdef __linux__\n        webView->SetUserAgent('),
+        ('CallAfter([webView, addScriptMessageHandler] {\n#endif\n            if (', 'CallAfter([webView, addScriptMessageHandler, navigateur] {\n#endif\n            if (navigateur) {\n                // APslicer : un site n\'a pas à parler au logiciel\n            } else if ('),
+        ('    webView->SetRefData(new WebViewRef(webView));\n    g_webviews.push_back(webView);', '    webView->SetRefData(new WebViewRef(webView));\n    webview_ref(webView)->m_navigateur = navigateur; // APslicer\n    g_webviews.push_back(webView);'),
+        ('    for (auto webView : g_webviews) {\n#ifdef __linux__', '    for (auto webView : g_webviews) {\n        if (WebViewRef* ref = webview_ref(webView); ref != nullptr && ref->m_navigateur) { // APslicer : la page du site reste ouverte\n'
+         '#ifdef __WIN32__\n            if (auto* edge = dynamic_cast<WebViewEdge*>(webView))\n                edge->SetColorScheme(dark ? COREWEBVIEW2_PREFERRED_COLOR_SCHEME_DARK : COREWEBVIEW2_PREFERRED_COLOR_SCHEME_LIGHT);\n#endif\n            continue;\n        }\n#ifdef __linux__'),
+    ])
+    # Creality : « surveillance par la caméra » demandée avant d'imprimer, à côté de la calibration (cochée au départ)
+    patch('src/slic3r/GUI/PrintHostDialogs.hpp', [
+        ('    bool        m_enableSelfTest;\n    PrintHost*  m_printhost;\n', '    bool        m_enableSelfTest;\n    int         m_surveillance{-1}; // APslicer : -1 pas demandé, 0 non, 1 oui\n    PrintHost*  m_printhost;\n')])
+    patch('src/slic3r/GUI/PrintHostDialogs.cpp', [
+        ('        group_sizer->Add(checkbox_sizer);\n        group_sizer->AddSpacer(VERT_SPACING);\n    }\n\n    // --- Color mapping UI ---\n',
+         '        group_sizer->Add(checkbox_sizer);\n        group_sizer->AddSpacer(VERT_SPACING);\n    }\n\n'
+         '    // APslicer : la caméra arrête une impression ratée (réglage gardé dans l\'imprimante)\n    {\n'
+         '        m_surveillance      = app_config->get("recent", "apslicer_creality_surveillance") == "0" ? 0 : 1;\n'
+         '        auto checkbox_sizer = new wxBoxSizer(wxHORIZONTAL);\n        auto checkbox       = new ::CheckBox(this);\n'
+         '        checkbox->SetValue(m_surveillance == 1);\n        checkbox->Bind(wxEVT_TOGGLEBUTTON, [this](wxCommandEvent& e) {\n'
+         '            m_surveillance = e.IsChecked() ? 1 : 0;\n'
+         '            wxGetApp().app_config->set("recent", "apslicer_creality_surveillance", m_surveillance ? "1" : "0");\n            e.Skip();\n        });\n'
+         '        checkbox_sizer->Add(checkbox, 0, wxALL | wxALIGN_CENTER, FromDIP(2));\n'
+         '        auto checkbox_text = new wxStaticText(this, wxID_ANY, _L("Enable AI monitoring of printing"));\n'
+         '        checkbox_text->SetFont(::Label::Body_13);\n        checkbox_text->SetForegroundColour(StateColor::darkModeColorFor(wxColour("#323A3D")));\n'
+         '        checkbox_sizer->Add(checkbox_text, 0, wxALL | wxALIGN_CENTER, FromDIP(2));\n'
+         '        group_sizer->Add(checkbox_sizer);\n        group_sizer->AddSpacer(VERT_SPACING);\n    }\n\n    // --- Color mapping UI (APslicer) ---\n'),
+        ('    info["enableSelfTest"] = m_enableSelfTest ? "1" : "0";\n\n    // Color mapping: colorMatch_0',
+         '    info["enableSelfTest"] = m_enableSelfTest ? "1" : "0";\n    if (m_surveillance >= 0) info["apsSurveillance"] = m_surveillance ? "1" : "0"; // APslicer\n\n    // Color mapping: colorMatch_0')])
+    patch('src/slic3r/Utils/CrealityPrint.cpp', [
+        ('expires_after(ws_settings.reply);\n\n        const std::vector<std::string> commands = start_print_commands(multi_color, gcode_path, extended_info);\n',
+         'expires_after(ws_settings.reply);\n\n        // APslicer : détection par la caméra et mise en pause, réglées juste avant le départ\n'
+         '        if (const auto s = extended_info.find("apsSurveillance"); s != extended_info.end())\n'
+         '            ws_send(ioc, ws, to_string(s->second == "1" ? json{{"method", "set"}, {"params", {{"aiSw", 1}, {"aiDetection", 1}, {"aiPausePrint", 1}}}} :\n'
+         '                                                          json{{"method", "set"}, {"params", {{"aiDetection", 0}}}}));\n'
+         '        const std::vector<std::string> commands = start_print_commands(multi_color, gcode_path, extended_info);\n')])

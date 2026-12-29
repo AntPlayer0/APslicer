@@ -242,6 +242,7 @@ private:
     void add_printer_box(const CrealityPrinterInfo& info);
 
     bool        m_enableSelfTest;
+    int         m_surveillance{-1}; // APslicer : -1 pas demandé, 0 non, 1 oui
     PrintHost*  m_printhost;
     wxStaticText* m_status_label{nullptr};
     wxStaticBox*  m_printer_box{nullptr};

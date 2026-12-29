@@ -757,6 +757,10 @@ bool CrealityPrint::start_print(wxString &msg, const std::string &remote_path, c
         ws_connect(ioc, ws, m_host, ws_settings.port, ws_settings.connect);
         beast::get_lowest_layer(ws).expires_after(ws_settings.reply);
 
+        // APslicer : détection par la caméra et mise en pause, réglées juste avant le départ
+        if (const auto s = extended_info.find("apsSurveillance"); s != extended_info.end())
+            ws_send(ioc, ws, to_string(s->second == "1" ? json{{"method", "set"}, {"params", {{"aiSw", 1}, {"aiDetection", 1}, {"aiPausePrint", 1}}}} :
+                                                          json{{"method", "set"}, {"params", {{"aiDetection", 0}}}}));
         const std::vector<std::string> commands = start_print_commands(multi_color, gcode_path, extended_info);
         for (const std::string& cmd : commands)
             ws_send(ioc, ws, cmd);

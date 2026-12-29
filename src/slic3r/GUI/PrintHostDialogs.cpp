@@ -2108,7 +2108,27 @@ void CrealityPrintHostSendDialog::add_printer_box(const CrealityPrinterInfo& inf
         group_sizer->AddSpacer(VERT_SPACING);
     }
 
-    // --- Color mapping UI ---
+    // APslicer : la caméra arrête une impression ratée (réglage gardé dans l'imprimante)
+    {
+        m_surveillance      = app_config->get("recent", "apslicer_creality_surveillance") == "0" ? 0 : 1;
+        auto checkbox_sizer = new wxBoxSizer(wxHORIZONTAL);
+        auto checkbox       = new ::CheckBox(this);
+        checkbox->SetValue(m_surveillance == 1);
+        checkbox->Bind(wxEVT_TOGGLEBUTTON, [this](wxCommandEvent& e) {
+            m_surveillance = e.IsChecked() ? 1 : 0;
+            wxGetApp().app_config->set("recent", "apslicer_creality_surveillance", m_surveillance ? "1" : "0");
+            e.Skip();
+        });
+        checkbox_sizer->Add(checkbox, 0, wxALL | wxALIGN_CENTER, FromDIP(2));
+        auto checkbox_text = new wxStaticText(this, wxID_ANY, _L("Enable AI monitoring of printing"));
+        checkbox_text->SetFont(::Label::Body_13);
+        checkbox_text->SetForegroundColour(StateColor::darkModeColorFor(wxColour("#323A3D")));
+        checkbox_sizer->Add(checkbox_text, 0, wxALL | wxALIGN_CENTER, FromDIP(2));
+        group_sizer->Add(checkbox_sizer);
+        group_sizer->AddSpacer(VERT_SPACING);
+    }
+
+    // --- Color mapping UI (APslicer) ---
     // Get gcode filament info from slicer
     auto  preset_bundle    = wxGetApp().preset_bundle;
     auto  full_config      = preset_bundle->full_config();
@@ -2286,6 +2306,7 @@ std::map<std::string, std::string> CrealityPrintHostSendDialog::extendedInfo() c
 {
     std::map<std::string, std::string> info;
     info["enableSelfTest"] = m_enableSelfTest ? "1" : "0";
+    if (m_surveillance >= 0) info["apsSurveillance"] = m_surveillance ? "1" : "0"; // APslicer
 
     // Color mapping: colorMatch_0, colorMatch_1, ... tab-delimited
     for (int i = 0; i < (int)m_slot_combos.size(); i++) {

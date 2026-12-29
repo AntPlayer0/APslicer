@@ -326,6 +326,7 @@ public:
     wxWebView *m_webView;
     // Guards against registering the "wx" handler twice (a duplicate throws on WKWebView).
     bool m_script_handler_added = false;
+    bool m_navigateur = false; // APslicer : page d'un site
 };
 
 static WebViewRef *webview_ref(wxWebView *webView)
@@ -350,7 +351,7 @@ static wxString linux_user_agent()
 }
 #endif
 
-wxWebView* WebView::CreateWebView(wxWindow * parent, wxString const & url)
+wxWebView* WebView::CreateWebView(wxWindow * parent, wxString const & url, bool navigateur)
 {
 #if wxUSE_WEBVIEW_EDGE
     // Check if a fixed version of edge is present in
@@ -383,6 +384,9 @@ wxWebView* WebView::CreateWebView(wxWindow * parent, wxString const & url)
         wxString language_code = Slic3r::GUI::wxGetApp().current_language_code().BeforeFirst('_');
         language_code          = language_code.ToStdString();
 #ifdef __WIN32__
+        if (navigateur) // APslicer
+            static_cast<WebViewEdge*>(webView)->SetColorScheme(Slic3r::GUI::wxGetApp().dark_mode() ? COREWEBVIEW2_PREFERRED_COLOR_SCHEME_DARK : COREWEBVIEW2_PREFERRED_COLOR_SCHEME_LIGHT);
+        else
         webView->SetUserAgent(wxString::Format("Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
                                                "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/107.0.0.0 Safari/537.36 Edg/107.0.1418.52 BBL-Slicer/v%s (%s) BBL-Language/%s",
                                                Slic3r::GUI::wxGetApp().get_bbl_client_version(), Slic3r::GUI::wxGetApp().dark_mode() ? "dark" : "light", language_code.mb_str()));
@@ -402,6 +406,7 @@ wxWebView* WebView::CreateWebView(wxWindow * parent, wxString const & url)
             s_schemes_registered = true;
         }
         webView->Create(parent, wxID_ANY, url2, wxDefaultPosition, wxDefaultSize, wxBORDER_NONE);
+        if (!navigateur) // APslicer
 #ifdef __linux__
         webView->SetUserAgent(linux_user_agent());
 #else
@@ -429,9 +434,11 @@ wxWebView* WebView::CreateWebView(wxWindow * parent, wxString const & url)
             BOOST_LOG_TRIVIAL(info) << __FUNCTION__ << ": finished add script message handler for wx.";
         };
 #ifndef __WIN32__
-        webView->CallAfter([webView, addScriptMessageHandler] {
+        webView->CallAfter([webView, addScriptMessageHandler, navigateur] {
 #endif
-            if (Slic3r::GUI::wxGetApp().is_adding_script_handler()) {
+            if (navigateur) {
+                // APslicer : un site n'a pas à parler au logiciel
+            } else if (Slic3r::GUI::wxGetApp().is_adding_script_handler()) {
                 g_delay_webviews.push_back(webView);
             } else {
                 addScriptMessageHandler(webView);
@@ -452,6 +459,7 @@ wxWebView* WebView::CreateWebView(wxWindow * parent, wxString const & url)
         webView = new FakeWebView;
     }
     webView->SetRefData(new WebViewRef(webView));
+    webview_ref(webView)->m_navigateur = navigateur; // APslicer
     g_webviews.push_back(webView);
     return webView;
 }
@@ -625,6 +633,13 @@ void WebView::RecreateAll()
     wxString language_code = Slic3r::GUI::wxGetApp().current_language_code().BeforeFirst('_');
     language_code          = language_code.ToStdString();
     for (auto webView : g_webviews) {
+        if (WebViewRef* ref = webview_ref(webView); ref != nullptr && ref->m_navigateur) { // APslicer : la page du site reste ouverte
+#ifdef __WIN32__
+            if (auto* edge = dynamic_cast<WebViewEdge*>(webView))
+                edge->SetColorScheme(dark ? COREWEBVIEW2_PREFERRED_COLOR_SCHEME_DARK : COREWEBVIEW2_PREFERRED_COLOR_SCHEME_LIGHT);
+#endif
+            continue;
+        }
 #ifdef __linux__
         webView->SetUserAgent(linux_user_agent());
 #else

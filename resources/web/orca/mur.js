@@ -22,7 +22,8 @@ var TM = apsTexte({
   choisir: "Quelle imprimante mettre ici ?", nouvelle: "+ Connecter une nouvelle imprimante", annuler: "Annuler", fermer: "Fermer",
   cameras: "\uD83D\uDCF7 Cam\u00e9ras", reglages: "\u2699 R\u00e9glages", creerPerso: "\u2726 Cr\u00e9er mon atelier personnalis\u00e9", ouvrirPerso: "\u2726 Mon atelier personnalis\u00e9",
   retourAtelier: "\u2190 Retour \u00e0 l'atelier", reglagesTitre: "Apparence de l'atelier", couleursEtat: "Couleur de chaque \u00e9tat",
-  etats: { impression: "En impression", fini: "Termin\u00e9", libre: "Libre", pause: "En pause", horsligne: "Hors ligne", erreur: "Erreur" },
+  etats: { impression: "En impression", fini: "Termin\u00e9", libre: "Libre", pause: "En pause", filament: "Plus de filament", alerte: "Attention", erreur: "Erreur", horsligne: "Hors ligne" },
+  delai: "Apr\u00e8s une impression termin\u00e9e, revenir \u00e0 \u00ab Libre \u00bb apr\u00e8s", jamais: "jamais",
   fond: "Fond du mur", fondDefaut: "Par d\u00e9faut", imageTitre: "Image d'une imprimante", imageTexte: "Si votre imprimante n'a pas d'image, ou pour mettre votre propre photo :",
   importer: "Importer une image\u2026", retirerImage: "Remettre l'image d'origine", toutRemettre: "Tout remettre par d\u00e9faut", tropGros: "Image trop lourde pour \u00eatre gard\u00e9e"
 }, {
@@ -36,11 +37,12 @@ var TM = apsTexte({
   choisir: "Which printer goes here?", nouvelle: "+ Connect a new printer", annuler: "Cancel", fermer: "Close",
   cameras: "\uD83D\uDCF7 Cameras", reglages: "\u2699 Settings", creerPerso: "\u2726 Create my custom workshop", ouvrirPerso: "\u2726 My custom workshop",
   retourAtelier: "\u2190 Back to the workshop", reglagesTitre: "Workshop appearance", couleursEtat: "Colour of each state",
-  etats: { impression: "Printing", fini: "Finished", libre: "Idle", pause: "Paused", horsligne: "Offline", erreur: "Error" },
+  etats: { impression: "Printing", fini: "Finished", libre: "Idle", pause: "Paused", filament: "Out of filament", alerte: "Warning", erreur: "Error", horsligne: "Offline" },
+  delai: "After a finished print, back to \u00ab Idle \u00bb after", jamais: "never",
   fond: "Wall background", fondDefaut: "Default", imageTitre: "Picture of a printer", imageTexte: "If your printer has no picture, or to use your own photo:",
   importer: "Import a picture\u2026", retirerImage: "Back to the original picture", toutRemettre: "Reset everything", tropGros: "Picture too heavy to be kept"
 });
-var LUMIERE_ORIGINE = { impression: "#3d8bff", fini: "#3ccf6e", libre: "#f4f4f4", horsligne: "#7d7d7d", pause: "#ff9f1a", erreur: "#ff4d4f", inconnu: "#bdbdbd" };
+var LUMIERE_ORIGINE = { impression: "#3d8bff", fini: "#3ccf6e", libre: "#f4f4f4", pause: "#ffd21f", filament: "#c15cff", alerte: "#ff8a1a", erreur: "#ff4d4f", horsligne: "#7d7d7d", inconnu: "#bdbdbd" };
 var LUMIERE = Object.assign({}, LUMIERE_ORIGINE);
 // Réglages d'apparence (couleur de chaque état, fond du mur, images importées) : sur cet ordinateur seulement
 var apparence = { couleurs: {}, fond: "", images: {} };
@@ -172,9 +174,9 @@ function construireMur(zone) {
     if (!trouvees.length) { var v = document.createElement("div"); v.className = "rien"; v.textContent = TM.aucune; props.appendChild(v); }
     trouvees.forEach(function (i) {
       var d = document.createElement("div"); d.className = "prop";
-      var pt = document.createElement("span"); pt.className = "point"; pt.style.background = LUMIERE[i.etat.code] || LUMIERE.inconnu; d.appendChild(pt);
+      var pt = document.createElement("span"); pt.className = "point"; pt.style.background = LUMIERE[APSAlertes.aspect(i)] || LUMIERE.inconnu; d.appendChild(pt);
       var nm = document.createElement("span"); nm.textContent = i.nom; d.appendChild(nm);
-      var et = document.createElement("small"); et.textContent = T[i.etat.code] || ""; d.appendChild(et);
+      var et = document.createElement("small"); et.textContent = APSAlertes.nomEtat(i); d.appendChild(et);
       d.onmousedown = function (e) { e.preventDefault(); aller(i); };
       props.appendChild(d);
     });
@@ -227,16 +229,16 @@ function remplirCasier(el, i) {
     el.onclick = i ? function () { ficheMur(i); } : function () { choisirPourCasier(+el.dataset.n); };
     el.title = i ? i.nom : TM.ajouter;
   }
-  var code = i ? i.etat.code : "vide", c = i ? (LUMIERE[code] || LUMIERE.inconnu) : "#3a3d42";
+  var code = i ? i.etat.code : "vide", c = i ? (LUMIERE[APSAlertes.aspect(i)] || LUMIERE.inconnu) : "#3a3d42";
   el.style.setProperty("--lumiere", c);
   el.dataset.etat = code;
   el.querySelector(".point").style.background = i ? c : "transparent";
   el.querySelector(".nom").textContent = i ? i.nom : "";
   var p = i ? i.etat.prog : null;
-  el.querySelector(".etatTxt").textContent = i ? (T[code] || "") + (p != null && code === "impression" ? " \u00b7 " + Math.round(p * 100) + " %" : "") : "";
+  el.querySelector(".etatTxt").textContent = i ? APSAlertes.nomEtat(i) + (p != null && code === "impression" ? " \u00b7 " + Math.round(p * 100) + " %" : "") : "";
   el.querySelector(".barre i").style.width = p != null && (code === "impression" || code === "pause" || code === "fini") ? Math.round(p * 100) + "%" : "0";
   var piece = el.querySelector(".piece");
-  if (piece) { var h = p != null && (code === "impression" || code === "pause" || code === "fini") ? Math.max(1, p * 34) : 0; piece.setAttribute("height", h); piece.setAttribute("y", 112 - h); piece.setAttribute("fill", code === "fini" ? "#3ccf6e" : "#3d8bff"); }
+  if (piece) { var h = p != null && (code === "impression" || code === "pause" || code === "fini") ? Math.max(1, p * 34) : 0; piece.setAttribute("height", h); piece.setAttribute("y", 112 - h); piece.setAttribute("fill", c); }
 }
 // Casier vide : choisir une imprimante déjà connectée (elle déménage ici) ou en connecter une nouvelle
 function choisirPourCasier(n) {
@@ -300,9 +302,9 @@ function dessinerSurveillance() {
   }
   Array.prototype.forEach.call(zone.querySelectorAll(".tuile"), function (el) {
     var i = visibles().filter(function (x) { return x.base === el.dataset.base; })[0]; if (!i) return;
-    var c = LUMIERE[i.etat.code] || LUMIERE.inconnu, e = i.etat;
+    var c = LUMIERE[APSAlertes.aspect(i)] || LUMIERE.inconnu, e = i.etat;
     el.style.setProperty("--lumiere", c);
-    el.querySelector(".infos").textContent = (T[e.code] || "") + (e.prog != null && e.code === "impression" ? " \u00b7 " + Math.round(e.prog * 100) + " %" : "") + " \u00b7 " + T.buse + " " + deg(e.buse, e.buseC) + " \u00b7 " + T.plateau + " " + deg(e.plateau, e.plateauC);
+    el.querySelector(".infos").textContent = APSAlertes.nomEtat(i) + (e.prog != null && e.code === "impression" ? " \u00b7 " + Math.round(e.prog * 100) + " %" : "") + " \u00b7 " + T.buse + " " + deg(e.buse, e.buseC) + " \u00b7 " + T.plateau + " " + deg(e.plateau, e.plateauC);
   });
 }
 function tuileCamera(i, grand) {
@@ -313,11 +315,15 @@ function tuileCamera(i, grand) {
   var inf = document.createElement("span"); inf.className = "infos"; bas.appendChild(inf);
   el.appendChild(bas);
   if (!grand) el.onclick = function () { survGrand = i; dessinerSurveillance(); };
+  function sens() { APSCam.orienter(img, i); if (i.type === "creality") APSCam.poser(i, el, !!img.src); }
+  if (grand) el.appendChild(APSCam.outils(i, sens));
   var url = urlCamera(i), suivante = function () {
     if (!el.isConnected) return;
+    if (!el.offsetParent) { setTimeout(suivante, 2000); return; } // page cachée : ni photo ni vidéo
+    sens();
     var nv = new Image();
     nv.onload = function () { img.src = nv.src; el.classList.remove("sansImage"); setTimeout(suivante, grand ? 700 : 2000); };
-    nv.onerror = function () { el.classList.add("sansImage"); setTimeout(suivante, 5000); };
+    nv.onerror = function () { if (i.type !== "creality") el.classList.add("sansImage"); setTimeout(suivante, 5000); };
     nv.src = url + (url.indexOf("?") < 0 ? "?" : "&") + "t=" + Date.now();
   };
   setTimeout(suivante, 10);
@@ -334,11 +340,15 @@ function reglagesApparence() {
   var grille = document.createElement("div"); grille.className = "grilleCouleurs";
   Object.keys(TM.etats).forEach(function (k) {
     var l = document.createElement("label"), s = document.createElement("span"), c = document.createElement("input");
-    s.textContent = TM.etats[k]; c.type = "color"; c.value = LUMIERE[k];
+    s.textContent = TM.etats[k]; l.style.whiteSpace = "nowrap"; c.type = "color"; c.value = LUMIERE[k];
     c.oninput = function () { apparence.couleurs[k] = c.value; garderApparence(); dessiner(); };
     l.appendChild(c); l.appendChild(s); grille.appendChild(l);
   });
   d.appendChild(grille);
+  var ld = document.createElement("label"), sd = document.createElement("select"); ld.className = "ligneFonds"; ld.style.margin = "10px 0"; ld.style.alignItems = "center";
+  [5, 15, 30, 60, 0].forEach(function (m) { var op = document.createElement("option"); op.value = m; op.textContent = m ? m + " min" : TM.jamais; sd.appendChild(op); });
+  sd.value = String(apparence.delai != null ? apparence.delai : 30); sd.onchange = function () { apparence.delai = +sd.value; garderApparence(); actualiser(); };
+  var td = document.createElement("span"); td.textContent = TM.delai; ld.appendChild(td); ld.appendChild(sd); d.appendChild(ld);
   var st2 = document.createElement("div"); st2.className = "sousTitre"; st2.textContent = TM.fond; d.appendChild(st2);
   var fonds = document.createElement("div"); fonds.className = "ligneFonds";
   [["", TM.fondDefaut], ["radial-gradient(ellipse at 50% 0%, #2a2f3a 0%, #121418 70%)", "Graphite"], ["radial-gradient(ellipse at 50% 0%, #10304a 0%, #05080d 70%)", "Nuit"], ["linear-gradient(#3a3631, #1b1917)", "Atelier"], ["linear-gradient(#e9ecef, #c9ced4)", "Clair"]].forEach(function (f) {
@@ -385,6 +395,8 @@ function reglagesApparence() {
 
 /* ---------- fiche complète d'une imprimante (panneau à droite du mur) ---------- */
 var pasDeplacement = 10, dernieres = {};
+// Une vraie icône : le caractère « maison » de la police est coupé en bas
+var MAISON = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M1.5 8 8 2l6.5 6M3.5 6.8V14h9V6.8M6.5 14v-4h3v4"/></svg>';
 function ficheComplete(i, zone) {
   remplirFiche(i, zone);
   var x = document.createElement("button"); x.className = "fermerFiche"; x.textContent = "\u2715"; x.title = TM.fermer; x.onclick = fermerFicheMur; zone.insertBefore(x, zone.firstChild);
@@ -401,16 +413,17 @@ function ficheComplete(i, zone) {
   if (!pilotable) { var n = document.createElement("div"); n.className = "note"; n.textContent = TM.pasControle; bloc.appendChild(n); }
   else if (occupe) { var n2 = document.createElement("div"); n2.className = "note"; n2.textContent = TM.pasPendant; bloc.appendChild(n2); }
   else {
-    var o = document.createElement("button"); o.textContent = TM.origine; o.onclick = function () { deplacer(i, "home"); }; bloc.appendChild(o);
+    var o = document.createElement("button"); o.innerHTML = MAISON; o.appendChild(document.createTextNode(TM.origine.replace(/^\u2302\s*/, ""))); o.onclick = function () { deplacer(i, "home"); }; bloc.appendChild(o);
     var pasL = document.createElement("div"); pasL.className = "ligneFonds"; var sp = document.createElement("span"); sp.textContent = TM.pas + " :"; sp.className = "note"; pasL.appendChild(sp);
     [0.1, 1, 10, 50].forEach(function (v) { var b = document.createElement("button"); b.textContent = v + " mm"; if (v === pasDeplacement) b.className = "actif"; b.onclick = function () { pasDeplacement = v; ficheComplete(i, zone); }; pasL.appendChild(b); });
     bloc.appendChild(pasL);
     var croix = document.createElement("div"); croix.className = "croixDep";
     [["", null], ["Y+", ["Y", 1]], ["", null], ["Z+", ["Z", 1]],
-     ["X\u2212", ["X", -1]], ["\u2302XY", "homexy"], ["X+", ["X", 1]], ["\u2302Z", "homez"],
+     ["X\u2212", ["X", -1]], ["XY", "homexy"], ["X+", ["X", 1]], ["Z", "homez"],
      ["", null], ["Y\u2212", ["Y", -1]], ["", null], ["Z\u2212", ["Z", -1]]].forEach(function (c) {
       if (!c[1]) { croix.appendChild(document.createElement("span")); return; }
-      var b = document.createElement("button"); b.textContent = c[0];
+      var b = document.createElement("button"); if (typeof c[1] === "string") { b.innerHTML = MAISON; b.title = b.ariaLabel = TM.origine.replace(/^\u2302\s*/, "").replace(/\s*\(.*\)$/, "") + " " + c[0]; }
+      b.appendChild(document.createTextNode(c[0]));
       b.onclick = function () { if (typeof c[1] === "string") deplacer(i, c[1]); else deplacer(i, "jog", c[1][0], c[1][1] * pasDeplacement); };
       croix.appendChild(b);
     });

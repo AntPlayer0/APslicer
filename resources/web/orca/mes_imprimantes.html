@@ -34,8 +34,8 @@
   .nom { font-weight: 600; font-size: 15px; word-break: break-word; }
   .info { color: #aaa; font-size: 12px; margin-top: 3px; word-break: break-all; }
   .etat { display: inline-block; border-radius: 4px; font-size: 11px; padding: 2px 7px; margin-top: 6px; background: #444; }
-  .e-impression { background: #2b6fd6; } .e-fini { background: #2f8f46; } .e-pause { background: #c47a0c; } .e-libre { background: #4a4a4a; }
-  .e-horsligne { background: #333; color: #999; } .e-erreur { background: #b08a00; }
+  .e-impression { background: #2b6fd6; } .e-fini { background: #2f8f46; } .e-pause { background: #8a7400; } .e-alerte { background: #b85c00; } .e-filament { background: #8b3fc7; } .e-libre { background: #4a4a4a; }
+  .e-horsligne { background: #333; color: #999; } .e-erreur { background: #c62828; }
   .temps { display: flex; gap: 14px; font-size: 13px; margin-top: 8px; color: #ddd; }
   .prog { height: 6px; background: #444; border-radius: 3px; margin-top: 8px; overflow: hidden; }
   .prog div { height: 100%; background: #2b6fd6; width: 0; }
@@ -158,6 +158,7 @@
   .blocFiche { border-top: 1px solid #34373d; margin-top: 12px; padding-top: 4px; }
   .blocFiche .note { color: #999; font-size: 12px; margin: 4px 0; }
   .croixDep { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-top: 8px; }
+  .croixDep svg, .blocFiche button svg { width: 15px; height: 15px; vertical-align: -2px; margin-right: 5px; }
   .croixDep button { padding: 8px 0; font-size: 12px; }
   .derniere { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
   .derniere img { max-width: 140px; max-height: 110px; border-radius: 6px; background: #111; }
@@ -168,10 +169,11 @@
   #surv { flex: 1; display: none; overflow: auto; padding: 12px; background: #0f1013; }
   .survGrille { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
   .tuile { position: relative; aspect-ratio: 16 / 9; background: #000; border: 2px solid var(--lumiere, #333); border-radius: 8px; overflow: hidden; cursor: zoom-in; }
-  .tuile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tuile img, .tuile video { width: 100%; height: 100%; object-fit: cover; display: block; }
   .tuile.sansImage img { visibility: hidden; }
   .tuile.sansImage::after { content: "\1F4F7"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 34px; opacity: .3; }
-  .tuile .bas { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 10px 7px; background: linear-gradient(transparent, rgba(0,0,0,.85)); display: flex; flex-direction: column; gap: 2px; font-size: 12px; }
+  .tuile video, .cam video { position: absolute; inset: 0; }
+  .tuile .bas { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; padding: 18px 10px 7px; background: linear-gradient(transparent, rgba(0,0,0,.85)); display: flex; flex-direction: column; gap: 2px; font-size: 12px; }
   .tuile .bas b { font-size: 13px; }
   .tuile .bas .infos { color: #cfd3d8; }
   .tuile.grande { cursor: default; max-height: calc(100vh - 140px); margin: 0 auto; }
@@ -179,8 +181,8 @@
   .survSans { color: #888; font-size: 12px; margin-top: 12px; }
   #stats { display: none; background: #262626; border-bottom: 1px solid #3a3a3a; padding: 8px 12px; font-size: 13px; color: #ccc; align-items: center; gap: 10px; flex-wrap: wrap; }
   #stats span { flex: 1; min-width: 260px; }
-  .cam { margin-top: 8px; border-radius: 6px; overflow: hidden; background: #111; aspect-ratio: 16 / 9; }
-  .cam img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .cam { position: relative; margin-top: 8px; border-radius: 6px; overflow: hidden; background: #111; aspect-ratio: 16 / 9; }
+  .cam img, .cam video { width: 100%; height: 100%; object-fit: cover; display: block; }
   #vue { flex: 1; border: 0; background: #1e1e1e; display: none; min-height: 0; }
   #message { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: #333; padding: 8px 14px; border-radius: 6px; display: none; font-size: 13px; }
 </style>
@@ -213,6 +215,8 @@
 <script src="bobines_vides.js"></script>
 <script src="filament.js"></script>
 <script src="timelapse.js"></script>
+<script src="camera.js"></script>
+<script src="alertes.js"></script>
 <script>
 var T = apsTexte({
   titre: "Mes imprimantes", retour: "\u2190 Toutes mes imprimantes", grille: "Grille", atelier: "Atelier 3D",
@@ -275,17 +279,20 @@ function lireReseau(i) {
     if (k >= essais.length) return Promise.resolve({ code: "horsligne" });
     var e = essais[k++];
     if (e.t === "moonraker") {
-      return requete("GET", e.b + "/printer/objects/query?print_stats&extruder&heater_bed&display_status&toolhead&extruder1&extruder2&extruder3&extruder4&extruder5", null, cleReseau(i)).then(function (r) {
+      return requete("GET", e.b + "/printer/objects/query?print_stats&extruder&heater_bed&display_status&toolhead&extruder1&extruder2&extruder3&extruder4&extruder5&webhooks" + APSAlertes.objets(i), null, cleReseau(i)).then(function (r) {
         var d = json(r);
+        if (r.statut === 503 && i.api) return requete("GET", e.b + "/printer/info", null, cleReseau(i)).then(function (r2) { // Klipper arrêté, son serveur répond
+          var n = (json(r2) || {}).result; return n && n.state && n.state !== "ready" ? { code: "erreur", message: n.state_message } : suivant();
+        });
         if (r.statut !== 200 || !d || !d.result) return suivant();
         i.api = e;
         var s = d.result.status, ps = s.print_stats || {}, st = ps.state, n = 1, tete = ((s.toolhead || {}).extruder || "").match(/^extruder(\d*)$/);
         while (n < 6 && s["extruder" + n] && s["extruder" + n].temperature != null) n++; // plusieurs têtes
-        return { code: st === "printing" ? "impression" : st === "paused" ? "pause" : st === "error" ? "erreur" : st === "complete" ? "fini" : "libre", duree: ps.print_duration,
+        return APSAlertes.klipper(i, { code: st === "printing" ? "impression" : st === "paused" ? "pause" : st === "error" ? "erreur" : st === "complete" ? "fini" : "libre", duree: ps.print_duration,
                  buse: s.extruder && s.extruder.temperature, buseC: s.extruder && s.extruder.target,
                  plateau: s.heater_bed && s.heater_bed.temperature, plateauC: s.heater_bed && s.heater_bed.target,
                  prog: s.display_status ? s.display_status.progress : null, fichier: ps.filename, utilise_mm: ps.filament_used, couche: ps.info ? ps.info.current_layer : null,
-                 tetes: n, active: tete && tete[1] ? +tete[1] : 0 };
+                 tetes: n, active: tete && tete[1] ? +tete[1] : 0 }, s);
       });
     }
     var h = cleReseau(i);
@@ -301,7 +308,7 @@ function lireReseau(i) {
         return { code: st.indexOf("printing") === 0 ? "impression" : st.indexOf("paus") === 0 ? "pause" : st.indexOf("error") === 0 ? "erreur" : fini ? "fini" : "libre",
                  duree: j.progress && j.progress.printTime,
                  buse: t.tool0 && t.tool0.actual, buseC: t.tool0 && t.tool0.target, plateau: t.bed && t.bed.actual, plateauC: t.bed && t.bed.target,
-                 prog: j.progress && j.progress.completion != null ? j.progress.completion / 100 : null, fichier: j.job && j.job.file && j.job.file.name, tetes: n, active: 0, utilise_tetes: util };
+                 prog: j.progress && j.progress.completion != null ? j.progress.completion / 100 : null, fichier: j.job && j.job.file && j.job.file.name, tetes: n, active: 0, utilise_tetes: util, message: j.state };
       });
     });
   }
@@ -326,14 +333,16 @@ function brancherCreality(i) {
     if (d.usedMaterialLength != null) e.utilise_mm = +d.usedMaterialLength; // mm, impression en cours
     if (d.boxsInfo && Array.isArray(d.boxsInfo.materialBoxs)) e.cfs = d.boxsInfo.materialBoxs; // bobines du boîtier CFS
     if (d.state != null) e.etat_brut = +d.state;
+    APSAlertes.creality(e, d);
     // État comme Creality : 1 impression, 5 pause ; « terminé » seulement s'il reste un fichier fini à 100 %
     // (avant, une imprimante au repos restait « Terminé » à cause de la progression de la dernière impression)
-    if (e.etat_brut === 1) e.code = "impression";
-    else if (e.etat_brut === 5) e.code = "pause";
+    if (e.etat_brut === 1 || e.etat_brut === 8 || e.etat_brut === 9) e.code = "impression"; // 8 reprise, 9 démarrage
+    else if (e.etat_brut === 5 || e.etat_brut === 6) e.code = "pause";
     else if (e.fichier && e.prog >= 1) e.code = "fini";
     else if (e.etat_brut == null && e.prog > 0 && e.prog < 1) e.code = "impression"; // pas d'état reçu : la progression parle
     else e.code = "libre";
     if (d.printJobTime != null) e.duree = +d.printJobTime;
+    e.code = APSAlertes.code(i, e);
     i.etat = e; dessiner();
   };
   i.ws.onclose = function () { i.ws = null; i.etat = { code: "horsligne" }; dessiner(); };
@@ -351,7 +360,7 @@ function imageCamera(i) {
     var id = prochain++;
     attentes[id] = function (s, c) {
       if (s !== 200 || !c) return ok(null);
-      try { var b = atob(c), t = new Uint8Array(b.length); for (var k = 0; k < b.length; k++) t[k] = b.charCodeAt(k); ok(new Blob([t], { type: "image/jpeg" })); } catch (e) { ok(null); }
+      try { var b = atob(c), t = new Uint8Array(b.length); for (var k = 0; k < b.length; k++) t[k] = b.charCodeAt(k); APSCam.orienterPhoto(new Blob([t], { type: "image/jpeg" }), i).then(ok); } catch (e) { ok(null); }
     };
     if (!envoyer({ aps: "http", id: id, methode: "GET", url: i.apercu + (i.apercu.indexOf("?") < 0 ? "?" : "&") + "t=" + Date.now(), image: true })) { delete attentes[id]; ok(null); }
     setTimeout(function () { if (attentes[id]) { delete attentes[id]; ok(null); } }, 12000);
@@ -390,7 +399,7 @@ function actualiser() {
     }
     if (i.lecture) return;
     i.lecture = true;
-    lireReseau(i).then(function (e) { i.etat = e; i.lecture = false; suivreVideo(i); dessinerBandeau(); dessiner(); }, function () { i.lecture = false; });
+    lireReseau(i).then(function (e) { e.code = APSAlertes.code(i, e); i.etat = e; i.lecture = false; APSCam.lire(i); suivreVideo(i); dessinerBandeau(); dessiner(); }, function () { i.lecture = false; });
   });
 }
 
@@ -433,7 +442,8 @@ function remplirFiche(i, zone) {
   var a = document.createElement("div"); a.className = "info";
   a.textContent = T.adresse + " : " + hote(i) + (i.api || i.type === "creality" ? " \u00b7 " + T.type[i.type === "creality" ? "creality" : i.api.t] : "") + (i.actuelle === "1" ? " \u00b7 " + T.actuelle : "");
   zone.appendChild(a);
-  var e = i.etat, st = document.createElement("span"); st.className = "etat e-" + e.code; st.textContent = T[e.code] || T.inconnu; zone.appendChild(st);
+  var e = i.etat, st = document.createElement("span"); st.className = "etat e-" + APSAlertes.aspect(i); st.textContent = APSAlertes.nomEtat(i) || T.inconnu; zone.appendChild(st);
+  var al = APSAlertes.bandeau(i); if (al) zone.appendChild(al);
   var t = document.createElement("div"); t.className = "temps"; t.textContent = T.buse + " " + deg(e.buse, e.buseC) + "   " + T.plateau + " " + deg(e.plateau, e.plateauC); zone.appendChild(t);
   if (window.APSFilament) zone.appendChild(APSFilament.bloc(hote(i).split(":")[0], { cfs: e.cfs, utilise_mm: e.utilise_mm, fichier: e.fichier, tetes: e.tetes, active: e.active, utilise_tetes: e.utilise_tetes, cmd: commandes(i) }, dessiner)); // filament restant
   if (i.tl) { var bt = document.createElement("div"); bt.style.marginTop = "8px"; bt.appendChild(i.tl.z); zone.appendChild(bt); } // vidéo accélérée
@@ -445,11 +455,12 @@ function remplirFiche(i, zone) {
   }
   if (e.duree != null) { var d = document.createElement("div"); d.className = "fichier"; d.textContent = T.duree + " : " + hms(e.duree); zone.appendChild(d); }
   var cam = camera2(i); if (cam) zone.appendChild(cam);
+  var sv = APSAlertes.reglages(i, !!cam); if (sv) zone.appendChild(sv); // détection par la caméra, capteur de filament
   var ac = document.createElement("div"); ac.className = "actions"; boutonsActions(i, ac); zone.appendChild(ac);
 }
 // Aperçu caméra dans la fiche (image fixe rafraîchie toutes les 2 s, sans clignoter : la nouvelle image
 // remplace l'ancienne seulement quand elle est chargée). Klipper/OctoPrint : l'aperçu donné par APslicer ;
-// Creality K1/K2 : le flux de la machine sur le port 8080.
+// Creality K1/K2 : la vidéo en direct (camera.js), ou l'image du port 8080 des anciens micrologiciels.
 var cams = {};
 function camera2(i) {
   if (i.etat.code === "horsligne") return null;
@@ -459,15 +470,21 @@ function camera2(i) {
   if (!c) {
     c = cams[i.base] = { boite: document.createElement("div"), img: document.createElement("img"), quand: 0, ok: false };
     c.boite.className = "cam"; c.img.alt = ""; c.boite.appendChild(c.img);
-    c.img.onload = function () { c.ok = true; c.boite.style.display = ""; };
-    c.img.onerror = function () { if (!c.ok) c.boite.style.display = "none"; };
+    c.boite.appendChild(APSCam.outils(i, function () { orienterCam(c, i); }));
+    c.img.onload = function () { if (!c.ok) { c.ok = true; orienterCam(c, i); } c.boite.style.display = ""; c.img.style.visibility = ""; };
+    c.img.onerror = function () { if (c.ok) return; if (i.type === "creality") c.img.style.visibility = "hidden"; else c.boite.style.display = "none"; };
   }
   if (Date.now() - c.quand > 2000) {
     c.quand = Date.now();
     var n = new Image(); n.onload = function () { c.img.src = n.src; }; n.onerror = c.img.onerror;
     n.src = url + (url.indexOf("?") < 0 ? "?" : "&") + "t=" + c.quand;
   }
+  orienterCam(c, i);
   return c.boite;
+}
+function orienterCam(c, i) {
+  APSCam.orienter(c.img, i);
+  if (i.type === "creality") APSCam.poser(i, c.boite, c.ok); // K1 / K2 : vidéo en direct
 }
 function dessinerGrille() {
   grille.innerHTML = "";
@@ -540,6 +557,7 @@ function afficher() {
 function ouvrir(i, unique) {
   if (i.api && i.api.t === "octoprint") { envoyer({ aps: "fenetre", url: i.url, titre: i.nom }); return; } // OctoPrint refuse d'être affiché dans une autre page
   document.getElementById("mur").style.display = "none"; document.getElementById("surv").style.display = "none"; atelier.style.display = "none";
+  APSCam.fermerTout(); // une Creality n'envoie sa vidéo qu'à une page à la fois
   vue.style.display = "block"; vue.src = i.url;
   retour.style.display = unique ? "none" : ""; titre.textContent = i.nom; boutonsVues(false);
   document.getElementById("bFenetre").style.display = "";

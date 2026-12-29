@@ -8,8 +8,9 @@
 //     Téléchargements : APslicer le repère tant que l'onglet est ouvert et l'importe ;
 //  3) les boutons « Ouvrir dans PrusaSlicer / OrcaSlicer / Bambu Studio / Cura… » des sites ouvrent le modèle dans APslicer ;
 //  4) un ZIP (Thingiverse, Cults3D…) est ouvert comme tel : APslicer propose les pièces qu'il contient ;
-//  5) MakerWorld n'est plus proposé (il plante dans une fenêtre intégrée) ; un lien vers lui s'ouvre dans le navigateur et ce qu'on y
-//     télécharge arrive quand même sur le plateau (le dossier Téléchargements est surveillé 30 minutes) ;
+//  5) la fenêtre se présente aux sites comme le vrai navigateur qu'elle est, jamais comme Bambu Studio (WebView.cpp) : MakerWorld marche
+//     donc comme les autres. Si la page d'un site plante quand même deux fois de suite, elle s'ouvre dans le navigateur de l'ordinateur
+//     et ce qu'on y télécharge arrive sur le plateau (le dossier Téléchargements est surveillé 30 minutes) ;
 //  6) sous Windows, APslicer prend la main sur les téléchargements de la page (WebView2) : le fichier ne passe
 //     plus par le dossier Téléchargements, il est enregistré par APslicer puis posé sur le plateau, avec la
 //     connexion du site (fichiers réservés aux membres compris). Un ZIP est déballé : seules les pièces
@@ -18,6 +19,7 @@
 //  7) après un téléchargement demandé dans l'onglet, une petite fenêtre propose (comme un navigateur) :
 //     « Ouvrir dans APslicer », « Enregistrer sur mon PC » ou « Les deux ». Le choix peut être retenu ; il se
 //     change dans la liste « Après un téléchargement » en haut de l'onglet (réglage apslicer_telechargement).
+#include "APslicerLiens.hpp"
 #include "GUI.hpp"
 #include "GUI_App.hpp"
 #include "MainFrame.hpp"
@@ -38,6 +40,7 @@
 
 #include <boost/algorithm/string.hpp>
 #include <boost/filesystem.hpp>
+#include <boost/log/trivial.hpp>
 #include <boost/nowide/fstream.hpp>
 
 #include <wx/filedlg.h>
@@ -143,19 +146,13 @@ public:
         m_mode->Bind(wxEVT_COMBOBOX, [this](wxCommandEvent&) { enregistrer_mode(m_mode->GetSelection()); });
         bar->Add(m_mode, 0, wxALIGN_CENTER_VERTICAL | wxALL, FromDIP(6));
         sizer->Add(bar, 0, wxEXPAND);
-        m_web = WebView::CreateWebView(this, sites().front().second);
+        m_web = WebView::CreateWebView(this, sites().front().second, true);
         if (m_web) sizer->Add(m_web, 1, wxEXPAND);
         SetSizer(sizer);
 
         m_sites->Bind(wxEVT_COMBOBOX, [this](wxCommandEvent&) {
             const int i = m_sites->GetSelection();
             if (i < 0 || i >= int(sites().size())) return;
-            if (sites()[i].first == "MakerWorld") {
-                // MakerWorld ne s'affiche pas dans une fenêtre intégrée : navigateur de l'ordinateur + surveillance
-                wxLaunchDefaultBrowser(sites()[i].second);
-                m_externe_jusqua = std::time(nullptr) + 30 * 60;
-                return;
-            }
             if (m_web) WebView::LoadUrl(m_web, sites()[i].second);
         });
         Bind(wxEVT_SHOW, [this](wxShowEvent& e) { // demandé par la page « Mes clouds » de l'accueil
@@ -171,14 +168,9 @@ public:
         if (m_web) {
             m_web->Bind(wxEVT_WEBVIEW_NAVIGATING, [this](wxWebViewEvent& e) {
                 if (!m_laisser.IsEmpty() && e.GetURL() == m_laisser) { m_laisser.clear(); e.Skip(); return; } // téléchargé par la page
-                if (const wxString f = slicer_link_file(e.GetURL()); !f.IsEmpty()) { e.Veto(); download(f); }
+                if (const wxString f = aps_fichier_du_lien(e.GetURL()); !f.IsEmpty()) { e.Veto(); download(f, aps_nom_du_lien(e.GetURL())); }
                 else if (est_lien_logiciel(e.GetURL())) e.Veto(); // jamais un autre logiciel
                 else if (is_model_url(e.GetURL())) { e.Veto(); download(e.GetURL()); }
-                else if (e.GetURL().Lower().Contains("makerworld.com")) {
-                    e.Veto(); // voir plus haut : MakerWorld passe par le navigateur de l'ordinateur
-                    wxLaunchDefaultBrowser(e.GetURL());
-                    m_externe_jusqua = std::time(nullptr) + 30 * 60;
-                }
                 else e.Skip();
             });
             m_web->Bind(wxEVT_WEBVIEW_NEWWINDOW, [this](wxWebViewEvent& e) {
@@ -187,7 +179,7 @@ public:
                 e.Veto();
                 const wxString url = e.GetURL();
                 if (url.IsEmpty() || m_web == nullptr) return;
-                if (const wxString f = slicer_link_file(url); !f.IsEmpty()) download(f);
+                if (const wxString f = aps_fichier_du_lien(url); !f.IsEmpty()) download(f, aps_nom_du_lien(url));
                 else if (is_model_url(url)) download(url);
                 else WebView::LoadUrl(m_web, url);
             });
@@ -257,6 +249,7 @@ private:
             {"Printables", "https://www.printables.com/model"},
             {"Thingiverse", "https://www.thingiverse.com/"},
             {"Cults3D", wxGetApp().current_language_code_safe().StartsWith("fr") ? "https://cults3d.com/fr" : "https://cults3d.com/en"} /* la page « gratuit » n'existe plus (404) */,
+            {"MakerWorld", wxGetApp().current_language_code_safe().StartsWith("fr") ? "https://makerworld.com/fr" : "https://makerworld.com/"},
             {"Creality Cloud", "https://www.crealitycloud.com/"},
         };
         return s;
@@ -276,24 +269,6 @@ private:
         std::string u = into_u8(url);
         if (const auto q = u.find_first_of("?#"); q != std::string::npos) u.resize(q);
         return is_model_file(u);
-    }
-
-    // Lien « ouvrir dans un logiciel » : prusaslicer://open?file=…, orcaslicer://…, bambustudio://…, crealityprint://…
-    // Toute adresse qui n'est pas une page web et qui contient l'adresse d'un fichier est prise par APslicer.
-    static wxString slicer_link_file(const wxString& url)
-    {
-        const wxString bas = url.Lower();
-        if (bas.StartsWith("http://") || bas.StartsWith("https://") || bas.StartsWith("about:") || bas.StartsWith("data:") ||
-            bas.StartsWith("blob:") || bas.StartsWith("javascript:") || bas.StartsWith("mailto:") || !bas.Contains("://"))
-            return {};
-        wxString decode = wxURI::Unescape(url);
-        for (int tour = 0; tour < 2 && decode.Contains("%3A"); ++tour) decode = wxURI::Unescape(decode);
-        int i = decode.Find("https://");
-        if (i == wxNOT_FOUND) i = decode.Find("http://");
-        if (i == wxNOT_FOUND) return {};
-        wxString f = decode.Mid(i);
-        if (const int fin = f.Find('&'); fin != wxNOT_FOUND && !is_model_url(f)) f = f.Left(fin);
-        return f;
     }
 
     static bool est_lien_logiciel(const wxString& url)
@@ -461,6 +436,21 @@ private:
                 &jeton);
             wv4->Release();
         }
+        // La page d'un site plante : on la recharge une fois, puis on passe par le navigateur de l'ordinateur
+        EventRegistrationToken jeton_panne;
+        wv->add_ProcessFailed(
+            Microsoft::WRL::Callback<ICoreWebView2ProcessFailedEventHandler>(
+                [this, alive](ICoreWebView2*, ICoreWebView2ProcessFailedEventArgs* args) -> HRESULT {
+                    COREWEBVIEW2_PROCESS_FAILED_KIND genre;
+                    if (args == nullptr || FAILED(args->get_ProcessFailedKind(&genre)) ||
+                        (genre != COREWEBVIEW2_PROCESS_FAILED_KIND_RENDER_PROCESS_EXITED &&
+                         genre != COREWEBVIEW2_PROCESS_FAILED_KIND_BROWSER_PROCESS_EXITED))
+                        return S_OK;
+                    const bool page_seule = genre == COREWEBVIEW2_PROCESS_FAILED_KIND_RENDER_PROCESS_EXITED;
+                    wxGetApp().CallAfter([this, alive, page_seule]() { if (*alive) page_plantee(page_seule); });
+                    return S_OK;
+                }).Get(),
+            &jeton_panne);
         ICoreWebView2_18* wv18 = nullptr;
         if (SUCCEEDED(wv->QueryInterface(IID_PPV_ARGS(&wv18))) && wv18 != nullptr) {
             EventRegistrationToken jeton;
@@ -472,11 +462,11 @@ private:
                         if (FAILED(args->get_Uri(&uri)) || uri == nullptr) return S_OK;
                         const wxString url(uri);
                         CoTaskMemFree(uri);
-                        const wxString f = slicer_link_file(url);
+                        const wxString f = aps_fichier_du_lien(url);
                         if (!f.IsEmpty() || est_lien_logiciel(url)) {
                             args->put_Cancel(TRUE); // jamais PrusaSlicer, Bambu Studio, Creality Print…
                             if (!f.IsEmpty() && *alive)
-                                wxGetApp().CallAfter([this, alive, f]() { if (*alive) download(f); });
+                                wxGetApp().CallAfter([this, alive, f, nom = aps_nom_du_lien(url)]() { if (*alive) download(f, nom); });
                         }
                         return S_OK;
                     }).Get(),
@@ -486,11 +476,25 @@ private:
 #endif
     }
 
-    void download(const wxString& url)
+    void page_plantee(bool page_seule)
+    {
+        const std::time_t maintenant = std::time(nullptr);
+        const bool        deja       = maintenant - m_panne < 120;
+        m_panne                      = maintenant;
+        BOOST_LOG_TRIVIAL(error) << "APslicer : la page de l'onglet Modeles a plante" << (deja ? " deux fois" : "");
+        if (page_seule && !deja) { m_web->Reload(); return; }
+        const int i = m_sites->GetSelection();
+        if (i < 0 || i >= int(sites().size())) return;
+        wxLaunchDefaultBrowser(sites()[i].second);
+        m_externe_jusqua = maintenant + 30 * 60;
+    }
+
+    // nom : celui donné par le site, plus clair que celui de l'adresse
+    void download(const wxString& url, const wxString& nom = wxString())
     {
         std::string u = into_u8(url);
         std::string base = u.substr(0, u.find_first_of("?#"));
-        std::string name = base.substr(base.find_last_of('/') + 1);
+        std::string name = nom.IsEmpty() ? base.substr(base.find_last_of('/') + 1) : into_u8(nom);
         for (char& c : name)
             if (std::string("\\/:*?\"<>|").find(c) != std::string::npos) c = '_';
         if (name.empty() || name.size() > 120) name = "modele_" + std::to_string(std::time(nullptr));
@@ -555,6 +559,7 @@ private:
     std::set<std::string>              m_imported;
     std::map<std::string, std::uintmax_t> m_tailles;
     std::time_t                        m_externe_jusqua = 0;
+    std::time_t                        m_panne = 0; // dernière page plantée
     bool                               m_branche = false;
     wxString                           m_laisser; // adresse que la page télécharge elle-même
     std::shared_ptr<std::atomic<bool>> m_alive = std::make_shared<std::atomic<bool>>(true);
