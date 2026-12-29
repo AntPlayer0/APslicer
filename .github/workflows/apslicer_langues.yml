@@ -54,7 +54,8 @@ jobs:
           name: ${{ github.sha }}-tests-linux-x86_64
       - run: |
           tar -xf build_tests.tar
-          "$(find build/tests -name slic3rutils_tests -type f | head -1)" "[APslicer]" --durations yes
+          which xvfb-run || sudo apt-get install -y xvfb
+          xvfb-run -a "$(find build/tests -name slic3rutils_tests -type f | head -1)" "[APslicer]" --durations yes
   captures:
     needs: [choix, linux]
     if: ${{ !cancelled() && needs.choix.result == 'success' && needs.linux.result != 'failure' }}

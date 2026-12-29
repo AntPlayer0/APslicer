@@ -13,6 +13,7 @@
 #include <wx/scrolwin.h>
 #include <wx/sizer.h>
 #include <wx/toplevel.h>
+#include <wx/weakref.h>
 #include <wx/window.h>
 
 #include "libslic3r/AppConfig.hpp"
@@ -110,7 +111,8 @@ public:
         // la poignée suit le champ : cachée quand le champ est caché (réglage masqué, autre mode…)
         if (m_cible != nullptr) {
             Show(m_cible->IsShown());
-            m_cible->Bind(wxEVT_SHOW, [this](wxShowEvent& e) { Show(e.IsShown()); e.Skip(); });
+            m_cible->Bind(wxEVT_SHOW, &ApsPoigneeHauteur::suivre, this);
+            m_min = m_cible->GetMinSize();
         }
         SetToolTip(_L("Drag to change the height of this field"));
         Bind(wxEVT_PAINT, [this](wxPaintEvent&) {
@@ -148,8 +150,16 @@ public:
         Bind(wxEVT_MOUSE_CAPTURE_LOST, [this](wxMouseCaptureLostEvent&) { m_actif = false; });
     }
 
+    // le champ reprend sa taille normale avant de servir sur une autre page
+    ~ApsPoigneeHauteur() override { if (m_cible != nullptr) m_cible->SetMinSize(m_min); }
+
 private:
-    wxWindow* m_cible{nullptr};
+    // Le logiciel garde les champs en réserve et les réutilise sur d'autres pages, alors que la poignée est effacée avec la sienne.
+    // Lié ainsi (méthode, pas fonction anonyme), wxWidgets coupe le lien tout seul ; sinon le champ réutilisé appelle une poignée morte : plantage
+    void suivre(wxShowEvent& e) { Show(e.IsShown()); e.Skip(); }
+
+    wxWeakRef<wxWindow> m_cible;
+    wxSize    m_min;
     int       m_depart{0};
     int       m_h0{0};
     bool      m_actif{false};
@@ -168,7 +178,8 @@ public:
         SetCursor(wxCursor(wxCURSOR_SIZEWE)); // flèche gauche/droite sur toute la hauteur, à droite du champ
         if (m_cible != nullptr) {
             Show(m_cible->IsShown());
-            m_cible->Bind(wxEVT_SHOW, [this](wxShowEvent& e) { Show(e.IsShown()); e.Skip(); });
+            m_cible->Bind(wxEVT_SHOW, &ApsPoigneeLargeur::suivre, this);
+            m_min = m_cible->GetMinSize();
         }
         SetToolTip(_L("Drag to change the width of this field"));
         Bind(wxEVT_PAINT, [this](wxPaintEvent&) {
@@ -208,8 +219,16 @@ public:
         Bind(wxEVT_MOUSE_CAPTURE_LOST, [this](wxMouseCaptureLostEvent&) { m_actif = false; });
     }
 
+    // le champ reprend sa taille normale avant de servir sur une autre page
+    ~ApsPoigneeLargeur() override { if (m_cible != nullptr) m_cible->SetMinSize(m_min); }
+
 private:
-    wxWindow* m_cible{nullptr};
+    // Le logiciel garde les champs en réserve et les réutilise sur d'autres pages, alors que la poignée est effacée avec la sienne.
+    // Lié ainsi (méthode, pas fonction anonyme), wxWidgets coupe le lien tout seul ; sinon le champ réutilisé appelle une poignée morte : plantage
+    void suivre(wxShowEvent& e) { Show(e.IsShown()); e.Skip(); }
+
+    wxWeakRef<wxWindow> m_cible;
+    wxSize    m_min;
     wxSizer*  m_rangee{nullptr};
     wxSizer*  m_colonne{nullptr};
     int       m_depart{0};
@@ -258,7 +277,7 @@ public:
         Bind(wxEVT_LEFT_UP, [this](wxMouseEvent&) { fin(); });
         Bind(wxEVT_LEFT_DCLICK, [this](wxMouseEvent&) { choisie() = ORIGINE; m_actif = true; fin(); });
         Bind(wxEVT_MOUSE_CAPTURE_LOST, [this](wxMouseCaptureLostEvent&) { m_actif = false; });
-        barre->Bind(wxEVT_SIZE, [this](wxSizeEvent& e) { placer(); e.Skip(); }); // la mise en page normale suit
+        barre->Bind(wxEVT_SIZE, &ApsPoigneeProfil::taille, this); // la mise en page normale suit
     }
 
     ~ApsPoigneeProfil() override { toutes().erase(std::remove(toutes().begin(), toutes().end(), this), toutes().end()); }
@@ -269,6 +288,7 @@ private:
         static std::vector<ApsPoigneeProfil*> v;
         return v;
     }
+    void taille(wxSizeEvent& e) { placer(); e.Skip(); }
     static constexpr int ORIGINE = 400, MINI = 140; // sans l'agrandissement de Windows
 
     static int& choisie()
