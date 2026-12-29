@@ -1,5 +1,8 @@
 // APslicer : textes des pages de l'onglet Appareil (anglais -> eu)
 window.APS_DICO = {
+"Hide the panel": "Ezkutatu panela",
+"Show the panel": "Erakutsi panela",
+"Drag to change the size, double-click for the automatic size": "Arrastatu tamaina aldatzeko, klik bikoitza tamaina automatikorako",
 "Warning": "Kontuz",
 "Out of filament": "Filamenturik ez",
 "Load a new spool, then resume the print.": "Jarri bobina berri bat eta jarraitu inprimatzen.",

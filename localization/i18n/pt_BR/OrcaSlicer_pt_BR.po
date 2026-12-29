@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 20:48+0100\n"
+"POT-Creation-Date: 2026-12-29 16:39+0100\n"
 "PO-Revision-Date: 2026-10-30 19:59-0300\n"
 "Last-Translator: Alexandre Folle de Menezes\n"
 "Language-Team: Portuguese, Brazilian\n"
@@ -42698,6 +42698,63 @@ msgstr "A placa está vazia."
 #, boost-format
 msgid "The plate is too big for this printer: %1% x %2% x %3% mm, and it can print %4% x %5% x %6% mm."
 msgstr "A placa é grande demais para esta impressora: %1% x %2% x %3% mm, e ela pode imprimir %4% x %5% x %6% mm."
+
+# AI Translated
+#, boost-format
+msgid ""
+"This model uses several colors: %1%.\n"
+"\n"
+"Can your printer \"%2%\" change filament by itself (AMS, CFS, MMU box...)?"
+msgstr ""
+"Este modelo usa várias cores: %1%.\n"
+"\n"
+"Sua impressora \"%2%\" consegue trocar de filamento sozinha (unidade AMS, CFS, MMU...)?"
+
+# AI Translated
+msgid "Several colors"
+msgstr "Várias cores"
+
+# AI Translated
+msgid "Yes, keep the colors"
+msgstr "Sim, manter as cores"
+
+# AI Translated
+msgid "No, a single color"
+msgstr "Não, uma única cor"
+
+# AI Translated
+msgid "Model loaded in a single color, because your printer does not change filament by itself."
+msgstr "Modelo carregado em uma única cor, porque sua impressora não troca de filamento sozinha."
+
+# AI Translated
+msgid "Ask me again next time"
+msgstr "Perguntar novamente na próxima vez"
+
+# AI Translated
+#, boost-format
+msgid ""
+"\"%1%\" is too big for your printer.\n"
+"\n"
+"Part: %2%\n"
+"Printer: %3%"
+msgstr ""
+"\"%1%\" é grande demais para sua impressora.\n"
+"\n"
+"Peça: %2%\n"
+"Impressora: %3%"
+
+# AI Translated
+msgid "What do you want to do?"
+msgstr "O que você deseja fazer?"
+
+# AI Translated
+#, boost-format
+msgid "Resize to %1%%%"
+msgstr "Redimensionar para %1%%%"
+
+# AI Translated
+msgid "Import anyway"
+msgstr "Importar mesmo assim"
 
 # AI Translated
 msgid "Bambu Connect is not installed on this computer. It is the free program made by Bambu Lab to print from other slicers. Open its page?"

@@ -1,5 +1,8 @@
 // APslicer : textes des pages de l'onglet Appareil (anglais -> hu)
 window.APS_DICO = {
+"Hide the panel": "Panel elrejtése",
+"Show the panel": "Panel megjelenítése",
+"Drag to change the size, double-click for the automatic size": "Húzza a méret módosításához, dupla kattintás az automatikus mérethez",
 "Warning": "Figyelem",
 "Out of filament": "Elfogyott a filament",
 "Load a new spool, then resume the print.": "Tegyen be új tekercset, majd folytassa a nyomtatást.",

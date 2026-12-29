@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 20:48+0100\n"
+"POT-Creation-Date: 2026-12-29 16:39+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -36995,6 +36995,46 @@ msgstr ""
 
 #, possible-boost-format
 msgid "The plate is too big for this printer: %1% x %2% x %3% mm, and it can print %4% x %5% x %6% mm."
+msgstr ""
+
+#, possible-boost-format
+msgid ""
+"This model uses several colors: %1%.\n"
+"\n"
+"Can your printer \"%2%\" change filament by itself (AMS, CFS, MMU box...)?"
+msgstr ""
+
+msgid "Several colors"
+msgstr ""
+
+msgid "Yes, keep the colors"
+msgstr ""
+
+msgid "No, a single color"
+msgstr ""
+
+msgid "Model loaded in a single color, because your printer does not change filament by itself."
+msgstr ""
+
+msgid "Ask me again next time"
+msgstr ""
+
+#, possible-boost-format
+msgid ""
+"\"%1%\" is too big for your printer.\n"
+"\n"
+"Part: %2%\n"
+"Printer: %3%"
+msgstr ""
+
+msgid "What do you want to do?"
+msgstr ""
+
+#, possible-boost-format
+msgid "Resize to %1%%%"
+msgstr ""
+
+msgid "Import anyway"
 msgstr ""
 
 msgid "Bambu Connect is not installed on this computer. It is the free program made by Bambu Lab to print from other slicers. Open its page?"

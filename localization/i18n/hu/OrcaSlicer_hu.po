@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 20:48+0100\n"
+"POT-Creation-Date: 2026-12-29 16:39+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -44796,6 +44796,63 @@ msgstr "A tálca üres."
 #, boost-format
 msgid "The plate is too big for this printer: %1% x %2% x %3% mm, and it can print %4% x %5% x %6% mm."
 msgstr "A tálca túl nagy ehhez a nyomtatóhoz: %1% x %2% x %3% mm, a nyomtató pedig %4% x %5% x %6% mm-t tud nyomtatni."
+
+# AI Translated
+#, boost-format
+msgid ""
+"This model uses several colors: %1%.\n"
+"\n"
+"Can your printer \"%2%\" change filament by itself (AMS, CFS, MMU box...)?"
+msgstr ""
+"Ez a modell több színt használ: %1%.\n"
+"\n"
+"A(z) „%2%” nyomtató magától tud filamentet váltani (AMS, CFS, MMU egység…)?"
+
+# AI Translated
+msgid "Several colors"
+msgstr "Több szín"
+
+# AI Translated
+msgid "Yes, keep the colors"
+msgstr "Igen, maradjanak a színek"
+
+# AI Translated
+msgid "No, a single color"
+msgstr "Nem, egyetlen szín"
+
+# AI Translated
+msgid "Model loaded in a single color, because your printer does not change filament by itself."
+msgstr "A modell egy színnel lett betöltve, mert a nyomtató nem vált magától filamentet."
+
+# AI Translated
+msgid "Ask me again next time"
+msgstr "Legközelebb kérdezze meg újra"
+
+# AI Translated
+#, boost-format
+msgid ""
+"\"%1%\" is too big for your printer.\n"
+"\n"
+"Part: %2%\n"
+"Printer: %3%"
+msgstr ""
+"A(z) „%1%” túl nagy a nyomtatóhoz.\n"
+"\n"
+"Alkatrész: %2%\n"
+"Nyomtató: %3%"
+
+# AI Translated
+msgid "What do you want to do?"
+msgstr "Mit szeretne tenni?"
+
+# AI Translated
+#, boost-format
+msgid "Resize to %1%%%"
+msgstr "Átméretezés erre: %1%%%"
+
+# AI Translated
+msgid "Import anyway"
+msgstr "Importálás mindenképp"
 
 # AI Translated
 msgid "Bambu Connect is not installed on this computer. It is the free program made by Bambu Lab to print from other slicers. Open its page?"

@@ -1,5 +1,8 @@
 // APslicer : textes des pages de l'onglet Appareil (anglais -> zh_CN)
 window.APS_DICO = {
+"Hide the panel": "隐藏面板",
+"Show the panel": "显示面板",
+"Drag to change the size, double-click for the automatic size": "拖动可更改大小，双击恢复自动大小",
 "Warning": "注意",
 "Out of filament": "耗材用完",
 "Load a new spool, then resume the print.": "请装上新的料盘，然后继续打印。",

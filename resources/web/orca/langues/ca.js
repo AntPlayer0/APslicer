@@ -1,5 +1,8 @@
 // APslicer : textes des pages de l'onglet Appareil (anglais -> ca)
 window.APS_DICO = {
+"Hide the panel": "Amaga el tauler",
+"Show the panel": "Mostra el tauler",
+"Drag to change the size, double-click for the automatic size": "Arrossegueu per canviar la mida, doble clic per a la mida automàtica",
 "Warning": "Atenció",
 "Out of filament": "Sense filament",
 "Load a new spool, then resume the print.": "Poseu una bobina nova i repreneu la impressió.",

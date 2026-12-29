@@ -1,5 +1,8 @@
 // APslicer : textes des pages de l'onglet Appareil (anglais -> ja)
 window.APS_DICO = {
+"Hide the panel": "パネルを隠す",
+"Show the panel": "パネルを表示",
+"Drag to change the size, double-click for the automatic size": "ドラッグでサイズ変更、ダブルクリックで自動サイズ",
 "Warning": "注意",
 "Out of filament": "フィラメント切れ",
 "Load a new spool, then resume the print.": "新しいスプールをセットして、印刷を再開してください。",

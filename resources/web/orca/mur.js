@@ -162,6 +162,8 @@ function construireMur(zone) {
   var pages = document.createElement("div"); pages.className = "murPages"; defile.appendChild(pages);
   corps.appendChild(defile);
   var fiche = document.createElement("div"); fiche.id = "murFiche"; corps.appendChild(fiche);
+  var dedans = document.createElement("div"); dedans.id = "murFicheIn"; fiche.appendChild(dedans);
+  murCote = APSPanneau.cote(fiche, "fiche"); murCote.voir(false);
   zone.appendChild(corps);
   // Ctrl + molette : zoom
   defile.addEventListener("wheel", function (e) { if (!e.ctrlKey) return; e.preventDefault(); murZoom = Math.min(1.4, Math.max(0.35, murZoom * (e.deltaY > 0 ? 0.92 : 1.08))); r.value = Math.round(murZoom * 100); r.oninput(); }, { passive: false });
@@ -256,20 +258,20 @@ function choisirPourCasier(n) {
   document.getElementById("mur").appendChild(d);
 }
 // Fiche d'une imprimante par-dessus le mur
-var murChoisie = null;
+var murChoisie = null, murCote = null;
 function ficheMur(i) {
   murChoisie = i;
   var f = document.getElementById("murFiche"); if (!f) return;
-  f.style.display = "block"; ficheComplete(i, f);
+  f.style.display = "block"; murCote.voir(true); ficheComplete(i, document.getElementById("murFicheIn"));
   Array.prototype.forEach.call(document.querySelectorAll("#mur .casier"), function (el) { el.classList.toggle("choisi", el.dataset.cle && el.dataset.cle.indexOf(i.base + "|") === 0); });
 }
 function fermerFicheMur() {
-  murChoisie = null; var f = document.getElementById("murFiche"); if (f) f.style.display = "none";
+  murChoisie = null; var f = document.getElementById("murFiche"); if (f) { f.style.display = "none"; murCote.voir(false); }
   Array.prototype.forEach.call(document.querySelectorAll("#mur .casier.choisi"), function (el) { el.classList.remove("choisi"); });
 }
 function majFicheMur() {
   var f = document.getElementById("murFiche");
-  if (murChoisie && f && f.style.display === "block" && !f.contains(document.activeElement)) ficheComplete(murChoisie, f);
+  if (murChoisie && f && f.style.display === "block" && !f.contains(document.activeElement)) ficheComplete(murChoisie, document.getElementById("murFicheIn"));
 }
 
 /* ---------- surveillance : toutes les caméras ---------- */
@@ -438,6 +440,7 @@ function ficheComplete(i, zone) {
     zone.insertBefore(der, ac);
     afficherDerniere(i, contenu, occupe);
   }
+  APSPanneau.plier(zone);
 }
 function deplacer(i, quoi, axe, mm) {
   var fait;

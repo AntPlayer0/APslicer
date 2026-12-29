@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OrcaSlicer V2.5.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 20:48+0100\n"
+"POT-Creation-Date: 2026-12-29 16:39+0100\n"
 "PO-Revision-Date: 2026-02-25 13:38+0300\n"
 "Last-Translator: Felix14_v2\n"
 "Language-Team: Felix14_v2 (ДС/ТГ: @felix14_v2, почта: aleks111001@list.ru), Andylg <andylg@yandex.ru>\n"
@@ -44237,6 +44237,63 @@ msgstr "Стол пуст."
 #, boost-format
 msgid "The plate is too big for this printer: %1% x %2% x %3% mm, and it can print %4% x %5% x %6% mm."
 msgstr "Стол слишком велик для этого принтера: %1% x %2% x %3% мм, а он печатает %4% x %5% x %6% мм."
+
+# AI Translated
+#, boost-format
+msgid ""
+"This model uses several colors: %1%.\n"
+"\n"
+"Can your printer \"%2%\" change filament by itself (AMS, CFS, MMU box...)?"
+msgstr ""
+"В этой модели несколько цветов: %1%.\n"
+"\n"
+"Умеет ли ваш принтер «%2%» сам менять филамент (блок AMS, CFS, MMU...)?"
+
+# AI Translated
+msgid "Several colors"
+msgstr "Несколько цветов"
+
+# AI Translated
+msgid "Yes, keep the colors"
+msgstr "Да, сохранить цвета"
+
+# AI Translated
+msgid "No, a single color"
+msgstr "Нет, один цвет"
+
+# AI Translated
+msgid "Model loaded in a single color, because your printer does not change filament by itself."
+msgstr "Модель загружена в одном цвете, так как принтер не меняет филамент сам."
+
+# AI Translated
+msgid "Ask me again next time"
+msgstr "Спросить снова в следующий раз"
+
+# AI Translated
+#, boost-format
+msgid ""
+"\"%1%\" is too big for your printer.\n"
+"\n"
+"Part: %2%\n"
+"Printer: %3%"
+msgstr ""
+"«%1%» слишком велика для вашего принтера.\n"
+"\n"
+"Деталь: %2%\n"
+"Принтер: %3%"
+
+# AI Translated
+msgid "What do you want to do?"
+msgstr "Что вы хотите сделать?"
+
+# AI Translated
+#, boost-format
+msgid "Resize to %1%%%"
+msgstr "Изменить размер до %1%%%"
+
+# AI Translated
+msgid "Import anyway"
+msgstr "Всё равно импортировать"
 
 # AI Translated
 msgid "Bambu Connect is not installed on this computer. It is the free program made by Bambu Lab to print from other slicers. Open its page?"

@@ -1,5 +1,8 @@
 // APslicer : textes des pages de l'onglet Appareil (anglais -> tr)
 window.APS_DICO = {
+"Hide the panel": "Paneli gizle",
+"Show the panel": "Paneli göster",
+"Drag to change the size, double-click for the automatic size": "Boyutu değiştirmek için sürükleyin, otomatik boyut için çift tıklayın",
 "Warning": "Dikkat",
 "Out of filament": "Filament bitti",
 "Load a new spool, then resume the print.": "Yeni bir makara takın, sonra baskıya devam edin.",

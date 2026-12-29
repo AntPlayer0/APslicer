@@ -1,5 +1,8 @@
 // APslicer : textes des pages de l'onglet Appareil (anglais -> vi)
 window.APS_DICO = {
+"Hide the panel": "Ẩn bảng",
+"Show the panel": "Hiện bảng",
+"Drag to change the size, double-click for the automatic size": "Kéo để đổi kích thước, nhấp đúp để dùng kích thước tự động",
 "Warning": "Chú ý",
 "Out of filament": "Hết sợi nhựa",
 "Load a new spool, then resume the print.": "Lắp cuộn mới rồi tiếp tục in.",

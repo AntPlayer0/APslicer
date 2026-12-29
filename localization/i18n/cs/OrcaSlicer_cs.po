@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 20:48+0100\n"
+"POT-Creation-Date: 2026-12-29 16:39+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Jakub Hencl\n"
 "Language-Team: \n"
@@ -45113,6 +45113,63 @@ msgstr "Podložka je prázdná."
 #, boost-format
 msgid "The plate is too big for this printer: %1% x %2% x %3% mm, and it can print %4% x %5% x %6% mm."
 msgstr "Podložka je pro tuto tiskárnu příliš velká: %1% x %2% x %3% mm, tiskárna zvládne %4% x %5% x %6% mm."
+
+# AI Translated
+#, boost-format
+msgid ""
+"This model uses several colors: %1%.\n"
+"\n"
+"Can your printer \"%2%\" change filament by itself (AMS, CFS, MMU box...)?"
+msgstr ""
+"Tento model používá více barev: %1%.\n"
+"\n"
+"Umí vaše tiskárna „%2%“ sama měnit filament (jednotka AMS, CFS, MMU…)?"
+
+# AI Translated
+msgid "Several colors"
+msgstr "Více barev"
+
+# AI Translated
+msgid "Yes, keep the colors"
+msgstr "Ano, zachovat barvy"
+
+# AI Translated
+msgid "No, a single color"
+msgstr "Ne, jediná barva"
+
+# AI Translated
+msgid "Model loaded in a single color, because your printer does not change filament by itself."
+msgstr "Model byl načten v jedné barvě, protože vaše tiskárna sama nemění filament."
+
+# AI Translated
+msgid "Ask me again next time"
+msgstr "Příště se znovu zeptat"
+
+# AI Translated
+#, boost-format
+msgid ""
+"\"%1%\" is too big for your printer.\n"
+"\n"
+"Part: %2%\n"
+"Printer: %3%"
+msgstr ""
+"„%1%“ je na vaši tiskárnu příliš velký.\n"
+"\n"
+"Díl: %2%\n"
+"Tiskárna: %3%"
+
+# AI Translated
+msgid "What do you want to do?"
+msgstr "Co chcete udělat?"
+
+# AI Translated
+#, boost-format
+msgid "Resize to %1%%%"
+msgstr "Změnit velikost na %1%%%"
+
+# AI Translated
+msgid "Import anyway"
+msgstr "Přesto importovat"
 
 # AI Translated
 msgid "Bambu Connect is not installed on this computer. It is the free program made by Bambu Lab to print from other slicers. Open its page?"

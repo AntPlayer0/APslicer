@@ -1,5 +1,8 @@
 // APslicer : textes des pages de l'onglet Appareil (anglais -> lt)
 window.APS_DICO = {
+"Hide the panel": "Slėpti skydelį",
+"Show the panel": "Rodyti skydelį",
+"Drag to change the size, double-click for the automatic size": "Vilkite dydžiui keisti, dukart spustelėkite automatiniam dydžiui",
 "Warning": "Dėmesio",
 "Out of filament": "Baigėsi gija",
 "Load a new spool, then resume the print.": "Įdėkite naują ritę ir tęskite spausdinimą.",

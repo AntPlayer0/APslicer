@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 20:48+0100\n"
+"POT-Creation-Date: 2026-12-29 16:39+0100\n"
 "PO-Revision-Date: 2026-08-21 23:18+0300\n"
 "Last-Translator: GlauTech\n"
 "Language-Team: \n"
@@ -44696,6 +44696,63 @@ msgstr "Plaka boş."
 #, boost-format
 msgid "The plate is too big for this printer: %1% x %2% x %3% mm, and it can print %4% x %5% x %6% mm."
 msgstr "Plaka bu yazıcı için çok büyük: %1% x %2% x %3% mm; yazıcı %4% x %5% x %6% mm basabilir."
+
+# AI Translated
+#, boost-format
+msgid ""
+"This model uses several colors: %1%.\n"
+"\n"
+"Can your printer \"%2%\" change filament by itself (AMS, CFS, MMU box...)?"
+msgstr ""
+"Bu model birden fazla renk kullanıyor: %1%.\n"
+"\n"
+"\"%2%\" yazıcınız filamenti kendi kendine değiştirebiliyor mu (AMS, CFS, MMU ünitesi...)?"
+
+# AI Translated
+msgid "Several colors"
+msgstr "Birden fazla renk"
+
+# AI Translated
+msgid "Yes, keep the colors"
+msgstr "Evet, renkleri koru"
+
+# AI Translated
+msgid "No, a single color"
+msgstr "Hayır, tek renk"
+
+# AI Translated
+msgid "Model loaded in a single color, because your printer does not change filament by itself."
+msgstr "Yazıcınız filamenti kendi kendine değiştirmediği için model tek renk olarak yüklendi."
+
+# AI Translated
+msgid "Ask me again next time"
+msgstr "Bir dahaki sefere tekrar sor"
+
+# AI Translated
+#, boost-format
+msgid ""
+"\"%1%\" is too big for your printer.\n"
+"\n"
+"Part: %2%\n"
+"Printer: %3%"
+msgstr ""
+"\"%1%\" yazıcınız için çok büyük.\n"
+"\n"
+"Parça: %2%\n"
+"Yazıcı: %3%"
+
+# AI Translated
+msgid "What do you want to do?"
+msgstr "Ne yapmak istiyorsunuz?"
+
+# AI Translated
+#, boost-format
+msgid "Resize to %1%%%"
+msgstr "%%%1% boyutuna getir"
+
+# AI Translated
+msgid "Import anyway"
+msgstr "Yine de içe aktar"
 
 # AI Translated
 msgid "Bambu Connect is not installed on this computer. It is the free program made by Bambu Lab to print from other slicers. Open its page?"

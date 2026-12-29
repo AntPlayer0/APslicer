@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OrcaSlicer 2.3.0-rc\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 20:48+0100\n"
+"POT-Creation-Date: 2026-12-29 16:39+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Krzysztof Morga <<tlumaczeniebs@gmail.com>>\n"
 "Language-Team: \n"
@@ -45277,6 +45277,63 @@ msgstr "Płyta jest pusta."
 #, boost-format
 msgid "The plate is too big for this printer: %1% x %2% x %3% mm, and it can print %4% x %5% x %6% mm."
 msgstr "Płyta jest za duża dla tej drukarki: %1% x %2% x %3% mm, a drukarka mieści %4% x %5% x %6% mm."
+
+# AI Translated
+#, boost-format
+msgid ""
+"This model uses several colors: %1%.\n"
+"\n"
+"Can your printer \"%2%\" change filament by itself (AMS, CFS, MMU box...)?"
+msgstr ""
+"Ten model używa kilku kolorów: %1%.\n"
+"\n"
+"Czy drukarka „%2%” potrafi sama zmieniać filament (moduł AMS, CFS, MMU...)?"
+
+# AI Translated
+msgid "Several colors"
+msgstr "Kilka kolorów"
+
+# AI Translated
+msgid "Yes, keep the colors"
+msgstr "Tak, zachowaj kolory"
+
+# AI Translated
+msgid "No, a single color"
+msgstr "Nie, jeden kolor"
+
+# AI Translated
+msgid "Model loaded in a single color, because your printer does not change filament by itself."
+msgstr "Model wczytano w jednym kolorze, ponieważ drukarka nie zmienia sama filamentu."
+
+# AI Translated
+msgid "Ask me again next time"
+msgstr "Zapytaj ponownie następnym razem"
+
+# AI Translated
+#, boost-format
+msgid ""
+"\"%1%\" is too big for your printer.\n"
+"\n"
+"Part: %2%\n"
+"Printer: %3%"
+msgstr ""
+"„%1%” jest za duży dla tej drukarki.\n"
+"\n"
+"Część: %2%\n"
+"Drukarka: %3%"
+
+# AI Translated
+msgid "What do you want to do?"
+msgstr "Co chcesz zrobić?"
+
+# AI Translated
+#, boost-format
+msgid "Resize to %1%%%"
+msgstr "Zmień rozmiar do %1%%%"
+
+# AI Translated
+msgid "Import anyway"
+msgstr "Importuj mimo to"
 
 # AI Translated
 msgid "Bambu Connect is not installed on this computer. It is the free program made by Bambu Lab to print from other slicers. Open its page?"

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 20:48+0100\n"
+"POT-Creation-Date: 2026-12-29 16:39+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Heiko Liebscher <hliebschergmail.com>\n"
 "Language-Team: \n"
@@ -44391,6 +44391,63 @@ msgstr "Die Druckplatte ist leer."
 #, boost-format
 msgid "The plate is too big for this printer: %1% x %2% x %3% mm, and it can print %4% x %5% x %6% mm."
 msgstr "Die Druckplatte ist zu groß für diesen Drucker: %1% x %2% x %3% mm, er kann %4% x %5% x %6% mm drucken."
+
+# AI Translated
+#, boost-format
+msgid ""
+"This model uses several colors: %1%.\n"
+"\n"
+"Can your printer \"%2%\" change filament by itself (AMS, CFS, MMU box...)?"
+msgstr ""
+"Dieses Modell verwendet mehrere Farben: %1%.\n"
+"\n"
+"Kann Ihr Drucker „%2%“ das Filament selbst wechseln (AMS-, CFS-, MMU-Einheit...)?"
+
+# AI Translated
+msgid "Several colors"
+msgstr "Mehrere Farben"
+
+# AI Translated
+msgid "Yes, keep the colors"
+msgstr "Ja, Farben behalten"
+
+# AI Translated
+msgid "No, a single color"
+msgstr "Nein, eine einzige Farbe"
+
+# AI Translated
+msgid "Model loaded in a single color, because your printer does not change filament by itself."
+msgstr "Modell in einer einzigen Farbe geladen, da Ihr Drucker das Filament nicht selbst wechselt."
+
+# AI Translated
+msgid "Ask me again next time"
+msgstr "Beim nächsten Mal erneut fragen"
+
+# AI Translated
+#, boost-format
+msgid ""
+"\"%1%\" is too big for your printer.\n"
+"\n"
+"Part: %2%\n"
+"Printer: %3%"
+msgstr ""
+"„%1%“ ist zu groß für Ihren Drucker.\n"
+"\n"
+"Teil: %2%\n"
+"Drucker: %3%"
+
+# AI Translated
+msgid "What do you want to do?"
+msgstr "Was möchten Sie tun?"
+
+# AI Translated
+#, boost-format
+msgid "Resize to %1%%%"
+msgstr "Auf %1%%% verkleinern"
+
+# AI Translated
+msgid "Import anyway"
+msgstr "Trotzdem importieren"
 
 # AI Translated
 msgid "Bambu Connect is not installed on this computer. It is the free program made by Bambu Lab to print from other slicers. Open its page?"

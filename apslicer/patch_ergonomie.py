@@ -4085,3 +4085,28 @@ ThumbnailsList Plater::priv::generate_thumbnails("""),
          '            ws_send(ioc, ws, to_string(s->second == "1" ? json{{"method", "set"}, {"params", {{"aiSw", 1}, {"aiDetection", 1}, {"aiPausePrint", 1}}}} :\n'
          '                                                          json{{"method", "set"}, {"params", {{"aiDetection", 0}}}}));\n'
          '        const std::vector<std::string> commands = start_print_commands(multi_color, gcode_path, extended_info);\n')])
+    # Un modèle qui arrive s'adapte à l'imprimante : couleurs, taille, place (APslicerArrivee.hpp)
+    patch('src/slic3r/GUI/Plater.cpp', [
+        ('#include "APslicerAutreModele.hpp"\n#include "APslicerListe', '#include "APslicerAutreModele.hpp"\n#include "APslicerArrivee.hpp"\n#include "APslicerListe'),
+        ('(load_model && !load_config)) {\n                        std::set<int> extruderIds;',
+         '(load_model && !load_config)) {\n                        // APslicer : une seule couleur si l\'imprimante ne change pas de filament toute seule\n'
+         '                        aps_adapter_couleurs(q, model);\n                        std::set<int> extruderIds;'),
+        ('            BOOST_LOG_TRIVIAL(info) << __FUNCTION__ << ":" << __LINE__ << boost::format(", before load_model_objects, count %1%")%model.objects.size();\n            auto loaded_idxs',
+         '            // APslicer : pièce plus grande que l\'imprimante : redimensionner, importer quand même ou annuler\n'
+         '            if (!is_project_file && !load_old_project && !aps_verifier_taille(q, model, Vec3d(this->bed.build_volume().bounding_volume2d().size().x(), this->bed.build_volume().bounding_volume2d().size().y(), this->bed.build_volume().printable_height())))\n'
+         '                continue;\n'
+         '            BOOST_LOG_TRIVIAL(info) << __FUNCTION__ << ":" << __LINE__ << boost::format(", APslicer: before load_model_objects, count %1%")%model.objects.size();\n            auto loaded_idxs'),
+        ('        auto loaded_idxs = load_model_objects(new_model->objects, false, false, new_model_auto_drop,\n',
+         '        if (!aps_verifier_taille(q, *new_model, Vec3d(this->bed.build_volume().bounding_volume2d().size().x(), this->bed.build_volume().bounding_volume2d().size().y(), this->bed.build_volume().printable_height()))) { // APslicer\n'
+         '            q->skip_thumbnail_invalid = false;\n            return empty_result;\n        }\n'
+         '        auto loaded_idxs = load_model_objects(new_model->objects, false /* APslicer */, false, new_model_auto_drop,\n'),
+        ('    q->schedule_background_process(true);\n    q->mark_plate_toolbar_image_dirty();\n    if (invalid_bed_exclude_area) {',
+         '    // APslicer : pièces d\'un projet étranger rangées sur le plateau, un autre seulement s\'il manque de la place\n'
+         '    if (load_model && !load_config && !obj_idxs.empty() && std::any_of(input_files.begin(), input_files.end(), [](const fs::path& p) { return boost::algorithm::iends_with(p.string(), ".3mf"); }))\n'
+         '        aps_ranger_si_besoin(obj_idxs);\n'
+         '    q->schedule_background_process(true);\n    q->mark_plate_toolbar_image_dirty(); // APslicer\n    if (invalid_bed_exclude_area) {'),
+        ('            else if (max_ratio > 10) {', '            else if (allow_negative_z && max_ratio > 10) {'),
+        ('const fs::path& file)\n{\n    if (is_geometry_only_3mf(file.string()))',
+         'const fs::path& file)\n{\n    // APslicer : un modèle téléchargé dans l\'onglet Modèles n\'apporte que ses pièces, jamais ses réglages ni ses plateaux\n'
+         '    if (file.parent_path().filename() == "apslicer_modeles")\n        return LoadType::LoadGeometry;\n    if (is_geometry_only_3mf(file.string()))'),
+    ])

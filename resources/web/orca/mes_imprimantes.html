@@ -17,7 +17,7 @@
   #barre { display: flex; gap: 8px; align-items: center; padding: 8px 10px; background: #2a2a2a; min-height: 34px; flex-wrap: wrap; }
   #barre b { font-size: 15px; margin-right: 8px; }
   .espace { flex: 1; }
-  #bandeau { padding: 4px 10px 8px; background: #2a2a2a; }
+  #bandeau { flex: none; padding: 4px 10px 6px; background: #2a2a2a; }
   button { background: #3a3a3a; color: #fff; border: 0; border-radius: 6px; padding: 7px 12px; cursor: pointer; font-size: 13px; }
   button:hover { background: #4a4a4a; }
   button.actif { background: var(--aps, #E8590C); color: var(--aps-sur, #fff); }
@@ -151,6 +151,9 @@
   .casier.trouve { animation: trouve 1.2s ease-out 2; }
   @keyframes trouve { 0% { box-shadow: 0 0 0 0 rgba(232,89,12,.9); transform: scale(1.06); } 100% { box-shadow: 0 0 0 26px rgba(232,89,12,0); transform: scale(1); } }
   #murFiche { display: none; position: relative; flex: none; width: clamp(300px, 28vw, 420px); overflow: auto; background: #1d1f23; border-left: 1px solid #34373d; padding: 16px; }
+  #murFicheIn { columns: 290px auto; column-gap: 22px; }
+  #murFicheIn > * { break-inside: avoid; }
+  #murFiche { container-type: inline-size; } @container (min-width: 600px) { #murFicheIn { padding-top: 28px; } } /* 2 colonnes : place pour la croix */
   #murFiche .nom { font-size: 17px; font-weight: 700; padding-right: 30px; }
   #murFiche .fermerFiche { position: absolute; right: 10px; top: 10px; width: 30px; height: 30px; padding: 0; border-radius: 50%; }
   #murFiche .large { width: 100%; margin: 10px 0 2px; padding: 9px; }
@@ -208,6 +211,7 @@
   <iframe id="vue" allow="camera; microphone; autoplay; fullscreen"></iframe>
   <div id="message"></div>
 <script src="langue.js"></script>
+<script src="panneau.js"></script>
 <script src="lib/three.min.js"></script>
 <script src="img/atelier/textures.js" onerror="void 0"></script>
 <script src="atelier3d.js"></script>
@@ -454,7 +458,10 @@ function remplirFiche(i, zone) {
     var f = document.createElement("div"); f.className = "fichier"; f.textContent = Math.round(e.prog * 100) + " %" + (e.fichier ? " \u00b7 " + e.fichier : ""); zone.appendChild(f);
   }
   if (e.duree != null) { var d = document.createElement("div"); d.className = "fichier"; d.textContent = T.duree + " : " + hms(e.duree); zone.appendChild(d); }
-  var cam = camera2(i); if (cam) zone.appendChild(cam);
+  var cam = camera2(i); if (cam) {
+    var bc = document.createElement("div"), hc = document.createElement("div"); bc.className = "blocFiche"; hc.className = "sousTitre"; hc.textContent = TB.c;
+    bc.appendChild(hc); bc.appendChild(cam); zone.appendChild(bc);
+  }
   var sv = APSAlertes.reglages(i, !!cam); if (sv) zone.appendChild(sv); // détection par la caméra, capteur de filament
   var ac = document.createElement("div"); ac.className = "actions"; boutonsActions(i, ac); zone.appendChild(ac);
 }
@@ -522,11 +529,13 @@ function boutonsVues(visible) {
   document.getElementById("bFerme").style.display = visible ? "" : "none";
 }
 // Au-dessus de la page d'une imprimante Klipper / OctoPrint : filament et vidéo accélérée, comme pour les Creality
+var TB = apsTexte({ t: "Filament et vid\u00e9o acc\u00e9l\u00e9r\u00e9e", c: "Cam\u00e9ra" }, { t: "Filament", c: "Camera" });
 function dessinerBandeau() {
   var b = document.getElementById("bandeau"), i = courante;
-  if (vue.style.display !== "block" || !i || i.type === "creality" || i.type === "local") { b.style.display = "none"; return; }
+  if (!dessinerBandeau.pan) dessinerBandeau.pan = APSPanneau.bandeau(b, "bandeau", TB.t);
+  if (vue.style.display !== "block" || !i || i.type === "creality" || i.type === "local") { dessinerBandeau.pan.voir(false); return; }
   if (window.APSFilament && APSFilament.ouvert) return;
-  b.style.display = ""; b.innerHTML = "";
+  dessinerBandeau.pan.voir(true); b.innerHTML = "";
   if (i.tl) b.appendChild(i.tl.z);
   if (window.APSFilament) b.appendChild(APSFilament.bloc(hote(i).split(":")[0], { cfs: null, utilise_mm: i.etat.utilise_mm, fichier: i.etat.fichier, tetes: i.etat.tetes, active: i.etat.active, utilise_tetes: i.etat.utilise_tetes, cmd: commandes(i) }, dessinerBandeau));
 }

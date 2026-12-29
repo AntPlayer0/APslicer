@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 20:48+0100\n"
+"POT-Creation-Date: 2026-12-29 16:39+0100\n"
 "PO-Revision-Date: 2025-10-02 17:43+0700\n"
 "Last-Translator: \n"
 "Language-Team: hainguyen.ts13@gmail.com\n"
@@ -45519,6 +45519,63 @@ msgstr "Plate trống."
 #, boost-format
 msgid "The plate is too big for this printer: %1% x %2% x %3% mm, and it can print %4% x %5% x %6% mm."
 msgstr "Plate quá lớn đối với máy in này: %1% x %2% x %3% mm, trong khi máy in được %4% x %5% x %6% mm."
+
+# AI Translated
+#, boost-format
+msgid ""
+"This model uses several colors: %1%.\n"
+"\n"
+"Can your printer \"%2%\" change filament by itself (AMS, CFS, MMU box...)?"
+msgstr ""
+"Mô hình này dùng nhiều màu: %1%.\n"
+"\n"
+"Máy in \"%2%\" của bạn có tự đổi sợi nhựa được không (hộp AMS, CFS, MMU...)?"
+
+# AI Translated
+msgid "Several colors"
+msgstr "Nhiều màu"
+
+# AI Translated
+msgid "Yes, keep the colors"
+msgstr "Có, giữ các màu"
+
+# AI Translated
+msgid "No, a single color"
+msgstr "Không, một màu duy nhất"
+
+# AI Translated
+msgid "Model loaded in a single color, because your printer does not change filament by itself."
+msgstr "Mô hình được tải với một màu, vì máy in của bạn không tự đổi sợi nhựa."
+
+# AI Translated
+msgid "Ask me again next time"
+msgstr "Hỏi lại tôi lần sau"
+
+# AI Translated
+#, boost-format
+msgid ""
+"\"%1%\" is too big for your printer.\n"
+"\n"
+"Part: %2%\n"
+"Printer: %3%"
+msgstr ""
+"\"%1%\" quá lớn so với máy in của bạn.\n"
+"\n"
+"Chi tiết: %2%\n"
+"Máy in: %3%"
+
+# AI Translated
+msgid "What do you want to do?"
+msgstr "Bạn muốn làm gì?"
+
+# AI Translated
+#, boost-format
+msgid "Resize to %1%%%"
+msgstr "Đổi kích thước còn %1%%%"
+
+# AI Translated
+msgid "Import anyway"
+msgstr "Vẫn nhập"
 
 # AI Translated
 msgid "Bambu Connect is not installed on this computer. It is the free program made by Bambu Lab to print from other slicers. Open its page?"

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 20:48+0100\n"
+"POT-Creation-Date: 2026-12-29 16:39+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -45910,6 +45910,63 @@ msgstr "プレートが空です。"
 #, boost-format
 msgid "The plate is too big for this printer: %1% x %2% x %3% mm, and it can print %4% x %5% x %6% mm."
 msgstr "プレートがこのプリンターには大きすぎます：%1% x %2% x %3% mm。造形可能サイズは %4% x %5% x %6% mm です。"
+
+# AI Translated
+#, boost-format
+msgid ""
+"This model uses several colors: %1%.\n"
+"\n"
+"Can your printer \"%2%\" change filament by itself (AMS, CFS, MMU box...)?"
+msgstr ""
+"このモデルは複数の色を使用しています: %1%色\n"
+"\n"
+"お使いのプリンター「%2%」は自動でフィラメントを交換できますか（AMS、CFS、MMUなど）？"
+
+# AI Translated
+msgid "Several colors"
+msgstr "複数の色"
+
+# AI Translated
+msgid "Yes, keep the colors"
+msgstr "はい、色を残す"
+
+# AI Translated
+msgid "No, a single color"
+msgstr "いいえ、1色にする"
+
+# AI Translated
+msgid "Model loaded in a single color, because your printer does not change filament by itself."
+msgstr "プリンターが自動でフィラメントを交換しないため、モデルを1色で読み込みました。"
+
+# AI Translated
+msgid "Ask me again next time"
+msgstr "次回もう一度確認する"
+
+# AI Translated
+#, boost-format
+msgid ""
+"\"%1%\" is too big for your printer.\n"
+"\n"
+"Part: %2%\n"
+"Printer: %3%"
+msgstr ""
+"「%1%」はお使いのプリンターには大きすぎます。\n"
+"\n"
+"パーツ: %2%\n"
+"プリンター: %3%"
+
+# AI Translated
+msgid "What do you want to do?"
+msgstr "どうしますか？"
+
+# AI Translated
+#, boost-format
+msgid "Resize to %1%%%"
+msgstr "%1%%%にサイズ変更"
+
+# AI Translated
+msgid "Import anyway"
+msgstr "このままインポート"
 
 # AI Translated
 msgid "Bambu Connect is not installed on this computer. It is the free program made by Bambu Lab to print from other slicers. Open its page?"

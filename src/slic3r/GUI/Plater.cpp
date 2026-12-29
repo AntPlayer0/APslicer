@@ -2,6 +2,7 @@
 #include "APslicerBoutonsBas.hpp"
 #include "APslicerImprimer.hpp"
 #include "APslicerAutreModele.hpp"
+#include "APslicerArrivee.hpp"
 #include "APslicerListeImprimantes.hpp"
 #include "APslicerModeleDevine.hpp"
 #include "APslicerCreality.hpp"
@@ -10120,6 +10121,8 @@ std::vector<size_t> Plater::priv::load_files(const std::vector<fs::path>& input_
                     // 1. add extruder for prusa model if the number of existing extruders is not enough
                     // 2. add extruder for BBS or Other model if only import geometry, by choice or by the checks above
                     if (en_3mf_file_type == En3mfType::From_Prusa || (load_model && !load_config)) {
+                        // APslicer : une seule couleur si l'imprimante ne change pas de filament toute seule
+                        aps_adapter_couleurs(q, model);
                         std::set<int> extruderIds;
                         for (ModelObject *o : model.objects) {
                             if (o->config.option("extruder")) extruderIds.insert(o->config.extruder());
@@ -10857,7 +10860,10 @@ std::vector<size_t> Plater::priv::load_files(const std::vector<fs::path>& input_
                 }
             }
 
-            BOOST_LOG_TRIVIAL(info) << __FUNCTION__ << ":" << __LINE__ << boost::format(", before load_model_objects, count %1%")%model.objects.size();
+            // APslicer : pièce plus grande que l'imprimante : redimensionner, importer quand même ou annuler
+            if (!is_project_file && !load_old_project && !aps_verifier_taille(q, model, Vec3d(this->bed.build_volume().bounding_volume2d().size().x(), this->bed.build_volume().bounding_volume2d().size().y(), this->bed.build_volume().printable_height())))
+                continue;
+            BOOST_LOG_TRIVIAL(info) << __FUNCTION__ << ":" << __LINE__ << boost::format(", APslicer: before load_model_objects, count %1%")%model.objects.size();
             auto loaded_idxs = load_model_objects(model.objects, is_project_file, false, true,
                 stage_geometry ? &import_display_options : nullptr);
             obj_idxs.insert(obj_idxs.end(), loaded_idxs.begin(), loaded_idxs.end());
@@ -10942,7 +10948,11 @@ std::vector<size_t> Plater::priv::load_files(const std::vector<fs::path>& input_
         // DONE when manually split to object ask users if looks_like_multipart and none have auto_drob disabled if they want to disable auto_drop for all resulting objects.
         // - add icon in object list, similar to fuzzy painting, etc.
 
-        auto loaded_idxs = load_model_objects(new_model->objects, false, false, new_model_auto_drop,
+        if (!aps_verifier_taille(q, *new_model, Vec3d(this->bed.build_volume().bounding_volume2d().size().x(), this->bed.build_volume().bounding_volume2d().size().y(), this->bed.build_volume().printable_height()))) { // APslicer
+            q->skip_thumbnail_invalid = false;
+            return empty_result;
+        }
+        auto loaded_idxs = load_model_objects(new_model->objects, false /* APslicer */, false, new_model_auto_drop,
             stage_geometry ? &import_display_options : nullptr);
         obj_idxs.insert(obj_idxs.end(), loaded_idxs.begin(), loaded_idxs.end());
 
@@ -11141,8 +11151,11 @@ std::vector<size_t> Plater::priv::load_files(const std::vector<fs::path>& input_
             save_geometry_import_options(*wxGetApp().app_config, entry.first, entry.second);
         save_geometry_import_name_policy(*wxGetApp().app_config, name_policy);
     }
+    // APslicer : pièces d'un projet étranger rangées sur le plateau, un autre seulement s'il manque de la place
+    if (load_model && !load_config && !obj_idxs.empty() && std::any_of(input_files.begin(), input_files.end(), [](const fs::path& p) { return boost::algorithm::iends_with(p.string(), ".3mf"); }))
+        aps_ranger_si_besoin(obj_idxs);
     q->schedule_background_process(true);
-    q->mark_plate_toolbar_image_dirty();
+    q->mark_plate_toolbar_image_dirty(); // APslicer
     if (invalid_bed_exclude_area) {
         GUI::show_error(q, _L("The excluded bed area is invalid. It must be a simple, non-self-intersecting polygon.") +
             "\n" + _L("The invalid area has been removed, so please define it again using a valid polygon."));
@@ -11219,7 +11232,7 @@ std::vector<size_t> Plater::priv::load_model_objects(const ModelObjectPtrs& mode
                 scaled_down = true;
                 break;
             }
-            else if (max_ratio > 10) {
+            else if (allow_negative_z && max_ratio > 10) {
                 MessageDialog dlg(q, _L("Your object appears to be too large, do you want to scale it down to fit the print bed automatically?") + "\n\n" + aps_tailles(size, max_ratio), _L("Object too large"),
                                   wxICON_QUESTION | wxYES_NO);
                 int           answer = dlg.ShowModal();
@@ -20240,6 +20253,9 @@ static std::string ap_imprimante_du_3mf(const fs::path& file)
 
 static LoadType choose_3mf_load_type(Plater& plater, const fs::path& file)
 {
+    // APslicer : un modèle téléchargé dans l'onglet Modèles n'apporte que ses pièces, jamais ses réglages ni ses plateaux
+    if (file.parent_path().filename() == "apslicer_modeles")
+        return LoadType::LoadGeometry;
     if (is_geometry_only_3mf(file.string()))
         return LoadType::LoadGeometry;
     // APslicer : un projet fait pour une autre imprimante ne remplace pas la tienne
