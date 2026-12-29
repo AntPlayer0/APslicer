@@ -1,4 +1,3 @@
-> **À lire en premier : apslicer/PLAN_4_0.md** (plan à jour, 25/12/2026).
 
 # Reprise automatique du chantier APslicer 2
 
