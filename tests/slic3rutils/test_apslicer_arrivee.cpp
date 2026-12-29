@@ -9,9 +9,9 @@
 using namespace Slic3r;
 using namespace Slic3r::GUI;
 
-static Polygon rectangle(double l, double p)
+static Slic3r::Polygon rectangle(double l, double p)
 {
-    return Polygon{Point::new_scale(0., 0.), Point::new_scale(l, 0.), Point::new_scale(l, p), Point::new_scale(0., p)};
+    return Slic3r::Polygon{Point::new_scale(0., 0.), Point::new_scale(l, 0.), Point::new_scale(l, p), Point::new_scale(0., p)};
 }
 
 TEST_CASE("a part bigger than the printer is measured", "[APslicer][Arrivee]")
