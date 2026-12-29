@@ -108,8 +108,9 @@
   .casier .lampe { position: absolute; left: 6px; right: 6px; top: 3px; height: 4px; border-radius: 3px; background: var(--lumiere); box-shadow: 0 0 14px 3px var(--lumiere); opacity: .95; }
   .casier::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 0%, var(--lumiere) 0%, transparent 62%); opacity: .2; pointer-events: none; }
   .casier[data-etat="horsligne"]::before, .casier.libre::before { opacity: .05; }
-  /* APslicer : une imprimante éteinte ou injoignable ne s'affiche pas sur le mur : seules les connectées comptent */
-  .casier[data-etat="horsligne"] { display: none; }
+  /* APslicer : une imprimante éteinte ou injoignable reste sur le mur, en gris */
+  .casier[data-etat="horsligne"] .contenu { filter: grayscale(1); opacity: .4; }
+  .casier[data-etat="horsligne"] .lampe { box-shadow: none; opacity: .5; }
   .casier[data-etat="erreur"] .lampe { animation: clignote 1s steps(2) infinite; }
   .casier .contenu { position: absolute; left: 6%; right: 6%; top: 9%; bottom: 30%; display: flex; align-items: center; justify-content: center; }
   .casier .dessin { width: 100%; height: 100%; filter: drop-shadow(0 6px 8px rgba(0,0,0,.6)); }
@@ -200,6 +201,7 @@
     <button id="bFerme"></button>
     <button id="bFenetre" style="display:none"></button>
     <span class="espace"></span>
+    <button id="bRemettre" style="display:none"></button>
     <button id="bConnecter"></button>
   </div>
   <div id="stats"><span id="statsTexte"></span><button id="statsOui"></button><button id="statsNon"></button></div>
@@ -513,8 +515,11 @@ function dessinerGrille() {
 // Une seule imprimante : sa page d'origine (Klipper, Creality…), rien d'autre, avec « + Connecter une imprimante » en haut.
 // À partir de 2 : le Mur (par défaut), la Surveillance (toutes les caméras) ou l'Atelier personnalisé en 3D.
 var deja3d = false, simple = false, seule = null; // seule : un OctoPrint tout seul, montré par sa fiche
+// Une seule imprimante à montrer (la seule connue, ou la seule qui reste quand les autres ont été retirées) : l'onglet redevient « Appareil »
+function uneSeule() { return liste.length <= 1 || visibles().length === 1; }
+function retirer(i) { retirees.push(i.base); garderRetirees(); fermerFicheMur(); dessiner.cle = null; afficher(); }
 function dessiner() {
-  simple = visibles().length <= 1 && liste.length <= 1;
+  simple = uneSeule();
   if (simple) {
     if (seule && !(window.APSFilament && APSFilament.ouvert)) { var z = document.getElementById("seule"); z.style.display = "block"; remplirFiche(seule, z); }
     return;
@@ -541,9 +546,12 @@ function dessinerBandeau() {
 }
 function choisirMode(m) { mode = m; try { localStorage.setItem("aps_vue", mode); } catch (e) {} afficher(); }
 function afficher() {
-  simple = liste.length <= 1;
-  if (simple && liste.length === 1) {
-    var s = liste[0];
+  simple = uneSeule();
+  var br = document.getElementById("bRemettre"); br.style.display = simple && liste.length > 1 ? "" : "none";
+  if (liste.length > 1) envoyer({ aps: "mur", n: simple ? 1 : liste.length }); // nom de l'onglet
+  if (simple && liste.length) {
+    var s = visibles()[0] || liste[0];
+    seule = null; document.getElementById("mur").style.display = document.getElementById("surv").style.display = "none"; atelier.style.display = "none";
     if (s.type === "creality" || s.klipper === "1") { ouvrir(s, true); return; }
     // Connexion « OctoPrint » : c'est peut-être Klipper (sa page) ou un vrai OctoPrint (sa fiche) ; sinon, la page de l'imprimante, comme avant
     titre.textContent = s.nom; boutonsVues(false); retour.style.display = "none"; vue.style.display = "none";
@@ -555,7 +563,7 @@ function afficher() {
     });
     return;
   }
-  vue.src = "about:blank"; vue.style.display = "none";
+  vue.src = "about:blank"; vue.style.display = "none"; seule = null; document.getElementById("seule").style.display = "none";
   document.getElementById("mur").style.display = mode === "mur" ? "flex" : "none";
   document.getElementById("surv").style.display = mode === "surv" ? "block" : "none";
   atelier.style.display = mode === "atelier" ? "block" : "none";
@@ -587,6 +595,8 @@ document.getElementById("bMur").onclick = function () { choisirMode("mur"); };
 document.getElementById("bSurv").onclick = function () { choisirMode("surv"); };
 document.getElementById("b3d").onclick = function () { choisirMode("atelier"); };
 document.getElementById("bConnecter").onclick = connecter;
+document.getElementById("bRemettre").textContent = T.remettre;
+document.getElementById("bRemettre").onclick = function () { retirees = []; garderRetirees(); courante = null; document.getElementById("bFenetre").style.display = "none"; afficher(); dessinerBandeau(); };
 document.getElementById("bFerme").onclick = function () { envoyer({ aps: "fenetre", url: location.href, titre: T.titre }); };
 document.getElementById("bFenetre").onclick = function () { if (courante) envoyer({ aps: "fenetre", url: courante.url, titre: courante.nom }); };
 retour.onclick = function () { courante = null; dessinerBandeau(); document.getElementById("bFenetre").style.display = "none"; afficher(); };

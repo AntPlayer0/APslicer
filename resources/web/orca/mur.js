@@ -150,6 +150,7 @@ function construireMur(zone) {
   [["ajouterCase", function () { choisirPourCasier(premierLibre()); }], ["cameras", function () { choisirMode("surv"); }], ["reglages", reglagesApparence]].forEach(function (b) {
     var x = document.createElement("button"); x.textContent = TM[b[0]]; x.onclick = b[1]; if (b[0] === "ajouterCase") x.className = "accent"; droite.appendChild(x);
   });
+  if (retirees.length) { var rm = document.createElement("button"); rm.textContent = T.remettre; rm.onclick = function () { retirees = []; garderRetirees(); zone.innerHTML = ""; dessinerMur(); }; droite.appendChild(rm); }
   haut.appendChild(droite);
   var z = document.createElement("label"); z.className = "zoom"; z.textContent = TM.zoom + " ";
   var r = document.createElement("input"); r.type = "range"; r.min = 35; r.max = 140; r.value = Math.round(murZoom * 100);
@@ -440,6 +441,7 @@ function ficheComplete(i, zone) {
     zone.insertBefore(der, ac);
     afficherDerniere(i, contenu, occupe);
   }
+  var rt = document.createElement("button"); rt.textContent = T.retirer; rt.style.marginTop = "14px"; rt.onclick = function () { retirer(i); }; zone.appendChild(rt); // on la retrouve avec « Afficher les imprimantes retirées »
   APSPanneau.plier(zone);
 }
 function deplacer(i, quoi, axe, mm) {

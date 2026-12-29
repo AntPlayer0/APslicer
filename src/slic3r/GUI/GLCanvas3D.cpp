@@ -6004,7 +6004,9 @@ void GLCanvas3D::on_mouse(wxMouseEvent& evt)
         else {
             // BBS: define Alt key to enable volume selection mode
             m_selection.set_volume_selection_mode(evt.AltDown() ? Selection::Volume : Selection::Instance);
-            if (evt.LeftDown() && evt.ShiftDown() && m_picking_enabled && m_layers_editing.state != LayersEditing::Editing) {
+            // APslicer : Ctrl + glisser dans le vide sélectionne aussi par rectangle, en gardant ce qui est déjà choisi
+            if (evt.LeftDown() && (evt.ShiftDown() || (evt.CmdDown() && !evt.AltDown() && !any_gizmo_active && m_hover_volume_idxs.empty() && m_canvas_type == CanvasView3D)) &&
+                m_picking_enabled && m_layers_editing.state != LayersEditing::Editing) {
                 if (/*m_gizmos.get_current_type() != GLGizmosManager::SlaSupports
                     &&*/ m_gizmos.get_current_type() != GLGizmosManager::FdmSupports
                     && m_gizmos.get_current_type() != GLGizmosManager::Seam
@@ -6014,7 +6016,7 @@ void GLCanvas3D::on_mouse(wxMouseEvent& evt)
                     && m_gizmos.get_current_type() != GLGizmosManager::Measure
                     && m_gizmos.get_current_type() != GLGizmosManager::Assembly
                     && m_gizmos.get_current_type() != GLGizmosManager::PaintedModifier) {
-                    m_rectangle_selection.start_dragging(m_mouse.position, evt.ShiftDown() ? GLSelectionRectangle::Select : GLSelectionRectangle::Deselect);
+                    m_rectangle_selection.start_dragging(m_mouse.position, evt.ShiftDown() || evt.CmdDown() ? GLSelectionRectangle::Select : GLSelectionRectangle::Deselect);
 
                     if (!has_mouse_capture())  // ORCA keep tracking mouse position while drag active and cursor not in window bounds
                         m_canvas->CaptureMouse();
@@ -6329,7 +6331,7 @@ void GLCanvas3D::on_mouse(wxMouseEvent& evt)
         else if (evt.LeftUp() && m_picking_enabled && m_rectangle_selection.is_dragging() && m_layers_editing.state != LayersEditing::Editing) {
             //BBS: don't use alt as de-select
             //if (evt.ShiftDown() || evt.AltDown())
-            if (evt.ShiftDown())
+            if (m_rectangle_selection.get_state() == GLSelectionRectangle::Select) // APslicer : touche relâchée avant la souris : la sélection compte quand même
                 _update_selection_from_hover();
 
             m_rectangle_selection.stop_dragging();

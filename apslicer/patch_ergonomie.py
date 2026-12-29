@@ -4110,3 +4110,21 @@ ThumbnailsList Plater::priv::generate_thumbnails("""),
          'const fs::path& file)\n{\n    // APslicer : un modèle téléchargé dans l\'onglet Modèles n\'apporte que ses pièces, jamais ses réglages ni ses plateaux\n'
          '    if (file.parent_path().filename() == "apslicer_modeles")\n        return LoadType::LoadGeometry;\n    if (is_geometry_only_3mf(file.string()))'),
     ])
+    # Sélection : Ctrl + glisser à vide = rectangle (comme Maj), Ctrl+A marche même si le clavier est ailleurs dans « Préparer »
+    patch('src/slic3r/GUI/GLCanvas3D.cpp', [
+        ('            if (evt.LeftDown() && evt.ShiftDown() && m_picking_enabled && m_layers_editing.state != LayersEditing::Editing) {',
+         '            // APslicer : Ctrl + glisser dans le vide sélectionne aussi par rectangle, en gardant ce qui est déjà choisi\n'
+         '            if (evt.LeftDown() && (evt.ShiftDown() || (evt.CmdDown() && !evt.AltDown() && !any_gizmo_active && m_hover_volume_idxs.empty() && m_canvas_type == CanvasView3D)) &&\n'
+         '                m_picking_enabled && m_layers_editing.state != LayersEditing::Editing) {'),
+        ('start_dragging(m_mouse.position, evt.ShiftDown() ? GLSelectionRectangle::Select', 'start_dragging(m_mouse.position, evt.ShiftDown() || evt.CmdDown() ? GLSelectionRectangle::Select'),
+        ('            //if (evt.ShiftDown() || evt.AltDown())\n            if (evt.ShiftDown())\n',
+         '            //if (evt.ShiftDown() || evt.AltDown())\n            if (m_rectangle_selection.get_state() == GLSelectionRectangle::Select) // APslicer : touche relâchée avant la souris : la sélection compte quand même\n'),
+    ])
+    patch('src/slic3r/GUI/MainFrame.cpp', [
+        ('    if (canvas == nullptr || focus == canvas->get_wxglcanvas() || focus_is_text_field(focus) || m_plater->sidebar().IsDescendant(focus))\n        return false;\n    switch',
+         '    if (canvas == nullptr || focus == canvas->get_wxglcanvas() || focus_is_text_field(focus))\n        return false;\n'
+         '    // APslicer : tout sélectionner sans devoir cliquer d\'abord sur la vue 3D ; Suppr, Copier… marchent juste après\n'
+         '    if (m_plater->is_view3D_shown() && chord == wxGetApp().shortcuts().binding(Shortcut::SelectAll)) {\n'
+         '        m_plater->select_curr_plate_all();\n        if (canvas->get_wxglcanvas() != nullptr) canvas->get_wxglcanvas()->SetFocus();\n        return true;\n    }\n'
+         '    if (m_plater->sidebar().IsDescendant(focus))\n        return false;\n    switch'),
+    ])

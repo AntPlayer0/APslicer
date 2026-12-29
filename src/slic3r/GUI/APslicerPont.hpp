@@ -16,6 +16,7 @@
 // Seules les adresses http(s) du réseau local sont acceptées (10.x, 172.16-31.x, 192.168.x, 169.254.x,
 // .local, noms sans point) : une page ne peut pas faire envoyer de requêtes vers Internet.
 
+#include "APslicerCreality.hpp"
 #include "GUI.hpp"
 #include "GUI_App.hpp"
 #include "MainFrame.hpp"
@@ -122,6 +123,11 @@ inline bool apslicer_pont(std::function<wxWebView*()> navigateur, const wxString
                 tab->select_preset(profil);
             wxGetApp().mainframe->select_tab(wxString(TAB_ID_PREVIEW));
         });
+        return true;
+    }
+    // {"aps":"mur","n":2} : nombre d'imprimantes montrées (certaines peuvent être retirées) : « Appareil » pour une seule, sinon « Mes imprimantes »
+    if (quoi == "mur") {
+        apslicer_signaler_mur(j.value("n", 0) >= 2);
         return true;
     }
     // {"aps":"bobine","hote":"192.168.1.20","texte":"PLA noir · 820 g"} : bobine montée, rappelée au moment d'envoyer (APslicerPlusieurs.hpp)

@@ -1054,7 +1054,15 @@ bool MainFrame::handle_canvas_edit_shortcut(const KeyChord& chord, bool repeat)
         return false;
     GLCanvas3D* const canvas = m_plater->get_current_canvas3D();
     wxWindow* const   focus  = wxWindow::FindFocus();
-    if (canvas == nullptr || focus == canvas->get_wxglcanvas() || focus_is_text_field(focus) || m_plater->sidebar().IsDescendant(focus))
+    if (canvas == nullptr || focus == canvas->get_wxglcanvas() || focus_is_text_field(focus))
+        return false;
+    // APslicer : tout sélectionner sans devoir cliquer d'abord sur la vue 3D ; Suppr, Copier… marchent juste après
+    if (m_plater->is_view3D_shown() && chord == wxGetApp().shortcuts().binding(Shortcut::SelectAll)) {
+        m_plater->select_curr_plate_all();
+        if (canvas->get_wxglcanvas() != nullptr) canvas->get_wxglcanvas()->SetFocus();
+        return true;
+    }
+    if (m_plater->sidebar().IsDescendant(focus))
         return false;
     switch (wxGetApp().shortcuts().lookup(ShortcutContext::Plater, chord).value_or(Shortcut::Count)) {
     case Shortcut::Cut:
