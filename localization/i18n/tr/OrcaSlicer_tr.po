@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 16:39+0100\n"
+"POT-Creation-Date: 2026-12-29 18:21+0100\n"
 "PO-Revision-Date: 2026-08-21 23:18+0300\n"
 "Last-Translator: GlauTech\n"
 "Language-Team: \n"
@@ -927,6 +927,7 @@ msgstr "Parça"
 msgid "Relative"
 msgstr "Göreceli"
 
+#. TRN %1% is the keyboard prefix, such as "Ctrl+"
 msgid "Selection"
 msgstr "Seçim"
 
@@ -6227,6 +6228,17 @@ msgstr "Düzenle"
 msgid "Customize APslicer: order of the tabs and printers, tools shown, position of the bars"
 msgstr "APslicer'ı özelleştir: sekmelerin ve yazıcıların sırası, gösterilen araçlar, çubukların konumu"
 
+msgid "Help"
+msgstr "Yardım"
+
+# AI Translated
+msgid "Discover APslicer"
+msgstr "APslicer'ı keşfedin"
+
+# AI Translated
+msgid "Improve my prints"
+msgstr "Baskılarımı iyileştir"
+
 msgid "Failed to download the plug-in. Please check your firewall settings and VPN software and retry."
 msgstr "Eklenti indirilemedi. Lütfen güvenlik duvarı ayarlarınızı ve vpn yazılımınızı kontrol edin, kontrol edip yeniden deneyin."
 
@@ -9148,9 +9160,6 @@ msgstr "Ön ayarları buluttan eşitlemek için giriş yapmış olmanız gerekir
 msgid "Syncing presets from cloud…"
 msgstr "Ön ayarlar buluttan eşitleniyor…"
 
-msgid "Help"
-msgstr "Yardım"
-
 msgid "Temperature Calibration"
 msgstr "Sıcaklık Kalibrasyonu"
 
@@ -9187,10 +9196,6 @@ msgstr "Input shaping"
 
 msgid "VFA"
 msgstr "VFA"
-
-# AI Translated
-msgid "Improve my prints"
-msgstr "Baskılarımı iyileştir"
 
 msgid "&Open G-code"
 msgstr "&G-code'u aç"
@@ -13174,6 +13179,14 @@ msgid "If enabled, reverses the direction of zoom with mouse wheel."
 msgstr "Etkinleştirilirse, mouse tekerleğiyle yakınlaştırmanın yönü tersine çevrilir."
 
 # AI Translated
+msgid "Drag on the plate to select an area"
+msgstr "Alan seçmek için plaka üzerinde sürükle"
+
+# AI Translated
+msgid "Dragging on an empty spot of the plate draws a selection area. Dragging beside the plate still turns the view."
+msgstr "Plakanın boş bir yerinde sürüklemek bir seçim alanı çizer. Plakanın yanında sürüklemek görünümü döndürmeye devam eder."
+
+# AI Translated
 msgid "Pan"
 msgstr "Kaydır"
 
@@ -15416,6 +15429,14 @@ msgstr "Tüm nesneler kaldırılacak, devam edilsin mi?"
 
 msgid "The current project has unsaved changes. Would you like to save before continuing?"
 msgstr "Mevcut projede kaydedilmemiş değişiklikler var. Devam etmeden önce kaydedilsin mi?"
+
+# AI Translated
+msgid "Prime tower removed: its setting is now off. Without it, colors may mix a little."
+msgstr "Prime Kulesi kaldırıldı: ayarı artık kapalı. O olmadan renkler biraz karışabilir."
+
+# AI Translated
+msgid "Put it back"
+msgstr "Geri koy"
 
 msgid "Number of copies:"
 msgstr "Kopya sayısı:"
@@ -44753,6 +44774,43 @@ msgstr "%%%1% boyutuna getir"
 # AI Translated
 msgid "Import anyway"
 msgstr "Yine de içe aktar"
+
+# AI Translated
+msgid "Choose your printer and your filament in the settings panel. The right settings are applied for you."
+msgstr "Yazıcınızı ve filamentinizi ayarlar panelinden seçin. Doğru ayarlar kendiliğinden uygulanır."
+
+# AI Translated
+msgid "Drag a file onto the plate, or pick one in the Models tab. APslicer places it for you."
+msgstr "Bir dosyayı plakaya sürükleyin veya Modeller sekmesinden birini seçin. APslicer onu sizin için yerleştirir."
+
+# AI Translated
+msgid "Hold the left button and move the mouse to turn the view. Hold the right button to move it. Use the wheel to zoom."
+msgstr "Görünümü döndürmek için sol düğmeyi basılı tutup fareyi hareket ettirin. Sağ düğmeyle görünümü kaydırırsınız. Yakınlaştırmak için tekerleği kullanın."
+
+# AI Translated
+#, boost-format
+msgid ""
+"Click a part to select it.\n"
+"%1%click: add other parts, one by one.\n"
+"Double-click the plate, or %1%A: select everything.\n"
+"The Delete key removes the selection, and %1%Z brings it back."
+msgstr ""
+"Seçmek için bir parçaya tıklayın.\n"
+"%1%tıklama: diğer parçaları tek tek ekler.\n"
+"Plakaya çift tıklama veya %1%A: her şeyi seçer.\n"
+"Delete tuşu seçimi siler, %1%Z geri getirir."
+
+# AI Translated
+msgid "Slicing prepares the print, then shows the time and the filament it needs."
+msgstr "Dilimleme baskıyı hazırlar, ardından gereken süreyi ve filamenti gösterir."
+
+# AI Translated
+msgid ""
+"Send the print to your printer, or save the file to a memory card.\n"
+"To read this guide again, use the Help button at the top."
+msgstr ""
+"Baskıyı yazıcınıza gönderin veya dosyayı bir hafıza kartına kaydedin.\n"
+"Bu kılavuzu yeniden okumak için üstteki Yardım düğmesini kullanın."
 
 # AI Translated
 msgid "Bambu Connect is not installed on this computer. It is the free program made by Bambu Lab to print from other slicers. Open its page?"

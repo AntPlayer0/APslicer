@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 16:39+0100\n"
+"POT-Creation-Date: 2026-12-29 18:21+0100\n"
 "PO-Revision-Date: 2025-03-15 10:55+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -962,6 +962,7 @@ msgstr "Peça"
 msgid "Relative"
 msgstr "Relatiu"
 
+#. TRN %1% is the keyboard prefix, such as "Ctrl+"
 msgid "Selection"
 msgstr "Selecció"
 
@@ -6268,6 +6269,17 @@ msgstr "Edita"
 msgid "Customize APslicer: order of the tabs and printers, tools shown, position of the bars"
 msgstr "Personalitza APslicer: ordre de les pestanyes i les impressores, eines visibles, posició de les barres"
 
+msgid "Help"
+msgstr "Ajuda"
+
+# AI Translated
+msgid "Discover APslicer"
+msgstr "Descobriu l'APslicer"
+
+# AI Translated
+msgid "Improve my prints"
+msgstr "Millora les meves impressions"
+
 msgid "Failed to download the plug-in. Please check your firewall settings and VPN software and retry."
 msgstr "No s'ha pogut descarregar el connector. Comproveu la configuració del tallafoc i el programari VPN, comproveu-ho i torneu-ho a provar."
 
@@ -9338,9 +9350,6 @@ msgstr "Heu d'haver iniciat sessió per sincronitzar els perfils des del núvol.
 msgid "Syncing presets from cloud…"
 msgstr "S'estan sincronitzant els perfils des del núvol…"
 
-msgid "Help"
-msgstr "Ajuda"
-
 msgid "Temperature Calibration"
 msgstr "Calibratge de temperatura"
 
@@ -9377,10 +9386,6 @@ msgstr "Input Shaping"
 
 msgid "VFA"
 msgstr "VFA"
-
-# AI Translated
-msgid "Improve my prints"
-msgstr "Millora les meves impressions"
 
 msgid "&Open G-code"
 msgstr "&Obrir G-code"
@@ -13369,6 +13374,14 @@ msgid "If enabled, reverses the direction of zoom with mouse wheel."
 msgstr "Si està habilitat, inverteix la direcció del zoom amb la roda del ratolí."
 
 # AI Translated
+msgid "Drag on the plate to select an area"
+msgstr "Arrossega sobre la placa per seleccionar una zona"
+
+# AI Translated
+msgid "Dragging on an empty spot of the plate draws a selection area. Dragging beside the plate still turns the view."
+msgstr "En arrossegar sobre un lloc buit de la placa es dibuixa una zona de selecció. En arrossegar al costat de la placa, la vista continua girant."
+
+# AI Translated
 msgid "Pan"
 msgstr "Panoràmica"
 
@@ -15618,6 +15631,14 @@ msgstr "Tots els objectes seran eliminats, vols continuar?"
 
 msgid "The current project has unsaved changes. Would you like to save before continuing?"
 msgstr "El projecte actual té canvis no guardats, guardar-los abans de continuar?"
+
+# AI Translated
+msgid "Prime tower removed: its setting is now off. Without it, colors may mix a little."
+msgstr "S'ha eliminat la Torre de Purga: el seu ajust ara està desactivat. Sense ella, els colors es poden barrejar una mica."
+
+# AI Translated
+msgid "Put it back"
+msgstr "Torna-la a posar"
 
 msgid "Number of copies:"
 msgstr "Nombre de còpies:"
@@ -44984,6 +45005,43 @@ msgstr "Redimensiona al %1%%%"
 # AI Translated
 msgid "Import anyway"
 msgstr "Importa igualment"
+
+# AI Translated
+msgid "Choose your printer and your filament in the settings panel. The right settings are applied for you."
+msgstr "Trieu la impressora i el filament al tauler de configuració. Els ajustos adequats s'apliquen sols."
+
+# AI Translated
+msgid "Drag a file onto the plate, or pick one in the Models tab. APslicer places it for you."
+msgstr "Arrossegueu un fitxer a la placa o trieu-ne un a la pestanya Models. L'APslicer el col·loca per vosaltres."
+
+# AI Translated
+msgid "Hold the left button and move the mouse to turn the view. Hold the right button to move it. Use the wheel to zoom."
+msgstr "Manteniu premut el botó esquerre i moveu el ratolí per girar la vista. Amb el botó dret, la desplaceu. La roda serveix per fer zoom."
+
+# AI Translated
+#, boost-format
+msgid ""
+"Click a part to select it.\n"
+"%1%click: add other parts, one by one.\n"
+"Double-click the plate, or %1%A: select everything.\n"
+"The Delete key removes the selection, and %1%Z brings it back."
+msgstr ""
+"Feu clic en una peça per seleccionar-la.\n"
+"%1%clic: afegeix altres peces, una per una.\n"
+"Doble clic a la placa, o %1%A: selecciona-ho tot.\n"
+"La tecla Supr elimina la selecció i %1%Z la recupera."
+
+# AI Translated
+msgid "Slicing prepares the print, then shows the time and the filament it needs."
+msgstr "El laminat prepara la impressió i després mostra el temps i el filament necessaris."
+
+# AI Translated
+msgid ""
+"Send the print to your printer, or save the file to a memory card.\n"
+"To read this guide again, use the Help button at the top."
+msgstr ""
+"Envieu la impressió a la impressora o deseu el fitxer en una targeta de memòria.\n"
+"Per tornar a llegir aquesta guia, feu servir el botó Ajuda, a dalt."
 
 # AI Translated
 msgid "Bambu Connect is not installed on this computer. It is the free program made by Bambu Lab to print from other slicers. Open its page?"

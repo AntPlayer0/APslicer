@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 16:39+0100\n"
+"POT-Creation-Date: 2026-12-29 18:21+0100\n"
 "PO-Revision-Date: 2026-06-17 15:44-0300\n"
 "Last-Translator: Alexandre Folle de Menezes\n"
 "Language-Team: \n"
@@ -826,6 +826,7 @@ msgstr ""
 msgid "Relative"
 msgstr ""
 
+#. TRN %1% is the keyboard prefix, such as "Ctrl+"
 msgid "Selection"
 msgstr ""
 
@@ -5553,6 +5554,15 @@ msgstr ""
 msgid "Customize APslicer: order of the tabs and printers, tools shown, position of the bars"
 msgstr ""
 
+msgid "Help"
+msgstr ""
+
+msgid "Discover APslicer"
+msgstr ""
+
+msgid "Improve my prints"
+msgstr ""
+
 msgid "Failed to download the plug-in. Please check your firewall settings and VPN software and retry."
 msgstr ""
 
@@ -8233,9 +8243,6 @@ msgstr ""
 msgid "Syncing presets from cloud…"
 msgstr ""
 
-msgid "Help"
-msgstr ""
-
 msgid "Temperature Calibration"
 msgstr ""
 
@@ -8270,9 +8277,6 @@ msgid "Input Shaping"
 msgstr ""
 
 msgid "VFA"
-msgstr ""
-
-msgid "Improve my prints"
 msgstr ""
 
 msgid "&Open G-code"
@@ -11570,6 +11574,12 @@ msgstr ""
 msgid "If enabled, reverses the direction of zoom with mouse wheel."
 msgstr ""
 
+msgid "Drag on the plate to select an area"
+msgstr ""
+
+msgid "Dragging on an empty spot of the plate draws a selection area. Dragging beside the plate still turns the view."
+msgstr ""
+
 msgid "Pan"
 msgstr ""
 
@@ -13441,6 +13451,12 @@ msgid "All objects will be removed, continue?"
 msgstr ""
 
 msgid "The current project has unsaved changes. Would you like to save before continuing?"
+msgstr ""
+
+msgid "Prime tower removed: its setting is now off. Without it, colors may mix a little."
+msgstr ""
+
+msgid "Put it back"
 msgstr ""
 
 msgid "Number of copies:"
@@ -37146,6 +37162,31 @@ msgid "Resize to %1%%%"
 msgstr ""
 
 msgid "Import anyway"
+msgstr ""
+
+msgid "Choose your printer and your filament in the settings panel. The right settings are applied for you."
+msgstr ""
+
+msgid "Drag a file onto the plate, or pick one in the Models tab. APslicer places it for you."
+msgstr ""
+
+msgid "Hold the left button and move the mouse to turn the view. Hold the right button to move it. Use the wheel to zoom."
+msgstr ""
+
+#, boost-format
+msgid ""
+"Click a part to select it.\n"
+"%1%click: add other parts, one by one.\n"
+"Double-click the plate, or %1%A: select everything.\n"
+"The Delete key removes the selection, and %1%Z brings it back."
+msgstr ""
+
+msgid "Slicing prepares the print, then shows the time and the filament it needs."
+msgstr ""
+
+msgid ""
+"Send the print to your printer, or save the file to a memory card.\n"
+"To read this guide again, use the Help button at the top."
 msgstr ""
 
 msgid "Bambu Connect is not installed on this computer. It is the free program made by Bambu Lab to print from other slicers. Open its page?"

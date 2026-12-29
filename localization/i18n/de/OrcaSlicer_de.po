@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 16:39+0100\n"
+"POT-Creation-Date: 2026-12-29 18:21+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Heiko Liebscher <hliebschergmail.com>\n"
 "Language-Team: \n"
@@ -911,6 +911,7 @@ msgstr "Teil"
 msgid "Relative"
 msgstr "Relativ"
 
+#. TRN %1% is the keyboard prefix, such as "Ctrl+"
 msgid "Selection"
 msgstr "Auswahl"
 
@@ -6147,6 +6148,17 @@ msgstr "Bearbeiten"
 msgid "Customize APslicer: order of the tabs and printers, tools shown, position of the bars"
 msgstr "APslicer anpassen: Reihenfolge der Tabs und Drucker, angezeigte Werkzeuge, Position der Leisten"
 
+msgid "Help"
+msgstr "Hilfe"
+
+# AI Translated
+msgid "Discover APslicer"
+msgstr "APslicer entdecken"
+
+# AI Translated
+msgid "Improve my prints"
+msgstr "Meine Drucke verbessern"
+
 msgid "Failed to download the plug-in. Please check your firewall settings and VPN software and retry."
 msgstr "Der Download des Plugins ist fehlgeschlagen. Bitte überprüfen Sie Ihre Firewall-Einstellungen und VPN-Software und versuchen Sie es erneut."
 
@@ -9198,9 +9210,6 @@ msgstr "Sie müssen angemeldet sein, um Presets aus der Cloud zu synchronisieren
 msgid "Syncing presets from cloud…"
 msgstr "Synchronisiere Presets aus der Cloud…"
 
-msgid "Help"
-msgstr "Hilfe"
-
 msgid "Temperature Calibration"
 msgstr "Temperaturkalibrierung"
 
@@ -9237,10 +9246,6 @@ msgstr "Input Shaping"
 
 msgid "VFA"
 msgstr "VFA"
-
-# AI Translated
-msgid "Improve my prints"
-msgstr "Meine Drucke verbessern"
 
 msgid "&Open G-code"
 msgstr "&Öffne G-Code"
@@ -13221,6 +13226,14 @@ msgstr "Maus-Zoom umkehren"
 msgid "If enabled, reverses the direction of zoom with mouse wheel."
 msgstr "Wenn aktiviert, wird die Richtung des Zooms mit dem Mausrad umgekehrt."
 
+# AI Translated
+msgid "Drag on the plate to select an area"
+msgstr "Auf der Platte ziehen, um einen Bereich auszuwählen"
+
+# AI Translated
+msgid "Dragging on an empty spot of the plate draws a selection area. Dragging beside the plate still turns the view."
+msgstr "Ziehen auf einer leeren Stelle der Platte zeichnet einen Auswahlbereich. Ziehen neben der Platte dreht weiterhin die Ansicht."
+
 msgid "Pan"
 msgstr "Schwenken"
 
@@ -15436,6 +15449,14 @@ msgstr "Alle Objekte werden entfernt, fortfahren?"
 
 msgid "The current project has unsaved changes. Would you like to save before continuing?"
 msgstr "Das aktuelle Projekt enthält nicht gespeicherte Änderungen. Möchten Sie speichern, bevor Sie fortfahren?"
+
+# AI Translated
+msgid "Prime tower removed: its setting is now off. Without it, colors may mix a little."
+msgstr "Reinigungsturm entfernt: Seine Einstellung ist jetzt ausgeschaltet. Ohne ihn können sich die Farben etwas vermischen."
+
+# AI Translated
+msgid "Put it back"
+msgstr "Wiederherstellen"
 
 msgid "Number of copies:"
 msgstr "Anzahl der Kopien:"
@@ -44448,6 +44469,43 @@ msgstr "Auf %1%%% verkleinern"
 # AI Translated
 msgid "Import anyway"
 msgstr "Trotzdem importieren"
+
+# AI Translated
+msgid "Choose your printer and your filament in the settings panel. The right settings are applied for you."
+msgstr "Wählen Sie Ihren Drucker und Ihr Filament im Einstellungsbereich. Die richtigen Einstellungen werden automatisch übernommen."
+
+# AI Translated
+msgid "Drag a file onto the plate, or pick one in the Models tab. APslicer places it for you."
+msgstr "Ziehen Sie eine Datei auf die Platte oder wählen Sie eine im Tab Modelle. APslicer platziert sie für Sie."
+
+# AI Translated
+msgid "Hold the left button and move the mouse to turn the view. Hold the right button to move it. Use the wheel to zoom."
+msgstr "Halten Sie die linke Taste gedrückt und bewegen Sie die Maus, um die Ansicht zu drehen. Mit der rechten Taste verschieben Sie sie. Mit dem Mausrad zoomen Sie."
+
+# AI Translated
+#, boost-format
+msgid ""
+"Click a part to select it.\n"
+"%1%click: add other parts, one by one.\n"
+"Double-click the plate, or %1%A: select everything.\n"
+"The Delete key removes the selection, and %1%Z brings it back."
+msgstr ""
+"Klicken Sie auf ein Teil, um es auszuwählen.\n"
+"%1%Klick: weitere Teile einzeln hinzufügen.\n"
+"Doppelklick auf die Platte oder %1%A: alles auswählen.\n"
+"Die Entf-Taste entfernt die Auswahl, %1%Z holt sie zurück."
+
+# AI Translated
+msgid "Slicing prepares the print, then shows the time and the filament it needs."
+msgstr "Das Slicen bereitet den Druck vor und zeigt dann die benötigte Zeit und das Filament an."
+
+# AI Translated
+msgid ""
+"Send the print to your printer, or save the file to a memory card.\n"
+"To read this guide again, use the Help button at the top."
+msgstr ""
+"Senden Sie den Druck an Ihren Drucker oder speichern Sie die Datei auf einer Speicherkarte.\n"
+"Um diese Anleitung erneut zu lesen, verwenden Sie oben die Schaltfläche Hilfe."
 
 # AI Translated
 msgid "Bambu Connect is not installed on this computer. It is the free program made by Bambu Lab to print from other slicers. Open its page?"

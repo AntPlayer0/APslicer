@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 16:39+0100\n"
+"POT-Creation-Date: 2026-12-29 18:21+0100\n"
 "PO-Revision-Date: 2025-10-02 17:43+0700\n"
 "Last-Translator: \n"
 "Language-Team: hainguyen.ts13@gmail.com\n"
@@ -979,6 +979,7 @@ msgstr "Phần"
 msgid "Relative"
 msgstr "Tương đối"
 
+#. TRN %1% is the keyboard prefix, such as "Ctrl+"
 msgid "Selection"
 msgstr "Lựa chọn"
 
@@ -6404,6 +6405,17 @@ msgstr "Chỉnh sửa"
 msgid "Customize APslicer: order of the tabs and printers, tools shown, position of the bars"
 msgstr "Tùy chỉnh APslicer: thứ tự thẻ và máy in, công cụ hiển thị, vị trí các thanh"
 
+msgid "Help"
+msgstr "Trợ giúp"
+
+# AI Translated
+msgid "Discover APslicer"
+msgstr "Khám phá APslicer"
+
+# AI Translated
+msgid "Improve my prints"
+msgstr "Cải thiện bản in của tôi"
+
 msgid "Failed to download the plug-in. Please check your firewall settings and VPN software and retry."
 msgstr "Tải plug-in thất bại. Vui lòng kiểm tra cài đặt firewall và phần mềm vpn , kiểm tra và thử lại."
 
@@ -9582,9 +9594,6 @@ msgstr "Bạn phải đăng nhập để đồng bộ cài đặt sẵn từ clo
 msgid "Syncing presets from cloud…"
 msgstr "Đang đồng bộ cài đặt sẵn từ cloud…"
 
-msgid "Help"
-msgstr "Trợ giúp"
-
 msgid "Temperature Calibration"
 msgstr "Hiệu chỉnh nhiệt độ"
 
@@ -9622,10 +9631,6 @@ msgstr "Input Shaping"
 
 msgid "VFA"
 msgstr "VFA"
-
-# AI Translated
-msgid "Improve my prints"
-msgstr "Cải thiện bản in của tôi"
 
 msgid "&Open G-code"
 msgstr "&Mở G-code"
@@ -13682,6 +13687,14 @@ msgid "If enabled, reverses the direction of zoom with mouse wheel."
 msgstr "Nếu được bật, đảo ngược hướng thu phóng bằng con lăn chuột."
 
 # AI Translated
+msgid "Drag on the plate to select an area"
+msgstr "Kéo trên bàn in để chọn một vùng"
+
+# AI Translated
+msgid "Dragging on an empty spot of the plate draws a selection area. Dragging beside the plate still turns the view."
+msgstr "Kéo ở chỗ trống trên bàn in sẽ vẽ một vùng chọn. Kéo bên cạnh bàn in vẫn xoay góc nhìn."
+
+# AI Translated
 msgid "Pan"
 msgstr "Di chuyển khung nhìn"
 
@@ -15992,6 +16005,14 @@ msgstr "Tất cả đối tượng sẽ bị xóa, tiếp tục?"
 
 msgid "The current project has unsaved changes. Would you like to save before continuing?"
 msgstr "Dự án hiện tại có thay đổi chưa lưu, lưu trước khi tiếp tục?"
+
+# AI Translated
+msgid "Prime tower removed: its setting is now off. Without it, colors may mix a little."
+msgstr "Đã xóa prime tower: cài đặt của nó hiện đã tắt. Không có nó, các màu có thể lẫn vào nhau một chút."
+
+# AI Translated
+msgid "Put it back"
+msgstr "Đặt lại"
 
 msgid "Number of copies:"
 msgstr "Số lượng bản sao:"
@@ -45576,6 +45597,43 @@ msgstr "Đổi kích thước còn %1%%%"
 # AI Translated
 msgid "Import anyway"
 msgstr "Vẫn nhập"
+
+# AI Translated
+msgid "Choose your printer and your filament in the settings panel. The right settings are applied for you."
+msgstr "Chọn máy in và sợi nhựa trong bảng cài đặt. Các cài đặt phù hợp sẽ tự được áp dụng."
+
+# AI Translated
+msgid "Drag a file onto the plate, or pick one in the Models tab. APslicer places it for you."
+msgstr "Kéo một tệp vào bàn in, hoặc chọn một tệp trong tab Mô hình. APslicer sẽ đặt nó giúp bạn."
+
+# AI Translated
+msgid "Hold the left button and move the mouse to turn the view. Hold the right button to move it. Use the wheel to zoom."
+msgstr "Giữ nút trái và di chuyển chuột để xoay góc nhìn. Giữ nút phải để di chuyển góc nhìn. Dùng con lăn để thu phóng."
+
+# AI Translated
+#, boost-format
+msgid ""
+"Click a part to select it.\n"
+"%1%click: add other parts, one by one.\n"
+"Double-click the plate, or %1%A: select everything.\n"
+"The Delete key removes the selection, and %1%Z brings it back."
+msgstr ""
+"Nhấp vào một chi tiết để chọn.\n"
+"%1%nhấp: thêm từng chi tiết khác.\n"
+"Nhấp đúp vào bàn in, hoặc %1%A: chọn tất cả.\n"
+"Phím Delete xóa phần đã chọn, và %1%Z đưa nó trở lại."
+
+# AI Translated
+msgid "Slicing prepares the print, then shows the time and the filament it needs."
+msgstr "Việc slice chuẩn bị bản in, rồi hiển thị thời gian và lượng sợi nhựa cần dùng."
+
+# AI Translated
+msgid ""
+"Send the print to your printer, or save the file to a memory card.\n"
+"To read this guide again, use the Help button at the top."
+msgstr ""
+"Gửi bản in tới máy in, hoặc lưu tệp vào thẻ nhớ.\n"
+"Để đọc lại hướng dẫn này, hãy dùng nút Trợ giúp ở phía trên."
 
 # AI Translated
 msgid "Bambu Connect is not installed on this computer. It is the free program made by Bambu Lab to print from other slicers. Open its page?"

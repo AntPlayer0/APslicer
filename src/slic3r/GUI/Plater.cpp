@@ -16348,7 +16348,7 @@ void Plater::priv::set_bed_shape(const Pointfs       &shape,
 
 bool Plater::priv::can_delete() const
 {
-    return !get_selection().is_empty() && !get_selection().is_wipe_tower();
+    return !get_selection().is_empty(); // APslicer : la tour de purge aussi (voir remove_selected)
 }
 
 bool Plater::priv::can_delete_all() const
@@ -20870,7 +20870,27 @@ void Plater::remove_selected()
     if (!p->can_delete())
         return;
 
-    Plater::TakeSnapshot snapshot(this, "Delete Selected Objects");
+    // APslicer : la tour de purge n'est pas une pièce, elle vient d'un réglage : la supprimer décoche ce réglage
+    if (p->get_curr_selection().is_wipe_tower()) {
+        const auto regler = [](bool oui) {
+            Tab* tab = wxGetApp().get_tab(Preset::TYPE_PRINT);
+            if (tab == nullptr) return;
+            DynamicPrintConfig conf = *tab->get_config();
+            conf.set_key_value("enable_prime_tower", new ConfigOptionBool(oui));
+            tab->load_config(conf);
+            tab->on_value_change("enable_prime_tower", oui); // mêmes avertissements que la case à cocher
+        };
+        p->get_current_canvas3D()->deselect_all();
+        regler(false);
+        const auto* tour = wxGetApp().preset_bundle->prints.get_edited_preset().config.option<ConfigOptionBool>("enable_prime_tower");
+        if (tour != nullptr && !tour->value)
+            get_notification_manager()->push_notification(NotificationType::CustomNotification, NotificationManager::NotificationLevel::RegularNotificationLevel,
+                _u8L("Prime tower removed: its setting is now off. Without it, colors may mix a little."), _u8L("Put it back"),
+                [regler](wxEvtHandler*) { wxGetApp().CallAfter([regler] { regler(true); }); return true; });
+        return;
+    }
+
+    Plater::TakeSnapshot snapshot(this, "Delete Selected Objects"); // APslicer
     get_ui_job_worker().cancel_all();
 
     //BBS delete current selected

@@ -490,7 +490,10 @@ std::vector<Preference> build_table()
                {L("Zoom in towards the mouse pointer's position in the 3D view, rather than the 2D window center.")});
     t.checkbox("use_free_camera", L("Use free camera"), {L("If enabled, use free camera. If not enabled, use constrained camera.")});
     t.checkbox("reverse_mouse_wheel_zoom", L("Reverse mouse zoom"), {L("If enabled, reverses the direction of zoom with mouse wheel.")});
-    const Choices drag_actions = {{"0", L("None")}, {"1", L("Pan")}, {"2", L("Rotate")}};
+    // APslicer
+    t.checkbox("apslicer_zone_plateau", L("Drag on the plate to select an area"),
+               {L("Dragging on an empty spot of the plate draws a selection area. Dragging beside the plate still turns the view.")});
+    const Choices drag_actions = {{"0", L("None")}, {"1", L("Pan")}, {"2", L("Rotate")}}; // APslicer
     t.choice("left_mouse_drag_action", L("Left Mouse Drag"), drag_actions,
              {L("Set the action that dragging the left mouse button should perform.")});
     t.choice("middle_mouse_drag_action", L("Middle Mouse Drag"), drag_actions,

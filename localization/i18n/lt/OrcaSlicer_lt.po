@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 16:39+0100\n"
+"POT-Creation-Date: 2026-12-29 18:21+0100\n"
 "PO-Revision-Date: 2026-07-02 14:13+0300\n"
 "Last-Translator: Gintaras Kučinskas <sharanchius@gmail.com>\n"
 "Language-Team: \n"
@@ -942,6 +942,7 @@ msgstr "Dalis"
 msgid "Relative"
 msgstr "Santykinis"
 
+#. TRN %1% is the keyboard prefix, such as "Ctrl+"
 msgid "Selection"
 msgstr "Pasirinkimas"
 
@@ -6200,6 +6201,17 @@ msgstr "Redaguoti"
 msgid "Customize APslicer: order of the tabs and printers, tools shown, position of the bars"
 msgstr "Tinkinti „APslicer“: kortelių ir spausdintuvų tvarka, rodomi įrankiai, juostų padėtis"
 
+msgid "Help"
+msgstr "Pagalba"
+
+# AI Translated
+msgid "Discover APslicer"
+msgstr "Susipažinkite su APslicer"
+
+# AI Translated
+msgid "Improve my prints"
+msgstr "Pagerinti mano spaudinius"
+
 msgid "Failed to download the plug-in. Please check your firewall settings and VPN software and retry."
 msgstr "Nepavyko atsisiųsti papildinio. Patikrinkite savo užkardos nustatymus ir VPN programinę įrangą, ir bandykite dar kartą."
 
@@ -9292,9 +9304,6 @@ msgstr "Norėdami sinchronizuoti profilius iš debesies, turite būti prisijung�
 msgid "Syncing presets from cloud…"
 msgstr "Sinchronizuojami profiliai iš debesies…"
 
-msgid "Help"
-msgstr "Pagalba"
-
 msgid "Temperature Calibration"
 msgstr "Temperatūros kalibravimas"
 
@@ -9331,10 +9340,6 @@ msgstr "Įvesties formavimas"
 
 msgid "VFA"
 msgstr "VFA (smulkūs vertikalūs artefaktai)"
-
-# AI Translated
-msgid "Improve my prints"
-msgstr "Pagerinti mano spaudinius"
 
 # AI Translated
 msgid "&Open G-code"
@@ -13321,6 +13326,14 @@ msgstr "Apversti pelės didinimą"
 msgid "If enabled, reverses the direction of zoom with mouse wheel."
 msgstr "Jei įjungta, apverčia didinimo ar mažinimo kryptį pelės ratuku."
 
+# AI Translated
+msgid "Drag on the plate to select an area"
+msgstr "Vilkti ant plokštės sričiai pasirinkti"
+
+# AI Translated
+msgid "Dragging on an empty spot of the plate draws a selection area. Dragging beside the plate still turns the view."
+msgstr "Velkant tuščioje plokštės vietoje nubrėžiama pasirinkimo sritis. Velkant šalia plokštės vaizdas ir toliau sukamas."
+
 msgid "Pan"
 msgstr "Slinkimas"
 
@@ -15539,6 +15552,14 @@ msgstr "Visi objektai bus pašalinti, ar tęsti?"
 
 msgid "The current project has unsaved changes. Would you like to save before continuing?"
 msgstr "Dabartiniame projekte yra neišsaugotų pakeitimų. Ar norite išsaugoti prieš tęsiant?"
+
+# AI Translated
+msgid "Prime tower removed: its setting is now off. Without it, colors may mix a little."
+msgstr "Valymo bokštas pašalintas: jo nustatymas dabar išjungtas. Be jo spalvos gali šiek tiek susimaišyti."
+
+# AI Translated
+msgid "Put it back"
+msgstr "Grąžinti"
 
 msgid "Number of copies:"
 msgstr "Kopijų skaičius:"
@@ -44746,6 +44767,43 @@ msgstr "Pakeisti dydį iki %1%%%"
 # AI Translated
 msgid "Import anyway"
 msgstr "Vis tiek importuoti"
+
+# AI Translated
+msgid "Choose your printer and your filament in the settings panel. The right settings are applied for you."
+msgstr "Nustatymų skydelyje pasirinkite spausdintuvą ir giją. Tinkami nustatymai pritaikomi patys."
+
+# AI Translated
+msgid "Drag a file onto the plate, or pick one in the Models tab. APslicer places it for you."
+msgstr "Nutempkite failą ant plokštės arba pasirinkite jį skirtuke Modeliai. APslicer jį padės už jus."
+
+# AI Translated
+msgid "Hold the left button and move the mouse to turn the view. Hold the right button to move it. Use the wheel to zoom."
+msgstr "Laikydami kairįjį mygtuką ir judindami pelę, sukate vaizdą. Laikydami dešinįjį mygtuką, jį perkeliate. Ratuku keičiate mastelį."
+
+# AI Translated
+#, boost-format
+msgid ""
+"Click a part to select it.\n"
+"%1%click: add other parts, one by one.\n"
+"Double-click the plate, or %1%A: select everything.\n"
+"The Delete key removes the selection, and %1%Z brings it back."
+msgstr ""
+"Spustelėkite detalę, kad ją pasirinktumėte.\n"
+"%1%spustelėjimas: pridėti kitas detales po vieną.\n"
+"Dukart spustelėkite plokštę arba %1%A: pasirinkti viską.\n"
+"Klavišas Delete pašalina pasirinkimą, o %1%Z jį grąžina."
+
+# AI Translated
+msgid "Slicing prepares the print, then shows the time and the filament it needs."
+msgstr "Pjaustymas paruošia spausdinimą, tada parodo reikiamą laiką ir giją."
+
+# AI Translated
+msgid ""
+"Send the print to your printer, or save the file to a memory card.\n"
+"To read this guide again, use the Help button at the top."
+msgstr ""
+"Siųskite spausdinimą į spausdintuvą arba įrašykite failą į atminties kortelę.\n"
+"Norėdami vėl perskaityti šį vadovą, naudokite mygtuką Pagalba viršuje."
 
 # AI Translated
 msgid "Bambu Connect is not installed on this computer. It is the free program made by Bambu Lab to print from other slicers. Open its page?"

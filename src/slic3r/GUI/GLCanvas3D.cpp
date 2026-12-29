@@ -5904,7 +5904,9 @@ void GLCanvas3D::on_mouse(wxMouseEvent& evt)
     if (evt.RightDown() && !mouse_in_layer_editing)
         m_center_of_mass.hide_details(*this);
 
-    bool any_gizmo_active = m_gizmos.get_current() != nullptr;
+    // APslicer : la souris est sur le plateau lui-même (pas sur ses petits boutons)
+    const auto aps_sur_plateau = [this] { return !m_hover_plate_idxs.empty() && m_hover_plate_idxs.front() % int(PartPlate::GRABBER_COUNT) == 0; };
+    bool any_gizmo_active = m_gizmos.get_current() != nullptr; // APslicer
 
     std::map<MouseButton, MouseAction> button_mappings;
     button_mappings[MouseButton::Left] = static_cast<MouseAction>(std::atoi(wxGetApp().app_config->get("left_mouse_drag_action").c_str()));
@@ -5958,6 +5960,11 @@ void GLCanvas3D::on_mouse(wxMouseEvent& evt)
         // switch to object panel if double click on object, otherwise switch to global panel if double click on background
         if (selected_object_idx >= 0)
             post_event(SimpleEvent(EVT_GLCANVAS_SWITCH_TO_OBJECT));
+        else if (m_canvas_type == CanvasView3D && m_picking_enabled && !any_gizmo_active && m_hover_volume_idxs.empty() && aps_sur_plateau()) {
+            // APslicer : double-clic sur le plateau : toutes ses pièces sont sélectionnées
+            m_mouse.ignore_left_up = true;
+            post_event(SimpleEvent(EVT_GLCANVAS_SELECT_CURR_PLATE_ALL));
+        }
         else
             post_event(SimpleEvent(EVT_GLCANVAS_SWITCH_TO_GLOBAL));
     }
@@ -6005,7 +6012,10 @@ void GLCanvas3D::on_mouse(wxMouseEvent& evt)
             // BBS: define Alt key to enable volume selection mode
             m_selection.set_volume_selection_mode(evt.AltDown() ? Selection::Volume : Selection::Instance);
             // APslicer : Ctrl + glisser dans le vide sélectionne aussi par rectangle, en gardant ce qui est déjà choisi
-            if (evt.LeftDown() && (evt.ShiftDown() || (evt.CmdDown() && !evt.AltDown() && !any_gizmo_active && m_hover_volume_idxs.empty() && m_canvas_type == CanvasView3D)) &&
+            // (dans les Paramètres, le simple glisser sur le plateau vide peut faire pareil ; à côté du plateau, il tourne toujours la vue)
+            const bool aps_vide = !evt.AltDown() && !any_gizmo_active && m_hover_volume_idxs.empty() && m_canvas_type == CanvasView3D;
+            const bool aps_zone = aps_vide && (evt.CmdDown() || (aps_sur_plateau() && wxGetApp().app_config->get_bool("apslicer_zone_plateau")));
+            if (evt.LeftDown() && (evt.ShiftDown() || aps_zone) &&
                 m_picking_enabled && m_layers_editing.state != LayersEditing::Editing) {
                 if (/*m_gizmos.get_current_type() != GLGizmosManager::SlaSupports
                     &&*/ m_gizmos.get_current_type() != GLGizmosManager::FdmSupports
@@ -6016,7 +6026,7 @@ void GLCanvas3D::on_mouse(wxMouseEvent& evt)
                     && m_gizmos.get_current_type() != GLGizmosManager::Measure
                     && m_gizmos.get_current_type() != GLGizmosManager::Assembly
                     && m_gizmos.get_current_type() != GLGizmosManager::PaintedModifier) {
-                    m_rectangle_selection.start_dragging(m_mouse.position, evt.ShiftDown() || evt.CmdDown() ? GLSelectionRectangle::Select : GLSelectionRectangle::Deselect);
+                    m_rectangle_selection.start_dragging(m_mouse.position, evt.ShiftDown() || aps_zone ? GLSelectionRectangle::Select : GLSelectionRectangle::Deselect);
 
                     if (!has_mouse_capture())  // ORCA keep tracking mouse position while drag active and cursor not in window bounds
                         m_canvas->CaptureMouse();
@@ -6334,7 +6344,10 @@ void GLCanvas3D::on_mouse(wxMouseEvent& evt)
             if (m_rectangle_selection.get_state() == GLSelectionRectangle::Select) // APslicer : touche relâchée avant la souris : la sélection compte quand même
                 _update_selection_from_hover();
 
+            // APslicer : simple clic sur un plateau, sans tracer de zone : ce plateau est choisi, comme d'habitude
+            const bool aps_clic = !evt.ShiftDown() && !evt.CmdDown() && m_rectangle_selection.get_width() < 4.f && m_rectangle_selection.get_height() < 4.f && aps_sur_plateau();
             m_rectangle_selection.stop_dragging();
+            if (aps_clic) click_plate(m_hover_plate_idxs.front(), false, Vec2d::Zero());
         }
         else if (evt.LeftUp() && !m_mouse.dragging && m_hover_ghost_head >= 0) {
             // IMEX ghost click: dispatch to Plater (filament picker). The else-if chain
@@ -8748,7 +8761,8 @@ bool GLCanvas3D::_init_main_toolbar()
         item.enabling_callback    = [this, n]() -> bool {
             Plater* p = wxGetApp().plater();
             if (p == nullptr) return false;
-            if (n == "delete" || n == "clone") return p->can_delete();
+            if (n == "delete") return p->can_delete();
+            if (n == "clone") return p->can_delete() && !m_selection.is_wipe_tower();
             if (n == "deleteall") return p->can_delete_all();
             if (n == "copy") return p->can_copy_to_clipboard();
             if (n == "paste") return p->can_paste_from_clipboard();

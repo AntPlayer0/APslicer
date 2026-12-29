@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 16:39+0100\n"
+"POT-Creation-Date: 2026-12-29 18:21+0100\n"
 "PO-Revision-Date: 2026-06-19 13:40+0700\n"
 "Last-Translator: Icezaza\n"
 "Language-Team: Thai\n"
@@ -940,6 +940,7 @@ msgstr "ชิ้นส่วน"
 msgid "Relative"
 msgstr "สัมพัทธ์"
 
+#. TRN %1% is the keyboard prefix, such as "Ctrl+"
 msgid "Selection"
 msgstr "การเลือก"
 
@@ -6170,6 +6171,17 @@ msgstr "แก้ไข"
 msgid "Customize APslicer: order of the tabs and printers, tools shown, position of the bars"
 msgstr "ปรับแต่ง APslicer: ลำดับแท็บและเครื่องพิมพ์ เครื่องมือที่แสดง ตำแหน่งของแถบ"
 
+msgid "Help"
+msgstr "ช่วยเหลือ"
+
+# AI Translated
+msgid "Discover APslicer"
+msgstr "รู้จัก APslicer"
+
+# AI Translated
+msgid "Improve my prints"
+msgstr "ปรับปรุงงานพิมพ์ของฉัน"
+
 msgid "Failed to download the plug-in. Please check your firewall settings and VPN software and retry."
 msgstr "ดาวน์โหลดปลั๊กอินไม่สำเร็จ โปรดตรวจสอบการตั้งค่าไฟร์วอลล์และซอฟต์แวร์ VPN แล้วลองอีกครั้ง"
 
@@ -9217,9 +9229,6 @@ msgstr "คุณต้องเข้าสู่ระบบเพื่อซ
 msgid "Syncing presets from cloud…"
 msgstr "กำลังซิงค์ค่าที่ตั้งล่วงหน้าจากคลาวด์..."
 
-msgid "Help"
-msgstr "ช่วยเหลือ"
-
 msgid "Temperature Calibration"
 msgstr "ปรับเทียบอุณหภูมิ"
 
@@ -9255,10 +9264,6 @@ msgstr "Input Shaping"
 
 msgid "VFA"
 msgstr "VFA"
-
-# AI Translated
-msgid "Improve my prints"
-msgstr "ปรับปรุงงานพิมพ์ของฉัน"
 
 # AI Translated
 msgid "&Open G-code"
@@ -13224,6 +13229,14 @@ msgstr "ย้อนกลับการซูมเมาส์"
 msgid "If enabled, reverses the direction of zoom with mouse wheel."
 msgstr "หากเปิดใช้งาน จะกลับทิศทางการซูมด้วยล้อเลื่อนของเมาส์"
 
+# AI Translated
+msgid "Drag on the plate to select an area"
+msgstr "ลากบนฐานพิมพ์เพื่อเลือกพื้นที่"
+
+# AI Translated
+msgid "Dragging on an empty spot of the plate draws a selection area. Dragging beside the plate still turns the view."
+msgstr "การลากบนที่ว่างของฐานพิมพ์จะวาดพื้นที่เลือก การลากข้างฐานพิมพ์ยังคงหมุนมุมมอง"
+
 msgid "Pan"
 msgstr "แพน"
 
@@ -15435,6 +15448,14 @@ msgstr "วัตถุทั้งหมดจะถูกลบ ดำเน�
 
 msgid "The current project has unsaved changes. Would you like to save before continuing?"
 msgstr "โปรเจ็กต์ปัจจุบันมีการเปลี่ยนแปลงที่ยังไม่ได้บันทึก บันทึกก่อนดำเนินการต่อหรือไม่"
+
+# AI Translated
+msgid "Prime tower removed: its setting is now off. Without it, colors may mix a little."
+msgstr "ลบ Prime Tower แล้ว: การตั้งค่านี้ถูกปิดอยู่ หากไม่มี สีอาจผสมกันเล็กน้อย"
+
+# AI Translated
+msgid "Put it back"
+msgstr "นำกลับมา"
 
 msgid "Number of copies:"
 msgstr "จำนวนสำเนา:"
@@ -44616,6 +44637,43 @@ msgstr "ปรับขนาดเป็น %1%%%"
 # AI Translated
 msgid "Import anyway"
 msgstr "นำเข้าต่อไป"
+
+# AI Translated
+msgid "Choose your printer and your filament in the settings panel. The right settings are applied for you."
+msgstr "เลือกเครื่องพิมพ์และเส้นพลาสติกในแผงการตั้งค่า ระบบจะใช้ค่าที่เหมาะสมให้เอง"
+
+# AI Translated
+msgid "Drag a file onto the plate, or pick one in the Models tab. APslicer places it for you."
+msgstr "ลากไฟล์มาวางบนฐานพิมพ์ หรือเลือกไฟล์ในแท็บโมเดล APslicer จะจัดวางให้คุณ"
+
+# AI Translated
+msgid "Hold the left button and move the mouse to turn the view. Hold the right button to move it. Use the wheel to zoom."
+msgstr "กดปุ่มซ้ายค้างไว้แล้วเลื่อนเมาส์เพื่อหมุนมุมมอง กดปุ่มขวาค้างไว้เพื่อเลื่อนมุมมอง ใช้ล้อเมาส์เพื่อซูม"
+
+# AI Translated
+#, boost-format
+msgid ""
+"Click a part to select it.\n"
+"%1%click: add other parts, one by one.\n"
+"Double-click the plate, or %1%A: select everything.\n"
+"The Delete key removes the selection, and %1%Z brings it back."
+msgstr ""
+"คลิกชิ้นงานเพื่อเลือก\n"
+"%1%คลิก: เพิ่มชิ้นงานอื่นทีละชิ้น\n"
+"ดับเบิลคลิกที่ฐานพิมพ์ หรือ %1%A: เลือกทั้งหมด\n"
+"ปุ่ม Delete ลบสิ่งที่เลือก และ %1%Z นำกลับมา"
+
+# AI Translated
+msgid "Slicing prepares the print, then shows the time and the filament it needs."
+msgstr "การสไลซ์จะเตรียมงานพิมพ์ แล้วแสดงเวลาและเส้นพลาสติกที่ต้องใช้"
+
+# AI Translated
+msgid ""
+"Send the print to your printer, or save the file to a memory card.\n"
+"To read this guide again, use the Help button at the top."
+msgstr ""
+"ส่งงานพิมพ์ไปยังเครื่องพิมพ์ หรือบันทึกไฟล์ลงการ์ดหน่วยความจำ\n"
+"หากต้องการอ่านคู่มือนี้อีกครั้ง ให้ใช้ปุ่มช่วยเหลือด้านบน"
 
 # AI Translated
 msgid "Bambu Connect is not installed on this computer. It is the free program made by Bambu Lab to print from other slicers. Open its page?"

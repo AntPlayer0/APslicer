@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 16:39+0100\n"
+"POT-Creation-Date: 2026-12-29 18:21+0100\n"
 "PO-Revision-Date: 2025-11-28 13:48-0600\n"
 "Last-Translator: tntchn <15895303+tntchn@users.noreply.github.com>\n"
 "Language-Team: \n"
@@ -953,6 +953,7 @@ msgstr "零件"
 msgid "Relative"
 msgstr "相對"
 
+#. TRN %1% is the keyboard prefix, such as "Ctrl+"
 msgid "Selection"
 msgstr "所選項目"
 
@@ -6410,6 +6411,18 @@ msgid "Customize APslicer: order of the tabs and printers, tools shown, position
 msgstr "自訂 APslicer：分頁和列印機的順序、顯示的工具、工具列的位置"
 
 # AI Translated
+msgid "Help"
+msgstr "說明"
+
+# AI Translated
+msgid "Discover APslicer"
+msgstr "認識 APslicer"
+
+# AI Translated
+msgid "Improve my prints"
+msgstr "改善我的列印效果"
+
+# AI Translated
 msgid "Failed to download the plug-in. Please check your firewall settings and VPN software and retry."
 msgstr "無法下載外掛程式。請檢查您的防火牆設定與 VPN 軟體，然後重試。"
 
@@ -9581,10 +9594,6 @@ msgstr "您必須登入才能從雲端同步預設。"
 msgid "Syncing presets from cloud…"
 msgstr "正在從雲端同步預設…"
 
-# AI Translated
-msgid "Help"
-msgstr "說明"
-
 msgid "Temperature Calibration"
 msgstr "溫度校正"
 
@@ -9623,10 +9632,6 @@ msgstr "輸入整形"
 
 msgid "VFA"
 msgstr "VFA"
-
-# AI Translated
-msgid "Improve my prints"
-msgstr "改善我的列印效果"
 
 msgid "&Open G-code"
 msgstr "開啟 G-code"
@@ -13673,6 +13678,14 @@ msgstr "反轉滑鼠滾輪縮放方向"
 msgid "If enabled, reverses the direction of zoom with mouse wheel."
 msgstr "啟用後，反轉滑鼠滾輪的縮放方向。"
 
+# AI Translated
+msgid "Drag on the plate to select an area"
+msgstr "在列印板上拖曳以選取區域"
+
+# AI Translated
+msgid "Dragging on an empty spot of the plate draws a selection area. Dragging beside the plate still turns the view."
+msgstr "在列印板的空白處拖曳會畫出選取區域。在列印板旁邊拖曳仍會旋轉視角。"
+
 msgid "Pan"
 msgstr "平移"
 
@@ -15933,6 +15946,14 @@ msgstr "即將移除所有物件，要繼續嗎？"
 # AI Translated
 msgid "The current project has unsaved changes. Would you like to save before continuing?"
 msgstr "目前專案有未儲存的變更。要先儲存再繼續嗎？"
+
+# AI Translated
+msgid "Prime tower removed: its setting is now off. Without it, colors may mix a little."
+msgstr "已移除換料塔：其設定現已關閉。沒有它，顏色可能會略有混雜。"
+
+# AI Translated
+msgid "Put it back"
+msgstr "放回"
 
 msgid "Number of copies:"
 msgstr "複製數量："
@@ -45951,6 +45972,43 @@ msgstr "縮放至 %1%%%"
 # AI Translated
 msgid "Import anyway"
 msgstr "仍然匯入"
+
+# AI Translated
+msgid "Choose your printer and your filament in the settings panel. The right settings are applied for you."
+msgstr "在設定面板中選擇您的印表機和線材，合適的設定會自動套用。"
+
+# AI Translated
+msgid "Drag a file onto the plate, or pick one in the Models tab. APslicer places it for you."
+msgstr "將檔案拖到列印板上，或在「模型」分頁中選擇一個。APslicer 會為您擺放好。"
+
+# AI Translated
+msgid "Hold the left button and move the mouse to turn the view. Hold the right button to move it. Use the wheel to zoom."
+msgstr "按住左鍵並移動滑鼠可旋轉視角。按住右鍵可平移視角。滾輪用於縮放。"
+
+# AI Translated
+#, boost-format
+msgid ""
+"Click a part to select it.\n"
+"%1%click: add other parts, one by one.\n"
+"Double-click the plate, or %1%A: select everything.\n"
+"The Delete key removes the selection, and %1%Z brings it back."
+msgstr ""
+"點選零件即可選取。\n"
+"%1%點選：逐一加入其他零件。\n"
+"點兩下列印板或按 %1%A：全選。\n"
+"Delete 鍵刪除所選內容，%1%Z 可復原。"
+
+# AI Translated
+msgid "Slicing prepares the print, then shows the time and the filament it needs."
+msgstr "切片會準備列印，然後顯示所需的時間和線材。"
+
+# AI Translated
+msgid ""
+"Send the print to your printer, or save the file to a memory card.\n"
+"To read this guide again, use the Help button at the top."
+msgstr ""
+"將列印傳送到您的印表機，或將檔案儲存到記憶卡。\n"
+"要再次閱讀本指南，請使用上方的「說明」按鈕。"
 
 # AI Translated
 msgid "Bambu Connect is not installed on this computer. It is the free program made by Bambu Lab to print from other slicers. Open its page?"

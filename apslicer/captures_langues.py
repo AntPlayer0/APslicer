@@ -58,6 +58,7 @@ for langue in langues:
     reglages, _ = json.JSONDecoder().raw_decode(texte)
     reglages.setdefault('app', {})['language'] = CODES[langue.split('-')[0]]
     reglages['app'].update(ACCES.get(langue.partition('-')[2], {}))
+    reglages['app']['apslicer_visite_vue'] = 'montrer'  # la visite de bienvenue, à photographier aussi
     with open(conf, 'w', encoding='utf-8') as f:
         json.dump(reglages, f, indent=2, ensure_ascii=False)
         f.write('\n')
@@ -65,6 +66,8 @@ for langue in langues:
     appel('window_set', width=1366, height=768)
     appel('app_wait', **{'for': 'idle'})
     appel('settings_set_mode', mode='expert')
+    capture('00_visite', 'dialog', attente=6)
+    appel('dialog_answer', button='close')
     appel('view_set', tab='prepare')
     capture('01_preparer', attente=6)
     mcp('call', 'project_import', json.dumps({'paths': [os.path.abspath('resources/handy_models/3DBenchy.drc')]}), '--wait')

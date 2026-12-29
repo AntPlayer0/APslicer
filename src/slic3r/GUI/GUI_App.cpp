@@ -146,6 +146,7 @@
 #define SLIC3R_ALLOW_LIBSLIC3R_I18N_IN_SLIC3R
 #include "libslic3r/I18N.hpp"
 #include "libslic3r/Point.hpp"
+#include "APslicerVisite.hpp" // après libslic3r/I18N.hpp
 #undef SLIC3R_ALLOW_LIBSLIC3R_I18N_IN_SLIC3R
 #include "slic3r/GUI/I18N.hpp"
 
@@ -1340,7 +1341,11 @@ void GUI_App::post_init()
     if (m_automation)
         m_automation->mark_ready();
 
+    if (!m_automation || app_config->get("apslicer_visite_vue") == "montrer")
+        CallAfter([] { aps_visite_premiere_fois(); }); // APslicer : la visite, une seule fois
+
     BOOST_LOG_TRIVIAL(info) << "finished post_init";
+
 //BBS: remove the single instance currently
 #ifdef _WIN32
     // Sets window property to mainframe so other instances can indentify it.

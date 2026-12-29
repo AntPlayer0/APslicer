@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 16:39+0100\n"
+"POT-Creation-Date: 2026-12-29 18:21+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -962,6 +962,7 @@ msgstr "パーツ"
 msgid "Relative"
 msgstr "相対"
 
+#. TRN %1% is the keyboard prefix, such as "Ctrl+"
 msgid "Selection"
 msgstr "選択"
 
@@ -6355,6 +6356,17 @@ msgstr "編集"
 msgid "Customize APslicer: order of the tabs and printers, tools shown, position of the bars"
 msgstr "APslicerをカスタマイズ：タブとプリンターの順序、表示するツール、バーの位置"
 
+msgid "Help"
+msgstr "ヘルプ"
+
+# AI Translated
+msgid "Discover APslicer"
+msgstr "APslicerを知る"
+
+# AI Translated
+msgid "Improve my prints"
+msgstr "印刷をきれいにする"
+
 msgid "Failed to download the plug-in. Please check your firewall settings and VPN software and retry."
 msgstr "プラグインをダウンロードできませんでした。ファイアウォールやVPN設定をご確認ください。"
 
@@ -9502,9 +9514,6 @@ msgstr "クラウドからプリセットを同期するにはログインが必
 msgid "Syncing presets from cloud…"
 msgstr "クラウドからプリセットを同期中…"
 
-msgid "Help"
-msgstr "ヘルプ"
-
 msgid "Temperature Calibration"
 msgstr "温度キャリブレーション"
 
@@ -9540,10 +9549,6 @@ msgstr "入力シェーピング"
 
 msgid "VFA"
 msgstr "VFA"
-
-# AI Translated
-msgid "Improve my prints"
-msgstr "印刷をきれいにする"
 
 msgid "&Open G-code"
 msgstr "G-codeを開く"
@@ -13551,6 +13556,14 @@ msgid "If enabled, reverses the direction of zoom with mouse wheel."
 msgstr "有効にすると、マウス ホイールによるズームの方向が反転します。"
 
 # AI Translated
+msgid "Drag on the plate to select an area"
+msgstr "プレート上のドラッグで範囲を選択"
+
+# AI Translated
+msgid "Dragging on an empty spot of the plate draws a selection area. Dragging beside the plate still turns the view."
+msgstr "プレートの何もない場所をドラッグすると選択範囲が描かれます。プレートの外側をドラッグすると、これまでどおり視点が回転します。"
+
+# AI Translated
 msgid "Pan"
 msgstr "パン"
 
@@ -15819,6 +15832,14 @@ msgstr "すべてのオブジェクトが削除されます。続行しますか
 
 msgid "The current project has unsaved changes. Would you like to save before continuing?"
 msgstr "現在のプロジェクトには未保存の変更があります。続行する前に保存しますか?"
+
+# AI Translated
+msgid "Prime tower removed: its setting is now off. Without it, colors may mix a little."
+msgstr "プライムタワーを削除しました。設定はオフになっています。ないと色が少し混ざることがあります。"
+
+# AI Translated
+msgid "Put it back"
+msgstr "元に戻す"
 
 msgid "Number of copies:"
 msgstr "複製数:"
@@ -45967,6 +45988,43 @@ msgstr "%1%%%にサイズ変更"
 # AI Translated
 msgid "Import anyway"
 msgstr "このままインポート"
+
+# AI Translated
+msgid "Choose your printer and your filament in the settings panel. The right settings are applied for you."
+msgstr "設定パネルでプリンターとフィラメントを選びます。適切な設定が自動で適用されます。"
+
+# AI Translated
+msgid "Drag a file onto the plate, or pick one in the Models tab. APslicer places it for you."
+msgstr "ファイルをプレートにドラッグするか、「モデル」タブから選びます。配置はAPslicerが行います。"
+
+# AI Translated
+msgid "Hold the left button and move the mouse to turn the view. Hold the right button to move it. Use the wheel to zoom."
+msgstr "左ボタンを押したままマウスを動かすと、視点が回転します。右ボタンを押したままだと移動します。ホイールでズームします。"
+
+# AI Translated
+#, boost-format
+msgid ""
+"Click a part to select it.\n"
+"%1%click: add other parts, one by one.\n"
+"Double-click the plate, or %1%A: select everything.\n"
+"The Delete key removes the selection, and %1%Z brings it back."
+msgstr ""
+"パーツをクリックすると選択されます。\n"
+"%1%クリック: ほかのパーツを1つずつ追加します。\n"
+"プレートをダブルクリック、または%1%A: すべて選択します。\n"
+"Deleteキーで選択したものを削除し、%1%Zで元に戻します。"
+
+# AI Translated
+msgid "Slicing prepares the print, then shows the time and the filament it needs."
+msgstr "スライスすると印刷の準備が行われ、必要な時間とフィラメントが表示されます。"
+
+# AI Translated
+msgid ""
+"Send the print to your printer, or save the file to a memory card.\n"
+"To read this guide again, use the Help button at the top."
+msgstr ""
+"印刷をプリンターに送信するか、ファイルをメモリーカードに保存します。\n"
+"このガイドをもう一度読むには、上部の「ヘルプ」ボタンを使います。"
 
 # AI Translated
 msgid "Bambu Connect is not installed on this computer. It is the free program made by Bambu Lab to print from other slicers. Open its page?"

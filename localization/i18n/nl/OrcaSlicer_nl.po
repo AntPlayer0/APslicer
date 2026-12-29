@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 16:39+0100\n"
+"POT-Creation-Date: 2026-12-29 18:21+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -953,6 +953,7 @@ msgstr "Onderdeel"
 msgid "Relative"
 msgstr "Relatief"
 
+#. TRN %1% is the keyboard prefix, such as "Ctrl+"
 msgid "Selection"
 msgstr "Selectie"
 
@@ -6579,6 +6580,17 @@ msgstr "Bewerken"
 msgid "Customize APslicer: order of the tabs and printers, tools shown, position of the bars"
 msgstr "APslicer aanpassen: volgorde van tabbladen en printers, getoonde gereedschappen, positie van de balken"
 
+msgid "Help"
+msgstr "Hulp"
+
+# AI Translated
+msgid "Discover APslicer"
+msgstr "Ontdek APslicer"
+
+# AI Translated
+msgid "Improve my prints"
+msgstr "Mijn prints verbeteren"
+
 msgid "Failed to download the plug-in. Please check your firewall settings and VPN software and retry."
 msgstr "Het downloaden van de plug-in is mislukt. Controleer je firewall-instellingen en VPN-software en probeer het opnieuw."
 
@@ -9815,9 +9827,6 @@ msgstr "U moet ingelogd zijn om voorinstellingen uit de cloud te synchroniseren.
 msgid "Syncing presets from cloud…"
 msgstr "Voorinstellingen uit de cloud synchroniseren…"
 
-msgid "Help"
-msgstr "Hulp"
-
 msgid "Temperature Calibration"
 msgstr "Temperatuurkalibratie"
 
@@ -9858,10 +9867,6 @@ msgstr "Input Shaping"
 
 msgid "VFA"
 msgstr "VFA"
-
-# AI Translated
-msgid "Improve my prints"
-msgstr "Mijn prints verbeteren"
 
 # AI Translated
 msgid "&Open G-code"
@@ -13963,6 +13968,14 @@ msgid "If enabled, reverses the direction of zoom with mouse wheel."
 msgstr "Als deze optie is ingeschakeld, wordt de zoomrichting met het muiswiel omgedraaid."
 
 # AI Translated
+msgid "Drag on the plate to select an area"
+msgstr "Slepen op het printbed om een gebied te selecteren"
+
+# AI Translated
+msgid "Dragging on an empty spot of the plate draws a selection area. Dragging beside the plate still turns the view."
+msgstr "Slepen op een lege plek van het printbed tekent een selectiegebied. Slepen naast het printbed draait nog steeds de weergave."
+
+# AI Translated
 msgid "Pan"
 msgstr "Pannen"
 
@@ -16309,6 +16322,14 @@ msgstr "Alle objecten zullen verwijderd worden, doorgaan?"
 
 msgid "The current project has unsaved changes. Would you like to save before continuing?"
 msgstr "Het huidige project heeft niet-opgeslagen wijzigingen. Wilt u eerst opslaan voordat u verder gaat?"
+
+# AI Translated
+msgid "Prime tower removed: its setting is now off. Without it, colors may mix a little."
+msgstr "Prime toren verwijderd: de instelling staat nu uit. Zonder toren kunnen kleuren een beetje mengen."
+
+# AI Translated
+msgid "Put it back"
+msgstr "Terugzetten"
 
 msgid "Number of copies:"
 msgstr "Aantal kopieën:"
@@ -46864,6 +46885,43 @@ msgstr "Verkleinen naar %1%%%"
 # AI Translated
 msgid "Import anyway"
 msgstr "Toch importeren"
+
+# AI Translated
+msgid "Choose your printer and your filament in the settings panel. The right settings are applied for you."
+msgstr "Kies je printer en je filament in het instellingenpaneel. De juiste instellingen worden vanzelf toegepast."
+
+# AI Translated
+msgid "Drag a file onto the plate, or pick one in the Models tab. APslicer places it for you."
+msgstr "Sleep een bestand naar het printbed of kies er een op het tabblad Modellen. APslicer plaatst het voor je."
+
+# AI Translated
+msgid "Hold the left button and move the mouse to turn the view. Hold the right button to move it. Use the wheel to zoom."
+msgstr "Houd de linkerknop ingedrukt en beweeg de muis om de weergave te draaien. Met de rechterknop verplaats je de weergave. Met het wiel zoom je."
+
+# AI Translated
+#, boost-format
+msgid ""
+"Click a part to select it.\n"
+"%1%click: add other parts, one by one.\n"
+"Double-click the plate, or %1%A: select everything.\n"
+"The Delete key removes the selection, and %1%Z brings it back."
+msgstr ""
+"Klik op een onderdeel om het te selecteren.\n"
+"%1%klik: andere onderdelen één voor één toevoegen.\n"
+"Dubbelklik op het printbed, of %1%A: alles selecteren.\n"
+"De Delete-toets verwijdert de selectie en %1%Z haalt die terug."
+
+# AI Translated
+msgid "Slicing prepares the print, then shows the time and the filament it needs."
+msgstr "Slicen bereidt de print voor en toont daarna de benodigde tijd en het filament."
+
+# AI Translated
+msgid ""
+"Send the print to your printer, or save the file to a memory card.\n"
+"To read this guide again, use the Help button at the top."
+msgstr ""
+"Stuur de print naar je printer of sla het bestand op een geheugenkaart op.\n"
+"Gebruik de knop Hulp bovenaan om deze gids opnieuw te lezen."
 
 # AI Translated
 msgid "Bambu Connect is not installed on this computer. It is the free program made by Bambu Lab to print from other slicers. Open its page?"

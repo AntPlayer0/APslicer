@@ -4114,11 +4114,35 @@ ThumbnailsList Plater::priv::generate_thumbnails("""),
     patch('src/slic3r/GUI/GLCanvas3D.cpp', [
         ('            if (evt.LeftDown() && evt.ShiftDown() && m_picking_enabled && m_layers_editing.state != LayersEditing::Editing) {',
          '            // APslicer : Ctrl + glisser dans le vide sélectionne aussi par rectangle, en gardant ce qui est déjà choisi\n'
-         '            if (evt.LeftDown() && (evt.ShiftDown() || (evt.CmdDown() && !evt.AltDown() && !any_gizmo_active && m_hover_volume_idxs.empty() && m_canvas_type == CanvasView3D)) &&\n'
+         '            // (dans les Paramètres, le simple glisser sur le plateau vide peut faire pareil ; à côté du plateau, il tourne toujours la vue)\n'
+         '            const bool aps_vide = !evt.AltDown() && !any_gizmo_active && m_hover_volume_idxs.empty() && m_canvas_type == CanvasView3D;\n'
+         '            const bool aps_zone = aps_vide && (evt.CmdDown() || (aps_sur_plateau() && wxGetApp().app_config->get_bool("apslicer_zone_plateau")));\n'
+         '            if (evt.LeftDown() && (evt.ShiftDown() || aps_zone) &&\n'
          '                m_picking_enabled && m_layers_editing.state != LayersEditing::Editing) {'),
-        ('start_dragging(m_mouse.position, evt.ShiftDown() ? GLSelectionRectangle::Select', 'start_dragging(m_mouse.position, evt.ShiftDown() || evt.CmdDown() ? GLSelectionRectangle::Select'),
+        ('start_dragging(m_mouse.position, evt.ShiftDown() ? GLSelectionRectangle::Select', 'start_dragging(m_mouse.position, evt.ShiftDown() || aps_zone ? GLSelectionRectangle::Select'),
         ('            //if (evt.ShiftDown() || evt.AltDown())\n            if (evt.ShiftDown())\n',
          '            //if (evt.ShiftDown() || evt.AltDown())\n            if (m_rectangle_selection.get_state() == GLSelectionRectangle::Select) // APslicer : touche relâchée avant la souris : la sélection compte quand même\n'),
+        ('                _update_selection_from_hover();\n\n            m_rectangle_selection.stop_dragging();\n        }\n        else if (evt.LeftUp() && !m_mouse.dragging && m_hover_ghost_head >= 0)',
+         '                _update_selection_from_hover();\n\n'
+         '            // APslicer : simple clic sur un plateau, sans tracer de zone : ce plateau est choisi, comme d\'habitude\n'
+         '            const bool aps_clic = !evt.ShiftDown() && !evt.CmdDown() && m_rectangle_selection.get_width() < 4.f && m_rectangle_selection.get_height() < 4.f && aps_sur_plateau();\n'
+         '            m_rectangle_selection.stop_dragging();\n            if (aps_clic) click_plate(m_hover_plate_idxs.front(), false, Vec2d::Zero());\n        }\n'
+         '        else if (evt.LeftUp() && !m_mouse.dragging && m_hover_ghost_head >= 0)'),
+        ('    bool any_gizmo_active = m_gizmos.get_current() != nullptr;\n',
+         '    // APslicer : la souris est sur le plateau lui-même (pas sur ses petits boutons)\n'
+         '    const auto aps_sur_plateau = [this] { return !m_hover_plate_idxs.empty() && m_hover_plate_idxs.front() % int(PartPlate::GRABBER_COUNT) == 0; };\n'
+         '    bool any_gizmo_active = m_gizmos.get_current() != nullptr; // APslicer\n'),
+        ('        if (selected_object_idx >= 0)\n            post_event(SimpleEvent(EVT_GLCANVAS_SWITCH_TO_OBJECT));\n        else\n',
+         '        if (selected_object_idx >= 0)\n            post_event(SimpleEvent(EVT_GLCANVAS_SWITCH_TO_OBJECT));\n'
+         '        else if (m_canvas_type == CanvasView3D && m_picking_enabled && !any_gizmo_active && m_hover_volume_idxs.empty() && aps_sur_plateau()) {\n'
+         '            // APslicer : double-clic sur le plateau : toutes ses pièces sont sélectionnées\n'
+         '            m_mouse.ignore_left_up = true;\n            post_event(SimpleEvent(EVT_GLCANVAS_SELECT_CURR_PLATE_ALL));\n        }\n        else\n'),
+    ])
+    patch('src/slic3r/GUI/Operations/PreferenceOps.cpp', [
+        ('    const Choices drag_actions = {{"0", L("None")}, {"1", L("Pan")}, {"2", L("Rotate")}};\n    t.choice(',
+         '    // APslicer\n    t.checkbox("apslicer_zone_plateau", L("Drag on the plate to select an area"),\n'
+         '               {L("Dragging on an empty spot of the plate draws a selection area. Dragging beside the plate still turns the view.")});\n'
+         '    const Choices drag_actions = {{"0", L("None")}, {"1", L("Pan")}, {"2", L("Rotate")}}; // APslicer\n    t.choice('),
     ])
     patch('src/slic3r/GUI/MainFrame.cpp', [
         ('    if (canvas == nullptr || focus == canvas->get_wxglcanvas() || focus_is_text_field(focus) || m_plater->sidebar().IsDescendant(focus))\n        return false;\n    switch',
@@ -4127,4 +4151,71 @@ ThumbnailsList Plater::priv::generate_thumbnails("""),
          '    if (m_plater->is_view3D_shown() && chord == wxGetApp().shortcuts().binding(Shortcut::SelectAll)) {\n'
          '        m_plater->select_curr_plate_all();\n        if (canvas->get_wxglcanvas() != nullptr) canvas->get_wxglcanvas()->SetFocus();\n        return true;\n    }\n'
          '    if (m_plater->sidebar().IsDescendant(focus))\n        return false;\n    switch'),
+    ])
+    # Tour de purge : Suppr la retire comme une pièce, en décochant son réglage (avant : refus sans explication)
+    patch('src/slic3r/GUI/Plater.cpp', [
+        ('    return !get_selection().is_empty() && !get_selection().is_wipe_tower();\n}\n\nbool Plater::priv::can_delete_all() const',
+         '    return !get_selection().is_empty(); // APslicer : la tour de purge aussi (voir remove_selected)\n}\n\nbool Plater::priv::can_delete_all() const'),
+        ('    if (!p->can_delete())\n        return;\n\n    Plater::TakeSnapshot snapshot(this, "Delete Selected Objects");\n',
+         '''    if (!p->can_delete())
+        return;
+
+    // APslicer : la tour de purge n'est pas une pièce, elle vient d'un réglage : la supprimer décoche ce réglage
+    if (p->get_curr_selection().is_wipe_tower()) {
+        const auto regler = [](bool oui) {
+            Tab* tab = wxGetApp().get_tab(Preset::TYPE_PRINT);
+            if (tab == nullptr) return;
+            DynamicPrintConfig conf = *tab->get_config();
+            conf.set_key_value("enable_prime_tower", new ConfigOptionBool(oui));
+            tab->load_config(conf);
+            tab->on_value_change("enable_prime_tower", oui); // mêmes avertissements que la case à cocher
+        };
+        p->get_current_canvas3D()->deselect_all();
+        regler(false);
+        const auto* tour = wxGetApp().preset_bundle->prints.get_edited_preset().config.option<ConfigOptionBool>("enable_prime_tower");
+        if (tour != nullptr && !tour->value)
+            get_notification_manager()->push_notification(NotificationType::CustomNotification, NotificationManager::NotificationLevel::RegularNotificationLevel,
+                _u8L("Prime tower removed: its setting is now off. Without it, colors may mix a little."), _u8L("Put it back"),
+                [regler](wxEvtHandler*) { wxGetApp().CallAfter([regler] { regler(true); }); return true; });
+        return;
+    }
+
+    Plater::TakeSnapshot snapshot(this, "Delete Selected Objects"); // APslicer
+'''),
+    ])
+    patch('src/slic3r/GUI/GLCanvas3D.cpp', [
+        ('            if (n == "delete" || n == "clone") return p->can_delete();\n',
+         '            if (n == "delete") return p->can_delete();\n            if (n == "clone") return p->can_delete() && !m_selection.is_wipe_tower();\n'),
+    ])
+    # Bouton « Aide » à côté de « Éditer » : la visite, les conseils d'impression, les demandes
+    patch('src/slic3r/GUI/BBLTopbar.cpp', [
+        (re.compile(r'(    ID_APSL_EDITER, [^\n]*\n)(?!    ID_APSL_AIDE)'), r'\1    ID_APSL_AIDE,\n'),
+        (re.compile(r'(                  _L\("Customize APslicer: order of the tabs and printers, tools shown, position of the bars"\)\);\n)(?!    this->AddSpacer\(FromDIP\(10\)\);\n    this->AddTool\(ID_APSL_AIDE)'),
+         r"""\1    this->AddSpacer(FromDIP(10));
+    this->AddTool(ID_APSL_AIDE, _L("Help"), create_scaled_bitmap("topbar_aps_aide", nullptr, TOPBAR_ICON_SIZE));
+"""),
+        (re.compile(r'\A(?![\s\S]*aps_visite\(\))([\s\S]*?\}, ID_APSL_EDITER\); // APslicer\n)'),
+         r"""\1    this->Bind(wxEVT_AUITOOLBAR_TOOL_DROPDOWN, [this](wxAuiToolBarEvent&) { // APslicer
+        wxMenu menu;
+        const auto ligne = [&menu](const wxString& texte, void (*action)()) {
+            menu.Bind(wxEVT_MENU, [action](wxCommandEvent&) { wxGetApp().CallAfter([action] { action(); }); }, menu.Append(wxID_ANY, texte)->GetId());
+        };
+        ligne(_L("Discover APslicer") + dots, [] { aps_visite(); });
+        ligne(_L("Improve my prints") + dots, [] { aps_guide(wxGetApp().mainframe); });
+        menu.AppendSeparator();
+        ligne(_L("Ask for a printer, suggest an idea or report a problem"),
+              [] { wxLaunchDefaultBrowser("https://github.com/AntPlayer0/APslicer/issues/new/choose", wxBROWSER_NEW_WINDOW); });
+        PopupToolMenu(ID_APSL_AIDE, menu);
+    }, ID_APSL_AIDE);
+"""),
+        (re.compile(r'\A(?![\s\S]*FindTool\(ID_APSL_AIDE\))([\s\S]*?        editer->SetBitmap\([^\n]*\n)'),
+         r"""\1    if (wxAuiToolBarItem* aide = this->FindTool(ID_APSL_AIDE)) // APslicer
+        aide->SetBitmap(create_scaled_bitmap("topbar_aps_aide", this, TOPBAR_ICON_SIZE));
+"""),
+        (re.compile(r'(#include "APslicerPerso\.hpp"\n)(?!#include "APslicerGuide\.hpp")'), r'\1#include "APslicerGuide.hpp"\n#include "APslicerVisite.hpp"\n'),
+    ])
+    patch('src/slic3r/GUI/GUI_App.cpp', [
+        ('    BOOST_LOG_TRIVIAL(info) << "finished post_init";\n//BBS',
+         '    if (!m_automation || app_config->get("apslicer_visite_vue") == "montrer")\n        CallAfter([] { aps_visite_premiere_fois(); }); // APslicer : la visite, une seule fois\n\n    BOOST_LOG_TRIVIAL(info) << "finished post_init";\n\n//BBS'),
+        (re.compile(r'\A(?![\s\S]*#include "APslicerVisite\.hpp")([\s\S]*?#include "libslic3r/I18N\.hpp"\n#include "libslic3r/Point\.hpp"\n)'), r'\1#include "APslicerVisite.hpp" // après libslic3r/I18N.hpp\n'),
     ])

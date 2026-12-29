@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 16:39+0100\n"
+"POT-Creation-Date: 2026-12-29 18:21+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Jakub Hencl\n"
 "Language-Team: \n"
@@ -934,6 +934,7 @@ msgstr "Díl"
 msgid "Relative"
 msgstr "Relativní"
 
+#. TRN %1% is the keyboard prefix, such as "Ctrl+"
 msgid "Selection"
 msgstr "Výběr"
 
@@ -6240,6 +6241,17 @@ msgstr "Upravit"
 msgid "Customize APslicer: order of the tabs and printers, tools shown, position of the bars"
 msgstr "Přizpůsobit APslicer: pořadí karet a tiskáren, zobrazené nástroje, umístění lišt"
 
+msgid "Help"
+msgstr "Nápověda"
+
+# AI Translated
+msgid "Discover APslicer"
+msgstr "Poznejte APslicer"
+
+# AI Translated
+msgid "Improve my prints"
+msgstr "Zlepšit mé tisky"
+
 # AI Translated
 msgid "Failed to download the plug-in. Please check your firewall settings and VPN software and retry."
 msgstr "Nepodařilo se stáhnout plug-in. Zkontrolujte prosím nastavení firewallu a software VPN a zkuste to znovu."
@@ -9351,9 +9363,6 @@ msgstr "Pro synchronizaci předvoleb z cloudu musíte být přihlášeni."
 msgid "Syncing presets from cloud…"
 msgstr "Synchronizace předvoleb z cloudu…"
 
-msgid "Help"
-msgstr "Nápověda"
-
 msgid "Temperature Calibration"
 msgstr "Kalibrace teploty"
 
@@ -9390,10 +9399,6 @@ msgstr "Input Shaping"
 
 msgid "VFA"
 msgstr "VFA"
-
-# AI Translated
-msgid "Improve my prints"
-msgstr "Zlepšit mé tisky"
 
 # AI Translated
 msgid "&Open G-code"
@@ -13393,6 +13398,14 @@ msgid "If enabled, reverses the direction of zoom with mouse wheel."
 msgstr "Je-li povoleno, obrátí se směr přiblížení kolečkem myši."
 
 # AI Translated
+msgid "Drag on the plate to select an area"
+msgstr "Tažením po desce vybrat oblast"
+
+# AI Translated
+msgid "Dragging on an empty spot of the plate draws a selection area. Dragging beside the plate still turns the view."
+msgstr "Tažením po prázdném místě desky nakreslíte oblast výběru. Tažení vedle desky dál otáčí pohled."
+
+# AI Translated
 msgid "Pan"
 msgstr "Posun"
 
@@ -15641,6 +15654,14 @@ msgstr "Všechny objekty budou odstraněny. Pokračovat?"
 
 msgid "The current project has unsaved changes. Would you like to save before continuing?"
 msgstr "Aktuální projekt obsahuje neuložené změny. Uložit před pokračováním?"
+
+# AI Translated
+msgid "Prime tower removed: its setting is now off. Without it, colors may mix a little."
+msgstr "Základní věž odstraněna: její nastavení je nyní vypnuté. Bez ní se barvy mohou trochu mísit."
+
+# AI Translated
+msgid "Put it back"
+msgstr "Vrátit zpět"
 
 msgid "Number of copies:"
 msgstr "Počet kopií:"
@@ -45170,6 +45191,43 @@ msgstr "Změnit velikost na %1%%%"
 # AI Translated
 msgid "Import anyway"
 msgstr "Přesto importovat"
+
+# AI Translated
+msgid "Choose your printer and your filament in the settings panel. The right settings are applied for you."
+msgstr "Vyberte tiskárnu a filament v panelu nastavení. Správná nastavení se použijí sama."
+
+# AI Translated
+msgid "Drag a file onto the plate, or pick one in the Models tab. APslicer places it for you."
+msgstr "Přetáhněte soubor na desku nebo ho vyberte na kartě Modely. APslicer ho umístí za vás."
+
+# AI Translated
+msgid "Hold the left button and move the mouse to turn the view. Hold the right button to move it. Use the wheel to zoom."
+msgstr "Podržením levého tlačítka a pohybem myši otočíte pohled. Podržením pravého tlačítka ho posunete. Kolečkem přiblížíte."
+
+# AI Translated
+#, boost-format
+msgid ""
+"Click a part to select it.\n"
+"%1%click: add other parts, one by one.\n"
+"Double-click the plate, or %1%A: select everything.\n"
+"The Delete key removes the selection, and %1%Z brings it back."
+msgstr ""
+"Kliknutím díl vyberete.\n"
+"%1%kliknutí: přidat další díly, jeden po druhém.\n"
+"Dvojklik na desku nebo %1%A: vybrat vše.\n"
+"Klávesa Delete výběr odstraní a %1%Z ho vrátí."
+
+# AI Translated
+msgid "Slicing prepares the print, then shows the time and the filament it needs."
+msgstr "Slicování připraví tisk a poté ukáže potřebný čas a filament."
+
+# AI Translated
+msgid ""
+"Send the print to your printer, or save the file to a memory card.\n"
+"To read this guide again, use the Help button at the top."
+msgstr ""
+"Odešlete tisk do tiskárny nebo uložte soubor na paměťovou kartu.\n"
+"Chcete-li si průvodce přečíst znovu, použijte tlačítko Nápověda nahoře."
 
 # AI Translated
 msgid "Bambu Connect is not installed on this computer. It is the free program made by Bambu Lab to print from other slicers. Open its page?"

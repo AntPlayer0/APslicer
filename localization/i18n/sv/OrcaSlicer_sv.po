@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 16:39+0100\n"
+"POT-Creation-Date: 2026-12-29 18:21+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -970,6 +970,7 @@ msgid "Relative"
 msgstr "Relativ"
 
 # AI Translated
+#. TRN %1% is the keyboard prefix, such as "Ctrl+"
 msgid "Selection"
 msgstr "Markering"
 
@@ -6646,6 +6647,17 @@ msgstr "Redigera"
 msgid "Customize APslicer: order of the tabs and printers, tools shown, position of the bars"
 msgstr "Anpassa APslicer: ordning på flikar och skrivare, verktyg som visas, fältens placering"
 
+msgid "Help"
+msgstr "Hjälp"
+
+# AI Translated
+msgid "Discover APslicer"
+msgstr "Upptäck APslicer"
+
+# AI Translated
+msgid "Improve my prints"
+msgstr "Förbättra mina utskrifter"
+
 msgid "Failed to download the plug-in. Please check your firewall settings and VPN software and retry."
 msgstr "Det gick inte att ladda ned plugin-programmet. Kontrollera dina brandväggsinställningar och vpn-programvara och försök igen."
 
@@ -9904,9 +9916,6 @@ msgstr "Du måste vara inloggad för att synkronisera förinställningar från m
 msgid "Syncing presets from cloud…"
 msgstr "Synkroniserar förinställningar från molnet…"
 
-msgid "Help"
-msgstr "Hjälp"
-
 msgid "Temperature Calibration"
 msgstr "Kalibrering av temperatur"
 
@@ -9948,10 +9957,6 @@ msgstr "Input Shaping"
 
 msgid "VFA"
 msgstr "VFA"
-
-# AI Translated
-msgid "Improve my prints"
-msgstr "Förbättra mina utskrifter"
 
 # AI Translated
 msgid "&Open G-code"
@@ -14073,6 +14078,14 @@ msgid "If enabled, reverses the direction of zoom with mouse wheel."
 msgstr "Om aktiverad, vänder zoomriktningen med mushjulet."
 
 # AI Translated
+msgid "Drag on the plate to select an area"
+msgstr "Dra på plattan för att välja ett område"
+
+# AI Translated
+msgid "Dragging on an empty spot of the plate draws a selection area. Dragging beside the plate still turns the view."
+msgstr "När du drar på en tom del av plattan ritas ett urvalsområde. När du drar bredvid plattan vrids vyn som vanligt."
+
+# AI Translated
 msgid "Pan"
 msgstr "Panorera"
 
@@ -16427,6 +16440,14 @@ msgstr "Alla objekt kommer att raderas, fortsätta?"
 
 msgid "The current project has unsaved changes. Would you like to save before continuing?"
 msgstr "Nuvarande projekt har ej sparade ändringar, spara innan du går vidare?"
+
+# AI Translated
+msgid "Prime tower removed: its setting is now off. Without it, colors may mix a little."
+msgstr "Prime torn borttaget: inställningen är nu avstängd. Utan det kan färgerna blandas lite."
+
+# AI Translated
+msgid "Put it back"
+msgstr "Sätt tillbaka"
 
 msgid "Number of copies:"
 msgstr "Antal kopior:"
@@ -47070,6 +47091,43 @@ msgstr "Ändra storlek till %1%%%"
 # AI Translated
 msgid "Import anyway"
 msgstr "Importera ändå"
+
+# AI Translated
+msgid "Choose your printer and your filament in the settings panel. The right settings are applied for you."
+msgstr "Välj din skrivare och ditt filament i inställningspanelen. Rätt inställningar används automatiskt."
+
+# AI Translated
+msgid "Drag a file onto the plate, or pick one in the Models tab. APslicer places it for you."
+msgstr "Dra en fil till plattan eller välj en på fliken Modeller. APslicer placerar den åt dig."
+
+# AI Translated
+msgid "Hold the left button and move the mouse to turn the view. Hold the right button to move it. Use the wheel to zoom."
+msgstr "Håll ned vänster knapp och rör musen för att vrida vyn. Med höger knapp flyttar du den. Använd hjulet för att zooma."
+
+# AI Translated
+#, boost-format
+msgid ""
+"Click a part to select it.\n"
+"%1%click: add other parts, one by one.\n"
+"Double-click the plate, or %1%A: select everything.\n"
+"The Delete key removes the selection, and %1%Z brings it back."
+msgstr ""
+"Klicka på en del för att välja den.\n"
+"%1%klick: lägg till andra delar, en i taget.\n"
+"Dubbelklicka på plattan, eller %1%A: välj allt.\n"
+"Delete-tangenten tar bort urvalet och %1%Z hämtar tillbaka det."
+
+# AI Translated
+msgid "Slicing prepares the print, then shows the time and the filament it needs."
+msgstr "Beredningen förbereder utskriften och visar sedan tiden och filamentet som behövs."
+
+# AI Translated
+msgid ""
+"Send the print to your printer, or save the file to a memory card.\n"
+"To read this guide again, use the Help button at the top."
+msgstr ""
+"Skicka utskriften till skrivaren eller spara filen på ett minneskort.\n"
+"Använd knappen Hjälp högst upp för att läsa guiden igen."
 
 # AI Translated
 msgid "Bambu Connect is not installed on this computer. It is the free program made by Bambu Lab to print from other slicers. Open its page?"

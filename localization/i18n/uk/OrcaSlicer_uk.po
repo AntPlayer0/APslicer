@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: orcaslicerua\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 16:39+0100\n"
+"POT-Creation-Date: 2026-12-29 18:21+0100\n"
 "PO-Revision-Date: 2026-07-17 16:25+0300\n"
 "Last-Translator: Andrij Mizyk <andm1zyk@proton.me>\n"
 "Language-Team: Ukrainian\n"
@@ -914,6 +914,7 @@ msgstr "Частина"
 msgid "Relative"
 msgstr "Відносно"
 
+#. TRN %1% is the keyboard prefix, such as "Ctrl+"
 msgid "Selection"
 msgstr "Вибір"
 
@@ -6185,6 +6186,17 @@ msgstr "Змінити"
 msgid "Customize APslicer: order of the tabs and printers, tools shown, position of the bars"
 msgstr "Налаштування APslicer: порядок вкладок і принтерів, видимі інструменти, розташування панелей"
 
+msgid "Help"
+msgstr "Допомога"
+
+# AI Translated
+msgid "Discover APslicer"
+msgstr "Знайомство з APslicer"
+
+# AI Translated
+msgid "Improve my prints"
+msgstr "Покращити мої відбитки"
+
 msgid "Failed to download the plug-in. Please check your firewall settings and VPN software and retry."
 msgstr "Не вдалося завантажити плагін. Будь ласка, перевірте налаштування брандмауера та VPN програмне забезпечення, перевірте та повторіть спробу."
 
@@ -9304,9 +9316,6 @@ msgstr "Вам потрібно ввійти в синхронізацію пр�
 msgid "Syncing presets from cloud…"
 msgstr "Синхронізація пресетів з хмари…"
 
-msgid "Help"
-msgstr "Допомога"
-
 msgid "Temperature Calibration"
 msgstr "Калібрування температури"
 
@@ -9345,10 +9354,6 @@ msgstr "Input Shaping"
 
 msgid "VFA"
 msgstr "Вертикальні дрібні артефакти (VFA)"
-
-# AI Translated
-msgid "Improve my prints"
-msgstr "Покращити мої відбитки"
 
 msgid "&Open G-code"
 msgstr "&Відкрити G-code"
@@ -13371,6 +13376,14 @@ msgid "If enabled, reverses the direction of zoom with mouse wheel."
 msgstr "Якщо увімкнено, змінює напрямок масштабування за допомогою коліщатка миші."
 
 # AI Translated
+msgid "Drag on the plate to select an area"
+msgstr "Виділяти область перетягуванням по пластині"
+
+# AI Translated
+msgid "Dragging on an empty spot of the plate draws a selection area. Dragging beside the plate still turns the view."
+msgstr "Перетягування по порожньому місцю пластини малює область виділення. Перетягування поруч із пластиною, як і раніше, обертає вигляд."
+
+# AI Translated
 msgid "Pan"
 msgstr "Панорамування"
 
@@ -15632,6 +15645,14 @@ msgstr "Усі обʼєкти будуть видалені, продовжит�
 # AI Translated
 msgid "The current project has unsaved changes. Would you like to save before continuing?"
 msgstr "У поточному проекті є незбережені зміни. Зберегти їх перед тим, як продовжити?"
+
+# AI Translated
+msgid "Prime tower removed: its setting is now off. Without it, colors may mix a little."
+msgstr "Підготовчу вежу вилучено: її налаштування тепер вимкнено. Без неї кольори можуть трохи змішуватися."
+
+# AI Translated
+msgid "Put it back"
+msgstr "Повернути"
 
 msgid "Number of copies:"
 msgstr "Кількість копій:"
@@ -45433,6 +45454,43 @@ msgstr "Змінити розмір до %1%%%"
 # AI Translated
 msgid "Import anyway"
 msgstr "Усе одно імпортувати"
+
+# AI Translated
+msgid "Choose your printer and your filament in the settings panel. The right settings are applied for you."
+msgstr "Виберіть принтер і філамент на панелі налаштувань. Потрібні налаштування застосуються самі."
+
+# AI Translated
+msgid "Drag a file onto the plate, or pick one in the Models tab. APslicer places it for you."
+msgstr "Перетягніть файл на пластину або виберіть його на вкладці «Моделі». APslicer розмістить його за вас."
+
+# AI Translated
+msgid "Hold the left button and move the mouse to turn the view. Hold the right button to move it. Use the wheel to zoom."
+msgstr "Утримуйте ліву кнопку й рухайте мишу, щоб повернути вигляд. З правою кнопкою вигляд зсувається. Колесо змінює масштаб."
+
+# AI Translated
+#, boost-format
+msgid ""
+"Click a part to select it.\n"
+"%1%click: add other parts, one by one.\n"
+"Double-click the plate, or %1%A: select everything.\n"
+"The Delete key removes the selection, and %1%Z brings it back."
+msgstr ""
+"Клацніть деталь, щоб вибрати її.\n"
+"%1%клацання: додати інші деталі по одній.\n"
+"Подвійне клацання по пластині або %1%A: вибрати все.\n"
+"Клавіша Delete видаляє вибране, а %1%Z повертає його."
+
+# AI Translated
+msgid "Slicing prepares the print, then shows the time and the filament it needs."
+msgstr "Нарізання готує друк, а потім показує потрібний час і філамент."
+
+# AI Translated
+msgid ""
+"Send the print to your printer, or save the file to a memory card.\n"
+"To read this guide again, use the Help button at the top."
+msgstr ""
+"Надішліть друк на принтер або збережіть файл на карту пам’яті.\n"
+"Щоб прочитати цей посібник знову, скористайтеся кнопкою «Допомога» вгорі."
 
 # AI Translated
 msgid "Bambu Connect is not installed on this computer. It is the free program made by Bambu Lab to print from other slicers. Open its page?"

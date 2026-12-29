@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 16:39+0100\n"
+"POT-Creation-Date: 2026-12-29 18:21+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -925,6 +925,7 @@ msgstr "Tárgy"
 msgid "Relative"
 msgstr "Relatív"
 
+#. TRN %1% is the keyboard prefix, such as "Ctrl+"
 msgid "Selection"
 msgstr "Kijelölés"
 
@@ -6203,6 +6204,17 @@ msgstr "Szerkesztés"
 msgid "Customize APslicer: order of the tabs and printers, tools shown, position of the bars"
 msgstr "Az APslicer testreszabása: lapok és nyomtatók sorrendje, megjelenített eszközök, sávok helye"
 
+msgid "Help"
+msgstr "Segítség"
+
+# AI Translated
+msgid "Discover APslicer"
+msgstr "Az APslicer felfedezése"
+
+# AI Translated
+msgid "Improve my prints"
+msgstr "Nyomataim javítása"
+
 msgid "Failed to download the plug-in. Please check your firewall settings and VPN software and retry."
 msgstr "Nem sikerült letölteni a bővítményt. Kérlek, ellenőrizd a tűzfal beállításait és a VPN-szoftvert, majd próbáld újra."
 
@@ -9271,9 +9283,6 @@ msgstr "A beállítások felhőből történő szinkronizálásához be kell jel
 msgid "Syncing presets from cloud…"
 msgstr "Beállítások szinkronizálása a felhőből…"
 
-msgid "Help"
-msgstr "Segítség"
-
 msgid "Temperature Calibration"
 msgstr "Hőmérséklet kalibrálás"
 
@@ -9310,10 +9319,6 @@ msgstr "Rezgéskompenzáció"
 
 msgid "VFA"
 msgstr "VFA"
-
-# AI Translated
-msgid "Improve my prints"
-msgstr "Nyomataim javítása"
 
 # AI Translated
 msgid "&Open G-code"
@@ -13300,6 +13305,14 @@ msgstr "Fordított egér-nagyítás"
 msgid "If enabled, reverses the direction of zoom with mouse wheel."
 msgstr "Ha engedélyezve van, megfordítja az egérgörgős nagyítás irányát."
 
+# AI Translated
+msgid "Drag on the plate to select an area"
+msgstr "Húzás a tálcán terület kijelöléséhez"
+
+# AI Translated
+msgid "Dragging on an empty spot of the plate draws a selection area. Dragging beside the plate still turns the view."
+msgstr "A tálca üres részén húzva kijelölési terület rajzolható. A tálca mellett húzva a nézet továbbra is forog."
+
 msgid "Pan"
 msgstr "Pásztázás"
 
@@ -15531,6 +15544,14 @@ msgstr "Minden tárgyat eltávolítunk, folytatod?"
 
 msgid "The current project has unsaved changes. Would you like to save before continuing?"
 msgstr "Az aktuális projektben el nem mentett módosítások vannak, mentsük el a folytatás előtt?"
+
+# AI Translated
+msgid "Prime tower removed: its setting is now off. Without it, colors may mix a little."
+msgstr "Törlőtorony eltávolítva: a beállítása most ki van kapcsolva. Nélküle a színek kissé keveredhetnek."
+
+# AI Translated
+msgid "Put it back"
+msgstr "Visszahelyezés"
 
 msgid "Number of copies:"
 msgstr "Másolatok száma:"
@@ -44853,6 +44874,43 @@ msgstr "Átméretezés erre: %1%%%"
 # AI Translated
 msgid "Import anyway"
 msgstr "Importálás mindenképp"
+
+# AI Translated
+msgid "Choose your printer and your filament in the settings panel. The right settings are applied for you."
+msgstr "Válassza ki a nyomtatót és a filamentet a beállítások paneljén. A megfelelő beállítások maguktól érvényesülnek."
+
+# AI Translated
+msgid "Drag a file onto the plate, or pick one in the Models tab. APslicer places it for you."
+msgstr "Húzzon egy fájlt a tálcára, vagy válasszon egyet a Modellek lapon. Az APslicer elhelyezi Ön helyett."
+
+# AI Translated
+msgid "Hold the left button and move the mouse to turn the view. Hold the right button to move it. Use the wheel to zoom."
+msgstr "Tartsa lenyomva a bal gombot, és mozgassa az egeret a nézet forgatásához. A jobb gombbal eltolhatja. A görgővel nagyíthat."
+
+# AI Translated
+#, boost-format
+msgid ""
+"Click a part to select it.\n"
+"%1%click: add other parts, one by one.\n"
+"Double-click the plate, or %1%A: select everything.\n"
+"The Delete key removes the selection, and %1%Z brings it back."
+msgstr ""
+"Kattintson egy alkatrészre a kijelöléséhez.\n"
+"%1%kattintás: további alkatrészek hozzáadása egyenként.\n"
+"Dupla kattintás a tálcára vagy %1%A: minden kijelölése.\n"
+"A Delete billentyű eltávolítja a kijelölést, a %1%Z visszahozza."
+
+# AI Translated
+msgid "Slicing prepares the print, then shows the time and the filament it needs."
+msgstr "A szeletelés előkészíti a nyomtatást, majd megmutatja a szükséges időt és filamentet."
+
+# AI Translated
+msgid ""
+"Send the print to your printer, or save the file to a memory card.\n"
+"To read this guide again, use the Help button at the top."
+msgstr ""
+"Küldje el a nyomtatást a nyomtatóra, vagy mentse a fájlt egy memóriakártyára.\n"
+"Az útmutató újraolvasásához használja a fenti Segítség gombot."
 
 # AI Translated
 msgid "Bambu Connect is not installed on this computer. It is the free program made by Bambu Lab to print from other slicers. Open its page?"

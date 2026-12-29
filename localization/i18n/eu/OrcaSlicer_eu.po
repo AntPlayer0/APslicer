@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 16:39+0100\n"
+"POT-Creation-Date: 2026-12-29 18:21+0100\n"
 "PO-Revision-Date: 2026-10-19 18:56+0200\n"
 "Last-Translator: Manu Goiogana <mgoiogana@gmail.com>\n"
 "Language-Team: \n"
@@ -896,6 +896,7 @@ msgstr "Pieza"
 msgid "Relative"
 msgstr "Erlatiboa"
 
+#. TRN %1% is the keyboard prefix, such as "Ctrl+"
 msgid "Selection"
 msgstr "Hautaketa"
 
@@ -6065,6 +6066,17 @@ msgstr "Editatu"
 msgid "Customize APslicer: order of the tabs and printers, tools shown, position of the bars"
 msgstr "Pertsonalizatu APslicer: fitxen eta inprimagailuen ordena, ikusgai dauden tresnak, barren kokapena"
 
+msgid "Help"
+msgstr "Laguntza"
+
+# AI Translated
+msgid "Discover APslicer"
+msgstr "Ezagutu APslicer"
+
+# AI Translated
+msgid "Improve my prints"
+msgstr "Hobetu nire inprimaketak"
+
 msgid "Failed to download the plug-in. Please check your firewall settings and VPN software and retry."
 msgstr "Ezin izan da plugina deskargatu. Egiaztatu suebakiaren ezarpenak eta VPN softwarea, eta saiatu berriro."
 
@@ -9102,9 +9114,6 @@ msgstr "Hodeiko aurrezarpenak sinkronizatzeko saioa hasita izan behar duzu."
 msgid "Syncing presets from cloud…"
 msgstr "Hodeiko aurrezarpenak sinkronizatzen…"
 
-msgid "Help"
-msgstr "Laguntza"
-
 msgid "Temperature Calibration"
 msgstr "Tenperaturaren kalibrazioa"
 
@@ -9141,10 +9150,6 @@ msgstr "Sarrera-moldaketa"
 
 msgid "VFA"
 msgstr "VFA"
-
-# AI Translated
-msgid "Improve my prints"
-msgstr "Hobetu nire inprimaketak"
 
 msgid "&Open G-code"
 msgstr "Ireki G-codea"
@@ -13106,6 +13111,14 @@ msgstr "Alderantzikatu saguaren zooma"
 msgid "If enabled, reverses the direction of zoom with mouse wheel."
 msgstr "Gaituta badago, saguaren gurpilarekin zoomaren norabidea alderantzikatzen du."
 
+# AI Translated
+msgid "Drag on the plate to select an area"
+msgstr "Arrastatu plakan eremu bat hautatzeko"
+
+# AI Translated
+msgid "Dragging on an empty spot of the plate draws a selection area. Dragging beside the plate still turns the view."
+msgstr "Plakako leku huts batean arrastatzeak hautapen-eremu bat marrazten du. Plakaren ondoan arrastatzeak ikuspegia biratzen jarraitzen du."
+
 msgid "Pan"
 msgstr "Desplazatu"
 
@@ -15304,6 +15317,14 @@ msgstr "Objektu guztiak kenduko dira; jarraitu?"
 
 msgid "The current project has unsaved changes. Would you like to save before continuing?"
 msgstr "Uneko proiektuak gorde gabeko aldaketak ditu. Jarraitu aurretik gorde nahi dituzu?"
+
+# AI Translated
+msgid "Prime tower removed: its setting is now off. Without it, colors may mix a little."
+msgstr "Purgatze-dorrea kendu da: haren ezarpena desaktibatuta dago orain. Hura gabe, koloreak pixka bat nahas daitezke."
+
+# AI Translated
+msgid "Put it back"
+msgstr "Jarri berriro"
 
 msgid "Number of copies:"
 msgstr "Kopia kopurua:"
@@ -44212,6 +44233,43 @@ msgstr "Aldatu tamaina %%%1% izateko"
 # AI Translated
 msgid "Import anyway"
 msgstr "Inportatu hala ere"
+
+# AI Translated
+msgid "Choose your printer and your filament in the settings panel. The right settings are applied for you."
+msgstr "Aukeratu inprimagailua eta filamentua ezarpenen panelean. Ezarpen egokiak berez aplikatzen dira."
+
+# AI Translated
+msgid "Drag a file onto the plate, or pick one in the Models tab. APslicer places it for you."
+msgstr "Arrastatu fitxategi bat plakara, edo aukeratu bat Modeloak fitxan. APslicerrek zure ordez kokatzen du."
+
+# AI Translated
+msgid "Hold the left button and move the mouse to turn the view. Hold the right button to move it. Use the wheel to zoom."
+msgstr "Eduki sakatuta ezkerreko botoia eta mugitu sagua ikuspegia biratzeko. Eskuineko botoiarekin, lekuz aldatzen duzu. Gurpila zooma egiteko da."
+
+# AI Translated
+#, boost-format
+msgid ""
+"Click a part to select it.\n"
+"%1%click: add other parts, one by one.\n"
+"Double-click the plate, or %1%A: select everything.\n"
+"The Delete key removes the selection, and %1%Z brings it back."
+msgstr ""
+"Egin klik pieza batean hautatzeko.\n"
+"%1%klik: gehitu beste pieza batzuk, banan-banan.\n"
+"Klik bikoitza plakan, edo %1%A: hautatu dena.\n"
+"Ezabatu teklak hautapena kentzen du, eta %1%Z teklek berreskuratzen dute."
+
+# AI Translated
+msgid "Slicing prepares the print, then shows the time and the filament it needs."
+msgstr "Xerratzeak inprimaketa prestatzen du, eta gero behar den denbora eta filamentua erakusten ditu."
+
+# AI Translated
+msgid ""
+"Send the print to your printer, or save the file to a memory card.\n"
+"To read this guide again, use the Help button at the top."
+msgstr ""
+"Bidali inprimaketa inprimagailura, edo gorde fitxategia memoria-txartel batean.\n"
+"Gida hau berriro irakurtzeko, erabili goiko Laguntza botoia."
 
 # AI Translated
 msgid "Bambu Connect is not installed on this computer. It is the free program made by Bambu Lab to print from other slicers. Open its page?"
