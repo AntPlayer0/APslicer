@@ -108,7 +108,7 @@ protocol and HTTP transport, the replay model, the stdio bridge and the token) i
 
 ## Transport
 
-The endpoint is `http://127.0.0.1:<port>/mcp`, bound to loopback; the default port is 13619, since 13618 is the
+The endpoint is `http://127.0.0.1:<port>/mcp`, bound to loopback; the default port is 13629, since 13618 is the
 OAuth callback server. It is stateless Streamable HTTP: each POST carries one JSON-RPC message, with no SSE stream,
 no `Mcp-Session-Id` and no batching. `McpHttpServer` serves every socket on one I/O thread and runs each request on a
 thread of its own, because a handler can block for a whole reply budget. Connections are capped, and at the cap the
@@ -553,7 +553,7 @@ A Design command is an entry of `scripts/CAD/tool_atlas.json` instead:
 - `--unrestricted-scripts` lets scripts run unrestricted for the run, and `--cad` turns the Design tab on.
 
 A flag turns its setting on for the run and never writes the configuration. AppConfig holds `mcp_enabled` (off) and
-`mcp_port` (13619). Preferences › General › AI features turns the server on, shows its port and address, and copies
+`mcp_port` (13629). Preferences › General › AI features turns the server on, shows its port and address, and copies
 the setup for an agent (Claude Code, Codex, opencode and others). HTTP is the default, since its URL stays the same
 whichever build runs and nothing runs on the agent's side; the cost is that OrcaSlicer must be running with the
 server on, and a registration holds the token, so a new token or port means copying the setup again. Stdio suits an

@@ -146,7 +146,7 @@ def run(orca, datadir, scratch):
     check("and with clear_cache", cache.get("plugin", {}).get("enabled") is True, cache)
 
     # --- plugin_uninstall of the plugin while it runs ---
-    folder = os.path.join(datadir, "orca_plugins")
+    folder = os.path.join(datadir, "apslicer_plugins")
     files = lambda: [os.path.join(r, f) for r, _, fs in os.walk(folder) for f in fs if f == "mcp_tools_fixture.py"]
     check("its file is in the plugins folder", files() != [], folder)
     # On this machine the removal of a single-file plugin just loaded now and then fails with "The request is not

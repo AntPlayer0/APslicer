@@ -1657,7 +1657,7 @@ std::string per_user_temp_dir(const std::string &base, const std::string &user_i
         return base;
     // Keep the id at the top level so each user's dir sits directly in the world-writable temp
     // root; a shared parent dir would be owned by whichever user created it first.
-    return base + "/orcaslicer_" + user_id;
+    return base + "/apslicer_" + user_id;
 }
 
 std::string resolve_cli_input_path(const std::string &path)

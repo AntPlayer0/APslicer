@@ -73,18 +73,18 @@ def write_state(datadir, key, enabled=True, permissions=None):
              "capabilities": [{capability: True} for capability in capabilities]}
     if permissions is not None:
         state["permissions"] = permissions
-    with open(os.path.join(datadir, "orca_plugins", key, ".install_state.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(datadir, "apslicer_plugins", key, ".install_state.json"), "w", encoding="utf-8") as f:
         json.dump(state, f, indent=2)
 
 
 def side_load(datadir, key, enabled=True, permissions=None):
     """Side-loads tests/plugins/<key> with the install state write_state() writes. Returns the plugin's storage folder,
     where orca.host.plugin.storage() puts its files, and its scripts their outcomes."""
-    dest = os.path.join(datadir, "orca_plugins", key)
+    dest = os.path.join(datadir, "apslicer_plugins", key)
     os.makedirs(dest, exist_ok=True)
     shutil.copy(os.path.join(HERE, "tests", "plugins", key, key + ".py"), dest)
     write_state(datadir, key, enabled, permissions)
-    return os.path.join(datadir, "orca_plugins", "plugin_data", key)
+    return os.path.join(datadir, "apslicer_plugins", "plugin_data", key)
 
 
 def install(datadir):
@@ -103,7 +103,7 @@ def read_json(path):
 
 def stored_permissions(datadir, key):
     """The permissions the plugin `key`'s install state holds ({} while it has none), or None while it does not read."""
-    state = read_json(os.path.join(datadir, "orca_plugins", key, ".install_state.json"))
+    state = read_json(os.path.join(datadir, "apslicer_plugins", key, ".install_state.json"))
     return None if state is None else state.get("permissions", {})
 
 

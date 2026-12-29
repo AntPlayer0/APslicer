@@ -1247,6 +1247,19 @@ std::string Model::get_auxiliary_file_temp_path()
 }
 
 // BBS: backup dir
+// APslicer : enlève les dossiers vides laissés dans les fichiers temporaires de Windows. Un dossier qui contient encore
+// un projet n’est jamais touché (remove refuse un dossier non vide).
+static void aps_ranger_dossiers_vides(const boost::filesystem::path& racine)
+{
+    boost::system::error_code ec;
+    std::vector<boost::filesystem::path> jours;
+    for (boost::filesystem::directory_iterator it(racine, ec), fin; !ec && it != fin; it.increment(ec))
+        jours.push_back(it->path());
+    for (const auto& jour : jours)
+        if (boost::filesystem::is_directory(jour, ec)) boost::filesystem::remove(jour, ec);
+    boost::filesystem::remove(racine, ec);
+}
+
 std::string Model::get_backup_path()
 {
     if (backup_path.empty())
@@ -1256,7 +1269,12 @@ std::string Model::get_backup_path()
         std::time_t t = std::time(0);
         std::tm* now_time = std::localtime(&t);
         std::stringstream buf;
-        buf << "/orcaslicer_model/";
+        static std::once_flag aps_une_fois;
+        std::call_once(aps_une_fois, [&parent_path] { // APslicer : dossier d'avant la 3.4.7, à côté du nôtre
+            aps_ranger_dossiers_vides(parent_path.parent_path() / "orcaslicer_model");
+            aps_ranger_dossiers_vides(parent_path / "open_projects");
+        });
+        buf << "/open_projects/";
         buf << std::put_time(now_time, "%a_%b_%d/%H_%M_%S#");
         buf << pid << "#";
         buf << this->id().id;

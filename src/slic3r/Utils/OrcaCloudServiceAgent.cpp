@@ -68,6 +68,7 @@
 
 #if defined(_WIN32)
 #include <Windows.h>
+#include "slic3r/GUI/APslicerUrl.hpp"
 #endif
 
 #if !defined(_WIN32)
@@ -121,7 +122,8 @@ constexpr const char* CONFIG_ORCA_AUTH_URL  = "orca_auth_url";
 constexpr const char* CONFIG_ORCA_CLOUD_URL = "orca_cloud_url";
 constexpr const char* CONFIG_ORCA_PUB_KEY   = "orca_pub_key";
 
-constexpr const char* SECRET_STORE_SERVICE = "OrcaSlicer/Auth";
+constexpr const char* SECRET_STORE_SERVICE = "APslicer/Auth";   // APslicer : sa propre connexion
+constexpr const char* SECRET_STORE_ANCIEN  = "OrcaSlicer/Auth"; // avant la 3.4.7, partagée avec OrcaSlicer
 constexpr const char* SECRET_STORE_USER    = "orca_refresh_token";
 constexpr std::chrono::seconds TOKEN_REFRESH_SKEW{900}; // 15 minutes
 
@@ -140,7 +142,7 @@ public:
     {
         if (path.empty()) { m_locked = true; return; } // no path -> proceed unsynchronized
 #if defined(_WIN32)
-        const std::wstring name = L"Local\\OrcaTokenRefresh_" + std::to_wstring(std::hash<std::string>{}(path));
+        const std::wstring name = L"Local\\APslicerTokenRefresh_" + std::to_wstring(std::hash<std::string>{}(path));
         m_handle = ::CreateMutexW(nullptr, FALSE, name.c_str());
         if (!m_handle) { m_locked = true; return; }               // can't create -> don't block
         const DWORD r = ::WaitForSingleObject(m_handle, INFINITE); // blocks, no spin
@@ -1799,6 +1801,18 @@ bool OrcaCloudServiceAgent::load_user_secret(std::string& out_secret)
                     return true;
                 }
             }
+#ifdef _WIN32
+            // APslicer : reprend une fois la connexion d'avant, sauf si OrcaSlicer est installé (elle est alors à lui)
+            if (!GUI::apslicer_logiciel_installe("OrcaSlicer") && store.Load(SECRET_STORE_ANCIEN, username, secret) && secret.IsOk()) {
+                out_secret.assign(static_cast<const char*>(secret.GetData()), secret.GetSize());
+                if (!out_secret.empty()) {
+                    if (store.Save(SECRET_STORE_SERVICE, SECRET_STORE_USER, secret))
+                        store.Delete(SECRET_STORE_ANCIEN);
+                    secret_stored = true;
+                    return true;
+                }
+            }
+#endif
         }
     }
 

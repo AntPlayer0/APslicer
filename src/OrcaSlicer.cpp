@@ -1399,6 +1399,9 @@ int CLI::run(int argc, char **argv)
 
     BOOST_LOG_TRIVIAL(info) << "finished setup params, argc="<< argc << std::endl;
     std::string temp_path = per_user_temp_dir(wxFileName::GetTempDir().utf8_str().data(), per_user_temp_id());
+#ifdef _WIN32
+    temp_path += "/APslicer"; // APslicer : son propre dossier, rien en commun avec OrcaSlicer
+#endif
     // Some consumers write into the temp root directly, so create it up front.
     try {
         boost::filesystem::create_directories(temp_path);

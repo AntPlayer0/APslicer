@@ -1091,10 +1091,10 @@ TEST_CASE("Plugin audit checks denied keywords below data_dir, not in the direct
 
     SECTION("the root and the paths below it that carry no keyword are allowed")
     {
-        CHECK_FALSE(mgr.is_denied_path_keyword(flatpak_data_dir / "orca_plugins" / "state.json"));
+        CHECK_FALSE(mgr.is_denied_path_keyword(flatpak_data_dir / "apslicer_plugins" / "state.json"));
         CHECK(mgr.check_open(data_dir(), "r").allowed);
-        CHECK(mgr.check_open((flatpak_data_dir / "orca_plugins" / "test_plugin" / "state.json").string(), "r").allowed);
-        CHECK(mgr.check_open((flatpak_data_dir / "orca_plugins" / "test_plugin" / "state.json").string(), "w").allowed);
+        CHECK(mgr.check_open((flatpak_data_dir / "apslicer_plugins" / "test_plugin" / "state.json").string(), "r").allowed);
+        CHECK(mgr.check_open((flatpak_data_dir / "apslicer_plugins" / "test_plugin" / "state.json").string(), "w").allowed);
         CHECK(mgr.check_open((flatpak_data_dir / "system" / "profiles" / "vendor.json").string(), "r").allowed);
     }
 
@@ -1606,7 +1606,7 @@ struct AuditDataDir
     AuditDataDir& operator=(const AuditDataDir&) = delete;
 
     // The plugin manager scans {data_dir}/orca_plugins.
-    fs::path plugins_dir() const { return dir / "orca_plugins"; }
+    fs::path plugins_dir() const { return dir / "apslicer_plugins"; }
 };
 
 // The plugin system with the audit hook installed, and the permission dialog replaced by a

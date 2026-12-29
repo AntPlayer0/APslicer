@@ -102,7 +102,13 @@ boost::filesystem::path storage_path()
     const std::string& base_dir = Slic3r::data_dir();
     if (base_dir.empty())
         return {};
-    return boost::filesystem::path(base_dir) / ".orcaslicer_machine_id";
+    // APslicer : son propre nom ; l'ancien fichier est renommé, le numéro reste le même
+    const boost::filesystem::path nouveau = boost::filesystem::path(base_dir) / ".apslicer_machine_id";
+    const boost::filesystem::path ancien  = boost::filesystem::path(base_dir) / ".orcaslicer_machine_id";
+    boost::system::error_code ec;
+    if (!boost::filesystem::exists(nouveau, ec) && boost::filesystem::exists(ancien, ec))
+        boost::filesystem::rename(ancien, nouveau, ec);
+    return nouveau;
 }
 
 std::optional<std::string> read_storage_file()

@@ -74,6 +74,21 @@ if (EXISTS "${_aps_modele}")
         # après la dernière langue du modèle
         list(GET _aps_langues -1 _aps_x)
         string(REPLACE "  !insertmacro ${_aps_x}\n" "  !insertmacro ${_aps_x}\n\n${_aps_l}" _aps_t "${_aps_t}")
+        # Jamais dans le dossier d'OrcaSlicer : si la personne le choisit, APslicer va dans un sous-dossier à lui.
+        # Sinon les fichiers de l'un remplaceraient ceux de l'autre, et désinstaller l'un casserait l'autre.
+        set(_aps_avant [==[
+  IfFileExists "$INSTDIR\orca-slicer.exe" 0 aps_dossier_ok
+    StrCpy $INSTDIR "$INSTDIR\APslicer"
+    SetOutPath "$INSTDIR"
+  aps_dossier_ok:
+  @CPACK_NSIS_EXTRA_PREINSTALL_COMMANDS@]==])
+        # Désinstallation : enlève seulement les noms d'APslicer inscrits dans Windows (ouverture des .3mf, liens apslicer://)
+        set(_aps_desinst [==[
+  DeleteRegKey HKCU "Software\Classes\APslicer.1"
+  DeleteRegKey HKCU "Software\Classes\apslicer"
+@CPACK_NSIS_EXTRA_UNINSTALL_COMMANDS@]==])
+        string(REPLACE "@CPACK_NSIS_EXTRA_PREINSTALL_COMMANDS@" "${_aps_avant}" _aps_t "${_aps_t}")
+        string(REPLACE "@CPACK_NSIS_EXTRA_UNINSTALL_COMMANDS@" "${_aps_desinst}" _aps_t "${_aps_t}")
         file(WRITE "${CMAKE_BINARY_DIR}/apslicer_cpack/NSIS.template.in" "${_aps_t}")
         set(CPACK_MODULE_PATH "${CMAKE_BINARY_DIR}/apslicer_cpack" ${CMAKE_MODULE_PATH})
     else ()

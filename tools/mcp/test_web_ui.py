@@ -54,7 +54,7 @@ def install(datadir):
     """Copies the fixture plugin into DATADIR's orca_plugins, enabled, as a person's side-load would. It writes the
     plugin afresh, its install state with every capability on and no stored permission, so that a run on a folder an
     earlier run left starts from the same plugin."""
-    dest = os.path.join(datadir, "orca_plugins", "mcp_web_fixture")
+    dest = os.path.join(datadir, "apslicer_plugins", "mcp_web_fixture")
     os.makedirs(dest, exist_ok=True)
     shutil.copy(os.path.join(FIXTURE, "mcp_web_fixture.py"), dest)
     with open(os.path.join(dest, ".install_state.json"), "w") as f:
@@ -824,7 +824,7 @@ def main():
     check("widget_click reaches into the frame by ref", r.get("clicked") == "Save", r)
     check("and its reply lists what the frame's page changed", r.get("page", {}).get("changed") is True and
           any("saved" in line for line in r["page"].get("added", [])), r)
-    config = os.path.join(session["datadir"], "orca_plugins", "config.json")
+    config = os.path.join(session["datadir"], "apslicer_plugins", "config.json")
 
     def saved():
         try:

@@ -92,7 +92,14 @@ std::mutex& install_state_mutex()
 std::string get_orca_plugins_dir()
 {
     namespace fs = boost::filesystem;
-    return (fs::path(data_dir()) / "orca_plugins").string();
+    // APslicer : son propre nom ; l'ancien dossier est renommé avec tout ce qu'il contient (s'il est bloqué, on continue avec lui)
+    const fs::path nouveau = fs::path(data_dir()) / "apslicer_plugins", ancien = fs::path(data_dir()) / "orca_plugins";
+    boost::system::error_code ec;
+    if (!fs::exists(nouveau, ec) && fs::exists(ancien, ec)) {
+        fs::rename(ancien, nouveau, ec);
+        if (ec) return ancien.string();
+    }
+    return nouveau.string();
 }
 
 std::string get_cloud_plugin_dir(const std::string& user_id)
@@ -414,7 +421,7 @@ std::vector<std::string> get_plugin_directories(const std::string& cloud_user_id
     };
 
     // Local plugins: {data_dir}/orca_plugins/
-    add_or_create_dir(fs::path(data_dir()) / "orca_plugins");
+    add_or_create_dir(fs::path(get_orca_plugins_dir()));
 
     // Cloud plugins: {data_dir}/orca_plugins/_subscribed/{user_id}/
     if (!cloud_user_id.empty())

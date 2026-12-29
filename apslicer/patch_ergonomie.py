@@ -4,7 +4,7 @@
 - la case de recherche des réglages est toujours affichée : on clique dedans, la liste s'ouvre,
   sans passer par la loupe (la case ne disparaît plus, donc rien ne bouge ni ne se recalcule) ;
 - la liste de recherche se détache de la case quand elle se ferme (avant, chaque ouverture en ajoutait une)."""
-import re
+import glob, os, re
 
 FR = {
     "Drag to resize the window": "Glisser pour redimensionner la fenêtre",
@@ -3928,3 +3928,123 @@ ThumbnailsList Plater::priv::generate_thumbnails("""),
         ('std::make_pair(0xF1754F, (int) StateColor::Normal)', 'std::make_pair(::aptheme::hexl(0), (int) StateColor::Normal)'),
         ('std::make_pair(0xF1754E, (int) StateColor::NotChecked)', 'std::make_pair(::aptheme::hexl(0), (int) StateColor::NotChecked)'),
     ])
+
+    # Plus aucun dossier ni fichier « orcaslicer » sur le PC (Antho, 29/12) : tout ce qu'APslicer écrit porte son nom,
+    # et les anciens sont renommés ou effacés s'ils sont vides, sans rien perdre
+    patch('src/libslic3r/Model.cpp', [
+        (re.compile(r'(// BBS: backup dir\n)(?=std::string Model::get_backup_path\(\)\n)'),
+         r'\1// APslicer : enlève les dossiers vides laissés dans les fichiers temporaires de Windows. Un dossier qui contient encore\n'
+         r'// un projet n’est jamais touché (remove refuse un dossier non vide).\n'
+         r'static void aps_ranger_dossiers_vides(const boost::filesystem::path& racine)\n{\n'
+         r'    boost::system::error_code ec;\n    std::vector<boost::filesystem::path> jours;\n'
+         r'    for (boost::filesystem::directory_iterator it(racine, ec), fin; !ec && it != fin; it.increment(ec))\n'
+         r'        jours.push_back(it->path());\n'
+         r'    for (const auto& jour : jours)\n        if (boost::filesystem::is_directory(jour, ec)) boost::filesystem::remove(jour, ec);\n'
+         r'    boost::filesystem::remove(racine, ec);\n}\n\n'),
+        ('        buf << "/orcaslicer_model/";\n',
+         '        static std::once_flag aps_une_fois;\n'
+         '        std::call_once(aps_une_fois, [&parent_path] { // APslicer : dossier d\'avant la 3.4.7, à côté du nôtre\n'
+         '            aps_ranger_dossiers_vides(parent_path.parent_path() / "orcaslicer_model");\n'
+         '            aps_ranger_dossiers_vides(parent_path / "open_projects");\n        });\n'
+         '        buf << "/open_projects/";\n'),
+        (re.compile(r'(#include "Model\.hpp"\n)(?![\s\S]*?#include <mutex>)'), r'\1#include <mutex>\n'),
+    ])
+    patch('src/slic3r/GUI/Mcp/McpPaths.cpp', [('/ "orca_action_replay"', '/ "apslicer_action_replay"')])
+    patch('src/slic3r/Utils/InstanceID.cpp', [
+        ('    return boost::filesystem::path(base_dir) / ".orcaslicer_machine_id";\n',
+         '    // APslicer : son propre nom ; l\'ancien fichier est renommé, le numéro reste le même\n'
+         '    const boost::filesystem::path nouveau = boost::filesystem::path(base_dir) / ".apslicer_machine_id";\n'
+         '    const boost::filesystem::path ancien  = boost::filesystem::path(base_dir) / ".orcaslicer_machine_id";\n'
+         '    boost::system::error_code ec;\n'
+         '    if (!boost::filesystem::exists(nouveau, ec) && boost::filesystem::exists(ancien, ec))\n'
+         '        boost::filesystem::rename(ancien, nouveau, ec);\n'
+         '    return nouveau;\n'),
+    ])
+    patch('src/slic3r/plugin/PluginFsUtils.cpp', [
+        ('    return (fs::path(data_dir()) / "orca_plugins").string();\n',
+         '    // APslicer : son propre nom ; l\'ancien dossier est renommé avec tout ce qu\'il contient (s\'il est bloqué, on continue avec lui)\n'
+         '    const fs::path nouveau = fs::path(data_dir()) / "apslicer_plugins", ancien = fs::path(data_dir()) / "orca_plugins";\n'
+         '    boost::system::error_code ec;\n'
+         '    if (!fs::exists(nouveau, ec) && fs::exists(ancien, ec)) {\n'
+         '        fs::rename(ancien, nouveau, ec);\n        if (ec) return ancien.string();\n    }\n'
+         '    return nouveau.string();\n'),
+        ('    add_or_create_dir(fs::path(data_dir()) / "orca_plugins");', '    add_or_create_dir(fs::path(get_orca_plugins_dir()));'),
+    ])
+    patch('src/slic3r/plugin/PluginLoader.cpp', [
+        ('    return boost::filesystem::path(data_dir()) / "orca_plugins";', '    return boost::filesystem::path(get_orca_plugins_dir());')])
+    ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+    for f in glob.glob(os.path.join(ROOT, 'tests/slic3rutils/*.[ch]pp')) + glob.glob(os.path.join(ROOT, 'tools/mcp/*.py')):
+        patch(os.path.relpath(f, ROOT), [('"orca_plugins"', '"apslicer_plugins"')])
+    # Windows : la grosse bibliothèque du dossier d'installation (OrcaSlicer.dll). Pas « APslicer.dll » : son fichier
+    # de symboles porterait le même nom que celui d'APslicer.exe
+    patch('src/OrcaSlicer_app_msvc.cpp', [('OrcaSlicer.dll', 'APslicer_core.dll')])
+    patch('src/CMakeLists.txt', [
+        ('    add_library(OrcaSlicer SHARED OrcaSlicer.cpp OrcaSlicer.hpp)\nelse ()',
+         '    add_library(OrcaSlicer SHARED OrcaSlicer.cpp OrcaSlicer.hpp)\n'
+         '    set_target_properties(OrcaSlicer PROPERTIES OUTPUT_NAME "APslicer_core") # chargée par APslicer.exe\nelse ()')])
+    patch('CMakeLists.txt', [
+        ('''set (CPACK_NSIS_EXTRA_INSTALL_COMMANDS "ExecWait '$SYSDIR\\\\\\\\ie4uinit.exe -show'")''',
+         '''set (CPACK_NSIS_EXTRA_INSTALL_COMMANDS "Delete '$INSTDIR\\\\\\\\OrcaSlicer.dll'\\nExecWait '$SYSDIR\\\\\\\\ie4uinit.exe -show'")''')])
+    for f in ('scripts/check_exception_throw_info.ps1', 'scripts/test_check_exception_throw_info.ps1'):
+        patch(f, [('OrcaSlicer.pdb', 'APslicer_core.pdb'), ('OrcaSlicer.dll', 'APslicer_core.dll')], required=False)
+    # Windows : nom enregistré pour l'ouverture des .3mf, .stl… (il était partagé avec OrcaSlicer s'il est installé)
+    patch('scripts/msix/AppxManifest.xml', [('<rescap3:MigrationProgId>Orca.Slicer.1<', '<rescap3:MigrationProgId>APslicer.1<')], required=False)
+    patch('src/slic3r/GUI/GUI_App.cpp', [
+        ('= L" Orca.Slicer.1";', '= L"APslicer.1";'),
+        ('    is_new |= set_into_win_registry(HKEY_CURRENT_USER, reg_prog_id_command.c_str(), prog_command.c_str());\n    if (is_new)\n',
+         '    is_new |= set_into_win_registry(HKEY_CURRENT_USER, reg_prog_id_command.c_str(), prog_command.c_str());\n'
+         '    // APslicer : l\'ancien nom est effacé s\'il ouvre bien ce logiciel (sinon il appartient à OrcaSlicer, on n\'y touche pas)\n'
+         '    const std::wstring ancien = reg_base + L"\\\\ Orca.Slicer.1";\n'
+         '    wchar_t            ancien_commande[2 * MAX_PATH] = {};\n'
+         '    DWORD              ancien_taille = sizeof(ancien_commande);\n'
+         '    if (::RegGetValueW(HKEY_CURRENT_USER, (ancien + L"\\\\Shell\\\\Open\\\\Command").c_str(), nullptr, RRF_RT_REG_SZ, nullptr, ancien_commande,\n'
+         '                       &ancien_taille) == ERROR_SUCCESS && prog_command == ancien_commande)\n'
+         '        ::RegDeleteTreeW(HKEY_CURRENT_USER, ancien.c_str());\n'
+         '    if (is_new)\n'),
+    ])
+    # Cohabitation avec OrcaSlicer (Antho, 29/12) : rien en commun, ni dossiers, ni compte, ni numéros, ni fichiers.
+    # 1. Fichiers temporaires : un dossier APslicer à part (les calibrages et les .step y prenaient le même nom que chez OrcaSlicer)
+    patch('src/OrcaSlicer.cpp', [
+        ('    std::string temp_path = per_user_temp_dir(wxFileName::GetTempDir().utf8_str().data(), per_user_temp_id());\n    // Some',
+         '    std::string temp_path = per_user_temp_dir(wxFileName::GetTempDir().utf8_str().data(), per_user_temp_id());\n'
+         '#ifdef _WIN32\n    temp_path += "/APslicer"; // APslicer : son propre dossier, rien en commun avec OrcaSlicer\n#endif\n    // Some')])
+    patch('src/libslic3r/utils.cpp', [('return base + "/orcaslicer_" + user_id;', 'return base + "/apslicer_" + user_id;')])
+    patch('tests/libslic3r/test_utils.cpp', [('/orcaslicer_', '/apslicer_')])
+    # 2. Compte : la clé de connexion change à chaque usage ; partagée, chaque logiciel déconnectait l'autre
+    patch('src/slic3r/Utils/OrcaCloudServiceAgent.cpp', [
+        ('SECRET_STORE_SERVICE = "OrcaSlicer/Auth";\n',
+         'SECRET_STORE_SERVICE = "APslicer/Auth";   // APslicer : sa propre connexion\n'
+         'constexpr const char* SECRET_STORE_ANCIEN  = "OrcaSlicer/Auth"; // avant la 3.4.7, partagée avec OrcaSlicer\n'),
+        ('L"Local\\\\OrcaTokenRefresh_"', 'L"Local\\\\APslicerTokenRefresh_"'),
+        ('                if (!out_secret.empty()) {\n                    secret_stored = true;\n                    return true;\n                }\n            }\n        }\n    }\n\n    return false;\n',
+         '                if (!out_secret.empty()) {\n                    secret_stored = true;\n                    return true;\n                }\n            }\n'
+         '#ifdef _WIN32\n'
+         '            // APslicer : reprend une fois la connexion d\'avant, sauf si OrcaSlicer est installé (elle est alors à lui)\n'
+         '            if (!GUI::apslicer_logiciel_installe("OrcaSlicer") && store.Load(SECRET_STORE_ANCIEN, username, secret) && secret.IsOk()) {\n'
+         '                out_secret.assign(static_cast<const char*>(secret.GetData()), secret.GetSize());\n'
+         '                if (!out_secret.empty()) {\n'
+         '                    if (store.Save(SECRET_STORE_SERVICE, SECRET_STORE_USER, secret))\n'
+         '                        store.Delete(SECRET_STORE_ANCIEN);\n'
+         '                    secret_stored = true;\n                    return true;\n                }\n            }\n'
+         '#endif\n        }\n    }\n\n    return false;\n'),
+        ('#include "libslic3r/PresetBundle.hpp"\n\n#if defined(_WIN32)\n#include <Windows.h>\n#endif\n',
+         '#include "libslic3r/PresetBundle.hpp"\n\n#if defined(_WIN32)\n#include <Windows.h>\n#include "slic3r/GUI/APslicerUrl.hpp"\n#endif\n'),
+    ])
+    # 3. Agents IA : un autre numéro de port, sinon le deuxième logiciel ouvert ne peut pas démarrer le sien
+    patch('src/slic3r/GUI/Mcp/McpOptions.hpp', [('kDefaultPort = 13619;', 'kDefaultPort = 13629; // APslicer : OrcaSlicer prend 13619')])
+    for f in ('tests/slic3rutils/test_mcp_config.cpp', 'docs/HLSD/mcp-server.md', 'tools/mcp/README.md'):
+        patch(f, [('== 13619)', '== 13629)'), ('port is 13619,', 'port is 13629,'), ('(13619)', '(13629)'), ('port=13619,', 'port=13629,')], required=False)
+    # 4. Linux : ses propres raccourcis et icônes dans le menu
+    patch('src/slic3r/GUI/DesktopIntegrationDialog.cpp', [
+        ('com.orcaslicer.OrcaSlicer', 'com.antplayer.APslicer'), ('%2%OrcaSlicer%3%.png', '%2%APslicer%3%.png'),
+        ('%2%OrcaSlicer-gcodeviewer%3%.png', '%2%APslicer-gcodeviewer%3%.png'),
+        ('"Name=OrcaSlicer', '"Name=APslicer'), ('"Icon=OrcaSlicer', '"Icon=APslicer'),
+        ('OrcaSlicerGcodeViewer%2%.desktop', 'APslicerGcodeViewer%2%.desktop'), ('OrcaSlicerURLProtocol', 'APslicerURLProtocol')])
+    patch('src/dev-utils/platform/unix/com.orcaslicer.OrcaSlicer.desktop', [
+        ('application/x-amf;x-scheme-handler/orcaslicer;', 'application/x-amf;x-scheme-handler/apslicer;x-scheme-handler/orcaslicer;')])
+    # 5. Mac : sa propre identité, sinon macOS prend les deux logiciels pour le même
+    for f in ('src/dev-utils/platform/osx/Info.plist.in', 'cmake/modules/MacOSXBundleInfo.plist.in'):
+        patch(f, [('<string>com.orcaslicer.OrcaSlicer</string>', '<string>com.antplayer.APslicer</string>'),
+                  ('      <array>\n        <string>orcasliceropen</string>\n', '      <array>\n        <string>apslicer</string>\n        <string>orcasliceropen</string>\n')])
+    patch('CMakeLists.txt', [('BUNDLE_IDENTIFIER "com.orcaslicer.OrcaSlicer")', 'BUNDLE_IDENTIFIER "com.antplayer.APslicer")'),
+                             ('058245e8-20e0-4a95-9ab7-1acfe17ad511', '7c1f0a52-3b7e-4d0c-9a55-6d1f2b8e4c37')])

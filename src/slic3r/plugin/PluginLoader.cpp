@@ -73,7 +73,7 @@ std::string plugin_package_extension(const boost::filesystem::path& path)
 
 boost::filesystem::path local_plugin_root()
 {
-    return boost::filesystem::path(data_dir()) / "orca_plugins";
+    return boost::filesystem::path(get_orca_plugins_dir());
 }
 
 boost::filesystem::path local_plugin_install_dir(const boost::filesystem::path& source_path)

@@ -196,7 +196,7 @@ fs::path replay_output_dir(std::time_t when)
 {
     fs::path base = run_output_dir();
     if (base.empty())
-        base = path_from_utf8(temporary_dir()) / "orca_action_replay";
+        base = path_from_utf8(temporary_dir()) / "apslicer_action_replay";
     const std::string         stem = "replay-" + time_text(when);
     boost::system::error_code ec;
     for (int n = 1;; ++n) {

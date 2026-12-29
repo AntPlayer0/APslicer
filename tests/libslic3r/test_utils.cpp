@@ -42,7 +42,7 @@ TEST_CASE("per_user_temp_dir composes a per-user temp root", "[utils]") {
         REQUIRE(per_user_temp_dir(base, "") == base);
     }
     SECTION("a non-empty id is appended at the top level") {
-        REQUIRE(per_user_temp_dir(base, "1000") == base + "/orcaslicer_1000");
+        REQUIRE(per_user_temp_dir(base, "1000") == base + "/apslicer_1000");
     }
     SECTION("distinct ids produce distinct roots") {
         REQUIRE(per_user_temp_dir(base, "1000") != per_user_temp_dir(base, "1001"));
@@ -76,7 +76,7 @@ TEST_CASE("per-user temp root is unchanged on Windows, isolated elsewhere", "[ut
     REQUIRE(root == base);
 #else
     REQUIRE(root != base);
-    REQUIRE_THAT(root, Catch::Matchers::StartsWith(base + "/orcaslicer_"));
+    REQUIRE_THAT(root, Catch::Matchers::StartsWith(base + "/apslicer_"));
 #endif
 }
 

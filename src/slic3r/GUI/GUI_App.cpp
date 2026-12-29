@@ -465,7 +465,7 @@ bool is_associate_files(std::wstring extend)
     wchar_t app_path[MAX_PATH];
     ::GetModuleFileNameW(nullptr, app_path, sizeof(app_path));
 
-    std::wstring prog_id             = L" Orca.Slicer.1";
+    std::wstring prog_id             = L"APslicer.1";
     std::wstring reg_base            = L"Software\\Classes";
     std::wstring reg_extension       = reg_base + L"\\." + extend;
 
@@ -10900,7 +10900,7 @@ void GUI_App::associate_files(std::wstring extend)
     ::GetModuleFileNameW(nullptr, app_path, sizeof(app_path));
 
     std::wstring prog_path = L"\"" + std::wstring(app_path) + L"\"";
-    std::wstring prog_id = L" Orca.Slicer.1";
+    std::wstring prog_id = L"APslicer.1";
     std::wstring prog_desc = L"APslicer";
     std::wstring prog_command = prog_path + L" \"%1\"";
     std::wstring reg_base = L"Software\\Classes";
@@ -10912,6 +10912,13 @@ void GUI_App::associate_files(std::wstring extend)
     is_new |= set_into_win_registry(HKEY_CURRENT_USER, reg_extension.c_str(), prog_id.c_str());
     is_new |= set_into_win_registry(HKEY_CURRENT_USER, reg_prog_id.c_str(), prog_desc.c_str());
     is_new |= set_into_win_registry(HKEY_CURRENT_USER, reg_prog_id_command.c_str(), prog_command.c_str());
+    // APslicer : l'ancien nom est effacé s'il ouvre bien ce logiciel (sinon il appartient à OrcaSlicer, on n'y touche pas)
+    const std::wstring ancien = reg_base + L"\\ Orca.Slicer.1";
+    wchar_t            ancien_commande[2 * MAX_PATH] = {};
+    DWORD              ancien_taille = sizeof(ancien_commande);
+    if (::RegGetValueW(HKEY_CURRENT_USER, (ancien + L"\\Shell\\Open\\Command").c_str(), nullptr, RRF_RT_REG_SZ, nullptr, ancien_commande,
+                       &ancien_taille) == ERROR_SUCCESS && prog_command == ancien_commande)
+        ::RegDeleteTreeW(HKEY_CURRENT_USER, ancien.c_str());
     if (is_new)
         // notify Windows only when any of the values gets changed
         ::SHChangeNotify(SHCNE_ASSOCCHANGED, SHCNF_IDLIST, nullptr, nullptr);
@@ -10927,7 +10934,7 @@ void GUI_App::disassociate_files(std::wstring extend)
     ::GetModuleFileNameW(nullptr, app_path, sizeof(app_path));
 
     std::wstring prog_path = L"\"" + std::wstring(app_path) + L"\"";
-    std::wstring prog_id = L" Orca.Slicer.1";
+    std::wstring prog_id = L"APslicer.1";
     std::wstring prog_desc = L"APslicer";
     std::wstring prog_command = prog_path + L" \"%1\"";
     std::wstring reg_base = L"Software\\Classes";

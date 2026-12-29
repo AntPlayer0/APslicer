@@ -13,7 +13,7 @@
   <key>CFBundleShortVersionString</key>
   <string>@SLIC3R_APP_NAME@ @SLIC3R_BUILD_ID@</string>
   <key>CFBundleIdentifier</key>
-  <string>com.orcaslicer.OrcaSlicer</string>
+  <string>com.antplayer.APslicer</string>
   <key>CFBundleInfoDictionaryVersion</key>
   <string>6.0</string>
   <key>CFBundlePackageType</key>
@@ -31,6 +31,7 @@
       <string>orcasliceropen url</string>
       <key>CFBundleURLSchemes</key>
       <array>
+        <string>apslicer</string>
         <string>orcasliceropen</string>
         <string>orcaslicer</string>
       </array>

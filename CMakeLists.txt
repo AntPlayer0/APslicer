@@ -311,7 +311,7 @@ if (APPLE)
     if (CMAKE_MACOSX_BUNDLE)
         set(CMAKE_INSTALL_RPATH @executable_path/../Frameworks)
     endif()
-    SET(CMAKE_XCODE_ATTRIBUTE_PRODUCT_BUNDLE_IDENTIFIER "com.orcaslicer.OrcaSlicer")
+    SET(CMAKE_XCODE_ATTRIBUTE_PRODUCT_BUNDLE_IDENTIFIER "com.antplayer.APslicer")
 
     # The macOS CI jobs build with Ninja (build_release_macos.sh -x), so the Xcode generator
     # is not covered. Xcode adds -Wshorten-64-to-32 by default ("Implicit Conversion to 32 Bit
@@ -1406,7 +1406,7 @@ set (CPACK_NSIS_DISPLAY_NAME "APslicer")
 # APslicer : raccourci bureau et icônes à jour après installation
 set (CPACK_NSIS_CREATE_ICONS_EXTRA "CreateShortCut '$DESKTOP\\\\APslicer.lnk' '$INSTDIR\\\\APslicer.exe'")
 set (CPACK_NSIS_DELETE_ICONS_EXTRA "Delete '$DESKTOP\\\\APslicer.lnk'")
-set (CPACK_NSIS_EXTRA_INSTALL_COMMANDS "ExecWait '$SYSDIR\\\\ie4uinit.exe -show'")
+set (CPACK_NSIS_EXTRA_INSTALL_COMMANDS "Delete '$INSTDIR\\\\OrcaSlicer.dll'\nExecWait '$SYSDIR\\\\ie4uinit.exe -show'")
 set (CPACK_PACKAGE_VENDOR "AntPlayer")
 set (CPACK_PACKAGE_VERSION_MAJOR "${ORCA_VERSION_MAJOR}")
 set (CPACK_PACKAGE_VERSION_MINOR "${ORCA_VERSION_MINOR}")
@@ -1466,7 +1466,7 @@ if (WIN32 AND DEFINED ENV{ORCA_SIGN_KMS_KEY})
     set(CPACK_NSIS_EXTRA_PREINSTALL_COMMANDS "!include \\\"${_orca_sign_nsh_path}\\\"")
 endif ()
 
-set(CPACK_WIX_UPGRADE_GUID "058245e8-20e0-4a95-9ab7-1acfe17ad511")
+set(CPACK_WIX_UPGRADE_GUID "7c1f0a52-3b7e-4d0c-9a55-6d1f2b8e4c37")
 set(CPACK_GENERATOR NSIS)
 include(APslicerInstalleur) # APslicer : question de l'installateur dans la langue de Windows
 include(CPack)

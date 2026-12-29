@@ -29,7 +29,7 @@ struct ScopedDataDir
     ~ScopedDataDir() { set_data_dir(previous); } // tmp removes the directory
 
     // The plugin manager scans {data_dir}/orca_plugins.
-    boost::filesystem::path plugins_dir() const { return dir / "orca_plugins"; }
+    boost::filesystem::path plugins_dir() const { return dir / "apslicer_plugins"; }
 
     ScopedDataDir(const ScopedDataDir&)            = delete;
     ScopedDataDir& operator=(const ScopedDataDir&) = delete;

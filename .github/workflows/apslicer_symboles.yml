@@ -1,6 +1,6 @@
 name: APslicer - lire un plantage (symboles)
 
-# Traduit les adresses d'un journal de plantage Windows (crash_*.log, « 0x1:0x... OrcaSlicer.dll »)
+# Traduit les adresses d'un journal de plantage Windows (crash_*.log, « 0x1:0x... APslicer_core.dll », OrcaSlicer.dll avant la 3.4.7)
 # en noms de fonctions et lignes de code, avec les symboles (PDB) de la même compilation.
 # Sur APslicer 2 : écrire « run_id » sur la 1re ligne et les décalages sur la 2e dans apslicer/plantage.txt, puis pousser.
 on:
@@ -42,12 +42,12 @@ jobs:
       - name: Lire les adresses
         shell: pwsh
         run: |
-          $dll = Get-ChildItem -Recurse art -Filter OrcaSlicer.dll | Where-Object { $_.FullName -notmatch "portable" } | Select-Object -First 1
-          if (-not $dll) { $dll = Get-ChildItem -Recurse art -Filter OrcaSlicer.dll | Select-Object -First 1 }
-          $pdb = Get-ChildItem -Recurse art -Filter OrcaSlicer.pdb | Select-Object -First 1
-          if (-not $pdb) { Get-ChildItem -Recurse art -Include *.7z,*.zip | ForEach-Object { 7z x $_.FullName -oart\pdb -y | Out-Null }; $pdb = Get-ChildItem -Recurse art -Filter OrcaSlicer.pdb | Select-Object -First 1 }
+          $dll = Get-ChildItem -Recurse art -Include APslicer_core.dll,OrcaSlicer.dll | Where-Object { $_.FullName -notmatch "portable" } | Select-Object -First 1
+          if (-not $dll) { $dll = Get-ChildItem -Recurse art -Include APslicer_core.dll,OrcaSlicer.dll | Select-Object -First 1 }
+          $pdb = Get-ChildItem -Recurse art -Include APslicer_core.pdb,OrcaSlicer.pdb | Select-Object -First 1
+          if (-not $pdb) { Get-ChildItem -Recurse art -Include *.7z,*.zip | ForEach-Object { 7z x $_.FullName -oart\pdb -y | Out-Null }; $pdb = Get-ChildItem -Recurse art -Include APslicer_core.pdb,OrcaSlicer.pdb | Select-Object -First 1 }
           Write-Host "DLL: $($dll.FullName)"; Write-Host "PDB: $($pdb.FullName)"
-          Copy-Item $pdb.FullName (Join-Path $dll.DirectoryName "OrcaSlicer.pdb") -Force
+          Copy-Item $pdb.FullName (Join-Path $dll.DirectoryName $pdb.Name) -Force
           $sym = (Get-Command llvm-symbolizer -ErrorAction SilentlyContinue).Source
           if (-not $sym) { $sym = "C:\Program Files\LLVM\bin\llvm-symbolizer.exe" }
           $readobj = Join-Path (Split-Path $sym) "llvm-readobj.exe"
