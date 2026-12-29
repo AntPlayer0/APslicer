@@ -144,7 +144,7 @@ def appliquer(patch):
          r'        m_tabpanel->AddPage("apslicer_models", models_page, _L("Models"), "tab_aps_modeles");\n'
          r'    }\n'),
     ])
-    # Cloud disponible d'office (demande d'Antho, 25/12/2026) : le bouton de connexion est sur l'accueil, personne n'est obligé
+    # Cloud disponible d'office (demandé le 25/12/2026) : le bouton de connexion est sur l'accueil, personne n'est obligé
     # de se connecter. Les versions 3.0 à 3.3.4 l'avaient coupé d'office et marqué « apslicer_cloud_off = 1 » dans les réglages :
     # on le rétablit une seule fois pour elles (set_defaults() passe aussi avant la lecture du fichier : la marque doit donc
     # venir du fichier). Ensuite, le choix fait dans Paramètres > En ligne est respecté.
@@ -570,7 +570,7 @@ def appliquer(patch):
         ('ApslicerModsDialog::appliquer_choix(mainframe, c.value("extruder", 0), c.value("firmware", 0), c.value("probe", 0), c.value("nozzle", 0));', '{\n                        ApslicerMods m;\n                        m.extruder = c.value("extruder", 0); m.hotend = c.value("hotend", 0); m.firmware = c.value("firmware", 0);\n                        m.macros = c.value("macros", 0); m.motion = c.value("motion", 0); m.probe = c.value("probe", 0); m.nozzle = c.value("nozzle", 0);\n                        m.extruder_txt = c.value("extruder_txt", std::string()); m.hotend_txt = c.value("hotend_txt", std::string());\n                        m.firmware_txt = c.value("firmware_txt", std::string()); m.macros_txt = c.value("macros_txt", std::string());\n                        m.motion_txt = c.value("motion_txt", std::string()); m.probe_txt = c.value("probe_txt", std::string());\n                        m.notes = c.value("notes", std::string());\n                        ApslicerModsDialog::appliquer_choix(mainframe, m);\n                    }'),
     ], required=False)
 
-    # Plantage (journaux d'Antho du 12/12, Tab::OnActivate -> ConfigOptionsGroup::refresh sur une fenêtre détruite) :
+    # Plantage (journaux d'essai du 12/12, Tab::OnActivate -> ConfigOptionsGroup::refresh sur une fenêtre détruite) :
     # en ouvrant « Réglages d'impression », la page réactivait l'onglet courant du panneau, qui pouvait être celui d'un
     # objet supprimé. On montre toujours les réglages globaux, et seulement une fois le changement de page terminé.
     patch('src/slic3r/GUI/MainFrame.cpp', [
