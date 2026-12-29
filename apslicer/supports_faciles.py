@@ -1,5 +1,5 @@
 """APslicer : des supports qui tiennent bien la pièce et s'enlèvent facilement, pour toutes les marques.
-Ce sont les supports réglés et validés par Antho sur sa Creality K1 Max (pont de 44 mm + débord, 07/12/2026) :
+Ce sont les supports réglés et validés par le créateur sur sa Creality K1 Max (pont de 44 mm + débord, 07/12/2026) :
 arbres organiques posés seulement sur le plateau, angle 40°, 0,8 mm d'écart sur les côtés, 0,2 mm dessus et
 dessous, 2 couches d'interface espacées de 0,4 mm, branches de 4 mm qui s'élargissent vers le bas, pointes de
 1,2 mm, 2 parois. Seule la forme des supports change : les vitesses restent celles de chaque imprimante.

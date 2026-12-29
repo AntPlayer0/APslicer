@@ -886,7 +886,7 @@ void GUI_App::set_auto_toolbar_icon_scale'''),
 
 
 def appliquer_retours_3_2(patch):
-    # Retours d'Antho sur la 3.2.0
+    # Après essai de la 3.2.0
     patch('src/slic3r/GUI/Tab.cpp', [
         # 1) menu Simple / Avancé / Expert aussi dans « Réglages d'impression »
         ('    if (dynamic_cast<TabPrint*>(this) == nullptr) {\n        m_mode_icon = new ScalableButton(m_top_panel, wxID_ANY, "advanced"); // ORCA',
@@ -2943,7 +2943,7 @@ void PartPlateList::aps_ranger_icones()
         preferred_rows = std::clamp(preferred_rows, 1, std::max(2, haut / 5 / height_with_borders));
 """),
     ])
-    # Version 3.4.2 : retours d'Antho sur la 3.4.1
+    # Version 3.4.2 : Après essai de la 3.4.1
     patch('src/slic3r/GUI/GCodeViewer.cpp', [
         ('        render_legend_color_arr_recommen(window_padding);\n\n\n    legend_height =',
          '        render_legend_color_arr_recommen(window_padding);\n    ImGui::Dummy({ window_padding, 14.f * m_scale }); // APslicer : place pour le coin à tirer, sans cacher le texte\n\n    legend_height =')])
@@ -3343,7 +3343,7 @@ bool GUI_App::init_opengl()
     # Bouton choisi au clavier : cadre à la couleur principale (il restait bleu-vert) ; noir ou blanc sur un bouton rempli
     patch('src/slic3r/GUI/Widgets/Button.cpp', [
         ('wxColour focus_clr = clr_arr[is_dark ? 8 : 9];', 'wxColour focus_clr = style == ButtonStyle::Confirm ? wxColour(is_dark ? "#FFFFFF" : "#262E30") : ::aptheme::accent_texte(is_dark); // APslicer')])
-    # Retour d'Antho (27/12, 22 h 37) : le nom « Cube » écrit sur l'objet. Ctrl+E l'allumait par erreur et il restait allumé pour toujours :
+    # Après essai (27/12, 22 h 37) : le nom « Cube » écrit sur l'objet. Ctrl+E l'allumait par erreur et il restait allumé pour toujours :
     # éteint à chaque démarrage, on peut toujours l'allumer pour la séance (menu d'affichage de la vue 3D).
     patch('src/slic3r/GUI/GLCanvas3D.cpp', [
         ('m_labels.show(wxGetApp().app_config->get_bool("show_labels"));', 'm_labels.show(false); // APslicer : jamais allumé tout seul')])
