@@ -622,10 +622,8 @@ window.APS_DICO = {
 "Someone else has already published this photo. Use your own.": "다른 사람이 이미 올린 사진입니다. 본인 사진을 사용하세요.",
 "You have used all your space. Delete some old posts.": "저장 공간을 모두 사용했습니다. 오래된 글을 삭제하세요.",
 "This group does not accept this kind of message.": "이 그룹은 이런 메시지를 받지 않습니다.",
-"All": "전체",
 "Show as a feed": "피드로 보기",
 "Show as a grid": "격자로 보기",
-"What’s new on your printer?": "프린터에 새 소식이 있나요?",
 "Video (recommended)": "동영상(권장)",
 "What you share": "공유하는 내용",
 "Your settings received the “Proof checked” badge": "내 설정이 ‘증명 확인됨’ 배지를 받았습니다",
@@ -674,5 +672,13 @@ window.APS_DICO = {
 "By continuing, you accept the rules and you are 15 or older, or have a parent’s permission.": "계속하면 규칙에 동의하며, 15세 이상이거나 부모의 허락을 받은 것입니다.",
 "Your browser opens. Choose your account, then come back here.": "브라우저가 열립니다. 계정을 선택한 뒤 여기로 돌아오세요.",
 "All good. You can go back to APslicer.": "완료되었습니다. APslicer로 돌아가세요.",
-"Choose your username": "사용자 이름을 선택하세요"
+"Choose your username": "사용자 이름을 선택하세요",
+"A tip": "팁",
+"Help each other": "서로 돕기",
+"Tips": "팁",
+"Layer": "레이어",
+"Walls": "벽",
+"Infill": "채움",
+"For my {0}": "내 {0}용",
+"Share a tip": "팁 공유"
 };

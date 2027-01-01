@@ -622,10 +622,8 @@ window.APS_DICO = {
 "Someone else has already published this photo. Use your own.": "Iemand anders heeft deze foto al geplaatst. Gebruik uw eigen foto.",
 "You have used all your space. Delete some old posts.": "Al uw ruimte is gebruikt. Verwijder oude berichten.",
 "This group does not accept this kind of message.": "Deze groep accepteert dit soort berichten niet.",
-"All": "Alles",
 "Show as a feed": "Als lijst tonen",
 "Show as a grid": "Als raster tonen",
-"What’s new on your printer?": "Is er nieuws over uw printer?",
 "Video (recommended)": "Video (aanbevolen)",
 "What you share": "Wat u deelt",
 "Your settings received the “Proof checked” badge": "Uw instellingen hebben de badge ‘Bewijs gecontroleerd’ gekregen",
@@ -674,5 +672,13 @@ window.APS_DICO = {
 "By continuing, you accept the rules and you are 15 or older, or have a parent’s permission.": "Door verder te gaan accepteert u de regels en bent u 15 jaar of ouder, of hebt u toestemming van een ouder.",
 "Your browser opens. Choose your account, then come back here.": "Uw browser gaat open. Kies uw account en kom dan hier terug.",
 "All good. You can go back to APslicer.": "In orde. U kunt terug naar APslicer.",
-"Choose your username": "Kies uw gebruikersnaam"
+"Choose your username": "Kies uw gebruikersnaam",
+"A tip": "Een tip",
+"Help each other": "Elkaar helpen",
+"Tips": "Tips",
+"Layer": "Laag",
+"Walls": "Wanden",
+"Infill": "Vulling",
+"For my {0}": "Voor mijn {0}",
+"Share a tip": "Tip delen"
 };

@@ -622,10 +622,8 @@ window.APS_DICO = {
 "Someone else has already published this photo. Use your own.": "Beste norbaitek argitaratu du argazki hau jada. Jarri zurea.",
 "You have used all your space. Delete some old posts.": "Zure toki guztia erabili duzu. Ezabatu argitalpen zaharrak.",
 "This group does not accept this kind of message.": "Talde honek ez du mezu mota hau onartzen.",
-"All": "Dena",
 "Show as a feed": "Erakutsi zerrendan",
 "Show as a grid": "Erakutsi saretan",
-"What’s new on your printer?": "Zer berri zure inprimagailuan?",
 "Video (recommended)": "Bideoa (gomendatua)",
 "What you share": "Zer partekatzen duzun",
 "Your settings received the “Proof checked” badge": "Zure ezarpenek «Froga egiaztatuta» intsignia jaso dute",
@@ -674,5 +672,13 @@ window.APS_DICO = {
 "By continuing, you accept the rules and you are 15 or older, or have a parent’s permission.": "Jarraituz gero, arauak onartzen dituzu eta 15 urte edo gehiago dituzu, edo guraso baten baimena.",
 "Your browser opens. Choose your account, then come back here.": "Nabigatzailea irekiko da. Aukeratu zure kontua, eta itzuli hona.",
 "All good. You can go back to APslicer.": "Dena ondo. APslicer-era itzul zaitezke.",
-"Choose your username": "Aukeratu zure erabiltzaile-izena"
+"Choose your username": "Aukeratu zure erabiltzaile-izena",
+"A tip": "Aholku bat",
+"Help each other": "Elkarri lagundu",
+"Tips": "Aholkuak",
+"Layer": "Geruza",
+"Walls": "Hormak",
+"Infill": "Betegarria",
+"For my {0}": "Nire {0} modelorako",
+"Share a tip": "Partekatu aholku bat"
 };

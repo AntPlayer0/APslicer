@@ -622,10 +622,8 @@ window.APS_DICO = {
 "Someone else has already published this photo. Use your own.": "この写真はすでに他の人が公開しています。ご自分の写真を使ってください。",
 "You have used all your space. Delete some old posts.": "容量をすべて使いました。古い投稿を削除してください。",
 "This group does not accept this kind of message.": "このグループではこの種類のメッセージを送れません。",
-"All": "すべて",
 "Show as a feed": "フィードで表示",
 "Show as a grid": "グリッドで表示",
-"What’s new on your printer?": "プリンターの近況は？",
 "Video (recommended)": "動画（推奨）",
 "What you share": "共有する内容",
 "Your settings received the “Proof checked” badge": "あなたの設定に「証明を確認済み」バッジが付きました",
@@ -674,5 +672,13 @@ window.APS_DICO = {
 "By continuing, you accept the rules and you are 15 or older, or have a parent’s permission.": "続けると、ルールに同意し、15歳以上または保護者の許可があるものとします。",
 "Your browser opens. Choose your account, then come back here.": "ブラウザーが開きます。アカウントを選んで、ここに戻ってください。",
 "All good. You can go back to APslicer.": "完了しました。APslicer に戻れます。",
-"Choose your username": "ユーザー名を選んでください"
+"Choose your username": "ユーザー名を選んでください",
+"A tip": "コツ",
+"Help each other": "助け合い",
+"Tips": "コツ",
+"Layer": "積層",
+"Walls": "壁",
+"Infill": "充填",
+"For my {0}": "自分の {0} 用",
+"Share a tip": "コツを共有"
 };

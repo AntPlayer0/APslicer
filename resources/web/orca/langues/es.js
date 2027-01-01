@@ -622,10 +622,8 @@ window.APS_DICO = {
 "Someone else has already published this photo. Use your own.": "Otra persona ya publicó esta foto. Ponga la suya.",
 "You have used all your space. Delete some old posts.": "Ha usado todo su espacio. Elimine publicaciones antiguas.",
 "This group does not accept this kind of message.": "Este grupo no acepta este tipo de mensaje.",
-"All": "Todo",
 "Show as a feed": "Ver como lista",
 "Show as a grid": "Ver en cuadrícula",
-"What’s new on your printer?": "¿Qué hay de nuevo en su impresora?",
 "Video (recommended)": "Vídeo (recomendado)",
 "What you share": "Lo que comparte",
 "Your settings received the “Proof checked” badge": "Sus ajustes han recibido la insignia «Prueba verificada»",
@@ -674,5 +672,13 @@ window.APS_DICO = {
 "By continuing, you accept the rules and you are 15 or older, or have a parent’s permission.": "Al continuar, acepta las reglas y tiene 15 años o más, o el permiso de uno de sus padres.",
 "Your browser opens. Choose your account, then come back here.": "Se abre su navegador. Elija su cuenta y vuelva aquí.",
 "All good. You can go back to APslicer.": "Todo listo. Puede volver a APslicer.",
-"Choose your username": "Elija su nombre de usuario"
+"Choose your username": "Elija su nombre de usuario",
+"A tip": "Un consejo",
+"Help each other": "Ayuda mutua",
+"Tips": "Consejos",
+"Layer": "Capa",
+"Walls": "Paredes",
+"Infill": "Relleno",
+"For my {0}": "Para mi {0}",
+"Share a tip": "Compartir un consejo"
 };

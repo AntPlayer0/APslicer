@@ -622,10 +622,8 @@ window.APS_DICO = {
 "Someone else has already published this photo. Use your own.": "Šią nuotrauką jau paskelbė kitas žmogus. Įkelkite savo.",
 "You have used all your space. Delete some old posts.": "Išnaudojote visą savo vietą. Ištrinkite senus įrašus.",
 "This group does not accept this kind of message.": "Ši grupė nepriima tokių žinučių.",
-"All": "Viskas",
 "Show as a feed": "Rodyti sąrašu",
 "Show as a grid": "Rodyti tinkleliu",
-"What’s new on your printer?": "Kas naujo jūsų spausdintuve?",
 "Video (recommended)": "Vaizdo įrašas (patariama)",
 "What you share": "Kuo dalijatės",
 "Your settings received the “Proof checked” badge": "Jūsų nustatymai gavo ženklelį „Įrodymas patikrintas“",
@@ -674,5 +672,13 @@ window.APS_DICO = {
 "By continuing, you accept the rules and you are 15 or older, or have a parent’s permission.": "Tęsdami sutinkate su taisyklėmis ir jums yra 15 metų ar daugiau arba turite tėvų leidimą.",
 "Your browser opens. Choose your account, then come back here.": "Atsidaro naršyklė. Pasirinkite paskyrą ir grįžkite čia.",
 "All good. You can go back to APslicer.": "Viskas gerai. Galite grįžti į APslicer.",
-"Choose your username": "Pasirinkite naudotojo vardą"
+"Choose your username": "Pasirinkite naudotojo vardą",
+"A tip": "Patarimas",
+"Help each other": "Tarpusavio pagalba",
+"Tips": "Patarimai",
+"Layer": "Sluoksnis",
+"Walls": "Sienelės",
+"Infill": "Užpildas",
+"For my {0}": "Mano {0}",
+"Share a tip": "Pasidalyti patarimu"
 };

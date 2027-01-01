@@ -622,10 +622,8 @@ window.APS_DICO = {
 "Someone else has already published this photo. Use your own.": "Tuto fotku už zveřejnil někdo jiný. Použijte vlastní.",
 "You have used all your space. Delete some old posts.": "Využili jste celé své místo. Smažte staré příspěvky.",
 "This group does not accept this kind of message.": "Tato skupina nepřijímá tento druh zpráv.",
-"All": "Vše",
 "Show as a feed": "Zobrazit jako seznam",
 "Show as a grid": "Zobrazit jako mřížku",
-"What’s new on your printer?": "Co je nového na vaší tiskárně?",
 "Video (recommended)": "Video (doporučeno)",
 "What you share": "Co sdílíte",
 "Your settings received the “Proof checked” badge": "Vaše nastavení získalo odznak „Důkaz ověřen“",
@@ -674,5 +672,13 @@ window.APS_DICO = {
 "By continuing, you accept the rules and you are 15 or older, or have a parent’s permission.": "Pokračováním přijímáte pravidla a je vám 15 a více let, nebo máte souhlas rodiče.",
 "Your browser opens. Choose your account, then come back here.": "Otevře se prohlížeč. Vyberte svůj účet a vraťte se sem.",
 "All good. You can go back to APslicer.": "Hotovo. Můžete se vrátit do APslicer.",
-"Choose your username": "Zvolte si uživatelské jméno"
+"Choose your username": "Zvolte si uživatelské jméno",
+"A tip": "Tip",
+"Help each other": "Vzájemná pomoc",
+"Tips": "Tipy",
+"Layer": "Vrstva",
+"Walls": "Stěny",
+"Infill": "Výplň",
+"For my {0}": "Pro moji {0}",
+"Share a tip": "Sdílet tip"
 };

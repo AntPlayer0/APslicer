@@ -622,10 +622,8 @@ window.APS_DICO = {
 "Someone else has already published this photo. Use your own.": "Ezt a fotót már valaki más közzétette. Használja a sajátját.",
 "You have used all your space. Delete some old posts.": "Elfogyott a tárhelye. Töröljön régi bejegyzéseket.",
 "This group does not accept this kind of message.": "Ez a csoport nem fogad ilyen üzenetet.",
-"All": "Minden",
 "Show as a feed": "Megjelenítés listában",
 "Show as a grid": "Megjelenítés rácsban",
-"What’s new on your printer?": "Mi újság a nyomtatóján?",
 "Video (recommended)": "Videó (ajánlott)",
 "What you share": "Amit megoszt",
 "Your settings received the “Proof checked” badge": "A beállításai megkapták az „Ellenőrzött bizonyíték” jelvényt",
@@ -674,5 +672,13 @@ window.APS_DICO = {
 "By continuing, you accept the rules and you are 15 or older, or have a parent’s permission.": "A folytatással elfogadja a szabályokat, és elmúlt 15 éves, vagy van szülői engedélye.",
 "Your browser opens. Choose your account, then come back here.": "Megnyílik a böngészője. Válassza ki a fiókját, majd térjen vissza ide.",
 "All good. You can go back to APslicer.": "Rendben. Visszatérhet az APslicerhez.",
-"Choose your username": "Válasszon felhasználónevet"
+"Choose your username": "Válasszon felhasználónevet",
+"A tip": "Egy tipp",
+"Help each other": "Segítsünk egymásnak",
+"Tips": "Tippek",
+"Layer": "Réteg",
+"Walls": "Falak",
+"Infill": "Kitöltés",
+"For my {0}": "Az én gépemhez: {0}",
+"Share a tip": "Tipp megosztása"
 };

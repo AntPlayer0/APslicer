@@ -124,6 +124,11 @@ test("les fichiers d'un autre ne peuvent pas être pris, ni les faux types", asy
   const r = await serveur.fetch(new Request("https://s.test/v1/fichier/" + photo, { headers: { range: "bytes=1-2" } }), m.env);
   assert.equal(r.status, 206); assert.equal(r.headers.get("content-range"), "bytes 1-2/6");
 });
+test("les valeurs du réglage se lisent dans la liste, et on peut ne voir que son imprimante", async () => {
+  const m = monde(), a = await m.personne("Auteur"); ok(await m.reglage(a, { reglages: { impression: { layer_height: "0.2", outer_wall_speed: "120", sparse_infill_density: "15%" }, filament: { nozzle_temperature: ["245", "240"], hot_plate_temp: ["0"], textured_plate_temp: ["75"] } } })); ok(await m.reglage(a, { imprimante: "Creality K1 Max", reglages: { impression: { wall_loops: "3" } } })); ok(await a("partager", { genre: "astuce", titre: "Plateau savonneux" }));
+  const l = ok(await m.va("chercher", { quoi: "reglage" })).resultats; assert.equal(l.length, 2); assert.deepEqual(l.find((p) => p.imprimante.startsWith("Voron")).resume, { couche: "0.2", vitesse: "120", remplissage: "15%", buse: "245", lit: "75" }); assert.deepEqual(l.find((p) => p.imprimante.startsWith("Creality")).resume, { parois: "3" });
+  assert.equal((await m.va("chercher", { imprimante: "Creality K1 Max" })).resultats.length, 1); assert.equal((await m.va("chercher", { imprimante: "' OR 1=1 --" })).resultats.length, 0); assert.equal((await m.va("chercher", { quoi: "astuce", q: "savoneux" })).resultats.length, 1);
+});
 test("photo reprise à quelqu'un d'autre : refusée, même un peu changée", async () => {
   const m = monde(), a = await m.personne("Auteur"), b = await m.personne("Copieur"), trace = "a1b2c3d4e5f60718";
   const { id } = ok(await m.reglage(a, { trace })); ok(await m.reglage(a, { trace })); refuse(await m.reglage(b, { trace: "a1b2c3d4e5f6071f" }), "photo_connue"); ok(await m.reglage(b, { trace: "ffb2003d4e5f6071" })); ok(await m.reglage(b, { trace: "0000000000000000" })); ok(await m.reglage(a, { trace: "0000000000000000" }));

@@ -622,10 +622,8 @@ window.APS_DICO = {
 "Someone else has already published this photo. Use your own.": "Người khác đã đăng ảnh này. Hãy dùng ảnh của bạn.",
 "You have used all your space. Delete some old posts.": "Bạn đã dùng hết dung lượng. Hãy xóa bài đăng cũ.",
 "This group does not accept this kind of message.": "Nhóm này không nhận loại tin nhắn này.",
-"All": "Tất cả",
 "Show as a feed": "Hiện dạng bảng tin",
 "Show as a grid": "Hiện dạng lưới",
-"What’s new on your printer?": "Máy in của bạn có gì mới?",
 "Video (recommended)": "Video (nên có)",
 "What you share": "Nội dung bạn chia sẻ",
 "Your settings received the “Proof checked” badge": "Thiết lập của bạn đã nhận huy hiệu “Đã kiểm chứng”",
@@ -674,5 +672,13 @@ window.APS_DICO = {
 "By continuing, you accept the rules and you are 15 or older, or have a parent’s permission.": "Khi tiếp tục, bạn chấp nhận quy tắc và đã đủ 15 tuổi, hoặc được cha mẹ cho phép.",
 "Your browser opens. Choose your account, then come back here.": "Trình duyệt sẽ mở ra. Hãy chọn tài khoản rồi quay lại đây.",
 "All good. You can go back to APslicer.": "Xong rồi. Bạn có thể quay lại APslicer.",
-"Choose your username": "Chọn tên người dùng của bạn"
+"Choose your username": "Chọn tên người dùng của bạn",
+"A tip": "Một mẹo",
+"Help each other": "Giúp đỡ nhau",
+"Tips": "Mẹo",
+"Layer": "Lớp",
+"Walls": "Thành",
+"Infill": "Điền đầy",
+"For my {0}": "Cho máy {0} của tôi",
+"Share a tip": "Chia sẻ mẹo"
 };

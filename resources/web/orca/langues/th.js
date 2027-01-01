@@ -622,10 +622,8 @@ window.APS_DICO = {
 "Someone else has already published this photo. Use your own.": "มีคนอื่นเผยแพร่รูปนี้แล้ว โปรดใช้รูปของคุณเอง",
 "You have used all your space. Delete some old posts.": "คุณใช้พื้นที่เต็มแล้ว โปรดลบโพสต์เก่า",
 "This group does not accept this kind of message.": "กลุ่มนี้ไม่รับข้อความประเภทนี้",
-"All": "ทั้งหมด",
 "Show as a feed": "แสดงเป็นฟีด",
 "Show as a grid": "แสดงเป็นตาราง",
-"What’s new on your printer?": "เครื่องพิมพ์ของคุณมีอะไรใหม่",
 "Video (recommended)": "วิดีโอ (แนะนำ)",
 "What you share": "สิ่งที่คุณแชร์",
 "Your settings received the “Proof checked” badge": "การตั้งค่าของคุณได้รับป้าย “ตรวจหลักฐานแล้ว”",
@@ -674,5 +672,13 @@ window.APS_DICO = {
 "By continuing, you accept the rules and you are 15 or older, or have a parent’s permission.": "เมื่อดำเนินการต่อ คุณยอมรับกฎ และมีอายุ 15 ปีขึ้นไป หรือได้รับอนุญาตจากผู้ปกครอง",
 "Your browser opens. Choose your account, then come back here.": "เบราว์เซอร์จะเปิดขึ้น เลือกบัญชีของคุณ แล้วกลับมาที่นี่",
 "All good. You can go back to APslicer.": "เรียบร้อย คุณกลับไปที่ APslicer ได้",
-"Choose your username": "เลือกชื่อผู้ใช้ของคุณ"
+"Choose your username": "เลือกชื่อผู้ใช้ของคุณ",
+"A tip": "เคล็ดลับ",
+"Help each other": "ช่วยเหลือกัน",
+"Tips": "เคล็ดลับ",
+"Layer": "ชั้น",
+"Walls": "ผนัง",
+"Infill": "ไส้ใน",
+"For my {0}": "สำหรับ {0} ของฉัน",
+"Share a tip": "แชร์เคล็ดลับ"
 };

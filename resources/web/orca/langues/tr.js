@@ -622,10 +622,8 @@ window.APS_DICO = {
 "Someone else has already published this photo. Use your own.": "Bu fotoğrafı başka biri zaten yayımladı. Kendi fotoğrafınızı kullanın.",
 "You have used all your space. Delete some old posts.": "Tüm alanınızı kullandınız. Eski gönderileri silin.",
 "This group does not accept this kind of message.": "Bu grup bu tür mesajları kabul etmiyor.",
-"All": "Tümü",
 "Show as a feed": "Akış olarak göster",
 "Show as a grid": "Izgara olarak göster",
-"What’s new on your printer?": "Yazıcınızda ne var ne yok?",
 "Video (recommended)": "Video (önerilir)",
 "What you share": "Paylaştıklarınız",
 "Your settings received the “Proof checked” badge": "Ayarlarınız “Kanıt doğrulandı” rozetini aldı",
@@ -674,5 +672,13 @@ window.APS_DICO = {
 "By continuing, you accept the rules and you are 15 or older, or have a parent’s permission.": "Devam ederek kuralları kabul edersiniz ve 15 yaşında veya daha büyüksünüz ya da ebeveyn izniniz var.",
 "Your browser opens. Choose your account, then come back here.": "Tarayıcınız açılır. Hesabınızı seçin, sonra buraya dönün.",
 "All good. You can go back to APslicer.": "Tamamdır. APslicer’a dönebilirsiniz.",
-"Choose your username": "Kullanıcı adınızı seçin"
+"Choose your username": "Kullanıcı adınızı seçin",
+"A tip": "Bir ipucu",
+"Help each other": "Yardımlaşma",
+"Tips": "İpuçları",
+"Layer": "Katman",
+"Walls": "Duvarlar",
+"Infill": "Dolgu",
+"For my {0}": "Benim {0} için",
+"Share a tip": "İpucu paylaş"
 };

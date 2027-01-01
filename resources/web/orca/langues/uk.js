@@ -622,10 +622,8 @@ window.APS_DICO = {
 "Someone else has already published this photo. Use your own.": "Це фото вже опублікувала інша людина. Використайте своє.",
 "You have used all your space. Delete some old posts.": "Ви зайняли все своє місце. Видаліть старі публікації.",
 "This group does not accept this kind of message.": "Ця група не приймає такі повідомлення.",
-"All": "Усе",
 "Show as a feed": "Показати стрічкою",
 "Show as a grid": "Показати сіткою",
-"What’s new on your printer?": "Що нового на вашому принтері?",
 "Video (recommended)": "Відео (бажано)",
 "What you share": "Чим ви ділитеся",
 "Your settings received the “Proof checked” badge": "Ваші налаштування отримали значок «Доказ перевірено»",
@@ -674,5 +672,13 @@ window.APS_DICO = {
 "By continuing, you accept the rules and you are 15 or older, or have a parent’s permission.": "Продовжуючи, ви приймаєте правила й підтверджуєте, що вам є 15 років або ви маєте дозвіл батьків.",
 "Your browser opens. Choose your account, then come back here.": "Відкриється браузер. Виберіть акаунт і поверніться сюди.",
 "All good. You can go back to APslicer.": "Готово. Можна повернутися до APslicer.",
-"Choose your username": "Виберіть ім’я користувача"
+"Choose your username": "Виберіть ім’я користувача",
+"A tip": "Порада",
+"Help each other": "Взаємодопомога",
+"Tips": "Поради",
+"Layer": "Шар",
+"Walls": "Стінки",
+"Infill": "Заповнення",
+"For my {0}": "Для мого {0}",
+"Share a tip": "Поділитися порадою"
 };

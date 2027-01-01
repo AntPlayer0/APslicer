@@ -100,12 +100,18 @@ async function corriger(x, mot) { // le mot tel quel s'il existe, sinon le plus 
   return bons.length ? bons[0].mot : mot;
 }
 
-const PARTAGE = "p.id, p.genre, p.titre, p.texte, p.imprimante, p.filament, p.quoi, p.modifiee, p.modifs, p.photo, p.video, p.etat, p.verifie, p.aimes, p.confirmes, p.reponses, p.cree, " +
+// les valeurs que tout le monde regarde d'abord : elles s'affichent sans ouvrir le réglage
+function resumer(l) {
+  const i = l.impression || {}, f = l.filament || {}, v = (x) => String(Array.isArray(x) ? x[0] : x ?? "").slice(0, 12), o = {};
+  for (const [k, x] of [["couche", i.layer_height], ["vitesse", i.outer_wall_speed], ["parois", i.wall_loops], ["remplissage", i.sparse_infill_density], ["buse", f.nozzle_temperature], ["lit", [f.hot_plate_temp, f.textured_plate_temp, f.cool_plate_temp].find((y) => Number(v(y)) > 0)]]) if (/^\d+(\.\d+)?%?$/.test(v(x))) o[k] = v(x);
+  return JSON.stringify(o);
+}
+const PARTAGE = "p.resume, p.id, p.genre, p.titre, p.texte, p.imprimante, p.filament, p.quoi, p.modifiee, p.modifs, p.photo, p.video, p.etat, p.verifie, p.aimes, p.confirmes, p.reponses, p.cree, " +
   "c.id auteur, c.pseudo, c.photo avatar, c.role auteur_role";
 const fiche_partage = (r) => ({
   id: r.id, genre: r.genre, titre: r.titre, texte: r.texte, imprimante: r.imprimante, filament: r.filament, quoi: r.quoi, modifiee: !!r.modifiee, modifs: r.modifs,
   photo: r.photo, video: r.video, etat: r.etat, aimes: r.aimes, confirmes: r.confirmes, reponses: r.reponses, cree: r.cree,
-  badge: r.genre !== "reglage" ? null : r.confirmes >= 3 ? "confirme" : r.verifie ? "verifie" : "nouveau", verifie: !!r.verifie,
+  resume: r.resume ? JSON.parse(r.resume) : null, badge: r.genre !== "reglage" ? null : r.confirmes >= 3 ? "confirme" : r.verifie ? "verifie" : "nouveau", verifie: !!r.verifie,
   auteur: { id: r.auteur, pseudo: r.pseudo, photo: r.avatar, role: r.auteur_role },
 });
 async function avec_marques(x, liste) {
@@ -370,7 +376,7 @@ const A = {
   // --- partages ---
   async partager(x, d) {
     const reglage = d.genre === "reglage", t = Date.now(), id = hasard();
-    exiger(reglage || d.genre === "question", "choix");
+    exiger(reglage || d.genre === "question" || d.genre === "astuce", "choix");
     const v = { titre: propre(texte(d.titre, 120, 4)), texte: propre(texte(d.texte, 4000)), imprimante: propre(texte(d.imprimante, 120, reglage ? 2 : 0)), filament: propre(texte(d.filament, 120)), modifs: propre(texte(d.modifs, 300)) };
     let lots = null;
     const bandes = typeof d.trace === "string" && /^[0-9a-f]{16}$/.test(d.trace) && !/^(.)\1+$/.test(d.trace) ? [0, 4, 8, 12].map((i) => i + d.trace.substr(i, 4)) : [];
@@ -389,16 +395,17 @@ const A = {
     const photo = await x.prendre(d.photo, ["photo"], "partage:" + id), video = reglage ? await x.prendre(d.video, ["video"], "partage:" + id) : null;
     // visible tout de suite, avec le badge « Nouveau » ; si le fondateur le choisit (validation = oui), un réglage attend une vérification
     const etat = reglage && !x.peut("preuves") && (await x.un("SELECT valeur FROM config WHERE cle = 'validation'"))?.valeur !== "non" ? "attente" : "visible";
-    const r = await x.un("INSERT INTO partages (id, compte, genre, titre, texte, imprimante, filament, quoi, modifiee, modifs, reglages, photo, video, etat, cree) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING num",
-      id, x.moi.id, d.genre, v.titre, v.texte, v.imprimante, v.filament, lots ? Object.keys(JSON.parse(lots)).join(",") : "", d.modifiee ? 1 : 0, v.modifs, lots, photo, video, etat, t);
+    const r = await x.un("INSERT INTO partages (id, compte, genre, titre, texte, imprimante, filament, quoi, modifiee, modifs, reglages, resume, photo, video, etat, cree) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING num",
+      id, x.moi.id, d.genre, v.titre, v.texte, v.imprimante, v.filament, lots ? Object.keys(JSON.parse(lots)).join(",") : "", d.modifiee ? 1 : 0, v.modifs, lots, lots ? resumer(JSON.parse(lots)) : "", photo, video, etat, t);
     if (reglage && bandes.length) await x.fait("INSERT OR IGNORE INTO traces SELECT value, ?, ?, ? FROM json_each(?)", id, x.moi.id, d.trace, JSON.stringify(bandes));
     if (etat === "visible") { await publier(x, r.num); await annoncer(x, id); }
     return { id, etat };
   },
   async "libre:chercher"(x, d) {
     const quoi = d.quoi || "reglage", q = texte(d.q, 100), page = Math.min(50, Math.max(0, d.page | 0)), tri = TRI[d.tri] ? d.tri : "recent";
-    const table = { tout: "r_partages", reglage: "r_partages", question: "r_partages", profil: "r_comptes", groupe: "r_groupes" }[quoi];
+    const table = { tout: "r_partages", reglage: "r_partages", question: "r_partages", astuce: "r_partages", profil: "r_comptes", groupe: "r_groupes" }[quoi];
     exiger(table, "choix");
+    const machine = table === "r_partages" ? texte(d.imprimante, 120) : "";
     let filtre = "", compris = null;
     if (q) {
       const m = mots_cherches(q);
@@ -412,7 +419,7 @@ const A = {
     let l;
     if (table === "r_partages") {
       l = (await x.tous(`SELECT ${PARTAGE} FROM partages p JOIN comptes c ON c.id = p.compte WHERE p.etat = 'visible' AND (?2 = 'tout' OR p.genre = ?2)${sous.replace(" num", " p.num")}${x.sans_bloques("p.compte")}` +
-        `${d.suivis && x.moi ? ` AND p.compte IN (SELECT suivi FROM suivis WHERE compte = '${x.moi.id}')` : ""} ORDER BY ${TRI[tri]}${lim}`, filtre, quoi)).map(fiche_partage);
+        `${d.suivis && x.moi ? ` AND p.compte IN (SELECT suivi FROM suivis WHERE compte = '${x.moi.id}')` : ""} ${machine ? " AND p.imprimante = ?3" : ""} ORDER BY ${TRI[tri]}${lim}`, filtre, quoi, ...(machine ? [machine] : []))).map(fiche_partage);
     } else if (quoi === "profil")
       l = await x.tous(`SELECT id, pseudo, photo, bio, role, (SELECT count(*) FROM suivis WHERE suivi = comptes.id) abonnes FROM comptes WHERE banni < ${Date.now()}${sous}${x.sans_bloques("id")} ORDER BY abonnes DESC, pseudo${lim}`, filtre);
     else l = await x.tous(`SELECT id, nom, texte, photo, (SELECT count(*) FROM membres WHERE groupe = groupes.id AND role IN ('fondateur', 'admin', 'modo', 'membre')) membres FROM groupes WHERE public = 1${sous} ORDER BY membres DESC${lim}`, filtre);

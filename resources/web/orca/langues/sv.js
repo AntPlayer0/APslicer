@@ -622,10 +622,8 @@ window.APS_DICO = {
 "Someone else has already published this photo. Use your own.": "Någon annan har redan publicerat fotot. Använd ditt eget.",
 "You have used all your space. Delete some old posts.": "Du har använt allt ditt utrymme. Ta bort gamla inlägg.",
 "This group does not accept this kind of message.": "Gruppen tar inte emot den här typen av meddelande.",
-"All": "Allt",
 "Show as a feed": "Visa som flöde",
 "Show as a grid": "Visa som rutnät",
-"What’s new on your printer?": "Något nytt med din skrivare?",
 "Video (recommended)": "Video (rekommenderas)",
 "What you share": "Vad du delar",
 "Your settings received the “Proof checked” badge": "Dina inställningar har fått märket ”Bevis kontrollerat”",
@@ -674,5 +672,13 @@ window.APS_DICO = {
 "By continuing, you accept the rules and you are 15 or older, or have a parent’s permission.": "Genom att fortsätta godkänner du reglerna och är minst 15 år eller har en förälders tillåtelse.",
 "Your browser opens. Choose your account, then come back here.": "Webbläsaren öppnas. Välj ditt konto och kom sedan tillbaka hit.",
 "All good. You can go back to APslicer.": "Klart. Du kan gå tillbaka till APslicer.",
-"Choose your username": "Välj ditt användarnamn"
+"Choose your username": "Välj ditt användarnamn",
+"A tip": "Ett tips",
+"Help each other": "Hjälp varandra",
+"Tips": "Tips",
+"Layer": "Lager",
+"Walls": "Väggar",
+"Infill": "Fyllning",
+"For my {0}": "För min {0}",
+"Share a tip": "Dela ett tips"
 };

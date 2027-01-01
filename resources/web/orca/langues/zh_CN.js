@@ -622,10 +622,8 @@ window.APS_DICO = {
 "Someone else has already published this photo. Use your own.": "其他人已经发布过这张照片。请使用您自己的照片。",
 "You have used all your space. Delete some old posts.": "您的空间已用完。请删除旧帖子。",
 "This group does not accept this kind of message.": "该群组不接受这类消息。",
-"All": "全部",
 "Show as a feed": "以列表显示",
 "Show as a grid": "以网格显示",
-"What’s new on your printer?": "您的打印机有什么新鲜事？",
 "Video (recommended)": "视频（推荐）",
 "What you share": "您分享的内容",
 "Your settings received the “Proof checked” badge": "您的设置获得了“已验证”徽章",
@@ -674,5 +672,13 @@ window.APS_DICO = {
 "By continuing, you accept the rules and you are 15 or older, or have a parent’s permission.": "继续即表示您接受规则，并且已满 15 岁或已获得家长许可。",
 "Your browser opens. Choose your account, then come back here.": "浏览器将打开。请选择您的账号，然后回到这里。",
 "All good. You can go back to APslicer.": "完成。您可以返回 APslicer。",
-"Choose your username": "选择您的用户名"
+"Choose your username": "选择您的用户名",
+"A tip": "一个技巧",
+"Help each other": "互助",
+"Tips": "技巧",
+"Layer": "层高",
+"Walls": "墙",
+"Infill": "填充",
+"For my {0}": "适用于我的 {0}",
+"Share a tip": "分享技巧"
 };
