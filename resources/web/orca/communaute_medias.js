@@ -1,7 +1,7 @@
 /* APslicer, Communauté : photos et vidéos. Tout est refait sur l'ordinateur avant l'envoi : taille réduite, et plus
    aucune information cachée (lieu de la prise de vue, modèle du téléphone). Avant, on y cherche les traces laissées par les IA. */
 var APS_MEDIAS = (function () {
-  // Ce que les générateurs écrivent dans leurs fichiers. L'absence de trace ne prouve rien : d'où le code à photographier.
+  // Ce que les générateurs écrivent dans leurs fichiers. L'absence de trace ne prouve rien : d'où le badge donné par une personne, et « Ça marche chez moi ».
   var TRACES = ["trainedAlgorithmicMedia", "compositeWithTrainedAlgorithmicMedia", "Midjourney", "DALL-E", "DALL·E", "gpt-image", "OpenAI", "Made with Google AI", "Google Generative AI", "Stable Diffusion", "ComfyUI", "\"class_type\"", "\"KSampler\"",
     "negative_prompt", "Negative prompt:", "Adobe Firefly", "NovelAI", "invokeai", "sd-metadata", "Leonardo.Ai", "Black Forest Labs", "Runway", "Mistral AI", "Ideogram"];
   async function trace_ia(fichier) {
@@ -35,6 +35,15 @@ var APS_MEDIAS = (function () {
       if (b.size <= o.poids || q < 0.3) return b;
     }
   }
+  // empreinte visuelle de 64 points : presque la même si la photo est réduite ou recompressée. Sert à refuser la photo d'un autre.
+  async function empreinte(fichier) {
+    try {
+      var im = await createImageBitmap(fichier), c = toile(72, 64), p = toile(9, 8), d = p.getContext("2d"), r = ""; c.getContext("2d").drawImage(im, 0, 0, 72, 64); d.imageSmoothingQuality = "high"; d.drawImage(c, 0, 0, 9, 8);
+      var o = d.getImageData(0, 0, 9, 8).data, g = function (x, y) { var i = (y * 9 + x) * 4; return o[i] * 3 + o[i + 1] * 6 + o[i + 2]; };
+      for (var y = 0; y < 8; y++) { var n = 0; for (var x = 0; x < 8; x++) n = n * 2 + (g(x, y) > g(x + 1, y) + 12 ? 1 : 0); r += n.toString(16).padStart(2, "0"); }
+      return r;
+    } catch (e) { return ""; }
+  }
   // 10 secondes au plus, 720 points de haut au plus, sans le son
   function video(fichier, debut, avance) {
     return new Promise(function (ok, rate) {
@@ -47,7 +56,7 @@ var APS_MEDIAS = (function () {
       v.onseeked = function () {
         v.onseeked = null;
         var k = Math.min(1, 1280 / Math.max(v.videoWidth, v.videoHeight), 720 / Math.min(v.videoWidth, v.videoHeight)), c = toile(Math.round(v.videoWidth * k / 2) * 2, Math.round(v.videoHeight * k / 2) * 2), d = c.getContext("2d"), parts = [], marche = true;
-        var m = new MediaRecorder(c.captureStream(24), { mimeType: type, videoBitsPerSecond: 2200000 }), t0 = v.currentTime;
+        var m = new MediaRecorder(c.captureStream(24), { mimeType: type, videoBitsPerSecond: 1500000 }), t0 = v.currentTime;
         m.ondataavailable = function (e) { if (e.data.size) parts.push(e.data); };
         m.onstop = function () { var b = new Blob(parts, { type: type.split(";")[0] }); b.size ? fin(null, b) : fin("video_illisible"); };
         function pas() {
@@ -64,5 +73,5 @@ var APS_MEDIAS = (function () {
     });
   }
   function duree(fichier) { return new Promise(function (ok) { var v = document.createElement("video"), u = URL.createObjectURL(fichier); v.onloadedmetadata = function () { URL.revokeObjectURL(u); ok(isFinite(v.duration) ? v.duration : 0); }; v.onerror = function () { URL.revokeObjectURL(u); ok(-1); }; v.src = u; }); }
-  return { trace_ia: trace_ia, image: image, video: video, duree: duree };
+  return { empreinte: empreinte, trace_ia: trace_ia, image: image, video: video, duree: duree };
 })();

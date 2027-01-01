@@ -7,16 +7,18 @@ CREATE TABLE IF NOT EXISTS comptes (num INTEGER PRIMARY KEY, id TEXT NOT NULL UN
 CREATE TABLE IF NOT EXISTS sessions (jeton TEXT PRIMARY KEY, compte TEXT NOT NULL, cree INTEGER NOT NULL, expire INTEGER NOT NULL);
 CREATE INDEX IF NOT EXISTS i_sessions ON sessions (compte);
 CREATE TABLE IF NOT EXISTS identites (fournisseur TEXT NOT NULL, ident TEXT NOT NULL, compte TEXT NOT NULL, PRIMARY KEY (fournisseur, ident));
-CREATE TABLE IF NOT EXISTS preuves (compte TEXT PRIMARY KEY, code TEXT NOT NULL, expire INTEGER NOT NULL);
+-- empreinte visuelle des photos, en 4 morceaux : reconnaît une photo reprise à quelqu'un d'autre
+CREATE TABLE IF NOT EXISTS traces (bande TEXT NOT NULL, partage TEXT NOT NULL, compte TEXT NOT NULL, trace TEXT NOT NULL, PRIMARY KEY (bande, partage)) WITHOUT ROWID;
+CREATE INDEX IF NOT EXISTS i_traces ON traces (partage);
 CREATE TABLE IF NOT EXISTS medias (id TEXT PRIMARY KEY, compte TEXT NOT NULL, genre TEXT NOT NULL, mime TEXT NOT NULL, taille INTEGER NOT NULL,
   usage TEXT NOT NULL DEFAULT '', cree INTEGER NOT NULL);
 CREATE INDEX IF NOT EXISTS i_medias ON medias (usage, cree);
 CREATE INDEX IF NOT EXISTS i_medias_c ON medias (compte, cree);
 CREATE TABLE IF NOT EXISTS partages (num INTEGER PRIMARY KEY, id TEXT NOT NULL UNIQUE, compte TEXT NOT NULL, genre TEXT NOT NULL, titre TEXT NOT NULL,
   texte TEXT NOT NULL DEFAULT '', imprimante TEXT NOT NULL DEFAULT '', filament TEXT NOT NULL DEFAULT '', quoi TEXT NOT NULL DEFAULT '',
-  modifiee INTEGER NOT NULL DEFAULT 0, modifs TEXT NOT NULL DEFAULT '', reglages TEXT, photo TEXT, video TEXT, code TEXT NOT NULL DEFAULT '',
+  modifiee INTEGER NOT NULL DEFAULT 0, modifs TEXT NOT NULL DEFAULT '', reglages TEXT, photo TEXT, video TEXT,
   etat TEXT NOT NULL DEFAULT 'attente', verifie INTEGER NOT NULL DEFAULT 0, motif TEXT NOT NULL DEFAULT '', aimes INTEGER NOT NULL DEFAULT 0,
-  confirmes INTEGER NOT NULL DEFAULT 0, reponses INTEGER NOT NULL DEFAULT 0, cree INTEGER NOT NULL);
+  confirmes INTEGER NOT NULL DEFAULT 0, reponses INTEGER NOT NULL DEFAULT 0, cree INTEGER NOT NULL, revu INTEGER NOT NULL DEFAULT 0);
 CREATE INDEX IF NOT EXISTS i_partages ON partages (etat, cree);
 CREATE INDEX IF NOT EXISTS i_partages_c ON partages (compte, cree);
 CREATE TABLE IF NOT EXISTS reponses (id TEXT PRIMARY KEY, partage TEXT NOT NULL, compte TEXT NOT NULL, texte TEXT NOT NULL, aimes INTEGER NOT NULL DEFAULT 0,
@@ -37,13 +39,13 @@ CREATE TABLE IF NOT EXISTS rangements (collection TEXT NOT NULL, partage TEXT NO
 CREATE TABLE IF NOT EXISTS amis (a TEXT NOT NULL, b TEXT NOT NULL, demandeur TEXT NOT NULL, accepte INTEGER NOT NULL DEFAULT 0, cree INTEGER NOT NULL, PRIMARY KEY (a, b));
 CREATE INDEX IF NOT EXISTS i_amis ON amis (b);
 CREATE TABLE IF NOT EXISTS groupes (num INTEGER PRIMARY KEY, id TEXT NOT NULL UNIQUE, nom TEXT NOT NULL, texte TEXT NOT NULL DEFAULT '', photo TEXT,
-  public INTEGER NOT NULL DEFAULT 0, ecrire TEXT NOT NULL DEFAULT 'tous', cree INTEGER NOT NULL);
--- role : admin, modo, membre, invite, demande, banni
+  public INTEGER NOT NULL DEFAULT 0, ecrire TEXT NOT NULL DEFAULT 'tous', cree INTEGER NOT NULL, interdits TEXT NOT NULL DEFAULT '');
+-- role : fondateur, admin, modo, membre, invite, demande, banni
 CREATE TABLE IF NOT EXISTS membres (groupe TEXT NOT NULL, compte TEXT NOT NULL, role TEXT NOT NULL, cree INTEGER NOT NULL, PRIMARY KEY (groupe, compte));
 CREATE INDEX IF NOT EXISTS i_membres ON membres (compte);
 -- fil : « d:<a>:<b> » à deux, « g:<groupe> » en groupe
 CREATE TABLE IF NOT EXISTS messages (num INTEGER PRIMARY KEY AUTOINCREMENT, fil TEXT NOT NULL, compte TEXT NOT NULL, texte TEXT NOT NULL, photo TEXT,
-  modifie INTEGER NOT NULL DEFAULT 0, efface INTEGER NOT NULL DEFAULT 0, cree INTEGER NOT NULL);
+  modifie INTEGER NOT NULL DEFAULT 0, efface INTEGER NOT NULL DEFAULT 0, cree INTEGER NOT NULL, fichier TEXT, fichier_nom TEXT NOT NULL DEFAULT '');
 CREATE INDEX IF NOT EXISTS i_messages ON messages (fil, num);
 CREATE INDEX IF NOT EXISTS i_messages_c ON messages (compte);
 CREATE TABLE IF NOT EXISTS lus (compte TEXT NOT NULL, fil TEXT NOT NULL, num INTEGER NOT NULL, PRIMARY KEY (compte, fil));
@@ -61,4 +63,4 @@ CREATE VIRTUAL TABLE IF NOT EXISTS r_comptes USING fts5 (titre, texte, tokenize 
 CREATE VIRTUAL TABLE IF NOT EXISTS r_groupes USING fts5 (titre, texte, tokenize = 'unicode61 remove_diacritics 2');
 CREATE TABLE IF NOT EXISTS mots (mot TEXT PRIMARY KEY) WITHOUT ROWID;
 CREATE TABLE IF NOT EXISTS mots_tri (tri TEXT NOT NULL, mot TEXT NOT NULL, PRIMARY KEY (tri, mot)) WITHOUT ROWID;
-INSERT OR IGNORE INTO config VALUES ('etat', 'fermee'), ('validation', 'oui');
+INSERT OR IGNORE INTO config VALUES ('etat', 'fermee'), ('validation', 'non');

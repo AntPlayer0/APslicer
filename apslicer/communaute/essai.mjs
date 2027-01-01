@@ -25,7 +25,6 @@ function monde() {
   };
   const chef = async (p, role = "admin") => { env.db.prepare("UPDATE comptes SET role = ?, double_cle = ? WHERE id = ?").run(role, "A".repeat(32), p.id); return p; };
   const reglage = async (p, o = {}) => {
-    await p("code_preuve");
     const photo = (await p("fichier?genre=photo", JPG)).id, video = (await p("fichier?genre=video", MP4)).id;
     return p("partager", { genre: "reglage", titre: "Voron 2.4 rapide", imprimante: "Voron 2.4 350", filament: "PLA Sunlu", texte: "Cube en 12 minutes", reglages: { impression: { outer_wall_speed: "200" } }, photo, video, ...o });
   };
@@ -66,20 +65,23 @@ test("essais de mots de passe à la chaîne : bloqués", async () => {
   let r; for (let i = 0; i < 11; i++) r = await m.va("entrer", { pseudo: "Cible", cle: h("f" + i) });
   refuse(r, "trop_de_demandes");
 });
-test("réglage : preuves obligatoires, vérifié avant d'être visible, badges, essai par d'autres", async () => {
+test("réglage : photo obligatoire, visible tout de suite, ou vérifié avant d'être visible, badges, essai par d'autres", async () => {
   const m = monde(), a = await m.personne("Auteur"), c = await m.chef(await m.personne("Chef"));
   refuse(await a("partager", { genre: "reglage", titre: "Sans preuve", imprimante: "K1", reglages: {} }), "preuves");
+  {
+  const { id, etat } = ok(await m.reglage(a)); assert.equal(etat, "visible"); assert.equal((await m.va("chercher")).resultats[0].badge, "nouveau"); assert.equal((await c("a_voir")).attente.length, 1); ok(await c("juger", { id, avis: "verifie" })); assert.equal((await c("a_voir")).attente.length, 0); assert.equal((await a("notifs")).notifs[0].genre, "preuve_ok"); ok(await c("juger", { id, avis: "refuse", motif: "Floue" })); assert.equal((await m.va("chercher")).resultats.length, 0);
+  }
+  m.env.db.exec("UPDATE config SET valeur = 'oui' WHERE cle = 'validation'");
   const { id, etat } = ok(await m.reglage(a)); assert.equal(etat, "attente");
   assert.equal((await m.va("chercher")).resultats.length, 0); refuse(await m.va("partage", { id }), "introuvable");
   assert.equal(ok(await a("partage", { id })).partage.etat, "attente");
   refuse(await a("juger", { id, avis: "verifie" }), "pas_le_droit");
-  assert.match(ok(await c("a_voir")).attente[0].code, /^\w{5}$/);
   ok(await c("juger", { id, avis: "verifie" }));
   const p = (await m.va("chercher")).resultats[0]; assert.equal(p.badge, "verifie");
   refuse(await a("marquer", { genre: "confirme", id }), "choix");
   for (let i = 0; i < 3; i++) { const q = await m.personne("Testeur" + i); ok(await q("marquer", { genre: "confirme", id })); ok(await q("marquer", { genre: "confirme", id })); }
   const q = (await m.va("partage", { id })).partage; assert.equal(q.badge, "confirme"); assert.equal(q.confirmes, 3);
-  assert.equal(q.reglages.impression.outer_wall_speed, "200"); assert.equal(q.code, undefined);
+  assert.equal(q.reglages.impression.outer_wall_speed, "200"); ok(await m.reglage(a, { video: undefined, photo: (await a("fichier?genre=photo", JPG)).id }));
   refuse(await m.reglage(a, { reglages: { filament: { filament_type: ["PLA"], nozzle_temperature: ["320"] } } }), "trop_chaud");
 });
 test("les fichiers d'un autre ne peuvent pas être pris, ni les faux types", async () => {
@@ -90,6 +92,34 @@ test("les fichiers d'un autre ne peuvent pas être pris, ni les faux types", asy
   refuse(await a("fichier?genre=photo", MP4), "fichier_type");
   const r = await serveur.fetch(new Request("https://s.test/v1/fichier/" + photo, { headers: { range: "bytes=1-2" } }), m.env);
   assert.equal(r.status, 206); assert.equal(r.headers.get("content-range"), "bytes 1-2/6");
+});
+test("photo reprise à quelqu'un d'autre : refusée, même un peu changée", async () => {
+  const m = monde(), a = await m.personne("Auteur"), b = await m.personne("Copieur"), trace = "a1b2c3d4e5f60718";
+  const { id } = ok(await m.reglage(a, { trace })); ok(await m.reglage(a, { trace })); refuse(await m.reglage(b, { trace: "a1b2c3d4e5f6071f" }), "photo_connue"); ok(await m.reglage(b, { trace: "ffb2003d4e5f6071" })); ok(await m.reglage(b, { trace: "0000000000000000" })); ok(await m.reglage(a, { trace: "0000000000000000" }));
+  ok(await a("supprimer_partage", { id })); assert.equal(m.env.db.prepare("SELECT count(*) n FROM traces WHERE partage = ?").get(id).n, 0);
+  assert.equal((await m.va("chercher", { quoi: "tout" })).resultats.length, 4);
+});
+test("messages : fichiers, GIF, et ce que le groupe interdit", async () => {
+  const m = monde(), a = await m.personne("Anna"), b = await m.personne("Boris"), t = (s) => new TextEncoder().encode(s), { id } = ok(await a("groupe_creer", { nom: "Atelier" })), fil = "g:" + id;
+  ok(await a("groupe_inviter", { groupe: id, id: b.id })); ok(await b("groupe_entrer", { id }));
+  const stl = async (p, o = t("solid cube\nendsolid")) => (await p("fichier?genre=fichier", o)).id, gif = async () => (await b("fichier?genre=message", t("GIF89a......"))).id;
+  refuse(await b("fichier?genre=fichier", new Uint8Array([77, 90, 144, 0, 3])), "fichier_type"); refuse(await b("fichier?genre=fichier", t("PK\u0003\u0004")), "fichier_type"); refuse(await b("fichier?genre=fichier", t("#!/bin/sh")), "fichier_type"); refuse(await b("fichier?genre=photo", t("GIF89a......")), "fichier_type");
+  refuse(await b("ecrire", { fil, fichier: await stl(b), fichier_nom: "cube.exe" }), "fichier_type"); refuse(await b("ecrire", { fil, fichier: await stl(a), fichier_nom: "cube.stl" }), "fichier");
+  ok(await b("ecrire", { fil, fichier: await stl(b), fichier_nom: "../cube.stl" })); ok(await b("ecrire", { fil, photo: await gif() })); ok(await b("ecrire", { fil, texte: "super 😀 https://www.voron.fr" }));
+  const l = ok(await a("messages", { fil })); assert.equal(l.messages[0].fichier_nom, ".._cube.stl"); assert.equal(l.role, "fondateur");
+  const f = await serveur.fetch(new Request("https://s.test/v1/fichier/" + l.messages[0].fichier), m.env); assert.equal(f.headers.get("content-disposition"), "attachment"); assert.equal(f.headers.get("content-type"), "application/octet-stream");
+  refuse(await b("groupe_modifier", { id, interdits: [] }), "pas_le_droit"); ok(await a("groupe_modifier", { id, interdits: ["images", "fichiers", "liens", "emojis", "x"] })); assert.equal((await b("messages", { fil })).regles.interdits, "images,fichiers,liens,emojis");
+  refuse(await b("ecrire", { fil, fichier: await stl(b), fichier_nom: "a.stl" }), "regle_groupe"); refuse(await b("ecrire", { fil, photo: await gif() }), "regle_groupe"); refuse(await b("ecrire", { fil, texte: "😀" }), "regle_groupe"); refuse(await b("ecrire", { fil, texte: "www.voron.fr" }), "regle_groupe");
+  const { num } = ok(await b("ecrire", { fil, texte: "simple, buse 0.4" })); refuse(await b("modifier_message", { num, texte: "😀" }), "regle_groupe"); ok(await a("ecrire", { fil, texte: "😀" }));
+  m.env.db.exec("UPDATE medias SET cree = cree - 31 * 86400000"); await serveur.scheduled({}, m.env); assert.equal((await serveur.fetch(new Request("https://s.test/v1/fichier/" + l.messages[0].fichier), m.env)).status, 404);
+});
+test("groupes : on n'agit que sur plus petit que soi, céder le groupe", async () => {
+  const m = monde(), [f, a, a2, o, s] = await Promise.all(["Fonda", "Admi", "Admi2", "Modo", "Simple"].map((n) => m.personne(n))), id = ok(await f("groupe_creer", { nom: "Atelier" })).id, g = (p, q, action) => p("groupe_membre", { groupe: id, id: q.id, action });
+  for (const p of [a, a2, o, s]) { ok(await f("groupe_inviter", { groupe: id, id: p.id })); ok(await p("groupe_entrer", { id })); }
+  ok(await g(f, a, "admin")); ok(await g(f, a2, "admin")); ok(await g(a, o, "modo"));
+  refuse(await g(a, s, "admin"), "choix"); refuse(await g(a, a2, "expulser"), "pas_le_droit"); refuse(await g(a, f, "bannir"), "pas_le_droit"); refuse(await g(o, s, "modo"), "choix"); refuse(await g(o, a, "expulser"), "pas_le_droit"); refuse(await g(s, o, "expulser"), "pas_le_droit"); refuse(await g(a, s, "ceder"), "choix");
+  ok(await a("groupe_modifier", { id, nom: "Atelier 2" })); refuse(await a("groupe_modifier", { id, supprimer: true }), "pas_le_droit"); refuse(await o("groupe_modifier", { id, nom: "Non" }), "pas_le_droit");
+  ok(await g(f, a, "ceder")); assert.equal((await f("groupe", { id })).role, "admin"); ok(await g(a, f, "membre")); ok(await a("supprimer_compte", { cle: a.cle })); assert.equal((await a2("groupe", { id })).role, "fondateur"); ok(await a2("groupe_modifier", { id, supprimer: true }));
 });
 test("recherche : fautes, mots collés, accents, rien d'inventé", async () => {
   const m = monde(), c = await m.chef(await m.personne("Chef"));
@@ -128,7 +158,7 @@ test("groupes : invitation à accepter, rôles, expulser, bannir, départ de l'a
   ok(await a("groupe_modifier", { id, ecrire: "chefs" })); refuse(await c("ecrire", { fil, texte: "coucou" }), "pas_le_droit"); ok(await b("ecrire", { fil, texte: "coucou" }));
   ok(await b("groupe_membre", { groupe: id, id: c.id, action: "bannir" })); refuse(await c("groupe_entrer", { id }), "introuvable"); refuse(await c("messages", { fil }), "introuvable");
   assert.equal((await m.va("chercher", { q: "voron", quoi: "groupe" })).resultats.length, 1);
-  ok(await a("groupe_entrer", { id, oui: false })); assert.equal((await b("groupe", { id })).role, "admin");
+  ok(await a("groupe_entrer", { id, oui: false })); assert.equal((await b("groupe", { id })).role, "fondateur");
   ok(await b("modifier_moi", { invitations: "personne" })); const g2 = ok(await a("groupe_creer", { nom: "Privé", public: false })).id; refuse(await a("groupe_inviter", { groupe: g2, id: b.id }), "invitation_refusee"); refuse(await c("groupe", { id: g2 }), "introuvable");
   for (const p of [a, b, c]) ok(await p("fils"));
 });
@@ -153,7 +183,7 @@ test("patron et administrateurs : chacun ses droits, supprimer un compte, histor
   refuse(await b("a_voir"), "pas_le_droit"); refuse(await c("role", { id: b.id, role: "modo", droits: ["tout"] }), "choix");
   ok(await c("role", { id: b.id, role: "modo", droits: ["signalements", "suspendre", "pirate"] })); ok(await c("role", { id: b2.id, role: "modo", droits: ["preuves"] }));
   assert.deepEqual((await b("moi")).chef.droits, ["signalements", "suspendre"]); assert.equal((await b("moi")).chef.patron, false);
-  const { id } = ok(await m.reglage(a)); refuse(await b("juger", { id, avis: "visible" }), "pas_le_droit"); assert.equal((await b("a_voir")).attente.length, 0); assert.equal((await b("a_voir")).journal, undefined); ok(await b2("juger", { id, avis: "visible" }));
+  m.env.db.exec("UPDATE config SET valeur = 'oui' WHERE cle = 'validation'"); const { id } = ok(await m.reglage(a)); refuse(await b("juger", { id, avis: "visible" }), "pas_le_droit"); assert.equal((await b("a_voir")).attente.length, 0); assert.equal((await b("a_voir")).journal, undefined); ok(await b2("juger", { id, avis: "visible" }));
   refuse(await b2("avertir", { id: a.id, motif: "Restez poli" }), "pas_le_droit"); refuse(await b2("supprimer_partage", { id }), "introuvable"); ok(await b("avertir", { id: a.id, motif: "Restez poli" }));
   const n = (await a("notifs")).notifs[0]; assert.equal(n.genre, "averti"); assert.equal(n.cible, "Restez poli");
   for (const jours of [31, 36500]) refuse(await b("bannir", { id: a.id, jours, motif: "Trop" }), "pas_le_droit"); refuse(await b("bannir", { id: a.id, jours: 7 }), "vide");

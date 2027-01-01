@@ -112,7 +112,16 @@ export function type_image(o) {
   if (o[0] === 0xff && o[1] === 0xd8 && o[2] === 0xff) return "image/jpeg";
   if (o[0] === 0x89 && t(1, "PNG")) return "image/png";
   if (t(0, "RIFF") && t(8, "WEBP")) return "image/webp";
+  if (t(0, "GIF8")) return "image/gif";
   if (t(4, "ftyp")) return "video/mp4";
   if (o[0] === 0x1a && o[1] === 0x45 && o[2] === 0xdf && o[3] === 0xa3) return "video/webm";
   return null;
+}
+// fichiers joints aux messages : modèles 3D et textes seulement. Pas de 3MF ni de ZIP : ils peuvent cacher une commande à exécuter.
+export function type_piece(o) {
+  const t = (s) => [...s].every((c, k) => o[k] === c.charCodeAt(0));
+  if (t("ISO-10303-21")) return "model/step";
+  if (o.length > 84 && o.length === 84 + 50 * new DataView(o.buffer, o.byteOffset).getUint32(80, true)) return "model/stl";
+  if (o.some((c) => c < 9 || (c > 13 && c < 32))) return null;
+  return t("solid") ? "model/stl" : /^(#!|\s*<)/.test(String.fromCharCode(...o.slice(0, 20))) ? null : "text/plain";
 }

@@ -13,7 +13,7 @@ window.APS_SERVEUR_ESSAI = "http://127.0.0.1:8799"; localStorage.setItem("aps_co
       await fetch(U + "/sql", { method: "POST", body: "UPDATE comptes SET role = 'admin', double_cle = '" + "A".repeat(32) + "'" });
       var g = await pont("reglages"); dire("choisis", [g.imprimante, g.modele, g.impression, g.filament]); dire("octets", JSON.stringify(g.lots).length);
       dire("prive", Object.keys(g.lots).flatMap(function (k) { return Object.keys(g.lots[k]); }).filter(function (k) { return /print_?host|apikey|password|post_process|serial/.test(k); }));
-      await va("code_preuve"); var ph = await va("fichier?genre=photo", 0, new Uint8Array([255, 216, 255, 1])), vi = await va("fichier?genre=video", 0, new Uint8Array([0, 0, 0, 24, 102, 116, 121, 112, 1]));
+      var ph = await va("fichier?genre=photo", 0, new Uint8Array([255, 216, 255, 1])), vi = await va("fichier?genre=video", 0, new Uint8Array([0, 0, 0, 24, 102, 116, 121, 112, 1]));
       g.lots.impression.layer_height = "0.16"; g.lots.impression.post_process = ["rm -rf /"]; g.lots.imprimante = undefined;
       var p = await va("partager", { genre: "reglage", titre: "Essai: communauté [1]", imprimante: g.modele, filament: g.filament, reglages: g.lots, photo: ph.id, video: vi.id }); dire("publie", p);
       var recu = (await va("partage", { id: p.id })).partage; dire("applique", await pont("appliquer", { nom: recu.titre, lots: recu.reglages }));
