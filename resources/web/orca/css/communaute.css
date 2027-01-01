@@ -32,6 +32,7 @@ h1 { font-size: 1.55em; line-height: 1.25; } h2 { font-size: 1.2em; } h3 { font-
 .texte { white-space: pre-wrap; overflow-wrap: anywhere; }
 /* haut */
 #haut { flex: none; display: flex; align-items: center; gap: 4px; padding: 8px 16px; background: var(--carte); border-bottom: 1px solid var(--ligne); }
+#haut:not(:has(button)) { display: none; }
 #haut nav { display: flex; gap: 2px; }
 #haut nav button { background: none; border-radius: 8px; padding: 8px 14px; }
 #haut nav button[aria-current=page] { background: var(--haut); font-weight: 600; box-shadow: inset 0 -2px 0 var(--lien); }

@@ -24,6 +24,7 @@ export default {
   async fetch(request, env) {
     const entetes = {
       "content-type": "application/json; charset=utf-8",
+      "access-control-allow-origin": "*", // la page de la communauté est un fichier local
       "x-content-type-options": "nosniff",
       "content-security-policy": "default-src 'none'",
     };
