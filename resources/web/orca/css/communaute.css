@@ -133,3 +133,10 @@ fieldset .rang { gap: 8px 22px; }
 .accroche { display: none; }
 .medias.preuve { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); } .fiche .medias.preuve img, .fiche .medias.preuve video { max-height: 240px; cursor: zoom-in; }
 .publie { margin-bottom: 10px; }
+/* codes, modifications, filtres */
+.code-brut { font: 12.5px/1.55 ui-monospace, Consolas, monospace; background: var(--champ); border: 1px solid var(--ligne); border-radius: 9px; padding: 11px 13px; margin: 0; overflow: auto; max-height: 460px; white-space: pre; tab-size: 4; } textarea.code-brut { white-space: pre; } .code-brut.apercu { max-height: 104px; overflow: hidden; cursor: pointer; color: var(--doux); }
+.puce { border: 1px solid var(--ligne); background: var(--champ); border-radius: 6px; padding: 1px 9px; font-size: .86em; font-weight: 600; } .avis { border-left: 3px solid var(--lien); padding: 4px 12px; color: var(--doux); font-size: .92em; }
+.galerie { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 9px; } .galerie img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 9px; cursor: zoom-in; display: block; } .vignette { position: relative; } .vignette button { position: absolute; top: 5px; right: 5px; background: #111c; color: #fff; }
+.coupe { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 210px; } .panneau { width: 310px; overflow: auto; padding: 12px; } .panneau .salon { width: 100%; } .panneau button:not(.salon) { width: auto; } .panneau button.fort { background: var(--aps); } .panneau .filtres button:not(.fort) { background: var(--haut); } .choix-machine .defilant { max-height: 330px; } .defilant { overflow: auto; max-height: 220px; } .defilant h3 { font-size: .78em; text-transform: uppercase; color: var(--doux); margin: 12px 8px 5px; }
+.case.ami { align-items: center; padding: 5px 4px; } .amis-a-cocher { display: flex; flex-direction: column; gap: 9px; }
+.menu:not(.panneau):not(.emojis) { width: max-content; max-width: min(360px, calc(100vw - 16px)); }

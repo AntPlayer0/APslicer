@@ -125,3 +125,10 @@ export function type_piece(o) {
   if (o.some((c) => c < 9 || (c > 13 && c < 32))) return null;
   return t("solid") ? "model/stl" : /^(#!|\s*<)/.test(String.fromCharCode(...o.slice(0, 20))) ? null : "text/plain";
 }
+// Code ou configuration d'imprimante : rien qui lance un programme, rien de privé. Rend le motif du refus, ou null.
+export function controler_code(t) {
+  if (/^\s*\[?\s*gcode_shell_command|RUN_SHELL_COMMAND|\brm\s+-[a-z]*r|\b(curl|wget)\b[^\n]*\|\s*(sudo\s+)?(ba|z)?sh\b|\bsudo\s|base64\s+(-d|--decode)|powershell|os\.system|subprocess\./im.test(t)) return "code_danger";
+  if (/^[^#;\n]*\b(pass(word|wd|phrase)?|mot_de_passe|api_?key|token|secret|psk|client_id)\b\s*[:=]\s*["']?[^\s"'{]{4,}/im.test(t)) return "code_prive";
+  for (const l of t.split("\n")) { const m = /^\s*(max_temp)\s*[:=]\s*(\d+)/i.exec(l); if (m && Number(m[2]) > 500) return "trop_chaud"; }
+  return null;
+}

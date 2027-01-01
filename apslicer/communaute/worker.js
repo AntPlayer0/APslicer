@@ -1,7 +1,7 @@
 // APslicer : serveur de la communauté (Cloudflare Workers + D1 + KV, offre gratuite : bloque au lieu de facturer).
 // Une seule porte : POST /v1/<action> avec un corps JSON. Fichiers : POST /v1/fichier?genre=… et GET /v1/fichier/<id>.
 // Le mot de passe ne quitte jamais l'ordinateur : la page en tire une clé (PBKDF2, 600 000 tours) et le serveur n'en garde que l'empreinte.
-import { plier, mots_de, mots_cherches, trigrammes, fautes, tolerance, colles, liens_de, filtrer, controler_reglages, type_image, type_piece } from "./controles.js";
+import { plier, mots_de, mots_cherches, trigrammes, fautes, tolerance, colles, liens_de, filtrer, controler_reglages, type_image, type_piece, controler_code } from "./controles.js";
 
 const MIN = 60e3, HEURE = 60 * MIN, JOUR = 24 * HEURE;
 const PLACE = 900e6; // 1 Go gratuit : on s'arrête avant
@@ -82,6 +82,11 @@ class Ici {
     exiger(r, "fichier", 400);
     return id;
   }
+  async piece(id, nom_, usage) {
+    const nom = propre(texte(nom_, 120, 5)).replace(/[\\/:*?"<>|]/g, "_"), bon = { "model/stl": /\.stl$/i, "model/step": /\.(step|stp)$/i, "text/plain": /\.(obj|txt|cfg|conf)$/i }[(await this.un("SELECT mime FROM medias WHERE id = ?", ident(id)))?.mime];
+    exiger(bon && bon.test(nom), "fichier_type");
+    return { id: await this.prendre(id, ["fichier"], usage), nom };
+  }
   jeter(...ids) { return ids.filter(Boolean).map((i) => this.p("UPDATE medias SET usage = 'jete' WHERE id = ?", i)); }
 }
 
@@ -106,12 +111,15 @@ function resumer(l) {
   for (const [k, x] of [["couche", i.layer_height], ["vitesse", i.outer_wall_speed], ["parois", i.wall_loops], ["remplissage", i.sparse_infill_density], ["buse", f.nozzle_temperature], ["lit", [f.hot_plate_temp, f.textured_plate_temp, f.cool_plate_temp].find((y) => Number(v(y)) > 0)]]) if (/^\d+(\.\d+)?%?$/.test(v(x))) o[k] = v(x);
   return JSON.stringify(o);
 }
-const PARTAGE = "p.resume, p.id, p.genre, p.titre, p.texte, p.imprimante, p.filament, p.quoi, p.modifiee, p.modifs, p.photo, p.video, p.etat, p.verifie, p.aimes, p.confirmes, p.reponses, p.cree, " +
+// réglage : pour le slicer ; config : code ou fichier de l'imprimante ; modif : ce qu'on a changé dessus, avec photos et plans
+const GENRES = ["reglage", "config", "modif", "question", "astuce"];
+const LOGICIELS = ["klipper", "marlin", "reprapfirmware", "octoprint", "mainsail", "fluidd", "klipperscreen", "autre"];
+const PARTAGE = "p.resume, p.logiciel, p.id, p.genre, p.titre, p.texte, p.imprimante, p.filament, p.quoi, p.modifiee, p.modifs, p.photo, p.video, p.etat, p.verifie, p.aimes, p.confirmes, p.reponses, p.cree, " +
   "c.id auteur, c.pseudo, c.photo avatar, c.role auteur_role";
 const fiche_partage = (r) => ({
   id: r.id, genre: r.genre, titre: r.titre, texte: r.texte, imprimante: r.imprimante, filament: r.filament, quoi: r.quoi, modifiee: !!r.modifiee, modifs: r.modifs,
   photo: r.photo, video: r.video, etat: r.etat, aimes: r.aimes, confirmes: r.confirmes, reponses: r.reponses, cree: r.cree,
-  resume: r.resume ? JSON.parse(r.resume) : null, badge: r.genre !== "reglage" ? null : r.confirmes >= 3 ? "confirme" : r.verifie ? "verifie" : "nouveau", verifie: !!r.verifie,
+  resume: r.resume ? JSON.parse(r.resume) : null, logiciel: r.logiciel, badge: r.genre !== "reglage" && r.genre !== "config" ? null : r.confirmes >= 3 ? "confirme" : r.verifie ? "verifie" : "nouveau", verifie: !!r.verifie,
   auteur: { id: r.auteur, pseudo: r.pseudo, photo: r.avatar, role: r.auteur_role },
 });
 async function avec_marques(x, liste) {
@@ -123,17 +131,18 @@ async function avec_marques(x, liste) {
 const PAGE = 20;
 const TRI = { recent: "p.cree DESC", aimes: "p.aimes DESC, p.cree DESC", verifie: "(p.confirmes >= 3) DESC, p.verifie DESC, p.aimes DESC, p.cree DESC" };
 async function partage_visible(x, id) {
-  const p = await x.un(`SELECT ${PARTAGE}, p.num, p.reglages, p.revu, p.motif FROM partages p JOIN comptes c ON c.id = p.compte WHERE p.id = ?${x.peut("signalements") ? "" : x.sans_bloques("p.compte")}`, ident(id));
+  const p = await x.un(`SELECT ${PARTAGE}, p.num, p.reglages, p.extra, p.revu, p.motif FROM partages p JOIN comptes c ON c.id = p.compte WHERE p.id = ?${x.peut("signalements") ? "" : x.sans_bloques("p.compte")}`, ident(id));
   exiger(p && (p.etat === "visible" || (x.moi && (p.auteur === x.moi.id || x.peut("preuves") || x.peut("signalements")))), "introuvable", 404);
   return p;
 }
+const joints = (extra) => { const e = extra ? JSON.parse(extra) : {}; return [...(e.photos || []), ...(e.fichiers || []).map((f) => f.id)]; };
 async function publier(x, num) {
   const p = await x.un("SELECT num, titre, texte, imprimante, filament, modifs FROM partages WHERE num = ? AND etat = 'visible'", num);
   if (p) await indexer(x, "r_partages", p.num, `${p.titre} ${p.imprimante}`, `${p.filament} ${p.modifs} ${p.texte}`);
 }
 
 // réglages que personne n'a encore regardés
-const A_REGARDER = "(etat = 'attente' OR (etat = 'visible' AND genre = 'reglage' AND verifie = 0 AND revu = 0))";
+const A_REGARDER = "(etat = 'attente' OR (etat = 'visible' AND genre IN ('reglage', 'config') AND verifie = 0 AND revu = 0))";
 function ecart(a, b) { let n = 0; for (let i = 0; i < 16; i++) { let d = parseInt(a[i], 16) ^ parseInt(b[i], 16); while (d) { n += d & 1; d >>= 1; } } return n; }
 
 async function ouvrir_session(x, compte) {
@@ -212,7 +221,7 @@ async function role_dans(x, groupe) { const r = await x.un("SELECT role FROM mem
 const DROITS = ["preuves", "signalements", "suspendre", "bannir"];
 const DEDANS = ["fondateur", "admin", "modo", "membre"];
 const RANG = { fondateur: 3, admin: 2, modo: 1, membre: 0 }, rang = (r) => RANG[r] ?? -1; // dans un groupe
-const INTERDITS = ["images", "fichiers", "liens", "emojis"]; // ce que le groupe peut refuser aux simples membres
+const INTERDITS = ["images", "fichiers", "liens", "emojis", "inviter"]; // ce que le groupe peut refuser aux simples membres
 async function regles_groupe(x, f, m) {
   if (!f.groupe || f.role !== "membre") return;
   const g = await x.un("SELECT ecrire, interdits FROM groupes WHERE id = ?", f.groupe), i = g.interdits.split(",");
@@ -311,7 +320,7 @@ const A = {
     const r = await x.un(`SELECT (SELECT count(*) FROM notifs WHERE compte = ?1 AND lu = 0) notifs, (SELECT count(*) FROM amis WHERE (a = ?1 OR b = ?1) AND accepte = 0 AND demandeur <> ?1) demandes,
       (SELECT count(*) FROM membres WHERE compte = ?1 AND role = 'invite') invitations,
       (SELECT count(*) FROM amis a WHERE (a.a = ?1 OR a.b = ?1) AND a.accepte = 1 AND EXISTS (SELECT 1 FROM messages m WHERE m.fil = 'd:' || a.a || ':' || a.b AND m.compte <> ?1 AND m.num > coalesce((SELECT num FROM lus WHERE compte = ?1 AND fil = m.fil), 0))) non_lus`, id);
-    const groupes = await x.tous("SELECT g.id, g.nom, g.photo, EXISTS (SELECT 1 FROM messages m WHERE m.fil = 'g:' || g.id AND m.compte <> ?1 AND m.num > coalesce((SELECT num FROM lus WHERE compte = ?1 AND fil = m.fil), 0)) nouveau FROM membres b JOIN groupes g ON g.id = b.groupe WHERE b.compte = ?1 AND b.role IN ('fondateur', 'admin', 'modo', 'membre') ORDER BY b.cree LIMIT 60", id);
+    const groupes = await x.tous("SELECT g.id, g.nom, g.photo, b.role, EXISTS (SELECT 1 FROM messages m WHERE m.fil = 'g:' || g.id AND m.compte <> ?1 AND m.num > coalesce((SELECT num FROM lus WHERE compte = ?1 AND fil = m.fil), 0)) nouveau FROM membres b JOIN groupes g ON g.id = b.groupe WHERE b.compte = ?1 AND b.role IN ('fondateur', 'admin', 'modo', 'membre') ORDER BY b.cree LIMIT 60", id);
     const chef = x.chef && x.moi.double_cle ? await x.un("SELECT (SELECT count(*) FROM partages WHERE " + A_REGARDER + " AND compte <> ?) attente, (SELECT count(*) FROM signalements WHERE etat = 'ouvert') signalements, (SELECT coalesce(sum(taille), 0) FROM medias) place", id) : null;
     return { moi: moi_public(x.moi), ...r, groupes, chef: chef && { attente: x.peut("preuves") ? chef.attente : 0, signalements: x.peut("signalements") ? chef.signalements : 0, place: chef.place, place_max: PLACE, patron: x.patron, droits: DROITS.filter((k) => x.peut(k)) }, heure: t };
   },
@@ -376,9 +385,18 @@ const A = {
   // --- partages ---
   async partager(x, d) {
     const reglage = d.genre === "reglage", t = Date.now(), id = hasard();
-    exiger(reglage || d.genre === "question" || d.genre === "astuce", "choix");
+    exiger(GENRES.includes(d.genre), "choix");
     const v = { titre: propre(texte(d.titre, 120, 4)), texte: propre(texte(d.texte, 4000)), imprimante: propre(texte(d.imprimante, 120, reglage ? 2 : 0)), filament: propre(texte(d.filament, 120)), modifs: propre(texte(d.modifs, 300)) };
-    let lots = null;
+    let lots = null, resume = "", extra = null;
+    const logiciel = LOGICIELS.includes(d.logiciel) ? d.logiciel : "";
+    if (d.genre === "config") {
+      const code = texte(d.code, 60000, 10), mal = controler_code(code);
+      if (mal) non(mal);
+      exiger(logiciel, "choix");
+      extra = { code, nom: propre(texte(d.code_nom, 80)).replace(/[^\p{L}\p{N} ._-]/gu, "_") };
+      resume = JSON.stringify({ debut: code.split("\n").slice(0, 6).join("\n").slice(0, 420), lignes: code.split("\n").length });
+    }
+    if (d.genre === "modif") exiger(d.photo, "preuves");
     const bandes = typeof d.trace === "string" && /^[0-9a-f]{16}$/.test(d.trace) && !/^(.)\1+$/.test(d.trace) ? [0, 4, 8, 12].map((i) => i + d.trace.substr(i, 4)) : [];
     if (reglage) {
       exiger(d.photo, "preuves");
@@ -393,19 +411,28 @@ const A = {
     }
     await x.limite("partager:" + x.moi.id, x.peut("preuves") ? 100 : 10, JOUR);
     const photo = await x.prendre(d.photo, ["photo"], "partage:" + id), video = reglage ? await x.prendre(d.video, ["video"], "partage:" + id) : null;
+    if (d.genre === "modif") {
+      extra = { photos: [], fichiers: [] };
+      for (const i of (Array.isArray(d.photos) ? d.photos : []).slice(0, 5)) extra.photos.push(await x.prendre(i, ["photo"], "partage:" + id));
+      for (const f of (Array.isArray(d.fichiers) ? d.fichiers : []).slice(0, 3)) extra.fichiers.push(await x.piece(f?.id, f?.nom, "partage:" + id));
+      resume = JSON.stringify({ photos: 1 + extra.photos.length, fichiers: extra.fichiers.length });
+    }
     // visible tout de suite, avec le badge « Nouveau » ; si le fondateur le choisit (validation = oui), un réglage attend une vérification
-    const etat = reglage && !x.peut("preuves") && (await x.un("SELECT valeur FROM config WHERE cle = 'validation'"))?.valeur !== "non" ? "attente" : "visible";
-    const r = await x.un("INSERT INTO partages (id, compte, genre, titre, texte, imprimante, filament, quoi, modifiee, modifs, reglages, resume, photo, video, etat, cree) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING num",
-      id, x.moi.id, d.genre, v.titre, v.texte, v.imprimante, v.filament, lots ? Object.keys(JSON.parse(lots)).join(",") : "", d.modifiee ? 1 : 0, v.modifs, lots, lots ? resumer(JSON.parse(lots)) : "", photo, video, etat, t);
+    const etat = (reglage || d.genre === "config") && !x.peut("preuves") && (await x.un("SELECT valeur FROM config WHERE cle = 'validation'"))?.valeur !== "non" ? "attente" : "visible";
+    const r = await x.un("INSERT INTO partages (id, compte, genre, titre, texte, imprimante, filament, quoi, modifiee, modifs, reglages, resume, logiciel, extra, photo, video, etat, cree) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING num",
+      id, x.moi.id, d.genre, v.titre, v.texte, v.imprimante, v.filament, lots ? Object.keys(JSON.parse(lots)).join(",") : "", d.modifiee ? 1 : 0, v.modifs, lots, lots ? resumer(JSON.parse(lots)) : resume, logiciel, extra ? JSON.stringify(extra) : "", photo, video, etat, t);
     if (reglage && bandes.length) await x.fait("INSERT OR IGNORE INTO traces SELECT value, ?, ?, ? FROM json_each(?)", id, x.moi.id, d.trace, JSON.stringify(bandes));
     if (etat === "visible") { await publier(x, r.num); await annoncer(x, id); }
     return { id, etat };
   },
   async "libre:chercher"(x, d) {
     const quoi = d.quoi || "reglage", q = texte(d.q, 100), page = Math.min(50, Math.max(0, d.page | 0)), tri = TRI[d.tri] ? d.tri : "recent";
-    const table = { tout: "r_partages", reglage: "r_partages", question: "r_partages", astuce: "r_partages", profil: "r_comptes", groupe: "r_groupes" }[quoi];
+    const table = { tout: "r_partages", reglage: "r_partages", config: "r_partages", modif: "r_partages", question: "r_partages", astuce: "r_partages", profil: "r_comptes", groupe: "r_groupes" }[quoi];
     exiger(table, "choix");
-    const machine = table === "r_partages" ? texte(d.imprimante, 120) : "";
+    // les filtres : chacun n'accepte que des valeurs connues, ou passe en paramètre
+    const machine = table === "r_partages" ? texte(d.imprimante, 120) : "", plus = [
+      LOGICIELS.includes(d.logiciel) && `p.logiciel = '${d.logiciel}'`, ["impression", "filament", "imprimante"].includes(d.contient) && `instr(p.quoi, '${d.contient}') > 0`, /^[A-Z]{2,6}$/.test(d.matiere || "") && `p.filament LIKE '%${d.matiere}%'`,
+      d.etat_machine === "origine" && "p.modifiee = 0", d.etat_machine === "modifiee" && "p.modifiee = 1", d.surs === true && "(p.confirmes >= 3 OR p.verifie = 1)"].filter(Boolean).map((c) => " AND " + c).join("");
     let filtre = "", compris = null;
     if (q) {
       const m = mots_cherches(q);
@@ -419,7 +446,7 @@ const A = {
     let l;
     if (table === "r_partages") {
       l = (await x.tous(`SELECT ${PARTAGE} FROM partages p JOIN comptes c ON c.id = p.compte WHERE p.etat = 'visible' AND (?2 = 'tout' OR p.genre = ?2)${sous.replace(" num", " p.num")}${x.sans_bloques("p.compte")}` +
-        `${d.suivis && x.moi ? ` AND p.compte IN (SELECT suivi FROM suivis WHERE compte = '${x.moi.id}')` : ""} ${machine ? " AND p.imprimante = ?3" : ""} ORDER BY ${TRI[tri]}${lim}`, filtre, quoi, ...(machine ? [machine] : []))).map(fiche_partage);
+        `${d.suivis && x.moi ? ` AND p.compte IN (SELECT suivi FROM suivis WHERE compte = '${x.moi.id}')` : ""} ${machine ? " AND p.imprimante = ?3 COLLATE NOCASE" : ""}${plus} ORDER BY ${TRI[tri]}${lim}`, filtre, quoi, ...(machine ? [machine] : []))).map(fiche_partage);
     } else if (quoi === "profil")
       l = await x.tous(`SELECT id, pseudo, photo, bio, role, (SELECT count(*) FROM suivis WHERE suivi = comptes.id) abonnes FROM comptes WHERE banni < ${Date.now()}${sous}${x.sans_bloques("id")} ORDER BY abonnes DESC, pseudo${lim}`, filtre);
     else l = await x.tous(`SELECT id, nom, texte, photo, (SELECT count(*) FROM membres WHERE groupe = groupes.id AND role IN ('fondateur', 'admin', 'modo', 'membre')) membres FROM groupes WHERE public = 1${sous} ORDER BY membres DESC${lim}`, filtre);
@@ -427,21 +454,26 @@ const A = {
     l = l.slice(0, PAGE);
     return { resultats: table === "r_partages" ? await avec_marques(x, l) : l, suite, compris };
   },
+  async "libre:imprimantes"(x) { // celles dont quelqu'un a parlé ; relu toutes les cinq minutes au plus
+    let m = MACHINES.get(x.env);
+    if (!m || m.t < Date.now() - 5 * MIN) MACHINES.set(x.env, m = { t: Date.now(), l: await x.tous("SELECT imprimante nom, count(*) n FROM partages WHERE etat = 'visible' AND imprimante <> '' GROUP BY imprimante COLLATE NOCASE ORDER BY n DESC LIMIT 400") });
+    return { imprimantes: m.l };
+  },
   async "libre:partage"(x, d) {
     const p = await partage_visible(x, d.id);
     const rep = await x.tous(`SELECT r.id, r.texte, r.aimes, r.cree, c.id auteur, c.pseudo, c.photo, c.role FROM reponses r JOIN comptes c ON c.id = r.compte WHERE r.partage = ? AND r.etat = 'visible'${x.sans_bloques("r.compte")} ORDER BY r.cree LIMIT 200`, p.id);
     const f = (await avec_marques(x, [fiche_partage(p)]))[0];
     if (x.moi && (x.peut("preuves") || p.auteur === x.moi.id)) f.motif = p.motif;
-    f.revu = !!p.revu; f.reglages = p.reglages ? JSON.parse(p.reglages) : null;
+    f.revu = !!p.revu; f.extra = p.extra ? JSON.parse(p.extra) : null; f.reglages = p.reglages ? JSON.parse(p.reglages) : null;
     const reponses = rep.map((r) => ({ id: r.id, texte: r.texte, aimes: r.aimes, cree: r.cree, auteur: { id: r.auteur, pseudo: r.pseudo, photo: r.photo, role: r.role } }));
     return { partage: f, reponses: await avec_marques(x, reponses) };
   },
   async supprimer_partage(x, d) {
-    const p = await x.un("SELECT num, id, compte, titre, photo, video FROM partages WHERE id = ?", ident(d.id));
+    const p = await x.un("SELECT num, id, compte, titre, photo, video, extra FROM partages WHERE id = ?", ident(d.id));
     exiger(p && (p.compte === x.moi.id || x.peut("signalements")), "introuvable", 404);
     if (p.compte !== x.moi.id) await noter(x, "retirer", p.compte, p.titre);
     await x.lot(x.p("DELETE FROM partages WHERE id = ?", p.id), x.p("DELETE FROM r_partages WHERE rowid = ?", p.num), x.p("DELETE FROM marques WHERE cible = ?1 OR cible IN (SELECT id FROM reponses WHERE partage = ?1)", p.id),
-      x.p("DELETE FROM reponses WHERE partage = ?", p.id), x.p("DELETE FROM rangements WHERE partage = ?", p.id), x.p("DELETE FROM traces WHERE partage = ?", p.id), x.jeter(p.photo, p.video));
+      x.p("DELETE FROM reponses WHERE partage = ?", p.id), x.p("DELETE FROM rangements WHERE partage = ?", p.id), x.p("DELETE FROM traces WHERE partage = ?", p.id), x.jeter(p.photo, p.video, ...joints(p.extra)));
     return {};
   },
   async repondre(x, d) {
@@ -465,7 +497,7 @@ const A = {
     let auteur, table = null;
     if (g === "favori_profil") auteur = (await x.un("SELECT id FROM comptes WHERE id = ?", c))?.id;
     else if (g === "aime_reponse") { table = "reponses"; auteur = (await x.un("SELECT compte FROM reponses WHERE id = ? AND etat = 'visible'", c))?.compte; }
-    else { const p = await partage_visible(x, c); auteur = p.auteur; table = g === "favori" ? null : "partages"; if (g === "confirme") exiger(p.genre === "reglage" && auteur !== x.moi.id, "choix"); }
+    else { const p = await partage_visible(x, c); auteur = p.auteur; table = g === "favori" ? null : "partages"; if (g === "confirme") exiger(["reglage", "config"].includes(p.genre) && auteur !== x.moi.id, "choix"); }
     exiger(auteur, "introuvable", 404);
     const r = d.oui === false ? await x.fait("DELETE FROM marques WHERE compte = ? AND genre = ? AND cible = ?", x.moi.id, g, c)
       : await x.fait("INSERT OR IGNORE INTO marques VALUES (?, ?, ?, ?)", x.moi.id, g, c, Date.now());
@@ -586,10 +618,7 @@ const A = {
     const photo = await x.prendre(d.photo, ["message"], "message");
     let fichier = null, nom = "";
     if (d.fichier) { // l'extension doit dire la vérité : un programme ne peut pas se faire passer pour un modèle 3D
-      nom = propre(texte(d.fichier_nom, 120, 5)).replace(/[\\/:*?"<>|]/g, "_");
-      const bon = { "model/stl": /\.stl$/i, "model/step": /\.(step|stp)$/i, "text/plain": /\.(obj|txt)$/i }[(await x.un("SELECT mime FROM medias WHERE id = ?", ident(d.fichier)))?.mime];
-      exiger(bon && bon.test(nom), "fichier_type");
-      fichier = await x.prendre(d.fichier, ["fichier"], "message");
+      ({ id: fichier, nom } = await x.piece(d.fichier, d.fichier_nom, "message"));
     }
     const r = await x.un("INSERT INTO messages (fil, compte, texte, photo, fichier, fichier_nom, cree) VALUES (?, ?, ?, ?, ?, ?, ?) RETURNING num", d.fil, x.moi.id, t, photo, fichier, nom, Date.now());
     return { num: r.num };
@@ -615,10 +644,10 @@ const A = {
 
   // --- groupes ---
   async groupe_creer(x, d) {
-    const nom = propre(texte(d.nom, 60, 2)), t = propre(texte(d.texte, 400)), id = hasard();
+    const nom = propre(texte(d.nom, 60, 2)), t = propre(texte(d.texte, 400)), id = hasard(), interdits = Array.isArray(d.interdits) ? INTERDITS.filter((k) => d.interdits.includes(k)).join(",") : "";
     await x.limite("groupe:" + x.moi.id, 5, JOUR);
     const photo = await x.prendre(d.photo, ["avatar"], "groupe");
-    const g = await x.un("INSERT INTO groupes (id, nom, texte, photo, public, cree) VALUES (?, ?, ?, ?, ?, ?) RETURNING num", id, nom, t, photo, d.public ? 1 : 0, Date.now());
+    const g = await x.un("INSERT INTO groupes (id, nom, texte, photo, public, ecrire, interdits, cree) VALUES (?, ?, ?, ?, ?, ?, ?, ?) RETURNING num", id, nom, t, photo, d.public ? 1 : 0, d.ecrire === "chefs" ? "chefs" : "tous", interdits, Date.now());
     await x.fait("INSERT INTO membres VALUES (?, ?, 'fondateur', ?)", id, x.moi.id, Date.now());
     if (d.public) await indexer(x, "r_groupes", g.num, nom, t);
     return { id };
@@ -645,14 +674,14 @@ const A = {
   },
   async groupe_inviter(x, d) { // jamais d'ajout sans accord : la personne reçoit une invitation
     const g = ident(d.groupe), c = ident(d.id), role = await role_dans(x, g);
-    exiger(rang(role) > 0, "pas_le_droit", 403);
+    exiger(rang(role) > 0 || (role === "membre" && !(await x.un("SELECT interdits FROM groupes WHERE id = ?", g)).interdits.split(",").includes("inviter")), "pas_le_droit", 403);
     const v = await x.un("SELECT invitations FROM comptes WHERE id = ?", c), a = await x.amis(c);
     exiger(v && !(await x.bloques(c)) && v.invitations !== "personne" && (v.invitations === "tous" || a?.accepte), "invitation_refusee", 403);
     await x.limite("inviter:" + x.moi.id, 50, JOUR);
     exiger((await x.un("SELECT count(*) n FROM membres WHERE groupe = ?", g)).n < 300, "groupe_plein");
     const r = await x.fait("INSERT INTO membres VALUES (?, ?, 'invite', ?) ON CONFLICT DO NOTHING", g, c, Date.now());
     if (r.meta.changes) await x.lot(x.notif(c, "invitation", g));
-    else if ((await x.un("SELECT role FROM membres WHERE groupe = ? AND compte = ?", g, c)).role === "demande") await x.fait("UPDATE membres SET role = 'membre' WHERE groupe = ? AND compte = ?", g, c);
+    else if (rang(role) > 0 && (await x.un("SELECT role FROM membres WHERE groupe = ? AND compte = ?", g, c)).role === "demande") await x.fait("UPDATE membres SET role = 'membre' WHERE groupe = ? AND compte = ?", g, c);
     return {};
   },
   async groupe_entrer(x, d) { // oui : accepter l'invitation, ou demander à entrer dans un groupe public ; non : refuser ou partir
@@ -829,7 +858,7 @@ async function rendre_fichier(req, env, id) {
   return new Response(value, { headers: h });
 }
 
-const ETAT = new WeakMap();
+const ETAT = new WeakMap(), MACHINES = new WeakMap();
 export default {
   async fetch(req, env) {
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: ENTETES });
@@ -875,7 +904,7 @@ export default {
   // chaque heure : vieux fichiers, sessions finies, compteurs
   async scheduled(_, env) {
     const t = Date.now(), b = env.BASE, p = (s, ...v) => b.prepare(s).bind(...v);
-    await p("UPDATE medias SET usage = 'jete' WHERE genre = 'fichier' AND cree < ?", t - GARDE).run();
+    await p("UPDATE medias SET usage = 'jete' WHERE genre = 'fichier' AND usage = 'message' AND cree < ?", t - GARDE).run();
     const { results } = await p("SELECT id FROM medias WHERE usage = 'jete' OR (usage = '' AND cree < ?) LIMIT 35", t - JOUR).all();
     for (const r of results) await env.FICHIERS.delete(r.id);
     await b.batch([p("DELETE FROM medias WHERE id IN (SELECT value FROM json_each(?))", JSON.stringify(results.map((r) => r.id))), p("DELETE FROM sessions WHERE expire < ?", t), p("DELETE FROM limites WHERE expire < ?", t), p("DELETE FROM attentes WHERE expire < ?", t),

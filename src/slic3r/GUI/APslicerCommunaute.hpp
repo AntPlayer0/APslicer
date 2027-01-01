@@ -44,6 +44,7 @@
 #include <nlohmann/json.hpp>
 
 #include <memory>
+#include <set>
 #include <sstream>
 #include <string>
 #include <utility>
@@ -79,6 +80,14 @@ inline nlohmann::json apslicer_reglages_choisis()
     r["modele"]             = imprimante.config.opt_string("printer_model");
     r["impression"]         = impression.name;
     r["filament"]           = filament.name.substr(0, filament.name.find(" @"));
+    r["logiciel"] = [&imprimante]() -> std::string { // Klipper, Marlin… : sert aux filtres
+        const std::string s = imprimante.config.opt_serialize("gcode_flavor");
+        return boost::starts_with(s, "marlin") ? "marlin" : s == "klipper" || s == "reprapfirmware" ? s : "autre";
+    }();
+    r["modeles"] = nlohmann::json::array(); // les imprimantes de la personne
+    std::set<std::string> vus;
+    for (const Preset& p : lot.printers)
+        if (const auto* m = p.config.option<ConfigOptionString>("printer_model"); p.is_visible && m != nullptr && !m->value.empty() && vus.insert(m->value).second) r["modeles"].push_back(m->value);
     r["lots"]["imprimante"] = texte(imprimante);
     r["lots"]["impression"] = texte(impression);
     r["lots"]["filament"]   = texte(filament);
