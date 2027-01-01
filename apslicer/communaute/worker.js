@@ -137,13 +137,70 @@ async function ouvrir_session(x, compte) {
 }
 const cle_ok = (v) => { exiger(typeof v === "string" && /^[0-9a-f]{64}$/.test(v), "mot_de_passe"); return v; };
 const sel_ok = (v) => { exiger(typeof v === "string" && /^[0-9a-f]{32}$/.test(v), "mot_de_passe"); return v; };
-const pseudo_ok = (v) => {
+const RESERVE = /^(admin|administrateur|moderateur|apslicer|support|antplayer)\d*$/;
+// tout ce qui ressemble au pseudo du fondateur est « déjà pris » : chiffres à la place des lettres, lettres d'un autre alphabet, lettre doublée, oubliée ou changée, mots ajoutés
+const SOSIES = { "0": "o", "1": "l", "3": "e", "4": "a", "5": "s", "7": "t", "9": "g", "@": "a", i: "l", "|": "l", "а": "a", "α": "a", "е": "e", "ε": "e", "р": "p", "ρ": "p", "п": "n", "и": "n", "η": "n", "ν": "n", "т": "t", "τ": "t", "у": "y", "γ": "y", "υ": "y", "г": "r", "я": "r", "ӏ": "l", "ι": "l", "і": "l", "л": "l", "λ": "l", "č": "c" };
+const squelette = (p) => [...plier(p).replace(/[_.-]/g, "")].map((c) => SOSIES[c] || c).join("").replace(/vv/g, "w").replace(/(.)\1+/g, "$1");
+const MOI = squelette("antplayer");
+function imite(p) {
+  const nus = [squelette(p), squelette(p.replace(/\d+$/, "")), squelette(p.replace(/^\d+/, ""))];
+  return nus.some((s) => {
+    if (s.includes(MOI) || s.includes("playerant")) return true;
+    for (let n = MOI.length - 1; n <= MOI.length + 1; n++) for (let i = 0; i + n <= s.length; i++) if (fautes(MOI, s.substr(i, n)) <= 1) return true;
+    return false;
+  });
+}
+const pseudo_ok = (v, fondateur) => {
   const p = texte(v, 24, 3);
   exiger(/^[\p{L}\p{N}][\p{L}\p{N}_.-]+$/u.test(p), "pseudo"); propre(p);
-  exiger(!/^(admin|administrateur|moderateur|apslicer|support|antplayer)\d*$/.test(plier(p).replace(/[_.-]/g, "")), "pseudo_pris");
+  const nu = plier(p).replace(/[_.-]/g, "");
+  exiger(!(RESERVE.test(nu) || imite(p)) || (fondateur && nu === fondateur), "pseudo_pris");
   return p;
 };
-const moi_public = (c) => ({ id: c.id, pseudo: c.pseudo, role: c.role, bio: c.bio, photo: c.photo, banniere: c.banniere, couleur: c.couleur, invitations: c.invitations, double: !!c.double_cle, cree: c.cree });
+async function creer_compte(x, d, c) {
+  const f = (await x.un("SELECT valeur FROM config WHERE cle = 'fondateur'"))?.valeur, pseudo = pseudo_ok(d.pseudo, f), patron = RESERVE.test(plier(pseudo).replace(/[_.-]/g, ""));
+  exiger(d.accord === true, "accord");
+  exiger(!(await x.un("SELECT 1 x FROM comptes WHERE pseudo = ?", pseudo)), "pseudo_pris");
+  await x.limite("inscrire:" + (await x.visiteur()), 5, JOUR);
+  // le pseudo du fondateur ne sert qu'une fois, et seulement tant que la communauté est fermée au public
+  if (patron) exiger((await x.fait("DELETE FROM config WHERE cle = 'fondateur' AND EXISTS (SELECT 1 FROM config WHERE cle = 'etat' AND valeur <> 'ouverte')")).meta.changes, "pseudo_pris");
+  const id = hasard(), r = await x.un("INSERT INTO comptes (id, pseudo, sel, verif, secours, role, cree) VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT DO NOTHING RETURNING num", id, pseudo, c.sel || null, c.verif || null, c.secours || null, patron ? "admin" : "membre", Date.now());
+  exiger(r, "pseudo_pris");
+  if (c.identite) await x.fait("INSERT INTO identites VALUES (?, ?, ?)", ...c.identite, id);
+  await indexer(x, "r_comptes", r.num, pseudo, "");
+  return { jeton: await ouvrir_session(x, id) };
+}
+const PORTS = [13627, 13628, 13629];
+const fiche = async (url, r) => (await fetch(url, { headers: { authorization: "Bearer " + r.access_token, "user-agent": "APslicer", accept: "application/json" } })).json();
+const PORTES = {
+  google: {
+    prete: (e) => !!(e.GOOGLE_ID && e.GOOGLE_SECRET), id: (e) => e.GOOGLE_ID, secret: (e) => e.GOOGLE_SECRET, page: "https://accounts.google.com/o/oauth2/v2/auth", jeton: "https://oauth2.googleapis.com/token", droits: "openid", plus: { prompt: "select_account" },
+    async qui(e, r) { // reçu directement de Google, en liaison protégée
+      const o = JSON.parse(atob(String(r.id_token).split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));
+      return o.aud === e.GOOGLE_ID && typeof o.sub === "string" && o.sub ? o.sub : null;
+    },
+  },
+  github: {
+    prete: (e) => !!(e.GITHUB_ID && e.GITHUB_SECRET), id: (e) => e.GITHUB_ID, secret: (e) => e.GITHUB_SECRET, page: "https://github.com/login/oauth/authorize", jeton: "https://github.com/login/oauth/access_token", droits: "", plus: {},
+    async qui(e, r) { const u = await fiche("https://api.github.com/user", r); return Number.isInteger(u.id) ? String(u.id) : null; },
+  },
+  discord: {
+    prete: (e) => !!(e.DISCORD_ID && e.DISCORD_SECRET), id: (e) => e.DISCORD_ID, secret: (e) => e.DISCORD_SECRET, page: "https://discord.com/oauth2/authorize", jeton: "https://discord.com/api/oauth2/token", droits: "identify", plus: {},
+    async qui(e, r) { const u = await fiche("https://discord.com/api/users/@me", r); return typeof u.id === "string" && /^\d+$/.test(u.id) ? u.id : null; },
+  },
+};
+const porte_ok = (x, nom) => { exiger(Object.hasOwn(PORTES, String(nom)) && PORTES[nom].prete(x.env), "choix"); return PORTES[nom]; };
+async function poster(url, d) {
+  const r = await fetch(url, { method: "POST", headers: { accept: "application/json", "content-type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(d) });
+  try { return await r.json(); } catch { non("porte_panne", 502); }
+}
+async function attente_ok(x, ticket) {
+  exiger(typeof ticket === "string" && /^[0-9a-f]{64}$/.test(ticket), "porte_refusee", 401);
+  const a = await x.un("SELECT * FROM attentes WHERE id = ? AND expire > ?", await empreinte(ticket), Date.now());
+  exiger(a, "porte_refusee", 401);
+  return a;
+}
+const moi_public = (c) => ({ id: c.id, pseudo: c.pseudo, role: c.role, bio: c.bio, photo: c.photo, banniere: c.banniere, couleur: c.couleur, invitations: c.invitations, double: !!c.double_cle, mdp: !!c.verif, cree: c.cree });
 
 async function role_dans(x, groupe) { const r = await x.un("SELECT role FROM membres WHERE groupe = ? AND compte = ?", groupe, x.moi.id); return r ? r.role : null; }
 const DROITS = ["preuves", "signalements", "suspendre", "bannir"];
@@ -171,14 +228,51 @@ const A = {
     return { sel: (c && c.sel) || (await empreinte("sel|" + plier(p) + "|" + (x.env.GRAIN || ""))).slice(0, 32) }; // on ne dit pas si le pseudo existe
   },
   async "libre:inscrire"(x, d) {
-    const pseudo = pseudo_ok(d.pseudo), cle = cle_ok(d.cle), sel = sel_ok(d.sel), secours = cle_ok(d.secours);
-    exiger(d.accord === true, "accord");
-    exiger(!(await x.un("SELECT 1 x FROM comptes WHERE pseudo = ?", pseudo)), "pseudo_pris");
-    await x.limite("inscrire:" + (await x.visiteur()), 5, JOUR);
-    const id = hasard(), r = await x.un("INSERT INTO comptes (id, pseudo, sel, verif, secours, cree) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT DO NOTHING RETURNING num", id, pseudo, sel, await empreinte(sel + cle), await empreinte(secours), Date.now());
-    exiger(r, "pseudo_pris");
-    await indexer(x, "r_comptes", r.num, pseudo, "");
-    return { jeton: await ouvrir_session(x, id) };
+    const cle = cle_ok(d.cle), sel = sel_ok(d.sel), secours = cle_ok(d.secours);
+    return creer_compte(x, d, { sel, verif: await empreinte(sel + cle), secours: await empreinte(secours) });
+  },
+  // --- Google, GitHub, Discord : la personne dit oui sur leur site, qui revient vers APslicer sur ce même ordinateur ---
+  // APslicer ne voit jamais le mot de passe. Le « défi » (PKCE) empêche un autre programme d'utiliser la réponse.
+  async "libre:portes"(x) { return { portes: Object.keys(PORTES).filter((n) => PORTES[n].prete(x.env)) }; },
+  async "libre:porte_ouvrir"(x, d) {
+    const porte = porte_ok(x, d.nom), ticket = hasard(32), id = await empreinte(ticket);
+    exiger(PORTS.includes(d.port) && /^[\w-]{43}$/.test(d.defi || ""), "choix");
+    await x.limite("porte:" + (await x.visiteur()), 20, HEURE);
+    const retour = `http://127.0.0.1:${d.port}/apslicer`;
+    await x.fait("INSERT INTO attentes VALUES (?, ?, ?, NULL, ?)", id, d.nom, retour, Date.now() + 10 * MIN);
+    return { ticket, etat: id, url: porte.page + "?" + new URLSearchParams({ client_id: porte.id(x.env), redirect_uri: retour, response_type: "code", scope: porte.droits, state: id, code_challenge: d.defi, code_challenge_method: "S256", ...porte.plus }) };
+  },
+  async "libre:porte_entrer"(x, d) {
+    const a = await attente_ok(x, d.ticket), t = Date.now(), porte = porte_ok(x, a.fournisseur);
+    let ident = a.ident;
+    if (!ident) {
+      exiger(typeof d.reponse === "string" && d.reponse.length < 2000 && /^[\w-]{43,128}$/.test(d.verif || ""), "porte_refusee", 401);
+      const r = await poster(porte.jeton, { client_id: porte.id(x.env), client_secret: porte.secret(x.env), code: d.reponse, code_verifier: d.verif, redirect_uri: a.retour, grant_type: "authorization_code" });
+      const qui = r.error ? null : await porte.qui(x.env, r);
+      if (!qui) { await x.fait("DELETE FROM attentes WHERE id = ?", a.id); non("porte_refusee", 401); }
+      ident = await empreinte(a.fournisseur + "|" + qui + "|" + (x.env.GRAIN || "")); // jamais l'adresse mail ni le vrai numéro
+      await x.fait("UPDATE attentes SET ident = ? WHERE id = ?", ident, a.id);
+    }
+    const c = await x.un("SELECT c.id, c.double_cle, c.double_pas, c.banni, c.sanction FROM identites i JOIN comptes c ON c.id = i.compte WHERE i.fournisseur = ? AND i.ident = ?", a.fournisseur, ident);
+    if (!c) return { nouveau: true };
+    if (c.double_cle) {
+      if (!d.code) return { double: true };
+      await x.limite("double:" + c.id, 10, 15 * MIN);
+      const pas = await pas_valide(c.double_cle, d.code, c.double_pas);
+      exiger(pas, "code_double", 401);
+      await x.fait("UPDATE comptes SET double_pas = ? WHERE id = ?", pas, c.id);
+    }
+    await x.fait("DELETE FROM attentes WHERE id = ?", a.id);
+    if (c.banni > t) non("banni", 403, c.sanction);
+    return { jeton: await ouvrir_session(x, c.id) };
+  },
+  async "libre:porte_finir"(x, d) { // première fois : il ne reste qu'à choisir un pseudo
+    const a = await attente_ok(x, d.ticket);
+    exiger(a.ident, "porte_refusee", 401);
+    exiger(!(await x.un("SELECT 1 x FROM identites WHERE fournisseur = ? AND ident = ?", a.fournisseur, a.ident)), "reconnecter", 401);
+    const r = await creer_compte(x, d, { identite: [a.fournisseur, a.ident] });
+    await x.fait("DELETE FROM attentes WHERE id = ?", a.id);
+    return r;
   },
   async "libre:entrer"(x, d) {
     const pseudo = texte(d.pseudo, 24, 1), cle = cle_ok(d.cle);
@@ -209,9 +303,11 @@ const A = {
   async moi(x) {
     const t = Date.now(), id = x.moi.id;
     const r = await x.un(`SELECT (SELECT count(*) FROM notifs WHERE compte = ?1 AND lu = 0) notifs, (SELECT count(*) FROM amis WHERE (a = ?1 OR b = ?1) AND accepte = 0 AND demandeur <> ?1) demandes,
-      (SELECT count(*) FROM membres WHERE compte = ?1 AND role = 'invite') invitations`, id);
+      (SELECT count(*) FROM membres WHERE compte = ?1 AND role = 'invite') invitations,
+      (SELECT count(*) FROM amis a WHERE (a.a = ?1 OR a.b = ?1) AND a.accepte = 1 AND EXISTS (SELECT 1 FROM messages m WHERE m.fil = 'd:' || a.a || ':' || a.b AND m.compte <> ?1 AND m.num > coalesce((SELECT num FROM lus WHERE compte = ?1 AND fil = m.fil), 0))) non_lus`, id);
+    const groupes = await x.tous("SELECT g.id, g.nom, g.photo, EXISTS (SELECT 1 FROM messages m WHERE m.fil = 'g:' || g.id AND m.compte <> ?1 AND m.num > coalesce((SELECT num FROM lus WHERE compte = ?1 AND fil = m.fil), 0)) nouveau FROM membres b JOIN groupes g ON g.id = b.groupe WHERE b.compte = ?1 AND b.role IN ('fondateur', 'admin', 'modo', 'membre') ORDER BY b.cree LIMIT 60", id);
     const chef = x.chef && x.moi.double_cle ? await x.un("SELECT (SELECT count(*) FROM partages WHERE " + A_REGARDER + " AND compte <> ?) attente, (SELECT count(*) FROM signalements WHERE etat = 'ouvert') signalements, (SELECT coalesce(sum(taille), 0) FROM medias) place", id) : null;
-    return { moi: moi_public(x.moi), ...r, chef: chef && { attente: x.peut("preuves") ? chef.attente : 0, signalements: x.peut("signalements") ? chef.signalements : 0, place: chef.place, place_max: PLACE, patron: x.patron, droits: DROITS.filter((k) => x.peut(k)) }, heure: t };
+    return { moi: moi_public(x.moi), ...r, groupes, chef: chef && { attente: x.peut("preuves") ? chef.attente : 0, signalements: x.peut("signalements") ? chef.signalements : 0, place: chef.place, place_max: PLACE, patron: x.patron, droits: DROITS.filter((k) => x.peut(k)) }, heure: t };
   },
   async modifier_moi(x, d) {
     const c = x.moi, v = {};
@@ -266,7 +362,7 @@ const A = {
     };
   },
   async supprimer_compte(x, d) {
-    exiger(pareil(x.moi.verif, await empreinte(x.moi.sel + cle_ok(d.cle))), "identifiants", 401);
+    exiger(x.moi.verif ? pareil(x.moi.verif, await empreinte(x.moi.sel + cle_ok(d.cle))) : d.pseudo === x.moi.pseudo, "identifiants", 401);
     await effacer_compte(x, x.moi);
     return {};
   },
@@ -775,7 +871,7 @@ export default {
     await p("UPDATE medias SET usage = 'jete' WHERE genre = 'fichier' AND cree < ?", t - GARDE).run();
     const { results } = await p("SELECT id FROM medias WHERE usage = 'jete' OR (usage = '' AND cree < ?) LIMIT 35", t - JOUR).all();
     for (const r of results) await env.FICHIERS.delete(r.id);
-    await b.batch([p("DELETE FROM medias WHERE id IN (SELECT value FROM json_each(?))", JSON.stringify(results.map((r) => r.id))), p("DELETE FROM sessions WHERE expire < ?", t), p("DELETE FROM limites WHERE expire < ?", t),
+    await b.batch([p("DELETE FROM medias WHERE id IN (SELECT value FROM json_each(?))", JSON.stringify(results.map((r) => r.id))), p("DELETE FROM sessions WHERE expire < ?", t), p("DELETE FROM limites WHERE expire < ?", t), p("DELETE FROM attentes WHERE expire < ?", t),
       p("DELETE FROM notifs WHERE cree < ?", t - 60 * JOUR), p("DELETE FROM signalements WHERE etat = 'classe' AND cree < ?", t - 180 * JOUR), p("DELETE FROM journal WHERE cree < ?", t - 365 * JOUR)]);
   },
 };

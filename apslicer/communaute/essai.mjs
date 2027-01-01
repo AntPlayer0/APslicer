@@ -60,6 +60,37 @@ test("compte : entrer, mauvais mot de passe, code de secours, double vérificati
   refuse(await m.va("entrer", { pseudo: "Lea_3D", cle: h("neuf"), code: code(0) }), "code_double"); // un code ne sert qu'une fois
   ok(await m.va("entrer", { pseudo: "Lea_3D", cle: h("neuf"), code: code(1) }));
 });
+test("le pseudo du fondateur : une seule fois, tant que c'est fermé, et il devient patron", async () => {
+  const m = monde(), i = (pseudo) => m.va("inscrire", { pseudo, sel: "a".repeat(32), cle: h("c"), secours: h("s"), accord: true });
+  refuse(await i("AntPlayer"), "pseudo_pris"); m.env.db.exec("INSERT INTO config VALUES ('fondateur', 'antplayer')"); refuse(await i("Ant_Player0"), "pseudo_pris"); refuse(await i("Support"), "pseudo_pris");
+  const r = ok(await i("AntPlayer")), moi = ok(await m.va("moi", {}, r.jeton)); assert.equal(moi.moi.role, "admin"); assert.equal(moi.chef, null); refuse(await i("Ant.Player"), "pseudo_pris");
+  const n = monde(); n.env.db.exec("INSERT INTO config VALUES ('fondateur', 'antplayer'); UPDATE config SET valeur = 'ouverte' WHERE cle = 'etat'"); refuse(await n.va("inscrire", { pseudo: "AntPlayer", sel: "a".repeat(32), cle: h("c"), secours: h("s"), accord: true }), "pseudo_pris");
+});
+test("personne ne peut imiter le pseudo du fondateur", async () => {
+  const m = monde(); let n = 0;
+  const essai = (pseudo) => m.va("inscrire", { pseudo, sel: "a".repeat(32), cle: h("c"), secours: h("s"), accord: true }, null, { "cf-connecting-ip": "9.9." + n++ + ".1" });
+  for (const p of ["AntPlayer", "antplayer0", "ANT_PLAYER", "Ant.Player-46", "4ntPl4y3r", "AntPIayer", "Antplayеr", "АntРlауеr", "AnttPlayer", "AntPlayerr", "AntPlayr", "AntPlayers", "AntPleyer", "LeVraiAntPlayer", "AntPlayer_officiel", "xXAntPlayerXx", "Antlpayer", "Ant1Player", "PlayerAnt"]) refuse(await essai(p), "pseudo_pris");
+  for (const p of ["Antoine", "Player1", "Plantaire", "AtelierVoron", "MultiPlayer", "Ant", "Anthony3D", "TopPlayer", "Antho"]) ok(await essai(p));
+});
+test("Google, GitHub, Discord : aller-retour, pseudo à choisir, puis retour direct", async () => {
+  const m = monde(), vrai = globalThis.fetch, verif = "v".repeat(43), defi = createHash("sha256").update(verif).digest("base64url"); let rep = { access_token: "t" }, numero = 42, recu;
+  assert.deepEqual((await m.va("portes")).portes, []); refuse(await m.va("porte_ouvrir", { nom: "github", port: 13627, defi }), "choix"); refuse(await m.va("porte_ouvrir", { nom: "constructor", port: 13627, defi }), "choix");
+  Object.assign(m.env, { GITHUB_ID: "g1", GITHUB_SECRET: "gs", GOOGLE_ID: "idg", GOOGLE_SECRET: "secret", DISCORD_ID: "d1", DISCORD_SECRET: "ds" });
+  globalThis.fetch = async (u, o) => { if (o.method === "POST") recu = Object.fromEntries(o.body); return Response.json(/api\.github/.test(u) ? { id: numero } : /users\/@me/.test(u) ? { id: "77" } : rep); };
+  try {
+    assert.deepEqual((await m.va("portes")).portes, ["google", "github", "discord"]); refuse(await m.va("porte_ouvrir", { nom: "github", port: 80, defi }), "choix"); refuse(await m.va("porte_ouvrir", { nom: "github", port: 13627, defi: "court" }), "choix");
+    const aller = async (nom) => { const o = ok(await m.va("porte_ouvrir", { nom, port: 13627, defi })), u = new URL(o.url); assert.equal(u.searchParams.get("redirect_uri"), "http://127.0.0.1:13627/apslicer"); assert.equal(u.searchParams.get("state"), o.etat); assert.ok(!o.url.includes(o.ticket) && !/secret|gs|ds/.test(u.search)); return (d) => m.va("porte_entrer", { ticket: o.ticket, reponse: "c", verif, ...d }); };
+    let k = await aller("github"); refuse(await k({ verif: "" }), "porte_refusee"); assert.ok(ok(await k()).nouveau); assert.equal(recu.code_verifier, verif); assert.equal(recu.client_secret, "gs");
+    const o = ok(await m.va("porte_ouvrir", { nom: "github", port: 13627, defi })); refuse(await m.va("porte_finir", { ticket: o.ticket, pseudo: "Presse", accord: true }), "porte_refusee"); refuse(await m.va("porte_entrer", { ticket: "0".repeat(64), reponse: "c", verif }), "porte_refusee");
+    ok(await m.va("porte_entrer", { ticket: o.ticket, reponse: "c", verif })); const j = ok(await m.va("porte_finir", { ticket: o.ticket, pseudo: "Octo", accord: true })).jeton; assert.equal((await m.va("moi", {}, j)).moi.mdp, false); refuse(await m.va("porte_finir", { ticket: o.ticket, pseudo: "Octo2", accord: true }), "porte_refusee");
+    assert.ok(ok(await (await aller("github"))()).jeton); refuse(await m.va("entrer", { pseudo: "Octo", cle: h("x") }), "identifiants"); assert.ok(ok(await (await aller("discord"))()).nouveau);
+    numero = 43; assert.ok(ok(await (await aller("github"))()).nouveau); assert.ok(!JSON.stringify(m.env.db.prepare("SELECT * FROM identites").all()).includes('"42"'));
+    const jwt = (o) => ({ id_token: "x." + Buffer.from(JSON.stringify(o)).toString("base64url") + ".y" });
+    rep = jwt({ aud: "autre", sub: "9" }); refuse(await (await aller("google"))(), "porte_refusee"); rep = jwt({ aud: "idg", sub: "9" }); assert.ok(ok(await (await aller("google"))()).nouveau); rep = { error: "invalid_grant" }; refuse(await (await aller("google"))(), "porte_refusee");
+    m.env.db.exec("UPDATE comptes SET double_cle = 'AAAA' WHERE pseudo = 'Octo'"); numero = 42; rep = { access_token: "t" }; k = await aller("github"); assert.ok(ok(await k()).double); refuse(await k({ code: "000000" }), "code_double");
+    refuse(await m.va("supprimer_compte", { pseudo: "Autre" }, j), "identifiants"); ok(await m.va("supprimer_compte", { pseudo: "Octo" }, j));
+  } finally { globalThis.fetch = vrai; }
+});
 test("essais de mots de passe à la chaîne : bloqués", async () => {
   const m = monde(); await m.personne("Cible");
   let r; for (let i = 0; i < 11; i++) r = await m.va("entrer", { pseudo: "Cible", cle: h("f" + i) });

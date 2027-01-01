@@ -56,6 +56,8 @@ CREATE TABLE IF NOT EXISTS signalements (id TEXT PRIMARY KEY, auteur TEXT NOT NU
 CREATE INDEX IF NOT EXISTS i_signalements ON signalements (etat, cree);
 -- qui a fait quoi : avertir, suspendre, bannir, lever, droits, retirer, supprimer, groupe (auteur vide = le robot)
 CREATE TABLE IF NOT EXISTS journal (num INTEGER PRIMARY KEY, auteur TEXT NOT NULL, action TEXT NOT NULL, vise TEXT NOT NULL, detail TEXT NOT NULL DEFAULT '', cree INTEGER NOT NULL);
+-- connexion par un autre compte, en cours (dix minutes au plus)
+CREATE TABLE IF NOT EXISTS attentes (id TEXT PRIMARY KEY, fournisseur TEXT NOT NULL, retour TEXT NOT NULL, ident TEXT, expire INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS limites (cle TEXT PRIMARY KEY, n INTEGER NOT NULL, expire INTEGER NOT NULL);
 -- recherche : seulement ce qui est public
 CREATE VIRTUAL TABLE IF NOT EXISTS r_partages USING fts5 (titre, texte, tokenize = 'unicode61 remove_diacritics 2');
