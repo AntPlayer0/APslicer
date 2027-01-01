@@ -56,6 +56,53 @@ jobs:
           tar -xf build_tests.tar
           which xvfb-run || sudo apt-get install -y xvfb
           xvfb-run -a "$(find build/tests -name slic3rutils_tests -type f | head -1)" "[APslicer]" --durations yes
+  # L'onglet Communauté dans la vraie application, avec le serveur d'essai
+  communaute:
+    needs: [choix, linux]
+    if: ${{ !cancelled() && needs.choix.result == 'success' && needs.linux.result != 'failure' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: node --test apslicer/communaute/essai.mjs
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: OrcaSlicer_Linux_ubuntu_2404_V*
+          path: ${{ runner.temp }}/appimage
+          run-id: ${{ needs.choix.outputs.run || github.run_id }}
+          github-token: ${{ github.token }}
+      - name: Installer l'écran virtuel, les langues et les polices
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends xvfb openbox dbus gettext locales-all \
+            fonts-noto-cjk fonts-thai-tlwg fonts-noto-core \
+            libopengl0 libgl1 libegl1 libgl1-mesa-dri libwebkit2gtk-4.1-0
+          python3 -m pip install --break-system-packages -q polib
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Extraire, puis mettre les textes et pages du dépôt
+        run: |
+          cd "$RUNNER_TEMP"
+          f=$(find appimage -name '*.AppImage' | head -1)
+          chmod +x "$f"; "$f" --appimage-extract > /dev/null
+          R=$(dirname "$(find squashfs-root -type d -path '*resources/i18n' | head -1)")
+          cp -r "$GITHUB_WORKSPACE"/resources/web "$GITHUB_WORKSPACE"/resources/images "$R"/
+          for d in "$GITHUB_WORKSPACE"/localization/i18n/*/; do
+            l=$(basename "$d"); mkdir -p "$R/i18n/$l"
+            msgfmt -o "$R/i18n/$l/APslicer.mo" "$d/OrcaSlicer_$l.po"
+          done
+          echo "APP=$PWD/squashfs-root/AppRun" >> "$GITHUB_ENV"; echo "RES=$PWD/$R" >> "$GITHUB_ENV"
+      - name: Essai
+        run: dbus-run-session -- python3 apslicer/communaute/essai_appli.py "$APP" "$RES" "$RUNNER_TEMP/communaute"
+      - run: mkdir -p "$RUNNER_TEMP/rendu/communaute" && cp "$RUNNER_TEMP"/communaute/* "$RUNNER_TEMP/rendu/communaute/"
+        if: ${{ !cancelled() }}
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: langues-communaute
+          path: ${{ runner.temp }}/rendu
   captures:
     needs: [choix, linux]
     if: ${{ !cancelled() && needs.choix.result == 'success' && needs.linux.result != 'failure' }}
@@ -103,7 +150,7 @@ jobs:
           name: ${{ steps.lot.outputs.nom }}
           path: ${{ runner.temp }}/captures
   ranger:
-    needs: captures
+    needs: [captures, communaute]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
     steps:
