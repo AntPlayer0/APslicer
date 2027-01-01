@@ -1816,6 +1816,7 @@ void MainFrame::init_tabpanel() {
         m_tabpanel->AddPage("apslicer_models", models_page, _L("Models"), "tab_aps_modeles");
         auto* communaute = new LazyPage<CommunautePanel>(m_tabpanel, "apslicer_communaute", 62);
         m_lazy_pages.push_back(communaute);
+        apslicer_vers_communaute = [](int quoi) { return CommunautePanel::partager(quoi); };
         m_tabpanel->AddPage("apslicer_communaute", communaute, _L_CONTEXT("Community", "Main tab"), "tab_aps_communaute");
     }
 

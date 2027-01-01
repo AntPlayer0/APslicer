@@ -1,0 +1,706 @@
+// APslicer : serveur de la communauté (Cloudflare Workers + D1 + KV, offre gratuite : bloque au lieu de facturer).
+// Une seule porte : POST /v1/<action> avec un corps JSON. Fichiers : POST /v1/fichier?genre=… et GET /v1/fichier/<id>.
+// Le mot de passe ne quitte jamais l'ordinateur : la page en tire une clé (PBKDF2, 600 000 tours) et le serveur n'en garde que l'empreinte.
+import { plier, mots_de, mots_cherches, trigrammes, fautes, tolerance, colles, liens_de, filtrer, controler_reglages, type_image } from "./controles.js";
+
+const MIN = 60e3, HEURE = 60 * MIN, JOUR = 24 * HEURE;
+const PLACE = 900e6; // 1 Go gratuit : on s'arrête avant
+const TAILLES = { photo: 1.5e6, avatar: 4e5, banniere: 9e5, message: 9e5, video: 6e6 };
+const ENTETES = {
+  "access-control-allow-origin": "*", "access-control-allow-headers": "authorization, content-type, x-essai", "access-control-allow-methods": "GET, POST, OPTIONS",
+  "access-control-max-age": "86400", "x-content-type-options": "nosniff", "referrer-policy": "no-referrer", "content-security-policy": "default-src 'none'",
+};
+class Refus extends Error { constructor(code, statut = 400, detail) { super(code); this.statut = statut; this.detail = detail; } }
+const non = (code, statut, detail) => { throw new Refus(code, statut, detail); };
+const exiger = (bon, code, statut) => { if (!bon) non(code, statut); };
+
+const hexa = (o) => [...new Uint8Array(o)].map((x) => x.toString(16).padStart(2, "0")).join("");
+const hasard = (n = 16) => hexa(crypto.getRandomValues(new Uint8Array(n)));
+const empreinte = async (t) => hexa(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)));
+function pareil(a, b) { // comparaison sans fuite de temps
+  if (typeof a !== "string" || typeof b !== "string" || a.length !== b.length) return false;
+  let d = 0;
+  for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return d === 0;
+}
+const B32 = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+async function code_double(cle, pas) {
+  let bits = "";
+  for (const c of cle) bits += B32.indexOf(c).toString(2).padStart(5, "0");
+  const o = new Uint8Array(Math.floor(bits.length / 8)).map((_, i) => parseInt(bits.substr(i * 8, 8), 2));
+  const k = await crypto.subtle.importKey("raw", o, { name: "HMAC", hash: "SHA-1" }, false, ["sign"]);
+  const m = new DataView(new ArrayBuffer(8)); m.setUint32(4, pas);
+  const h = new Uint8Array(await crypto.subtle.sign("HMAC", k, m)), d = h[19] & 15;
+  return String((((h[d] & 127) << 24) | (h[d + 1] << 16) | (h[d + 2] << 8) | h[d + 3]) % 1e6).padStart(6, "0");
+}
+async function pas_valide(cle, code, dernier) { // rend le pas utilisé (un code ne sert qu'une fois), ou 0
+  const t = Math.floor(Date.now() / 30e3);
+  for (const p of [t, t - 1, t + 1]) if (p > dernier && pareil(await code_double(cle, p), String(code || "").replace(/\s/g, ""))) return p;
+  return 0;
+}
+
+const texte = (v, max, min = 0) => {
+  const t = typeof v === "string" ? v.normalize("NFC").replace(/[\u0000-\u0008\u000b-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g, "").trim() : "";
+  exiger(t.length >= min, "vide"); exiger(t.length <= max, "trop_long");
+  return t;
+};
+const ident = (v) => { exiger(typeof v === "string" && /^[0-9a-f]{32}$/.test(v), "introuvable", 404); return v; };
+const propre = (t) => { const m = filtrer(t); if (m) non("filtre", 400, m); return t; };
+const fil_de = (a, b) => "d:" + [a, b].sort().join(":");
+
+// Tout ce dont une action a besoin : base, compte connecté, demande
+class Ici {
+  constructor(env, req) { this.env = env; this.req = req; this.moi = null; }
+  p(sql, ...v) { return this.env.BASE.prepare(sql).bind(...v); }
+  un(sql, ...v) { return this.p(sql, ...v).first(); }
+  async tous(sql, ...v) { return (await this.p(sql, ...v).all()).results; }
+  fait(sql, ...v) { return this.p(sql, ...v).run(); }
+  lot(...l) { return this.env.BASE.batch(l.flat().filter(Boolean)); }
+  async limite(cle, max, duree) {
+    const t = Date.now();
+    const r = await this.un("INSERT INTO limites VALUES (?1, 1, ?2) ON CONFLICT (cle) DO UPDATE SET n = CASE WHEN expire < ?3 THEN 1 ELSE n + 1 END, " +
+      "expire = CASE WHEN expire < ?3 THEN ?2 ELSE expire END RETURNING n", cle, t + duree, t);
+    exiger(r.n <= max, "trop_de_demandes", 429);
+  }
+  // l'adresse Internet n'est jamais gardée : seulement une empreinte qui change chaque jour
+  async visiteur() { return (await empreinte((this.req.headers.get("cf-connecting-ip") || "") + "|" + new Date().toISOString().slice(0, 10) + "|" + (this.env.GRAIN || ""))).slice(0, 20); }
+  get chef() { return this.moi && (this.moi.role === "admin" || this.moi.role === "modo"); }
+  notif(compte, genre, cible) { return compte === this.moi.id ? null : this.p("INSERT INTO notifs (compte, genre, de, cible, cree) VALUES (?, ?, ?, ?, ?)", compte, genre, this.moi.id, cible || null, Date.now()); }
+  // ni bloqué par moi, ni moi par lui
+  sans_bloques(colonne) { return this.moi ? ` AND ${colonne} NOT IN (SELECT bloque FROM blocages WHERE compte = '${this.moi.id}') AND ${colonne} NOT IN (SELECT compte FROM blocages WHERE bloque = '${this.moi.id}')` : ""; }
+  async bloques(autre) { return !!(await this.un("SELECT 1 x FROM blocages WHERE (compte = ?1 AND bloque = ?2) OR (compte = ?2 AND bloque = ?1)", this.moi.id, autre)); }
+  async amis(autre) { const [a, b] = [this.moi.id, autre].sort(); return this.un("SELECT demandeur, accepte FROM amis WHERE a = ? AND b = ?", a, b); }
+  async prendre(id, genres, usage) { // rattache un fichier que je viens d'envoyer
+    if (!id) return null;
+    const r = await this.un("UPDATE medias SET usage = ? WHERE id = ? AND compte = ? AND usage = '' AND genre IN (SELECT value FROM json_each(?)) RETURNING id", usage, ident(id), this.moi.id, JSON.stringify(genres));
+    exiger(r, "fichier", 400);
+    return id;
+  }
+  jeter(...ids) { return ids.filter(Boolean).map((i) => this.p("UPDATE medias SET usage = 'jete' WHERE id = ?", i)); }
+}
+
+// ---------- recherche ----------
+async function indexer(x, table, num, titre, corps) {
+  const mots = [...new Set(mots_de(titre + " " + colles(titre)))].filter((m) => m.length > 3 && m.length < 30).slice(0, 20);
+  const neufs = mots.length ? (await x.tous("SELECT value m FROM json_each(?) WHERE value NOT IN (SELECT mot FROM mots)", JSON.stringify(mots))).map((r) => r.m) : [];
+  await x.lot(x.p(`DELETE FROM ${table} WHERE rowid = ?`, num), x.p(`INSERT INTO ${table} (rowid, titre, texte) VALUES (?, ?, ?)`, num, titre, corps + " " + colles(titre)),
+    neufs.length && x.p("INSERT OR IGNORE INTO mots SELECT value FROM json_each(?)", JSON.stringify(neufs)),
+    neufs.length && x.p("INSERT OR IGNORE INTO mots_tri SELECT json_extract(value, '$[0]'), json_extract(value, '$[1]') FROM json_each(?)", JSON.stringify(neufs.flatMap((m) => trigrammes(m).map((t) => [t, m])))));
+}
+async function corriger(x, mot) { // le mot tel quel s'il existe, sinon le plus proche, sinon tel quel (donc aucun résultat)
+  if (!tolerance(mot) || (await x.un("SELECT 1 x FROM mots WHERE mot >= ?1 AND mot < ?1 || char(1114111) LIMIT 1", mot))) return mot;
+  const l = await x.tous("SELECT mot, count(*) n FROM mots_tri WHERE tri IN (SELECT value FROM json_each(?)) GROUP BY mot ORDER BY n DESC LIMIT 12", JSON.stringify(trigrammes(mot)));
+  const bons = l.map((r) => ({ mot: r.mot, f: fautes(mot, r.mot) })).filter((r) => r.f <= tolerance(mot)).sort((a, b) => a.f - b.f);
+  return bons.length ? bons[0].mot : mot;
+}
+
+const PARTAGE = "p.id, p.genre, p.titre, p.texte, p.imprimante, p.filament, p.quoi, p.modifiee, p.modifs, p.photo, p.video, p.etat, p.verifie, p.aimes, p.confirmes, p.reponses, p.cree, " +
+  "c.id auteur, c.pseudo, c.photo avatar, c.role auteur_role";
+const fiche_partage = (r) => ({
+  id: r.id, genre: r.genre, titre: r.titre, texte: r.texte, imprimante: r.imprimante, filament: r.filament, quoi: r.quoi, modifiee: !!r.modifiee, modifs: r.modifs,
+  photo: r.photo, video: r.video, etat: r.etat, aimes: r.aimes, confirmes: r.confirmes, reponses: r.reponses, cree: r.cree,
+  badge: r.genre !== "reglage" ? null : r.confirmes >= 3 ? "confirme" : r.verifie ? "verifie" : "nouveau", verifie: !!r.verifie,
+  auteur: { id: r.auteur, pseudo: r.pseudo, photo: r.avatar, role: r.auteur_role },
+});
+async function avec_marques(x, liste) {
+  if (!x.moi || !liste.length) return liste;
+  const m = await x.tous("SELECT genre, cible FROM marques WHERE compte = ? AND cible IN (SELECT value FROM json_each(?))", x.moi.id, JSON.stringify(liste.map((p) => p.id)));
+  for (const p of liste) p.moi = m.filter((r) => r.cible === p.id).map((r) => r.genre);
+  return liste;
+}
+const PAGE = 20;
+const TRI = { recent: "p.cree DESC", aimes: "p.aimes DESC, p.cree DESC", verifie: "(p.confirmes >= 3) DESC, p.verifie DESC, p.aimes DESC, p.cree DESC" };
+async function partage_visible(x, id) {
+  const p = await x.un(`SELECT ${PARTAGE}, p.num, p.reglages, p.code, p.motif FROM partages p JOIN comptes c ON c.id = p.compte WHERE p.id = ?${x.sans_bloques("p.compte")}`, ident(id));
+  exiger(p && (p.etat === "visible" || (x.moi && (p.auteur === x.moi.id || x.chef))), "introuvable", 404);
+  return p;
+}
+async function publier(x, num) {
+  const p = await x.un("SELECT num, titre, texte, imprimante, filament, modifs FROM partages WHERE num = ? AND etat = 'visible'", num);
+  if (p) await indexer(x, "r_partages", p.num, `${p.titre} ${p.imprimante}`, `${p.filament} ${p.modifs} ${p.texte}`);
+}
+
+async function ouvrir_session(x, compte) {
+  const jeton = hasard(32), t = Date.now();
+  await x.fait("INSERT INTO sessions VALUES (?, ?, ?, ?)", await empreinte(jeton), compte, t, t + 90 * JOUR);
+  return jeton;
+}
+const cle_ok = (v) => { exiger(typeof v === "string" && /^[0-9a-f]{64}$/.test(v), "mot_de_passe"); return v; };
+const sel_ok = (v) => { exiger(typeof v === "string" && /^[0-9a-f]{32}$/.test(v), "mot_de_passe"); return v; };
+const pseudo_ok = (v) => {
+  const p = texte(v, 24, 3);
+  exiger(/^[\p{L}\p{N}][\p{L}\p{N}_.-]+$/u.test(p), "pseudo"); propre(p);
+  exiger(!/^(admin|administrateur|moderateur|apslicer|support|antplayer)\d*$/.test(plier(p).replace(/[_.-]/g, "")), "pseudo_pris");
+  return p;
+};
+const moi_public = (c) => ({ id: c.id, pseudo: c.pseudo, role: c.role, bio: c.bio, photo: c.photo, banniere: c.banniere, couleur: c.couleur, invitations: c.invitations, double: !!c.double_cle, cree: c.cree });
+
+async function role_dans(x, groupe) { const r = await x.un("SELECT role FROM membres WHERE groupe = ? AND compte = ?", groupe, x.moi.id); return r ? r.role : null; }
+const DEDANS = ["admin", "modo", "membre"];
+async function droit_fil(x, fil) { // rend { autre } ou { groupe, role }
+  const d = /^d:([0-9a-f]{32}):([0-9a-f]{32})$/.exec(fil || ""), g = /^g:([0-9a-f]{32})$/.exec(fil || "");
+  if (d && (d[1] === x.moi.id || d[2] === x.moi.id)) return { autre: d[1] === x.moi.id ? d[2] : d[1] };
+  if (g) { const role = await role_dans(x, g[1]); if (DEDANS.includes(role)) return { groupe: g[1], role }; }
+  non("introuvable", 404);
+}
+
+// ---------- actions ---------- (libre : sans compte)
+const A = {
+  // --- compte ---
+  async "libre:sel"(x, d) {
+    const p = texte(d.pseudo, 24, 1), c = await x.un("SELECT sel FROM comptes WHERE pseudo = ?", p);
+    return { sel: (c && c.sel) || (await empreinte("sel|" + plier(p) + "|" + (x.env.GRAIN || ""))).slice(0, 32) }; // on ne dit pas si le pseudo existe
+  },
+  async "libre:inscrire"(x, d) {
+    const pseudo = pseudo_ok(d.pseudo), cle = cle_ok(d.cle), sel = sel_ok(d.sel), secours = cle_ok(d.secours);
+    exiger(d.accord === true, "accord");
+    exiger(!(await x.un("SELECT 1 x FROM comptes WHERE pseudo = ?", pseudo)), "pseudo_pris");
+    await x.limite("inscrire:" + (await x.visiteur()), 5, JOUR);
+    const id = hasard(), r = await x.un("INSERT INTO comptes (id, pseudo, sel, verif, secours, cree) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT DO NOTHING RETURNING num", id, pseudo, sel, await empreinte(sel + cle), await empreinte(secours), Date.now());
+    exiger(r, "pseudo_pris");
+    await indexer(x, "r_comptes", r.num, pseudo, "");
+    return { jeton: await ouvrir_session(x, id) };
+  },
+  async "libre:entrer"(x, d) {
+    const pseudo = texte(d.pseudo, 24, 1), cle = cle_ok(d.cle);
+    await x.limite("entrer:" + plier(pseudo) + ":" + (await x.visiteur()), 10, 15 * MIN);
+    await x.limite("entrer:" + plier(pseudo), 60, HEURE);
+    const c = await x.un("SELECT id, sel, verif, double_cle, double_pas, banni FROM comptes WHERE pseudo = ?", pseudo);
+    exiger(c && c.verif && pareil(c.verif, await empreinte(c.sel + cle)), "identifiants", 401);
+    if (c.double_cle) {
+      if (!d.code) return { double: true };
+      const pas = await pas_valide(c.double_cle, d.code, c.double_pas);
+      exiger(pas, "code_double", 401);
+      await x.fait("UPDATE comptes SET double_pas = ? WHERE id = ?", pas, c.id);
+    }
+    exiger(c.banni < Date.now(), "banni", 403);
+    return { jeton: await ouvrir_session(x, c.id) };
+  },
+  async "libre:secours"(x, d) { // mot de passe oublié : le code de secours en choisit un nouveau, et un nouveau code le remplace
+    const pseudo = texte(d.pseudo, 24, 1), sel = sel_ok(d.sel), cle = cle_ok(d.cle), neuf = cle_ok(d.nouveau_secours);
+    await x.limite("secours:" + plier(pseudo), 10, HEURE);
+    const c = await x.un("SELECT id, secours, banni FROM comptes WHERE pseudo = ?", pseudo);
+    exiger(c && c.secours && pareil(c.secours, await empreinte(cle_ok(d.secours))), "code_secours", 401);
+    exiger(c.banni < Date.now(), "banni", 403);
+    await x.lot(x.p("UPDATE comptes SET sel = ?, verif = ?, secours = ?, double_cle = NULL WHERE id = ?", sel, await empreinte(sel + cle), await empreinte(neuf), c.id), x.p("DELETE FROM sessions WHERE compte = ?", c.id));
+    return { jeton: await ouvrir_session(x, c.id) };
+  },
+  async sortir(x) { await x.fait("DELETE FROM sessions WHERE jeton = ?", x.jeton); return {}; },
+  async sortir_partout(x) { await x.fait("DELETE FROM sessions WHERE compte = ? AND jeton <> ?", x.moi.id, x.jeton); return {}; },
+  async moi(x) {
+    const t = Date.now(), id = x.moi.id;
+    const r = await x.un(`SELECT (SELECT count(*) FROM notifs WHERE compte = ?1 AND lu = 0) notifs, (SELECT count(*) FROM amis WHERE (a = ?1 OR b = ?1) AND accepte = 0 AND demandeur <> ?1) demandes,
+      (SELECT count(*) FROM membres WHERE compte = ?1 AND role = 'invite') invitations`, id);
+    const chef = x.chef ? await x.un("SELECT (SELECT count(*) FROM partages WHERE etat = 'attente') attente, (SELECT count(*) FROM signalements WHERE etat = 'ouvert') signalements, (SELECT coalesce(sum(taille), 0) FROM medias) place") : null;
+    return { moi: moi_public(x.moi), ...r, chef: chef && { ...chef, place_max: PLACE }, heure: t };
+  },
+  async modifier_moi(x, d) {
+    const c = x.moi, v = {};
+    if (d.pseudo !== undefined && d.pseudo !== c.pseudo) {
+      v.pseudo = pseudo_ok(d.pseudo);
+      const pris = await x.un("SELECT id FROM comptes WHERE pseudo = ?", v.pseudo);
+      exiger(!pris || pris.id === c.id, "pseudo_pris");
+      await x.limite("pseudo:" + c.id, 3, 30 * JOUR);
+    }
+    if (d.bio !== undefined) v.bio = propre(texte(d.bio, 400));
+    if (d.couleur !== undefined) { exiger(d.couleur === null || /^#[0-9a-f]{6}$/i.test(d.couleur), "couleur"); v.couleur = d.couleur; }
+    if (d.invitations !== undefined) { exiger(["tous", "amis", "personne"].includes(d.invitations), "choix"); v.invitations = d.invitations; }
+    const jeter = [];
+    for (const k of ["photo", "banniere"]) if (d[k] !== undefined && d[k] !== c[k]) { v[k] = d[k] ? await x.prendre(d[k], [k === "photo" ? "avatar" : "banniere"], "profil") : null; jeter.push(c[k]); }
+    const cles = Object.keys(v);
+    if (cles.length) await x.lot(x.p(`UPDATE comptes SET ${cles.map((k) => k + " = ?").join(", ")} WHERE id = ?`, ...cles.map((k) => v[k]), c.id), x.jeter(...jeter));
+    if (v.pseudo || v.bio !== undefined) await indexer(x, "r_comptes", c.num, v.pseudo || c.pseudo, v.bio ?? c.bio);
+    return { moi: moi_public({ ...c, ...v }) };
+  },
+  async mot_de_passe(x, d) {
+    await x.limite("mdp:" + x.moi.id, 10, HEURE);
+    exiger(pareil(x.moi.verif, await empreinte(x.moi.sel + cle_ok(d.ancienne))), "identifiants", 401);
+    const sel = sel_ok(d.sel);
+    await x.lot(x.p("UPDATE comptes SET sel = ?, verif = ? WHERE id = ?", sel, await empreinte(sel + cle_ok(d.cle)), x.moi.id), x.p("DELETE FROM sessions WHERE compte = ? AND jeton <> ?", x.moi.id, x.jeton));
+    return {};
+  },
+  async double_preparer(x) { // rien n'est activé tant que le premier code n'est pas bon
+    exiger(!x.moi.double_cle, "choix");
+    return { cle: [...crypto.getRandomValues(new Uint8Array(32))].map((o) => B32[o & 31]).join("") };
+  },
+  async double_activer(x, d) {
+    exiger(!x.moi.double_cle && typeof d.cle === "string" && /^[A-Z2-7]{32}$/.test(d.cle), "choix");
+    await x.limite("double:" + x.moi.id, 10, 15 * MIN);
+    const pas = await pas_valide(d.cle, d.code, 0);
+    exiger(pas, "code_double", 401);
+    await x.fait("UPDATE comptes SET double_cle = ?, double_pas = ? WHERE id = ?", d.cle, pas, x.moi.id);
+    return {};
+  },
+  async double_retirer(x, d) {
+    await x.limite("double:" + x.moi.id, 10, 15 * MIN);
+    exiger(x.moi.double_cle && (await pas_valide(x.moi.double_cle, d.code, x.moi.double_pas)), "code_double", 401);
+    exiger(!x.chef, "double_obligatoire");
+    await x.fait("UPDATE comptes SET double_cle = NULL WHERE id = ?", x.moi.id);
+    return {};
+  },
+  async mes_donnees(x) { // export de ses données
+    const i = x.moi.id, l = (s) => x.tous(s, i);
+    return {
+      compte: moi_public(x.moi), partages: (await l("SELECT id, genre, titre, texte, imprimante, filament, reglages, etat, cree FROM partages WHERE compte = ?")).map((p) => ({ ...p, reglages: p.reglages && JSON.parse(p.reglages) })),
+      reponses: await l("SELECT partage, texte, cree FROM reponses WHERE compte = ?"), messages: await l("SELECT fil, texte, cree FROM messages WHERE compte = ? AND efface = 0"),
+      marques: await l("SELECT genre, cible, cree FROM marques WHERE compte = ?"), suivis: await l("SELECT suivi, cree FROM suivis WHERE compte = ?"), collections: await l("SELECT nom, publique, cree FROM collections WHERE compte = ?"),
+    };
+  },
+  async supprimer_compte(x, d) {
+    exiger(pareil(x.moi.verif, await empreinte(x.moi.sel + cle_ok(d.cle))), "identifiants", 401);
+    await effacer_compte(x, x.moi);
+    return {};
+  },
+
+  // --- partages ---
+  async code_preuve(x) { // à écrire sur un papier, à côté de la pièce
+    const t = Date.now(), c = await x.un("SELECT code, expire FROM preuves WHERE compte = ?", x.moi.id);
+    if (c && c.expire > t + HEURE) return c;
+    const lettres = "ABCDEFGHJKLMNPRSTUVWXYZ2345679", code = [...crypto.getRandomValues(new Uint8Array(5))].map((o) => lettres[o % lettres.length]).join("");
+    await x.fait("INSERT OR REPLACE INTO preuves VALUES (?, ?, ?)", x.moi.id, code, t + 3 * JOUR);
+    return { code, expire: t + 3 * JOUR };
+  },
+  async partager(x, d) {
+    const reglage = d.genre === "reglage", t = Date.now(), id = hasard();
+    exiger(reglage || d.genre === "question", "choix");
+    const v = { titre: propre(texte(d.titre, 120, 4)), texte: propre(texte(d.texte, 4000)), imprimante: propre(texte(d.imprimante, 120, reglage ? 2 : 0)), filament: propre(texte(d.filament, 120)), modifs: propre(texte(d.modifs, 300)) };
+    let lots = null, code = "";
+    if (reglage) {
+      exiger(d.photo && d.video, "preuves");
+      const c = controler_reglages(d.reglages);
+      if (c.erreur) non(c.erreur, 400, c.detail);
+      lots = JSON.stringify(c.lots); exiger(lots.length < 400e3, "trop_long");
+      const p = await x.un("SELECT code FROM preuves WHERE compte = ? AND expire > ?", x.moi.id, t);
+      exiger(p, "code_perime"); code = p.code;
+      exiger(!d.modifiee || v.modifs, "modifs");
+    }
+    await x.limite("partager:" + x.moi.id, x.chef ? 100 : 10, JOUR);
+    const photo = await x.prendre(d.photo, ["photo"], "partage:" + id), video = reglage ? await x.prendre(d.video, ["video"], "partage:" + id) : null;
+    // un réglage attend la vérification d'une personne ; une question est visible tout de suite
+    const etat = reglage && !x.chef && (await x.un("SELECT valeur FROM config WHERE cle = 'validation'"))?.valeur !== "non" ? "attente" : "visible";
+    const r = await x.un("INSERT INTO partages (id, compte, genre, titre, texte, imprimante, filament, quoi, modifiee, modifs, reglages, photo, video, code, etat, cree) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING num",
+      id, x.moi.id, d.genre, v.titre, v.texte, v.imprimante, v.filament, lots ? Object.keys(JSON.parse(lots)).join(",") : "", d.modifiee ? 1 : 0, v.modifs, lots, photo, video, code, etat, t);
+    if (reglage) await x.fait("DELETE FROM preuves WHERE compte = ?", x.moi.id);
+    if (etat === "visible") { await publier(x, r.num); await annoncer(x, id); }
+    return { id, etat };
+  },
+  async "libre:chercher"(x, d) {
+    const quoi = d.quoi || "reglage", q = texte(d.q, 100), page = Math.min(50, Math.max(0, d.page | 0)), tri = TRI[d.tri] ? d.tri : "recent";
+    const table = { reglage: "r_partages", question: "r_partages", profil: "r_comptes", groupe: "r_groupes" }[quoi];
+    exiger(table, "choix");
+    let filtre = "", compris = null;
+    if (q) {
+      const m = mots_cherches(q);
+      if (!m.length) return { resultats: [], suite: false };
+      const bons = [];
+      for (const mot of m) bons.push(await corriger(x, mot));
+      if (bons.join(" ") !== m.join(" ")) compris = bons.join(" ");
+      filtre = bons.map((b) => `"${b}"*`).join(" ");
+    }
+    const sous = filtre ? ` AND num IN (SELECT rowid FROM ${table} WHERE ${table} MATCH ?1)` : " AND ?1 = ''", lim = ` LIMIT ${PAGE + 1} OFFSET ${page * PAGE}`;
+    let l;
+    if (table === "r_partages") {
+      l = (await x.tous(`SELECT ${PARTAGE} FROM partages p JOIN comptes c ON c.id = p.compte WHERE p.etat = 'visible' AND p.genre = ?2${sous.replace(" num", " p.num")}${x.sans_bloques("p.compte")}` +
+        `${d.suivis && x.moi ? ` AND p.compte IN (SELECT suivi FROM suivis WHERE compte = '${x.moi.id}')` : ""} ORDER BY ${TRI[tri]}${lim}`, filtre, quoi)).map(fiche_partage);
+    } else if (quoi === "profil")
+      l = await x.tous(`SELECT id, pseudo, photo, bio, role, (SELECT count(*) FROM suivis WHERE suivi = comptes.id) abonnes FROM comptes WHERE banni < ${Date.now()}${sous}${x.sans_bloques("id")} ORDER BY abonnes DESC, pseudo${lim}`, filtre);
+    else l = await x.tous(`SELECT id, nom, texte, photo, (SELECT count(*) FROM membres WHERE groupe = groupes.id AND role IN ('admin', 'modo', 'membre')) membres FROM groupes WHERE public = 1${sous} ORDER BY membres DESC${lim}`, filtre);
+    const suite = l.length > PAGE;
+    l = l.slice(0, PAGE);
+    return { resultats: table === "r_partages" ? await avec_marques(x, l) : l, suite, compris };
+  },
+  async "libre:partage"(x, d) {
+    const p = await partage_visible(x, d.id);
+    const rep = await x.tous(`SELECT r.id, r.texte, r.aimes, r.cree, c.id auteur, c.pseudo, c.photo, c.role FROM reponses r JOIN comptes c ON c.id = r.compte WHERE r.partage = ? AND r.etat = 'visible'${x.sans_bloques("r.compte")} ORDER BY r.cree LIMIT 200`, p.id);
+    const f = (await avec_marques(x, [fiche_partage(p)]))[0];
+    if (x.moi && (x.chef || p.auteur === x.moi.id)) { f.motif = p.motif; if (x.chef) f.code = p.code; }
+    f.reglages = p.reglages ? JSON.parse(p.reglages) : null;
+    const reponses = rep.map((r) => ({ id: r.id, texte: r.texte, aimes: r.aimes, cree: r.cree, auteur: { id: r.auteur, pseudo: r.pseudo, photo: r.photo, role: r.role } }));
+    return { partage: f, reponses: await avec_marques(x, reponses) };
+  },
+  async supprimer_partage(x, d) {
+    const p = await x.un("SELECT num, id, compte, photo, video FROM partages WHERE id = ?", ident(d.id));
+    exiger(p && (p.compte === x.moi.id || x.chef), "introuvable", 404);
+    await x.lot(x.p("DELETE FROM partages WHERE id = ?", p.id), x.p("DELETE FROM r_partages WHERE rowid = ?", p.num), x.p("DELETE FROM marques WHERE cible = ?1 OR cible IN (SELECT id FROM reponses WHERE partage = ?1)", p.id),
+      x.p("DELETE FROM reponses WHERE partage = ?", p.id), x.p("DELETE FROM rangements WHERE partage = ?", p.id), x.jeter(p.photo, p.video));
+    return {};
+  },
+  async repondre(x, d) {
+    const p = await partage_visible(x, d.id), t = propre(texte(d.texte, 2000, 1)), id = hasard();
+    exiger(p.etat === "visible", "introuvable", 404);
+    await x.limite("repondre:" + x.moi.id, 60, HEURE);
+    await x.lot(x.p("INSERT INTO reponses (id, partage, compte, texte, cree) VALUES (?, ?, ?, ?, ?)", id, p.id, x.moi.id, t, Date.now()), x.p("UPDATE partages SET reponses = reponses + 1 WHERE id = ?", p.id), x.notif(p.auteur, "reponse", p.id));
+    return { id };
+  },
+  async supprimer_reponse(x, d) {
+    const r = await x.un("SELECT id, partage, compte FROM reponses WHERE id = ?", ident(d.id));
+    exiger(r && (r.compte === x.moi.id || x.chef), "introuvable", 404);
+    await x.lot(x.p("DELETE FROM reponses WHERE id = ?", r.id), x.p("DELETE FROM marques WHERE cible = ?", r.id), x.p("UPDATE partages SET reponses = max(0, reponses - 1) WHERE id = ?", r.partage));
+    return {};
+  },
+  async marquer(x, d) { // aime, confirme (« ça marche chez moi »), favori, aime_reponse, favori_profil
+    const g = d.genre, c = ident(d.id);
+    exiger(["aime", "confirme", "favori", "aime_reponse", "favori_profil"].includes(g), "choix");
+    await x.limite("marquer:" + x.moi.id, 300, HEURE);
+    let auteur, table = null;
+    if (g === "favori_profil") auteur = (await x.un("SELECT id FROM comptes WHERE id = ?", c))?.id;
+    else if (g === "aime_reponse") { table = "reponses"; auteur = (await x.un("SELECT compte FROM reponses WHERE id = ? AND etat = 'visible'", c))?.compte; }
+    else { const p = await partage_visible(x, c); auteur = p.auteur; table = g === "favori" ? null : "partages"; if (g === "confirme") exiger(p.genre === "reglage" && auteur !== x.moi.id, "choix"); }
+    exiger(auteur, "introuvable", 404);
+    const r = d.oui === false ? await x.fait("DELETE FROM marques WHERE compte = ? AND genre = ? AND cible = ?", x.moi.id, g, c)
+      : await x.fait("INSERT OR IGNORE INTO marques VALUES (?, ?, ?, ?)", x.moi.id, g, c, Date.now());
+    if (r.meta.changes) await x.lot(table && x.p(`UPDATE ${table} SET ${g === "confirme" ? "confirmes" : "aimes"} = (SELECT count(*) FROM marques WHERE cible = ?1 AND genre = ?2) WHERE id = ?1`, c, g), d.oui !== false && table && x.notif(auteur, g, c), x.p("SELECT 1"));
+    return {};
+  },
+  async favoris(x) {
+    const p = await x.tous(`SELECT ${PARTAGE} FROM marques m JOIN partages p ON p.id = m.cible JOIN comptes c ON c.id = p.compte WHERE m.compte = ? AND m.genre = 'favori' AND p.etat = 'visible'${x.sans_bloques("p.compte")} ORDER BY m.cree DESC LIMIT 200`, x.moi.id);
+    const profils = await x.tous("SELECT c.id, c.pseudo, c.photo, c.bio, c.role FROM marques m JOIN comptes c ON c.id = m.cible WHERE m.compte = ? AND m.genre = 'favori_profil' ORDER BY m.cree DESC LIMIT 200", x.moi.id);
+    return { partages: await avec_marques(x, p.map(fiche_partage)), profils };
+  },
+
+  // --- collections ---
+  async collections(x, d) {
+    const r = await x.tous("SELECT id, nom, publique, (SELECT count(*) FROM rangements WHERE collection = collections.id) n, EXISTS (SELECT 1 FROM rangements WHERE collection = collections.id AND partage = ?) dedans FROM collections WHERE compte = ? ORDER BY cree", d.partage || "", x.moi.id);
+    return { collections: r };
+  },
+  async collection_creer(x, d) {
+    const nom = propre(texte(d.nom, 60, 1)), id = hasard();
+    exiger((await x.un("SELECT count(*) n FROM collections WHERE compte = ?", x.moi.id)).n < 50, "trop_de_demandes", 429);
+    await x.fait("INSERT INTO collections VALUES (?, ?, ?, ?, ?)", id, x.moi.id, nom, d.publique ? 1 : 0, Date.now());
+    return { id };
+  },
+  async collection_modifier(x, d) {
+    const c = await x.un("SELECT id, nom, publique FROM collections WHERE id = ? AND compte = ?", ident(d.id), x.moi.id);
+    exiger(c, "introuvable", 404);
+    if (d.supprimer) await x.lot(x.p("DELETE FROM collections WHERE id = ?", c.id), x.p("DELETE FROM rangements WHERE collection = ?", c.id));
+    else if (d.partage) {
+      const p = await partage_visible(x, d.partage);
+      if (d.oui === false) await x.fait("DELETE FROM rangements WHERE collection = ? AND partage = ?", c.id, p.id);
+      else await x.fait("INSERT OR IGNORE INTO rangements VALUES (?, ?, ?)", c.id, p.id, Date.now());
+    } else await x.fait("UPDATE collections SET nom = ?, publique = ? WHERE id = ?", d.nom === undefined ? c.nom : propre(texte(d.nom, 60, 1)), d.publique === undefined ? c.publique : d.publique ? 1 : 0, c.id);
+    return {};
+  },
+  async "libre:collection"(x, d) {
+    const c = await x.un(`SELECT l.id, l.nom, l.publique, l.compte, c.pseudo FROM collections l JOIN comptes c ON c.id = l.compte WHERE l.id = ?${x.sans_bloques("l.compte")}`, ident(d.id));
+    exiger(c && (c.publique || (x.moi && c.compte === x.moi.id)), "introuvable", 404);
+    const p = await x.tous(`SELECT ${PARTAGE} FROM rangements r JOIN partages p ON p.id = r.partage JOIN comptes c ON c.id = p.compte WHERE r.collection = ? AND p.etat = 'visible'${x.sans_bloques("p.compte")} ORDER BY r.cree DESC LIMIT 200`, c.id);
+    return { collection: c, partages: await avec_marques(x, p.map(fiche_partage)) };
+  },
+
+  // --- personnes ---
+  async "libre:profil"(x, d) {
+    const c = await x.un(`SELECT id, pseudo, role, bio, photo, banniere, couleur, cree, (SELECT count(*) FROM suivis WHERE suivi = comptes.id) abonnes, (SELECT count(*) FROM suivis WHERE compte = comptes.id) suivis FROM comptes WHERE id = ?`, ident(d.id));
+    exiger(c, "introuvable", 404);
+    const lien = {};
+    if (x.moi && x.moi.id !== c.id) {
+      exiger(!(await x.un("SELECT 1 x FROM blocages WHERE compte = ? AND bloque = ?", c.id, x.moi.id)), "introuvable", 404);
+      const r = await x.un("SELECT EXISTS (SELECT 1 FROM suivis WHERE compte = ?1 AND suivi = ?2) suivi, EXISTS (SELECT 1 FROM blocages WHERE compte = ?1 AND bloque = ?2) bloque, EXISTS (SELECT 1 FROM marques WHERE compte = ?1 AND genre = 'favori_profil' AND cible = ?2) favori", x.moi.id, c.id), a = await x.amis(c.id);
+      Object.assign(lien, { suivi: !!r.suivi, bloque: !!r.bloque, favori: !!r.favori, ami: !a ? "non" : a.accepte ? "oui" : a.demandeur === x.moi.id ? "envoyee" : "recue" });
+    }
+    const mien = x.moi && x.moi.id === c.id;
+    const p = await x.tous(`SELECT ${PARTAGE} FROM partages p JOIN comptes c ON c.id = p.compte WHERE p.compte = ? ${mien ? "" : "AND p.etat = 'visible'"} ORDER BY p.cree DESC LIMIT 100`, c.id);
+    const collections = await x.tous(`SELECT id, nom, publique, (SELECT count(*) FROM rangements WHERE collection = collections.id) n FROM collections WHERE compte = ? ${mien ? "" : "AND publique = 1"} ORDER BY cree`, c.id);
+    return { profil: c, lien, partages: await avec_marques(x, p.map(fiche_partage)), collections };
+  },
+  async suivre(x, d) {
+    const a = ident(d.id);
+    exiger(a !== x.moi.id && (await x.un("SELECT 1 x FROM comptes WHERE id = ?", a)) && !(await x.bloques(a)), "introuvable", 404);
+    await x.limite("suivre:" + x.moi.id, 100, HEURE);
+    if (d.oui === false) await x.fait("DELETE FROM suivis WHERE compte = ? AND suivi = ?", x.moi.id, a);
+    else if ((await x.fait("INSERT OR IGNORE INTO suivis VALUES (?, ?, ?)", x.moi.id, a, Date.now())).meta.changes) await x.lot(x.notif(a, "suivi", x.moi.id));
+    return {};
+  },
+  async bloquer(x, d) {
+    const b = ident(d.id), [p, q] = [x.moi.id, b].sort();
+    exiger(b !== x.moi.id, "choix");
+    if (d.oui === false) await x.fait("DELETE FROM blocages WHERE compte = ? AND bloque = ?", x.moi.id, b);
+    else await x.lot(x.p("INSERT OR IGNORE INTO blocages VALUES (?, ?)", x.moi.id, b), x.p("DELETE FROM amis WHERE a = ? AND b = ?", p, q), x.p("DELETE FROM suivis WHERE (compte = ?1 AND suivi = ?2) OR (compte = ?2 AND suivi = ?1)", x.moi.id, b));
+    return {};
+  },
+  async bloques(x) { return { profils: await x.tous("SELECT c.id, c.pseudo, c.photo FROM blocages b JOIN comptes c ON c.id = b.bloque WHERE b.compte = ?", x.moi.id) }; },
+  async ami(x, d) { // oui : demander ou accepter ; non : refuser, annuler ou retirer
+    const b = ident(d.id), [p, q] = [x.moi.id, b].sort(), a = await x.amis(b);
+    exiger(b !== x.moi.id && (await x.un("SELECT 1 x FROM comptes WHERE id = ?", b)) && !(await x.bloques(b)), "introuvable", 404);
+    if (d.oui === false) await x.fait("DELETE FROM amis WHERE a = ? AND b = ?", p, q);
+    else if (!a) {
+      await x.limite("ami:" + x.moi.id, 30, JOUR);
+      await x.lot(x.p("INSERT OR IGNORE INTO amis VALUES (?, ?, ?, 0, ?)", p, q, x.moi.id, Date.now()), x.notif(b, "demande_ami", x.moi.id));
+    } else if (!a.accepte && a.demandeur !== x.moi.id) await x.lot(x.p("UPDATE amis SET accepte = 1 WHERE a = ? AND b = ?", p, q), x.notif(b, "ami", x.moi.id));
+    return {};
+  },
+  async amis(x) {
+    const l = await x.tous("SELECT c.id, c.pseudo, c.photo, a.accepte, a.demandeur FROM amis a JOIN comptes c ON c.id = CASE WHEN a.a = ?1 THEN a.b ELSE a.a END WHERE a.a = ?1 OR a.b = ?1 ORDER BY c.pseudo", x.moi.id);
+    const g = await x.tous("SELECT g.id, g.nom, g.photo FROM membres m JOIN groupes g ON g.id = m.groupe WHERE m.compte = ? AND m.role = 'invite'", x.moi.id);
+    return { amis: l.filter((a) => a.accepte), recues: l.filter((a) => !a.accepte && a.demandeur !== x.moi.id), envoyees: l.filter((a) => !a.accepte && a.demandeur === x.moi.id), invitations: g };
+  },
+  async notifs(x) {
+    const l = await x.tous("SELECT n.num, n.genre, n.cible, n.cree, n.lu, c.id de, c.pseudo, c.photo FROM notifs n LEFT JOIN comptes c ON c.id = n.de WHERE n.compte = ? ORDER BY n.num DESC LIMIT 60", x.moi.id);
+    await x.fait("UPDATE notifs SET lu = 1 WHERE compte = ? AND lu = 0", x.moi.id);
+    return { notifs: l };
+  },
+
+  // --- messages ---
+  async fils(x) {
+    const l = await x.tous(`WITH f AS (SELECT 'g:' || groupe fil FROM membres WHERE compte = ?1 AND role IN ('admin', 'modo', 'membre') UNION SELECT 'd:' || a || ':' || b FROM amis WHERE (a = ?1 OR b = ?1) AND accepte = 1)
+      SELECT f.fil, m.num, CASE WHEN m.efface THEN '' ELSE m.texte END texte, m.efface, m.photo photo_message, m.cree, m.compte, coalesce(l.num, 0) lu, c.id autre, coalesce(g.nom, c.pseudo) nom, coalesce(g.photo, c.photo) photo, a.pseudo auteur
+      FROM f LEFT JOIN messages m ON m.num = (SELECT max(num) FROM messages WHERE fil = f.fil) LEFT JOIN lus l ON l.compte = ?1 AND l.fil = f.fil LEFT JOIN groupes g ON f.fil = 'g:' || g.id
+      LEFT JOIN comptes c ON f.fil LIKE 'd:%' AND c.id = replace(replace(substr(f.fil, 3), ?1, ''), ':', '') LEFT JOIN comptes a ON a.id = m.compte ORDER BY coalesce(m.cree, 0) DESC LIMIT 200`, x.moi.id);
+    return { fils: l.map((f) => ({ ...f, nouveau: !!f.num && f.num > f.lu && f.compte !== x.moi.id })) };
+  },
+  async messages(x, d) { // apres : les nouveaux ; avant : les plus anciens
+    const f = await droit_fil(x, d.fil), apres = Number(d.apres) || 0, avant = Number(d.avant) || 0, depuis = Number(d.depuis) || 0;
+    const champs = `SELECT m.num, CASE WHEN m.efface THEN '' ELSE m.texte END texte, CASE WHEN m.efface THEN NULL ELSE m.photo END photo, m.modifie, m.efface, m.cree, c.id auteur, c.pseudo, c.photo avatar FROM messages m LEFT JOIN comptes c ON c.id = m.compte WHERE m.fil = ?1${f.groupe ? x.sans_bloques("m.compte") : ""}`;
+    const l = apres ? await x.tous(champs + " AND (m.num > ?2 OR m.modifie > ?3) ORDER BY m.num LIMIT 100", d.fil, apres, depuis || Date.now())
+      : (await x.tous(champs + " AND (?2 = 0 OR m.num < ?2) ORDER BY m.num DESC LIMIT 50", d.fil, avant)).reverse();
+    const dernier = l.length ? l[l.length - 1].num : 0;
+    if (!avant && dernier > apres) await x.fait("INSERT INTO lus VALUES (?, ?, ?) ON CONFLICT (compte, fil) DO UPDATE SET num = max(num, excluded.num)", x.moi.id, d.fil, dernier);
+    return { messages: l, heure: Date.now(), role: f.role };
+  },
+  async ecrire(x, d) {
+    const f = await droit_fil(x, d.fil), t = propre(texte(d.texte, 2000, d.photo ? 0 : 1));
+    if (f.autre) { const a = await x.amis(f.autre); exiger(a && a.accepte, "pas_ami", 403); }
+    else if (f.role === "membre") exiger((await x.un("SELECT ecrire FROM groupes WHERE id = ?", f.groupe)).ecrire === "tous", "pas_le_droit", 403);
+    await x.limite("ecrire:" + x.moi.id, 30, MIN);
+    const photo = await x.prendre(d.photo, ["message"], "message");
+    const r = await x.un("INSERT INTO messages (fil, compte, texte, photo, cree) VALUES (?, ?, ?, ?, ?) RETURNING num", d.fil, x.moi.id, t, photo, Date.now());
+    return { num: r.num };
+  },
+  async modifier_message(x, d) {
+    const m = await x.un("SELECT num, fil, compte, photo, cree, efface FROM messages WHERE num = ?", Number(d.num) || 0);
+    exiger(m && !m.efface, "introuvable", 404);
+    const f = await droit_fil(x, m.fil), t = Date.now();
+    if (d.supprimer) {
+      exiger(m.compte === x.moi.id || (f.groupe && f.role !== "membre"), "pas_le_droit", 403);
+      await x.lot(x.p("UPDATE messages SET efface = 1, texte = '', photo = NULL, modifie = ? WHERE num = ?", t, m.num), x.jeter(m.photo));
+      return {};
+    }
+    exiger(m.compte === x.moi.id, "pas_le_droit", 403);
+    // libre tant que personne n'a répondu ; ensuite, encore une minute après la première réponse
+    const rep = await x.un("SELECT cree FROM messages WHERE fil = ? AND num > ? AND compte <> ? ORDER BY num LIMIT 1", m.fil, m.num, x.moi.id);
+    exiger(!rep || t - rep.cree < MIN, "trop_tard", 403);
+    await x.fait("UPDATE messages SET texte = ?, modifie = ? WHERE num = ?", propre(texte(d.texte, 2000, 1)), t, m.num);
+    return {};
+  },
+
+  // --- groupes ---
+  async groupe_creer(x, d) {
+    const nom = propre(texte(d.nom, 60, 2)), t = propre(texte(d.texte, 400)), id = hasard();
+    await x.limite("groupe:" + x.moi.id, 5, JOUR);
+    const photo = await x.prendre(d.photo, ["avatar"], "groupe");
+    const g = await x.un("INSERT INTO groupes (id, nom, texte, photo, public, cree) VALUES (?, ?, ?, ?, ?, ?) RETURNING num", id, nom, t, photo, d.public ? 1 : 0, Date.now());
+    await x.fait("INSERT INTO membres VALUES (?, ?, 'admin', ?)", id, x.moi.id, Date.now());
+    if (d.public) await indexer(x, "r_groupes", g.num, nom, t);
+    return { id };
+  },
+  async groupe(x, d) {
+    const g = await x.un("SELECT id, nom, texte, photo, public, ecrire, cree FROM groupes WHERE id = ?", ident(d.id)), role = g && (await role_dans(x, g.id));
+    exiger(g && role !== "banni" && (g.public || role), "introuvable", 404);
+    const chef = role === "admin" || role === "modo";
+    const m = DEDANS.includes(role) ? await x.tous(`SELECT c.id, c.pseudo, c.photo, m.role FROM membres m JOIN comptes c ON c.id = m.compte WHERE m.groupe = ? ${chef ? "" : "AND m.role IN ('admin', 'modo', 'membre')"} ORDER BY CASE m.role WHEN 'demande' THEN 0 WHEN 'admin' THEN 1 WHEN 'modo' THEN 2 WHEN 'membre' THEN 3 ELSE 4 END, c.pseudo LIMIT 300`, g.id) : [];
+    return { groupe: g, role, membres: m };
+  },
+  async groupe_modifier(x, d) {
+    const g = await x.un("SELECT * FROM groupes WHERE id = ?", ident(d.id));
+    exiger(g && (await role_dans(x, g.id)) === "admin", "pas_le_droit", 403);
+    if (d.supprimer) { await effacer_groupe(x, g); return {}; }
+    const nom = d.nom === undefined ? g.nom : propre(texte(d.nom, 60, 2)), t = d.texte === undefined ? g.texte : propre(texte(d.texte, 400)), pub = d.public === undefined ? g.public : d.public ? 1 : 0;
+    const ecrire = d.ecrire === undefined ? g.ecrire : d.ecrire === "chefs" ? "chefs" : "tous";
+    const photo = d.photo ? await x.prendre(d.photo, ["avatar"], "groupe") : g.photo;
+    await x.lot(x.p("UPDATE groupes SET nom = ?, texte = ?, public = ?, ecrire = ?, photo = ? WHERE id = ?", nom, t, pub, ecrire, photo, g.id), photo !== g.photo && x.jeter(g.photo));
+    if (pub) await indexer(x, "r_groupes", g.num, nom, t); else await x.fait("DELETE FROM r_groupes WHERE rowid = ?", g.num);
+    return {};
+  },
+  async groupe_inviter(x, d) { // jamais d'ajout sans accord : la personne reçoit une invitation
+    const g = ident(d.groupe), c = ident(d.id), role = await role_dans(x, g);
+    exiger(role === "admin" || role === "modo", "pas_le_droit", 403);
+    const v = await x.un("SELECT invitations FROM comptes WHERE id = ?", c), a = await x.amis(c);
+    exiger(v && !(await x.bloques(c)) && v.invitations !== "personne" && (v.invitations === "tous" || a?.accepte), "invitation_refusee", 403);
+    await x.limite("inviter:" + x.moi.id, 50, JOUR);
+    exiger((await x.un("SELECT count(*) n FROM membres WHERE groupe = ?", g)).n < 300, "groupe_plein");
+    const r = await x.fait("INSERT INTO membres VALUES (?, ?, 'invite', ?) ON CONFLICT DO NOTHING", g, c, Date.now());
+    if (r.meta.changes) await x.lot(x.notif(c, "invitation", g));
+    else if ((await x.un("SELECT role FROM membres WHERE groupe = ? AND compte = ?", g, c)).role === "demande") await x.fait("UPDATE membres SET role = 'membre' WHERE groupe = ? AND compte = ?", g, c);
+    return {};
+  },
+  async groupe_entrer(x, d) { // oui : accepter l'invitation, ou demander à entrer dans un groupe public ; non : refuser ou partir
+    const g = await x.un("SELECT * FROM groupes WHERE id = ?", ident(d.id)), role = g && (await role_dans(x, g.id));
+    exiger(g && role !== "banni" && (role || g.public), "introuvable", 404);
+    if (d.oui === false) {
+      await x.fait("DELETE FROM membres WHERE groupe = ? AND compte = ?", g.id, x.moi.id);
+      if (role === "admin") await releve(x, g);
+    } else if (role === "invite") await x.fait("UPDATE membres SET role = 'membre' WHERE groupe = ? AND compte = ?", g.id, x.moi.id);
+    else if (!role) {
+      await x.limite("entrer_groupe:" + x.moi.id, 30, JOUR);
+      const chefs = await x.tous("SELECT compte FROM membres WHERE groupe = ? AND role = 'admin' LIMIT 5", g.id);
+      await x.lot(x.p("INSERT OR IGNORE INTO membres VALUES (?, ?, 'demande', ?)", g.id, x.moi.id, Date.now()), chefs.map((c) => x.notif(c.compte, "demande_groupe", g.id)));
+    }
+    return {};
+  },
+  async groupe_membre(x, d) { // accepter, modo, membre, admin, expulser, bannir, pardonner
+    const g = ident(d.groupe), c = ident(d.id), mien = await role_dans(x, g), lui = (await x.un("SELECT role FROM membres WHERE groupe = ? AND compte = ?", g, c))?.role;
+    exiger(lui && c !== x.moi.id, "introuvable", 404);
+    const admin = mien === "admin", droit = admin ? lui !== "admin" : mien === "modo" && !["admin", "modo"].includes(lui);
+    exiger(droit, "pas_le_droit", 403);
+    const vers = { accepter: lui === "demande" && "membre", modo: admin && lui === "membre" && "modo", membre: admin && lui === "modo" && "membre", admin: admin && DEDANS.includes(lui) && "admin", bannir: "banni", expulser: "", pardonner: lui === "banni" && "" }[d.action];
+    exiger(vers !== undefined && vers !== false, "choix");
+    await x.lot(vers ? x.p("UPDATE membres SET role = ? WHERE groupe = ? AND compte = ?", vers, g, c) : x.p("DELETE FROM membres WHERE groupe = ? AND compte = ?", g, c), d.action === "accepter" && x.notif(c, "accepte_groupe", g));
+    return {};
+  },
+
+  // --- signaler et modérer ---
+  async signaler(x, d) {
+    const g = d.genre, raison = texte(d.raison, 500, 3);
+    exiger(["partage", "reponse", "profil", "message", "groupe"].includes(g), "choix");
+    await x.limite("signaler:" + x.moi.id, 20, JOUR);
+    let vise, extrait, cible = d.id;
+    if (g === "message") {
+      const m = await x.un("SELECT num, fil, compte, texte FROM messages WHERE num = ?", Number(d.id) || 0);
+      exiger(m, "introuvable", 404); await droit_fil(x, m.fil); cible = String(m.num); vise = m.compte;
+      // seulement ce message et les 4 d'avant : un modérateur ne voit rien d'autre de la conversation
+      extrait = (await x.tous("SELECT c.pseudo, m.texte FROM messages m LEFT JOIN comptes c ON c.id = m.compte WHERE m.fil = ? AND m.num <= ? ORDER BY m.num DESC LIMIT 5", m.fil, m.num)).reverse().map((r) => `${r.pseudo || "?"} : ${r.texte}`).join("\n");
+    } else {
+      const r = await x.un({ partage: "SELECT compte v, titre || char(10) || texte e FROM partages WHERE id = ?", reponse: "SELECT compte v, texte e FROM reponses WHERE id = ?", profil: "SELECT id v, pseudo || char(10) || bio e FROM comptes WHERE id = ?", groupe: "SELECT NULL v, nom || char(10) || texte e FROM groupes WHERE id = ?" }[g], ident(d.id));
+      exiger(r, "introuvable", 404); vise = r.v; extrait = r.e;
+    }
+    exiger(vise !== x.moi.id, "choix");
+    const r = await x.fait("INSERT OR IGNORE INTO signalements (id, auteur, genre, cible, vise, raison, extrait, cree) VALUES (?, ?, ?, ?, ?, ?, ?, ?)", hasard(), x.moi.id, g, cible, vise, raison, extrait.slice(0, 2000), Date.now());
+    // trois personnes différentes signalent : caché tout de suite, en attendant un modérateur
+    if (r.meta.changes && (g === "partage" || g === "reponse") && (await x.un("SELECT count(*) n FROM signalements WHERE genre = ? AND cible = ? AND etat = 'ouvert'", g, cible)).n >= 3)
+      await x.fait(g === "partage" ? "UPDATE partages SET etat = 'attente' WHERE id = ? AND etat = 'visible'" : "UPDATE reponses SET etat = 'cachee' WHERE id = ?", cible);
+    return {};
+  },
+  async "chef:a_voir"(x) {
+    const a = await x.tous(`SELECT ${PARTAGE}, p.code FROM partages p JOIN comptes c ON c.id = p.compte WHERE p.etat = 'attente' ORDER BY p.cree LIMIT 50`);
+    const s = await x.tous("SELECT s.id, s.genre, s.cible, s.raison, s.extrait, s.cree, a.pseudo auteur, v.id vise, v.pseudo vise_pseudo FROM signalements s LEFT JOIN comptes a ON a.id = s.auteur LEFT JOIN comptes v ON v.id = s.vise WHERE s.etat = 'ouvert' ORDER BY s.cree LIMIT 100");
+    return { attente: a.map((p) => ({ ...fiche_partage(p), code: p.code })), signalements: s };
+  },
+  async "chef:juger"(x, d) { // verifie : preuve bonne ; visible : accepté sans badge ; refuse : avec un motif
+    const p = await x.un("SELECT num, id, compte FROM partages WHERE id = ?", ident(d.id));
+    exiger(p && ["verifie", "visible", "refuse"].includes(d.avis), "choix");
+    const motif = d.avis === "refuse" ? texte(d.motif, 300, 3) : "";
+    await x.lot(x.p("UPDATE partages SET etat = ?, verifie = ?, motif = ? WHERE id = ?", d.avis === "refuse" ? "refuse" : "visible", d.avis === "verifie" ? 1 : 0, motif, p.id),
+      d.avis === "refuse" && x.p("DELETE FROM r_partages WHERE rowid = ?", p.num), x.notif(p.compte, d.avis === "refuse" ? "refuse" : "publie", p.id));
+    if (d.avis !== "refuse") { await publier(x, p.num); await annoncer(x, p.id, p.compte); }
+    return {};
+  },
+  async "chef:classer"(x, d) { // classer un signalement ; remettre : rendre visible ce qui avait été caché
+    const s = await x.un("SELECT genre, cible FROM signalements WHERE id = ?", ident(d.id));
+    exiger(s, "introuvable", 404);
+    await x.lot(x.p("UPDATE signalements SET etat = 'classe', extrait = '' WHERE genre = ? AND cible = ?", s.genre, s.cible), d.remettre && s.genre === "reponse" && x.p("UPDATE reponses SET etat = 'visible' WHERE id = ?", s.cible),
+      d.effacer && s.genre === "message" && x.p("UPDATE messages SET efface = 1, texte = '', photo = NULL, modifie = ? WHERE num = ?", Date.now(), Number(s.cible)));
+    return {};
+  },
+  async "chef:bannir"(x, d) { // jours : 0 = lever, 36500 = pour toujours
+    const c = await x.un("SELECT id, role FROM comptes WHERE id = ?", ident(d.id)), jours = Math.min(36500, Math.max(0, Number(d.jours) || 0));
+    exiger(c && c.role !== "admin" && (x.moi.role === "admin" || c.role === "membre"), "pas_le_droit", 403);
+    await x.lot(x.p("UPDATE comptes SET banni = ? WHERE id = ?", jours ? Date.now() + jours * JOUR : 0, c.id), jours && x.p("DELETE FROM sessions WHERE compte = ?", c.id));
+    return {};
+  },
+  async "chef:role"(x, d) { // nommer ou retirer un modérateur : la double vérification est obligatoire
+    exiger(x.moi.role === "admin" && d.id !== x.moi.id && ["modo", "membre"].includes(d.role), "pas_le_droit", 403);
+    const c = await x.un("SELECT id, double_cle, role FROM comptes WHERE id = ?", ident(d.id));
+    exiger(c && c.role !== "admin", "introuvable", 404); exiger(d.role === "membre" || c.double_cle, "double_obligatoire");
+    await x.fait("UPDATE comptes SET role = ? WHERE id = ?", d.role, c.id);
+    return {};
+  },
+};
+
+// prévient les abonnés (au plus 200 : l'offre gratuite limite les écritures)
+const annoncer = (x, id, auteur = x.moi.id) => x.fait("INSERT INTO notifs (compte, genre, de, cible, cree) SELECT compte, 'nouveau', ?1, ?2, ?3 FROM suivis WHERE suivi = ?1 LIMIT 200", auteur, id, Date.now());
+async function releve(x, g) { // plus d'administrateur : le plus ancien modérateur, sinon le plus ancien membre ; plus personne : groupe effacé
+  const r = await x.tous("SELECT compte, role FROM membres WHERE groupe = ? AND role IN ('admin', 'modo', 'membre') ORDER BY CASE role WHEN 'admin' THEN 0 WHEN 'modo' THEN 1 ELSE 2 END, cree LIMIT 1", g.id);
+  if (!r.length) await effacer_groupe(x, g);
+  else if (r[0].role !== "admin") await x.fait("UPDATE membres SET role = 'admin' WHERE groupe = ? AND compte = ?", g.id, r[0].compte);
+}
+const effacer_groupe = (x, g) => x.lot(x.p("UPDATE medias SET usage = 'jete' WHERE id IN (SELECT photo FROM messages WHERE fil = ?1 AND photo IS NOT NULL) OR id = ?2", "g:" + g.id, g.photo || ""), x.p("DELETE FROM messages WHERE fil = ?", "g:" + g.id),
+  x.p("DELETE FROM lus WHERE fil = ?", "g:" + g.id), x.p("DELETE FROM membres WHERE groupe = ?", g.id), x.p("DELETE FROM r_groupes WHERE rowid = ?", g.num), x.p("DELETE FROM groupes WHERE id = ?", g.id));
+async function effacer_compte(x, c) {
+  const i = c.id, gs = await x.tous("SELECT g.* FROM membres m JOIN groupes g ON g.id = m.groupe WHERE m.compte = ? AND m.role = 'admin'", i), e = (s) => x.p(s, i);
+  await x.lot(e("UPDATE medias SET usage = 'jete' WHERE compte = ?"), e("DELETE FROM r_partages WHERE rowid IN (SELECT num FROM partages WHERE compte = ?)"), x.p("DELETE FROM r_comptes WHERE rowid = ?", c.num),
+    e("UPDATE partages SET reponses = max(0, reponses - (SELECT count(*) FROM reponses WHERE partage = partages.id AND compte = ?1)) WHERE id IN (SELECT partage FROM reponses WHERE compte = ?1)"),
+    e("UPDATE partages SET aimes = max(0, aimes - 1) WHERE id IN (SELECT cible FROM marques WHERE compte = ? AND genre = 'aime')"), e("UPDATE partages SET confirmes = max(0, confirmes - 1) WHERE id IN (SELECT cible FROM marques WHERE compte = ? AND genre = 'confirme')"),
+    e("DELETE FROM rangements WHERE collection IN (SELECT id FROM collections WHERE compte = ?1) OR partage IN (SELECT id FROM partages WHERE compte = ?1)"), e("DELETE FROM collections WHERE compte = ?"),
+    e("DELETE FROM reponses WHERE compte = ?1 OR partage IN (SELECT id FROM partages WHERE compte = ?1)"), e("DELETE FROM marques WHERE compte = ?1 OR cible = ?1 OR cible IN (SELECT id FROM partages WHERE compte = ?1)"),
+    e("DELETE FROM partages WHERE compte = ?"), e("DELETE FROM suivis WHERE compte = ?1 OR suivi = ?1"), e("DELETE FROM blocages WHERE compte = ?1 OR bloque = ?1"), e("DELETE FROM amis WHERE a = ?1 OR b = ?1"), e("DELETE FROM messages WHERE compte = ?"),
+    e("DELETE FROM lus WHERE compte = ?"), e("DELETE FROM membres WHERE compte = ?"), e("DELETE FROM notifs WHERE compte = ?1 OR de = ?1"), e("DELETE FROM signalements WHERE auteur = ?"), e("DELETE FROM identites WHERE compte = ?"), e("DELETE FROM preuves WHERE compte = ?"),
+    e("DELETE FROM sessions WHERE compte = ?"), e("DELETE FROM comptes WHERE id = ?"));
+  for (const g of gs.slice(0, 5)) await releve(x, g);
+}
+
+async function recevoir_fichier(x, genre) {
+  const max = TAILLES[genre], c = x.moi.id, t = Date.now();
+  exiger(max, "choix"); exiger(Number(x.req.headers.get("content-length") || 0) <= max, "fichier_lourd", 413);
+  await x.limite("fichier:" + c, 40, JOUR);
+  await x.limite("fichiers", 900, JOUR); // 1000 écritures gratuites par jour
+  const o = new Uint8Array(await x.req.arrayBuffer());
+  exiger(o.length && o.length <= max, "fichier_lourd", 413);
+  const mime = type_image(o);
+  exiger(mime && mime.startsWith("video/") === (genre === "video"), "fichier_type");
+  exiger((await x.un("SELECT coalesce(sum(taille), 0) n FROM medias")).n + o.length < PLACE, "plein", 507);
+  const id = hasard();
+  await x.env.FICHIERS.put(id, o, { metadata: { m: mime } });
+  await x.fait("INSERT INTO medias (id, compte, genre, mime, taille, cree) VALUES (?, ?, ?, ?, ?, ?)", id, c, genre, mime, o.length, t);
+  return { id };
+}
+async function rendre_fichier(req, env, id) {
+  const { value, metadata } = await env.FICHIERS.getWithMetadata(id, { type: "arrayBuffer", cacheTtl: 86400 });
+  if (!value) return new Response("", { status: 404, headers: ENTETES });
+  const h = { ...ENTETES, "content-type": metadata?.m || "application/octet-stream", "cache-control": "private, max-age=86400", "accept-ranges": "bytes", "content-disposition": "inline" };
+  const r = /^bytes=(\d+)-(\d*)$/.exec(req.headers.get("range") || ""), n = value.byteLength;
+  if (r && Number(r[1]) < n) {
+    const a = Number(r[1]), b = Math.min(n - 1, r[2] ? Number(r[2]) : n - 1);
+    return new Response(value.slice(a, b + 1), { status: 206, headers: { ...h, "content-range": `bytes ${a}-${b}/${n}` } });
+  }
+  return new Response(value, { headers: h });
+}
+
+export default {
+  async fetch(req, env) {
+    if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: ENTETES });
+    const u = new URL(req.url), rendre = (o, status = 200) => Response.json(o, { status, headers: { ...ENTETES, "cache-control": "no-store" } });
+    try {
+      const f = /^\/v1\/fichier\/([0-9a-f]{32})$/.exec(u.pathname);
+      if (f && req.method === "GET") return await rendre_fichier(req, env, f[1]);
+      const a = /^\/v1\/([a-z_]{2,30})$/.exec(u.pathname);
+      if (!a) non("introuvable", 404);
+      if (req.method !== "POST") non("methode", 405);
+      const x = new Ici(env, req), porte = (/^Bearer ([0-9a-f]{64})$/.exec(req.headers.get("authorization") || "") || [])[1];
+      // fermée : seuls les testeurs qui ont le code entrent
+      if ((await x.un("SELECT valeur FROM config WHERE cle = 'etat'"))?.valeur !== "ouverte" && !(env.CODE_ESSAI && pareil(req.headers.get("x-essai") || "", env.CODE_ESSAI))) non("fermee", 403);
+      if (porte) {
+        x.jeton = await empreinte(porte);
+        const t = Date.now(), c = await x.un("SELECT c.*, s.expire FROM sessions s JOIN comptes c ON c.id = s.compte WHERE s.jeton = ? AND s.expire > ?", x.jeton, t);
+        if (!c) non("reconnecter", 401);
+        if (c.banni > t) non("banni", 403);
+        x.moi = c;
+        if (c.expire < t + 60 * JOUR) await x.fait("UPDATE sessions SET expire = ? WHERE jeton = ?", t + 90 * JOUR, x.jeton);
+      }
+      const nom = a[1];
+      if (nom === "fichier") { exiger(x.moi, "compte", 401); return rendre(await recevoir_fichier(x, u.searchParams.get("genre"))); }
+      const libre = Object.hasOwn(A, "libre:" + nom) && A["libre:" + nom], chef = Object.hasOwn(A, "chef:" + nom) && A["chef:" + nom], simple = Object.hasOwn(A, nom) && A[nom];
+      if (!libre && !chef && !simple) non("introuvable", 404);
+      if (!libre) exiger(x.moi, "compte", 401);
+      if (chef) exiger(x.chef && x.moi.double_cle, x.chef ? "double_obligatoire" : "pas_le_droit", 403);
+      if (Number(req.headers.get("content-length") || 0) > 5e5) non("trop_long", 413);
+      const corps = await req.text();
+      if (corps.length > 5e5) non("trop_long", 413);
+      let d;
+      try { d = JSON.parse(corps || "{}"); } catch { non("demande"); }
+      exiger(d && typeof d === "object" && !Array.isArray(d), "demande");
+      return rendre(await (libre || chef || simple)(x, d));
+    } catch (e) {
+      if (e instanceof Refus) return rendre({ erreur: e.message, detail: e.detail }, e.statut);
+      console.error(JSON.stringify({ message: "erreur", chemin: u.pathname, erreur: String(e && e.message) }));
+      return rendre({ erreur: "serveur" }, 500);
+    }
+  },
+  // chaque heure : vieux fichiers, sessions finies, compteurs
+  async scheduled(_, env) {
+    const t = Date.now(), b = env.BASE, p = (s, ...v) => b.prepare(s).bind(...v);
+    const { results } = await p("SELECT id FROM medias WHERE usage = 'jete' OR (usage = '' AND cree < ?) LIMIT 35", t - JOUR).all();
+    for (const r of results) await env.FICHIERS.delete(r.id);
+    await b.batch([p("DELETE FROM medias WHERE id IN (SELECT value FROM json_each(?))", JSON.stringify(results.map((r) => r.id))), p("DELETE FROM sessions WHERE expire < ?", t), p("DELETE FROM limites WHERE expire < ?", t),
+      p("DELETE FROM preuves WHERE expire < ?", t), p("DELETE FROM notifs WHERE cree < ?", t - 60 * JOUR), p("DELETE FROM signalements WHERE etat = 'classe' AND cree < ?", t - 180 * JOUR)]);
+  },
+};
+export { liens_de };

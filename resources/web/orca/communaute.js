@@ -1,0 +1,552 @@
+/* APslicer, onglet « Communauté ». Trois parties : Découvrir, Messages, Mon profil. Serveur : apslicer/communaute/worker.js.
+   Les textes des gens sont toujours posés comme du texte (jamais comme du HTML). */
+(function () {
+  "use strict";
+  var T = apsTexte, PORTE = "https://apslicer-porte.antplayer345.workers.dev/v1/porte", ESSAI = "https://apslicer-communaute.antplayer345.workers.dev", DISCORD = "https://discord.gg/GpDeFfbHCJ";
+  var params = new URLSearchParams(location.search), page = document.getElementById("page"), haut = document.getElementById("haut");
+  var S = { serveur: null, essai: lire("essai"), jeton: lire("jeton"), moi: null, compte: {}, ici: null, avant: [] }, minuteur = 0, tour = 0;
+
+  // ---------- outils ----------
+  function lire(k) { try { return localStorage.getItem("aps_com_" + k); } catch (e) { return null; } }
+  function garder(k, v) { try { v === null ? localStorage.removeItem("aps_com_" + k) : localStorage.setItem("aps_com_" + k, v); } catch (e) {} }
+  function h(type, o) {
+    var e = document.createElement(type), enfants = [].slice.call(arguments, 2);
+    Object.keys(o || {}).forEach(function (k) {
+      var v = o[k];
+      if (v === undefined || v === null || v === false) return;
+      if (k.slice(0, 2) === "on") e.addEventListener(k.slice(2), v);
+      else if (k === "style") Object.keys(v).forEach(function (s) { s.slice(0, 2) === "--" ? e.style.setProperty(s, v[s]) : (e.style[s] = v[s]); });
+      else if (k === "class") e.className = v;
+      else if (k === "value" || k === "checked" || k === "muted") e[k] = v;
+      else e.setAttribute(k, v === true ? "" : v);
+    });
+    (function poser(l) { l.forEach(function (c) { if (Array.isArray(c)) poser(c); else if (c !== null && c !== undefined && c !== false) e.append(c); }); })(enfants);
+    return e;
+  }
+  function remplir(e) { e.replaceChildren(); [].slice.call(arguments, 1).flat(9).forEach(function (c) { if (c || c === 0) e.append(c); }); }
+  var DESSINS = {
+    cherche: "M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM20 20l-4.8-4.8", coeur: "M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.2 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z", etoile: "M12 4l2.4 5 5.6.7-4.1 3.8 1.1 5.5-5-2.8-5 2.8 1.1-5.5L4 9.7l5.6-.7z",
+    bulle: "M4 5h16v11H10l-4.5 3.5V16H4z", cloche: "M6.5 16V11a5.5 5.5 0 0 1 11 0v5l1.5 2H5zM10 20.5h4", ok: "M5 12.5l4.5 4.5L19 7.5", plus: "M12 5v14M5 12h14", points: "M6 12h.01M12 12h.01M18 12h.01", retour: "M15 5l-7 7 7 7", image: "M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15.5 9h.01",
+    video: "M4 6h11v12H4zM15 10.5l5-3v9l-5-3z", envoi: "M4 12l16-7-5 15-3.5-6z", groupe: "M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5M16 6a2.7 2.7 0 0 1 0 5M17 14.2c2.2.5 3.5 2.3 3.5 4.8", bouclier: "M12 4l7 2.5v5c0 4.2-3 7.3-7 8.5-4-1.2-7-4.3-7-8.5v-5z", ranger: "M4 7h6l2 2h8v10H4zM12 11.5v5M9.5 14h5", horloge: "M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 8v4.5l3 1.5", reglages: "M5 7h9M18 7h1M5 12h2M11 12h8M5 17h7M16 17h3M16 9V5M9 14v-4M14 19v-4",
+  };
+  function dessin(n) { var s = document.createElementNS("http://www.w3.org/2000/svg", "svg"), p = document.createElementNS(s.namespaceURI, "path"); s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("aria-hidden", "true"); p.setAttribute("d", DESSINS[n]); s.append(p); return s; }
+  function bouton(texte, action, classe, icone, o) { return h("button", Object.assign({ type: "button", class: classe || "", onclick: action }, o || {}), icone && dessin(icone), texte); }
+  function petit(icone, nom, action, classe) { return bouton(null, action, "nu " + (classe || ""), icone, { "aria-label": nom, title: nom }); }
+  function bulle(t) { var b = h("div", { class: "bulle" }, t); document.getElementById("bulles").append(b); setTimeout(function () { b.remove(); }, 4500); }
+  function fichier_url(id) { return S.serveur + "/v1/fichier/" + id; }
+  function couleur_de(t) { var n = 0; for (var i = 0; i < t.length; i++) n = (n * 31 + t.charCodeAt(i)) % 360; return "hsl(" + n + ",42%,38%)"; }
+  function rond(p, taille) {
+    var st = { width: taille + "px", height: taille + "px", fontSize: Math.round(taille * 0.42) + "px" }, nom = p.pseudo || p.nom || "?";
+    return p.photo ? h("img", { class: "rond", src: fichier_url(p.photo), alt: "", style: st, loading: "lazy" }) : h("span", { class: "rond", "aria-hidden": "true", style: Object.assign(st, { background: couleur_de(nom) }) }, Array.from(nom)[0].toUpperCase());
+  }
+  function quand(t) {
+    var s = (t - Date.now()) / 1000, a = Math.abs(s), f = new Intl.RelativeTimeFormat(APS_REGION, { numeric: "auto" });
+    return a < 60 ? T("à l’instant", "just now") : a < 3600 ? f.format(Math.round(s / 60), "minute") : a < 86400 ? f.format(Math.round(s / 3600), "hour") : a < 2592000 ? f.format(Math.round(s / 86400), "day") : new Date(t).toLocaleDateString(APS_REGION, { day: "numeric", month: "short", year: "numeric" });
+  }
+  function nombre(n) { return new Intl.NumberFormat(APS_REGION, { notation: n > 9999 ? "compact" : "standard" }).format(n); }
+  function avec_liens(t) { // un lien ne s'ouvre qu'après avoir montré où il mène
+    return t.split(/(\bhttps?:\/\/[^\s<>"']+)/gi).map(function (m, i) { return i % 2 ? h("a", { href: "#", onclick: function (e) { e.preventDefault(); sortir(m); } }, m) : m; });
+  }
+  async function sortir(url) {
+    var hote; try { hote = new URL(url).hostname; } catch (e) { return; }
+    if (await demander(T("Ce lien quitte APslicer", "This link leaves APslicer"), [h("p", null, T("Il mène au site :", "It leads to this site:")), h("p", null, h("b", null, hote)), h("p", { class: "doux petit" }, T("N’y donne jamais ton mot de passe APslicer.", "Never give your APslicer password there."))], T("Ouvrir le site", "Open the site"))) window.open(url, "_blank");
+  }
+  function erreur(e) {
+    var c = e && e.code || e && e.message, filtres = {
+      insulte: T("Ce texte contient une insulte. Change-le, puis réessaie.", "This text contains an insult. Change it, then try again."), sexe: T("Le contenu sexuel est interdit ici.", "Sexual content is not allowed here."),
+      lien: T("Ce lien est refusé : raccourci, programme ou adresse douteuse. Mets l’adresse complète du site.", "This link is refused: shortened, program or doubtful address. Use the full address of the site."), arnaque: T("Ce texte ressemble à une arnaque connue.", "This text looks like a known scam."),
+    }, l = {
+      reseau: T("Pas de connexion à la communauté. Vérifie Internet, puis réessaie.", "No connection to the community. Check your internet, then try again."), serveur: T("La communauté a un souci. Réessaie dans un instant.", "The community has a problem. Try again in a moment."),
+      fermee: T("La communauté n’est pas encore ouverte, ou ce code n’est pas le bon.", "The community is not open yet, or this code is wrong."), identifiants: T("Le pseudo ou le mot de passe n’est pas bon.", "The username or the password is wrong."), code_secours: T("Le pseudo ou le code de secours n’est pas bon.", "The username or the recovery code is wrong."),
+      code_double: T("Ce code n’est pas bon, ou il a déjà servi. Attends le suivant.", "This code is wrong or was already used. Wait for the next one."), pseudo: T("Le pseudo peut contenir des lettres, des chiffres, des points, des tirets et des traits bas.", "The username may contain letters, digits, dots, hyphens and underscores."), pseudo_pris: T("Ce pseudo est déjà pris.", "This username is already taken."),
+      trop_de_demandes: T("C’est beaucoup d’un coup. Attends un peu, puis réessaie.", "That’s a lot at once. Wait a little, then try again."), banni: T("Ce compte est suspendu.", "This account is suspended."), reconnecter: T("Reconnecte-toi pour continuer.", "Log in again to continue."), introuvable: T("Ce contenu n’existe plus, ou il n’est pas visible pour toi.", "This no longer exists, or you can’t see it."),
+      vide: T("Il manque un texte, ou il est trop court.", "A text is missing or too short."), trop_long: T("Le texte est trop long.", "The text is too long."), preuves: T("Il faut une photo et une vidéo.", "A photo and a video are required."), code_perime: T("Ton code de preuve a expiré. Refais la photo avec le nouveau.", "Your proof code has expired. Take the photo again with the new one."), modifs: T("Écris ce qui a été modifié sur l’imprimante.", "Write what was changed on the printer."),
+      trop_chaud: T("Une température est trop haute pour être partagée sans risque", "A temperature is too high to be shared safely"), trop_vite: T("Une vitesse ou une accélération est trop haute", "A speed or an acceleration is too high"), gcode: T("Une commande du G-code peut dérégler l’imprimante des autres", "A G-code command could upset other people’s printers"), reglages: T("Ces réglages ne sont pas lisibles", "These settings can’t be read"),
+      fichier: T("Le fichier a expiré. Choisis-le à nouveau.", "The file has expired. Choose it again."), fichier_lourd: T("Le fichier est trop lourd.", "The file is too big."), fichier_type: T("Ce type de fichier n’est pas accepté.", "This type of file is not accepted."), plein: T("La communauté n’a plus de place pour les photos et vidéos. AntPlayer est prévenu.", "The community has no room left for photos and videos. AntPlayer has been told."),
+      pas_ami: T("Vous devez être amis pour vous écrire.", "You must be friends to write to each other."), pas_le_droit: T("Tu n’as pas le droit de faire ça ici.", "You are not allowed to do that here."), trop_tard: T("Quelqu’un a répondu il y a plus d’une minute : ce message ne se modifie plus. Tu peux encore le supprimer.", "Someone replied more than a minute ago: this message can’t be edited any more. You can still delete it."),
+      invitation_refusee: T("Cette personne n’accepte pas ton invitation.", "This person doesn’t accept your invitation."), double_obligatoire: T("La double vérification est obligatoire pour les modérateurs. Active-la dans Mon profil.", "Two-step verification is required for moderators. Turn it on in My profile."), groupe_plein: T("Ce groupe est plein.", "This group is full."),
+      image_illisible: T("Cette image ne s’ouvre pas. Essaie en JPG ou PNG.", "This image can’t be opened. Try JPG or PNG."), video_illisible: T("Cette vidéo ne s’ouvre pas. Essaie en MP4 (H.264).", "This video can’t be opened. Try MP4 (H.264)."), video_impossible: T("Ce système ne sait pas préparer les vidéos.", "This system can’t prepare videos."), ia: T("Ce fichier porte la trace d’un générateur d’images par IA. Il faut une vraie photo ou vidéo de ton impression.", "This file carries the trace of an AI image generator. A real photo or video of your print is required."),
+    };
+    var t = c === "filtre" ? filtres[e.detail] : l[c] || l.serveur;
+    return e && e.detail && c !== "filtre" ? t + " (" + e.detail + ")" : t;
+  }
+
+  // ---------- serveur ----------
+  async function appel(action, d, brut) {
+    var r, j, en = {};
+    if (S.essai) en["x-essai"] = S.essai;
+    if (S.jeton) en.authorization = "Bearer " + S.jeton;
+    try { r = await fetch(S.serveur + "/v1/" + action, { method: "POST", headers: en, body: brut || JSON.stringify(d || {}) }); j = await r.json(); } catch (e) { throw { code: "reseau" }; }
+    if (r.ok) return j;
+    if (j.erreur === "reconnecter" || (j.erreur === "banni" && S.jeton)) { S.jeton = null; S.moi = null; garder("jeton", null); barre(); }
+    throw { code: j.erreur, detail: j.detail };
+  }
+  async function essayer(f, zone) { // montre l'erreur près du bouton si possible, sinon en bas
+    try { if (zone) zone.textContent = ""; return await f(); } catch (e) { var t = erreur(e); if (zone) { zone.textContent = t; zone.scrollIntoView({ block: "nearest" }); } else bulle(t); return null; }
+  }
+  async function occupe(b, f) { b.disabled = true; try { return await f(); } finally { b.disabled = false; } }
+  var hexa = function (o) { return Array.from(new Uint8Array(o), function (x) { return ("0" + x.toString(16)).slice(-2); }).join(""); };
+  function hasard(n) { return crypto.getRandomValues(new Uint8Array(n)); }
+  async function cle_de(mdp, sel) { // le mot de passe reste sur cet ordinateur
+    var k = await crypto.subtle.importKey("raw", new TextEncoder().encode(mdp.normalize("NFKC")), "PBKDF2", false, ["deriveBits"]);
+    return hexa(await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: new TextEncoder().encode(sel), iterations: 600000 }, k, 256));
+  }
+  async function cle_secours(c) { return hexa(await crypto.subtle.digest("SHA-256", new TextEncoder().encode("secours|" + c.toUpperCase().replace(/[^A-Z0-9]/g, "")))); }
+  function code_secours() { var l = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; return Array.from(hasard(20), function (o, i) { return (i && i % 4 === 0 ? "-" : "") + l[o & 31]; }).join(""); }
+
+  // ---------- fenêtres ----------
+  function fenetre(titre, contenu, classe) {
+    var d = h("dialog", { class: classe || "", "aria-label": titre }, h("div", { class: "pile" }, titre && h("h2", null, titre), contenu));
+    d.addEventListener("close", function () { d.remove(); });
+    d.addEventListener("click", function (e) { if (e.target === d && classe) d.close(); });
+    document.body.append(d); d.showModal(); return d;
+  }
+  function demander(titre, contenu, oui, danger) {
+    return new Promise(function (ok) {
+      var r = false, d = fenetre(titre, [contenu, h("div", { class: "rang" }, bouton(oui, function () { r = true; d.close(); }, danger ? "danger" : "fort"), bouton(T("Annuler", "Cancel"), function () { d.close(); }))]);
+      d.addEventListener("close", function () { ok(r); });
+    });
+  }
+  function demander_texte(titre, aide, valeur, oui, long) {
+    return new Promise(function (ok) {
+      var r = null, i = h(long ? "textarea" : "input", { value: valeur || "", "aria-label": titre, maxlength: long ? 2000 : 300 }), d;
+      var f = h("form", { class: "pile", onsubmit: function (e) { e.preventDefault(); if (!i.value.trim()) return; r = i.value; d.close(); } }, aide && h("p", { class: "doux" }, aide), i, h("div", { class: "rang" }, h("button", { class: "fort" }, oui), bouton(T("Annuler", "Cancel"), function () { d.close(); })));
+      d = fenetre(titre, f); i.focus(); d.addEventListener("close", function () { ok(r); });
+    });
+  }
+  function menu(b, choix) {
+    var z = b.getBoundingClientRect(), m = h("div", { class: "menu", role: "menu" }, choix.filter(Boolean).map(function (c) { return h("button", { type: "button", role: "menuitem", class: c[2] || "", onclick: function () { fermer(); c[1](); } }, c[0]); }));
+    function fermer() { m.remove(); document.removeEventListener("pointerdown", dehors, true); document.removeEventListener("keydown", touche, true); }
+    function dehors(e) { if (!m.contains(e.target)) fermer(); } function touche(e) { if (e.key === "Escape") { fermer(); b.focus(); } }
+    document.body.append(m); m.style.left = Math.max(8, Math.min(z.left, innerWidth - m.offsetWidth - 8)) + "px"; m.style.top = (z.bottom + m.offsetHeight + 8 > innerHeight ? Math.max(8, z.top - m.offsetHeight - 4) : z.bottom + 4) + "px";
+    document.addEventListener("pointerdown", dehors, true); document.addEventListener("keydown", touche, true); m.firstChild.focus();
+  }
+  function choisir_fichier(accepte) { return new Promise(function (ok) { var i = h("input", { type: "file", accept: accepte }); i.onchange = function () { ok(i.files[0] || null); }; i.oncancel = function () { ok(null); }; i.click(); }); }
+  async function signaler(genre, id) {
+    if (!compte_requis()) return;
+    var r = await demander_texte(T("Signaler", "Report"), genre === "message" ? T("Un modérateur verra ce message et les quatre d’avant, rien d’autre.", "A moderator will see this message and the four before it, nothing else.") : T("Dis en une phrase ce qui ne va pas. La personne ne saura pas que c’est toi.", "Say in one sentence what is wrong. The person won’t know it was you."), "", T("Envoyer le signalement", "Send the report"), true);
+    if (r && await essayer(function () { return appel("signaler", { genre: genre, id: id, raison: r }); })) bulle(T("Merci. Un modérateur va regarder.", "Thank you. A moderator will look at it."));
+  }
+
+  // ---------- déplacements ----------
+  function compte_requis() { if (S.moi) return true; aller("entrer", { puis: S.ici }); return false; }
+  function aller(vue, o, sans_memoire) {
+    if (S.ici && !sans_memoire && S.ici.vue !== "entrer") S.avant.push(S.ici);
+    if (S.avant.length > 30) S.avant.shift();
+    S.ici = { vue: vue, o: o || {} }; clearTimeout(minuteur); tour++;
+    page.replaceChildren(); page.scrollTop = 0; barre();
+    return VUES[vue](S.ici.o, tour);
+  }
+  function retour() { var p = S.avant.pop() || { vue: "decouvrir", o: {} }; aller(p.vue, p.o, true); }
+  function encore(t) { return t === tour; } // la page a-t-elle changé pendant l'attente ?
+  function lien_retour() { return h("div", null, bouton(T("Retour", "Back"), retour, "nu", "retour")); }
+  function onglet(nom, vue, n) { var ici = S.ici && (S.ici.vue === vue || (vue === "decouvrir" && ["partage", "collection"].indexOf(S.ici.vue) >= 0) || (vue === "profil" && S.ici.vue === "reglages")) && !(vue === "profil" && S.ici.o.id && S.moi && S.ici.o.id !== S.moi.id); return h("button", { type: "button", "aria-current": ici ? "page" : null, onclick: function () { S.avant = []; aller(vue, {}, true); } }, nom, n ? h("span", { class: "pastille" }, n) : null); }
+  function barre() {
+    var c = S.compte, chef = c.chef;
+    haut.replaceChildren(h("nav", { "aria-label": T("Communauté", "Community") }, onglet(T("Découvrir", "Discover"), "decouvrir"), S.moi && onglet(T("Messages", "Messages"), "messages", (c.demandes || 0) + (c.invitations || 0)), S.moi && onglet(T("Mon profil", "My profile"), "profil"), chef && onglet(T("Modération", "Moderation"), "moderation", chef.attente + chef.signalements)),
+      h("div", { class: "droite" }, S.moi ? [h("span", { class: "rang serre" }, petit("cloche", T("Notifications", "Notifications"), function () { aller("notifs"); }), c.notifs ? h("span", { class: "pastille" }, c.notifs) : null), bouton(T("Partager", "Share"), function (e) { menu(e.currentTarget, [[T("Mes réglages", "My settings"), function () { aller("partager"); }], [T("Une question", "A question"), function () { aller("question"); }]]); }, "fort", "plus")] : S.serveur && S.ici && S.ici.vue !== "entrer" && bouton(T("Se connecter", "Log in"), compte_requis, "fort")));
+  }
+  async function rafraichir() { if (!S.jeton) return; try { var r = await appel("moi"); S.moi = r.moi; S.compte = r; barre(); } catch (e) {} }
+
+  // ---------- morceaux ----------
+  var BADGES = { nouveau: [T("Nouveau", "New"), "horloge"], verifie: [T("Preuve vérifiée", "Proof checked"), "ok"], confirme: [T("Confirmé par d’autres", "Confirmed by others"), "groupe"], attente: [T("En vérification", "Being checked"), "horloge"], refuse: [T("Refusé", "Refused"), "bouclier"] };
+  function badge(p) { var b = p.etat === "attente" || p.etat === "refuse" ? p.etat : p.badge; return b ? h("span", { class: "badge b-" + b }, dessin(BADGES[b][1]), BADGES[b][0]) : null; }
+  function qui(p, taille) { return h("button", { class: "qui", type: "button", onclick: function (e) { e.stopPropagation(); aller("profil", { id: p.id }); } }, rond(p, taille || 26), h("b", null, p.pseudo), p.role === "admin" || p.role === "modo" ? h("span", { class: "petit doux" }, p.role === "admin" ? "APslicer" : T("Modérateur", "Moderator")) : null); }
+  function carte(p) {
+    function ouvre() { aller("partage", { id: p.id }); }
+    return h("article", { class: "carte ouvre", onclick: ouvre }, p.photo && h("img", { class: "vue", src: fichier_url(p.photo), alt: "", loading: "lazy" }),
+      h("div", { class: "corps" }, badge(p), h("h3", null, h("button", { type: "button", onclick: function (e) { e.stopPropagation(); ouvre(); } }, p.titre)), p.imprimante && h("p", { class: "petit" }, p.imprimante), p.filament && h("p", { class: "petit doux" }, p.filament), p.genre === "question" && p.texte && h("p", { class: "petit doux" }, p.texte.slice(0, 140) + (p.texte.length > 140 ? "…" : "")),
+        h("div", { class: "bas" }, qui(p.auteur, 22), h("span", { class: "pousse", title: T("J’aime", "Likes") }, dessin("coeur"), nombre(p.aimes)), h("span", { title: T("Réponses", "Replies") }, dessin("bulle"), nombre(p.reponses)))));
+  }
+  function grille(l) { return h("div", { class: "grille" }, l.map(carte)); }
+  function vide(icone, titre, texte, action) { return h("div", { class: "vide" }, dessin(icone), h("h2", null, titre), texte && h("p", null, texte), action); }
+  function personne(p, droite) { return h("div", { class: "ligne" }, qui(p, 38), p.bio && h("span", { class: "doux petit" }, p.bio.slice(0, 80)), h("div", { class: "pousse rang" }, droite)); }
+  function champ(nom, e, o) { o = o || {}; return h("label", { class: "champ" }, h("span", { class: o.oblige ? "oblige" : "" }, nom), e, o.aide && h("small", { class: "doux" }, o.aide)); }
+  function choix(liste, actif, change, nom) { return h("div", { class: "choix", role: "group", "aria-label": nom }, liste.map(function (c) { return h("button", { type: "button", "aria-pressed": String(c[0] === actif), onclick: function () { change(c[0]); } }, c[1]); })); }
+  function marque(p, genre, nom, icone, n) { // J'aime, favori, « ça marche chez moi »
+    var oui = (p.moi || []).indexOf(genre) >= 0, b = bouton(null, async function () {
+      if (!compte_requis()) return;
+      await occupe(b, async function () { if (await essayer(function () { return appel("marquer", { genre: genre, id: p.id, oui: !oui }); })) { oui = !oui; if (n !== undefined) n += oui ? 1 : -1; p.moi = (p.moi || []).filter(function (g) { return g !== genre; }).concat(oui ? [genre] : []); dire(); } });
+    });
+    function dire() { b.className = oui ? "actif plein" : ""; b.setAttribute("aria-pressed", oui); b.replaceChildren(dessin(icone), nom + (n ? " " + nombre(n) : "")); }
+    dire(); return b;
+  }
+  async function ranger(id) {
+    if (!compte_requis()) return;
+    var r = await essayer(function () { return appel("collections", { partage: id }); }); if (!r) return;
+    var zone = h("div", { class: "pile" }), d;
+    function ligne(c) { var k = h("input", { type: "checkbox", checked: !!c.dedans, onchange: async function () { if (!await essayer(function () { return appel("collection_modifier", { id: c.id, partage: id, oui: k.checked }); })) k.checked = !k.checked; } }); return h("label", { class: "case" }, k, c.nom); }
+    r.collections.forEach(function (c) { zone.append(ligne(c)); });
+    var i = h("input", { placeholder: T("Par exemple : Mes réglages PETG", "For example: My PETG settings"), "aria-label": T("Nouvelle collection", "New collection"), maxlength: 60 });
+    d = fenetre(T("Ranger dans une collection", "Save to a collection"), [zone, h("form", { class: "rang", onsubmit: async function (e) { e.preventDefault(); var n = i.value.trim(); if (!n) return; var c = await essayer(function () { return appel("collection_creer", { nom: n }); }); if (c && await essayer(function () { return appel("collection_modifier", { id: c.id, partage: id }); })) { zone.append(ligne({ id: c.id, nom: n, dedans: 1 })); i.value = ""; } } }, h("div", { style: { flex: 1 } }, i), h("button", null, T("Créer", "Create"))), h("div", null, bouton(T("Terminé", "Done"), function () { d.close(); }, "fort"))]);
+  }
+
+  // ---------- pont avec APslicer ----------
+  var attente_pont = {};
+  window.apsCommunaute = function (quoi, r) { if (attente_pont[quoi]) { attente_pont[quoi](r); delete attente_pont[quoi]; } };
+  function pont(quoi, d) {
+    return new Promise(function (ok) {
+      if (!window.wx || !window.wx.postMessage) return ok(window.APS_PONT_ESSAI ? window.APS_PONT_ESSAI(quoi, d) : null);
+      attente_pont[quoi] = ok; window.wx.postMessage(JSON.stringify(Object.assign({ aps: "communaute", quoi: quoi }, d)));
+    });
+  }
+
+  // ---------- pages ----------
+  var NOMS = { imprimante: T("Imprimante", "Printer"), impression: T("Impression", "Print settings"), filament: T("Filament", "Filament") };
+  var VUES = {
+    fermee: function () {
+      page.append(h("div", { class: "cadre etroit" }, vide("groupe", T("La communauté arrive bientôt", "The community is coming soon"), T("Tu pourras y partager tes réglages avec des preuves, poser tes questions et t’entraider. Uniquement autour d’APslicer et de l’impression 3D.", "You will be able to share your settings with proof, ask questions and help each other. Only about APslicer and 3D printing."),
+        [bouton(T("En attendant, rejoins le Discord", "Meanwhile, join us on Discord"), function () { window.open(DISCORD, "_blank"); }, "fort"), bouton(T("J’ai un code de testeur", "I have a tester code"), async function () {
+          var c = await demander_texte(T("Code de testeur", "Tester code"), "", "", T("Entrer", "Enter")); if (!c) return;
+          S.essai = c.trim(); S.serveur = S.serveur_essai; if (await essayer(function () { return appel("chercher", {}); })) { garder("essai", S.essai); pont("etat", { ouverte: true }); S.avant = []; aller("decouvrir", {}, true); } else { S.essai = null; S.serveur = null; }
+        }, "nu")])));
+    },
+    panne: function () { page.append(h("div", { class: "cadre" }, vide("horloge", T("La communauté ne répond pas", "The community is not answering"), T("Vérifie ta connexion Internet. Tout le reste d’APslicer marche sans elle.", "Check your internet connection. The rest of APslicer works without it."), bouton(T("Réessayer", "Try again"), demarrer, "fort")))); },
+
+    decouvrir: async function (o, t) {
+      o.quoi = o.quoi || "reglage"; o.tri = o.tri || "recent";
+      var i = h("input", { type: "search", value: o.q || "", maxlength: 100, placeholder: T("Cherche une imprimante, un filament, une question…", "Search a printer, a filament, a question…"), "aria-label": T("Rechercher", "Search") }), zone = h("div", { class: "pile", "aria-live": "polite" }), options = h("div", { class: "rang" }), attente, demande = 0;
+      function dessiner_options() {
+        remplir(options, choix([["reglage", T("Réglages", "Settings")], ["question", T("Questions", "Questions")], ["profil", T("Personnes", "People")], ["groupe", T("Groupes", "Groups")]], o.quoi, function (v) { o.quoi = v; dessiner_options(); chercher(); }, T("Chercher dans", "Search in")),
+          (o.quoi === "reglage" || o.quoi === "question") && [S.moi && h("label", { class: "case pousse" }, h("input", { type: "checkbox", checked: !!o.suivis, onchange: function (e) { o.suivis = e.target.checked; chercher(); } }), T("Seulement ceux que je suis", "Only people I follow")),
+            h("select", { class: "court" + (S.moi ? "" : " pousse"), "aria-label": T("Trier", "Sort"), onchange: function (e) { o.tri = e.target.value; chercher(); } }, [["recent", T("Plus récents", "Most recent")], ["aimes", T("Plus aimés", "Most liked")]].concat(o.quoi === "reglage" ? [["verifie", T("Mieux prouvés", "Best proven")]] : []).map(function (c) { return h("option", { value: c[0], selected: c[0] === o.tri }, c[1]); }))]);
+      }
+      async function chercher(suite) {
+        var n = ++demande; o.q = i.value.trim(); if (!suite) o.page = 0;
+        var r = await essayer(function () { return appel("chercher", { q: o.q, quoi: o.quoi, tri: o.tri, page: o.page, suivis: !!o.suivis }); });
+        if (!encore(t) || n !== demande) return;
+        if (!suite) zone.replaceChildren();
+        if (!r) { if (!suite) zone.append(h("div", null, bouton(T("Réessayer", "Try again"), function () { chercher(); }))); return; }
+        if (r.compris && !suite) zone.append(h("p", { class: "doux" }, T("Résultats pour « ", "Results for “") + r.compris + T(" »", "”")));
+        var l = r.resultats;
+        if (!l.length && !suite) zone.append(o.q ? vide("cherche", T("Aucun résultat trouvé", "No results found"), T("Personne n’en a encore parlé. Lance le sujet !", "Nobody has talked about it yet. Start the topic!"), bouton(T("Poser la question", "Ask the question"), function () { if (compte_requis()) aller("question", { titre: o.q }); }, "fort"))
+          : o.quoi === "groupe" ? vide("groupe", T("Aucun groupe public", "No public group"), T("Crée le premier depuis Messages.", "Create the first one from Messages.")) : vide(o.quoi === "question" ? "bulle" : "reglages", o.suivis ? T("Rien de nouveau ici", "Nothing new here") : o.quoi === "question" ? T("Aucune question pour l’instant", "No questions yet") : T("Aucun réglage partagé pour l’instant", "No shared settings yet"), o.suivis ? T("Les personnes que tu suis n’ont encore rien publié.", "The people you follow haven’t published anything yet.") : T("Sois la première personne à en publier.", "Be the first to publish one."),
+            bouton(o.quoi === "question" ? T("Poser une question", "Ask a question") : T("Partager mes réglages", "Share my settings"), function () { if (compte_requis()) aller(o.quoi === "question" ? "question" : "partager"); }, "fort")));
+        var ancien = zone.querySelector(".encore"); if (ancien) ancien.remove();
+        if (l.length) zone.append(o.quoi === "profil" ? h("div", { class: "boite" }, l.map(function (p) { return personne(p, h("span", { class: "doux petit" }, T("Abonnés : ", "Followers: ") + nombre(p.abonnes))); })) : o.quoi === "groupe" ? h("div", { class: "boite" }, l.map(ligne_groupe)) : grille(l));
+        if (r.suite) zone.append(h("div", { class: "encore" }, bouton(T("Voir la suite", "Show more"), function () { o.page++; chercher(true); })));
+      }
+      i.oninput = function () { clearTimeout(attente); attente = setTimeout(chercher, 450); };
+      dessiner_options();
+      page.append(h("div", { class: "cadre" }, h("div", { class: "accroche" }, h("form", { class: "cherche", role: "search", onsubmit: function (e) { e.preventDefault(); clearTimeout(attente); chercher(); } }, dessin("cherche"), i), options), zone));
+      chercher();
+    },
+
+    partage: async function (o, t) {
+      var cadre = h("div", { class: "cadre pile" }, lien_retour()); page.append(cadre);
+      var r = await essayer(function () { return appel("partage", { id: o.id }); }); if (!encore(t)) return; if (!r) return retour();
+      var p = r.partage, mien = S.moi && S.moi.id === p.auteur.id, chef = S.compte.chef;
+      var liste = h("div"), te = h("textarea", { placeholder: p.genre === "question" ? T("Ta réponse", "Your answer") : T("Une question ou un conseil sur ce réglage", "A question or a tip about these settings"), "aria-label": T("Répondre", "Reply"), maxlength: 2000 }), er = h("p", { class: "erreur", role: "alert" });
+      function reponse(a) { return h("div", { class: "ligne", style: { alignItems: "flex-start" } }, h("div", { style: { flex: 1, minWidth: 0 } }, h("div", { class: "rang" }, qui(a.auteur, 26), h("span", { class: "doux petit" }, quand(a.cree))), h("p", { class: "texte", style: { margin: "6px 0" } }, avec_liens(a.texte)), marque(a, "aime_reponse", T("Utile", "Helpful"), "coeur", a.aimes)),
+        petit("points", T("Plus d’options", "More options"), function (e) { var moi = S.moi && S.moi.id === a.auteur.id; menu(e.currentTarget, [!moi && [T("Signaler", "Report"), function () { signaler("reponse", a.id); }], (moi || chef) && [T("Supprimer", "Delete"), async function () { if (await essayer(function () { return appel("supprimer_reponse", { id: a.id }); })) aller("partage", o, true); }, "danger"]]); })); }
+      r.reponses.forEach(function (a) { liste.append(reponse(a)); });
+      var infos = h("dl");
+      [[T("Imprimante", "Printer"), p.imprimante], [T("État", "Condition"), p.genre === "reglage" && (p.modifiee ? T("Modifiée : ", "Modified: ") + p.modifs : T("D’origine", "Original"))], [T("Filament", "Filament"), p.filament], [T("Contient", "Contains"), p.quoi && p.quoi.split(",").map(function (q) { return NOMS[q]; }).join(", ")]].forEach(function (l) { if (l[1]) infos.append(h("dt", null, l[0]), h("dd", null, l[1])); });
+      var cote = h("aside", { class: "colle pile" }, h("div", { class: "boite pile" }, badge(p), h("h1", null, p.titre), h("div", { class: "rang" }, qui(p.auteur, 30), h("span", { class: "doux petit" }, quand(p.cree))), p.etat === "attente" && h("p", null, T("Une personne regarde tes preuves. Ensuite, tout le monde verra ce réglage.", "A person is checking your proof. Then everyone will see these settings.")), p.motif && h("p", { class: "erreur" }, p.motif), infos.children.length > 0 && infos,
+        p.genre === "reglage" && bouton(T("Essayer ce réglage", "Try these settings"), function (e) { appliquer(p, e.currentTarget); }, "fort", "reglages"),
+        h("div", { class: "rang" }, marque(p, "aime", T("J’aime", "Like"), "coeur", p.aimes), p.genre === "reglage" && !mien && marque(p, "confirme", T("Ça marche chez moi", "Works for me"), "ok", p.confirmes), marque(p, "favori", T("Favori", "Favourite"), "etoile"), bouton(T("Ranger", "Save"), function () { ranger(p.id); }, "", "ranger"),
+          petit("points", T("Plus d’options", "More options"), function (e) { menu(e.currentTarget, [!mien && [T("Signaler", "Report"), function () { signaler("partage", p.id); }], (mien || chef) && [T("Supprimer", "Delete"), async function () { if (await demander(T("Supprimer « ", "Delete “") + p.titre + T(" » ?", "”?"), T("Les réponses partent aussi. C’est définitif.", "The replies go too. This can’t be undone."), T("Supprimer", "Delete"), true) && await essayer(function () { return appel("supprimer_partage", { id: p.id }); })) { bulle(T("C’est supprimé.", "Deleted.")); retour(); } }, "danger"]]); }))),
+        chef && p.etat !== "visible" && juge(p));
+      cadre.append(h("div", { class: "fiche" }, h("div", { class: "pile" }, h("div", { class: "medias" }, p.photo && h("img", { class: "grand", src: fichier_url(p.photo), alt: T("Photo de l’impression", "Photo of the print"), onclick: function () { voir(p.photo); } }), p.video && h("video", { src: fichier_url(p.video), controls: true, loop: true, muted: true, playsinline: true, preload: "metadata" })), p.texte && h("p", { class: "texte" }, avec_liens(p.texte)), p.reglages && tableau(p.reglages),
+        h("h2", null, p.genre === "question" ? T("Réponses", "Answers") : T("Discussion", "Discussion")), r.reponses.length ? liste : h("p", { class: "doux" }, T("Personne n’a encore répondu.", "Nobody has replied yet.")),
+        p.etat === "visible" && (S.moi ? h("form", { class: "pile", onsubmit: async function (e) { e.preventDefault(); var b = e.submitter; await occupe(b, async function () { if (await essayer(function () { return appel("repondre", { id: p.id, texte: te.value }); }, er) && encore(t)) aller("partage", o, true); }); } }, te, er, h("div", null, h("button", { class: "fort" }, T("Répondre", "Reply")))) : h("div", null, bouton(T("Se connecter pour répondre", "Log in to reply"), compte_requis)))), cote));
+    },
+
+    question: function (o) {
+      if (!compte_requis()) return;
+      var ti = h("input", { value: o.titre || "", maxlength: 120, placeholder: T("Par exemple : ma première couche se décolle", "For example: my first layer comes off") }), im = h("input", { maxlength: 120 }), te = h("textarea", { maxlength: 4000 }), er = h("p", { class: "erreur", role: "alert" }), ph = zone_photo("photo", { max: 1600, poids: 700000 }, false);
+      pont("reglages").then(function (r) { if (r && !im.value) im.value = r.imprimante || ""; });
+      page.append(h("div", { class: "cadre etroit pile" }, lien_retour(), h("h1", null, T("Poser une question", "Ask a question")), h("form", { class: "pile", onsubmit: async function (e) { e.preventDefault(); var b = e.submitter; await occupe(b, async function () { var r = await essayer(async function () { return appel("partager", { genre: "question", titre: ti.value, imprimante: im.value, texte: te.value, photo: await ph.envoyer() }); }, er); if (r) { S.avant.pop(); aller("partage", { id: r.id }); } }); } },
+        champ(T("Ta question", "Your question"), ti, { oblige: true }), champ(T("Ton imprimante", "Your printer"), im), champ(T("Explique un peu plus", "Explain a little more"), te), champ(T("Une photo du problème", "A photo of the problem"), ph.zone, { aide: T("Ça aide beaucoup à te répondre.", "It really helps people answer you.") }), er, h("div", null, h("button", { class: "fort" }, T("Publier", "Publish")))))); ti.focus();
+    },
+
+    partager: async function (o, t) { // trois étapes courtes ; APslicer remplit ce qu'il sait
+      if (!compte_requis()) return;
+      var r = await pont("reglages"); if (!encore(t)) return;
+      var cadre = h("div", { class: "cadre etroit pile" }, lien_retour()); page.append(cadre);
+      if (!r || !r.lots) return cadre.append(vide("reglages", T("Ouvre cette page dans APslicer", "Open this page in APslicer"), T("Il y prend l’imprimante, le filament et les réglages choisis.", "It takes the printer, filament and settings you chose.")));
+      var code = await essayer(function () { return appel("code_preuve"); }); if (!encore(t) || !code) return code || retour();
+      var garde = { impression: true, filament: true, imprimante: false }, etape = 0, corps = h("div", { class: "pile" }), barres = [0, 1, 2].map(function () { return h("i"); });
+      var ti = h("input", { maxlength: 120, placeholder: T("Par exemple : PETG sans fils, belle surface", "For example: PETG without strings, nice surface") }), mo = h("input", { maxlength: 300, placeholder: T("Par exemple : direct drive, Klipper", "For example: direct drive, Klipper") }), te = h("textarea", { maxlength: 4000, placeholder: T("Pièce imprimée, temps, conseils…", "Printed part, time, tips…") }), modif = null, er = h("p", { class: "erreur", role: "alert" });
+      if (o.quoi) Object.keys(garde).forEach(function (k) { garde[k] = o.quoi === "tout" || o.quoi === k; });
+      var ph = zone_photo("photo", { max: 1600, poids: 900000 }, true), vi = zone_video();
+      function suite(n) { etape = n; er.textContent = ""; barres.forEach(function (b, i) { b.className = i <= n ? "fait" : ""; }); corps.replaceChildren.apply(corps, ETAPES[n]().concat([er])); page.scrollTop = 0; }
+      function pied(nom, action) { return h("div", { class: "rang" }, bouton(nom, action, "fort"), etape > 0 && bouton(T("Retour", "Back"), function () { suite(etape - 1); })); }
+      var ETAPES = [function () {
+        return [h("h2", null, T("1. Ce que tu partages", "1. What you share")), h("div", { class: "boite pile" }, [["impression", r.impression], ["filament", r.filament], ["imprimante", r.imprimante]].map(function (l) { return h("label", { class: "case" }, h("input", { type: "checkbox", checked: garde[l[0]], onchange: function (e) { garde[l[0]] = e.target.checked; } }), h("span", null, h("b", null, NOMS[l[0]]), h("br"), h("span", { class: "doux" }, l[1]))); })),
+          h("p", { class: "doux petit" }, T("Ton adresse d’imprimante, tes clés et tes mots de passe ne sont jamais envoyés.", "Your printer’s address, your keys and your passwords are never sent.")),
+          h("fieldset", { class: "boite pile", style: { margin: 0 } }, h("legend", { class: "oblige" }, h("b", null, T("Ton imprimante est…", "Your printer is…"))), [[false, T("D’origine", "Original")], [true, T("Modifiée", "Modified")]].map(function (c) { return h("label", { class: "case" }, h("input", { type: "radio", name: "modif", checked: modif === c[0], onchange: function () { modif = c[0]; zm.hidden = !modif; } }), c[1]); }), zm),
+          pied(T("Suivant", "Next"), function () { if (!garde.impression && !garde.filament && !garde.imprimante) er.textContent = T("Coche au moins une case.", "Tick at least one box."); else if (modif === null) er.textContent = T("Dis si l’imprimante est d’origine ou modifiée.", "Say whether the printer is original or modified."); else if (modif && !mo.value.trim()) er.textContent = erreur({ code: "modifs" }); else suite(1); })];
+      }, function () {
+        return [h("h2", null, T("2. Tes preuves", "2. Your proof")), h("div", { class: "boite pile" }, h("p", null, T("Écris ce code sur un papier, puis pose-le à côté de ta pièce. Il doit se voir sur la photo et dans la vidéo.", "Write this code on paper, then put it next to your part. It must be visible in the photo and in the video.")), h("div", { class: "code" }, code.code), h("p", { class: "doux petit" }, T("Il est à toi, et valable jusqu’au ", "It is yours, and valid until ") + new Date(code.expire).toLocaleString(APS_REGION, { dateStyle: "medium", timeStyle: "short" }) + ".")),
+          h("div", { class: "deux" }, champ(T("Photo", "Photo"), ph.zone, { oblige: true, aide: T("JPG, PNG ou WebP. La taille est réduite toute seule.", "JPG, PNG or WebP. The size is reduced automatically.") }), champ(T("Vidéo", "Video"), vi.zone, { oblige: true, aide: T("10 secondes gardées, sans le son.", "10 seconds kept, without sound.") })),
+          h("p", { class: "doux petit" }, T("Les images faites par une IA sont refusées.", "AI-made images are refused.")), pied(T("Suivant", "Next"), function () { if (!ph.pret() || !vi.pret()) er.textContent = erreur({ code: "preuves" }); else suite(2); })];
+      }, function () {
+        var av = h("progress", { max: 1, value: 0, hidden: true });
+        return [h("h2", null, T("3. Un titre, et c’est fini", "3. A title, and you’re done")), champ(T("Titre", "Title"), ti, { oblige: true }), champ(T("Description (conseillée)", "Description (recommended)"), te), av, pied(T("Publier", "Publish"), async function (e) {
+          await occupe(e.currentTarget, async function () {
+            if (ti.value.trim().length < 4) { er.textContent = T("Mets un titre de quelques mots.", "Add a title of a few words."); return; }
+            av.hidden = false; av.removeAttribute("value");
+            var lots = {}; Object.keys(garde).forEach(function (k) { if (garde[k] && r.lots[k]) lots[k] = r.lots[k]; });
+            var q = await essayer(async function () { var a = await ph.envoyer(), b = await vi.envoyer(); return appel("partager", { genre: "reglage", titre: ti.value, texte: te.value, imprimante: r.modele || r.imprimante, filament: r.filament, modifiee: modif, modifs: modif ? mo.value : "", reglages: lots, photo: a, video: b }); }, er);
+            av.hidden = true; if (!q) return;
+            bulle(q.etat === "visible" ? T("C’est publié.", "Published.") : T("C’est envoyé. Une personne va vérifier tes preuves.", "Sent. A person will check your proof.")); S.avant.pop(); aller("partage", { id: q.id });
+          });
+        })];
+      }];
+      var zm = h("div", { hidden: true }, champ(T("Ce qui a changé", "What was changed"), mo, { oblige: true }));
+      cadre.append(h("h1", null, T("Partager mes réglages", "Share my settings")), h("div", { class: "etapes", "aria-hidden": "true" }, barres), corps); suite(0);
+    },
+
+    notifs: async function (o, t) {
+      var cadre = h("div", { class: "cadre etroit pile" }, lien_retour(), h("h1", null, T("Notifications", "Notifications"))); page.append(cadre);
+      var r = await essayer(function () { return appel("notifs"); }); if (!r || !encore(t)) return;
+      S.compte.notifs = 0; barre();
+      var DIT = { reponse: T("a répondu à ta publication", "replied to your post"), aime: T("aime ta publication", "likes your post"), confirme: T("confirme que ton réglage marche", "confirms that your settings work"), aime_reponse: T("trouve ta réponse utile", "finds your reply helpful"), suivi: T("te suit", "follows you"), demande_ami: T("veut être ton ami", "wants to be your friend"), ami: T("a accepté ta demande d’ami", "accepted your friend request"), invitation: T("t’invite dans un groupe", "invites you to a group"),
+        demande_groupe: T("veut entrer dans ton groupe", "wants to join your group"), accepte_groupe: T("t’a accepté dans le groupe", "accepted you into the group"), nouveau: T("a publié quelque chose", "published something"), publie: T("Ton réglage est vérifié et visible par tous", "Your settings are checked and visible to everyone"), refuse: T("Ton réglage n’a pas été accepté. Regarde pourquoi.", "Your settings were not accepted. See why.") };
+      cadre.append(r.notifs.length ? h("div", { class: "boite" }, r.notifs.map(function (n) {
+        var seul = n.genre === "publie" || n.genre === "refuse";
+        return h("button", { class: "fil", type: "button", onclick: function () { if (["suivi", "ami"].indexOf(n.genre) >= 0) aller("profil", { id: n.cible }); else if (["demande_ami", "invitation"].indexOf(n.genre) >= 0) aller("messages"); else if (/groupe$/.test(n.genre)) aller("messages", { groupe: n.cible }); else if (n.genre !== "aime_reponse") aller("partage", { id: n.cible }); } }, seul ? h("span", { class: "rond", style: { width: "36px", height: "36px", background: "var(--haut)", color: "var(--texte)" } }, dessin("bouclier")) : rond(n, 36), h("div", null, h("span", { style: { fontWeight: n.lu ? 400 : 600 } }, (seul ? "" : (n.pseudo || "?") + " ") + (DIT[n.genre] || "")), h("br"), h("span", { class: "doux petit" }, quand(n.cree))));
+      })) : vide("cloche", T("Rien pour l’instant", "Nothing yet"), T("Les réponses et les nouveautés des personnes que tu suis arriveront ici.", "Replies and news from the people you follow will arrive here.")));
+    },
+
+    profil: async function (o, t) {
+      if (!o.id && !compte_requis()) return;
+      var id = o.id || S.moi.id, mien = S.moi && id === S.moi.id, cadre = h("div", { class: "cadre" }, S.avant.length > 0 && lien_retour()); page.append(cadre);
+      var r = await essayer(function () { return appel("profil", { id: id }); }); if (!encore(t)) return; if (!r) return retour();
+      var p = r.profil, l = r.lien, zone = h("div", { class: "pile" }), refaire = function () { aller("profil", o, true); }, agir = async function (a, d) { if (await essayer(function () { return appel(a, Object.assign({ id: id }, d)); })) { rafraichir(); if (encore(t)) refaire(); } };
+      var actions = mien ? [bouton(T("Modifier mon profil", "Edit my profile"), function () { aller("reglages"); }, "", "reglages")] : S.moi ? [
+        l.ami === "oui" ? bouton(T("Écrire", "Write"), function () { aller("messages", { fil: fil_de(id) }); }, "fort", "bulle") : l.ami === "recue" ? bouton(T("Accepter comme ami", "Accept as friend"), function () { agir("ami"); }, "fort", "ok") : bouton(l.ami === "envoyee" ? T("Demande envoyée", "Request sent") : T("Ajouter en ami", "Add as friend"), function () { agir("ami"); }, "", "plus", { disabled: l.ami === "envoyee" || l.bloque }),
+        bouton(l.suivi ? T("Suivi", "Following") : T("Suivre", "Follow"), function () { agir("suivre", { oui: !l.suivi }); }, l.suivi ? "actif" : "", null, { disabled: l.bloque }),
+        petit("points", T("Plus d’options", "More options"), function (e) { menu(e.currentTarget, [[l.favori ? T("Retirer des favoris", "Remove from favourites") : T("Mettre en favori", "Add to favourites"), function () { agir("marquer", { genre: "favori_profil", oui: !l.favori }); }], l.ami !== "non" && [l.ami === "oui" ? T("Retirer de mes amis", "Remove from my friends") : T("Annuler la demande", "Cancel the request"), function () { agir("ami", { oui: false }); }], [T("Signaler", "Report"), function () { signaler("profil", id); }], [l.bloque ? T("Débloquer", "Unblock") : T("Bloquer", "Block"), async function () { if (l.bloque || await demander(T("Bloquer ", "Block ") + p.pseudo + " ?", T("Vous ne verrez plus ce que l’autre publie et vous ne pourrez plus vous écrire.", "You will no longer see each other’s posts or be able to write to each other."), T("Bloquer", "Block"), true)) agir("bloquer", { oui: !l.bloque }); }, "danger"],
+          S.compte.chef && p.role !== "admin" && [T("Suspendre 7 jours", "Suspend for 7 days"), function () { agir("bannir", { jours: 7 }); }, "danger"], S.compte.chef && p.role !== "admin" && [T("Bannir", "Ban"), function () { agir("bannir", { jours: 36500 }); }, "danger"], S.moi.role === "admin" && p.role !== "admin" && [p.role === "modo" ? T("Retirer le rôle de modérateur", "Remove the moderator role") : T("Nommer modérateur", "Make moderator"), function () { agir("role", { role: p.role === "modo" ? "membre" : "modo" }); }]]); })] : [bouton(T("Suivre", "Follow"), compte_requis)];
+      cadre.append(h("div", { class: "banniere", style: { backgroundImage: p.banniere ? "url(" + fichier_url(p.banniere) + ")" : "", backgroundColor: p.couleur || "" } }), h("div", { class: "tete" }, rond(p, 104), h("div", { class: "nom" }, h("h1", null, p.pseudo), h("p", { class: "doux" }, T("Abonnés : ", "Followers: ") + nombre(p.abonnes) + " · " + T("Abonnements : ", "Following: ") + nombre(p.suivis))), h("div", { class: "rang" }, actions)), p.bio && h("p", { class: "texte", style: { margin: "0 18px 18px" } }, avec_liens(p.bio)), zone);
+      var quoi = o.quoi || "partages";
+      function montrer(q) {
+        o.quoi = quoi = q; var d = h("div");
+        zone.replaceChildren(h("div", null, choix([["partages", T("Publications", "Posts")]].concat(mien ? [["favoris", T("Favoris", "Favourites")]] : [], mien || r.collections.length ? [["collections", T("Collections", "Collections")]] : []), q, montrer, T("Afficher", "Show"))), d);
+        if (q === "partages") d.append(r.partages.length ? grille(r.partages) : vide("reglages", mien ? T("Tu n’as encore rien publié", "You haven’t published anything yet") : T("Aucune publication", "No posts"), null, mien && bouton(T("Partager mes réglages", "Share my settings"), function () { aller("partager"); }, "fort")));
+        if (q === "collections") d.append(r.collections.length ? h("div", { class: "boite" }, r.collections.map(function (c) { return h("div", { class: "ligne" }, h("button", { class: "qui", type: "button", onclick: function () { aller("collection", { id: c.id }); } }, dessin("ranger"), h("b", null, c.nom)), h("span", { class: "doux petit" }, c.n + " · " + (c.publique ? T("visible par tous", "visible to everyone") : T("privée", "private")))); })) : vide("ranger", T("Aucune collection", "No collections"), T("Ouvre un réglage et clique sur « Ranger » pour créer la première.", "Open some settings and click “Save” to create the first one.")));
+        if (q === "favoris") essayer(function () { return appel("favoris"); }).then(function (f) { if (!f || !encore(t) || quoi !== q) return; d.append(f.partages.length || f.profils.length ? h("div", { class: "pile" }, f.profils.length > 0 && h("div", { class: "boite" }, f.profils.map(function (x) { return personne(x); })), f.partages.length > 0 && grille(f.partages)) : vide("etoile", T("Aucun favori", "No favourites"), T("Mets un réglage en favori pour le retrouver ici.", "Add settings to your favourites to find them here."))); });
+      }
+      montrer(quoi);
+    },
+
+    collection: async function (o, t) {
+      var cadre = h("div", { class: "cadre pile" }, lien_retour()); page.append(cadre);
+      var r = await essayer(function () { return appel("collection", { id: o.id }); }); if (!encore(t)) return; if (!r) return retour();
+      var c = r.collection, mien = S.moi && c.compte === S.moi.id, modifier = async function (d) { if (await essayer(function () { return appel("collection_modifier", Object.assign({ id: c.id }, d)); })) d.supprimer ? retour() : aller("collection", o, true); };
+      cadre.append(h("div", { class: "rang" }, h("h1", null, c.nom), h("span", { class: "doux" }, c.pseudo + " · " + (c.publique ? T("visible par tous", "visible to everyone") : T("privée", "private"))), mien && h("div", { class: "pousse rang" }, bouton(c.publique ? T("Rendre privée", "Make private") : T("Rendre visible par tous", "Make visible to everyone"), function () { modifier({ publique: !c.publique }); }), petit("points", T("Plus d’options", "More options"), function (e) { menu(e.currentTarget, [[T("Renommer", "Rename"), async function () { var n = await demander_texte(T("Renommer", "Rename"), "", c.nom, T("Enregistrer", "Save")); if (n) modifier({ nom: n }); }], [T("Supprimer", "Delete"), async function () { if (await demander(T("Supprimer cette collection ?", "Delete this collection?"), T("Les réglages qu’elle contient restent en ligne.", "The settings in it stay online."), T("Supprimer", "Delete"), true)) modifier({ supprimer: true }); }, "danger"]]); }))), r.partages.length ? grille(r.partages) : vide("ranger", T("Cette collection est vide", "This collection is empty")));
+    },
+
+    reglages: function () {
+      if (!compte_requis()) return;
+      var m = S.moi, er = h("p", { class: "erreur", role: "alert" }), ps = h("input", { value: m.pseudo, maxlength: 24 }), bi = h("textarea", { value: m.bio, maxlength: 400 }), co = h("input", { type: "color", value: m.couleur || "#3a3d44", style: { width: "70px", height: "40px", padding: "3px" } }), photo = zone_photo("avatar", { l: 400, h: 400, poids: 200000 }, false, m.photo), ban = zone_photo("banniere", { l: 1600, h: 400, poids: 500000 }, false, m.banniere);
+      var theme = lire("theme") || "auto", taille = lire("taille") || "14";
+      function bloc(titre) { return h("section", { class: "boite pile" }, h("h2", null, titre), [].slice.call(arguments, 1)); }
+      async function mdp(titre, aide) { return new Promise(function (ok) { var i = h("input", { type: "password", autocomplete: "current-password", "aria-label": T("Mot de passe", "Password") }), v = null, d = fenetre(titre, h("form", { class: "pile", onsubmit: function (e) { e.preventDefault(); v = i.value; d.close(); } }, h("p", null, aide), i, h("div", { class: "rang" }, h("button", { class: "fort" }, T("Continuer", "Continue")), bouton(T("Annuler", "Cancel"), function () { d.close(); })))); d.addEventListener("close", function () { ok(v); }); }); }
+      async function ma_cle(x) { return cle_de(x, (await appel("sel", { pseudo: S.moi.pseudo })).sel); }
+      page.append(h("div", { class: "cadre etroit pile" }, lien_retour(), h("h1", null, T("Paramètres de mon profil", "My profile settings")),
+        bloc(T("Profil", "Profile"), h("div", { class: "deux" }, champ(T("Photo", "Photo"), photo.zone, { aide: T("Recadrée en rond toute seule.", "Cropped to a circle automatically.") }), champ(T("Bannière", "Banner"), ban.zone, { aide: T("Recadrée en large toute seule.", "Cropped to a wide shape automatically.") })), champ(T("Pseudo", "Username"), ps, { aide: T("Trois changements par mois au plus.", "Three changes a month at most.") }), champ(T("Présentation", "About me"), bi), champ(T("Couleur derrière ma bannière", "Colour behind my banner"), co), er,
+          h("div", null, bouton(T("Enregistrer", "Save"), async function (e) { await occupe(e.currentTarget, async function () { var r = await essayer(async function () { var d = { pseudo: ps.value.trim(), bio: bi.value, couleur: co.value }, a = await photo.envoyer(), b = await ban.envoyer(); if (a !== m.photo) d.photo = a; if (b !== m.banniere) d.banniere = b; return appel("modifier_moi", d); }, er); if (r) { m = S.moi = r.moi; barre(); bulle(T("C’est enregistré.", "Saved.")); } }); }, "fort"))),
+        bloc(T("Apparence", "Appearance"), h("div", { class: "rang" }, choix([["auto", T("Comme APslicer", "Like APslicer")], ["sombre", T("Sombre", "Dark")], ["clair", T("Clair", "Light")]], theme, function (v) { garder("theme", v); apparence(); aller("reglages", {}, true); }, T("Thème", "Theme")), choix([["14", T("Texte normal", "Normal text")], ["16", T("Grand", "Large")], ["18", T("Très grand", "Very large")]], taille, function (v) { garder("taille", v); apparence(); aller("reglages", {}, true); }, T("Taille du texte", "Text size")))),
+        bloc(T("Qui peut m’inviter dans un groupe ?", "Who can invite me to a group?"), choix([["tous", T("Tout le monde", "Everyone")], ["amis", T("Mes amis", "My friends")], ["personne", T("Personne", "Nobody")]], m.invitations, async function (v) { var r = await essayer(function () { return appel("modifier_moi", { invitations: v }); }); if (r) { S.moi = r.moi; aller("reglages", {}, true); } }, T("Invitations", "Invitations"))),
+        bloc(T("Sécurité", "Security"), h("p", { class: "doux" }, T("La double vérification demande un code de ton téléphone en plus du mot de passe. Il faut une application de codes gratuite, comme Aegis ou Google Authenticator.", "Two-step verification asks for a code from your phone on top of the password. You need a free code app, such as Aegis or Google Authenticator.")), h("div", { class: "rang" }, m.double ? bouton(T("Retirer la double vérification", "Turn off two-step verification"), async function () { var c = await demander_texte(T("Code de ton application", "Code from your app"), "", "", T("Retirer", "Turn off")); if (c && await essayer(function () { return appel("double_retirer", { code: c }); })) { S.moi.double = false; aller("reglages", {}, true); } }) : bouton(T("Activer la double vérification", "Turn on two-step verification"), activer_double, "", "bouclier"),
+          bouton(T("Changer de mot de passe", "Change my password"), async function () { var a = await mdp(T("Ton mot de passe actuel", "Your current password"), ""); if (!a) return; var n = await mdp(T("Nouveau mot de passe", "New password"), T("10 caractères au moins.", "At least 10 characters.")); if (!n) return; if (Array.from(n).length < 10) return bulle(T("Il faut au moins 10 caractères.", "At least 10 characters are needed.")); var s = hexa(hasard(16)); if (await essayer(async function () { return appel("mot_de_passe", { ancienne: await ma_cle(a), sel: s, cle: await cle_de(n, s) }); })) bulle(T("Mot de passe changé. Les autres appareils sont déconnectés.", "Password changed. Other devices are logged out.")); }),
+          bouton(T("Déconnecter les autres appareils", "Log out other devices"), async function () { if (await essayer(function () { return appel("sortir_partout"); })) bulle(T("C’est fait.", "Done.")); }))),
+        bloc(T("Personnes bloquées", "Blocked people"), (function () { var z = h("div", null); essayer(function () { return appel("bloques"); }).then(function (r) { if (r) z.append(r.profils.length ? h("div", null, r.profils.map(function (p) { return personne(p, bouton(T("Débloquer", "Unblock"), async function () { if (await essayer(function () { return appel("bloquer", { id: p.id, oui: false }); })) aller("reglages", {}, true); })); })) : h("p", { class: "doux" }, T("Personne.", "Nobody."))); }); return z; })()),
+        bloc(T("Mon compte", "My account"), h("div", { class: "rang" }, bouton(T("Me déconnecter", "Log out"), async function () { try { await appel("sortir"); } catch (e) {} deconnecter(); }), bouton(T("Télécharger mes données", "Download my data"), async function () { var r = await essayer(function () { return appel("mes_donnees"); }); if (r) enregistrer("APslicer_mes_donnees.json", JSON.stringify(r, null, 2)); }),
+          bouton(T("Supprimer mon compte", "Delete my account"), async function () { var a = await mdp(T("Supprimer ton compte ?", "Delete your account?"), T("Ton profil, tes publications, tes messages et tes fichiers seront effacés. C’est définitif. Écris ton mot de passe pour confirmer.", "Your profile, posts, messages and files will be erased. This can’t be undone. Type your password to confirm.")); if (a && await essayer(async function () { return appel("supprimer_compte", { cle: await ma_cle(a) }); })) { deconnecter(); bulle(T("Ton compte est effacé.", "Your account is erased.")); } }, "danger")))));
+    },
+
+    entrer: function (o) { // créer un compte, se connecter, mot de passe oublié
+      var mode = o.mode || "entrer", er = h("p", { class: "erreur", role: "alert" }), ps = h("input", { maxlength: 24, autocomplete: "username", autocapitalize: "off", spellcheck: "false" }), mp = h("input", { type: "password", autocomplete: mode === "entrer" ? "current-password" : "new-password" }), se = h("input", { placeholder: "XXXX-XXXX-XXXX-XXXX-XXXX", autocomplete: "off" }), ac = h("input", { type: "checkbox" }), titre = { entrer: T("Se connecter", "Log in"), creer: T("Créer mon compte", "Create my account"), secours: T("Mot de passe oublié", "Forgotten password") }[mode];
+      function vers(m) { aller("entrer", { mode: m, puis: o.puis }, true); }
+      async function reussi(j) { S.jeton = j; garder("jeton", j); await rafraichir(); var p = o.puis; S.avant = p && p.vue !== "decouvrir" ? [{ vue: "decouvrir", o: {} }] : []; p ? aller(p.vue, p.o, true) : aller("decouvrir", {}, true); }
+      async function valider(e) {
+        e.preventDefault(); var b = e.submitter || e.target.querySelector("button.fort");
+        await occupe(b, async function () {
+          await essayer(async function () {
+            var pseudo = ps.value.trim();
+            if (mode !== "entrer" && Array.from(mp.value).length < 10) { er.textContent = T("Le mot de passe doit faire au moins 10 caractères. Une petite phrase marche très bien.", "The password needs at least 10 characters. A short sentence works very well."); return; }
+            if (mode === "entrer") {
+              var d = { pseudo: pseudo, cle: await cle_de(mp.value, (await appel("sel", { pseudo: pseudo })).sel) }, r = await appel("entrer", d);
+              if (r.double) { d.code = await demander_texte(T("Code de ton application", "Code from your app"), T("Ouvre ton application de codes et recopie les 6 chiffres.", "Open your code app and copy the 6 digits."), "", T("Entrer", "Enter")); if (!d.code) return; r = await appel("entrer", d); }
+              return reussi(r.jeton);
+            }
+            if (mode === "creer" && !ac.checked) { er.textContent = T("Coche la case pour continuer.", "Tick the box to continue."); return; }
+            var s = hexa(hasard(16)), code = code_secours(), c = await cle_de(mp.value, s), k = await cle_secours(code), q = mode === "creer" ? await appel("inscrire", { pseudo: pseudo, sel: s, cle: c, secours: k, accord: true }) : await appel("secours", { pseudo: pseudo, secours: await cle_secours(se.value), sel: s, cle: c, nouveau_secours: k });
+            await montrer_code(code, pseudo); await reussi(q.jeton);
+          }, er);
+        });
+      }
+      page.append(h("div", { class: "cadre etroit pile", style: { maxWidth: "460px" } }, lien_retour(), h("h1", null, titre), mode === "creer" && h("p", { class: "doux" }, T("Gratuit, et sans adresse mail. Un pseudo et un mot de passe suffisent.", "Free, and no email address. A username and a password are enough.")), h("form", { class: "pile", onsubmit: valider }, champ(T("Pseudo", "Username"), ps), mode === "secours" && champ(T("Code de secours", "Recovery code"), se, { aide: T("Il t’a été donné à la création du compte.", "You were given it when you created the account.") }), champ(mode === "entrer" ? T("Mot de passe", "Password") : T("Choisis un mot de passe", "Choose a password"), mp, { aide: mode !== "entrer" && T("10 caractères au moins.", "At least 10 characters.") }),
+        mode === "creer" && h("label", { class: "case" }, ac, h("span", null, T("J’ai 15 ans ou plus, ou l’accord d’un parent, et je respecte les ", "I am 15 or older, or have a parent’s permission, and I follow the "), h("a", { href: "#", onclick: function (e) { e.preventDefault(); regles(); } }, T("règles de la communauté", "community rules")), ".")), er, h("button", { class: "fort" }, titre)),
+        h("div", { class: "rang" }, mode === "creer" ? bouton(T("J’ai déjà un compte", "I already have an account"), function () { vers("entrer"); }, "nu") : bouton(T("Créer un compte", "Create an account"), function () { vers("creer"); }, "nu"), mode === "entrer" && bouton(T("Mot de passe oublié", "Forgotten password"), function () { vers("secours"); }, "nu"), bouton(T("Les règles", "The rules"), regles, "nu")))); ps.focus();
+    },
+
+    messages: async function (o, t) {
+      if (!compte_requis()) return;
+      var liste = h("div", { class: "liste" }), echange = h("section", { class: "echange" }), cadre = h("div", { class: "discussions", style: { "--large": (lire("large") || 310) + "px" } }), poignee = h("div", { class: "poignee", role: "separator", tabindex: 0, "aria-label": T("Largeur de la liste", "Width of the list") }), ouvert = null, tirage = 0;
+      function large(n) { n = Math.max(220, Math.min(560, n)); cadre.style.setProperty("--large", n + "px"); garder("large", n); }
+      poignee.onpointerdown = function (e) { poignee.setPointerCapture(e.pointerId); poignee.onpointermove = function (v) { large(v.clientX); }; }; poignee.onpointerup = function () { poignee.onpointermove = null; }; poignee.onkeydown = function (e) { var d = { ArrowLeft: -20, ArrowRight: 20 }[e.key]; if (d) large(liste.offsetWidth + d); };
+      cadre.append(liste, poignee, echange); page.append(cadre);
+      echange.append(vide("bulle", T("Choisis une conversation", "Choose a conversation"), T("Seuls tes amis peuvent t’écrire. Un robot bloque les insultes, les arnaques et les liens dangereux.", "Only your friends can write to you. A bot blocks insults, scams and dangerous links.")));
+      async function charger_liste() {
+        var r = await essayer(async function () { var l = await Promise.all([appel("fils"), appel("amis")]); return { fils: l[0].fils, a: l[1] }; }); if (!r || !encore(t)) return;
+        var agir = function (a, d) { return async function () { if (await essayer(function () { return appel(a, d); })) { await rafraichir(); if (encore(t)) charger_liste(); } }; };
+        liste.replaceChildren.apply(liste, [h("div", { class: "rang", style: { marginBottom: "10px" } }, bouton(T("Nouvel ami", "New friend"), ajouter_ami, "", "plus"), bouton(T("Nouveau groupe", "New group"), function () { fiche_groupe(null, function (id) { aller("messages", { fil: "g:" + id }, true); }); }, "", "groupe"))]
+          .concat(r.a.recues.map(function (p) { return h("div", { class: "boite", style: { marginBottom: "8px", padding: "12px" } }, h("p", null, h("b", null, p.pseudo), " " + T("veut être ton ami", "wants to be your friend")), h("div", { class: "rang", style: { marginTop: "8px" } }, bouton(T("Accepter", "Accept"), agir("ami", { id: p.id }), "fort"), bouton(T("Refuser", "Decline"), agir("ami", { id: p.id, oui: false })))); }),
+            r.a.invitations.map(function (g) { return h("div", { class: "boite", style: { marginBottom: "8px", padding: "12px" } }, h("p", null, T("Invitation dans le groupe ", "Invitation to the group "), h("b", null, g.nom)), h("div", { class: "rang", style: { marginTop: "8px" } }, bouton(T("Accepter", "Accept"), agir("groupe_entrer", { id: g.id }), "fort"), bouton(T("Refuser", "Decline"), agir("groupe_entrer", { id: g.id, oui: false })))); }),
+            r.fils.length ? r.fils.map(function (f) { return h("button", { class: "fil", type: "button", "aria-current": String(ouvert === f.fil), "data-fil": f.fil, onclick: function () { ouvrir(f.fil, f); } }, rond({ nom: f.nom || "?", photo: f.photo }, 40), h("div", null, h("b", null, f.nom), h("p", { class: "doux petit" }, f.num ? (f.fil[0] === "g" && f.auteur ? f.auteur + " : " : "") + (f.efface ? T("Message supprimé", "Deleted message") : f.texte || T("Photo", "Photo")) : T("Dis bonjour !", "Say hello!"))), f.nouveau && ouvert !== f.fil && h("span", { class: "pastille", "aria-label": T("Nouveau", "New") }, "•")); }) : [h("p", { class: "doux", style: { padding: "12px" } }, T("Ajoute un ami avec son pseudo pour commencer à discuter.", "Add a friend by username to start talking."))]));
+        return r.fils;
+      }
+      async function ajouter_ami() {
+        var n = await demander_texte(T("Ajouter un ami", "Add a friend"), T("Écris son pseudo. La personne devra accepter.", "Type their username. They will have to accept."), "", T("Chercher", "Search")); if (!n) return;
+        var r = await essayer(function () { return appel("chercher", { quoi: "profil", q: n }); }); if (!r) return;
+        var l = r.resultats.filter(function (p) { return p.id !== S.moi.id; }), d = fenetre(T("Personnes trouvées", "People found"), [l.length ? h("div", null, l.slice(0, 8).map(function (p) { return h("div", { class: "ligne" }, rond(p, 36), h("b", null, p.pseudo), h("div", { class: "pousse" }, bouton(T("Demander", "Send request"), async function (e) { var b = e.currentTarget; if (await essayer(function () { return appel("ami", { id: p.id }); })) { b.textContent = T("Demande envoyée", "Request sent"); b.disabled = true; } }))); })) : h("p", null, T("Aucun résultat trouvé", "No results found")), h("div", null, bouton(T("Fermer", "Close"), function () { d.close(); charger_liste(); }))]);
+      }
+      async function ouvrir(fil, f) {
+        ouvert = o.fil = fil; cadre.classList.add("ouverte"); liste.querySelectorAll(".fil").forEach(function (b) { var ici = b.dataset.fil === fil; b.setAttribute("aria-current", ici); if (ici) { var p = b.querySelector(".pastille"); if (p) p.remove(); } });
+        var n = ++tirage, mots = h("div", { class: "mots", role: "log" }), te = h("textarea", { rows: 1, maxlength: 2000, placeholder: T("Ton message", "Your message"), "aria-label": T("Ton message", "Your message") }), er = h("p", { class: "erreur", role: "alert", style: { padding: "0 18px" } }), dernier = 0, heure = 0, vus = {}, photo = null, jointe = h("span", { class: "petit doux" }), prec = null, repos = 4000, role = null;
+        var groupe = fil[0] === "g" ? fil.slice(2) : null, autre = groupe ? null : fil.slice(2).split(":").filter(function (x) { return x !== S.moi.id; })[0];
+        function mot(m) {
+          var moi = m.auteur === S.moi.id, suite = prec && prec.auteur === m.auteur && m.cree - prec.cree < 300000; prec = m;
+          var e = h("div", { class: "mot" + (moi ? " moi" : "") + (suite ? " suite" : "") }, rond({ pseudo: m.pseudo || "?", photo: m.avatar }, 34), h("div", { class: "corps-mot" }, h("div", { class: "entete rang serre" }, h("b", null, m.pseudo || "?"), h("span", { class: "doux petit" }, " " + new Date(m.cree).toLocaleString(APS_REGION, { dateStyle: "short", timeStyle: "short" }))), m.efface ? h("p", { class: "doux" }, T("Message supprimé", "Deleted message")) : [m.texte && h("p", { class: "texte" }, avec_liens(m.texte), m.modifie ? h("span", { class: "doux petit" }, " " + T("(modifié)", "(edited)")) : null), m.photo && h("img", { class: "jointe", src: fichier_url(m.photo), alt: T("Photo", "Photo"), onclick: function () { voir(m.photo); } })]),
+            !m.efface && h("div", { class: "outils" }, petit("points", T("Plus d’options", "More options"), function (ev) { menu(ev.currentTarget, [moi && m.texte && [T("Modifier", "Edit"), async function () { var v = await demander_texte(T("Modifier le message", "Edit the message"), "", m.texte, T("Enregistrer", "Save"), true); if (v && await essayer(function () { return appel("modifier_message", { num: m.num, texte: v }); })) lire_suite(); }], !moi && [T("Signaler", "Report"), function () { signaler("message", m.num); }], (moi || role === "admin" || role === "modo") && [T("Supprimer", "Delete"), async function () { if (await essayer(function () { return appel("modifier_message", { num: m.num, supprimer: true }); })) lire_suite(); }, "danger"]]); })));
+          return e;
+        }
+        function ajouter(l, debut) { var bas = mots.scrollHeight - mots.scrollTop - mots.clientHeight < 80, memoire = prec; if (debut) prec = null; var neufs = [], rien = mots.querySelector(".aucun"); if (rien && l.length) rien.remove(); l.forEach(function (m) { if (vus[m.num]) { var g = prec; prec = null; var e = mot(m); prec = g; if (vus[m.num].classList.contains("suite")) e.classList.add("suite"); vus[m.num].replaceWith(e); vus[m.num] = e; } else neufs.push(vus[m.num] = mot(m)); dernier = Math.max(dernier, m.num); }); if (debut) { prec = memoire; mots.prepend.apply(mots, neufs); } else { mots.append.apply(mots, neufs); if (bas && neufs.length) mots.scrollTop = mots.scrollHeight; var apercu = liste.querySelector(".fil[aria-current=true] p"), fin = l[l.length - 1]; if (apercu && fin && fin.num === dernier) apercu.textContent = (groupe ? fin.pseudo + " : " : "") + (fin.efface ? T("Message supprimé", "Deleted message") : fin.texte || T("Photo", "Photo")); } return neufs.length; }
+        async function lire_suite() { // 4 s quand ça parle, jusqu'à 20 s au calme ; rien si l'onglet n'est pas visible
+          clearTimeout(minuteur); if (!encore(t) || n !== tirage) return;
+          if (!document.hidden) try { var r = await appel("messages", dernier ? { fil: fil, apres: dernier, depuis: heure } : { fil: fil }); if (!encore(t) || n !== tirage) return; heure = r.heure; repos = ajouter(r.messages) ? 4000 : Math.min(20000, repos * 1.3); } catch (e) { if (e.code === "introuvable") { bulle(erreur(e)); return aller("messages", {}, true); } repos = 20000; }
+          clearTimeout(minuteur); minuteur = setTimeout(lire_suite, repos);
+        }
+        async function envoyer() { if (!te.value.trim() && !photo) return; var v = te.value, p = photo; te.disabled = true; var r = await essayer(async function () { return appel("ecrire", { fil: fil, texte: v, photo: p ? (await appel("fichier?genre=message", null, p)).id : undefined }); }, er); te.disabled = false; if (r) { te.value = ""; photo = null; jointe.textContent = ""; te.style.height = ""; repos = 4000; lire_suite(); } te.focus(); }
+        te.oninput = function () { te.style.height = "auto"; te.style.height = Math.min(160, te.scrollHeight + 2) + "px"; }; te.onkeydown = function (e) { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); envoyer(); } };
+        var nom = f ? f.nom : "…", plus = h("div", null);
+        echange.replaceChildren(h("header", null, petit("retour", T("Retour", "Back"), function () { ouvert = null; tirage++; clearTimeout(minuteur); cadre.classList.remove("ouverte"); charger_liste(); }, "retour"), rond({ nom: nom, photo: f && f.photo }, 34), h("h2", null, nom), h("div", { class: "pousse" }, groupe ? bouton(T("Membres", "Members"), function () { membres(groupe); }, "", "groupe") : bouton(T("Voir le profil", "View profile"), function () { aller("profil", { id: autre }); }, ""))), mots, er, h("form", { class: "saisie", onsubmit: function (e) { e.preventDefault(); envoyer(); } }, petit("image", T("Joindre une photo", "Attach a photo"), async function () { var x = await choisir_fichier("image/*"); if (!x) return; photo = await essayer(function () { return APS_MEDIAS.image(x, { max: 1600, poids: 600000 }); }, er); jointe.textContent = photo ? T("Photo prête", "Photo ready") : ""; }), jointe, te, h("button", { class: "fort", "aria-label": T("Envoyer", "Send") }, dessin("envoi"))));
+        var r = await essayer(function () { return appel("messages", { fil: fil }); }); if (!encore(t) || n !== tirage) return; if (!r) return;
+        role = r.role; heure = r.heure; ajouter(r.messages); mots.scrollTop = mots.scrollHeight; if (!r.messages.length) mots.append(h("p", { class: "doux aucun", style: { margin: "auto" } }, T("Aucun message pour l’instant.", "No messages yet.")));
+        if (r.messages.length === 50) { plus.append(bouton(T("Messages plus anciens", "Older messages"), async function (e) { var b = e.currentTarget; await occupe(b, async function () { var premier = Math.min.apply(null, Object.keys(vus).map(Number)), a = await essayer(function () { return appel("messages", { fil: fil, avant: premier }); }); if (!a) return; var avant = mots.scrollHeight; plus.remove(); ajouter(a.messages, true); mots.scrollTop += mots.scrollHeight - avant; if (a.messages.length === 50) mots.prepend(plus); }); })); mots.prepend(plus); mots.scrollTop = mots.scrollHeight; }
+        te.focus(); minuteur = setTimeout(lire_suite, repos);
+      }
+      (function surveiller() { setTimeout(function () { if (!encore(t)) return; if (!document.hidden && !document.querySelector("dialog, .menu")) charger_liste(); surveiller(); }, 45000); })();
+      var fils = await charger_liste(); if (!encore(t) || !fils) return;
+      var voulu = o.fil || (o.groupe && "g:" + o.groupe), f = voulu && fils.filter(function (x) { return x.fil === voulu; })[0];
+      if (f) ouvrir(f.fil, f);
+      if (o.groupe) membres(o.groupe);
+    },
+
+    moderation: async function (o, t) {
+      var cadre = h("div", { class: "cadre pile" }, h("h1", null, T("Modération", "Moderation"))); page.append(cadre);
+      var c = S.compte.chef; if (c) cadre.append(h("div", null, h("p", { class: "doux" }, T("Place utilisée pour les photos et vidéos : ", "Space used for photos and videos: ") + Math.round(c.place / c.place_max * 100) + " %"), h("progress", { max: c.place_max, value: c.place })));
+      var er = h("p", { class: "erreur" }), suite = h("div", { class: "pile" }); cadre.append(er, suite); var r = await essayer(function () { return appel("a_voir"); }, er); if (!r || !encore(t)) return;
+      remplir(suite, h("h2", null, T("Réglages à vérifier", "Settings to check")), r.attente.length ? h("div", { class: "grille" }, r.attente.map(function (p) { var k = carte(p); k.querySelector(".corps").prepend(h("p", null, T("Code attendu : ", "Expected code: "), h("b", null, p.code || "—"))); return k; })) : h("p", { class: "doux" }, T("Rien à vérifier.", "Nothing to check.")), h("h2", null, T("Signalements", "Reports")), r.signalements.length ? r.signalements.map(function (s) {
+        var classer = function (d) { return async function () { if (await essayer(function () { return appel("classer", Object.assign({ id: s.id }, d)); })) { rafraichir(); aller("moderation", {}, true); } }; };
+        return h("div", { class: "boite pile" }, h("p", null, h("b", null, s.raison)), h("p", { class: "doux petit" }, (s.auteur || "?") + " → " + (s.vise_pseudo || "?") + " · " + quand(s.cree)), h("p", { class: "texte" }, s.extrait), h("div", { class: "rang" }, s.genre === "partage" && bouton(T("Ouvrir", "Open"), function () { aller("partage", { id: s.cible }); }), s.vise && bouton(T("Voir le profil", "View profile"), function () { aller("profil", { id: s.vise }); }), s.genre === "message" && bouton(T("Supprimer le message", "Delete the message"), classer({ effacer: true }), "danger"), s.genre === "reponse" && bouton(T("Supprimer la réponse", "Delete the reply"), async function () { if (await essayer(function () { return appel("supprimer_reponse", { id: s.cible }); })) classer({})(); }, "danger"), bouton(T("Rien à signaler", "Nothing wrong"), classer({ remettre: true }))));
+      }) : h("p", { class: "doux" }, T("Aucun signalement.", "No reports.")));
+    },
+  };
+
+  // ---------- suites ----------
+  function fil_de(id) { return "d:" + [S.moi.id, id].sort().join(":"); }
+  function voir(id) { var d = fenetre("", h("img", { src: fichier_url(id), alt: "", onclick: function () { d.close(); } }), "image"); }
+  function enregistrer(nom, texte) { var u = URL.createObjectURL(new Blob([texte], { type: "text/plain" })), a = h("a", { href: u, download: nom }); document.body.append(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 5000); }
+  function deconnecter() { S.jeton = null; S.moi = null; S.compte = {}; garder("jeton", null); S.avant = []; aller("decouvrir", {}, true); }
+  function ligne_groupe(g) { return h("div", { class: "ligne" }, rond(g, 38), h("div", { style: { minWidth: 0 } }, h("b", null, g.nom), g.texte && h("p", { class: "doux petit" }, g.texte.slice(0, 120))), h("div", { class: "pousse rang" }, h("span", { class: "doux petit" }, T("Membres : ", "Members: ") + nombre(g.membres)), bouton(T("Demander à entrer", "Ask to join"), async function (e) { if (!compte_requis()) return; var b = e.currentTarget; if (await essayer(function () { return appel("groupe_entrer", { id: g.id }); })) { b.textContent = T("Demande envoyée", "Request sent"); b.disabled = true; } }))); }
+  function tableau(lots) { // les réglages en clair : rien de caché
+    return h("details", null, h("summary", null, T("Voir tous les réglages", "See all the settings")), Object.keys(lots).map(function (k) { return h("div", null, h("h3", { style: { margin: "10px 0 6px" } }, NOMS[k]), h("div", { class: "reglages" }, h("table", null, h("tbody", null, Object.keys(lots[k]).sort().map(function (c) { var v = lots[k][c]; return h("tr", null, h("td", null, c), h("td", { class: "texte" }, Array.isArray(v) ? v.join(", ") : v)); }))))); }));
+  }
+  async function appliquer(p, b) {
+    var r = await pont("reglages");
+    if (!r) return bulle(T("Ouvre cette page dans APslicer pour essayer ce réglage.", "Open this page in APslicer to try these settings."));
+    var autre = r.modele && p.imprimante && r.modele !== p.imprimante, contenu = [h("p", null, T("APslicer ajoute ce réglage à ta liste. Les tiens ne changent pas.", "APslicer adds these settings to your list. Yours don’t change."))];
+    if (autre) contenu.push(h("p", { class: "erreur" }, T("Attention : ce réglage est pour ", "Careful: these settings are for ") + p.imprimante + T(", et ton imprimante est ", ", and your printer is ") + r.modele + "."));
+    if (p.modifiee) contenu.push(h("p", null, T("L’imprimante de départ est modifiée : ", "The original printer is modified: ") + p.modifs));
+    if (p.badge === "nouveau") contenu.push(h("p", null, T("Personne n’a encore confirmé ce réglage. Surveille le début de l’impression.", "Nobody has confirmed these settings yet. Watch the start of the print.")));
+    if (!await demander(T("Essayer « ", "Try “") + p.titre + T(" » ?", "”?"), contenu, T("Ajouter à APslicer", "Add to APslicer"))) return;
+    await occupe(b, async function () { var a = await pont("appliquer", { nom: p.titre, lots: p.reglages }); bulle(a && a.ok ? T("C’est ajouté et choisi. Si ça marche, reviens cliquer sur « Ça marche chez moi ».", "Added and selected. If it works, come back and click “Works for me”.") : a && a.raison === "incompatible" ? T("Ajouté, mais il ne va pas avec ton imprimante : il n’a pas été choisi.", "Added, but it doesn’t fit your printer: it was not selected.") : T("APslicer n’a pas pu ajouter ce réglage.", "APslicer could not add these settings.")); });
+  }
+  function juge(p) {
+    var agir = function (d) { return async function () { if (await essayer(function () { return appel("juger", Object.assign({ id: p.id }, d)); })) { bulle(T("C’est fait.", "Done.")); await rafraichir(); aller("moderation", {}, true); } }; };
+    return h("div", { class: "boite pile" }, h("h2", null, T("Vérifier les preuves", "Check the proof")), h("p", null, T("Ce code doit se voir sur la photo et dans la vidéo :", "This code must be visible in the photo and in the video:")), h("div", { class: "code" }, p.code || "—"), h("div", { class: "rang" }, bouton(T("Preuve bonne", "Proof is good"), agir({ avis: "verifie" }), "fort", "ok"), bouton(T("Publier sans badge", "Publish without badge"), agir({ avis: "visible" })), bouton(T("Refuser", "Refuse"), async function () { var m = await demander_texte(T("Pourquoi ?", "Why?"), T("La personne lira cette phrase.", "The person will read this sentence."), "", T("Refuser", "Refuse")); if (m) agir({ avis: "refuse", motif: m })(); }, "danger")));
+  }
+  function depot(icone, texte, accepte, recevoir) {
+    var b = h("button", { type: "button", class: "depot", onclick: async function (e) { e.preventDefault(); var f = await choisir_fichier(accepte); if (f) recevoir(f); } }, dessin(icone), h("span", { class: "doux" }, texte));
+    b.ondragover = function (e) { e.preventDefault(); b.classList.add("dessus"); }; b.ondragleave = function () { b.classList.remove("dessus"); }; b.ondrop = function (e) { e.preventDefault(); b.classList.remove("dessus"); if (e.dataTransfer.files[0]) recevoir(e.dataTransfer.files[0]); };
+    return b;
+  }
+  function zone_photo(genre, forme, preuve, deja) { // preuve : on y cherche les traces d'IA
+    var pret = null, id = deja || null, zone = h("div"), er = h("p", { class: "erreur" }), b = depot("image", T("Clique, ou glisse une image", "Click, or drop an image"), "image/png,image/jpeg,image/webp", async function (f) {
+      var r = await essayer(async function () { if (preuve && await APS_MEDIAS.trace_ia(f)) throw { code: "ia" }; return APS_MEDIAS.image(f, forme); }, er); if (r) { pret = r; id = null; b.replaceChildren(h("img", { src: URL.createObjectURL(r), alt: "" }), h("span", { class: "petit doux" }, Math.round(r.size / 1000) + " Ko")); }
+    });
+    if (deja) b.replaceChildren(h("img", { src: fichier_url(deja), alt: "" }));
+    zone.append(b, er);
+    return { zone: zone, pret: function () { return !!(pret || id); }, envoyer: async function () { if (!id && pret) id = (await appel("fichier?genre=" + genre, null, pret)).id; return id; } };
+  }
+  function zone_video() {
+    var pret = null, id = null, zone = h("div"), er = h("p", { class: "erreur" }), b = depot("video", T("Clique, ou glisse une vidéo", "Click, or drop a video"), "video/*", async function (f) {
+      pret = null; id = null;
+      var d = await APS_MEDIAS.duree(f), debut = 0; if (d < 0) { er.textContent = erreur({ code: "video_illisible" }); return; }
+      if (d > 11) { debut = await debut_video(f, d); if (debut === null) return; }
+      var av = h("progress", { max: 1, value: 0 }); b.disabled = true; b.replaceChildren(h("span", null, T("Préparation de la vidéo…", "Preparing the video…")), av);
+      var r = await essayer(async function () { if (await APS_MEDIAS.trace_ia(f)) throw { code: "ia" }; return APS_MEDIAS.video(f, debut, function (x) { av.value = x; }); }, er); b.disabled = false;
+      if (r) { pret = r; b.replaceChildren(h("video", { src: URL.createObjectURL(r), muted: true, autoplay: true, loop: true, playsinline: true }), h("span", { class: "petit doux" }, (r.size / 1e6).toLocaleString(APS_REGION, { maximumFractionDigits: 1 }) + " Mo")); } else b.replaceChildren(dessin("video"), h("span", { class: "doux" }, T("Clique, ou glisse une vidéo", "Click, or drop a video")));
+    });
+    zone.append(b, er);
+    return { zone: zone, pret: function () { return !!(pret || id); }, envoyer: async function () { if (!id && pret) id = (await appel("fichier?genre=video", null, pret)).id; return id; } };
+  }
+  function debut_video(f, duree) { // laquelle des secondes garder
+    return new Promise(function (ok) { var v = h("video", { src: URL.createObjectURL(f), muted: true, playsinline: true, style: { maxWidth: "100%", maxHeight: "45vh" } }), i = h("input", { type: "range", min: 0, max: Math.max(0, duree - 10), step: 0.1, value: 0, "aria-label": T("Début", "Start"), oninput: function () { v.currentTime = Number(i.value); } }), r = null, d = fenetre(T("Choisis le début des 10 secondes", "Choose where the 10 seconds start"), [v, i, h("div", { class: "rang" }, bouton(T("Garder ces 10 secondes", "Keep these 10 seconds"), function () { r = Number(i.value); d.close(); }, "fort"), bouton(T("Annuler", "Cancel"), function () { d.close(); }))]); d.addEventListener("close", function () { URL.revokeObjectURL(v.src); ok(r); }); });
+  }
+  function montrer_code(code, pseudo) {
+    return new Promise(function (ok) { var k = h("input", { type: "checkbox", onchange: function () { b.disabled = !k.checked; } }), b = bouton(T("Continuer", "Continue"), function () { d.close(); }, "fort", null, { disabled: true }), d = fenetre(T("Garde ton code de secours", "Keep your recovery code"), [h("p", null, T("Si tu oublies ton mot de passe, seul ce code permet de revenir. Il ne sera plus jamais montré.", "If you forget your password, only this code lets you back in. It will never be shown again.")), h("div", { class: "code long" }, code), h("div", null, bouton(T("L’enregistrer dans un fichier", "Save it to a file"), function () { enregistrer("APslicer_code_de_secours_" + pseudo + ".txt", "APslicer\n" + pseudo + "\n" + code + "\n"); })), h("label", { class: "case" }, k, T("Je l’ai mis à l’abri", "I have put it somewhere safe")), h("div", null, b)]); d.addEventListener("cancel", function (e) { e.preventDefault(); }); d.addEventListener("close", ok); });
+  }
+  async function activer_double() {
+    var r = await essayer(function () { return appel("double_preparer"); }); if (!r) return;
+    var i = h("input", { inputmode: "numeric", autocomplete: "one-time-code", maxlength: 7, "aria-label": T("Code à 6 chiffres", "6-digit code") }), er = h("p", { class: "erreur", role: "alert" }), d = fenetre(T("Double vérification", "Two-step verification"), h("form", { class: "pile", onsubmit: async function (e) { e.preventDefault(); if (await essayer(function () { return appel("double_activer", { cle: r.cle, code: i.value }); }, er)) { S.moi.double = true; d.close(); bulle(T("La double vérification est active.", "Two-step verification is on.")); aller("reglages", {}, true); } } }, h("p", null, T("1. Dans ton application de codes, choisis « Ajouter », puis « Saisir une clé ».", "1. In your code app, choose “Add”, then “Enter a key”.")), h("p", null, T("2. Recopie cette clé :", "2. Copy this key:")), h("div", { class: "code long" }, r.cle.replace(/(.{4})(?=.)/g, "$1 ")), h("p", null, T("3. Écris le code à 6 chiffres qui s’affiche.", "3. Type the 6-digit code it shows.")), i, er, h("div", { class: "rang" }, h("button", { class: "fort" }, T("Activer", "Turn on")), bouton(T("Annuler", "Cancel"), function () { d.close(); }))));
+  }
+  function regles() {
+    var d = fenetre(T("Les règles de la communauté", "The community rules"), [h("ul", { style: { margin: 0, paddingLeft: "20px" } }, [T("On parle d’APslicer et d’impression 3D. Pour le reste, il y a le Discord.", "We talk about APslicer and 3D printing. For the rest, there is the Discord."), T("On reste poli. Insultes, haine et harcèlement sont interdits.", "We stay polite. Insults, hate and harassment are forbidden."), T("Aucun contenu sexuel.", "No sexual content."), T("Les preuves sont de vraies photos et vidéos de tes impressions.", "Proof means real photos and videos of your prints."), T("Aucune arnaque, aucun fichier dangereux, aucune demande de mot de passe.", "No scams, no dangerous files, no asking for passwords.")].map(function (x) { return h("li", null, x); })), h("h3", null, T("Tes données", "Your data")), h("p", null, T("Nous gardons ton pseudo, ce que tu publies et tes messages. Pas d’adresse mail, pas de publicité, pas de suivi. Les messages ne sont pas chiffrés de bout en bout : un robot les filtre à l’envoi, et un modérateur ne lit que ceux qui sont signalés. Tu peux tout télécharger ou tout effacer depuis ton profil.", "We keep your username, what you publish and your messages. No email address, no ads, no tracking. Messages are not end-to-end encrypted: a bot filters them when sent, and a moderator only reads those that are reported. You can download or erase everything from your profile.")), h("div", null, bouton(T("J’ai compris", "Got it"), function () { d.close(); }, "fort"))]);
+  }
+  function fiche_groupe(g, fini) {
+    var n = h("input", { value: g ? g.nom : "", maxlength: 60 }), te = h("textarea", { value: g ? g.texte : "", maxlength: 400 }), pu = h("input", { type: "checkbox", checked: !!(g && g.public) }), ec = h("input", { type: "checkbox", checked: !!(g && g.ecrire === "chefs") }), ph = zone_photo("avatar", { l: 400, h: 400, poids: 200000 }, false, g && g.photo), er = h("p", { class: "erreur", role: "alert" });
+    var d = fenetre(g ? T("Modifier le groupe", "Edit the group") : T("Nouveau groupe", "New group"), h("form", { class: "pile", onsubmit: async function (e) { e.preventDefault(); var b = e.submitter; await occupe(b, async function () { var r = await essayer(async function () { var v = { nom: n.value, texte: te.value, public: pu.checked, ecrire: ec.checked ? "chefs" : "tous" }, p = await ph.envoyer(); if (p && (!g || p !== g.photo)) v.photo = p; if (g) v.id = g.id; return appel(g ? "groupe_modifier" : "groupe_creer", v); }, er); if (r) { d.close(); fini(r.id || g.id); } }); } }, champ(T("Nom", "Name"), n, { oblige: true }), champ(T("De quoi parle-t-on ?", "What is it about?"), te), champ(T("Photo", "Photo"), ph.zone), h("label", { class: "case" }, pu, T("Le groupe se trouve dans la recherche. Chacun peut demander à entrer.", "The group can be found in search. Anyone can ask to join.")), g && h("label", { class: "case" }, ec, T("Seuls les administrateurs et les modérateurs peuvent écrire.", "Only administrators and moderators can write.")), er, h("div", { class: "rang" }, h("button", { class: "fort" }, g ? T("Enregistrer", "Save") : T("Créer le groupe", "Create the group")), bouton(T("Annuler", "Cancel"), function () { d.close(); }))));
+  }
+  async function membres(id) {
+    var r = await essayer(async function () { var l = await Promise.all([appel("groupe", { id: id }), appel("amis")]); l[0].amis = l[1].amis; return l[0]; }); if (!r) return;
+    var admin = r.role === "admin", chef = admin || r.role === "modo", d, NOM = { admin: T("Administrateur", "Administrator"), modo: T("Modérateur", "Moderator"), invite: T("Invité", "Invited"), demande: T("Demande à entrer", "Asks to join"), banni: T("Banni", "Banned"), membre: "" }, refaire = function () { d.close(); membres(id); };
+    var agir = function (p, a) { return async function () { if (await essayer(function () { return appel("groupe_membre", { groupe: id, id: p.id, action: a }); })) refaire(); }; }, dedans = r.membres.map(function (p) { return p.id; }), a_inviter = r.amis.filter(function (p) { return dedans.indexOf(p.id) < 0; });
+    d = fenetre(r.groupe.nom, [r.groupe.texte && h("p", { class: "doux" }, r.groupe.texte), h("div", null, r.membres.map(function (p) { var moi = p.id === S.moi.id, droit = !moi && (admin ? p.role !== "admin" : r.role === "modo" && ["admin", "modo"].indexOf(p.role) < 0); return h("div", { class: "ligne" }, rond(p, 34), h("div", null, h("b", null, p.pseudo), h("p", { class: "doux petit" }, NOM[p.role])), h("div", { class: "pousse rang" }, droit && p.role === "demande" && bouton(T("Accepter", "Accept"), agir(p, "accepter"), "fort"), droit && petit("points", T("Plus d’options", "More options"), function (e) { var z = e.currentTarget; menu_dans(d, z, [admin && p.role === "membre" && [T("Nommer modérateur", "Make moderator"), agir(p, "modo")], admin && p.role === "modo" && [T("Retirer le rôle de modérateur", "Remove the moderator role"), agir(p, "membre")], admin && (p.role === "modo" || p.role === "membre") && [T("Nommer administrateur", "Make administrator"), agir(p, "admin")], p.role === "banni" ? [T("Lever le bannissement", "Lift the ban"), agir(p, "pardonner")] : [T("Retirer du groupe", "Remove from the group"), agir(p, "expulser"), "danger"], p.role !== "banni" && [T("Bannir du groupe", "Ban from the group"), agir(p, "bannir"), "danger"]]); }))); })),
+      chef && h("div", { class: "pile" }, h("h3", null, T("Inviter un ami", "Invite a friend")), a_inviter.length ? a_inviter.map(function (p) { return h("div", { class: "rang" }, rond(p, 30), p.pseudo, h("div", { class: "pousse" }, bouton(T("Inviter", "Invite"), async function () { if (await essayer(function () { return appel("groupe_inviter", { groupe: id, id: p.id }); })) refaire(); }))); }) : h("p", { class: "doux" }, T("Tous tes amis sont déjà là.", "All your friends are already here."))),
+      h("div", { class: "rang" }, bouton(T("Fermer", "Close"), function () { d.close(); }, "fort"), admin && bouton(T("Modifier le groupe", "Edit the group"), function () { d.close(); fiche_groupe(r.groupe, function () { aller("messages", { fil: "g:" + id }, true); }); }), !admin && bouton(T("Signaler", "Report"), function () { d.close(); signaler("groupe", id); }), bouton(T("Quitter le groupe", "Leave the group"), async function () { d.close(); if (await demander(T("Quitter ce groupe ?", "Leave this group?"), T("Tu ne verras plus ses messages.", "You will no longer see its messages."), T("Quitter", "Leave"), true) && await essayer(function () { return appel("groupe_entrer", { id: id, oui: false }); })) aller("messages", {}, true); }, "danger"))]);
+  }
+  function menu_dans(d, b, l) { menu(b, l); d.append(document.querySelector("body > .menu")); } // au-dessus de la fenêtre ouverte
+  function apparence() {
+    var r = document.documentElement, th = lire("theme") || "auto", clair = th === "clair" || (th === "auto" && params.get("theme") === "clair");
+    r.classList.toggle("clair", clair); r.classList.toggle("dyslexie", params.get("dyslexie") === "1"); r.style.setProperty("--t", (Number(lire("taille")) || 14) + "px"); r.style.colorScheme = clair ? "light" : "dark";
+    // sur fond clair, la couleur choisie est foncée juste assez pour se lire
+    var a = getComputedStyle(r).getPropertyValue("--aps").trim(), c = [1, 3, 5].map(function (i) { return parseInt(a.substr(i, 2), 16); }), lum = function (v) { var l = v.map(function (x) { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }); return 0.2126 * l[0] + 0.7152 * l[1] + 0.0722 * l[2]; }, f = c;
+    for (var k = 1; k > 0 && 1.05 / (lum(f) + 0.05) < 5; k -= 0.04) f = c.map(function (x) { return x * k; });
+    r.style.setProperty("--aps-fonce", "rgb(" + f.map(Math.round).join(",") + ")");
+    var e = c; for (var j = 0; j < 1 && (lum(e) + 0.05) / (lum([42, 42, 42]) + 0.05) < 4.6; j += 0.04) e = c.map(function (x) { return x + (255 - x) * j; });
+    r.style.setProperty("--aps-clair", "rgb(" + e.map(Math.round).join(",") + ")");
+  }
+
+  async function demarrer() {
+    S.avant = []; S.ici = null;
+    var force = window.APS_SERVEUR_ESSAI, p;
+    try { p = force ? { etat: "fermee" } : await (await fetch(PORTE)).json(); } catch (e) { return aller("panne", {}, true); }
+    S.serveur_essai = force || ESSAI; S.serveur = p.etat !== "fermee" && /^https:\/\//.test(p.serveur || "") ? p.serveur : S.essai ? S.serveur_essai : null;
+    pont("etat", { ouverte: !!S.serveur });
+    if (!S.serveur) return aller("fermee", {}, true);
+    if (S.jeton) await rafraichir();
+    var o = new URLSearchParams(location.hash.slice(1)); // « #partager=tout » : bouton « Partager » d'APslicer
+    o.get("partager") ? aller("partager", { quoi: o.get("partager") }, true) : aller("decouvrir", {}, true);
+  }
+  window.apsPartager = function (quoi) { if (S.serveur) aller("partager", { quoi: quoi }); };
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) rafraichir(); });
+  setInterval(function () { if (!document.hidden) rafraichir(); }, 120000);
+  apparence(); demarrer();
+})();

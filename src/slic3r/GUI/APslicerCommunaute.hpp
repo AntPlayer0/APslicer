@@ -1,19 +1,144 @@
 #pragma once
 
-// APslicer : onglet « Communauté », à côté de « Modèles ». Pour l'instant une page « À venir » qui dit à quoi il
-// servira ; en attendant, un bouton mène au Discord. Rien n'est envoyé ni reçu depuis cette page.
+// APslicer : onglet « Communauté ». La page (resources/web/orca/communaute.html) est un fichier local ; elle parle au
+// serveur de la communauté (apslicer/communaute), et à APslicer par ces messages, avec réponse dans apsCommunaute(quoi, …) :
+//   {"aps":"communaute","quoi":"reglages"}                       -> noms et réglages choisis, sans rien de privé
+//   {"aps":"communaute","quoi":"appliquer","nom":"…","lots":{…}} -> ajoute ces réglages à la liste, puis les choisit
+//   {"aps":"communaute","quoi":"etat","ouverte":true}            -> le bouton « Partager » mène alors ici
+// La page ne peut aller nulle part ailleurs : tout autre lien s'ouvre dans le navigateur de l'ordinateur.
+
+#include "APslicerPartage.hpp"
+#include "APslicerTheme.hpp"
+#include "GUI.hpp"
 #include "GUI_App.hpp"
-#include "I18N.hpp"
-#include "Widgets/Button.hpp"
-#include "Widgets/Label.hpp"
+#include "MainFrame.hpp"
+#include "Tab.hpp"
 #include "Widgets/StateColor.hpp"
+#include "Widgets/WebView.hpp"
+#include "libslic3r/AppConfig.hpp"
+#include "libslic3r/PresetBundle.hpp"
+#include "libslic3r/Utils.hpp"
+#include "libslic3r_version.h"
 
 #include <wx/panel.h>
 #include <wx/sizer.h>
-#include <wx/stattext.h>
 #include <wx/utils.h>
+#include <wx/webview.h>
+
+#include <boost/algorithm/string/predicate.hpp>
+#include <boost/filesystem.hpp>
+#include <boost/log/trivial.hpp>
+#include <boost/nowide/fstream.hpp>
+#include <nlohmann/json.hpp>
+
+#include <memory>
+#include <sstream>
+#include <string>
+#include <utility>
+#include <vector>
 
 namespace Slic3r::GUI {
+
+// Un nom de réglage sûr : il devient aussi un nom de fichier
+inline std::string apslicer_nom_recu(const std::string& titre)
+{
+    wxString nom;
+    for (const wxUniChar c : from_u8(titre))
+        nom += (c.GetValue() < 32 || wxString("\\/:*?\"<>|[]@#;").Find(c) != wxNOT_FOUND) ? wxUniChar(' ') : c;
+    nom.Trim(true).Trim(false);
+    while (nom.Replace("  ", " ") > 0) {}
+    nom = nom.Left(60);
+    while (nom.EndsWith(".") || nom.EndsWith(" ")) nom.RemoveLast();
+    return into_u8(nom.empty() ? wxString("APslicer") : nom);
+}
+
+inline nlohmann::json apslicer_reglages_choisis()
+{
+    const PresetBundle& lot        = *wxGetApp().preset_bundle;
+    const Preset &      imprimante = lot.printers.get_edited_preset(), &impression = lot.prints.get_edited_preset(),
+                 &      filament   = lot.filaments.get_edited_preset();
+    auto texte = [](const Preset& p) {
+        std::ostringstream json;
+        apslicer_config_publique(p.config).save_to_json(json, p.name, "User", SoftFever_VERSION);
+        return nlohmann::json::parse(json.str());
+    };
+    nlohmann::json r;
+    r["imprimante"]         = imprimante.name;
+    r["modele"]             = imprimante.config.opt_string("printer_model");
+    r["impression"]         = impression.name;
+    r["filament"]           = filament.name.substr(0, filament.name.find(" @"));
+    r["lots"]["imprimante"] = texte(imprimante);
+    r["lots"]["impression"] = texte(impression);
+    r["lots"]["filament"]   = texte(filament);
+    return r;
+}
+
+// Ajoute les réglages reçus. Ils gardent toutes leurs valeurs, mais sont rattachés aux réglages de la personne : sans
+// cela, un réglage fait pour une autre imprimante n'apparaîtrait pas dans la liste. Rend { ok, raison }.
+inline nlohmann::json apslicer_appliquer_recus(const std::string& titre, const nlohmann::json& lots)
+{
+    PresetBundle&          pb     = *wxGetApp().preset_bundle;
+    const std::string      dossier = (boost::filesystem::path(data_dir()) / "apslicer_import").string();
+    boost::system::error_code ec;
+    boost::filesystem::create_directories(dossier, ec);
+
+    struct Sorte { const char* lot; const char* identifiant; PresetCollection* liste; Preset::Type type; };
+    const std::vector<Sorte> sortes = {{"imprimante", "printer_settings_id", &pb.printers, Preset::TYPE_PRINTER},
+                                       {"impression", "print_settings_id", &pb.prints, Preset::TYPE_PRINT},
+                                       {"filament", "filament_settings_id", &pb.filaments, Preset::TYPE_FILAMENT}};
+    auto parent = [](const Preset& p) { return p.is_system || p.inherits().empty() ? p.name : p.inherits(); };
+    auto existe = [](const PresetCollection& liste, const std::string& nom) { return liste.find_preset(nom, false) != nullptr; };
+
+    std::vector<std::string>                         fichiers;
+    std::vector<std::pair<const Sorte*, std::string>> voulus;
+    const std::string                                base = apslicer_nom_recu(titre);
+    for (const Sorte& s : sortes) {
+        if (!lots.contains(s.lot) || !lots[s.lot].is_object()) continue;
+        nlohmann::json j = nlohmann::json::object();
+        for (auto it = lots[s.lot].begin(); it != lots[s.lot].end(); ++it) {
+            const bool texte = it.value().is_string();
+            bool       liste = it.value().is_array();
+            if (liste)
+                for (const auto& v : it.value()) liste = liste && v.is_string();
+            if ((texte || liste) && !apslicer_cle_privee(it.key()) && !boost::starts_with(it.key(), "compatible_")) j[it.key()] = it.value();
+        }
+        std::string nom = base;
+        for (int n = 2; existe(*s.liste, nom) && n < 100; ++n) nom = base + " " + std::to_string(n);
+        const std::string origine = j.contains("inherits") && j["inherits"].is_string() ? j["inherits"].get<std::string>() : std::string();
+        j["name"]     = nom;
+        j["version"]  = SoftFever_VERSION;
+        j["from"]     = "User";
+        // quand l'imprimante vient avec, chacun garde son modèle d'origine s'il existe ici
+        j["inherits"] = lots.contains("imprimante") && !origine.empty() && existe(*s.liste, origine) ? origine : parent(s.liste->get_selected_preset());
+        for (const Sorte& autre : sortes) j.erase(autre.identifiant);
+        j[s.identifiant] = s.type == Preset::TYPE_FILAMENT ? nlohmann::json(std::vector<std::string>{nom}) : nlohmann::json(nom);
+
+        const std::string chemin = (boost::filesystem::path(dossier) / (std::string("communaute_") + s.lot + ".json")).string();
+        {
+            boost::nowide::ofstream f(chemin, std::ios::binary | std::ios::trunc);
+            f << j.dump(4, ' ', false, nlohmann::json::error_handler_t::replace);
+            if (!f.good()) return {{"ok", false}, {"raison", "fichier"}};
+        }
+        fichiers.push_back(chemin);
+        voulus.emplace_back(&s, nom);
+    }
+    if (fichiers.empty()) return {{"ok", false}, {"raison", "vide"}};
+
+    AppConfig&        reglages = *wxGetApp().app_config;
+    const std::string avant    = reglages.get("recent", "config_directory");
+    wxGetApp().mainframe->import_configs(fichiers, [](const std::string&) { return 0; }); // jamais remplacer un réglage existant
+    reglages.set("recent", "config_directory", avant); // la fenêtre d'import garde le dossier de la personne
+    for (const auto& [s, nom] : voulus)
+        if (!existe(*s->liste, nom)) return {{"ok", false}, {"raison", "refuse"}};
+    bool choisis = true;
+    for (const auto& [s, nom] : voulus) {
+        pb.update_compatible(PresetSelectCompatibleType::Never);
+        const Preset* p = static_cast<const PresetCollection&>(*s->liste).find_preset(nom, false);
+        Tab*          onglet = wxGetApp().get_tab(s->type);
+        choisis = p != nullptr && p->is_compatible && onglet != nullptr && onglet->select_preset(nom) && choisis;
+    }
+    return choisis ? nlohmann::json{{"ok", true}} : nlohmann::json{{"ok", false}, {"raison", "incompatible"}};
+}
 
 class CommunautePanel : public wxPanel
 {
@@ -22,25 +147,98 @@ public:
     {
         SetBackgroundColour(StateColor::darkModeColorFor(*wxWHITE));
         auto* sizer = new wxBoxSizer(wxVERTICAL);
-        sizer->AddStretchSpacer(1);
-        auto ajouter = [&](const wxString& t, const wxFont& police, int haut) {
-            auto* l = new wxStaticText(this, wxID_ANY, t, wxDefaultPosition, wxDefaultSize, wxALIGN_CENTRE_HORIZONTAL);
-            l->SetFont(police);
-            l->SetForegroundColour(StateColor::darkModeColorFor(wxColour("#262E30")));
-            l->Wrap(FromDIP(560));
-            sizer->Add(l, 0, wxALIGN_CENTER_HORIZONTAL | wxTOP, FromDIP(haut));
-        };
-        ajouter(_L_CONTEXT("Community", "Main tab"), Label::Head_24, 0);
-        ajouter(_L("Coming soon"), Label::Head_16, 8);
-        ajouter(_L("Here you will be able to share printer and filament settings, files and tips, ask questions and help each other. "
-                   "Only about APslicer and 3D printing, with moderation and checked files."), Label::Body_14, 20);
-        auto* b = new Button(this, _L("Meanwhile, join us on Discord"));
-        b->SetStyle(ButtonStyle::Confirm, ButtonType::Choice);
-        b->Bind(wxEVT_BUTTON, [](wxCommandEvent&) { wxLaunchDefaultBrowser("https://discord.gg/GpDeFfbHCJ", wxBROWSER_NEW_WINDOW); });
-        sizer->Add(b, 0, wxALIGN_CENTER_HORIZONTAL | wxTOP, FromDIP(24));
-        sizer->AddStretchSpacer(2);
         SetSizer(sizer);
+        actif()   = this;
+        m_adresse = adresse();
+        const wxString depart = m_adresse + (voulu().empty() ? wxString() : "#partager=" + from_u8(voulu()));
+        voulu().clear();
+        m_page = WebView::CreateWebView(this, depart);
+        if (m_page == nullptr) return;
+        sizer->Add(m_page, 1, wxEXPAND);
+        m_page->Bind(wxEVT_WEBVIEW_SCRIPT_MESSAGE_RECEIVED, [this](wxWebViewEvent& e) { recevoir(e.GetString()); });
+        m_page->Bind(wxEVT_WEBVIEW_NEWWINDOW, [](wxWebViewEvent& e) { dehors(e.GetURL()); e.Veto(); });
+        m_page->Bind(wxEVT_WEBVIEW_NAVIGATING, [](wxWebViewEvent& e) {
+            const wxString u = e.GetURL().Lower();
+            if (u.StartsWith("http:") || u.StartsWith("https:")) { dehors(e.GetURL()); e.Veto(); }
+        });
     }
+    ~CommunautePanel() override
+    {
+        *m_vivant = false;
+        if (actif() == this) actif() = nullptr;
+    }
+
+    // l'onglet revient à l'écran : couleur, thème ou langue ont pu changer
+    bool Show(bool montrer = true) override
+    {
+        if (const wxString a = adresse(); montrer && m_page != nullptr && a != m_adresse) {
+            m_adresse = a;
+            m_page->LoadURL(a);
+        }
+        return wxPanel::Show(montrer);
+    }
+
+    // bouton « Partager » : rend faux tant que la communauté n'est pas ouverte pour cette personne
+    static bool partager(int quoi)
+    {
+        if (wxGetApp().app_config == nullptr || wxGetApp().app_config->get("apslicer_communaute") != "ouverte" || wxGetApp().mainframe == nullptr)
+            return false;
+        static const char* noms[] = {"tout", "imprimante", "impression", "filament"};
+        const std::string  nom    = noms[quoi >= 0 && quoi < 4 ? quoi : 0];
+        CommunautePanel*   deja   = actif();
+        if (deja == nullptr) voulu() = nom;
+        wxGetApp().mainframe->select_tab(wxString("apslicer_communaute"));
+        if (deja != nullptr && deja->m_page != nullptr) WebView::RunScript(deja->m_page, from_u8("window.apsPartager && window.apsPartager('" + nom + "');"));
+        return true;
+    }
+
+private:
+    static CommunautePanel*& actif() { static CommunautePanel* p = nullptr; return p; }
+    static std::string&      voulu() { static std::string v; return v; }
+
+    static void dehors(const wxString& url)
+    {
+        const wxString u = url.Lower();
+        if (u.StartsWith("https://") || u.StartsWith("http://")) wxLaunchDefaultBrowser(url, wxBROWSER_NEW_WINDOW);
+    }
+    static wxString adresse()
+    {
+        return file_url_from_path(boost::filesystem::path(resources_dir()) / "web/orca/communaute.html") + "?accent=" + from_u8(::aptheme::accent_cstr() + 1) +
+               "&lang=" + wxGetApp().current_language_code_safe() + "&theme=" + (wxGetApp().dark_mode() ? "sombre" : "clair") +
+               (::aptheme::accessibilite().police == "dyslexie" ? "&dyslexie=1" : "");
+    }
+    void repondre(const std::string& quoi, const nlohmann::json& r)
+    {
+        WebView::RunScript(m_page, from_u8("window.apsCommunaute && window.apsCommunaute(" + nlohmann::json(quoi).dump() + "," +
+                                           r.dump(-1, ' ', true, nlohmann::json::error_handler_t::replace) + ");"));
+    }
+    void recevoir(const wxString& texte)
+    {
+        nlohmann::json j = nlohmann::json::parse(into_u8(texte), nullptr, false);
+        if (!j.is_object() || j.value("aps", nlohmann::json()) != "communaute" || !j.contains("quoi") || !j["quoi"].is_string()) return;
+        // pas pendant l'appel de la page : choisir un réglage peut ouvrir une question
+        wxGetApp().CallAfter([this, vivant = m_vivant, j = std::move(j)]() {
+            if (!*vivant || wxGetApp().is_closing() || wxGetApp().preset_bundle == nullptr || wxGetApp().mainframe == nullptr) return;
+            const std::string quoi = j["quoi"];
+            nlohmann::json    r;
+            try {
+                if (quoi == "reglages") r = apslicer_reglages_choisis();
+                else if (quoi == "appliquer" && j.contains("nom") && j["nom"].is_string() && j.contains("lots") && j["lots"].is_object()) r = apslicer_appliquer_recus(j["nom"], j["lots"]);
+                else if (quoi == "etat" && j.contains("ouverte") && j["ouverte"].is_boolean()) {
+                    wxGetApp().app_config->set("apslicer_communaute", j["ouverte"].get<bool>() ? "ouverte" : "fermee");
+                    r = true;
+                }
+            } catch (const std::exception& e) {
+                BOOST_LOG_TRIVIAL(error) << "APslicer communaute : " << e.what();
+                r = nullptr;
+            }
+            if (*vivant) repondre(quoi, r);
+        });
+    }
+
+    wxWebView*            m_page = nullptr;
+    wxString              m_adresse;
+    std::shared_ptr<bool> m_vivant = std::make_shared<bool>(true);
 };
 
 } // namespace Slic3r::GUI

@@ -5,6 +5,7 @@
 // l'imprimante, clés, mots de passe, commandes de son ordinateur), puis ouvre le formulaire GitHub déjà rempli.
 
 #include <cctype>
+#include <functional>
 #include <string>
 #include <utility>
 #include <vector>
@@ -27,16 +28,25 @@
 
 namespace Slic3r::GUI {
 
-// Réglages à partager : tout ce qui peut révéler la personne, son réseau ou son ordinateur est retiré.
+// Ce qui peut révéler la personne, son réseau ou son ordinateur ne part jamais.
+inline bool apslicer_cle_privee(const std::string& cle)
+{
+    for (const char* mot : {"print_host", "printhost", "serial_number", "password", "apikey", "api_key", "access_code", "user_id"})
+        if (boost::contains(cle, mot)) return true;
+    return cle == "post_process" || cle == "printer_agent";
+}
+
+// Réglages à partager, sans rien de privé
 inline DynamicPrintConfig apslicer_config_publique(const DynamicPrintConfig& config)
 {
     DynamicPrintConfig c = config;
     for (const std::string& cle : config.keys())
-        if (boost::contains(cle, "print_host") || boost::contains(cle, "printhost") || boost::contains(cle, "serial_number") ||
-            boost::contains(cle, "password") || boost::contains(cle, "apikey") || boost::contains(cle, "access_code") || cle == "post_process")
-            c.erase(cle);
+        if (apslicer_cle_privee(cle)) c.erase(cle);
     return c;
 }
+
+// Posé par la fenêtre principale : mène à l'onglet « Communauté » quand elle est ouverte (rend faux sinon)
+inline std::function<bool(int)> apslicer_vers_communaute;
 
 inline std::string apslicer_url(const std::string& texte)
 {
@@ -51,6 +61,7 @@ inline std::string apslicer_url(const std::string& texte)
 // quoi : 0 = tout, 1 = imprimante, 2 = impression, 3 = filament
 inline void apslicer_partager(int quoi)
 {
+    if (apslicer_vers_communaute && apslicer_vers_communaute(quoi)) return;
     PresetBundle& lot = *wxGetApp().preset_bundle;
     const Preset &imprimante = lot.printers.get_edited_preset(), &impression = lot.prints.get_edited_preset(),
                  &filament   = lot.filaments.get_edited_preset();

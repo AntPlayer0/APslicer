@@ -1,0 +1,169 @@
+// node --test essai.mjs
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { createHash, createHmac } from "node:crypto";
+import serveur from "./worker.js";
+import { filtrer, controler_reglages, fautes } from "./controles.js";
+import { env_local } from "./base_locale.mjs";
+
+const h = (t) => createHash("sha256").update(t).digest("hex");
+const JPG = new Uint8Array([0xff, 0xd8, 0xff, 1, 2, 3]), MP4 = new Uint8Array([0, 0, 0, 24, 0x66, 0x74, 0x79, 0x70, 1, 2]);
+function monde() {
+  const env = env_local();
+  let ip = 0;
+  const va = async (action, d = {}, jeton, entetes = {}) => {
+    const brut = d instanceof Uint8Array, r = await serveur.fetch(new Request("https://s.test/v1/" + action, { method: "POST", body: brut ? d : JSON.stringify(d), headers: { "x-essai": "code-essai", "cf-connecting-ip": "1.1.1." + ip, ...(jeton ? { authorization: "Bearer " + jeton } : {}), ...entetes } }), env);
+    return { s: r.status, ...(await r.json()) };
+  };
+  const personne = async (pseudo) => {
+    ip++;
+    const sel = h(pseudo).slice(0, 32), r = await va("inscrire", { pseudo, sel, cle: h("cle" + pseudo), secours: h("sec" + pseudo), accord: true });
+    assert.equal(r.s, 200, JSON.stringify(r));
+    const p = (a, d) => va(a, d, r.jeton);
+    p.jeton = r.jeton; p.id = (await p("moi")).moi.id; p.pseudo = pseudo; p.cle = h("cle" + pseudo);
+    return p;
+  };
+  const chef = async (p, role = "admin") => { env.db.prepare("UPDATE comptes SET role = ?, double_cle = ? WHERE id = ?").run(role, "A".repeat(32), p.id); return p; };
+  const reglage = async (p, o = {}) => {
+    await p("code_preuve");
+    const photo = (await p("fichier?genre=photo", JPG)).id, video = (await p("fichier?genre=video", MP4)).id;
+    return p("partager", { genre: "reglage", titre: "Voron 2.4 rapide", imprimante: "Voron 2.4 350", filament: "PLA Sunlu", texte: "Cube en 12 minutes", reglages: { impression: { outer_wall_speed: "200" } }, photo, video, ...o });
+  };
+  return { env, va, personne, chef, reglage };
+}
+const ok = (r) => { assert.equal(r.s, 200, JSON.stringify(r)); return r; };
+const refuse = (r, code) => { assert.notEqual(r.s, 200, "aurait dû être refusé"); assert.equal(r.erreur, code, JSON.stringify(r)); };
+
+test("fermée : personne n'entre sans le code d'essai", async () => {
+  const m = monde();
+  refuse(await m.va("chercher", {}, null, { "x-essai": "faux" }), "fermee");
+  refuse(await m.va("inscrire", {}, null, { "x-essai": "" }), "fermee");
+  ok(await m.va("chercher"));
+});
+test("compte : entrer, mauvais mot de passe, code de secours, double vérification", async () => {
+  const m = monde(), a = await m.personne("Lea_3D");
+  refuse(await m.va("inscrire", { pseudo: "lea_3d", sel: h("x").slice(0, 32), cle: h("1"), secours: h("2"), accord: true }), "pseudo_pris");
+  refuse(await m.va("inscrire", { pseudo: "AntPlayer", sel: h("x").slice(0, 32), cle: h("1"), secours: h("2"), accord: true }), "pseudo_pris");
+  assert.equal((await m.va("sel", { pseudo: "LEA_3d" })).sel, h("Lea_3D").slice(0, 32));
+  assert.equal((await m.va("sel", { pseudo: "inconnu" })).sel.length, 32);
+  refuse(await m.va("entrer", { pseudo: "Lea_3D", cle: h("faux") }), "identifiants");
+  ok(await m.va("entrer", { pseudo: "lea_3d", cle: a.cle }));
+  const ligne = JSON.stringify(m.env.db.prepare("SELECT * FROM comptes").all()) + JSON.stringify(m.env.db.prepare("SELECT * FROM sessions").all());
+  assert.ok(!ligne.includes(a.cle) && !ligne.includes(a.jeton), "rien en clair");
+  refuse(await m.va("secours", { pseudo: "Lea_3D", secours: h("faux"), sel: h("n").slice(0, 32), cle: h("neuf"), nouveau_secours: h("s2") }), "code_secours");
+  ok(await m.va("secours", { pseudo: "Lea_3D", secours: h("secLea_3D"), sel: h("n").slice(0, 32), cle: h("neuf"), nouveau_secours: h("s2") }));
+  refuse(await a("moi"), "reconnecter"); // les anciennes connexions sont coupées
+  const j = (await m.va("entrer", { pseudo: "Lea_3D", cle: h("neuf") })).jeton, { cle } = ok(await m.va("double_preparer", {}, j));
+  const B = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567", o = Buffer.from([...cle].map((c) => B.indexOf(c).toString(2).padStart(5, "0")).join("").match(/.{8}/g).map((b) => parseInt(b, 2)));
+  const code = (d) => { const t = Buffer.alloc(8); t.writeUInt32BE(Math.floor(Date.now() / 30e3) + d, 4); const x = createHmac("sha1", o).update(t).digest(), i = x[19] & 15; return String((x.readUInt32BE(i) & 0x7fffffff) % 1e6).padStart(6, "0"); };
+  ok(await m.va("double_activer", { cle, code: code(0) }, j));
+  assert.equal((await m.va("entrer", { pseudo: "Lea_3D", cle: h("neuf") })).double, true);
+  refuse(await m.va("entrer", { pseudo: "Lea_3D", cle: h("neuf"), code: code(0) }), "code_double"); // un code ne sert qu'une fois
+  ok(await m.va("entrer", { pseudo: "Lea_3D", cle: h("neuf"), code: code(1) }));
+});
+test("essais de mots de passe à la chaîne : bloqués", async () => {
+  const m = monde(); await m.personne("Cible");
+  let r; for (let i = 0; i < 11; i++) r = await m.va("entrer", { pseudo: "Cible", cle: h("f" + i) });
+  refuse(r, "trop_de_demandes");
+});
+test("réglage : preuves obligatoires, vérifié avant d'être visible, badges, essai par d'autres", async () => {
+  const m = monde(), a = await m.personne("Auteur"), c = await m.chef(await m.personne("Chef"));
+  refuse(await a("partager", { genre: "reglage", titre: "Sans preuve", imprimante: "K1", reglages: {} }), "preuves");
+  const { id, etat } = ok(await m.reglage(a)); assert.equal(etat, "attente");
+  assert.equal((await m.va("chercher")).resultats.length, 0); refuse(await m.va("partage", { id }), "introuvable");
+  assert.equal(ok(await a("partage", { id })).partage.etat, "attente");
+  refuse(await a("juger", { id, avis: "verifie" }), "pas_le_droit");
+  assert.match(ok(await c("a_voir")).attente[0].code, /^\w{5}$/);
+  ok(await c("juger", { id, avis: "verifie" }));
+  const p = (await m.va("chercher")).resultats[0]; assert.equal(p.badge, "verifie");
+  refuse(await a("marquer", { genre: "confirme", id }), "choix");
+  for (let i = 0; i < 3; i++) { const q = await m.personne("Testeur" + i); ok(await q("marquer", { genre: "confirme", id })); ok(await q("marquer", { genre: "confirme", id })); }
+  const q = (await m.va("partage", { id })).partage; assert.equal(q.badge, "confirme"); assert.equal(q.confirmes, 3);
+  assert.equal(q.reglages.impression.outer_wall_speed, "200"); assert.equal(q.code, undefined);
+  refuse(await m.reglage(a, { reglages: { filament: { filament_type: ["PLA"], nozzle_temperature: ["320"] } } }), "trop_chaud");
+});
+test("les fichiers d'un autre ne peuvent pas être pris, ni les faux types", async () => {
+  const m = monde(), a = await m.personne("Alice"), b = await m.personne("Bruno");
+  const photo = (await a("fichier?genre=avatar", JPG)).id;
+  refuse(await b("modifier_moi", { photo }), "fichier"); ok(await a("modifier_moi", { photo }));
+  refuse(await a("fichier?genre=photo", new TextEncoder().encode("<script>")), "fichier_type");
+  refuse(await a("fichier?genre=photo", MP4), "fichier_type");
+  const r = await serveur.fetch(new Request("https://s.test/v1/fichier/" + photo, { headers: { range: "bytes=1-2" } }), m.env);
+  assert.equal(r.status, 206); assert.equal(r.headers.get("content-range"), "bytes 1-2/6");
+});
+test("recherche : fautes, mots collés, accents, rien d'inventé", async () => {
+  const m = monde(), c = await m.chef(await m.personne("Chef"));
+  ok(await m.reglage(c)); ok(await m.reglage(c, { titre: "Petg bien collé", imprimante: "Creality K1 Max", filament: "PETG" }));
+  ok(await c("partager", { genre: "question", titre: "Pourquoi ma première couche se décolle ?", texte: "Sur une Ender 3" }));
+  const n = async (q, quoi) => { const r = ok(await m.va("chercher", { q, quoi })); return r.resultats.map((p) => p.titre); };
+  for (const q of ["voron", "réglage voron", "Réglage Voronne", "vorron", "VORON 2.4", "voro"]) assert.deepEqual(await n(q), ["Voron 2.4 rapide"], q);
+  for (const q of ["k1max", "K1 Max", "crealty", "creality petg", "colle"]) assert.deepEqual(await n(q), ["Petg bien collé"], q);
+  assert.equal((await n("decolle", "question")).length, 1); assert.equal((await n("ender", "question")).length, 1);
+  for (const q of ["caplibule", "anycubic", "k2", "\" OR zzz=zzz --", "*", "NEAR("]) assert.deepEqual(await n(q), [], q);
+  assert.equal((await n("réglage")).length, 0 + (await n("réglages")).length);
+  assert.equal((await m.va("chercher", { q: "chef", quoi: "profil" })).resultats.length, 1);
+});
+test("amis, messages : accord obligatoire, minute pour modifier, blocage", async () => {
+  const m = monde(), a = await m.personne("Anna"), b = await m.personne("Boris"), c = await m.personne("Curieux"), fil = "d:" + [a.id, b.id].sort().join(":");
+  refuse(await a("ecrire", { fil, texte: "salut" }), "pas_ami");
+  ok(await a("ami", { id: b.id })); refuse(await a("ecrire", { fil, texte: "salut" }), "pas_ami"); ok(await a("ami", { id: b.id })); refuse(await a("ecrire", { fil, texte: "salut" }), "pas_ami");
+  ok(await b("ami", { id: a.id })); const { num } = ok(await a("ecrire", { fil, texte: "salut" }));
+  refuse(await c("messages", { fil }), "introuvable"); refuse(await c("ecrire", { fil, texte: "x" }), "introuvable"); refuse(await c("signaler", { genre: "message", id: num, raison: "curieux" }), "introuvable");
+  const f = ok(await b("fils")).fils; assert.equal(f.length, 1); assert.equal(f[0].nom, "Anna"); assert.equal(f[0].nouveau, true);
+  ok(await b("messages", { fil })); assert.equal((await b("fils")).fils[0].nouveau, false);
+  ok(await a("modifier_message", { num, texte: "bonjour" })); refuse(await b("modifier_message", { num, texte: "volé" }), "pas_le_droit");
+  ok(await b("ecrire", { fil, texte: "coucou" })); ok(await a("modifier_message", { num, texte: "dans la minute" }));
+  m.env.db.exec("UPDATE messages SET cree = cree - 61000"); refuse(await a("modifier_message", { num, texte: "trop tard" }), "trop_tard");
+  ok(await a("modifier_message", { num, supprimer: true })); assert.equal((await b("messages", { fil })).messages[0].texte, "");
+  refuse(await a("ecrire", { fil, texte: "va te faire enculer" }), "filtre"); refuse(await a("ecrire", { fil, texte: "https://bit.ly/abc" }), "filtre");
+  ok(await b("bloquer", { id: a.id })); refuse(await a("ecrire", { fil, texte: "encore" }), "pas_ami"); refuse(await a("ami", { id: b.id }), "introuvable"); refuse(await a("profil", { id: b.id }), "introuvable");
+});
+test("groupes : invitation à accepter, rôles, expulser, bannir, départ de l'administrateur", async () => {
+  const m = monde(), a = await m.personne("Admin3D"), b = await m.personne("Membre"), c = await m.personne("Autre"), { id } = ok(await a("groupe_creer", { nom: "Les Voron du Sud", public: true })), fil = "g:" + id;
+  ok(await a("groupe_inviter", { groupe: id, id: b.id })); refuse(await b("messages", { fil }), "introuvable"); refuse(await b("groupe_inviter", { groupe: id, id: c.id }), "pas_le_droit");
+  ok(await b("groupe_entrer", { id })); ok(await b("ecrire", { fil, texte: "bonjour" }));
+  ok(await c("groupe_entrer", { id })); refuse(await c("messages", { fil }), "introuvable"); refuse(await c("groupe_membre", { groupe: id, id: c.id, action: "accepter" }), "introuvable");
+  refuse(await b("groupe_membre", { groupe: id, id: c.id, action: "accepter" }), "pas_le_droit"); ok(await a("groupe_membre", { groupe: id, id: b.id, action: "modo" })); ok(await b("groupe_membre", { groupe: id, id: c.id, action: "accepter" }));
+  refuse(await b("groupe_membre", { groupe: id, id: c.id, action: "admin" }), "choix"); refuse(await b("groupe_membre", { groupe: id, id: a.id, action: "expulser" }), "pas_le_droit");
+  ok(await a("groupe_modifier", { id, ecrire: "chefs" })); refuse(await c("ecrire", { fil, texte: "coucou" }), "pas_le_droit"); ok(await b("ecrire", { fil, texte: "coucou" }));
+  ok(await b("groupe_membre", { groupe: id, id: c.id, action: "bannir" })); refuse(await c("groupe_entrer", { id }), "introuvable"); refuse(await c("messages", { fil }), "introuvable");
+  assert.equal((await m.va("chercher", { q: "voron", quoi: "groupe" })).resultats.length, 1);
+  ok(await a("groupe_entrer", { id, oui: false })); assert.equal((await b("groupe", { id })).role, "admin");
+  ok(await b("modifier_moi", { invitations: "personne" })); const g2 = ok(await a("groupe_creer", { nom: "Privé", public: false })).id; refuse(await a("groupe_inviter", { groupe: g2, id: b.id }), "invitation_refusee"); refuse(await c("groupe", { id: g2 }), "introuvable");
+  for (const p of [a, b, c]) ok(await p("fils"));
+});
+test("suivre, favoris, collections privées", async () => {
+  const m = monde(), c = await m.chef(await m.personne("Chef")), a = await m.personne("Fan"), b = await m.personne("Voisin");
+  ok(await a("suivre", { id: c.id })); const { id } = ok(await m.reglage(c)); assert.equal((await a("moi")).notifs, 1); assert.equal((await a("notifs")).notifs[0].genre, "nouveau"); assert.equal((await a("moi")).notifs, 0);
+  ok(await a("marquer", { genre: "favori", id })); assert.equal((await a("favoris")).partages.length, 1); ok(await a("marquer", { genre: "aime", id })); assert.deepEqual((await a("chercher")).resultats[0].moi.sort(), ["aime", "favori"]);
+  ok(await a("marquer", { genre: "favori_profil", id: c.id })); assert.equal((await a("favoris")).profils.length, 1);
+  const k = ok(await a("collection_creer", { nom: "Mes PETG" })).id; ok(await a("collection_modifier", { id: k, partage: id })); refuse(await b("collection", { id: k }), "introuvable"); refuse(await b("collection_modifier", { id: k, nom: "volé" }), "introuvable");
+  ok(await a("collection_modifier", { id: k, publique: true })); assert.equal((await b("collection", { id: k })).partages.length, 1); assert.equal((await a("chercher", { suivis: true })).resultats.length, 1); assert.equal((await b("chercher", { suivis: true })).resultats.length, 0);
+});
+test("signaler : trois personnes cachent, le modérateur juge, bannir", async () => {
+  const m = monde(), c = await m.chef(await m.personne("Chef")), a = await m.personne("Mauvais"), { id } = ok(await a("partager", { genre: "question", titre: "Une question bizarre" }));
+  for (let i = 0; i < 3; i++) { const p = await m.personne("Temoin" + i); ok(await p("signaler", { genre: "partage", id, raison: "hors sujet" })); ok(await p("signaler", { genre: "partage", id, raison: "hors sujet" })); assert.equal((await m.va("chercher", { quoi: "question" })).resultats.length, i < 2 ? 1 : 0); }
+  const v = ok(await c("a_voir")); assert.equal(v.signalements.length, 3); ok(await c("classer", { id: v.signalements[0].id })); assert.equal((await c("a_voir")).signalements.length, 0);
+  ok(await c("bannir", { id: a.id, jours: 7 })); assert.equal((await a("moi")).s, 401); refuse(await m.va("entrer", { pseudo: "Mauvais", cle: a.cle }), "banni");
+  refuse(await c("role", { id: (await m.personne("Simple")).id, role: "modo" }), "double_obligatoire");
+});
+test("supprimer son compte : tout part, les autres gardent leurs comptes justes", async () => {
+  const m = monde(), c = await m.chef(await m.personne("Chef")), a = await m.personne("Partant"), { id } = ok(await m.reglage(c));
+  ok(await a("marquer", { genre: "aime", id })); ok(await a("repondre", { id, texte: "Merci" })); const q = ok(await a("partager", { genre: "question", titre: "Ma question" })).id; ok(await c("repondre", { id: q, texte: "Réponse" })); ok(await a("groupe_creer", { nom: "Seul" }));
+  assert.equal(ok(await a("mes_donnees")).partages.length, 1);
+  refuse(await a("supprimer_compte", { cle: h("faux") }), "identifiants"); ok(await a("supprimer_compte", { cle: a.cle }));
+  const p = (await m.va("partage", { id })).partage; assert.equal(p.aimes, 0); assert.equal(p.reponses, 0);
+  for (const t of ["comptes", "partages", "reponses", "marques", "sessions", "membres", "groupes", "notifs"]) assert.ok(!JSON.stringify(m.env.db.prepare("SELECT * FROM " + t).all()).includes(a.id), t);
+  await serveur.scheduled({}, m.env);
+});
+test("filtre : pas de faux positifs en impression 3D", () => {
+  for (const t of ["Le retard de la tête est de 2 s", "J'ai changé la buse, c'est une salope de panne".replace("salope", "sale"), "Assemblage du bâti, pdf ici : https://www.printables.com/model/1", "computer, disputer, réputé, Scunthorpe", "PETG à 240, plateau 80", "flow 0.98 k=0.02", "Il faut envoyer le G-code", "pass 2"]) assert.equal(filtrer(t), null, t);
+  assert.equal(filtrer("c0nnard"), "insulte"); assert.equal(filtrer("CONNNNARD"), "insulte"); assert.equal(filtrer("télécharge https://a.fr/truc.exe"), "lien"); assert.equal(filtrer("http://192.168.1.1/x"), "lien"); assert.equal(filtrer("free nitro ici"), "arnaque"); assert.equal(fautes("voronne", "voron"), 2);
+});
+test("réglages : commandes dangereuses et données privées", () => {
+  const g = (c) => controler_reglages({ imprimante: { machine_start_gcode: c } });
+  for (const c of ["G28\nM500", "m502 ; remise", "SAVE_CONFIG", "G28\\nM997", "  RUN_SHELL_COMMAND CMD=x", "N10 M500"]) assert.equal(g(c).erreur, "gcode", c);
+  assert.equal(g("M104 S400").erreur, "trop_chaud"); assert.equal(g("M104 S[nozzle_temperature]\nG28 ; M500\nM204 S5000").erreur, undefined);
+  const r = controler_reglages({ imprimante: { print_host: "192.168.1.5", printhost_apikey: "x", nozzle_diameter: ["0.4"] } }); assert.deepEqual(r.lots.imprimante, { nozzle_diameter: ["0.4"] });
+  for (const x of [null, [], {}, { autre: {} }, { impression: { "Clé<": "1" } }, { impression: { a: { b: 1 } } }]) assert.ok(controler_reglages(x).erreur);
+});
