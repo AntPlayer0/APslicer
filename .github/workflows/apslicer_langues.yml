@@ -37,7 +37,7 @@ jobs:
   # Nos essais automatiques (tests marqués [APslicer] : import, macros, redécoupe pour un autre modèle…)
   essais:
     needs: [choix, linux]
-    if: ${{ !cancelled() && needs.linux.result == 'success' }}
+    if: ${{ !cancelled() && needs.choix.result == 'success' && needs.linux.result != 'failure' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -51,11 +51,15 @@ jobs:
       - uses: ./.github/actions/apt-install-deps
       - uses: actions/download-artifact@v8
         with:
-          name: ${{ github.sha }}-tests-linux-x86_64
+          pattern: '*-tests-linux-x86_64'
+          merge-multiple: true
+          run-id: ${{ needs.choix.outputs.run || github.run_id }}
+          github-token: ${{ github.token }}
       - run: |
           tar -xf build_tests.tar
           which xvfb-run || sudo apt-get install -y xvfb
           xvfb-run -a "$(find build/tests -name slic3rutils_tests -type f | head -1)" "[APslicer]" --durations yes
+          "$(find build/tests -name libslic3r_tests -type f | head -1)" "[security]" --durations yes
   # L'onglet Communauté dans la vraie application, avec le serveur d'essai
   communaute:
     needs: [choix, linux]
