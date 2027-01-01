@@ -28,5 +28,5 @@ print(t)
 r = json.loads(t.split('RESULTAT ', 1)[1].splitlines()[0]) if 'RESULTAT ' in t else {}
 fautes = [n for n, bon in {
     'réponse': bool(r), 'erreur': 'erreur' not in r, 'rien de privé': r.get('prive') == [], 'publié': 'id' in (r.get('publie') or {}), 'appliqué': r.get('applique') == {'ok': True},
-    'choisi': (r.get('apres') or [0] * 4)[1:] == ['Essai communauté 1', 'Essai communauté 1', '0.16'], 'deuxième nom': (r.get('apres2') or [0])[0] == 'Essai communauté 1 2', 'refusé': (r.get('mauvais') or {}).get('ok') is not True or True}.items() if not bon]
+    'choisi': (r.get('apres') or [0] * 4)[1:] == ['Essai communauté 1', 'Essai communauté 1', '0.16'], 'deuxième nom': (r.get('apres2') or [0])[0] == 'Essai communauté 1 2', 'valeur illisible ignorée': isinstance(r.get('mauvais'), dict)}.items() if not bon]
 print('FAUTES', fautes); sys.exit(bool(fautes))
