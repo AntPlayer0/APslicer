@@ -2,7 +2,8 @@
 CREATE TABLE IF NOT EXISTS config (cle TEXT PRIMARY KEY, valeur TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS comptes (num INTEGER PRIMARY KEY, id TEXT NOT NULL UNIQUE, pseudo TEXT NOT NULL UNIQUE COLLATE NOCASE,
   sel TEXT, verif TEXT, secours TEXT, double_cle TEXT, double_pas INTEGER NOT NULL DEFAULT 0, role TEXT NOT NULL DEFAULT 'membre', bio TEXT NOT NULL DEFAULT '',
-  photo TEXT, banniere TEXT, couleur TEXT, invitations TEXT NOT NULL DEFAULT 'tous', banni INTEGER NOT NULL DEFAULT 0, cree INTEGER NOT NULL);
+  photo TEXT, banniere TEXT, couleur TEXT, invitations TEXT NOT NULL DEFAULT 'tous', banni INTEGER NOT NULL DEFAULT 0, cree INTEGER NOT NULL,
+  droits TEXT NOT NULL DEFAULT '', sanction TEXT NOT NULL DEFAULT '');
 CREATE TABLE IF NOT EXISTS sessions (jeton TEXT PRIMARY KEY, compte TEXT NOT NULL, cree INTEGER NOT NULL, expire INTEGER NOT NULL);
 CREATE INDEX IF NOT EXISTS i_sessions ON sessions (compte);
 CREATE TABLE IF NOT EXISTS identites (fournisseur TEXT NOT NULL, ident TEXT NOT NULL, compte TEXT NOT NULL, PRIMARY KEY (fournisseur, ident));
@@ -51,6 +52,8 @@ CREATE INDEX IF NOT EXISTS i_notifs ON notifs (compte, num);
 CREATE TABLE IF NOT EXISTS signalements (id TEXT PRIMARY KEY, auteur TEXT NOT NULL, genre TEXT NOT NULL, cible TEXT NOT NULL, vise TEXT, raison TEXT NOT NULL,
   extrait TEXT NOT NULL DEFAULT '', etat TEXT NOT NULL DEFAULT 'ouvert', cree INTEGER NOT NULL, UNIQUE (auteur, genre, cible));
 CREATE INDEX IF NOT EXISTS i_signalements ON signalements (etat, cree);
+-- qui a fait quoi : avertir, suspendre, bannir, lever, droits, retirer, supprimer, groupe (auteur vide = le robot)
+CREATE TABLE IF NOT EXISTS journal (num INTEGER PRIMARY KEY, auteur TEXT NOT NULL, action TEXT NOT NULL, vise TEXT NOT NULL, detail TEXT NOT NULL DEFAULT '', cree INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS limites (cle TEXT PRIMARY KEY, n INTEGER NOT NULL, expire INTEGER NOT NULL);
 -- recherche : seulement ce qui est public
 CREATE VIRTUAL TABLE IF NOT EXISTS r_partages USING fts5 (titre, texte, tokenize = 'unicode61 remove_diacritics 2');

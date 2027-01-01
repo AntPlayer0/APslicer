@@ -64,7 +64,11 @@ class Ici {
   }
   // l'adresse Internet n'est jamais gardée : seulement une empreinte qui change chaque jour
   async visiteur() { return (await empreinte((this.req.headers.get("cf-connecting-ip") || "") + "|" + new Date().toISOString().slice(0, 10) + "|" + (this.env.GRAIN || ""))).slice(0, 20); }
-  get chef() { return this.moi && (this.moi.role === "admin" || this.moi.role === "modo"); }
+  // role « admin » : le patron, il peut tout. role « modo » : un administrateur, seulement les droits cochés par le patron. Sans double vérification : aucun droit.
+  get patron() { return !!this.moi && this.moi.role === "admin" && !!this.moi.double_cle; }
+  get chef() { return !!this.moi && (this.moi.role === "admin" || this.moi.role === "modo"); }
+  peut(droit) { return this.patron || (!!this.moi && this.moi.role === "modo" && !!this.moi.double_cle && this.moi.droits.split(",").includes(droit)); }
+  note(action, qui, detail = "") { return this.p("INSERT INTO journal (auteur, action, vise, detail, cree) VALUES (?, ?, ?, ?, ?)", this.moi.pseudo, action, qui, detail, Date.now()); }
   notif(compte, genre, cible) { return compte === this.moi.id ? null : this.p("INSERT INTO notifs (compte, genre, de, cible, cree) VALUES (?, ?, ?, ?, ?)", compte, genre, this.moi.id, cible || null, Date.now()); }
   // ni bloqué par moi, ni moi par lui
   sans_bloques(colonne) { return this.moi ? ` AND ${colonne} NOT IN (SELECT bloque FROM blocages WHERE compte = '${this.moi.id}') AND ${colonne} NOT IN (SELECT compte FROM blocages WHERE bloque = '${this.moi.id}')` : ""; }
@@ -111,8 +115,8 @@ async function avec_marques(x, liste) {
 const PAGE = 20;
 const TRI = { recent: "p.cree DESC", aimes: "p.aimes DESC, p.cree DESC", verifie: "(p.confirmes >= 3) DESC, p.verifie DESC, p.aimes DESC, p.cree DESC" };
 async function partage_visible(x, id) {
-  const p = await x.un(`SELECT ${PARTAGE}, p.num, p.reglages, p.code, p.motif FROM partages p JOIN comptes c ON c.id = p.compte WHERE p.id = ?${x.sans_bloques("p.compte")}`, ident(id));
-  exiger(p && (p.etat === "visible" || (x.moi && (p.auteur === x.moi.id || x.chef))), "introuvable", 404);
+  const p = await x.un(`SELECT ${PARTAGE}, p.num, p.reglages, p.code, p.motif FROM partages p JOIN comptes c ON c.id = p.compte WHERE p.id = ?${x.peut("signalements") ? "" : x.sans_bloques("p.compte")}`, ident(id));
+  exiger(p && (p.etat === "visible" || (x.moi && (p.auteur === x.moi.id || x.peut("preuves") || x.peut("signalements")))), "introuvable", 404);
   return p;
 }
 async function publier(x, num) {
@@ -136,6 +140,7 @@ const pseudo_ok = (v) => {
 const moi_public = (c) => ({ id: c.id, pseudo: c.pseudo, role: c.role, bio: c.bio, photo: c.photo, banniere: c.banniere, couleur: c.couleur, invitations: c.invitations, double: !!c.double_cle, cree: c.cree });
 
 async function role_dans(x, groupe) { const r = await x.un("SELECT role FROM membres WHERE groupe = ? AND compte = ?", groupe, x.moi.id); return r ? r.role : null; }
+const DROITS = ["preuves", "signalements", "suspendre", "bannir"];
 const DEDANS = ["admin", "modo", "membre"];
 async function droit_fil(x, fil) { // rend { autre } ou { groupe, role }
   const d = /^d:([0-9a-f]{32}):([0-9a-f]{32})$/.exec(fil || ""), g = /^g:([0-9a-f]{32})$/.exec(fil || "");
@@ -165,7 +170,7 @@ const A = {
     const pseudo = texte(d.pseudo, 24, 1), cle = cle_ok(d.cle);
     await x.limite("entrer:" + plier(pseudo) + ":" + (await x.visiteur()), 10, 15 * MIN);
     await x.limite("entrer:" + plier(pseudo), 60, HEURE);
-    const c = await x.un("SELECT id, sel, verif, double_cle, double_pas, banni FROM comptes WHERE pseudo = ?", pseudo);
+    const c = await x.un("SELECT id, sel, verif, double_cle, double_pas, banni, sanction FROM comptes WHERE pseudo = ?", pseudo);
     exiger(c && c.verif && pareil(c.verif, await empreinte(c.sel + cle)), "identifiants", 401);
     if (c.double_cle) {
       if (!d.code) return { double: true };
@@ -173,15 +178,15 @@ const A = {
       exiger(pas, "code_double", 401);
       await x.fait("UPDATE comptes SET double_pas = ? WHERE id = ?", pas, c.id);
     }
-    exiger(c.banni < Date.now(), "banni", 403);
+    if (c.banni > Date.now()) non("banni", 403, c.sanction);
     return { jeton: await ouvrir_session(x, c.id) };
   },
   async "libre:secours"(x, d) { // mot de passe oublié : le code de secours en choisit un nouveau, et un nouveau code le remplace
     const pseudo = texte(d.pseudo, 24, 1), sel = sel_ok(d.sel), cle = cle_ok(d.cle), neuf = cle_ok(d.nouveau_secours);
     await x.limite("secours:" + plier(pseudo), 10, HEURE);
-    const c = await x.un("SELECT id, secours, banni FROM comptes WHERE pseudo = ?", pseudo);
+    const c = await x.un("SELECT id, secours, banni, sanction FROM comptes WHERE pseudo = ?", pseudo);
     exiger(c && c.secours && pareil(c.secours, await empreinte(cle_ok(d.secours))), "code_secours", 401);
-    exiger(c.banni < Date.now(), "banni", 403);
+    if (c.banni > Date.now()) non("banni", 403, c.sanction);
     await x.lot(x.p("UPDATE comptes SET sel = ?, verif = ?, secours = ?, double_cle = NULL WHERE id = ?", sel, await empreinte(sel + cle), await empreinte(neuf), c.id), x.p("DELETE FROM sessions WHERE compte = ?", c.id));
     return { jeton: await ouvrir_session(x, c.id) };
   },
@@ -191,8 +196,8 @@ const A = {
     const t = Date.now(), id = x.moi.id;
     const r = await x.un(`SELECT (SELECT count(*) FROM notifs WHERE compte = ?1 AND lu = 0) notifs, (SELECT count(*) FROM amis WHERE (a = ?1 OR b = ?1) AND accepte = 0 AND demandeur <> ?1) demandes,
       (SELECT count(*) FROM membres WHERE compte = ?1 AND role = 'invite') invitations`, id);
-    const chef = x.chef ? await x.un("SELECT (SELECT count(*) FROM partages WHERE etat = 'attente') attente, (SELECT count(*) FROM signalements WHERE etat = 'ouvert') signalements, (SELECT coalesce(sum(taille), 0) FROM medias) place") : null;
-    return { moi: moi_public(x.moi), ...r, chef: chef && { ...chef, place_max: PLACE }, heure: t };
+    const chef = x.chef && x.moi.double_cle ? await x.un("SELECT (SELECT count(*) FROM partages WHERE etat = 'attente') attente, (SELECT count(*) FROM signalements WHERE etat = 'ouvert') signalements, (SELECT coalesce(sum(taille), 0) FROM medias) place") : null;
+    return { moi: moi_public(x.moi), ...r, chef: chef && { attente: x.peut("preuves") ? chef.attente : 0, signalements: x.peut("signalements") ? chef.signalements : 0, place: chef.place, place_max: PLACE, patron: x.patron, droits: DROITS.filter((k) => x.peut(k)) }, heure: t };
   },
   async modifier_moi(x, d) {
     const c = x.moi, v = {};
@@ -274,10 +279,10 @@ const A = {
       exiger(p, "code_perime"); code = p.code;
       exiger(!d.modifiee || v.modifs, "modifs");
     }
-    await x.limite("partager:" + x.moi.id, x.chef ? 100 : 10, JOUR);
+    await x.limite("partager:" + x.moi.id, x.peut("preuves") ? 100 : 10, JOUR);
     const photo = await x.prendre(d.photo, ["photo"], "partage:" + id), video = reglage ? await x.prendre(d.video, ["video"], "partage:" + id) : null;
     // un réglage attend la vérification d'une personne ; une question est visible tout de suite
-    const etat = reglage && !x.chef && (await x.un("SELECT valeur FROM config WHERE cle = 'validation'"))?.valeur !== "non" ? "attente" : "visible";
+    const etat = reglage && !x.peut("preuves") && (await x.un("SELECT valeur FROM config WHERE cle = 'validation'"))?.valeur !== "non" ? "attente" : "visible";
     const r = await x.un("INSERT INTO partages (id, compte, genre, titre, texte, imprimante, filament, quoi, modifiee, modifs, reglages, photo, video, code, etat, cree) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING num",
       id, x.moi.id, d.genre, v.titre, v.texte, v.imprimante, v.filament, lots ? Object.keys(JSON.parse(lots)).join(",") : "", d.modifiee ? 1 : 0, v.modifs, lots, photo, video, code, etat, t);
     if (reglage) await x.fait("DELETE FROM preuves WHERE compte = ?", x.moi.id);
@@ -313,14 +318,15 @@ const A = {
     const p = await partage_visible(x, d.id);
     const rep = await x.tous(`SELECT r.id, r.texte, r.aimes, r.cree, c.id auteur, c.pseudo, c.photo, c.role FROM reponses r JOIN comptes c ON c.id = r.compte WHERE r.partage = ? AND r.etat = 'visible'${x.sans_bloques("r.compte")} ORDER BY r.cree LIMIT 200`, p.id);
     const f = (await avec_marques(x, [fiche_partage(p)]))[0];
-    if (x.moi && (x.chef || p.auteur === x.moi.id)) { f.motif = p.motif; if (x.chef) f.code = p.code; }
+    if (x.moi && (x.peut("preuves") || p.auteur === x.moi.id)) { f.motif = p.motif; if (x.peut("preuves")) f.code = p.code; }
     f.reglages = p.reglages ? JSON.parse(p.reglages) : null;
     const reponses = rep.map((r) => ({ id: r.id, texte: r.texte, aimes: r.aimes, cree: r.cree, auteur: { id: r.auteur, pseudo: r.pseudo, photo: r.photo, role: r.role } }));
     return { partage: f, reponses: await avec_marques(x, reponses) };
   },
   async supprimer_partage(x, d) {
-    const p = await x.un("SELECT num, id, compte, photo, video FROM partages WHERE id = ?", ident(d.id));
-    exiger(p && (p.compte === x.moi.id || x.chef), "introuvable", 404);
+    const p = await x.un("SELECT num, id, compte, titre, photo, video FROM partages WHERE id = ?", ident(d.id));
+    exiger(p && (p.compte === x.moi.id || x.peut("signalements")), "introuvable", 404);
+    if (p.compte !== x.moi.id) await noter(x, "retirer", p.compte, p.titre);
     await x.lot(x.p("DELETE FROM partages WHERE id = ?", p.id), x.p("DELETE FROM r_partages WHERE rowid = ?", p.num), x.p("DELETE FROM marques WHERE cible = ?1 OR cible IN (SELECT id FROM reponses WHERE partage = ?1)", p.id),
       x.p("DELETE FROM reponses WHERE partage = ?", p.id), x.p("DELETE FROM rangements WHERE partage = ?", p.id), x.jeter(p.photo, p.video));
     return {};
@@ -333,8 +339,9 @@ const A = {
     return { id };
   },
   async supprimer_reponse(x, d) {
-    const r = await x.un("SELECT id, partage, compte FROM reponses WHERE id = ?", ident(d.id));
-    exiger(r && (r.compte === x.moi.id || x.chef), "introuvable", 404);
+    const r = await x.un("SELECT id, partage, compte, texte FROM reponses WHERE id = ?", ident(d.id));
+    exiger(r && (r.compte === x.moi.id || x.peut("signalements")), "introuvable", 404);
+    if (r.compte !== x.moi.id) await noter(x, "retirer", r.compte, r.texte.slice(0, 120));
     await x.lot(x.p("DELETE FROM reponses WHERE id = ?", r.id), x.p("DELETE FROM marques WHERE cible = ?", r.id), x.p("UPDATE partages SET reponses = max(0, reponses - 1) WHERE id = ?", r.partage));
     return {};
   },
@@ -393,13 +400,14 @@ const A = {
     exiger(c, "introuvable", 404);
     const lien = {};
     if (x.moi && x.moi.id !== c.id) {
-      exiger(!(await x.un("SELECT 1 x FROM blocages WHERE compte = ? AND bloque = ?", c.id, x.moi.id)), "introuvable", 404);
+      exiger(x.chef || !(await x.un("SELECT 1 x FROM blocages WHERE compte = ? AND bloque = ?", c.id, x.moi.id)), "introuvable", 404);
       const r = await x.un("SELECT EXISTS (SELECT 1 FROM suivis WHERE compte = ?1 AND suivi = ?2) suivi, EXISTS (SELECT 1 FROM blocages WHERE compte = ?1 AND bloque = ?2) bloque, EXISTS (SELECT 1 FROM marques WHERE compte = ?1 AND genre = 'favori_profil' AND cible = ?2) favori", x.moi.id, c.id), a = await x.amis(c.id);
       Object.assign(lien, { suivi: !!r.suivi, bloque: !!r.bloque, favori: !!r.favori, ami: !a ? "non" : a.accepte ? "oui" : a.demandeur === x.moi.id ? "envoyee" : "recue" });
     }
     const mien = x.moi && x.moi.id === c.id;
     const p = await x.tous(`SELECT ${PARTAGE} FROM partages p JOIN comptes c ON c.id = p.compte WHERE p.compte = ? ${mien ? "" : "AND p.etat = 'visible'"} ORDER BY p.cree DESC LIMIT 100`, c.id);
     const collections = await x.tous(`SELECT id, nom, publique, (SELECT count(*) FROM rangements WHERE collection = collections.id) n FROM collections WHERE compte = ? ${mien ? "" : "AND publique = 1"} ORDER BY cree`, c.id);
+    if (x.chef && x.moi.double_cle) Object.assign(c, await x.un("SELECT banni, sanction, droits FROM comptes WHERE id = ?", c.id));
     return { profil: c, lien, partages: await avec_marques(x, p.map(fiche_partage)), collections };
   },
   async suivre(x, d) {
@@ -570,11 +578,16 @@ const A = {
     return {};
   },
   async "chef:a_voir"(x) {
-    const a = await x.tous(`SELECT ${PARTAGE}, p.code FROM partages p JOIN comptes c ON c.id = p.compte WHERE p.etat = 'attente' ORDER BY p.cree LIMIT 50`);
-    const s = await x.tous("SELECT s.id, s.genre, s.cible, s.raison, s.extrait, s.cree, a.pseudo auteur, v.id vise, v.pseudo vise_pseudo FROM signalements s LEFT JOIN comptes a ON a.id = s.auteur LEFT JOIN comptes v ON v.id = s.vise WHERE s.etat = 'ouvert' ORDER BY s.cree LIMIT 100");
-    return { attente: a.map((p) => ({ ...fiche_partage(p), code: p.code })), signalements: s };
+    const a = x.peut("preuves") ? await x.tous(`SELECT ${PARTAGE}, p.code FROM partages p JOIN comptes c ON c.id = p.compte WHERE p.etat = 'attente' ORDER BY p.cree LIMIT 50`) : [];
+    // un administrateur visé par un signalement ne le voit pas et ne peut pas le classer
+    const s = x.peut("signalements") ? await x.tous("SELECT s.id, s.genre, s.cible, s.raison, s.extrait, s.cree, a.pseudo auteur, v.id vise, v.pseudo vise_pseudo FROM signalements s LEFT JOIN comptes a ON a.id = s.auteur LEFT JOIN comptes v ON v.id = s.vise WHERE s.etat = 'ouvert' AND s.vise IS NOT ? ORDER BY s.cree LIMIT 100", x.moi.id) : [];
+    const o = { attente: a.map((p) => ({ ...fiche_partage(p), code: p.code })), signalements: s };
+    if (x.peut("suspendre") || x.peut("bannir")) o.sanctions = await x.tous("SELECT id, pseudo, photo, role, banni, sanction FROM comptes WHERE banni > ? ORDER BY banni LIMIT 200", Date.now());
+    if (x.patron) Object.assign(o, { equipe: await x.tous("SELECT id, pseudo, photo, role, droits FROM comptes WHERE role = 'modo' ORDER BY pseudo LIMIT 100"), journal: await x.tous("SELECT auteur, action, vise, detail, cree FROM journal ORDER BY num DESC LIMIT 100") });
+    return o;
   },
   async "chef:juger"(x, d) { // verifie : preuve bonne ; visible : accepté sans badge ; refuse : avec un motif
+    exiger(x.peut("preuves"), "pas_le_droit", 403);
     const p = await x.un("SELECT num, id, compte FROM partages WHERE id = ?", ident(d.id));
     exiger(p && ["verifie", "visible", "refuse"].includes(d.avis), "choix");
     const motif = d.avis === "refuse" ? texte(d.motif, 300, 3) : "";
@@ -584,27 +597,57 @@ const A = {
     return {};
   },
   async "chef:classer"(x, d) { // classer un signalement ; remettre : rendre visible ce qui avait été caché
-    const s = await x.un("SELECT genre, cible FROM signalements WHERE id = ?", ident(d.id));
-    exiger(s, "introuvable", 404);
+    exiger(x.peut("signalements"), "pas_le_droit", 403);
+    const s = await x.un("SELECT genre, cible, vise, extrait FROM signalements WHERE id = ?", ident(d.id));
+    exiger(s && s.vise !== x.moi.id, "introuvable", 404);
+    if (d.effacer && s.genre === "message") await noter(x, "retirer", s.vise);
     await x.lot(x.p("UPDATE signalements SET etat = 'classe', extrait = '' WHERE genre = ? AND cible = ?", s.genre, s.cible), d.remettre && s.genre === "reponse" && x.p("UPDATE reponses SET etat = 'visible' WHERE id = ?", s.cible),
       d.effacer && s.genre === "message" && x.p("UPDATE messages SET efface = 1, texte = '', photo = NULL, modifie = ? WHERE num = ?", Date.now(), Number(s.cible)));
     return {};
   },
-  async "chef:bannir"(x, d) { // jours : 0 = lever, 36500 = pour toujours
-    const c = await x.un("SELECT id, role FROM comptes WHERE id = ?", ident(d.id)), jours = Math.min(36500, Math.max(0, Number(d.jours) || 0));
-    exiger(c && c.role !== "admin" && (x.moi.role === "admin" || c.role === "membre"), "pas_le_droit", 403);
-    await x.lot(x.p("UPDATE comptes SET banni = ? WHERE id = ?", jours ? Date.now() + jours * JOUR : 0, c.id), jours && x.p("DELETE FROM sessions WHERE compte = ?", c.id));
+  async "chef:avertir"(x, d) {
+    exiger(x.peut("signalements"), "pas_le_droit", 403);
+    const c = await vise_par(x, d.id), motif = texte(d.motif, 300, 3);
+    await x.lot(x.notif(c.id, "averti", motif), x.note("avertir", c.pseudo, motif));
     return {};
   },
-  async "chef:role"(x, d) { // nommer ou retirer un modérateur : la double vérification est obligatoire
-    exiger(x.moi.role === "admin" && d.id !== x.moi.id && ["modo", "membre"].includes(d.role), "pas_le_droit", 403);
-    const c = await x.un("SELECT id, double_cle, role FROM comptes WHERE id = ?", ident(d.id));
-    exiger(c && c.role !== "admin", "introuvable", 404); exiger(d.role === "membre" || c.double_cle, "double_obligatoire");
-    await x.fait("UPDATE comptes SET role = ? WHERE id = ?", d.role, c.id);
+  async "chef:bannir"(x, d) { // jours : 0 = lever, 1 à 30 = suspendre, plus = bannir pour toujours
+    const c = await vise_par(x, d.id), jours = Math.max(0, Number(d.jours) || 0), fin = jours > 30 ? 36500 : jours, motif = jours ? texte(d.motif, 300, 3) : "";
+    exiger(x.peut(fin > 30 || c.banni > Date.now() + 31 * JOUR ? "bannir" : "suspendre"), "pas_le_droit", 403);
+    await x.lot(x.p("UPDATE comptes SET banni = ?, sanction = ? WHERE id = ?", fin ? Date.now() + fin * JOUR : 0, motif, c.id), fin && x.p("DELETE FROM sessions WHERE compte = ?", c.id),
+      x.note(!fin ? "lever" : fin > 30 ? "bannir" : "suspendre", c.pseudo, motif));
+    return {};
+  },
+  async "chef:role"(x, d) { // le patron nomme, choisit les droits ou retire ; la double vérification est obligatoire
+    exiger(x.patron && d.id !== x.moi.id && ["modo", "membre"].includes(d.role), "pas_le_droit", 403);
+    const c = await vise_par(x, d.id), droits = d.role === "modo" && Array.isArray(d.droits) ? DROITS.filter((k) => d.droits.includes(k)) : [];
+    exiger(d.role === "membre" || c.double_cle, "double_autre"); exiger(d.role === "membre" || droits.length, "choix");
+    await x.lot(x.p("UPDATE comptes SET role = ?, droits = ? WHERE id = ?", d.role, droits.join(","), c.id), x.note("droits", c.pseudo, droits.join(",")));
+    return {};
+  },
+  async "chef:supprimer"(x, d) { // le patron seul, en réécrivant le pseudo
+    exiger(x.patron, "pas_le_droit", 403);
+    const c = await vise_par(x, d.id);
+    exiger(typeof d.pseudo === "string" && plier(d.pseudo.trim()) === plier(c.pseudo), "pseudo_faux");
+    await x.note("supprimer", c.pseudo).run(); await effacer_compte(x, c);
+    return {};
+  },
+  async "chef:supprimer_groupe"(x, d) {
+    exiger(x.patron, "pas_le_droit", 403);
+    const g = await x.un("SELECT * FROM groupes WHERE id = ?", ident(d.id));
+    exiger(g, "introuvable", 404);
+    await x.note("groupe", g.nom).run(); await effacer_groupe(x, g);
     return {};
   },
 };
 
+// la personne visée : jamais le patron, ni soi-même ; un administrateur ne touche pas à un autre
+async function vise_par(x, id) {
+  const c = await x.un("SELECT * FROM comptes WHERE id = ?", ident(id));
+  exiger(c, "introuvable", 404); exiger(c.id !== x.moi.id && c.role !== "admin" && (x.patron || c.role === "membre"), "pas_le_droit", 403);
+  return c;
+}
+const noter = async (x, action, compte, detail) => x.note(action, (await x.un("SELECT pseudo FROM comptes WHERE id = ?", compte))?.pseudo || "?", detail).run();
 // prévient les abonnés (au plus 200 : l'offre gratuite limite les écritures)
 const annoncer = (x, id, auteur = x.moi.id) => x.fait("INSERT INTO notifs (compte, genre, de, cible, cree) SELECT compte, 'nouveau', ?1, ?2, ?3 FROM suivis WHERE suivi = ?1 LIMIT 200", auteur, id, Date.now());
 async function releve(x, g) { // plus d'administrateur : le plus ancien modérateur, sinon le plus ancien membre ; plus personne : groupe effacé
@@ -671,7 +714,7 @@ export default {
         x.jeton = await empreinte(porte);
         const t = Date.now(), c = await x.un("SELECT c.*, s.expire FROM sessions s JOIN comptes c ON c.id = s.compte WHERE s.jeton = ? AND s.expire > ?", x.jeton, t);
         if (!c) non("reconnecter", 401);
-        if (c.banni > t) non("banni", 403);
+        if (c.banni > t) non("banni", 403, c.sanction);
         x.moi = c;
         if (c.expire < t + 60 * JOUR) await x.fait("UPDATE sessions SET expire = ? WHERE jeton = ?", t + 90 * JOUR, x.jeton);
       }
@@ -700,7 +743,7 @@ export default {
     const { results } = await p("SELECT id FROM medias WHERE usage = 'jete' OR (usage = '' AND cree < ?) LIMIT 35", t - JOUR).all();
     for (const r of results) await env.FICHIERS.delete(r.id);
     await b.batch([p("DELETE FROM medias WHERE id IN (SELECT value FROM json_each(?))", JSON.stringify(results.map((r) => r.id))), p("DELETE FROM sessions WHERE expire < ?", t), p("DELETE FROM limites WHERE expire < ?", t),
-      p("DELETE FROM preuves WHERE expire < ?", t), p("DELETE FROM notifs WHERE cree < ?", t - 60 * JOUR), p("DELETE FROM signalements WHERE etat = 'classe' AND cree < ?", t - 180 * JOUR)]);
+      p("DELETE FROM preuves WHERE expire < ?", t), p("DELETE FROM notifs WHERE cree < ?", t - 60 * JOUR), p("DELETE FROM signalements WHERE etat = 'classe' AND cree < ?", t - 180 * JOUR), p("DELETE FROM journal WHERE cree < ?", t - 365 * JOUR)]);
   },
 };
 export { liens_de };

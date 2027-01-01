@@ -144,8 +144,30 @@ test("signaler : trois personnes cachent, le modérateur juge, bannir", async ()
   const m = monde(), c = await m.chef(await m.personne("Chef")), a = await m.personne("Mauvais"), { id } = ok(await a("partager", { genre: "question", titre: "Une question bizarre" }));
   for (let i = 0; i < 3; i++) { const p = await m.personne("Temoin" + i); ok(await p("signaler", { genre: "partage", id, raison: "hors sujet" })); ok(await p("signaler", { genre: "partage", id, raison: "hors sujet" })); assert.equal((await m.va("chercher", { quoi: "question" })).resultats.length, i < 2 ? 1 : 0); }
   const v = ok(await c("a_voir")); assert.equal(v.signalements.length, 3); ok(await c("classer", { id: v.signalements[0].id })); assert.equal((await c("a_voir")).signalements.length, 0);
-  ok(await c("bannir", { id: a.id, jours: 7 })); assert.equal((await a("moi")).s, 401); refuse(await m.va("entrer", { pseudo: "Mauvais", cle: a.cle }), "banni");
-  refuse(await c("role", { id: (await m.personne("Simple")).id, role: "modo" }), "double_obligatoire");
+  ok(await c("bannir", { id: a.id, jours: 7, motif: "Insultes" })); assert.equal((await a("moi")).s, 401); refuse(await m.va("entrer", { pseudo: "Mauvais", cle: a.cle }), "banni");
+  refuse(await c("role", { id: (await m.personne("Simple")).id, role: "modo", droits: ["preuves"] }), "double_autre");
+});
+test("patron et administrateurs : chacun ses droits, supprimer un compte, historique", async () => {
+  const m = monde(), c = await m.chef(await m.personne("Patron")), b = await m.personne("Aide"), b2 = await m.personne("Aide2"), a = await m.personne("Vilain");
+  for (const p of [b, b2]) m.env.db.prepare("UPDATE comptes SET double_cle = 'B' WHERE id = ?").run(p.id);
+  refuse(await b("a_voir"), "pas_le_droit"); refuse(await c("role", { id: b.id, role: "modo", droits: ["tout"] }), "choix");
+  ok(await c("role", { id: b.id, role: "modo", droits: ["signalements", "suspendre", "pirate"] })); ok(await c("role", { id: b2.id, role: "modo", droits: ["preuves"] }));
+  assert.deepEqual((await b("moi")).chef.droits, ["signalements", "suspendre"]); assert.equal((await b("moi")).chef.patron, false);
+  const { id } = ok(await m.reglage(a)); refuse(await b("juger", { id, avis: "visible" }), "pas_le_droit"); assert.equal((await b("a_voir")).attente.length, 0); assert.equal((await b("a_voir")).journal, undefined); ok(await b2("juger", { id, avis: "visible" }));
+  refuse(await b2("avertir", { id: a.id, motif: "Restez poli" }), "pas_le_droit"); refuse(await b2("supprimer_partage", { id }), "introuvable"); ok(await b("avertir", { id: a.id, motif: "Restez poli" }));
+  const n = (await a("notifs")).notifs[0]; assert.equal(n.genre, "averti"); assert.equal(n.cible, "Restez poli");
+  for (const jours of [31, 36500]) refuse(await b("bannir", { id: a.id, jours, motif: "Trop" }), "pas_le_droit"); refuse(await b("bannir", { id: a.id, jours: 7 }), "vide");
+  ok(await b("bannir", { id: a.id, jours: 7, motif: "Insultes" })); const e = await m.va("entrer", { pseudo: "Vilain", cle: a.cle }); refuse(e, "banni"); assert.equal(e.detail, "Insultes"); ok(await b("bannir", { id: a.id, jours: 0 }));
+  ok(await c("bannir", { id: a.id, jours: 99, motif: "Encore" })); refuse(await b("bannir", { id: a.id, jours: 0 }), "pas_le_droit"); assert.equal((await c("a_voir")).sanctions[0].pseudo, "Vilain");
+  for (const cible of [c.id, b2.id, b.id]) refuse(await b("bannir", { id: cible, jours: 1, motif: "Coup bas" }), "pas_le_droit");
+  for (const x of ["role", "supprimer", "supprimer_groupe"]) refuse(await b(x, { id: a.id, role: "modo", droits: ["bannir"], pseudo: "Vilain" }), "pas_le_droit");
+  ok(await b2("signaler", { genre: "profil", id: b.id, raison: "abuse de ses droits" })); assert.equal((await b("a_voir")).signalements.length, 0); const s = (await c("a_voir")).signalements; assert.equal(s.length, 1); refuse(await b("classer", { id: s[0].id }), "introuvable");
+  refuse(await c("supprimer", { id: a.id, pseudo: "Autre" }), "pseudo_faux"); refuse(await c("supprimer", { id: c.id, pseudo: "Patron" }), "pas_le_droit"); ok(await c("supprimer", { id: a.id, pseudo: "vilain" })); refuse(await c("profil", { id: a.id }), "introuvable");
+  const g = ok(await b2("groupe_creer", { nom: "Groupe louche" })).id; ok(await c("supprimer_groupe", { id: g })); refuse(await b2("groupe", { id: g }), "introuvable");
+  assert.deepEqual((await c("a_voir")).journal.map((l) => l.action), ["groupe", "supprimer", "bannir", "lever", "suspendre", "avertir", "droits", "droits"]);
+  ok(await b("bloquer", { id: c.id, oui: true })); ok(await c("profil", { id: b.id }));
+  ok(await c("role", { id: b.id, role: "membre" })); refuse(await b("a_voir"), "pas_le_droit");
+  m.env.db.prepare("UPDATE comptes SET double_cle = NULL WHERE id = ?").run(c.id); refuse(await c("a_voir"), "double_obligatoire"); assert.equal((await c("moi")).chef, null); // patron sans double vérification : aucun pouvoir
 });
 test("supprimer son compte : tout part, les autres gardent leurs comptes justes", async () => {
   const m = monde(), c = await m.chef(await m.personne("Chef")), a = await m.personne("Partant"), { id } = ok(await m.reglage(c));

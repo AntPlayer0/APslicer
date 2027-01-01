@@ -104,3 +104,4 @@ dialog { background: var(--carte); color: var(--texte); border: 1px solid var(--
 @media (max-width: 860px) { .fiche, .deux { grid-template-columns: 1fr; } .colle { position: static; } #haut { padding: 6px 8px; flex-wrap: wrap; } #haut nav button { padding: 8px 10px; } .cadre { padding: 14px 12px 40px; }
   .discussions { grid-template-columns: 1fr; } .poignee { display: none; } .discussions.ouverte .liste, .discussions:not(.ouverte) .echange { display: none; } .retour { display: inline-flex; } .banniere { height: 120px; } .mot .outils { visibility: visible; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.ligne.souple { flex-wrap: wrap; }
