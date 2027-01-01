@@ -5,7 +5,7 @@
 //   {"aps":"communaute","quoi":"reglages"}                       -> noms et réglages choisis, sans rien de privé
 //   {"aps":"communaute","quoi":"appliquer","nom":"…","lots":{…}} -> ajoute ces réglages à la liste, puis les choisit
 //   {"aps":"communaute","quoi":"etat","ouverte":true}            -> le bouton « Partager » mène alors ici
-// La page ne peut aller nulle part ailleurs : tout autre lien s'ouvre dans le navigateur de l'ordinateur.
+// Tout se passe dans APslicer : la page ne peut aller nulle part ailleurs, et n'ouvre jamais le navigateur de l'ordinateur.
 
 #include "APslicerPartage.hpp"
 #include "APslicerTheme.hpp"
@@ -22,7 +22,6 @@
 
 #include <wx/panel.h>
 #include <wx/sizer.h>
-#include <wx/utils.h>
 #include <wx/webview.h>
 
 #include <boost/algorithm/string/predicate.hpp>
@@ -156,10 +155,10 @@ public:
         if (m_page == nullptr) return;
         sizer->Add(m_page, 1, wxEXPAND);
         m_page->Bind(wxEVT_WEBVIEW_SCRIPT_MESSAGE_RECEIVED, [this](wxWebViewEvent& e) { recevoir(e.GetString()); });
-        m_page->Bind(wxEVT_WEBVIEW_NEWWINDOW, [](wxWebViewEvent& e) { dehors(e.GetURL()); e.Veto(); });
+        m_page->Bind(wxEVT_WEBVIEW_NEWWINDOW, [](wxWebViewEvent& e) { e.Veto(); });
         m_page->Bind(wxEVT_WEBVIEW_NAVIGATING, [](wxWebViewEvent& e) {
             const wxString u = e.GetURL().Lower();
-            if (u.StartsWith("http:") || u.StartsWith("https:")) { dehors(e.GetURL()); e.Veto(); }
+            if (u.StartsWith("http:") || u.StartsWith("https:")) e.Veto();
         });
     }
     ~CommunautePanel() override
@@ -196,11 +195,6 @@ private:
     static CommunautePanel*& actif() { static CommunautePanel* p = nullptr; return p; }
     static std::string&      voulu() { static std::string v; return v; }
 
-    static void dehors(const wxString& url)
-    {
-        const wxString u = url.Lower();
-        if (u.StartsWith("https://") || u.StartsWith("http://")) wxLaunchDefaultBrowser(url, wxBROWSER_NEW_WINDOW);
-    }
     static wxString adresse()
     {
         return file_url_from_path(boost::filesystem::path(resources_dir()) / "web/orca/communaute.html") + "?accent=" + from_u8(::aptheme::accent_cstr() + 1) +
