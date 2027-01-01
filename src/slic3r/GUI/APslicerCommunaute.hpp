@@ -4,6 +4,7 @@
 // serveur de la communauté (apslicer/communaute), et à APslicer par ces messages, avec réponse dans apsCommunaute(quoi, …) :
 //   {"aps":"communaute","quoi":"reglages"}                       -> noms et réglages choisis, sans rien de privé
 //   {"aps":"communaute","quoi":"appliquer","nom":"…","lots":{…}} -> ajoute ces réglages à la liste, puis les choisit
+//   {"aps":"communaute","quoi":"noms","cles":["layer_height"]}   -> le nom de ces réglages dans la langue d'APslicer, avec leur unité
 //   {"aps":"communaute","quoi":"etat","ouverte":true}            -> le bouton « Partager » mène alors ici
 //   {"aps":"communaute","quoi":"connexion_port"}                 -> écoute sur cet ordinateur, rend { port }
 //   {"aps":"communaute","quoi":"connexion","url":"…","texte":"…"} -> ouvre la page de Google, GitHub ou Discord ; rend { code, etat }
@@ -15,6 +16,7 @@
 #include "APslicerTheme.hpp"
 #include "GUI.hpp"
 #include "GUI_App.hpp"
+#include "I18N.hpp"
 #include "HttpServer.hpp"
 #include "MainFrame.hpp"
 #include "Tab.hpp"
@@ -23,6 +25,7 @@
 #include "slic3r/Utils/Http.hpp"
 #include "libslic3r/AppConfig.hpp"
 #include "libslic3r/PresetBundle.hpp"
+#include "libslic3r/PrintConfig.hpp"
 #include "libslic3r/Utils.hpp"
 #include "libslic3r_version.h"
 
@@ -79,6 +82,18 @@ inline nlohmann::json apslicer_reglages_choisis()
     r["lots"]["imprimante"] = texte(imprimante);
     r["lots"]["impression"] = texte(impression);
     r["lots"]["filament"]   = texte(filament);
+    return r;
+}
+
+inline nlohmann::json apslicer_noms_reglages(const nlohmann::json& cles)
+{
+    nlohmann::json r = nlohmann::json::object();
+    for (const auto& c : cles) {
+        const ConfigOptionDef* def = c.is_string() ? print_config_def.get(c.get<std::string>()) : nullptr;
+        if (def == nullptr || def->label.empty()) continue;
+        const std::string nom = def->full_label.empty() ? def->label : def->full_label;
+        r[c.get<std::string>()] = {{"nom", into_u8(_(from_u8(nom)))}, {"unite", def->sidetext.empty() ? std::string() : into_u8(_(from_u8(def->sidetext)))}};
+    }
     return r;
 }
 
@@ -256,6 +271,7 @@ private:
             try {
                 if (quoi == "reglages") r = apslicer_reglages_choisis();
                 else if (quoi == "appliquer" && j.contains("nom") && j["nom"].is_string() && j.contains("lots") && j["lots"].is_object()) r = apslicer_appliquer_recus(j["nom"], j["lots"]);
+                else if (quoi == "noms" && j.contains("cles") && j["cles"].is_array()) r = apslicer_noms_reglages(j["cles"]);
                 else if (quoi == "connexion_port") r = ecouter();
                 else if (quoi == "connexion_fin") m_retour.reset();
                 else if (quoi == "connexion") {
