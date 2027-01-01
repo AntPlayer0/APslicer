@@ -125,9 +125,9 @@ inline nlohmann::json apslicer_appliquer_recus(const std::string& titre, const n
     if (fichiers.empty()) return {{"ok", false}, {"raison", "vide"}};
 
     AppConfig&        reglages = *wxGetApp().app_config;
-    const std::string avant    = reglages.get("recent", "config_directory");
+    const std::string avant    = reglages.get("recent", "settings_folder");
     wxGetApp().mainframe->import_configs(fichiers, [](const std::string&) { return 0; }); // jamais remplacer un réglage existant
-    reglages.set("recent", "config_directory", avant); // la fenêtre d'import garde le dossier de la personne
+    reglages.set("recent", "settings_folder", avant); // la fenêtre d'import garde le dossier de la personne
     for (const auto& [s, nom] : voulus)
         if (!existe(*s->liste, nom)) return {{"ok", false}, {"raison", "refuse"}};
     bool choisis = true;
