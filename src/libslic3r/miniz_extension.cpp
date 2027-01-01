@@ -10,9 +10,14 @@
 #include "miniz_extension.hpp"
 #include "Utils.hpp"
 
+#include <boost/algorithm/string/case_conv.hpp>
+#include <boost/algorithm/string/predicate.hpp>
+#include <boost/algorithm/string/trim.hpp>
 #include <boost/filesystem.hpp>
 #include <boost/log/trivial.hpp>
+#include <set>
 #include <string>
+#include <string_view>
 #include <miniz.h>
 #include <stdio.h>
 
@@ -157,6 +162,41 @@ bool is_zip_bomb_file(const std::string &fname)
     const bool bomb = is_zip_bomb(&zip);
     close_zip(&zip, true);
     return bomb;
+}
+
+std::string hidden_program_in_archive(const std::string &fname)
+{
+    static const std::set<std::string> programs{"exe", "dll", "scr", "com", "pif", "bat", "cmd", "ps1", "vbs", "vbe", "js", "jse",
+                                                "wsf", "hta", "lnk", "msi", "msix", "jar", "reg", "cpl", "url", "sh", "app", "desktop"};
+    mz_zip_archive zip;
+    mz_zip_zero_struct(&zip);
+    if (!open_zip(&zip, fname.c_str(), true))
+        return {};
+    std::string found;
+    for (mz_uint i = 0; i < mz_zip_reader_get_num_files(&zip) && found.empty(); ++i) {
+        mz_zip_archive_file_stat stat;
+        if (!mz_zip_reader_file_stat(&zip, i, &stat))
+            continue;
+        std::string name = boost::algorithm::to_lower_copy(std::string(stat.m_filename));
+        std::replace(name.begin(), name.end(), '\\', '/');
+        const size_t dot = name.find_last_of("./");
+        bool         bad = boost::algorithm::starts_with(name, "//") || (name.size() > 1 && name[1] == ':') ||
+                   ("/" + name + "/").find("/../") != std::string::npos ||
+                   (dot != std::string::npos && name[dot] == '.' && programs.count(boost::algorithm::trim_right_copy(name.substr(dot + 1))) > 0);
+        // A renamed program still starts with the signature of its system.
+        if (!bad && !stat.m_is_directory && stat.m_uncomp_size > 4) {
+            if (mz_zip_reader_extract_iter_state *it = mz_zip_reader_extract_iter_new(&zip, i, 0); it != nullptr) {
+                char head[4] = {};
+                if (mz_zip_reader_extract_iter_read(it, head, 4) == 4)
+                    bad = (head[0] == 'M' && head[1] == 'Z') || std::string_view(head, 4) == "\x7f" "ELF";
+                mz_zip_reader_extract_iter_free(it);
+            }
+        }
+        if (bad)
+            found = stat.m_filename;
+    }
+    close_zip(&zip, true);
+    return found;
 }
 
 bool open_zip_writer(mz_zip_archive *zip, const std::string &fname)

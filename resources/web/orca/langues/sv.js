@@ -724,5 +724,16 @@ window.APS_DICO = {
 "Everything here is free: nothing is sold and nobody earns money. By publishing, you confirm it is yours and you give it to everyone, free of rights.": "Här är allt gratis: inget säljs och ingen tjänar pengar. När du publicerar bekräftar du att det är ditt och ger det fritt till alla.",
 "Click, or drop a file": "Klicka eller dra hit en fil",
 "Everything is free, and free of rights. Nothing is sold, and nobody earns money here.": "Allt är gratis och fritt från rättigheter. Här säljs inget och ingen tjänar pengar.",
-"Invitations to other people": "Inbjudningar till andra"
+"Invitations to other people": "Inbjudningar till andra",
+"The bot refused this text: it seems violent or dangerous. Change it, then try again.": "Roboten nekade texten: den verkar våldsam eller farlig. Ändra den och försök igen.",
+"This username is not accepted here. Choose another one.": "Användarnamnet godtas inte här. Välj ett annat.",
+"This image is refused: sexual, hateful or violent content, or a scam.": "Bilden nekas: sexuellt, hatiskt eller våldsamt innehåll, eller bedrägeri.",
+"This image is damaged or hides something else. Try another one.": "Bilden är skadad eller döljer något. Prova en annan.",
+"This account is locked to protect it: it was sending the same thing everywhere, like a stolen account. Come back with “Forgotten password” and your recovery code, or with Google, GitHub or Discord.": "Kontot är låst för att skydda det: det skickade samma sak överallt, som ett stulet konto. Kom tillbaka med ”Glömt lösenord” och din återställningskod, eller med Google, GitHub eller Discord.",
+"For safety, log out, log in again, then retry within 15 minutes.": "För säkerhets skull: logga ut, logga in igen och försök på nytt inom 15 minuter.",
+"New login to your account: {0}. Not you? Change your password.": "Ny inloggning på ditt konto: {0}. Var det inte du? Byt lösenord.",
+"{0} locked the account {1}: it seems stolen": "{0} låste kontot {1}: det verkar stulet",
+"{0} refused an image from {1}": "{0} nekade en bild från {1}",
+"Your safety": "Din säkerhet",
+"A bot checks images, public texts and the sites mentioned. We note the country and system of your logins, never your address, to warn you if someone gets into your account.": "En robot granskar bilder, offentliga texter och nämnda webbplatser. Vi noterar land och system för dina inloggningar, aldrig din adress, för att varna dig om någon tar sig in på ditt konto."
 };

@@ -724,5 +724,16 @@ window.APS_DICO = {
 "Everything here is free: nothing is sold and nobody earns money. By publishing, you confirm it is yours and you give it to everyone, free of rights.": "Hier ist alles kostenlos: Nichts wird verkauft und niemand verdient Geld. Mit dem Veröffentlichen bestätigen Sie, dass es Ihnen gehört, und schenken es allen frei von Rechten.",
 "Click, or drop a file": "Klicken oder Datei hierher ziehen",
 "Everything is free, and free of rights. Nothing is sold, and nobody earns money here.": "Alles ist kostenlos und frei von Rechten. Hier wird nichts verkauft und niemand verdient Geld.",
-"Invitations to other people": "Einladungen an andere Personen"
+"Invitations to other people": "Einladungen an andere Personen",
+"The bot refused this text: it seems violent or dangerous. Change it, then try again.": "Der Bot hat diesen Text abgelehnt: Er wirkt gewalttätig oder gefährlich. Ändern Sie ihn und versuchen Sie es erneut.",
+"This username is not accepted here. Choose another one.": "Dieser Benutzername wird hier nicht akzeptiert. Wählen Sie einen anderen.",
+"This image is refused: sexual, hateful or violent content, or a scam.": "Bild abgelehnt: sexueller, hasserfüllter oder gewalttätiger Inhalt oder Betrug.",
+"This image is damaged or hides something else. Try another one.": "Dieses Bild ist beschädigt oder verbirgt etwas. Versuchen Sie ein anderes.",
+"This account is locked to protect it: it was sending the same thing everywhere, like a stolen account. Come back with “Forgotten password” and your recovery code, or with Google, GitHub or Discord.": "Dieses Konto ist zum Schutz gesperrt: Es hat überall dasselbe gesendet, wie ein gestohlenes Konto. Kommen Sie mit „Passwort vergessen“ und Ihrem Wiederherstellungscode zurück, oder mit Google, GitHub oder Discord.",
+"For safety, log out, log in again, then retry within 15 minutes.": "Zur Sicherheit: Melden Sie sich ab, wieder an und versuchen Sie es innerhalb von 15 Minuten erneut.",
+"New login to your account: {0}. Not you? Change your password.": "Neue Anmeldung bei Ihrem Konto: {0}. Nicht Sie? Ändern Sie Ihr Passwort.",
+"{0} locked the account {1}: it seems stolen": "{0} hat das Konto {1} gesperrt: Es wirkt gestohlen",
+"{0} refused an image from {1}": "{0} hat ein Bild von {1} abgelehnt",
+"Your safety": "Ihre Sicherheit",
+"A bot checks images, public texts and the sites mentioned. We note the country and system of your logins, never your address, to warn you if someone gets into your account.": "Ein Bot prüft Bilder, öffentliche Texte und genannte Websites. Wir notieren Land und System Ihrer Anmeldungen, nie Ihre Adresse, um Sie zu warnen, wenn jemand in Ihr Konto gelangt."
 };

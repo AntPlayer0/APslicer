@@ -724,5 +724,16 @@ window.APS_DICO = {
 "Everything here is free: nothing is sold and nobody earns money. By publishing, you confirm it is yours and you give it to everyone, free of rights.": "여기서는 모든 것이 무료입니다. 판매하지 않으며 아무도 돈을 벌지 않습니다. 게시하면 본인의 것임을 확인하고 모두에게 자유롭게 제공합니다.",
 "Click, or drop a file": "클릭하거나 파일을 끌어 놓으세요",
 "Everything is free, and free of rights. Nothing is sold, and nobody earns money here.": "모든 것이 무료이며 권리 제한이 없습니다. 여기서는 판매하지 않으며 아무도 돈을 벌지 않습니다.",
-"Invitations to other people": "다른 사람 초대"
+"Invitations to other people": "다른 사람 초대",
+"The bot refused this text: it seems violent or dangerous. Change it, then try again.": "로봇이 이 글을 거부했습니다. 폭력적이거나 위험해 보입니다. 수정한 뒤 다시 시도하세요.",
+"This username is not accepted here. Choose another one.": "이 사용자 이름은 여기서 사용할 수 없습니다. 다른 이름을 선택하세요.",
+"This image is refused: sexual, hateful or violent content, or a scam.": "이미지가 거부되었습니다: 성적, 혐오 또는 폭력적인 내용이거나 사기입니다.",
+"This image is damaged or hides something else. Try another one.": "이 이미지는 손상되었거나 무언가를 숨기고 있습니다. 다른 이미지를 사용해 보세요.",
+"This account is locked to protect it: it was sending the same thing everywhere, like a stolen account. Come back with “Forgotten password” and your recovery code, or with Google, GitHub or Discord.": "보호를 위해 이 계정이 잠겼습니다. 도난당한 계정처럼 여기저기 같은 내용을 보냈습니다. “비밀번호 찾기”와 복구 코드, 또는 Google, GitHub, Discord로 다시 들어오세요.",
+"For safety, log out, log in again, then retry within 15 minutes.": "안전을 위해 로그아웃한 뒤 다시 로그인하고 15분 안에 다시 시도하세요.",
+"New login to your account: {0}. Not you? Change your password.": "계정에 새로 로그인했습니다: {0}. 본인이 아닌가요? 비밀번호를 바꾸세요.",
+"{0} locked the account {1}: it seems stolen": "{0}이(가) {1} 계정을 잠갔습니다: 도난당한 것 같습니다",
+"{0} refused an image from {1}": "{0}이(가) {1}의 이미지를 거부했습니다",
+"Your safety": "내 안전",
+"A bot checks images, public texts and the sites mentioned. We note the country and system of your logins, never your address, to warn you if someone gets into your account.": "로봇이 이미지, 공개 글, 언급된 사이트를 확인합니다. 누군가 내 계정에 들어오면 알려 드리기 위해 로그인한 국가와 시스템을 기록하며, 주소는 절대 기록하지 않습니다."
 };

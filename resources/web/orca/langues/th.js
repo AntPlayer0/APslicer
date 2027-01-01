@@ -724,5 +724,16 @@ window.APS_DICO = {
 "Everything here is free: nothing is sold and nobody earns money. By publishing, you confirm it is yours and you give it to everyone, free of rights.": "ที่นี่ทุกอย่างฟรี ไม่มีการขายและไม่มีใครได้เงิน เมื่อเผยแพร่ คุณยืนยันว่าเป็นของคุณและมอบให้ทุกคนใช้ได้อย่างเสรี",
 "Click, or drop a file": "คลิกหรือลากไฟล์มาวาง",
 "Everything is free, and free of rights. Nothing is sold, and nobody earns money here.": "ทุกอย่างฟรีและใช้ได้อย่างเสรี ที่นี่ไม่มีการขายและไม่มีใครได้เงิน",
-"Invitations to other people": "คำเชิญถึงคนอื่น"
+"Invitations to other people": "คำเชิญถึงคนอื่น",
+"The bot refused this text: it seems violent or dangerous. Change it, then try again.": "บอตปฏิเสธข้อความนี้ เพราะดูรุนแรงหรืออันตราย โปรดแก้ไขแล้วลองอีกครั้ง",
+"This username is not accepted here. Choose another one.": "ไม่รับชื่อผู้ใช้นี้ที่นี่ โปรดเลือกชื่ออื่น",
+"This image is refused: sexual, hateful or violent content, or a scam.": "รูปถูกปฏิเสธ: เนื้อหาทางเพศ สร้างความเกลียดชัง รุนแรง หรือหลอกลวง",
+"This image is damaged or hides something else. Try another one.": "รูปนี้เสียหายหรือซ่อนบางอย่างไว้ โปรดลองรูปอื่น",
+"This account is locked to protect it: it was sending the same thing everywhere, like a stolen account. Come back with “Forgotten password” and your recovery code, or with Google, GitHub or Discord.": "บัญชีนี้ถูกล็อกเพื่อความปลอดภัย เพราะส่งสิ่งเดียวกันไปทั่วเหมือนบัญชีที่ถูกขโมย กลับเข้ามาด้วย “ลืมรหัสผ่าน” และรหัสกู้คืน หรือด้วย Google, GitHub หรือ Discord",
+"For safety, log out, log in again, then retry within 15 minutes.": "เพื่อความปลอดภัย โปรดออกจากระบบ เข้าใหม่ แล้วลองอีกครั้งภายใน 15 นาที",
+"New login to your account: {0}. Not you? Change your password.": "มีการเข้าสู่ระบบใหม่ในบัญชีของคุณ: {0} ไม่ใช่คุณใช่ไหม โปรดเปลี่ยนรหัสผ่าน",
+"{0} locked the account {1}: it seems stolen": "{0} ล็อกบัญชี {1} เพราะดูเหมือนถูกขโมย",
+"{0} refused an image from {1}": "{0} ปฏิเสธรูปจาก {1}",
+"Your safety": "ความปลอดภัยของคุณ",
+"A bot checks images, public texts and the sites mentioned. We note the country and system of your logins, never your address, to warn you if someone gets into your account.": "บอตตรวจสอบรูป ข้อความสาธารณะ และเว็บไซต์ที่กล่าวถึง เราบันทึกประเทศและระบบที่คุณเข้าใช้ แต่ไม่บันทึกที่อยู่ เพื่อเตือนคุณหากมีคนเข้าบัญชีของคุณ"
 };

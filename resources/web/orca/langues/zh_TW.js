@@ -724,5 +724,16 @@ window.APS_DICO = {
 "Everything here is free: nothing is sold and nobody earns money. By publishing, you confirm it is yours and you give it to everyone, free of rights.": "這裡的一切都免費：不販售任何東西，也沒有人賺錢。發布即表示您確認這是您的，並無償提供給所有人自由使用。",
 "Click, or drop a file": "點擊或拖入檔案",
 "Everything is free, and free of rights. Nothing is sold, and nobody earns money here.": "一切免費，自由使用。這裡不販售任何東西，也沒有人賺錢。",
-"Invitations to other people": "邀請其他人"
+"Invitations to other people": "邀請其他人",
+"The bot refused this text: it seems violent or dangerous. Change it, then try again.": "機器人拒絕了這段文字：它看起來有暴力或危險內容。請修改後重試。",
+"This username is not accepted here. Choose another one.": "此使用者名稱在這裡不被接受。請換一個。",
+"This image is refused: sexual, hateful or violent content, or a scam.": "圖片被拒絕：含有色情、仇恨或暴力內容，或屬於詐騙。",
+"This image is damaged or hides something else. Try another one.": "此圖片已損壞或隱藏了其他內容。請換一張。",
+"This account is locked to protect it: it was sending the same thing everywhere, like a stolen account. Come back with “Forgotten password” and your recovery code, or with Google, GitHub or Discord.": "為保護此帳戶，已將其鎖定：它像被盜帳戶一樣到處傳送相同內容。請透過「忘記密碼」和復原代碼，或透過 Google、GitHub、Discord 返回。",
+"For safety, log out, log in again, then retry within 15 minutes.": "為了安全，請先登出再重新登入，然後在 15 分鐘內重試。",
+"New login to your account: {0}. Not you? Change your password.": "您的帳戶有新的登入：{0}。不是您本人？請變更密碼。",
+"{0} locked the account {1}: it seems stolen": "{0} 已鎖定帳戶 {1}：似乎被盜",
+"{0} refused an image from {1}": "{0} 拒絕了 {1} 的一張圖片",
+"Your safety": "您的安全",
+"A bot checks images, public texts and the sites mentioned. We note the country and system of your logins, never your address, to warn you if someone gets into your account.": "機器人會檢查圖片、公開文字和提到的網站。我們會記錄您登入時的國家和系統，絕不記錄地址，以便有人進入您的帳戶時提醒您。"
 };

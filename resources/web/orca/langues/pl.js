@@ -724,5 +724,16 @@ window.APS_DICO = {
 "Everything here is free: nothing is sold and nobody earns money. By publishing, you confirm it is yours and you give it to everyone, free of rights.": "Tu wszystko jest za darmo: nic się nie sprzedaje i nikt nie zarabia. Publikując, potwierdzasz, że to Twoje, i oddajesz to wszystkim bez zastrzeżonych praw.",
 "Click, or drop a file": "Kliknij lub przeciągnij plik",
 "Everything is free, and free of rights. Nothing is sold, and nobody earns money here.": "Wszystko jest darmowe i wolne od praw. Nic się tu nie sprzedaje i nikt nie zarabia.",
-"Invitations to other people": "Zaproszenia dla innych osób"
+"Invitations to other people": "Zaproszenia dla innych osób",
+"The bot refused this text: it seems violent or dangerous. Change it, then try again.": "Robot odrzucił ten tekst: wygląda na brutalny lub niebezpieczny. Zmień go i spróbuj ponownie.",
+"This username is not accepted here. Choose another one.": "Ta nazwa użytkownika nie jest tu akceptowana. Wybierz inną.",
+"This image is refused: sexual, hateful or violent content, or a scam.": "Obraz odrzucony: treść seksualna, nienawistna lub brutalna albo oszustwo.",
+"This image is damaged or hides something else. Try another one.": "Ten obraz jest uszkodzony lub coś ukrywa. Spróbuj innego.",
+"This account is locked to protect it: it was sending the same thing everywhere, like a stolen account. Come back with “Forgotten password” and your recovery code, or with Google, GitHub or Discord.": "To konto zablokowano dla ochrony: wysyłało wszędzie to samo, jak skradzione konto. Wróć przez „Nie pamiętam hasła” i kod odzyskiwania albo przez Google, GitHub lub Discord.",
+"For safety, log out, log in again, then retry within 15 minutes.": "Dla bezpieczeństwa wyloguj się, zaloguj ponownie i powtórz w ciągu 15 minut.",
+"New login to your account: {0}. Not you? Change your password.": "Nowe logowanie na Twoje konto: {0}. To nie Ty? Zmień hasło.",
+"{0} locked the account {1}: it seems stolen": "{0}: zablokowano konto {1}, wygląda na skradzione",
+"{0} refused an image from {1}": "{0}: odrzucono obraz od {1}",
+"Your safety": "Twoje bezpieczeństwo",
+"A bot checks images, public texts and the sites mentioned. We note the country and system of your logins, never your address, to warn you if someone gets into your account.": "Robot sprawdza obrazy, teksty publiczne i wymienione strony. Zapisujemy kraj i system Twoich logowań, nigdy adres, aby ostrzec Cię, gdy ktoś wejdzie na Twoje konto."
 };

@@ -9517,6 +9517,13 @@ std::vector<size_t> Plater::priv::load_files(const std::vector<fs::path>& input_
                           _L("Suspicious file"), wxICON_WARNING | wxOK).ShowModal();
             return empty_result;
         }
+        if (boost::algorithm::iends_with(nom, ".3mf") || boost::algorithm::iends_with(nom, ".amf"))
+            if (const std::string programme = hidden_program_in_archive(nom); !programme.empty()) {
+                MessageDialog(q, format_wxstr(_L("%1% was not opened: it hides a program or a trapped path (%2%). A 3D model never needs this. Delete it and download the model from another source."),
+                                              from_path(file.filename()), from_u8(programme.substr(0, 120))),
+                              _L("Suspicious file"), wxICON_WARNING | wxOK).ShowModal();
+                return empty_result;
+            }
     }
 
     const bool previous_thumbnail_state = q->skip_thumbnail_invalid;

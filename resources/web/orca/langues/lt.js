@@ -724,5 +724,16 @@ window.APS_DICO = {
 "Everything here is free: nothing is sold and nobody earns money. By publishing, you confirm it is yours and you give it to everyone, free of rights.": "Čia viskas nemokama: niekas neparduodama ir niekas neuždirba. Skelbdami patvirtinate, kad tai jūsų, ir laisvai dovanojate visiems.",
 "Click, or drop a file": "Spustelėkite arba nutempkite failą",
 "Everything is free, and free of rights. Nothing is sold, and nobody earns money here.": "Viskas nemokama ir laisvai naudojama. Čia niekas neparduodama ir niekas neuždirba.",
-"Invitations to other people": "Kvietimai kitiems žmonėms"
+"Invitations to other people": "Kvietimai kitiems žmonėms",
+"The bot refused this text: it seems violent or dangerous. Change it, then try again.": "Robotas atmetė šį tekstą: jis atrodo smurtinis arba pavojingas. Pakeiskite jį ir bandykite dar kartą.",
+"This username is not accepted here. Choose another one.": "Šis naudotojo vardas čia nepriimamas. Pasirinkite kitą.",
+"This image is refused: sexual, hateful or violent content, or a scam.": "Vaizdas atmestas: seksualinis, neapykantos ar smurtinis turinys arba sukčiavimas.",
+"This image is damaged or hides something else. Try another one.": "Šis vaizdas sugadintas arba kažką slepia. Išbandykite kitą.",
+"This account is locked to protect it: it was sending the same thing everywhere, like a stolen account. Come back with “Forgotten password” and your recovery code, or with Google, GitHub or Discord.": "Ši paskyra užrakinta siekiant ją apsaugoti: ji visur siuntė tą patį, kaip pavogta paskyra. Grįžkite per „Pamiršau slaptažodį“ su atkūrimo kodu arba per Google, GitHub ar Discord.",
+"For safety, log out, log in again, then retry within 15 minutes.": "Saugumo sumetimais atsijunkite, vėl prisijunkite ir pakartokite per 15 minučių.",
+"New login to your account: {0}. Not you? Change your password.": "Naujas prisijungimas prie jūsų paskyros: {0}. Tai ne jūs? Pakeiskite slaptažodį.",
+"{0} locked the account {1}: it seems stolen": "{0} užrakino paskyrą {1}: ji atrodo pavogta",
+"{0} refused an image from {1}": "{0} atmetė vaizdą, kurį siuntė {1}",
+"Your safety": "Jūsų saugumas",
+"A bot checks images, public texts and the sites mentioned. We note the country and system of your logins, never your address, to warn you if someone gets into your account.": "Robotas tikrina vaizdus, viešus tekstus ir minimas svetaines. Įsimename prisijungimų šalį ir sistemą, niekada adreso, kad įspėtume, jei kas nors pateks į jūsų paskyrą."
 };

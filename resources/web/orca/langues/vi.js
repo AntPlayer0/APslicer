@@ -724,5 +724,16 @@ window.APS_DICO = {
 "Everything here is free: nothing is sold and nobody earns money. By publishing, you confirm it is yours and you give it to everyone, free of rights.": "Ở đây mọi thứ đều miễn phí: không bán gì và không ai kiếm tiền. Khi đăng, bạn xác nhận đây là của bạn và tặng cho mọi người tự do sử dụng.",
 "Click, or drop a file": "Nhấp hoặc kéo thả tệp",
 "Everything is free, and free of rights. Nothing is sold, and nobody earns money here.": "Mọi thứ đều miễn phí và tự do sử dụng. Ở đây không bán gì và không ai kiếm tiền.",
-"Invitations to other people": "Lời mời cho người khác"
+"Invitations to other people": "Lời mời cho người khác",
+"The bot refused this text: it seems violent or dangerous. Change it, then try again.": "Robot đã từ chối văn bản này: có vẻ bạo lực hoặc nguy hiểm. Hãy sửa rồi thử lại.",
+"This username is not accepted here. Choose another one.": "Tên người dùng này không được chấp nhận ở đây. Hãy chọn tên khác.",
+"This image is refused: sexual, hateful or violent content, or a scam.": "Ảnh bị từ chối: nội dung tình dục, thù ghét, bạo lực hoặc lừa đảo.",
+"This image is damaged or hides something else. Try another one.": "Ảnh này bị hỏng hoặc che giấu thứ gì đó. Hãy thử ảnh khác.",
+"This account is locked to protect it: it was sending the same thing everywhere, like a stolen account. Come back with “Forgotten password” and your recovery code, or with Google, GitHub or Discord.": "Tài khoản này bị khóa để bảo vệ: nó gửi cùng một nội dung khắp nơi như tài khoản bị đánh cắp. Hãy quay lại bằng “Quên mật khẩu” và mã khôi phục, hoặc bằng Google, GitHub hay Discord.",
+"For safety, log out, log in again, then retry within 15 minutes.": "Để an toàn, hãy đăng xuất, đăng nhập lại rồi thử lại trong vòng 15 phút.",
+"New login to your account: {0}. Not you? Change your password.": "Đăng nhập mới vào tài khoản của bạn: {0}. Không phải bạn? Hãy đổi mật khẩu.",
+"{0} locked the account {1}: it seems stolen": "{0} đã khóa tài khoản {1}: có vẻ bị đánh cắp",
+"{0} refused an image from {1}": "{0} đã từ chối một ảnh của {1}",
+"Your safety": "An toàn của bạn",
+"A bot checks images, public texts and the sites mentioned. We note the country and system of your logins, never your address, to warn you if someone gets into your account.": "Một robot kiểm tra ảnh, văn bản công khai và các trang được nhắc đến. Chúng tôi ghi lại quốc gia và hệ thống khi bạn đăng nhập, không bao giờ ghi địa chỉ, để báo cho bạn nếu có người vào tài khoản của bạn."
 };

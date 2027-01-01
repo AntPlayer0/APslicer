@@ -724,5 +724,16 @@ window.APS_DICO = {
 "Everything here is free: nothing is sold and nobody earns money. By publishing, you confirm it is yours and you give it to everyone, free of rights.": "Burada her şey ücretsizdir: hiçbir şey satılmaz ve kimse para kazanmaz. Yayımlayarak bunun size ait olduğunu onaylar ve herkese serbestçe sunarsınız.",
 "Click, or drop a file": "Tıklayın veya bir dosya sürükleyin",
 "Everything is free, and free of rights. Nothing is sold, and nobody earns money here.": "Her şey ücretsiz ve serbesttir. Burada hiçbir şey satılmaz ve kimse para kazanmaz.",
-"Invitations to other people": "Başka kişilere davetler"
+"Invitations to other people": "Başka kişilere davetler",
+"The bot refused this text: it seems violent or dangerous. Change it, then try again.": "Robot bu metni reddetti: şiddet içeriyor veya tehlikeli görünüyor. Değiştirip yeniden deneyin.",
+"This username is not accepted here. Choose another one.": "Bu kullanıcı adı burada kabul edilmiyor. Başka bir ad seçin.",
+"This image is refused: sexual, hateful or violent content, or a scam.": "Görsel reddedildi: cinsel, nefret içeren veya şiddet içeren içerik ya da dolandırıcılık.",
+"This image is damaged or hides something else. Try another one.": "Bu görsel bozuk veya bir şey gizliyor. Başka birini deneyin.",
+"This account is locked to protect it: it was sending the same thing everywhere, like a stolen account. Come back with “Forgotten password” and your recovery code, or with Google, GitHub or Discord.": "Bu hesap korunması için kilitlendi: çalınmış bir hesap gibi her yere aynı şeyi gönderiyordu. “Parolamı unuttum” ve kurtarma kodunuzla ya da Google, GitHub veya Discord ile geri dönün.",
+"For safety, log out, log in again, then retry within 15 minutes.": "Güvenlik için çıkış yapın, yeniden giriş yapın ve 15 dakika içinde tekrar deneyin.",
+"New login to your account: {0}. Not you? Change your password.": "Hesabınıza yeni giriş: {0}. Siz değil misiniz? Parolanızı değiştirin.",
+"{0} locked the account {1}: it seems stolen": "{0}, {1} hesabını kilitledi: çalınmış görünüyor",
+"{0} refused an image from {1}": "{0}, {1} kullanıcısının bir görselini reddetti",
+"Your safety": "Güvenliğiniz",
+"A bot checks images, public texts and the sites mentioned. We note the country and system of your logins, never your address, to warn you if someone gets into your account.": "Bir robot görselleri, herkese açık metinleri ve anılan siteleri denetler. Biri hesabınıza girerse sizi uyarmak için girişlerinizin ülkesini ve sistemini kaydederiz, adresinizi asla kaydetmeyiz."
 };

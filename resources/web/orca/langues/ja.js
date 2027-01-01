@@ -724,5 +724,16 @@ window.APS_DICO = {
 "Everything here is free: nothing is sold and nobody earns money. By publishing, you confirm it is yours and you give it to everyone, free of rights.": "ここではすべて無料です。販売はなく、誰もお金を稼ぎません。公開すると、自分のものであることを確認し、権利フリーで全員に提供します。",
 "Click, or drop a file": "クリックするか、ファイルをドロップ",
 "Everything is free, and free of rights. Nothing is sold, and nobody earns money here.": "すべて無料で権利フリーです。ここでは販売はなく、誰もお金を稼ぎません。",
-"Invitations to other people": "他の人への招待"
+"Invitations to other people": "他の人への招待",
+"The bot refused this text: it seems violent or dangerous. Change it, then try again.": "ロボットがこの文章を拒否しました。暴力的または危険に見えます。変更してもう一度お試しください。",
+"This username is not accepted here. Choose another one.": "このユーザー名は使用できません。別の名前を選んでください。",
+"This image is refused: sexual, hateful or violent content, or a scam.": "この画像は拒否されました：性的、憎悪的、暴力的な内容、または詐欺です。",
+"This image is damaged or hides something else. Try another one.": "この画像は壊れているか、何かを隠しています。別の画像をお試しください。",
+"This account is locked to protect it: it was sending the same thing everywhere, like a stolen account. Come back with “Forgotten password” and your recovery code, or with Google, GitHub or Discord.": "保護のため、このアカウントはロックされています。盗まれたアカウントのように、同じ内容をあちこちに送信していました。「パスワードを忘れた」と復旧コード、または Google、GitHub、Discord で戻ってください。",
+"For safety, log out, log in again, then retry within 15 minutes.": "安全のため、一度ログアウトしてログインし直し、15 分以内にもう一度お試しください。",
+"New login to your account: {0}. Not you? Change your password.": "アカウントへの新しいログイン：{0}。心当たりがない場合は、パスワードを変更してください。",
+"{0} locked the account {1}: it seems stolen": "{0} がアカウント {1} をロックしました：盗まれた可能性があります",
+"{0} refused an image from {1}": "{0} が {1} の画像を拒否しました",
+"Your safety": "あなたの安全",
+"A bot checks images, public texts and the sites mentioned. We note the country and system of your logins, never your address, to warn you if someone gets into your account.": "ロボットが画像、公開の文章、記載されたサイトを確認します。誰かがアカウントに入ったときにお知らせするため、ログインした国とシステムを記録します。住所は記録しません。"
 };

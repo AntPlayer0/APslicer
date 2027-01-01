@@ -3,15 +3,16 @@ CREATE TABLE IF NOT EXISTS config (cle TEXT PRIMARY KEY, valeur TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS comptes (num INTEGER PRIMARY KEY, id TEXT NOT NULL UNIQUE, pseudo TEXT NOT NULL UNIQUE COLLATE NOCASE,
   sel TEXT, verif TEXT, secours TEXT, double_cle TEXT, double_pas INTEGER NOT NULL DEFAULT 0, role TEXT NOT NULL DEFAULT 'membre', bio TEXT NOT NULL DEFAULT '',
   photo TEXT, banniere TEXT, couleur TEXT, invitations TEXT NOT NULL DEFAULT 'tous', banni INTEGER NOT NULL DEFAULT 0, cree INTEGER NOT NULL,
-  droits TEXT NOT NULL DEFAULT '', sanction TEXT NOT NULL DEFAULT '');
-CREATE TABLE IF NOT EXISTS sessions (jeton TEXT PRIMARY KEY, compte TEXT NOT NULL, cree INTEGER NOT NULL, expire INTEGER NOT NULL);
+  droits TEXT NOT NULL DEFAULT '', sanction TEXT NOT NULL DEFAULT '', protege INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS sessions (jeton TEXT PRIMARY KEY, compte TEXT NOT NULL, cree INTEGER NOT NULL, expire INTEGER NOT NULL,
+  pays TEXT NOT NULL DEFAULT '', sur INTEGER NOT NULL DEFAULT 0);
 CREATE INDEX IF NOT EXISTS i_sessions ON sessions (compte);
 CREATE TABLE IF NOT EXISTS identites (fournisseur TEXT NOT NULL, ident TEXT NOT NULL, compte TEXT NOT NULL, PRIMARY KEY (fournisseur, ident));
 -- empreinte visuelle des photos, en 4 morceaux : reconnaît une photo reprise à quelqu'un d'autre
 CREATE TABLE IF NOT EXISTS traces (bande TEXT NOT NULL, partage TEXT NOT NULL, compte TEXT NOT NULL, trace TEXT NOT NULL, PRIMARY KEY (bande, partage)) WITHOUT ROWID;
 CREATE INDEX IF NOT EXISTS i_traces ON traces (partage);
 CREATE TABLE IF NOT EXISTS medias (id TEXT PRIMARY KEY, compte TEXT NOT NULL, genre TEXT NOT NULL, mime TEXT NOT NULL, taille INTEGER NOT NULL,
-  usage TEXT NOT NULL DEFAULT '', cree INTEGER NOT NULL);
+  usage TEXT NOT NULL DEFAULT '', cree INTEGER NOT NULL, avis TEXT NOT NULL DEFAULT '');
 CREATE INDEX IF NOT EXISTS i_medias ON medias (usage, cree);
 CREATE INDEX IF NOT EXISTS i_medias_c ON medias (compte, cree);
 CREATE TABLE IF NOT EXISTS partages (num INTEGER PRIMARY KEY, id TEXT NOT NULL UNIQUE, compte TEXT NOT NULL, genre TEXT NOT NULL, titre TEXT NOT NULL,
@@ -66,3 +67,8 @@ CREATE VIRTUAL TABLE IF NOT EXISTS r_groupes USING fts5 (titre, texte, tokenize 
 CREATE TABLE IF NOT EXISTS mots (mot TEXT PRIMARY KEY) WITHOUT ROWID;
 CREATE TABLE IF NOT EXISTS mots_tri (tri TEXT NOT NULL, mot TEXT NOT NULL, PRIMARY KEY (tri, mot)) WITHOUT ROWID;
 INSERT OR IGNORE INTO config VALUES ('etat', 'fermee'), ('validation', 'non');
+-- d'où le compte s'est déjà connecté (pays et système seulement) : prévient la personne quand c'est nouveau
+CREATE TABLE IF NOT EXISTS lieux (compte TEXT NOT NULL, pays TEXT NOT NULL, appareil TEXT NOT NULL, vu INTEGER NOT NULL, PRIMARY KEY (compte, pays, appareil)) WITHOUT ROWID;
+-- sites cités par les gens : bon ou mal, revus tous les deux jours
+CREATE TABLE IF NOT EXISTS sites (hote TEXT PRIMARY KEY, etat TEXT NOT NULL, vu INTEGER NOT NULL) WITHOUT ROWID;
+CREATE INDEX IF NOT EXISTS i_medias_avis ON medias (cree) WHERE avis = '';

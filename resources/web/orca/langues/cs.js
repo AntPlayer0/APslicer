@@ -724,5 +724,16 @@ window.APS_DICO = {
 "Everything here is free: nothing is sold and nobody earns money. By publishing, you confirm it is yours and you give it to everyone, free of rights.": "Vše je zde zdarma: nic se neprodává a nikdo nevydělává. Zveřejněním potvrzujete, že je to vaše, a dáváte to všem volně k použití.",
 "Click, or drop a file": "Klikněte nebo přetáhněte soubor",
 "Everything is free, and free of rights. Nothing is sold, and nobody earns money here.": "Vše je zdarma a volně k použití. Nic se zde neprodává a nikdo nevydělává.",
-"Invitations to other people": "Pozvánky dalším lidem"
+"Invitations to other people": "Pozvánky dalším lidem",
+"The bot refused this text: it seems violent or dangerous. Change it, then try again.": "Robot tento text odmítl: působí násilně nebo nebezpečně. Změňte ho a zkuste to znovu.",
+"This username is not accepted here. Choose another one.": "Toto uživatelské jméno zde není přijato. Zvolte jiné.",
+"This image is refused: sexual, hateful or violent content, or a scam.": "Obrázek byl odmítnut: sexuální, nenávistný nebo násilný obsah, nebo podvod.",
+"This image is damaged or hides something else. Try another one.": "Tento obrázek je poškozený nebo něco skrývá. Zkuste jiný.",
+"This account is locked to protect it: it was sending the same thing everywhere, like a stolen account. Come back with “Forgotten password” and your recovery code, or with Google, GitHub or Discord.": "Tento účet je kvůli ochraně zablokován: posílal všude totéž jako ukradený účet. Vraťte se přes „Zapomenuté heslo“ a záchranný kód, nebo přes Google, GitHub či Discord.",
+"For safety, log out, log in again, then retry within 15 minutes.": "Z bezpečnostních důvodů se odhlaste, znovu přihlaste a zkuste to do 15 minut.",
+"New login to your account: {0}. Not you? Change your password.": "Nové přihlášení k vašemu účtu: {0}. Nejste to vy? Změňte si heslo.",
+"{0} locked the account {1}: it seems stolen": "{0} zablokoval účet {1}: vypadá jako ukradený",
+"{0} refused an image from {1}": "{0} odmítl obrázek od {1}",
+"Your safety": "Vaše bezpečnost",
+"A bot checks images, public texts and the sites mentioned. We note the country and system of your logins, never your address, to warn you if someone gets into your account.": "Robot kontroluje obrázky, veřejné texty a uvedené weby. Zaznamenáváme zemi a systém vašich přihlášení, nikdy adresu, abychom vás varovali, když se někdo dostane do vašeho účtu."
 };

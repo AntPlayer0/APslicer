@@ -3141,6 +3141,29 @@ TEST_CASE("Spiral height bands and their flow settings survive an Orca 3MF round
     }
 }
 
+TEST_CASE("A program or a trapped path hidden in a project is found", "[3mf][security]")
+{
+    const auto [entry, content, hidden] = GENERATE(table<std::string, std::string, bool>({
+        {"3D/3dmodel.model", "<?xml version=\"1.0\"?><model/>", false},
+        {"/Metadata/plate_1.gcode", "M104 S200\nG28\n", false},
+        {"Auxiliaries/note: 1.txt", "MERCI", false},
+        {"Auxiliaries/Guide.PDF.exe", "hello", true},
+        {"Auxiliaries/run.bat ", "echo", true},
+        {"Metadata/plate_1.png", std::string("MZ\x90\0\x03", 5), true},
+        {"Auxiliaries/x/../../../autorun.txt", "hello", true},
+    }));
+    ScopedTemporaryFile file(".3mf");
+    mz_zip_archive zip;
+    mz_zip_zero_struct(&zip);
+    REQUIRE(open_zip_writer(&zip, file.string()));
+    REQUIRE(mz_zip_writer_add_mem(&zip, "[Content_Types].xml", "<Types/>", 8, MZ_DEFAULT_COMPRESSION));
+    // the writer refuses a leading slash, the reader meets some
+    REQUIRE(mz_zip_writer_add_mem(&zip, entry[0] == '/' ? entry.c_str() + 1 : entry.c_str(), content.data(), content.size(), MZ_DEFAULT_COMPRESSION));
+    REQUIRE(mz_zip_writer_finalize_archive(&zip));
+    REQUIRE(close_zip_writer(&zip));
+    CHECK(hidden_program_in_archive(file.string()).empty() != hidden);
+}
+
 TEST_CASE("An archive that expands abnormally is refused", "[3mf][security]")
 {
     // Entries of zeros: a few MB on disk, more than 1 GB once expanded.

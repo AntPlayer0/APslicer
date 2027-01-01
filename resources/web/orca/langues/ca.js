@@ -724,5 +724,16 @@ window.APS_DICO = {
 "Everything here is free: nothing is sold and nobody earns money. By publishing, you confirm it is yours and you give it to everyone, free of rights.": "Aquí tot és gratuït: no es ven res i ningú no guanya diners. En publicar, confirmeu que és vostre i ho oferiu a tothom, lliure de drets.",
 "Click, or drop a file": "Feu clic o arrossegueu un fitxer",
 "Everything is free, and free of rights. Nothing is sold, and nobody earns money here.": "Tot és gratuït i lliure de drets. Aquí no es ven res i ningú no guanya diners.",
-"Invitations to other people": "Invitacions a altres persones"
+"Invitations to other people": "Invitacions a altres persones",
+"The bot refused this text: it seems violent or dangerous. Change it, then try again.": "El robot ha refusat aquest text: sembla violent o perillós. Canvieu-lo i torneu-ho a provar.",
+"This username is not accepted here. Choose another one.": "Aquest nom d’usuari no s’accepta aquí. Trieu-ne un altre.",
+"This image is refused: sexual, hateful or violent content, or a scam.": "Imatge refusada: contingut sexual, d’odi o violent, o una estafa.",
+"This image is damaged or hides something else. Try another one.": "Aquesta imatge està malmesa o amaga alguna cosa. Proveu-ne una altra.",
+"This account is locked to protect it: it was sending the same thing everywhere, like a stolen account. Come back with “Forgotten password” and your recovery code, or with Google, GitHub or Discord.": "Aquest compte està bloquejat per protegir-lo: enviava el mateix a tot arreu, com un compte robat. Torneu amb «Contrasenya oblidada» i el codi de recuperació, o amb Google, GitHub o Discord.",
+"For safety, log out, log in again, then retry within 15 minutes.": "Per seguretat, tanqueu la sessió, torneu a entrar i repetiu-ho abans de 15 minuts.",
+"New login to your account: {0}. Not you? Change your password.": "Nova connexió al vostre compte: {0}. No sou vós? Canvieu la contrasenya.",
+"{0} locked the account {1}: it seems stolen": "{0} ha bloquejat el compte {1}: sembla robat",
+"{0} refused an image from {1}": "{0} ha refusat una imatge de {1}",
+"Your safety": "La vostra seguretat",
+"A bot checks images, public texts and the sites mentioned. We note the country and system of your logins, never your address, to warn you if someone gets into your account.": "Un robot revisa les imatges, els textos públics i els llocs esmentats. Anotem el país i el sistema de les vostres connexions, mai l’adreça, per avisar-vos si algú entra al vostre compte."
 };

@@ -724,5 +724,16 @@ window.APS_DICO = {
 "Everything here is free: nothing is sold and nobody earns money. By publishing, you confirm it is yours and you give it to everyone, free of rights.": "Hemen dena doakoa da: ez da ezer saltzen eta inork ez du dirurik irabazten. Argitaratzean, zurea dela baieztatzen duzu eta guztiei ematen diezu, eskubiderik gabe.",
 "Click, or drop a file": "Egin klik, edo jaregin fitxategi bat",
 "Everything is free, and free of rights. Nothing is sold, and nobody earns money here.": "Dena doakoa eta eskubiderik gabea da. Hemen ez da ezer saltzen eta inork ez du dirurik irabazten.",
-"Invitations to other people": "Beste pertsona batzuentzako gonbidapenak"
+"Invitations to other people": "Beste pertsona batzuentzako gonbidapenak",
+"The bot refused this text: it seems violent or dangerous. Change it, then try again.": "Robotak testu hau baztertu du: bortitza edo arriskutsua dirudi. Aldatu eta saiatu berriro.",
+"This username is not accepted here. Choose another one.": "Erabiltzaile-izen hau ez da hemen onartzen. Aukeratu beste bat.",
+"This image is refused: sexual, hateful or violent content, or a scam.": "Irudia baztertuta: eduki sexuala, gorrotozkoa edo bortitza, edo iruzurra.",
+"This image is damaged or hides something else. Try another one.": "Irudi hau hondatuta dago edo zerbait ezkutatzen du. Saiatu beste batekin.",
+"This account is locked to protect it: it was sending the same thing everywhere, like a stolen account. Come back with “Forgotten password” and your recovery code, or with Google, GitHub or Discord.": "Kontu hau babesteko blokeatuta dago: gauza bera bidaltzen zuen nonahi, lapurtutako kontu batek bezala. Itzuli «Pasahitza ahaztuta» eta berreskuratze-kodearekin, edo Google, GitHub edo Discord-ekin.",
+"For safety, log out, log in again, then retry within 15 minutes.": "Segurtasunagatik, amaitu saioa, hasi berriro eta saiatu 15 minutu baino lehen.",
+"New login to your account: {0}. Not you? Change your password.": "Saio berria zure kontuan: {0}. Ez zara zu? Aldatu pasahitza.",
+"{0} locked the account {1}: it seems stolen": "{0} robotak {1} kontua blokeatu du: lapurtua dirudi",
+"{0} refused an image from {1}": "{0} robotak {1} kontuaren irudi bat baztertu du",
+"Your safety": "Zure segurtasuna",
+"A bot checks images, public texts and the sites mentioned. We note the country and system of your logins, never your address, to warn you if someone gets into your account.": "Robot batek irudiak, testu publikoak eta aipatutako guneak begiratzen ditu. Saioen herrialdea eta sistema gordetzen ditugu, inoiz ez helbidea, norbait zure kontuan sartzen bada abisatzeko."
 };

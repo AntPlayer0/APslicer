@@ -724,5 +724,16 @@ window.APS_DICO = {
 "Everything here is free: nothing is sold and nobody earns money. By publishing, you confirm it is yours and you give it to everyone, free of rights.": "Aqui tudo é grátis: nada é vendido e ninguém ganha dinheiro. Ao publicar, você confirma que é seu e oferece a todos, livre de direitos.",
 "Click, or drop a file": "Clique ou arraste um arquivo",
 "Everything is free, and free of rights. Nothing is sold, and nobody earns money here.": "Tudo é grátis e livre de direitos. Aqui nada é vendido e ninguém ganha dinheiro.",
-"Invitations to other people": "Convites para outras pessoas"
+"Invitations to other people": "Convites para outras pessoas",
+"The bot refused this text: it seems violent or dangerous. Change it, then try again.": "O robô recusou este texto: parece violento ou perigoso. Mude-o e tente de novo.",
+"This username is not accepted here. Choose another one.": "Este nome de usuário não é aceito aqui. Escolha outro.",
+"This image is refused: sexual, hateful or violent content, or a scam.": "Imagem recusada: conteúdo sexual, de ódio ou violento, ou golpe.",
+"This image is damaged or hides something else. Try another one.": "Esta imagem está danificada ou esconde algo. Tente outra.",
+"This account is locked to protect it: it was sending the same thing everywhere, like a stolen account. Come back with “Forgotten password” and your recovery code, or with Google, GitHub or Discord.": "Esta conta está bloqueada para proteção: enviava a mesma coisa para todo lado, como uma conta roubada. Volte com “Esqueci a senha” e seu código de recuperação, ou com Google, GitHub ou Discord.",
+"For safety, log out, log in again, then retry within 15 minutes.": "Por segurança, saia, entre de novo e tente outra vez em até 15 minutos.",
+"New login to your account: {0}. Not you? Change your password.": "Novo acesso à sua conta: {0}. Não é você? Mude sua senha.",
+"{0} locked the account {1}: it seems stolen": "{0} bloqueou a conta {1}: parece roubada",
+"{0} refused an image from {1}": "{0} recusou uma imagem de {1}",
+"Your safety": "Sua segurança",
+"A bot checks images, public texts and the sites mentioned. We note the country and system of your logins, never your address, to warn you if someone gets into your account.": "Um robô verifica imagens, textos públicos e sites citados. Anotamos o país e o sistema dos seus acessos, nunca o endereço, para avisar se alguém entrar na sua conta."
 };

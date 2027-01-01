@@ -724,5 +724,16 @@ window.APS_DICO = {
 "Everything here is free: nothing is sold and nobody earns money. By publishing, you confirm it is yours and you give it to everyone, free of rights.": "Itt minden ingyenes: semmi sem eladó, és senki sem keres pénzt. A közzététellel megerősíti, hogy az Öné, és mindenkinek szabadon odaadja.",
 "Click, or drop a file": "Kattintson, vagy húzzon ide egy fájlt",
 "Everything is free, and free of rights. Nothing is sold, and nobody earns money here.": "Minden ingyenes és szabadon használható. Itt semmi sem eladó, és senki sem keres pénzt.",
-"Invitations to other people": "Mások meghívása"
+"Invitations to other people": "Mások meghívása",
+"The bot refused this text: it seems violent or dangerous. Change it, then try again.": "A robot elutasította ezt a szöveget: erőszakosnak vagy veszélyesnek tűnik. Módosítsa, majd próbálja újra.",
+"This username is not accepted here. Choose another one.": "Ez a felhasználónév itt nem elfogadott. Válasszon másikat.",
+"This image is refused: sexual, hateful or violent content, or a scam.": "A kép elutasítva: szexuális, gyűlölködő vagy erőszakos tartalom, vagy csalás.",
+"This image is damaged or hides something else. Try another one.": "Ez a kép sérült, vagy rejt valamit. Próbáljon másikat.",
+"This account is locked to protect it: it was sending the same thing everywhere, like a stolen account. Come back with “Forgotten password” and your recovery code, or with Google, GitHub or Discord.": "Ezt a fiókot a védelme érdekében zároltuk: mindenhová ugyanazt küldte, mint egy ellopott fiók. Térjen vissza az „Elfelejtett jelszó” lehetőséggel és a helyreállító kóddal, vagy a Google, GitHub vagy Discord segítségével.",
+"For safety, log out, log in again, then retry within 15 minutes.": "A biztonság kedvéért jelentkezzen ki, majd be, és 15 percen belül próbálja újra.",
+"New login to your account: {0}. Not you? Change your password.": "Új bejelentkezés a fiókjába: {0}. Nem Ön volt? Változtassa meg a jelszavát.",
+"{0} locked the account {1}: it seems stolen": "{0} zárolta ezt a fiókot: {1}, mert ellopottnak tűnik",
+"{0} refused an image from {1}": "{0} elutasított egy képet tőle: {1}",
+"Your safety": "Az Ön biztonsága",
+"A bot checks images, public texts and the sites mentioned. We note the country and system of your logins, never your address, to warn you if someone gets into your account.": "Egy robot ellenőrzi a képeket, a nyilvános szövegeket és az említett oldalakat. A bejelentkezések országát és rendszerét jegyezzük fel, a címét soha, hogy figyelmeztessük, ha valaki belép a fiókjába."
 };

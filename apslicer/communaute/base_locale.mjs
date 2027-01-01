@@ -17,5 +17,5 @@ export function env_local(chemin = ":memory:") {
   const kv = new Map();
   return { db, kv, GRAIN: "essai", CODE_ESSAI: "code-essai",
     BASE: { prepare: (s) => prep(s), batch: async (l) => { db.exec("BEGIN"); try { const r = l.map((s) => s.lance("all")); db.exec("COMMIT"); return r; } catch (e) { db.exec("ROLLBACK"); throw e; } } },
-    FICHIERS: { put: async (k, v, o) => void kv.set(k, { v, o }), getWithMetadata: async (k) => { const r = kv.get(k); return r ? { value: new Uint8Array(r.v).buffer, metadata: r.o.metadata } : { value: null, metadata: null }; }, delete: async (k) => void kv.delete(k) } };
+    FICHIERS: { get: async (k) => (kv.has(k) ? new Uint8Array(kv.get(k).v).buffer : null), put: async (k, v, o) => void kv.set(k, { v, o }), getWithMetadata: async (k) => { const r = kv.get(k); return r ? { value: new Uint8Array(r.v).buffer, metadata: r.o.metadata } : { value: null, metadata: null }; }, delete: async (k) => void kv.delete(k) } };
 }

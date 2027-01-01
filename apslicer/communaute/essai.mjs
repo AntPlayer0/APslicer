@@ -3,11 +3,14 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { createHash, createHmac } from "node:crypto";
 import serveur from "./worker.js";
-import { filtrer, controler_reglages, fautes } from "./controles.js";
+import { filtrer, controler_reglages, fautes, imite, pseudo_mal, nettoyer_image, video_saine, type_piece, sites_de } from "./controles.js";
 import { env_local } from "./base_locale.mjs";
 
 const h = (t) => createHash("sha256").update(t).digest("hex");
-const JPG = new Uint8Array([0xff, 0xd8, 0xff, 1, 2, 3]), MP4 = new Uint8Array([0, 0, 0, 24, 0x66, 0x74, 0x79, 0x70, 1, 2]);
+const b64 = (t) => new Uint8Array(Buffer.from(t, "base64")), boite = (n, ...d) => [0, 0, 0, 8 + d.length, ...Buffer.from(n), ...d];
+const JPG = b64("/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAFA3PEY8MlBGQUZaVVBfeMiCeG5uePWvuZHI////////////////////////////////////////////////////2wBDAVVaWnhpeOuCguv/////////////////////////////////////////////////////////////////////////wAARCAAIAAgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwAooorA3P/Z"),
+  GIF = b64("R0lGODlhCAAIAIEAAABayABayAAAAAAAACH/C05FVFNDQVBFMi4wAwEAAAAh/gVjYWNoZQAsAAAAAAgACAAACBAAAwAYSLCgwYMIEypcmDAgACH5BAEAAAIALAAAAAAIAAgAgShayChayAAAAAAAAAgRAAEEAECwoMGDCBMqXMgwYUAAIfkEAQAAAgAsAAAAAAgACACBUFrIUFrIAAAAAAAACBEAAQAIILCgwYMIEypcyDBhQAAh+QQBAAACACwAAAAACAAIAIF4Wsh4WsgAAAAAAAAIEQABCAwgsKDBgwgTKlzIEGFAACH5BAEAAAIALAAAAAAIAAgAgaBayKBayAAAAAAAAAgRAAEIBBBgoMGDCBMqXMgwYUAAOw=="),
+  MP4 = new Uint8Array([...boite("ftyp", 1, 2), ...boite("moov", 1), ...boite("mdat", 2)]);
 function monde() {
   const env = env_local();
   let ip = 0;
@@ -122,7 +125,7 @@ test("les fichiers d'un autre ne peuvent pas être pris, ni les faux types", asy
   refuse(await a("fichier?genre=photo", new TextEncoder().encode("<script>")), "fichier_type");
   refuse(await a("fichier?genre=photo", MP4), "fichier_type");
   const r = await serveur.fetch(new Request("https://s.test/v1/fichier/" + photo, { headers: { range: "bytes=1-2" } }), m.env);
-  assert.equal(r.status, 206); assert.equal(r.headers.get("content-range"), "bytes 1-2/6");
+  assert.equal(r.status, 206); assert.equal(r.headers.get("content-range"), `bytes 1-2/${JPG.length}`);
 });
 test("les valeurs du réglage se lisent dans la liste, et on peut ne voir que son imprimante", async () => {
   const m = monde(), a = await m.personne("Auteur"); ok(await m.reglage(a, { reglages: { impression: { layer_height: "0.2", outer_wall_speed: "120", sparse_infill_density: "15%" }, filament: { nozzle_temperature: ["245", "240"], hot_plate_temp: ["0"], textured_plate_temp: ["75"] } } })); ok(await m.reglage(a, { imprimante: "Creality K1 Max", reglages: { impression: { wall_loops: "3" } } })); ok(await a("partager", { genre: "astuce", titre: "Plateau savonneux" }));
@@ -164,8 +167,8 @@ test("photo reprise à quelqu'un d'autre : refusée, même un peu changée", asy
 test("messages : fichiers, GIF, et ce que le groupe interdit", async () => {
   const m = monde(), a = await m.personne("Anna"), b = await m.personne("Boris"), t = (s) => new TextEncoder().encode(s), { id } = ok(await a("groupe_creer", { nom: "Atelier" })), fil = "g:" + id;
   ok(await a("groupe_inviter", { groupe: id, id: b.id })); ok(await b("groupe_entrer", { id }));
-  const stl = async (p, o = t("solid cube\nendsolid")) => (await p("fichier?genre=fichier", o)).id, gif = async () => (await b("fichier?genre=message", t("GIF89a......"))).id;
-  refuse(await b("fichier?genre=fichier", new Uint8Array([77, 90, 144, 0, 3])), "fichier_type"); refuse(await b("fichier?genre=fichier", t("PK\u0003\u0004")), "fichier_type"); refuse(await b("fichier?genre=fichier", t("#!/bin/sh")), "fichier_type"); refuse(await b("fichier?genre=photo", t("GIF89a......")), "fichier_type");
+  const stl = async (p, o = t("solid cube\nendsolid")) => (await p("fichier?genre=fichier", o)).id, gif = async () => (await b("fichier?genre=message", GIF)).id;
+  refuse(await b("fichier?genre=fichier", new Uint8Array([77, 90, 144, 0, 3])), "fichier_type"); refuse(await b("fichier?genre=fichier", t("PK\u0003\u0004")), "fichier_type"); refuse(await b("fichier?genre=fichier", t("#!/bin/sh")), "fichier_type"); refuse(await b("fichier?genre=photo", GIF), "fichier_type");
   refuse(await b("ecrire", { fil, fichier: await stl(b), fichier_nom: "cube.exe" }), "fichier_type"); refuse(await b("ecrire", { fil, fichier: await stl(a), fichier_nom: "cube.stl" }), "fichier");
   ok(await b("ecrire", { fil, fichier: await stl(b), fichier_nom: "../cube.stl" })); ok(await b("ecrire", { fil, photo: await gif() })); ok(await b("ecrire", { fil, texte: "super 😀 https://www.voron.fr" }));
   const l = ok(await a("messages", { fil })); assert.equal(l.messages[0].fichier_nom, ".._cube.stl"); assert.equal(l.role, "fondateur");
@@ -280,4 +283,60 @@ test("réglages : commandes dangereuses et données privées", () => {
   assert.equal(g("M104 S400").erreur, "trop_chaud"); assert.equal(g("M104 S[nozzle_temperature]\nG28 ; M500\nM204 S5000").erreur, undefined);
   const r = controler_reglages({ imprimante: { print_host: "192.168.1.5", printhost_apikey: "x", nozzle_diameter: ["0.4"] } }); assert.deepEqual(r.lots.imprimante, { nozzle_diameter: ["0.4"] });
   for (const x of [null, [], {}, { autre: {} }, { impression: { "Clé<": "1" } }, { impression: { a: { b: 1 } } }]) assert.ok(controler_reglages(x).erreur);
+});
+
+test("pseudos : sosies du fondateur sous toutes les écritures, mots interdits, et le reste est libre", () => {
+  for (const p of ["ＡｎｔＰｌａｙｅｒ", "𝓐𝓷𝓽𝓟𝓵𝓪𝔂𝓮𝓻", "ᴀɴᴛᴘʟᴀʏᴇʀ", "Ⓐⓝⓣⓟⓛⓐⓨⓔⓡ", "Αντπλαyer", "антплеер", "Антплейер", "アントプレイヤー", "앤트플레이어", "αντπλεϊερ", "AntPleyeur", "EntPlayeur", "HantPlayer", "4n7_pl4y3r", "reyalPtnA", "A.n.t.P.l.a.y.e.r", "AnntPPlayyer", "ÀñtPłäyér", "TheAntPlayerYT", "AntPlay3r_TV", "AntPlaya", "ntplayer", "AntPlaer"]) assert.ok(imite(p), p);
+  for (const p of ["Antoine", "Anthony3D", "Player1", "TopPlayer", "EnderMan", "Anton", "Planteur", "Antilles_Print", "SlayerX", "Layer_Master", "PrintLayer", "Entretoise", "Antenne974", "Игорь", "プリンター", "Anders", "ants", "Lantern", "Canterlayer"]) assert.ok(!imite(p), p);
+  for (const p of ["SaleNegre", "n1gg3r", "xXhitlerXx", "N4zi", "sieg_heil", "PornStar", "GrosP3nis", "s3xe", "kkk", "pute", "P.U.T.E", "enculé42", "хуй_3d", "fuckyou", "Hitler88", "tarlouze"]) assert.ok(pseudo_mal(p), p);
+  for (const p of ["Nazim", "Habitek", "Scunthorpe3D", "Cassandre", "Montenegro", "Essex", "Arbitre", "Kevin", "Dark_Killer", "Pdev", "Reputation", "Assassin", "Cumulus", "Violette", "Sextant", "Analog3D", "Cocktail"]) assert.ok(!pseudo_mal(p), p);
+});
+test("liens : sites copiés, raccourcis, liens cachés dans un lien, sans https", () => {
+  for (const t of ["va sur bit.ly/abc", "https://paypa1.com", "https://discrod.com/x", "https://gooogle.com", "http://github-login.com", "https://a.com/?u=https://b.com", "https://x.fr/?to=https%3A%2F%2Fvol.ru", "https://google.com@vol.ru", "grabify.link/Z", "https://cadeau.zip", "http://gіthub.com", "https://x.fr/a.iso", "https://thinqiverse.com/x", "https://2130706433/"]) assert.equal(filtrer(t), "lien", t);
+  for (const t of ["https://github.com/AntPlayer0/APslicer", "https://www.printables.com/model/12-abc", "https://www.google.fr/search?q=buse", "voir creality.com et wiki.bambulab.com", "printer.cfg puis macros.cfg", "v1.2.3 et 0.4mm", "https://www.youtube.com/watch?v=abc&t=10s", "https://cults3d.com/fr", "https://discord.gg/abc", "https://amzn.eu/d/x", "M104.S200 ok", "https://discordapp.com/x", "https://klipper.info"]) assert.equal(filtrer(t), null, t);
+  assert.equal(filtrer("p u t e"), "insulte"); assert.equal(filtrer("рutе"), "insulte"); assert.equal(filtrer("axe X Y Z E"), null); assert.equal(filtrer("a b c d e f"), null); assert.deepEqual(sites_de("voir klipper3d.org, et https://a.fr/x."), ["klipper3d.org", "a.fr"]);
+});
+test("images : rien de caché ne passe, et l'image reste la même", () => {
+  const txt = new TextEncoder(), colle = (...l) => new Uint8Array(l.flatMap((o) => [...o])), contient = (o, t) => Buffer.from(o).includes(t);
+  const exif = colle([0xff, 0xd8, 0xff, 0xe1, 0, 11], txt.encode("GPS-MAISO"), JPG.slice(2), txt.encode("<script>programme</script>")), r = nettoyer_image(exif, "image/jpeg");
+  assert.ok(contient(exif, "GPS") && !contient(r.image, "GPS") && !contient(r.image, "script")); assert.deepEqual(r.image, nettoyer_image(JPG, "image/jpeg").image);
+  assert.equal(nettoyer_image(JPG.slice(0, 300), "image/jpeg"), null); const geant = JPG.slice(), k = geant.findIndex((c, i) => c === 0xff && geant[i + 1] === 0xc0); geant[k + 5] = 0xff; assert.equal(nettoyer_image(geant, "image/jpeg"), null);
+  const g = nettoyer_image(colle(GIF, txt.encode("MZ-programme")), "image/gif"); assert.ok(!contient(g.image, "programme") && !contient(g.image, "cache")); assert.equal(g.moments.length, 3);
+  assert.ok(video_saine(MP4, "video/mp4")); assert.ok(!video_saine(colle(MP4, txt.encode("PK-archive")), "video/mp4"));
+  const f = (t) => type_piece(txt.encode(t)); assert.equal(f("# cube\nv 0 0 0\nv 1 0 0\nf 1 2 1\n"), "text/plain"); assert.equal(f("mtllib \\\\vol.ru\\x.mtl\nv 0 0 0\n"), null); assert.equal(f("[gcode_shell_command x]\ncommand: rm -rf /"), null); assert.equal(f("[stepper_x]\nstep_pin: PB0\n"), "text/plain");
+});
+const robot = (env, f) => { env.ROBOT = { run: async (_, d) => ({ response: f(d.messages[0].content, d.messages[1].content) }) }; };
+test("robot : image et texte refusés, ordre écrit dans l'image sans effet, panne rattrapée l'heure d'après", async () => {
+  const m = monde(), a = await m.personne("Alice"); let mot = "SEX"; robot(m.env, (c) => (/PICTURE/.test(c) ? mot : "OK"));
+  refuse(await a("fichier?genre=photo", JPG), "image_refusee"); mot = "OK"; ok(await a("fichier?genre=photo", JPG));
+  robot(m.env, (c, t) => (/USER NAME/.test(c) && /mechant/.test(t) ? "HATE" : /a TEXT/.test(c) && /vilain/.test(t) ? "SCAM" : "OK"));
+  refuse(await m.va("inscrire", { pseudo: "mechant", sel: "a".repeat(32), cle: h("c"), secours: h("s"), accord: true }), "pseudo_mal"); refuse(await a("partager", { genre: "question", titre: "Un truc vilain" }), "filtre");
+  m.env.ROBOT = { run: async () => { throw new Error("part du jour finie"); } };
+  const photo = ok(await a("fichier?genre=photo", JPG)).id, { id } = ok(await a("partager", { genre: "modif", titre: "Ma modification", photo }));
+  await serveur.scheduled({}, m.env); assert.equal(m.env.db.prepare("SELECT avis FROM medias WHERE id = ?").get(photo).avis, "");
+  robot(m.env, () => "HATE"); await serveur.scheduled({}, m.env); assert.equal(m.env.db.prepare("SELECT etat FROM partages WHERE id = ?").get(id).etat, "attente"); assert.equal(m.env.kv.has(photo), false);
+});
+test("site dangereux : refusé, et effacé partout s'il le devient plus tard", async () => {
+  const m = monde(), a = await m.personne("Alice"), vrai = globalThis.fetch; let mal = false;
+  globalThis.fetch = async (u) => Response.json({ Status: 0, Answer: [{ data: mal || /vol\.fr/.test(u) ? "0.0.0.0" : "1.2.3.4" }] });
+  try {
+    refuse(await a("partager", { genre: "question", titre: "Regarde", texte: "https://vol.fr/x" }), "filtre"); refuse(await a("partager", { genre: "question", titre: "Encore", texte: "https://vol.fr/y" }), "filtre");
+    const { id } = ok(await a("partager", { genre: "question", titre: "Un site", texte: "https://bien.fr/x" }));
+    m.env.db.exec("UPDATE sites SET vu = 1 WHERE etat = 'bon'"); mal = true; await serveur.scheduled({}, m.env); assert.equal(m.env.db.prepare("SELECT etat FROM partages WHERE id = ?").get(id).etat, "attente");
+    m.env.db.exec("INSERT OR REPLACE INTO config VALUES ('listes', '{\"mots\":[\"zorglub\"]}')");
+  } finally { globalThis.fetch = vrai; }
+});
+test("compte volé : ce qu'il envoie partout est arrêté et caché, et seul le code de secours le rend", async () => {
+  const m = monde(), a = await m.personne("Alice"), ids = []; let p;
+  for (let i = 0; i < 6; i++) ids.push(ok(await a("partager", { genre: "question", titre: "Question numero " + i })).id);
+  const v = await m.personne("Victor"); for (let i = 0; i < 4; i++) ok(await v("repondre", { id: ids[i], texte: "Regarde https://exemple-vol.fr/" + i % 1 }));
+  p = await v("repondre", { id: ids[4], texte: "Regarde https://exemple-vol.fr/0" }); refuse(p, "protege"); refuse(await v("moi"), "reconnecter");
+  assert.equal(m.env.db.prepare("SELECT count(*) n FROM reponses WHERE etat = 'visible' AND texte LIKE '%vol%'").get().n, 0);
+  refuse(await m.va("entrer", { pseudo: "Victor", cle: v.cle }), "protege");
+  const r = ok(await m.va("secours", { pseudo: "Victor", secours: h("secVictor"), sel: "b".repeat(32), cle: h("neuve"), nouveau_secours: h("neuf") })); ok(await m.va("moi", {}, r.jeton));
+});
+test("connexion volée : un autre pays oblige à se reconnecter pour les actions graves, et la personne est prévenue", async () => {
+  const m = monde(), r = ok(await m.va("inscrire", { pseudo: "Alice", sel: "a".repeat(32), cle: h("c"), secours: h("s"), accord: true }, null, { "cf-ipcountry": "FR" })), fr = { "cf-ipcountry": "FR" }, xx = { "cf-ipcountry": "RU" };
+  ok(await m.va("moi", {}, r.jeton, fr)); ok(await m.va("moi", {}, r.jeton, xx)); m.env.db.exec("UPDATE comptes SET verif = NULL"); refuse(await m.va("supprimer_compte", { pseudo: "Alice" }, r.jeton, xx), "recent"); refuse(await m.va("double_activer", { cle: "A".repeat(32), code: "1" }, r.jeton, xx), "recent");
+  assert.ok(ok(await m.va("notifs", {}, r.jeton, xx)).notifs.some((n) => n.genre === "connexion" && /RU/.test(n.cible)));
 });

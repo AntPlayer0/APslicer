@@ -724,5 +724,16 @@ window.APS_DICO = {
 "Everything here is free: nothing is sold and nobody earns money. By publishing, you confirm it is yours and you give it to everyone, free of rights.": "Тут усе безкоштовно: нічого не продається, і ніхто не заробляє. Публікуючи, ви підтверджуєте, що це ваше, і даруєте це всім без обмежень.",
 "Click, or drop a file": "Натисніть або перетягніть файл",
 "Everything is free, and free of rights. Nothing is sold, and nobody earns money here.": "Усе безкоштовне й вільне від прав. Тут нічого не продається, і ніхто не заробляє.",
-"Invitations to other people": "Запрошення іншим людям"
+"Invitations to other people": "Запрошення іншим людям",
+"The bot refused this text: it seems violent or dangerous. Change it, then try again.": "Робот відхилив цей текст: він здається жорстоким або небезпечним. Змініть його й спробуйте знову.",
+"This username is not accepted here. Choose another one.": "Це ім’я користувача тут не приймається. Виберіть інше.",
+"This image is refused: sexual, hateful or violent content, or a scam.": "Зображення відхилено: сексуальний, ворожий чи жорстокий вміст або шахрайство.",
+"This image is damaged or hides something else. Try another one.": "Це зображення пошкоджене або щось приховує. Спробуйте інше.",
+"This account is locked to protect it: it was sending the same thing everywhere, like a stolen account. Come back with “Forgotten password” and your recovery code, or with Google, GitHub or Discord.": "Обліковий запис заблоковано для захисту: він усюди надсилав те саме, як викрадений. Поверніться через «Забули пароль» із кодом відновлення або через Google, GitHub чи Discord.",
+"For safety, log out, log in again, then retry within 15 minutes.": "Задля безпеки вийдіть, увійдіть знову й повторіть протягом 15 хвилин.",
+"New login to your account: {0}. Not you? Change your password.": "Новий вхід до вашого облікового запису: {0}. Це не ви? Змініть пароль.",
+"{0} locked the account {1}: it seems stolen": "{0} заблокував обліковий запис {1}: схоже, його викрали",
+"{0} refused an image from {1}": "{0} відхилив зображення від {1}",
+"Your safety": "Ваша безпека",
+"A bot checks images, public texts and the sites mentioned. We note the country and system of your logins, never your address, to warn you if someone gets into your account.": "Робот перевіряє зображення, відкриті тексти та згадані сайти. Ми записуємо країну й систему ваших входів, але ніколи адресу, щоб попередити, якщо хтось увійде до вашого облікового запису."
 };

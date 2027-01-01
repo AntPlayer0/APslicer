@@ -16,3 +16,10 @@
 - Groupes : fondateur, administrateurs, modérateurs, membres. « Qui peut faire quoi » est affiché, et chaque groupe choisit ses règles. On coche ses amis à la création, les membres peuvent inviter, et le clic droit ouvre le menu du groupe.
 - Modération : le fondateur ajoute des administrateurs par leur pseudo et coche leurs droits ; avertir, suspendre, bannir, supprimer un compte, historique.
 - 23 langues. Tout se passe dans APslicer : aucun lien n'ouvre le navigateur.
+
+### Nouveau : sécurité renforcée
+- Un robot vérifie les pseudos, les images, les GIF, les textes publics et les sites cités. La liste des sites dangereux se met à jour toute seule.
+- Les images sont refaites : lieu de la photo et données cachées enlevés.
+- Un compte qui envoie le même lien partout est bloqué tout de suite, et ce qu'il vient d'envoyer est caché.
+- On est prévenu quand son compte s'ouvre depuis un nouveau pays ou un nouveau système.
+- Un 3MF qui cache un programme ou un chemin piégé n'est plus ouvert.

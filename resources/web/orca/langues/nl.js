@@ -724,5 +724,16 @@ window.APS_DICO = {
 "Everything here is free: nothing is sold and nobody earns money. By publishing, you confirm it is yours and you give it to everyone, free of rights.": "Hier is alles gratis: er wordt niets verkocht en niemand verdient geld. Door te publiceren bevestigt u dat het van u is en geeft u het vrij van rechten aan iedereen.",
 "Click, or drop a file": "Klik of sleep een bestand hierheen",
 "Everything is free, and free of rights. Nothing is sold, and nobody earns money here.": "Alles is gratis en vrij van rechten. Hier wordt niets verkocht en niemand verdient geld.",
-"Invitations to other people": "Uitnodigingen aan anderen"
+"Invitations to other people": "Uitnodigingen aan anderen",
+"The bot refused this text: it seems violent or dangerous. Change it, then try again.": "De robot heeft deze tekst geweigerd: hij lijkt gewelddadig of gevaarlijk. Pas hem aan en probeer het opnieuw.",
+"This username is not accepted here. Choose another one.": "Deze gebruikersnaam wordt hier niet geaccepteerd. Kies een andere.",
+"This image is refused: sexual, hateful or violent content, or a scam.": "Afbeelding geweigerd: seksuele, haatdragende of gewelddadige inhoud, of oplichting.",
+"This image is damaged or hides something else. Try another one.": "Deze afbeelding is beschadigd of verbergt iets. Probeer een andere.",
+"This account is locked to protect it: it was sending the same thing everywhere, like a stolen account. Come back with “Forgotten password” and your recovery code, or with Google, GitHub or Discord.": "Dit account is ter bescherming geblokkeerd: het stuurde overal hetzelfde, zoals een gestolen account. Kom terug via “Wachtwoord vergeten” en uw herstelcode, of via Google, GitHub of Discord.",
+"For safety, log out, log in again, then retry within 15 minutes.": "Meld u voor de veiligheid af, weer aan, en probeer het binnen 15 minuten opnieuw.",
+"New login to your account: {0}. Not you? Change your password.": "Nieuwe aanmelding bij uw account: {0}. Was u dat niet? Wijzig uw wachtwoord.",
+"{0} locked the account {1}: it seems stolen": "{0} heeft het account {1} geblokkeerd: het lijkt gestolen",
+"{0} refused an image from {1}": "{0} heeft een afbeelding van {1} geweigerd",
+"Your safety": "Uw veiligheid",
+"A bot checks images, public texts and the sites mentioned. We note the country and system of your logins, never your address, to warn you if someone gets into your account.": "Een robot controleert afbeeldingen, openbare teksten en genoemde sites. We noteren het land en systeem van uw aanmeldingen, nooit uw adres, om u te waarschuwen als iemand in uw account komt."
 };

@@ -724,5 +724,16 @@ window.APS_DICO = {
 "Everything here is free: nothing is sold and nobody earns money. By publishing, you confirm it is yours and you give it to everyone, free of rights.": "Здесь всё бесплатно: ничего не продаётся, и никто не зарабатывает. Публикуя, вы подтверждаете, что это ваше, и дарите это всем без ограничений.",
 "Click, or drop a file": "Нажмите или перетащите файл",
 "Everything is free, and free of rights. Nothing is sold, and nobody earns money here.": "Всё бесплатно и свободно от прав. Здесь ничего не продаётся, и никто не зарабатывает.",
-"Invitations to other people": "Приглашения другим людям"
+"Invitations to other people": "Приглашения другим людям",
+"The bot refused this text: it seems violent or dangerous. Change it, then try again.": "Робот отклонил этот текст: он выглядит жестоким или опасным. Измените его и попробуйте снова.",
+"This username is not accepted here. Choose another one.": "Это имя пользователя здесь не принимается. Выберите другое.",
+"This image is refused: sexual, hateful or violent content, or a scam.": "Изображение отклонено: сексуальное, враждебное или жестокое содержание либо обман.",
+"This image is damaged or hides something else. Try another one.": "Изображение повреждено или что-то скрывает. Попробуйте другое.",
+"This account is locked to protect it: it was sending the same thing everywhere, like a stolen account. Come back with “Forgotten password” and your recovery code, or with Google, GitHub or Discord.": "Аккаунт заблокирован для защиты: он рассылал всем одно и то же, как украденный. Вернитесь через «Забыли пароль» с кодом восстановления или через Google, GitHub или Discord.",
+"For safety, log out, log in again, then retry within 15 minutes.": "Для безопасности выйдите, войдите снова и повторите в течение 15 минут.",
+"New login to your account: {0}. Not you? Change your password.": "Новый вход в ваш аккаунт: {0}. Это не вы? Смените пароль.",
+"{0} locked the account {1}: it seems stolen": "{0} заблокировал аккаунт {1}: похоже, он украден",
+"{0} refused an image from {1}": "{0} отклонил изображение от {1}",
+"Your safety": "Ваша безопасность",
+"A bot checks images, public texts and the sites mentioned. We note the country and system of your logins, never your address, to warn you if someone gets into your account.": "Робот проверяет изображения, открытые тексты и упомянутые сайты. Мы записываем страну и систему ваших входов, но никогда адрес, чтобы предупредить, если кто-то войдёт в ваш аккаунт."
 };
